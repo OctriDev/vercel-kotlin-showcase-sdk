@@ -13,9 +13,9 @@ import dev.octri.showcase.vercel.models.CreateSharedEnvVariableTypeEnum
 
 internal object EnvironmentCreateSharedEnvVariableOperation {
     /**
-     * Creates one or more shared environment variables for a team. Provide between 1 and 50 entries in `evs`, each with
-     * a `key` and `value`, and specify at least one target or custom-environment scope. A 201 response reports which
-     * entries were created and which failed.
+     * Creates one or more shared environment variables for a team. Provide between 1 and 50 entries
+     * in `evs`, each with a `key` and `value`, and specify at least one target or
+     * custom-environment scope. A 201 response reports which entries were created and which failed.
      *
      * Creates shared environment variable(s) for a team.
      *
@@ -33,22 +33,24 @@ internal object EnvironmentCreateSharedEnvVariableOperation {
         type: CreateSharedEnvVariableTypeEnum? = null,
         target: List<CreateSharedEnvVariableTargetItemEnum>? = null,
         projectId: List<String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Environment.CreateSharedEnvVariableResponse {
         return createSharedEnvVariableWithRawResponse(
-            clientConfig,
-            evs,
-            teamId,
-            slug,
-            type,
-            target,
-            projectId,
-            options
-        ).data
+                clientConfig,
+                evs,
+                teamId,
+                slug,
+                type,
+                target,
+                projectId,
+                options,
+            )
+            .data
     }
 
     /**
-     * [createSharedEnvVariable], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [createSharedEnvVariable], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun createSharedEnvVariableWithRawResponse(
         clientConfig: ClientConfig,
@@ -58,22 +60,27 @@ internal object EnvironmentCreateSharedEnvVariableOperation {
         type: CreateSharedEnvVariableTypeEnum? = null,
         target: List<CreateSharedEnvVariableTargetItemEnum>? = null,
         projectId: List<String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Environment.CreateSharedEnvVariableResponse> {
         return SdkClient.request<Environment.CreateSharedEnvVariableResponse>(
             SdkClient.RequestSpec(
                 "POST",
                 "/v1/env",
                 config = clientConfig,
-                query = mapOf("teamId" to SdkClient.queryValue(teamId), "slug" to SdkClient.queryValue(slug)),
-                body = SdkClient.bodyMap(
-                    "evs" to evs,
-                    "type" to SdkClient.omitIfNull(type),
-                    "target" to SdkClient.omitIfNull(target),
-                    "projectId" to SdkClient.omitIfNull(projectId)
-                ),
+                query =
+                    mapOf(
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
+                body =
+                    SdkClient.bodyMap(
+                        "evs" to evs,
+                        "type" to SdkClient.omitIfNull(type),
+                        "target" to SdkClient.omitIfNull(target),
+                        "projectId" to SdkClient.omitIfNull(projectId),
+                    ),
                 operationId = "createSharedEnvVariable",
-                options = options
+                options = options,
             )
         )
     }
@@ -81,9 +88,10 @@ internal object EnvironmentCreateSharedEnvVariableOperation {
 
 internal object EnvironmentListSharedEnvVariableOperation {
     /**
-     * Lists shared environment variables for a team, with optional filters for search terms, projects, and variable
-     * IDs. Use the exclusion filters to omit specified IDs or project associations from the results. The response
-     * includes variable records and pagination information.
+     * Lists shared environment variables for a team, with optional filters for search terms,
+     * projects, and variable IDs. Use the exclusion filters to omit specified IDs or project
+     * associations from the results. The response includes variable records and pagination
+     * information.
      *
      * Lists all Shared Environment Variables for a team, taking into account optional filters.
      *
@@ -107,24 +115,28 @@ internal object EnvironmentListSharedEnvVariableOperation {
         excludeProjectId2: String? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Environment.ListSharedEnvVariableResponse {
         return listSharedEnvVariableWithRawResponse(
-            clientConfig,
-            search,
-            projectId,
-            ids,
-            excludeIds,
-            excludeIds2,
-            excludeProjectId,
-            excludeProjectId2,
-            teamId,
-            slug,
-            options
-        ).data
+                clientConfig,
+                search,
+                projectId,
+                ids,
+                excludeIds,
+                excludeIds2,
+                excludeProjectId,
+                excludeProjectId2,
+                teamId,
+                slug,
+                options,
+            )
+            .data
     }
 
-    /** [listSharedEnvVariable], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [listSharedEnvVariable], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun listSharedEnvVariableWithRawResponse(
         clientConfig: ClientConfig,
         search: String? = null,
@@ -136,26 +148,27 @@ internal object EnvironmentListSharedEnvVariableOperation {
         excludeProjectId2: String? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Environment.ListSharedEnvVariableResponse> {
         return SdkClient.request<Environment.ListSharedEnvVariableResponse>(
             SdkClient.RequestSpec(
                 "GET",
                 "/v1/env",
                 config = clientConfig,
-                query = mapOf(
-                    "search" to SdkClient.queryValue(search),
-                    "projectId" to SdkClient.queryValue(projectId),
-                    "ids" to SdkClient.queryValue(ids),
-                    "exclude_ids" to SdkClient.queryValue(excludeIds),
-                    "exclude-ids" to SdkClient.queryValue(excludeIds2),
-                    "exclude_projectId" to
-                            SdkClient.queryValue(excludeProjectId), "exclude-projectId" to
-                            SdkClient.queryValue(excludeProjectId2),
-                            "teamId" to SdkClient.queryValue(teamId),
-                            "slug" to SdkClient.queryValue(slug)),
+                query =
+                    mapOf(
+                        "search" to SdkClient.queryValue(search),
+                        "projectId" to SdkClient.queryValue(projectId),
+                        "ids" to SdkClient.queryValue(ids),
+                        "exclude_ids" to SdkClient.queryValue(excludeIds),
+                        "exclude-ids" to SdkClient.queryValue(excludeIds2),
+                        "exclude_projectId" to SdkClient.queryValue(excludeProjectId),
+                        "exclude-projectId" to SdkClient.queryValue(excludeProjectId2),
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
                 operationId = "listSharedEnvVariable",
-                options = options
+                options = options,
             )
         )
     }
@@ -163,14 +176,14 @@ internal object EnvironmentListSharedEnvVariableOperation {
 
 internal object EnvironmentUpdateSharedEnvVariableOperation {
     /**
-     * Updates one or more shared environment variables for a team. Provide an `updates` object keyed by environment
-     * variable IDs, with each value containing the changes to apply. The response separates updated variables from
-     * entries that failed.
+     * Updates one or more shared environment variables for a team. Provide an `updates` object
+     * keyed by environment variable IDs, with each value containing the changes to apply. The
+     * response separates updated variables from entries that failed.
      *
      * Updates a given Shared Environment Variable for a Team.
      *
-     * @param updates An object where each key is an environment variable ID (not the
-     *   key name) and the value is the update to apply
+     * @param updates An object where each key is an environment variable ID (not the key name) and
+     *   the value is the update to apply
      * @param teamId The Team identifier to perform the request on behalf of.
      * @param slug The Team slug to perform the request on behalf of.
      */
@@ -179,30 +192,36 @@ internal object EnvironmentUpdateSharedEnvVariableOperation {
         updates: Map<String, Map<String, Any>>,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Environment.UpdateSharedEnvVariableResponse {
-        return updateSharedEnvVariableWithRawResponse(clientConfig, updates, teamId, slug, options).data
+        return updateSharedEnvVariableWithRawResponse(clientConfig, updates, teamId, slug, options)
+            .data
     }
 
     /**
-     * [updateSharedEnvVariable], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [updateSharedEnvVariable], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun updateSharedEnvVariableWithRawResponse(
         clientConfig: ClientConfig,
         updates: Map<String, Map<String, Any>>,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Environment.UpdateSharedEnvVariableResponse> {
         return SdkClient.request<Environment.UpdateSharedEnvVariableResponse>(
             SdkClient.RequestSpec(
                 "PATCH",
                 "/v1/env",
                 config = clientConfig,
-                query = mapOf("teamId" to SdkClient.queryValue(teamId), "slug" to SdkClient.queryValue(slug)),
+                query =
+                    mapOf(
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
                 body = SdkClient.bodyMap("updates" to updates),
                 operationId = "updateSharedEnvVariable",
-                options = options
+                options = options,
             )
         )
     }
@@ -210,9 +229,9 @@ internal object EnvironmentUpdateSharedEnvVariableOperation {
 
 internal object EnvironmentDeleteSharedEnvVariableOperation {
     /**
-     * Deletes one or more shared environment variables for a team. Supply their identifiers in the `ids` array and use
-     * `teamId` or `slug` to select the team context. The response reports which identifiers were deleted and which
-     * failed.
+     * Deletes one or more shared environment variables for a team. Supply their identifiers in the
+     * `ids` array and use `teamId` or `slug` to select the team context. The response reports which
+     * identifiers were deleted and which failed.
      *
      * Deletes one or many Shared Environment Variables for a given team.
      *
@@ -225,30 +244,35 @@ internal object EnvironmentDeleteSharedEnvVariableOperation {
         ids: List<String>,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Environment.DeleteSharedEnvVariableResponse {
         return deleteSharedEnvVariableWithRawResponse(clientConfig, ids, teamId, slug, options).data
     }
 
     /**
-     * [deleteSharedEnvVariable], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [deleteSharedEnvVariable], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun deleteSharedEnvVariableWithRawResponse(
         clientConfig: ClientConfig,
         ids: List<String>,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Environment.DeleteSharedEnvVariableResponse> {
         return SdkClient.request<Environment.DeleteSharedEnvVariableResponse>(
             SdkClient.RequestSpec(
                 "DELETE",
                 "/v1/env",
                 config = clientConfig,
-                query = mapOf("teamId" to SdkClient.queryValue(teamId), "slug" to SdkClient.queryValue(slug)),
+                query =
+                    mapOf(
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
                 body = SdkClient.bodyMap("ids" to ids),
                 operationId = "deleteSharedEnvVariable",
-                options = options
+                options = options,
             )
         )
     }
@@ -256,14 +280,13 @@ internal object EnvironmentDeleteSharedEnvVariableOperation {
 
 internal object EnvironmentGetSharedEnvVarOperation {
     /**
-     * Retrieves the decrypted value and metadata for a shared environment variable. Supply its `id` and, when needed,
-     * `teamId` or `slug` to select the team context. The response includes whether the value is decrypted and the
-     * projects and custom environments associated with it.
+     * Retrieves the decrypted value and metadata for a shared environment variable. Supply its `id`
+     * and, when needed, `teamId` or `slug` to select the team context. The response includes
+     * whether the value is decrypted and the projects and custom environments associated with it.
      *
      * Retrieve the decrypted value of a Shared Environment Variable by id.
      *
-     * @param id The unique ID for the Shared Environment Variable to get the
-     *   decrypted value.
+     * @param id The unique ID for the Shared Environment Variable to get the decrypted value.
      * @param teamId The Team identifier to perform the request on behalf of.
      * @param slug The Team slug to perform the request on behalf of.
      */
@@ -272,27 +295,34 @@ internal object EnvironmentGetSharedEnvVarOperation {
         id: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Environment.GetSharedEnvVarResponse {
         return getSharedEnvVarWithRawResponse(clientConfig, id, teamId, slug, options).data
     }
 
-    /** [getSharedEnvVar], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [getSharedEnvVar], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun getSharedEnvVarWithRawResponse(
         clientConfig: ClientConfig,
         id: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Environment.GetSharedEnvVarResponse> {
         return SdkClient.request<Environment.GetSharedEnvVarResponse>(
             SdkClient.RequestSpec(
                 "GET",
                 "/v1/env/${SdkClient.encodePathSegment(id, name = "id")}",
                 config = clientConfig,
-                query = mapOf("teamId" to SdkClient.queryValue(teamId), "slug" to SdkClient.queryValue(slug)),
+                query =
+                    mapOf(
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
                 operationId = "getSharedEnvVar",
-                options = options
+                options = options,
             )
         )
     }
@@ -300,14 +330,13 @@ internal object EnvironmentGetSharedEnvVarOperation {
 
 internal object EnvironmentUnlinkSharedEnvVariableOperation {
     /**
-     * Disconnects a shared environment variable from a project without deleting the variable. Supply the variable's
-     * `id` and the target `projectId`, and use `teamId` or `slug` to select the team context. The response identifies
-     * the shared environment variable that was unlinked.
+     * Disconnects a shared environment variable from a project without deleting the variable.
+     * Supply the variable's `id` and the target `projectId`, and use `teamId` or `slug` to select
+     * the team context. The response identifies the shared environment variable that was unlinked.
      *
      * Disconnects a shared environment variable for a given project
      *
-     * @param id The unique ID for the Shared Environment Variable to unlink from the
-     *   project.
+     * @param id The unique ID for the Shared Environment Variable to unlink from the project.
      * @param teamId The Team identifier to perform the request on behalf of.
      * @param slug The Team slug to perform the request on behalf of.
      */
@@ -317,13 +346,22 @@ internal object EnvironmentUnlinkSharedEnvVariableOperation {
         projectId: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Environment.UnlinkSharedEnvVariableResponse {
-        return unlinkSharedEnvVariableWithRawResponse(clientConfig, id, projectId, teamId, slug, options).data
+        return unlinkSharedEnvVariableWithRawResponse(
+                clientConfig,
+                id,
+                projectId,
+                teamId,
+                slug,
+                options,
+            )
+            .data
     }
 
     /**
-     * [unlinkSharedEnvVariable], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [unlinkSharedEnvVariable], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun unlinkSharedEnvVariableWithRawResponse(
         clientConfig: ClientConfig,
@@ -331,7 +369,7 @@ internal object EnvironmentUnlinkSharedEnvVariableOperation {
         projectId: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Environment.UnlinkSharedEnvVariableResponse> {
         return SdkClient.request<Environment.UnlinkSharedEnvVariableResponse>(
             SdkClient.RequestSpec(
@@ -339,9 +377,13 @@ internal object EnvironmentUnlinkSharedEnvVariableOperation {
                 "/v1/env/${SdkClient.encodePathSegment(id, name = "id")}/unlink" +
                     "/${SdkClient.encodePathSegment(projectId, name = "projectId")}",
                 config = clientConfig,
-                query = mapOf("teamId" to SdkClient.queryValue(teamId), "slug" to SdkClient.queryValue(slug)),
+                query =
+                    mapOf(
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
                 operationId = "unlinkSharedEnvVariable",
-                options = options
+                options = options,
             )
         )
     }
@@ -349,20 +391,20 @@ internal object EnvironmentUnlinkSharedEnvVariableOperation {
 
 internal object EnvironmentCreateCustomEnvironmentOperation {
     /**
-     * Creates a custom environment for a project. Provide a `slug` and, if needed, a `description`, branch-matching
-     * configuration, or source for copied environment variables. The environment cannot be named Production or Preview.
+     * Creates a custom environment for a project. Provide a `slug` and, if needed, a `description`,
+     * branch-matching configuration, or source for copied environment variables. The environment
+     * cannot be named Production or Preview.
      *
-     * Creates a custom environment for the current project. Cannot be named 'Production' or 'Preview'.
+     * Creates a custom environment for the current project. Cannot be named 'Production' or
+     * 'Preview'.
      *
      * @param idOrName The unique project identifier or the project name
      * @param teamId The Team identifier to perform the request on behalf of.
      * @param slug The Team slug to perform the request on behalf of.
      * @param slug2 The slug of the custom environment to create.
      * @param description Description of the custom environment. This is optional.
-     * @param branchMatcher How we want to determine a matching branch. This is
-     *   optional.
-     * @param copyEnvVarsFrom Where to copy environment variables from. This is
-     *   optional.
+     * @param branchMatcher How we want to determine a matching branch. This is optional.
+     * @param copyEnvVarsFrom Where to copy environment variables from. This is optional.
      */
     suspend fun createCustomEnvironment(
         clientConfig: ClientConfig,
@@ -373,23 +415,25 @@ internal object EnvironmentCreateCustomEnvironmentOperation {
         description: String? = null,
         branchMatcher: Environment.CreateCustomEnvironmentBranchMatcher? = null,
         copyEnvVarsFrom: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Environment.CreateCustomEnvironmentResponse {
         return createCustomEnvironmentWithRawResponse(
-            clientConfig,
-            idOrName,
-            teamId,
-            slug,
-            slug2,
-            description,
-            branchMatcher,
-            copyEnvVarsFrom,
-            options
-        ).data
+                clientConfig,
+                idOrName,
+                teamId,
+                slug,
+                slug2,
+                description,
+                branchMatcher,
+                copyEnvVarsFrom,
+                options,
+            )
+            .data
     }
 
     /**
-     * [createCustomEnvironment], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [createCustomEnvironment], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun createCustomEnvironmentWithRawResponse(
         clientConfig: ClientConfig,
@@ -400,7 +444,7 @@ internal object EnvironmentCreateCustomEnvironmentOperation {
         description: String? = null,
         branchMatcher: Environment.CreateCustomEnvironmentBranchMatcher? = null,
         copyEnvVarsFrom: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Environment.CreateCustomEnvironmentResponse> {
         if (slug2 != null) {
             Validation.validateLength("slug", slug2, Validation.LengthOpts(max = 32))
@@ -416,15 +460,20 @@ internal object EnvironmentCreateCustomEnvironmentOperation {
                 "/v9/projects/${SdkClient.encodePathSegment(idOrName, name = "idOrName")}" +
                     "/custom-environments",
                 config = clientConfig,
-                query = mapOf("teamId" to SdkClient.queryValue(teamId), "slug" to SdkClient.queryValue(slug)),
-                body = SdkClient.bodyMap(
-                    "slug" to SdkClient.omitIfNull(slug2),
-                    "description" to SdkClient.omitIfNull(description),
-                    "branchMatcher" to SdkClient.omitIfNull(branchMatcher),
-                    "copyEnvVarsFrom" to SdkClient.omitIfNull(copyEnvVarsFrom)
-                ),
+                query =
+                    mapOf(
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
+                body =
+                    SdkClient.bodyMap(
+                        "slug" to SdkClient.omitIfNull(slug2),
+                        "description" to SdkClient.omitIfNull(description),
+                        "branchMatcher" to SdkClient.omitIfNull(branchMatcher),
+                        "copyEnvVarsFrom" to SdkClient.omitIfNull(copyEnvVarsFrom),
+                    ),
                 operationId = "createCustomEnvironment",
-                options = options
+                options = options,
             )
         )
     }
@@ -432,8 +481,8 @@ internal object EnvironmentCreateCustomEnvironmentOperation {
 
 internal object EnvironmentListEnvironmentCustomOperation {
     /**
-     * Lists custom environments configured for a project. Use `gitBranch` to filter the results to environments
-     * associated with a specific Git branch.
+     * Lists custom environments configured for a project. Use `gitBranch` to filter the results to
+     * environments associated with a specific Git branch.
      *
      * Retrieve custom environments for the project. Must not be named 'Production' or 'Preview'.
      *
@@ -448,19 +497,30 @@ internal object EnvironmentListEnvironmentCustomOperation {
         gitBranch: String? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Environment.ListEnvironmentCustomResponse {
-        return listEnvironmentCustomWithRawResponse(clientConfig, idOrName, gitBranch, teamId, slug, options).data
+        return listEnvironmentCustomWithRawResponse(
+                clientConfig,
+                idOrName,
+                gitBranch,
+                teamId,
+                slug,
+                options,
+            )
+            .data
     }
 
-    /** [listEnvironmentCustom], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [listEnvironmentCustom], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun listEnvironmentCustomWithRawResponse(
         clientConfig: ClientConfig,
         idOrName: String,
         gitBranch: String? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Environment.ListEnvironmentCustomResponse> {
         return SdkClient.request<Environment.ListEnvironmentCustomResponse>(
             SdkClient.RequestSpec(
@@ -468,13 +528,14 @@ internal object EnvironmentListEnvironmentCustomOperation {
                 "/v9/projects/${SdkClient.encodePathSegment(idOrName, name = "idOrName")}" +
                     "/custom-environments",
                 config = clientConfig,
-                query = mapOf(
-                    "gitBranch" to SdkClient.queryValue(gitBranch),
-                    "teamId" to SdkClient.queryValue(teamId),
-                    "slug" to SdkClient.queryValue(slug)
-                ),
+                query =
+                    mapOf(
+                        "gitBranch" to SdkClient.queryValue(gitBranch),
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
                 operationId = "listEnvironmentCustom",
-                options = options
+                options = options,
             )
         )
     }
@@ -482,14 +543,13 @@ internal object EnvironmentListEnvironmentCustomOperation {
 
 internal object EnvironmentGetCustomEnvironmentOperation {
     /**
-     * Retrieves a custom environment from a project by its identifier or slug. Use the project identifier or name
-     * together with `environmentSlugOrId` to select the environment.
+     * Retrieves a custom environment from a project by its identifier or slug. Use the project
+     * identifier or name together with `environmentSlugOrId` to select the environment.
      *
      * Retrieve a custom environment for the project. Must not be named 'Production' or 'Preview'.
      *
      * @param idOrName The unique project identifier or the project name
-     * @param environmentSlugOrId The unique custom environment identifier within the
-     *   project
+     * @param environmentSlugOrId The unique custom environment identifier within the project
      * @param teamId The Team identifier to perform the request on behalf of.
      * @param slug The Team slug to perform the request on behalf of.
      */
@@ -499,26 +559,30 @@ internal object EnvironmentGetCustomEnvironmentOperation {
         environmentSlugOrId: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Environment.GetCustomEnvironmentResponse {
         return getCustomEnvironmentWithRawResponse(
-            clientConfig,
-            idOrName,
-            environmentSlugOrId,
-            teamId,
-            slug,
-            options
-        ).data
+                clientConfig,
+                idOrName,
+                environmentSlugOrId,
+                teamId,
+                slug,
+                options,
+            )
+            .data
     }
 
-    /** [getCustomEnvironment], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [getCustomEnvironment], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun getCustomEnvironmentWithRawResponse(
         clientConfig: ClientConfig,
         idOrName: String,
         environmentSlugOrId: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Environment.GetCustomEnvironmentResponse> {
         return SdkClient.request<Environment.GetCustomEnvironmentResponse>(
             SdkClient.RequestSpec(
@@ -527,9 +591,13 @@ internal object EnvironmentGetCustomEnvironmentOperation {
                     "/custom-environments" +
                     "/${SdkClient.encodePathSegment(environmentSlugOrId, name = "environmentSlugOrId")}",
                 config = clientConfig,
-                query = mapOf("teamId" to SdkClient.queryValue(teamId), "slug" to SdkClient.queryValue(slug)),
+                query =
+                    mapOf(
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
                 operationId = "getCustomEnvironment",
-                options = options
+                options = options,
             )
         )
     }
@@ -537,20 +605,19 @@ internal object EnvironmentGetCustomEnvironmentOperation {
 
 internal object EnvironmentUpdateCustomEnvironmentOperation {
     /**
-     * Updates a custom environment’s slug, description, or branch-matching configuration. Supply only the properties
-     * you want to change; the environment cannot be named Production or Preview.
+     * Updates a custom environment’s slug, description, or branch-matching configuration. Supply
+     * only the properties you want to change; the environment cannot be named Production or
+     * Preview.
      *
      * Update a custom environment for the project. Must not be named 'Production' or 'Preview'.
      *
      * @param idOrName The unique project identifier or the project name
-     * @param environmentSlugOrId The unique custom environment identifier within the
-     *   project
+     * @param environmentSlugOrId The unique custom environment identifier within the project
      * @param teamId The Team identifier to perform the request on behalf of.
      * @param slug The Team slug to perform the request on behalf of.
      * @param slug2 The slug of the custom environment.
      * @param description Description of the custom environment. This is optional.
-     * @param branchMatcher How we want to determine a matching branch. This is
-     *   optional.
+     * @param branchMatcher How we want to determine a matching branch. This is optional.
      */
     suspend fun updateCustomEnvironment(
         clientConfig: ClientConfig,
@@ -561,23 +628,25 @@ internal object EnvironmentUpdateCustomEnvironmentOperation {
         slug2: String? = null,
         description: String? = null,
         branchMatcher: Environment.UpdateCustomEnvironmentBranchMatcher? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Environment.UpdateCustomEnvironmentResponse {
         return updateCustomEnvironmentWithRawResponse(
-            clientConfig,
-            idOrName,
-            environmentSlugOrId,
-            teamId,
-            slug,
-            slug2,
-            description,
-            branchMatcher,
-            options
-        ).data
+                clientConfig,
+                idOrName,
+                environmentSlugOrId,
+                teamId,
+                slug,
+                slug2,
+                description,
+                branchMatcher,
+                options,
+            )
+            .data
     }
 
     /**
-     * [updateCustomEnvironment], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [updateCustomEnvironment], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun updateCustomEnvironmentWithRawResponse(
         clientConfig: ClientConfig,
@@ -588,7 +657,7 @@ internal object EnvironmentUpdateCustomEnvironmentOperation {
         slug2: String? = null,
         description: String? = null,
         branchMatcher: Environment.UpdateCustomEnvironmentBranchMatcher? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Environment.UpdateCustomEnvironmentResponse> {
         if (slug2 != null) {
             Validation.validateLength("slug", slug2, Validation.LengthOpts(max = 32))
@@ -605,14 +674,19 @@ internal object EnvironmentUpdateCustomEnvironmentOperation {
                     "/custom-environments" +
                     "/${SdkClient.encodePathSegment(environmentSlugOrId, name = "environmentSlugOrId")}",
                 config = clientConfig,
-                query = mapOf("teamId" to SdkClient.queryValue(teamId), "slug" to SdkClient.queryValue(slug)),
-                body = SdkClient.bodyMap(
-                    "slug" to SdkClient.omitIfNull(slug2),
-                    "description" to SdkClient.omitIfNull(description),
-                    "branchMatcher" to SdkClient.omitIfNull(branchMatcher)
-                ),
+                query =
+                    mapOf(
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
+                body =
+                    SdkClient.bodyMap(
+                        "slug" to SdkClient.omitIfNull(slug2),
+                        "description" to SdkClient.omitIfNull(description),
+                        "branchMatcher" to SdkClient.omitIfNull(branchMatcher),
+                    ),
                 operationId = "updateCustomEnvironment",
-                options = options
+                options = options,
             )
         )
     }
@@ -620,18 +694,18 @@ internal object EnvironmentUpdateCustomEnvironmentOperation {
 
 internal object EnvironmentRemoveCustomEnvironmentOperation {
     /**
-     * Deletes a custom environment from a project. You can set `deleteUnassignedEnvironmentVariables` in the request
-     * body to also delete environment variables that are not assigned to any environments.
+     * Deletes a custom environment from a project. You can set
+     * `deleteUnassignedEnvironmentVariables` in the request body to also delete environment
+     * variables that are not assigned to any environments.
      *
      * Remove a custom environment for the project. Must not be named 'Production' or 'Preview'.
      *
      * @param idOrName The unique project identifier or the project name
-     * @param environmentSlugOrId The unique custom environment identifier within the
-     *   project
+     * @param environmentSlugOrId The unique custom environment identifier within the project
      * @param teamId The Team identifier to perform the request on behalf of.
      * @param slug The Team slug to perform the request on behalf of.
-     * @param deleteUnassignedEnvironmentVariables Delete Environment Variables that
-     *   are not assigned to any environments.
+     * @param deleteUnassignedEnvironmentVariables Delete Environment Variables that are not
+     *   assigned to any environments.
      */
     suspend fun removeCustomEnvironment(
         clientConfig: ClientConfig,
@@ -640,21 +714,23 @@ internal object EnvironmentRemoveCustomEnvironmentOperation {
         teamId: String? = null,
         slug: String? = null,
         deleteUnassignedEnvironmentVariables: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Environment.RemoveCustomEnvironmentResponse {
         return removeCustomEnvironmentWithRawResponse(
-            clientConfig,
-            idOrName,
-            environmentSlugOrId,
-            teamId,
-            slug,
-            deleteUnassignedEnvironmentVariables,
-            options
-        ).data
+                clientConfig,
+                idOrName,
+                environmentSlugOrId,
+                teamId,
+                slug,
+                deleteUnassignedEnvironmentVariables,
+                options,
+            )
+            .data
     }
 
     /**
-     * [removeCustomEnvironment], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [removeCustomEnvironment], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun removeCustomEnvironmentWithRawResponse(
         clientConfig: ClientConfig,
@@ -663,7 +739,7 @@ internal object EnvironmentRemoveCustomEnvironmentOperation {
         teamId: String? = null,
         slug: String? = null,
         deleteUnassignedEnvironmentVariables: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Environment.RemoveCustomEnvironmentResponse> {
         return SdkClient.request<Environment.RemoveCustomEnvironmentResponse>(
             SdkClient.RequestSpec(
@@ -672,11 +748,18 @@ internal object EnvironmentRemoveCustomEnvironmentOperation {
                     "/custom-environments" +
                     "/${SdkClient.encodePathSegment(environmentSlugOrId, name = "environmentSlugOrId")}",
                 config = clientConfig,
-                query = mapOf("teamId" to SdkClient.queryValue(teamId), "slug" to SdkClient.queryValue(slug)),
-                body = SdkClient.bodyMap("deleteUnassignedEnvironmentVariables" to
-                        SdkClient.omitIfNull(deleteUnassignedEnvironmentVariables)),
+                query =
+                    mapOf(
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
+                body =
+                    SdkClient.bodyMap(
+                        "deleteUnassignedEnvironmentVariables" to
+                            SdkClient.omitIfNull(deleteUnassignedEnvironmentVariables)
+                    ),
                 operationId = "removeCustomEnvironment",
-                options = options
+                options = options,
             )
         )
     }

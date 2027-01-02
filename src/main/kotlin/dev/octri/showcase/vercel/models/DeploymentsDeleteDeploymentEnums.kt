@@ -6,14 +6,13 @@ package dev.octri.showcase.vercel.models
 import com.fasterxml.jackson.annotation.JsonCreator
 import com.fasterxml.jackson.annotation.JsonValue
 
-/**
- * A constant with the final state of the deployment.
- */
-class DeleteDeploymentResponseStateEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is DeleteDeploymentResponseStateEnum && value == other.value
+/** A constant with the final state of the deployment. */
+class DeleteDeploymentResponseStateEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is DeleteDeploymentResponseStateEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -21,6 +20,7 @@ class DeleteDeploymentResponseStateEnum private constructor(
         @JvmField val DELETED = DeleteDeploymentResponseStateEnum("DELETED")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = DeleteDeploymentResponseStateEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = DeleteDeploymentResponseStateEnum(value)
     }
 }

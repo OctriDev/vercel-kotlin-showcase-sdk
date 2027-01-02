@@ -17,21 +17,23 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import com.fasterxml.jackson.databind.exc.MismatchedInputException
 import dev.octri.showcase.vercel.SdkResource
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class CreateKmsIssuerPolicyResponseProjectGrant(
     val createdAt: String,
     /**
-     * Environments whose OIDC tokens this grant authorizes. Each entry is either a system environment slug
-     * (`production`, `preview`, `development`) or a custom environment ID (prefixed `env_`). Custom environments are
-     * matched against the token's `custom_environment_id` claim (the stable ID); system environments against its
-     * `environment` claim.
+     * Environments whose OIDC tokens this grant authorizes. Each entry is either a system
+     * environment slug (`production`, `preview`, `development`) or a custom environment ID
+     * (prefixed `env_`). Custom environments are matched against the token's
+     * `custom_environment_id` claim (the stable ID); system environments against its `environment`
+     * claim.
      */
     val environments: List<String>,
     val kind: CreateKmsIssuerPolicyResponseProjectGrantKindEnum,
     val projectId: String,
     val teamId: String,
     val updatedAt: String,
-    val tokenClaims: Map<String, Any>? = null
+    val tokenClaims: Map<String, Any>? = null,
 ) : SdkResource(), CreateKmsIssuerPolicyResponse
 
 enum class CreateKmsIssuerPolicyResponseProjectGrantKindEnum(@JsonValue val value: String) {
@@ -42,18 +44,20 @@ enum class CreateKmsIssuerPolicyResponseProjectGrantKindEnum(@JsonValue val valu
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class CreateKmsIssuerPolicyResponseConnexGrant(
     val clientId: String,
     val createdAt: String,
     val kind: CreateKmsIssuerPolicyResponseConnexGrantKindEnum,
     val updatedAt: String,
-    val tokenClaims: Map<String, Any>? = null
+    val tokenClaims: Map<String, Any>? = null,
 ) : SdkResource(), CreateKmsIssuerPolicyResponse
 
 enum class CreateKmsIssuerPolicyResponseConnexGrantKindEnum(@JsonValue val value: String) {
@@ -64,38 +68,40 @@ enum class CreateKmsIssuerPolicyResponseConnexGrantKindEnum(@JsonValue val value
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 @JsonTypeInfo(use = JsonTypeInfo.Id.NAME, property = "kind", visible = true)
 @JsonSubTypes(
-    JsonSubTypes.Type(value = CreateKmsIssuerPolicyResponseProjectGrant::class, name = "project-grant"),
-    JsonSubTypes.Type(value = CreateKmsIssuerPolicyResponseConnexGrant::class, name = "connex-grant")
+    JsonSubTypes.Type(
+        value = CreateKmsIssuerPolicyResponseProjectGrant::class,
+        name = "project-grant",
+    ),
+    JsonSubTypes.Type(
+        value = CreateKmsIssuerPolicyResponseConnexGrant::class,
+        name = "connex-grant",
+    ),
 )
 sealed interface CreateKmsIssuerPolicyResponse
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class CreateKmsIssuerRequestPolicyProjectGrant(
     val kind: CreateKmsIssuerRequestPolicyProjectGrantKindEnum,
-    /**
-     * The team ID for the project grant policy.
-     */
+    /** The team ID for the project grant policy. */
     val teamId: String,
-    /**
-     * The project ID for the project grant policy.
-     */
+    /** The project ID for the project grant policy. */
     val projectId: String,
     /**
-     * The environments for the project grant policy. Each entry is a system environment (production, preview,
-     * development) or a custom environment ID (env_...).
+     * The environments for the project grant policy. Each entry is a system environment
+     * (production, preview, development) or a custom environment ID (env_...).
      */
     val environments: List<String>,
-    /**
-     * The claims that KMS should include in signed JWTs for this policy.
-     */
-    val tokenClaims: Map<String, Any>? = null
+    /** The claims that KMS should include in signed JWTs for this policy. */
+    val tokenClaims: Map<String, Any>? = null,
 ) : SdkResource(), CreateKmsIssuerRequestPolicy
 
 enum class CreateKmsIssuerRequestPolicyProjectGrantKindEnum(@JsonValue val value: String) {
@@ -106,22 +112,20 @@ enum class CreateKmsIssuerRequestPolicyProjectGrantKindEnum(@JsonValue val value
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class CreateKmsIssuerRequestPolicyConnexGrant(
     val kind: CreateKmsIssuerRequestPolicyConnexGrantKindEnum,
-    /**
-     * The Connex client ID for the Connex grant policy.
-     */
+    /** The Connex client ID for the Connex grant policy. */
     val clientId: String,
-    /**
-     * The claims that KMS should include in signed JWTs for this policy.
-     */
-    val tokenClaims: Map<String, Any>? = null
+    /** The claims that KMS should include in signed JWTs for this policy. */
+    val tokenClaims: Map<String, Any>? = null,
 ) : SdkResource(), CreateKmsIssuerRequestPolicy
 
 enum class CreateKmsIssuerRequestPolicyConnexGrantKindEnum(@JsonValue val value: String) {
@@ -132,33 +136,42 @@ enum class CreateKmsIssuerRequestPolicyConnexGrantKindEnum(@JsonValue val value:
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 @JsonTypeInfo(use = JsonTypeInfo.Id.NAME, property = "kind", visible = true)
 @JsonSubTypes(
-    JsonSubTypes.Type(value = CreateKmsIssuerRequestPolicyProjectGrant::class, name = "project-grant"),
-    JsonSubTypes.Type(value = CreateKmsIssuerRequestPolicyConnexGrant::class, name = "connex-grant")
+    JsonSubTypes.Type(
+        value = CreateKmsIssuerRequestPolicyProjectGrant::class,
+        name = "project-grant",
+    ),
+    JsonSubTypes.Type(
+        value = CreateKmsIssuerRequestPolicyConnexGrant::class,
+        name = "connex-grant",
+    ),
 )
 sealed interface CreateKmsIssuerRequestPolicy
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class CreateKmsIssuerResponsePoliciesItemProjectGrant(
     val createdAt: String,
     /**
-     * Environments whose OIDC tokens this grant authorizes. Each entry is either a system environment slug
-     * (`production`, `preview`, `development`) or a custom environment ID (prefixed `env_`). Custom environments are
-     * matched against the token's `custom_environment_id` claim (the stable ID); system environments against its
-     * `environment` claim.
+     * Environments whose OIDC tokens this grant authorizes. Each entry is either a system
+     * environment slug (`production`, `preview`, `development`) or a custom environment ID
+     * (prefixed `env_`). Custom environments are matched against the token's
+     * `custom_environment_id` claim (the stable ID); system environments against its `environment`
+     * claim.
      */
     val environments: List<String>,
     val kind: CreateKmsIssuerResponsePoliciesItemProjectGrantKindEnum,
     val projectId: String,
     val teamId: String,
     val updatedAt: String,
-    val tokenClaims: Map<String, Any>? = null
+    val tokenClaims: Map<String, Any>? = null,
 ) : SdkResource(), CreateKmsIssuerResponsePoliciesItem
 
 enum class CreateKmsIssuerResponsePoliciesItemProjectGrantKindEnum(@JsonValue val value: String) {
@@ -169,18 +182,20 @@ enum class CreateKmsIssuerResponsePoliciesItemProjectGrantKindEnum(@JsonValue va
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class CreateKmsIssuerResponsePoliciesItemConnexGrant(
     val clientId: String,
     val createdAt: String,
     val kind: CreateKmsIssuerResponsePoliciesItemConnexGrantKindEnum,
     val updatedAt: String,
-    val tokenClaims: Map<String, Any>? = null
+    val tokenClaims: Map<String, Any>? = null,
 ) : SdkResource(), CreateKmsIssuerResponsePoliciesItem
 
 enum class CreateKmsIssuerResponsePoliciesItemConnexGrantKindEnum(@JsonValue val value: String) {
@@ -191,21 +206,29 @@ enum class CreateKmsIssuerResponsePoliciesItemConnexGrantKindEnum(@JsonValue val
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 @JsonTypeInfo(use = JsonTypeInfo.Id.NAME, property = "kind", visible = true)
 @JsonSubTypes(
-    JsonSubTypes.Type(value = CreateKmsIssuerResponsePoliciesItemProjectGrant::class, name = "project-grant"),
-    JsonSubTypes.Type(value = CreateKmsIssuerResponsePoliciesItemConnexGrant::class, name = "connex-grant")
+    JsonSubTypes.Type(
+        value = CreateKmsIssuerResponsePoliciesItemProjectGrant::class,
+        name = "project-grant",
+    ),
+    JsonSubTypes.Type(
+        value = CreateKmsIssuerResponsePoliciesItemConnexGrant::class,
+        name = "connex-grant",
+    ),
 )
 sealed interface CreateKmsIssuerResponsePoliciesItem
 
 /**
- * Deprecated. The ISO date string or timestamp when the previous signing key should stop being used. Converted to a
- * relative grace and applied at activation, not creation. Prefer revokePreviousAfterHours.
+ * Deprecated. The ISO date string or timestamp when the previous signing key should stop being
+ * used. Converted to a relative grace and applied at activation, not creation. Prefer
+ * revokePreviousAfterHours.
  */
 @JsonDeserialize(using = CreateKmsSigningKeyBodyRevokePreviousAt.Deserializer::class)
 sealed interface CreateKmsSigningKeyBodyRevokePreviousAt {
@@ -218,43 +241,54 @@ sealed interface CreateKmsSigningKeyBodyRevokePreviousAt {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                node.isNumber -> DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    CreateKmsSigningKeyBodyRevokePreviousAt::class.java,
-                    "no CreateKmsSigningKeyBodyRevokePreviousAt branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                node.isNumber ->
+                    DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        CreateKmsSigningKeyBodyRevokePreviousAt::class.java,
+                        "no CreateKmsSigningKeyBodyRevokePreviousAt branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class StringValue(@get:JsonValue val value: String) : CreateKmsSigningKeyBodyRevokePreviousAt
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class StringValue(@get:JsonValue val value: String) :
+        CreateKmsSigningKeyBodyRevokePreviousAt
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class DoubleValue(@get:JsonValue val value: Double) : CreateKmsSigningKeyBodyRevokePreviousAt
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class DoubleValue(@get:JsonValue val value: Double) :
+        CreateKmsSigningKeyBodyRevokePreviousAt
 
     companion object {
         fun of(value: String): CreateKmsSigningKeyBodyRevokePreviousAt = StringValue(value)
+
         fun of(value: Double): CreateKmsSigningKeyBodyRevokePreviousAt = DoubleValue(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class GetKmsIssuerResponsePoliciesItemProjectGrant(
     val createdAt: String,
     /**
-     * Environments whose OIDC tokens this grant authorizes. Each entry is either a system environment slug
-     * (`production`, `preview`, `development`) or a custom environment ID (prefixed `env_`). Custom environments are
-     * matched against the token's `custom_environment_id` claim (the stable ID); system environments against its
-     * `environment` claim.
+     * Environments whose OIDC tokens this grant authorizes. Each entry is either a system
+     * environment slug (`production`, `preview`, `development`) or a custom environment ID
+     * (prefixed `env_`). Custom environments are matched against the token's
+     * `custom_environment_id` claim (the stable ID); system environments against its `environment`
+     * claim.
      */
     val environments: List<String>,
     val kind: GetKmsIssuerResponsePoliciesItemProjectGrantKindEnum,
     val projectId: String,
     val teamId: String,
     val updatedAt: String,
-    val tokenClaims: Map<String, Any>? = null
+    val tokenClaims: Map<String, Any>? = null,
 ) : SdkResource(), GetKmsIssuerResponsePoliciesItem
 
 enum class GetKmsIssuerResponsePoliciesItemProjectGrantKindEnum(@JsonValue val value: String) {
@@ -265,18 +299,20 @@ enum class GetKmsIssuerResponsePoliciesItemProjectGrantKindEnum(@JsonValue val v
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class GetKmsIssuerResponsePoliciesItemConnexGrant(
     val clientId: String,
     val createdAt: String,
     val kind: GetKmsIssuerResponsePoliciesItemConnexGrantKindEnum,
     val updatedAt: String,
-    val tokenClaims: Map<String, Any>? = null
+    val tokenClaims: Map<String, Any>? = null,
 ) : SdkResource(), GetKmsIssuerResponsePoliciesItem
 
 enum class GetKmsIssuerResponsePoliciesItemConnexGrantKindEnum(@JsonValue val value: String) {
@@ -287,36 +323,47 @@ enum class GetKmsIssuerResponsePoliciesItemConnexGrantKindEnum(@JsonValue val va
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 @JsonTypeInfo(use = JsonTypeInfo.Id.NAME, property = "kind", visible = true)
 @JsonSubTypes(
-    JsonSubTypes.Type(value = GetKmsIssuerResponsePoliciesItemProjectGrant::class, name = "project-grant"),
-    JsonSubTypes.Type(value = GetKmsIssuerResponsePoliciesItemConnexGrant::class, name = "connex-grant")
+    JsonSubTypes.Type(
+        value = GetKmsIssuerResponsePoliciesItemProjectGrant::class,
+        name = "project-grant",
+    ),
+    JsonSubTypes.Type(
+        value = GetKmsIssuerResponsePoliciesItemConnexGrant::class,
+        name = "connex-grant",
+    ),
 )
 sealed interface GetKmsIssuerResponsePoliciesItem
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ListKmsIssuersResponseIssuersItemPoliciesItemProjectGrant(
     val createdAt: String,
     /**
-     * Environments whose OIDC tokens this grant authorizes. Each entry is either a system environment slug
-     * (`production`, `preview`, `development`) or a custom environment ID (prefixed `env_`). Custom environments are
-     * matched against the token's `custom_environment_id` claim (the stable ID); system environments against its
-     * `environment` claim.
+     * Environments whose OIDC tokens this grant authorizes. Each entry is either a system
+     * environment slug (`production`, `preview`, `development`) or a custom environment ID
+     * (prefixed `env_`). Custom environments are matched against the token's
+     * `custom_environment_id` claim (the stable ID); system environments against its `environment`
+     * claim.
      */
     val environments: List<String>,
     val kind: ListKmsIssuersResponseIssuersItemPoliciesItemProjectGrantKindEnum,
     val projectId: String,
     val teamId: String,
     val updatedAt: String,
-    val tokenClaims: Map<String, Any>? = null
+    val tokenClaims: Map<String, Any>? = null,
 ) : SdkResource(), ListKmsIssuersResponseIssuersItemPoliciesItem
 
-enum class ListKmsIssuersResponseIssuersItemPoliciesItemProjectGrantKindEnum(@JsonValue val value: String) {
+enum class ListKmsIssuersResponseIssuersItemPoliciesItemProjectGrantKindEnum(
+    @JsonValue val value: String
+) {
     PROJECT_GRANT("project-grant");
 
     override fun toString() = value
@@ -324,21 +371,25 @@ enum class ListKmsIssuersResponseIssuersItemPoliciesItemProjectGrantKindEnum(@Js
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ListKmsIssuersResponseIssuersItemPoliciesItemConnexGrant(
     val clientId: String,
     val createdAt: String,
     val kind: ListKmsIssuersResponseIssuersItemPoliciesItemConnexGrantKindEnum,
     val updatedAt: String,
-    val tokenClaims: Map<String, Any>? = null
+    val tokenClaims: Map<String, Any>? = null,
 ) : SdkResource(), ListKmsIssuersResponseIssuersItemPoliciesItem
 
-enum class ListKmsIssuersResponseIssuersItemPoliciesItemConnexGrantKindEnum(@JsonValue val value: String) {
+enum class ListKmsIssuersResponseIssuersItemPoliciesItemConnexGrantKindEnum(
+    @JsonValue val value: String
+) {
     CONNEX_GRANT("connex-grant");
 
     override fun toString() = value
@@ -346,36 +397,47 @@ enum class ListKmsIssuersResponseIssuersItemPoliciesItemConnexGrantKindEnum(@Jso
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 @JsonTypeInfo(use = JsonTypeInfo.Id.NAME, property = "kind", visible = true)
 @JsonSubTypes(
-    JsonSubTypes.Type(value = ListKmsIssuersResponseIssuersItemPoliciesItemProjectGrant::class, name = "project-grant"),
-    JsonSubTypes.Type(value = ListKmsIssuersResponseIssuersItemPoliciesItemConnexGrant::class, name = "connex-grant")
+    JsonSubTypes.Type(
+        value = ListKmsIssuersResponseIssuersItemPoliciesItemProjectGrant::class,
+        name = "project-grant",
+    ),
+    JsonSubTypes.Type(
+        value = ListKmsIssuersResponseIssuersItemPoliciesItemConnexGrant::class,
+        name = "connex-grant",
+    ),
 )
 sealed interface ListKmsIssuersResponseIssuersItemPoliciesItem
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class RevokeKmsSigningKeyResponsePoliciesItemProjectGrant(
     val createdAt: String,
     /**
-     * Environments whose OIDC tokens this grant authorizes. Each entry is either a system environment slug
-     * (`production`, `preview`, `development`) or a custom environment ID (prefixed `env_`). Custom environments are
-     * matched against the token's `custom_environment_id` claim (the stable ID); system environments against its
-     * `environment` claim.
+     * Environments whose OIDC tokens this grant authorizes. Each entry is either a system
+     * environment slug (`production`, `preview`, `development`) or a custom environment ID
+     * (prefixed `env_`). Custom environments are matched against the token's
+     * `custom_environment_id` claim (the stable ID); system environments against its `environment`
+     * claim.
      */
     val environments: List<String>,
     val kind: RevokeKmsSigningKeyResponsePoliciesItemProjectGrantKindEnum,
     val projectId: String,
     val teamId: String,
     val updatedAt: String,
-    val tokenClaims: Map<String, Any>? = null
+    val tokenClaims: Map<String, Any>? = null,
 ) : SdkResource(), RevokeKmsSigningKeyResponsePoliciesItem
 
-enum class RevokeKmsSigningKeyResponsePoliciesItemProjectGrantKindEnum(@JsonValue val value: String) {
+enum class RevokeKmsSigningKeyResponsePoliciesItemProjectGrantKindEnum(
+    @JsonValue val value: String
+) {
     PROJECT_GRANT("project-grant");
 
     override fun toString() = value
@@ -383,21 +445,25 @@ enum class RevokeKmsSigningKeyResponsePoliciesItemProjectGrantKindEnum(@JsonValu
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class RevokeKmsSigningKeyResponsePoliciesItemConnexGrant(
     val clientId: String,
     val createdAt: String,
     val kind: RevokeKmsSigningKeyResponsePoliciesItemConnexGrantKindEnum,
     val updatedAt: String,
-    val tokenClaims: Map<String, Any>? = null
+    val tokenClaims: Map<String, Any>? = null,
 ) : SdkResource(), RevokeKmsSigningKeyResponsePoliciesItem
 
-enum class RevokeKmsSigningKeyResponsePoliciesItemConnexGrantKindEnum(@JsonValue val value: String) {
+enum class RevokeKmsSigningKeyResponsePoliciesItemConnexGrantKindEnum(
+    @JsonValue val value: String
+) {
     CONNEX_GRANT("connex-grant");
 
     override fun toString() = value
@@ -405,33 +471,42 @@ enum class RevokeKmsSigningKeyResponsePoliciesItemConnexGrantKindEnum(@JsonValue
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 @JsonTypeInfo(use = JsonTypeInfo.Id.NAME, property = "kind", visible = true)
 @JsonSubTypes(
-    JsonSubTypes.Type(value = RevokeKmsSigningKeyResponsePoliciesItemProjectGrant::class, name = "project-grant"),
-    JsonSubTypes.Type(value = RevokeKmsSigningKeyResponsePoliciesItemConnexGrant::class, name = "connex-grant")
+    JsonSubTypes.Type(
+        value = RevokeKmsSigningKeyResponsePoliciesItemProjectGrant::class,
+        name = "project-grant",
+    ),
+    JsonSubTypes.Type(
+        value = RevokeKmsSigningKeyResponsePoliciesItemConnexGrant::class,
+        name = "connex-grant",
+    ),
 )
 sealed interface RevokeKmsSigningKeyResponsePoliciesItem
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class UpdateKmsIssuerPolicyResponseProjectGrant(
     val createdAt: String,
     /**
-     * Environments whose OIDC tokens this grant authorizes. Each entry is either a system environment slug
-     * (`production`, `preview`, `development`) or a custom environment ID (prefixed `env_`). Custom environments are
-     * matched against the token's `custom_environment_id` claim (the stable ID); system environments against its
-     * `environment` claim.
+     * Environments whose OIDC tokens this grant authorizes. Each entry is either a system
+     * environment slug (`production`, `preview`, `development`) or a custom environment ID
+     * (prefixed `env_`). Custom environments are matched against the token's
+     * `custom_environment_id` claim (the stable ID); system environments against its `environment`
+     * claim.
      */
     val environments: List<String>,
     val kind: UpdateKmsIssuerPolicyResponseProjectGrantKindEnum,
     val projectId: String,
     val teamId: String,
     val updatedAt: String,
-    val tokenClaims: Map<String, Any>? = null
+    val tokenClaims: Map<String, Any>? = null,
 ) : SdkResource(), UpdateKmsIssuerPolicyResponse
 
 enum class UpdateKmsIssuerPolicyResponseProjectGrantKindEnum(@JsonValue val value: String) {
@@ -442,18 +517,20 @@ enum class UpdateKmsIssuerPolicyResponseProjectGrantKindEnum(@JsonValue val valu
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class UpdateKmsIssuerPolicyResponseConnexGrant(
     val clientId: String,
     val createdAt: String,
     val kind: UpdateKmsIssuerPolicyResponseConnexGrantKindEnum,
     val updatedAt: String,
-    val tokenClaims: Map<String, Any>? = null
+    val tokenClaims: Map<String, Any>? = null,
 ) : SdkResource(), UpdateKmsIssuerPolicyResponse
 
 enum class UpdateKmsIssuerPolicyResponseConnexGrantKindEnum(@JsonValue val value: String) {
@@ -464,33 +541,42 @@ enum class UpdateKmsIssuerPolicyResponseConnexGrantKindEnum(@JsonValue val value
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 @JsonTypeInfo(use = JsonTypeInfo.Id.NAME, property = "kind", visible = true)
 @JsonSubTypes(
-    JsonSubTypes.Type(value = UpdateKmsIssuerPolicyResponseProjectGrant::class, name = "project-grant"),
-    JsonSubTypes.Type(value = UpdateKmsIssuerPolicyResponseConnexGrant::class, name = "connex-grant")
+    JsonSubTypes.Type(
+        value = UpdateKmsIssuerPolicyResponseProjectGrant::class,
+        name = "project-grant",
+    ),
+    JsonSubTypes.Type(
+        value = UpdateKmsIssuerPolicyResponseConnexGrant::class,
+        name = "connex-grant",
+    ),
 )
 sealed interface UpdateKmsIssuerPolicyResponse
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class UpdateKmsIssuerResponsePoliciesItemProjectGrant(
     val createdAt: String,
     /**
-     * Environments whose OIDC tokens this grant authorizes. Each entry is either a system environment slug
-     * (`production`, `preview`, `development`) or a custom environment ID (prefixed `env_`). Custom environments are
-     * matched against the token's `custom_environment_id` claim (the stable ID); system environments against its
-     * `environment` claim.
+     * Environments whose OIDC tokens this grant authorizes. Each entry is either a system
+     * environment slug (`production`, `preview`, `development`) or a custom environment ID
+     * (prefixed `env_`). Custom environments are matched against the token's
+     * `custom_environment_id` claim (the stable ID); system environments against its `environment`
+     * claim.
      */
     val environments: List<String>,
     val kind: UpdateKmsIssuerResponsePoliciesItemProjectGrantKindEnum,
     val projectId: String,
     val teamId: String,
     val updatedAt: String,
-    val tokenClaims: Map<String, Any>? = null
+    val tokenClaims: Map<String, Any>? = null,
 ) : SdkResource(), UpdateKmsIssuerResponsePoliciesItem
 
 enum class UpdateKmsIssuerResponsePoliciesItemProjectGrantKindEnum(@JsonValue val value: String) {
@@ -501,18 +587,20 @@ enum class UpdateKmsIssuerResponsePoliciesItemProjectGrantKindEnum(@JsonValue va
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class UpdateKmsIssuerResponsePoliciesItemConnexGrant(
     val clientId: String,
     val createdAt: String,
     val kind: UpdateKmsIssuerResponsePoliciesItemConnexGrantKindEnum,
     val updatedAt: String,
-    val tokenClaims: Map<String, Any>? = null
+    val tokenClaims: Map<String, Any>? = null,
 ) : SdkResource(), UpdateKmsIssuerResponsePoliciesItem
 
 enum class UpdateKmsIssuerResponsePoliciesItemConnexGrantKindEnum(@JsonValue val value: String) {
@@ -523,14 +611,21 @@ enum class UpdateKmsIssuerResponsePoliciesItemConnexGrantKindEnum(@JsonValue val
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 @JsonTypeInfo(use = JsonTypeInfo.Id.NAME, property = "kind", visible = true)
 @JsonSubTypes(
-    JsonSubTypes.Type(value = UpdateKmsIssuerResponsePoliciesItemProjectGrant::class, name = "project-grant"),
-    JsonSubTypes.Type(value = UpdateKmsIssuerResponsePoliciesItemConnexGrant::class, name = "connex-grant")
+    JsonSubTypes.Type(
+        value = UpdateKmsIssuerResponsePoliciesItemProjectGrant::class,
+        name = "project-grant",
+    ),
+    JsonSubTypes.Type(
+        value = UpdateKmsIssuerResponsePoliciesItemConnexGrant::class,
+        name = "connex-grant",
+    ),
 )
 sealed interface UpdateKmsIssuerResponsePoliciesItem

@@ -17,13 +17,16 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import com.fasterxml.jackson.databind.exc.MismatchedInputException
 import dev.octri.showcase.vercel.SdkResource
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class CreateProjectResponseEnvItemContentHintBlobStoreId(
     val storeId: String,
-    val type: CreateProjectResponseEnvItemContentHintBlobStoreIdTypeEnum
+    val type: CreateProjectResponseEnvItemContentHintBlobStoreIdTypeEnum,
 ) : SdkResource(), CreateProjectResponseEnvItemContentHint
 
-enum class CreateProjectResponseEnvItemContentHintBlobStoreIdTypeEnum(@JsonValue val value: String) {
+enum class CreateProjectResponseEnvItemContentHintBlobStoreIdTypeEnum(
+    @JsonValue val value: String
+) {
     BLOB_STORE_ID("blob-store-id");
 
     override fun toString() = value
@@ -31,18 +34,22 @@ enum class CreateProjectResponseEnvItemContentHintBlobStoreIdTypeEnum(@JsonValue
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class CreateProjectResponseEnvItemContentHintBlobWebhookPublicKey(
     val storeId: String,
-    val type: CreateProjectResponseEnvItemContentHintBlobWebhookPublicKeyTypeEnum
+    val type: CreateProjectResponseEnvItemContentHintBlobWebhookPublicKeyTypeEnum,
 ) : SdkResource(), CreateProjectResponseEnvItemContentHint
 
-enum class CreateProjectResponseEnvItemContentHintBlobWebhookPublicKeyTypeEnum(@JsonValue val value: String) {
+enum class CreateProjectResponseEnvItemContentHintBlobWebhookPublicKeyTypeEnum(
+    @JsonValue val value: String
+) {
     BLOB_WEBHOOK_PUBLIC_KEY("blob-webhook-public-key");
 
     override fun toString() = value
@@ -50,18 +57,22 @@ enum class CreateProjectResponseEnvItemContentHintBlobWebhookPublicKeyTypeEnum(@
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class CreateProjectResponseEnvItemContentHintPostgresUrl(
     val storeId: String,
-    val type: CreateProjectResponseEnvItemContentHintPostgresUrlTypeEnum
+    val type: CreateProjectResponseEnvItemContentHintPostgresUrlTypeEnum,
 ) : SdkResource(), CreateProjectResponseEnvItemContentHint
 
-enum class CreateProjectResponseEnvItemContentHintPostgresUrlTypeEnum(@JsonValue val value: String) {
+enum class CreateProjectResponseEnvItemContentHintPostgresUrlTypeEnum(
+    @JsonValue val value: String
+) {
     POSTGRES_URL("postgres-url");
 
     override fun toString() = value
@@ -69,18 +80,22 @@ enum class CreateProjectResponseEnvItemContentHintPostgresUrlTypeEnum(@JsonValue
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class CreateProjectResponseEnvItemContentHintPostgresUrlNonPooling(
     val storeId: String,
-    val type: CreateProjectResponseEnvItemContentHintPostgresUrlNonPoolingTypeEnum
+    val type: CreateProjectResponseEnvItemContentHintPostgresUrlNonPoolingTypeEnum,
 ) : SdkResource(), CreateProjectResponseEnvItemContentHint
 
-enum class CreateProjectResponseEnvItemContentHintPostgresUrlNonPoolingTypeEnum(@JsonValue val value: String) {
+enum class CreateProjectResponseEnvItemContentHintPostgresUrlNonPoolingTypeEnum(
+    @JsonValue val value: String
+) {
     POSTGRES_URL_NON_POOLING("postgres-url-non-pooling");
 
     override fun toString() = value
@@ -88,18 +103,22 @@ enum class CreateProjectResponseEnvItemContentHintPostgresUrlNonPoolingTypeEnum(
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class CreateProjectResponseEnvItemContentHintPostgresPrismaUrl(
     val storeId: String,
-    val type: CreateProjectResponseEnvItemContentHintPostgresPrismaUrlTypeEnum
+    val type: CreateProjectResponseEnvItemContentHintPostgresPrismaUrlTypeEnum,
 ) : SdkResource(), CreateProjectResponseEnvItemContentHint
 
-enum class CreateProjectResponseEnvItemContentHintPostgresPrismaUrlTypeEnum(@JsonValue val value: String) {
+enum class CreateProjectResponseEnvItemContentHintPostgresPrismaUrlTypeEnum(
+    @JsonValue val value: String
+) {
     POSTGRES_PRISMA_URL("postgres-prisma-url");
 
     override fun toString() = value
@@ -107,18 +126,22 @@ enum class CreateProjectResponseEnvItemContentHintPostgresPrismaUrlTypeEnum(@Jso
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class CreateProjectResponseEnvItemContentHintPostgresUser(
     val storeId: String,
-    val type: CreateProjectResponseEnvItemContentHintPostgresUserTypeEnum
+    val type: CreateProjectResponseEnvItemContentHintPostgresUserTypeEnum,
 ) : SdkResource(), CreateProjectResponseEnvItemContentHint
 
-enum class CreateProjectResponseEnvItemContentHintPostgresUserTypeEnum(@JsonValue val value: String) {
+enum class CreateProjectResponseEnvItemContentHintPostgresUserTypeEnum(
+    @JsonValue val value: String
+) {
     POSTGRES_USER("postgres-user");
 
     override fun toString() = value
@@ -126,18 +149,22 @@ enum class CreateProjectResponseEnvItemContentHintPostgresUserTypeEnum(@JsonValu
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class CreateProjectResponseEnvItemContentHintPostgresHost(
     val storeId: String,
-    val type: CreateProjectResponseEnvItemContentHintPostgresHostTypeEnum
+    val type: CreateProjectResponseEnvItemContentHintPostgresHostTypeEnum,
 ) : SdkResource(), CreateProjectResponseEnvItemContentHint
 
-enum class CreateProjectResponseEnvItemContentHintPostgresHostTypeEnum(@JsonValue val value: String) {
+enum class CreateProjectResponseEnvItemContentHintPostgresHostTypeEnum(
+    @JsonValue val value: String
+) {
     POSTGRES_HOST("postgres-host");
 
     override fun toString() = value
@@ -145,18 +172,22 @@ enum class CreateProjectResponseEnvItemContentHintPostgresHostTypeEnum(@JsonValu
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class CreateProjectResponseEnvItemContentHintPostgresPassword(
     val storeId: String,
-    val type: CreateProjectResponseEnvItemContentHintPostgresPasswordTypeEnum
+    val type: CreateProjectResponseEnvItemContentHintPostgresPasswordTypeEnum,
 ) : SdkResource(), CreateProjectResponseEnvItemContentHint
 
-enum class CreateProjectResponseEnvItemContentHintPostgresPasswordTypeEnum(@JsonValue val value: String) {
+enum class CreateProjectResponseEnvItemContentHintPostgresPasswordTypeEnum(
+    @JsonValue val value: String
+) {
     POSTGRES_PASSWORD("postgres-password");
 
     override fun toString() = value
@@ -164,18 +195,22 @@ enum class CreateProjectResponseEnvItemContentHintPostgresPasswordTypeEnum(@Json
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class CreateProjectResponseEnvItemContentHintPostgresDatabase(
     val storeId: String,
-    val type: CreateProjectResponseEnvItemContentHintPostgresDatabaseTypeEnum
+    val type: CreateProjectResponseEnvItemContentHintPostgresDatabaseTypeEnum,
 ) : SdkResource(), CreateProjectResponseEnvItemContentHint
 
-enum class CreateProjectResponseEnvItemContentHintPostgresDatabaseTypeEnum(@JsonValue val value: String) {
+enum class CreateProjectResponseEnvItemContentHintPostgresDatabaseTypeEnum(
+    @JsonValue val value: String
+) {
     POSTGRES_DATABASE("postgres-database");
 
     override fun toString() = value
@@ -183,18 +218,22 @@ enum class CreateProjectResponseEnvItemContentHintPostgresDatabaseTypeEnum(@Json
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class CreateProjectResponseEnvItemContentHintPostgresUrlNoSsl(
     val storeId: String,
-    val type: CreateProjectResponseEnvItemContentHintPostgresUrlNoSslTypeEnum
+    val type: CreateProjectResponseEnvItemContentHintPostgresUrlNoSslTypeEnum,
 ) : SdkResource(), CreateProjectResponseEnvItemContentHint
 
-enum class CreateProjectResponseEnvItemContentHintPostgresUrlNoSslTypeEnum(@JsonValue val value: String) {
+enum class CreateProjectResponseEnvItemContentHintPostgresUrlNoSslTypeEnum(
+    @JsonValue val value: String
+) {
     POSTGRES_URL_NO_SSL("postgres-url-no-ssl");
 
     override fun toString() = value
@@ -202,21 +241,25 @@ enum class CreateProjectResponseEnvItemContentHintPostgresUrlNoSslTypeEnum(@Json
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class CreateProjectResponseEnvItemContentHintIntegrationStoreSecret(
     val integrationConfigurationId: String,
     val integrationId: String,
     val integrationProductId: String,
     val storeId: String,
-    val type: CreateProjectResponseEnvItemContentHintIntegrationStoreSecretTypeEnum
+    val type: CreateProjectResponseEnvItemContentHintIntegrationStoreSecretTypeEnum,
 ) : SdkResource(), CreateProjectResponseEnvItemContentHint
 
-enum class CreateProjectResponseEnvItemContentHintIntegrationStoreSecretTypeEnum(@JsonValue val value: String) {
+enum class CreateProjectResponseEnvItemContentHintIntegrationStoreSecretTypeEnum(
+    @JsonValue val value: String
+) {
     INTEGRATION_STORE_SECRET("integration-store-secret");
 
     override fun toString() = value
@@ -224,18 +267,22 @@ enum class CreateProjectResponseEnvItemContentHintIntegrationStoreSecretTypeEnum
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class CreateProjectResponseEnvItemContentHintFlagsConnectionString(
     val projectId: String,
-    val type: CreateProjectResponseEnvItemContentHintFlagsConnectionStringTypeEnum
+    val type: CreateProjectResponseEnvItemContentHintFlagsConnectionStringTypeEnum,
 ) : SdkResource(), CreateProjectResponseEnvItemContentHint
 
-enum class CreateProjectResponseEnvItemContentHintFlagsConnectionStringTypeEnum(@JsonValue val value: String) {
+enum class CreateProjectResponseEnvItemContentHintFlagsConnectionStringTypeEnum(
+    @JsonValue val value: String
+) {
     FLAGS_CONNECTION_STRING("flags-connection-string");
 
     override fun toString() = value
@@ -243,66 +290,82 @@ enum class CreateProjectResponseEnvItemContentHintFlagsConnectionStringTypeEnum(
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 @JsonTypeInfo(use = JsonTypeInfo.Id.NAME, property = "type", visible = true)
 @JsonSubTypes(
-    JsonSubTypes.Type(value = CreateProjectResponseEnvItemContentHintRedisUrl::class, name = "redis-url"),
+    JsonSubTypes.Type(
+        value = CreateProjectResponseEnvItemContentHintRedisUrl::class,
+        name = "redis-url",
+    ),
     JsonSubTypes.Type(
         value = CreateProjectResponseEnvItemContentHintRedisRestApiUrl::class,
-        name = "redis-rest-api-url"
+        name = "redis-rest-api-url",
     ),
     JsonSubTypes.Type(
         value = CreateProjectResponseEnvItemContentHintRedisRestApiToken::class,
-        name = "redis-rest-api-token"
+        name = "redis-rest-api-token",
     ),
     JsonSubTypes.Type(
         value = CreateProjectResponseEnvItemContentHintRedisRestApiReadOnlyToken::class,
-        name = "redis-rest-api-read-only-token"
+        name = "redis-rest-api-read-only-token",
     ),
     JsonSubTypes.Type(
         value = CreateProjectResponseEnvItemContentHintBlobReadWriteToken::class,
-        name = "blob-read-write-token"
+        name = "blob-read-write-token",
     ),
-    JsonSubTypes.Type(value = CreateProjectResponseEnvItemContentHintBlobStoreId::class, name = "blob-store-id"),
+    JsonSubTypes.Type(
+        value = CreateProjectResponseEnvItemContentHintBlobStoreId::class,
+        name = "blob-store-id",
+    ),
     JsonSubTypes.Type(
         value = CreateProjectResponseEnvItemContentHintBlobWebhookPublicKey::class,
-        name = "blob-webhook-public-key"
+        name = "blob-webhook-public-key",
     ),
-    JsonSubTypes.Type(value = CreateProjectResponseEnvItemContentHintPostgresUrl::class, name = "postgres-url"),
+    JsonSubTypes.Type(
+        value = CreateProjectResponseEnvItemContentHintPostgresUrl::class,
+        name = "postgres-url",
+    ),
     JsonSubTypes.Type(
         value = CreateProjectResponseEnvItemContentHintPostgresUrlNonPooling::class,
-        name = "postgres-url-non-pooling"
+        name = "postgres-url-non-pooling",
     ),
     JsonSubTypes.Type(
         value = CreateProjectResponseEnvItemContentHintPostgresPrismaUrl::class,
-        name = "postgres-prisma-url"
+        name = "postgres-prisma-url",
     ),
-    JsonSubTypes.Type(value = CreateProjectResponseEnvItemContentHintPostgresUser::class, name = "postgres-user"),
-    JsonSubTypes.Type(value = CreateProjectResponseEnvItemContentHintPostgresHost::class, name = "postgres-host"),
+    JsonSubTypes.Type(
+        value = CreateProjectResponseEnvItemContentHintPostgresUser::class,
+        name = "postgres-user",
+    ),
+    JsonSubTypes.Type(
+        value = CreateProjectResponseEnvItemContentHintPostgresHost::class,
+        name = "postgres-host",
+    ),
     JsonSubTypes.Type(
         value = CreateProjectResponseEnvItemContentHintPostgresPassword::class,
-        name = "postgres-password"
+        name = "postgres-password",
     ),
     JsonSubTypes.Type(
         value = CreateProjectResponseEnvItemContentHintPostgresDatabase::class,
-        name = "postgres-database"
+        name = "postgres-database",
     ),
     JsonSubTypes.Type(
         value = CreateProjectResponseEnvItemContentHintPostgresUrlNoSsl::class,
-        name = "postgres-url-no-ssl"
+        name = "postgres-url-no-ssl",
     ),
     JsonSubTypes.Type(
         value = CreateProjectResponseEnvItemContentHintIntegrationStoreSecret::class,
-        name = "integration-store-secret"
+        name = "integration-store-secret",
     ),
     JsonSubTypes.Type(
         value = CreateProjectResponseEnvItemContentHintFlagsConnectionString::class,
-        name = "flags-connection-string"
-    )
+        name = "flags-connection-string",
+    ),
 )
 sealed interface CreateProjectResponseEnvItemContentHint
 
@@ -317,130 +380,148 @@ sealed interface CreateProjectResponseEnvItemTarget {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isArray -> ListValue(mapper.convertValue(node, object : TypeReference<List<String>>() {}))
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    CreateProjectResponseEnvItemTarget::class.java,
-                    "no CreateProjectResponseEnvItemTarget branch accepts this payload")
+                node.isArray ->
+                    ListValue(mapper.convertValue(node, object : TypeReference<List<String>>() {}))
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        CreateProjectResponseEnvItemTarget::class.java,
+                        "no CreateProjectResponseEnvItemTarget branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class ListValue(@get:JsonValue val value: List<String>) : CreateProjectResponseEnvItemTarget
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class ListValue(@get:JsonValue val value: List<String>) :
+        CreateProjectResponseEnvItemTarget
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class StringValue(@get:JsonValue val value: String) : CreateProjectResponseEnvItemTarget
 
     companion object {
         fun of(value: List<String>): CreateProjectResponseEnvItemTarget = ListValue(value)
+
         fun of(value: String): CreateProjectResponseEnvItemTarget = StringValue(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class CreateProjectResponseExpirationWithExpiresAt(
-    /**
-     * Unix ms timestamp when the project is scheduled to expire.
-     */
+    /** Unix ms timestamp when the project is scheduled to expire. */
     val expiresAt: Double
 ) : SdkResource(), CreateProjectResponseExpiration
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class CreateProjectResponseExpirationWithLockedAt(
-    /**
-     * Unix ms timestamp when the project was locked.
-     */
+    /** Unix ms timestamp when the project was locked. */
     val lockedAt: Double,
-    /**
-     * userId of the actor that triggered the lock (system or admin).
-     */
-    val lockedBy: String
+    /** userId of the actor that triggered the lock (system or admin). */
+    val lockedBy: String,
 ) : SdkResource(), CreateProjectResponseExpiration
 
 @JsonTypeInfo(use = JsonTypeInfo.Id.DEDUCTION)
 @JsonSubTypes(
     JsonSubTypes.Type(value = CreateProjectResponseExpirationWithExpiresAt::class),
-    JsonSubTypes.Type(value = CreateProjectResponseExpirationWithLockedAt::class)
+    JsonSubTypes.Type(value = CreateProjectResponseExpirationWithLockedAt::class),
 )
 sealed interface CreateProjectResponseExpiration
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class CreateProjectResponseInternalRoutesItemWithStatus(
     val src: String,
     val status: Double,
-    val expiry: Double? = null
+    val expiry: Double? = null,
 ) : SdkResource(), CreateProjectResponseInternalRoutesItem
 
 data class CreateProjectResponseInternalRoutesItemWithHasMitigate(
     val action: CreateProjectResponseInternalRoutesItemWithHasMitigateActionEnum
 ) : SdkResource()
 
-class CreateProjectResponseInternalRoutesItemWithHasMitigateActionEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class CreateProjectResponseInternalRoutesItemWithHasMitigateActionEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is CreateProjectResponseInternalRoutesItemWithHasMitigateActionEnum && value == other.value
+        other is CreateProjectResponseInternalRoutesItemWithHasMitigateActionEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val BLOCK_LEGAL_CWC = CreateProjectResponseInternalRoutesItemWithHasMitigateActionEnum("block_legal_cwc")
+        val BLOCK_LEGAL_CWC =
+            CreateProjectResponseInternalRoutesItemWithHasMitigateActionEnum("block_legal_cwc")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = CreateProjectResponseInternalRoutesItemWithHasMitigateActionEnum(value)
+        fun fromValue(value: String) =
+            CreateProjectResponseInternalRoutesItemWithHasMitigateActionEnum(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class CreateProjectResponseInternalRoutesItemWithHas(
     val has: List<CreateProjectResponseInternalRoutesItemWithHasHasItem>,
     val mitigate: CreateProjectResponseInternalRoutesItemWithHasMitigate,
-    val src: String? = null
+    val src: String? = null,
 ) : SdkResource(), CreateProjectResponseInternalRoutesItem
 
 @JsonTypeInfo(use = JsonTypeInfo.Id.DEDUCTION)
 @JsonSubTypes(
     JsonSubTypes.Type(value = CreateProjectResponseInternalRoutesItemWithStatus::class),
-    JsonSubTypes.Type(value = CreateProjectResponseInternalRoutesItemWithHas::class)
+    JsonSubTypes.Type(value = CreateProjectResponseInternalRoutesItemWithHas::class),
 )
 sealed interface CreateProjectResponseInternalRoutesItem
 
-data class CreateProjectResponseInternalRoutesItemWithHasHasItemHeaderValue(
-    val eq: String
-) : SdkResource()
+data class CreateProjectResponseInternalRoutesItemWithHasHasItemHeaderValue(val eq: String) :
+    SdkResource()
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class CreateProjectResponseInternalRoutesItemWithHasHasItemHeader(
     val key: CreateProjectResponseInternalRoutesItemWithHasHasItemHeaderKeyEnum,
     val type: CreateProjectResponseInternalRoutesItemWithHasHasItemHeaderTypeEnum,
-    val value: CreateProjectResponseInternalRoutesItemWithHasHasItemHeaderValue
+    val value: CreateProjectResponseInternalRoutesItemWithHasHasItemHeaderValue,
 ) : SdkResource(), CreateProjectResponseInternalRoutesItemWithHasHasItem
 
-class CreateProjectResponseInternalRoutesItemWithHasHasItemHeaderKeyEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class CreateProjectResponseInternalRoutesItemWithHasHasItemHeaderKeyEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is CreateProjectResponseInternalRoutesItemWithHasHasItemHeaderKeyEnum && value == other.value
+        other is CreateProjectResponseInternalRoutesItemWithHasHasItemHeaderKeyEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val X_VERCEL_IP_COUNTRY = CreateProjectResponseInternalRoutesItemWithHasHasItemHeaderKeyEnum("x-vercel-ip-country")
+        val X_VERCEL_IP_COUNTRY =
+            CreateProjectResponseInternalRoutesItemWithHasHasItemHeaderKeyEnum(
+                "x-vercel-ip-country"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = CreateProjectResponseInternalRoutesItemWithHasHasItemHeaderKeyEnum(value)
+        fun fromValue(value: String) =
+            CreateProjectResponseInternalRoutesItemWithHasHasItemHeaderKeyEnum(value)
     }
 }
 
-enum class CreateProjectResponseInternalRoutesItemWithHasHasItemHeaderTypeEnum(@JsonValue val value: String) {
+enum class CreateProjectResponseInternalRoutesItemWithHasHasItemHeaderTypeEnum(
+    @JsonValue val value: String
+) {
     HEADER("header");
 
     override fun toString() = value
@@ -448,22 +529,25 @@ enum class CreateProjectResponseInternalRoutesItemWithHasHasItemHeaderTypeEnum(@
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-data class CreateProjectResponseInternalRoutesItemWithHasHasItemHostValue(
-    val eq: String
-) : SdkResource()
+data class CreateProjectResponseInternalRoutesItemWithHasHasItemHostValue(val eq: String) :
+    SdkResource()
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class CreateProjectResponseInternalRoutesItemWithHasHasItemHost(
     val type: CreateProjectResponseInternalRoutesItemWithHasHasItemHostTypeEnum,
-    val value: CreateProjectResponseInternalRoutesItemWithHasHasItemHostValue
+    val value: CreateProjectResponseInternalRoutesItemWithHasHasItemHostValue,
 ) : SdkResource(), CreateProjectResponseInternalRoutesItemWithHasHasItem
 
-enum class CreateProjectResponseInternalRoutesItemWithHasHasItemHostTypeEnum(@JsonValue val value: String) {
+enum class CreateProjectResponseInternalRoutesItemWithHasHasItemHostTypeEnum(
+    @JsonValue val value: String
+) {
     HOST("host");
 
     override fun toString() = value
@@ -471,22 +555,32 @@ enum class CreateProjectResponseInternalRoutesItemWithHasHasItemHostTypeEnum(@Js
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 @JsonTypeInfo(use = JsonTypeInfo.Id.NAME, property = "type", visible = true)
 @JsonSubTypes(
-    JsonSubTypes.Type(value = CreateProjectResponseInternalRoutesItemWithHasHasItemHeader::class, name = "header"),
-    JsonSubTypes.Type(value = CreateProjectResponseInternalRoutesItemWithHasHasItemHost::class, name = "host")
+    JsonSubTypes.Type(
+        value = CreateProjectResponseInternalRoutesItemWithHasHasItemHeader::class,
+        name = "header",
+    ),
+    JsonSubTypes.Type(
+        value = CreateProjectResponseInternalRoutesItemWithHasHasItemHost::class,
+        name = "host",
+    ),
 )
 sealed interface CreateProjectResponseInternalRoutesItemWithHasHasItem
 
-@JsonDeserialize(using = CreateProjectResponseLatestDeploymentsItemAliasAssigned.Deserializer::class)
+@JsonDeserialize(
+    using = CreateProjectResponseLatestDeploymentsItemAliasAssigned.Deserializer::class
+)
 sealed interface CreateProjectResponseLatestDeploymentsItemAliasAssigned {
     /** Chooses the branch this payload is shaped like. */
-    class Deserializer : JsonDeserializer<CreateProjectResponseLatestDeploymentsItemAliasAssigned>() {
+    class Deserializer :
+        JsonDeserializer<CreateProjectResponseLatestDeploymentsItemAliasAssigned>() {
         override fun deserialize(
             parser: JsonParser,
             context: DeserializationContext,
@@ -494,25 +588,36 @@ sealed interface CreateProjectResponseLatestDeploymentsItemAliasAssigned {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isNumber -> DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
-                node.isBoolean -> BooleanValue(mapper.convertValue(node, object : TypeReference<Boolean>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    CreateProjectResponseLatestDeploymentsItemAliasAssigned::class.java,
-                    "no CreateProjectResponseLatestDeploymentsItemAliasAssigned branch accepts this payload")
+                node.isNumber ->
+                    DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
+                node.isBoolean ->
+                    BooleanValue(mapper.convertValue(node, object : TypeReference<Boolean>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        CreateProjectResponseLatestDeploymentsItemAliasAssigned::class.java,
+                        "no CreateProjectResponseLatestDeploymentsItemAliasAssigned branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class DoubleValue(@get:JsonValue val value: Double) : CreateProjectResponseLatestDeploymentsItemAliasAssigned
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class DoubleValue(@get:JsonValue val value: Double) :
+        CreateProjectResponseLatestDeploymentsItemAliasAssigned
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class BooleanValue(@get:JsonValue val value: Boolean) : CreateProjectResponseLatestDeploymentsItemAliasAssigned
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class BooleanValue(@get:JsonValue val value: Boolean) :
+        CreateProjectResponseLatestDeploymentsItemAliasAssigned
 
     companion object {
-        fun of(value: Double): CreateProjectResponseLatestDeploymentsItemAliasAssigned = DoubleValue(value)
-        fun of(value: Boolean): CreateProjectResponseLatestDeploymentsItemAliasAssigned = BooleanValue(value)
+        fun of(value: Double): CreateProjectResponseLatestDeploymentsItemAliasAssigned =
+            DoubleValue(value)
+
+        fun of(value: Boolean): CreateProjectResponseLatestDeploymentsItemAliasAssigned =
+            BooleanValue(value)
     }
 }
 
@@ -521,10 +626,11 @@ data class CreateProjectResponseLinkGithubDeployHooksItem(
     val name: String,
     val ref: String,
     val url: String,
-    val createdAt: Double? = null
+    val createdAt: Double? = null,
 ) : SdkResource()
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class CreateProjectResponseLinkGithub(
     val deployHooks: List<CreateProjectResponseLinkGithubDeployHooksItem>,
     val gitCredentialId: String,
@@ -535,12 +641,12 @@ data class CreateProjectResponseLinkGithub(
     val repo: String? = null,
     val repoId: Double? = null,
     /**
-     * A new field, should be included in all new project links, is being added just in time when a deployment is
-     * created. This is needed for Protected Git scopes.
+     * A new field, should be included in all new project links, is being added just in time when a
+     * deployment is created. This is needed for Protected Git scopes.
      */
     val repoOwnerId: Double? = null,
     val sourceless: Boolean? = null,
-    val updatedAt: Double? = null
+    val updatedAt: Double? = null,
 ) : SdkResource(), CreateProjectResponseLink
 
 enum class CreateProjectResponseLinkGithubTypeEnum(@JsonValue val value: String) {
@@ -551,8 +657,9 @@ enum class CreateProjectResponseLinkGithubTypeEnum(@JsonValue val value: String)
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
@@ -561,10 +668,11 @@ data class CreateProjectResponseLinkGithubLimitedDeployHooksItem(
     val name: String,
     val ref: String,
     val url: String,
-    val createdAt: Double? = null
+    val createdAt: Double? = null,
 ) : SdkResource()
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class CreateProjectResponseLinkGithubLimited(
     val deployHooks: List<CreateProjectResponseLinkGithubLimitedDeployHooksItem>,
     val gitCredentialId: String,
@@ -575,12 +683,12 @@ data class CreateProjectResponseLinkGithubLimited(
     val repo: String? = null,
     val repoId: Double? = null,
     /**
-     * A new field, should be included in all new project links, is being added just in time when a deployment is
-     * created. This is needed for Protected Git scopes.
+     * A new field, should be included in all new project links, is being added just in time when a
+     * deployment is created. This is needed for Protected Git scopes.
      */
     val repoOwnerId: Double? = null,
     val sourceless: Boolean? = null,
-    val updatedAt: Double? = null
+    val updatedAt: Double? = null,
 ) : SdkResource(), CreateProjectResponseLink
 
 enum class CreateProjectResponseLinkGithubLimitedTypeEnum(@JsonValue val value: String) {
@@ -591,8 +699,9 @@ enum class CreateProjectResponseLinkGithubLimitedTypeEnum(@JsonValue val value: 
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
@@ -601,10 +710,11 @@ data class CreateProjectResponseLinkGithubCustomHostDeployHooksItem(
     val name: String,
     val ref: String,
     val url: String,
-    val createdAt: Double? = null
+    val createdAt: Double? = null,
 ) : SdkResource()
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class CreateProjectResponseLinkGithubCustomHost(
     val deployHooks: List<CreateProjectResponseLinkGithubCustomHostDeployHooksItem>,
     val gitCredentialId: String,
@@ -616,12 +726,12 @@ data class CreateProjectResponseLinkGithubCustomHost(
     val repo: String? = null,
     val repoId: Double? = null,
     /**
-     * A new field, should be included in all new project links, is being added just in time when a deployment is
-     * created. This is needed for Protected Git scopes.
+     * A new field, should be included in all new project links, is being added just in time when a
+     * deployment is created. This is needed for Protected Git scopes.
      */
     val repoOwnerId: Double? = null,
     val sourceless: Boolean? = null,
-    val updatedAt: Double? = null
+    val updatedAt: Double? = null,
 ) : SdkResource(), CreateProjectResponseLink
 
 enum class CreateProjectResponseLinkGithubCustomHostTypeEnum(@JsonValue val value: String) {
@@ -632,8 +742,9 @@ enum class CreateProjectResponseLinkGithubCustomHostTypeEnum(@JsonValue val valu
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
@@ -642,5 +753,5 @@ data class CreateProjectResponseLinkGitlabDeployHooksItem(
     val name: String,
     val ref: String,
     val url: String,
-    val createdAt: Double? = null
+    val createdAt: Double? = null,
 ) : SdkResource()

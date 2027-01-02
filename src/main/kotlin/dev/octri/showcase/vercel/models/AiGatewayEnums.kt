@@ -6,12 +6,13 @@ package dev.octri.showcase.vercel.models
 import com.fasterxml.jackson.annotation.JsonCreator
 import com.fasterxml.jackson.annotation.JsonValue
 
-class UpsertAiGatewayBudgetAlertThresholdsItemEnum private constructor(
-    @get:JsonValue val value: Long,
-) {
+class UpsertAiGatewayBudgetAlertThresholdsItemEnum
+private constructor(@get:JsonValue val value: Long) {
     override fun equals(other: Any?): Boolean =
         other is UpsertAiGatewayBudgetAlertThresholdsItemEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value.toString()
 
     companion object {
@@ -21,15 +22,17 @@ class UpsertAiGatewayBudgetAlertThresholdsItemEnum private constructor(
         @JvmField val V100 = UpsertAiGatewayBudgetAlertThresholdsItemEnum(100)
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: Long) = UpsertAiGatewayBudgetAlertThresholdsItemEnum(value)
+        @JvmStatic
+        fun fromValue(value: Long) = UpsertAiGatewayBudgetAlertThresholdsItemEnum(value)
     }
 }
 
-class UpsertAiGatewayBudgetRefreshPeriodEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is UpsertAiGatewayBudgetRefreshPeriodEnum && value == other.value
+class UpsertAiGatewayBudgetRefreshPeriodEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is UpsertAiGatewayBudgetRefreshPeriodEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -40,15 +43,17 @@ class UpsertAiGatewayBudgetRefreshPeriodEnum private constructor(
         @JvmField val NONE = UpsertAiGatewayBudgetRefreshPeriodEnum("none")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = UpsertAiGatewayBudgetRefreshPeriodEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = UpsertAiGatewayBudgetRefreshPeriodEnum(value)
     }
 }
 
-class UpsertAiGatewayBudgetScopeTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is UpsertAiGatewayBudgetScopeTypeEnum && value == other.value
+class UpsertAiGatewayBudgetScopeTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is UpsertAiGatewayBudgetScopeTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -58,16 +63,18 @@ class UpsertAiGatewayBudgetScopeTypeEnum private constructor(
         @JvmField val USER = UpsertAiGatewayBudgetScopeTypeEnum("user")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = UpsertAiGatewayBudgetScopeTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = UpsertAiGatewayBudgetScopeTypeEnum(value)
     }
 }
 
-class UpsertAiGatewayBudgetDefaultAlertThresholdsItemEnum private constructor(
-    @get:JsonValue val value: Long,
-) {
+class UpsertAiGatewayBudgetDefaultAlertThresholdsItemEnum
+private constructor(@get:JsonValue val value: Long) {
     override fun equals(other: Any?): Boolean =
         other is UpsertAiGatewayBudgetDefaultAlertThresholdsItemEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value.toString()
 
     companion object {
@@ -77,16 +84,18 @@ class UpsertAiGatewayBudgetDefaultAlertThresholdsItemEnum private constructor(
         @JvmField val V100 = UpsertAiGatewayBudgetDefaultAlertThresholdsItemEnum(100)
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: Long) = UpsertAiGatewayBudgetDefaultAlertThresholdsItemEnum(value)
+        @JvmStatic
+        fun fromValue(value: Long) = UpsertAiGatewayBudgetDefaultAlertThresholdsItemEnum(value)
     }
 }
 
-class UpsertAiGatewayBudgetDefaultRefreshPeriodEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class UpsertAiGatewayBudgetDefaultRefreshPeriodEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is UpsertAiGatewayBudgetDefaultRefreshPeriodEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -97,16 +106,18 @@ class UpsertAiGatewayBudgetDefaultRefreshPeriodEnum private constructor(
         @JvmField val NONE = UpsertAiGatewayBudgetDefaultRefreshPeriodEnum("none")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = UpsertAiGatewayBudgetDefaultRefreshPeriodEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = UpsertAiGatewayBudgetDefaultRefreshPeriodEnum(value)
     }
 }
 
-class UpsertAiGatewayBudgetDefaultScopeTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class UpsertAiGatewayBudgetDefaultScopeTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is UpsertAiGatewayBudgetDefaultScopeTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -117,6 +128,7 @@ class UpsertAiGatewayBudgetDefaultScopeTypeEnum private constructor(
         @JvmField val USER = UpsertAiGatewayBudgetDefaultScopeTypeEnum("user")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = UpsertAiGatewayBudgetDefaultScopeTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = UpsertAiGatewayBudgetDefaultScopeTypeEnum(value)
     }
 }

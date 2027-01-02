@@ -17,14 +17,17 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import com.fasterxml.jackson.databind.exc.MismatchedInputException
 import dev.octri.showcase.vercel.SdkResource
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class GetRollingReleaseBillingStatusResponsePlanNotSupported(
     val availableSlots: Long,
     val message: String,
-    val reason: GetRollingReleaseBillingStatusResponsePlanNotSupportedReasonEnum
+    val reason: GetRollingReleaseBillingStatusResponsePlanNotSupportedReasonEnum,
 ) : SdkResource(), GetRollingReleaseBillingStatusResponse
 
-enum class GetRollingReleaseBillingStatusResponsePlanNotSupportedReasonEnum(@JsonValue val value: String) {
+enum class GetRollingReleaseBillingStatusResponsePlanNotSupportedReasonEnum(
+    @JsonValue val value: String
+) {
     PLAN_NOT_SUPPORTED("plan_not_supported");
 
     override fun toString() = value
@@ -32,33 +35,40 @@ enum class GetRollingReleaseBillingStatusResponsePlanNotSupportedReasonEnum(@Jso
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class GetRollingReleaseBillingStatusResponseUnlimited(
     val availableSlots: GetRollingReleaseBillingStatusResponseUnlimitedAvailableSlotsEnum,
     val message: String,
-    val reason: GetRollingReleaseBillingStatusResponseUnlimitedReasonEnum
+    val reason: GetRollingReleaseBillingStatusResponseUnlimitedReasonEnum,
 ) : SdkResource(), GetRollingReleaseBillingStatusResponse
 
-class GetRollingReleaseBillingStatusResponseUnlimitedAvailableSlotsEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class GetRollingReleaseBillingStatusResponseUnlimitedAvailableSlotsEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is GetRollingReleaseBillingStatusResponseUnlimitedAvailableSlotsEnum && value == other.value
+        other is GetRollingReleaseBillingStatusResponseUnlimitedAvailableSlotsEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val UNLIMITED = GetRollingReleaseBillingStatusResponseUnlimitedAvailableSlotsEnum("unlimited")
+        @JvmField
+        val UNLIMITED =
+            GetRollingReleaseBillingStatusResponseUnlimitedAvailableSlotsEnum("unlimited")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = GetRollingReleaseBillingStatusResponseUnlimitedAvailableSlotsEnum(value)
+        fun fromValue(value: String) =
+            GetRollingReleaseBillingStatusResponseUnlimitedAvailableSlotsEnum(value)
     }
 }
 
@@ -70,20 +80,24 @@ enum class GetRollingReleaseBillingStatusResponseUnlimitedReasonEnum(@JsonValue 
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class GetRollingReleaseBillingStatusResponseNoAvailableSlots(
     val availableSlots: Long,
     val enabledProjects: List<String>,
     val message: String,
-    val reason: GetRollingReleaseBillingStatusResponseNoAvailableSlotsReasonEnum
+    val reason: GetRollingReleaseBillingStatusResponseNoAvailableSlotsReasonEnum,
 ) : SdkResource(), GetRollingReleaseBillingStatusResponse
 
-enum class GetRollingReleaseBillingStatusResponseNoAvailableSlotsReasonEnum(@JsonValue val value: String) {
+enum class GetRollingReleaseBillingStatusResponseNoAvailableSlotsReasonEnum(
+    @JsonValue val value: String
+) {
     NO_AVAILABLE_SLOTS("no_available_slots");
 
     override fun toString() = value
@@ -91,19 +105,23 @@ enum class GetRollingReleaseBillingStatusResponseNoAvailableSlotsReasonEnum(@Jso
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class GetRollingReleaseBillingStatusResponseAvailableSlots(
     val availableSlots: Double,
     val message: String,
-    val reason: GetRollingReleaseBillingStatusResponseAvailableSlotsReasonEnum
+    val reason: GetRollingReleaseBillingStatusResponseAvailableSlotsReasonEnum,
 ) : SdkResource(), GetRollingReleaseBillingStatusResponse
 
-enum class GetRollingReleaseBillingStatusResponseAvailableSlotsReasonEnum(@JsonValue val value: String) {
+enum class GetRollingReleaseBillingStatusResponseAvailableSlotsReasonEnum(
+    @JsonValue val value: String
+) {
     AVAILABLE_SLOTS("available_slots");
 
     override fun toString() = value
@@ -111,8 +129,9 @@ enum class GetRollingReleaseBillingStatusResponseAvailableSlotsReasonEnum(@JsonV
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
@@ -120,53 +139,56 @@ enum class GetRollingReleaseBillingStatusResponseAvailableSlotsReasonEnum(@JsonV
 @JsonSubTypes(
     JsonSubTypes.Type(
         value = GetRollingReleaseBillingStatusResponsePlanNotSupported::class,
-        name = "plan_not_supported"
+        name = "plan_not_supported",
     ),
-    JsonSubTypes.Type(value = GetRollingReleaseBillingStatusResponseUnlimited::class, name = "unlimited_slots"),
+    JsonSubTypes.Type(
+        value = GetRollingReleaseBillingStatusResponseUnlimited::class,
+        name = "unlimited_slots",
+    ),
     JsonSubTypes.Type(
         value = GetRollingReleaseBillingStatusResponseNoAvailableSlots::class,
-        name = "no_available_slots"
+        name = "no_available_slots",
     ),
-    JsonSubTypes.Type(value = GetRollingReleaseBillingStatusResponseAvailableSlots::class, name = "available_slots")
+    JsonSubTypes.Type(
+        value = GetRollingReleaseBillingStatusResponseAvailableSlots::class,
+        name = "available_slots",
+    ),
 )
 sealed interface GetRollingReleaseBillingStatusResponse
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class UpdateRollingReleaseConfigResponseWithAnyRollingRelease(
     @get:JsonInclude val rollingRelease: Any?
 ) : SdkResource(), UpdateRollingReleaseConfigResponse
 
 /**
- * A stage object configured for a rolling release once a new deployment is triggered the first stage will be read in
- * the proxy for first time visitors, and if a RNG < targetPercentage then it will serve the new deployment. Upon
- * approval the next stage will be read, etc.
+ * A stage object configured for a rolling release once a new deployment is triggered the first
+ * stage will be read in the proxy for first time visitors, and if a RNG < targetPercentage then it
+ * will serve the new deployment. Upon approval the next stage will be read, etc.
  */
 data class UpdateRollingReleaseConfigResponseWithObjectRollingReleaseRollingReleaseStagesItem(
-    /**
-     * The percentage of traffic to serve to the canary deployment (0-100)
-     */
+    /** The percentage of traffic to serve to the canary deployment (0-100) */
     val targetPercentage: Double,
-    /**
-     * Duration in minutes for automatic advancement to the next stage
-     */
+    /** Duration in minutes for automatic advancement to the next stage */
     val duration: Double? = null,
-    /**
-     * Whether to linearly shift traffic over the duration of this stage
-     */
+    /** Whether to linearly shift traffic over the duration of this stage */
     val linearShift: Boolean? = null,
-    /**
-     * Whether or not this stage requires manual approval to proceed
-     */
-    val requireApproval: Boolean? = null
+    /** Whether or not this stage requires manual approval to proceed */
+    val requireApproval: Boolean? = null,
 ) : SdkResource()
 
 data class UpdateRollingReleaseConfigResponseWithObjectRollingReleaseRollingRelease(
-    val stages: List<UpdateRollingReleaseConfigResponseWithObjectRollingReleaseRollingReleaseStagesItem>? = null
+    val stages:
+        List<UpdateRollingReleaseConfigResponseWithObjectRollingReleaseRollingReleaseStagesItem>? =
+        null
 ) : SdkResource()
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class UpdateRollingReleaseConfigResponseWithObjectRollingRelease(
-    @get:JsonInclude val rollingRelease: UpdateRollingReleaseConfigResponseWithObjectRollingReleaseRollingRelease?
+    @get:JsonInclude
+    val rollingRelease: UpdateRollingReleaseConfigResponseWithObjectRollingReleaseRollingRelease?
 ) : SdkResource(), UpdateRollingReleaseConfigResponse
 
 @JsonDeserialize(using = UpdateRollingReleaseConfigResponse.Deserializer::class)
@@ -179,16 +201,21 @@ sealed interface UpdateRollingReleaseConfigResponse {
         ): UpdateRollingReleaseConfigResponse {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val objectTypes: List<Class<out UpdateRollingReleaseConfigResponse>> = listOf(
-                UpdateRollingReleaseConfigResponseWithAnyRollingRelease::class.java,
-                UpdateRollingReleaseConfigResponseWithObjectRollingRelease::class.java
-            )
-            dev.octri.showcase.vercel.sdkObjectBranch(mapper, node, objectTypes)?.let { return it }
+            val objectTypes: List<Class<out UpdateRollingReleaseConfigResponse>> =
+                listOf(
+                    UpdateRollingReleaseConfigResponseWithAnyRollingRelease::class.java,
+                    UpdateRollingReleaseConfigResponseWithObjectRollingRelease::class.java,
+                )
+            dev.octri.showcase.vercel.sdkObjectBranch(mapper, node, objectTypes)?.let {
+                return it
+            }
             return when {
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    UpdateRollingReleaseConfigResponse::class.java,
-                    "no UpdateRollingReleaseConfigResponse branch accepts this payload")
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        UpdateRollingReleaseConfigResponse::class.java,
+                        "no UpdateRollingReleaseConfigResponse branch accepts this payload",
+                    )
             }
         }
     }

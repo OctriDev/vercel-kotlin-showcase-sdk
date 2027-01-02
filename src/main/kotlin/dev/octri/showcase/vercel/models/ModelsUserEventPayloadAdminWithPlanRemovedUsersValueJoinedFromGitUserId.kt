@@ -17,10 +17,13 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import com.fasterxml.jackson.databind.exc.MismatchedInputException
 import dev.octri.showcase.vercel.SdkResource
 
-@JsonDeserialize(using = UserEventPayloadAdminWithPlanRemovedUsersValueJoinedFromGitUserId.Deserializer::class)
+@JsonDeserialize(
+    using = UserEventPayloadAdminWithPlanRemovedUsersValueJoinedFromGitUserId.Deserializer::class
+)
 sealed interface UserEventPayloadAdminWithPlanRemovedUsersValueJoinedFromGitUserId {
     /** Chooses the branch this payload is shaped like. */
-    class Deserializer : JsonDeserializer<UserEventPayloadAdminWithPlanRemovedUsersValueJoinedFromGitUserId>() {
+    class Deserializer :
+        JsonDeserializer<UserEventPayloadAdminWithPlanRemovedUsersValueJoinedFromGitUserId>() {
         override fun deserialize(
             parser: JsonParser,
             context: DeserializationContext,
@@ -28,38 +31,53 @@ sealed interface UserEventPayloadAdminWithPlanRemovedUsersValueJoinedFromGitUser
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                node.isNumber -> DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    UserEventPayloadAdminWithPlanRemovedUsersValueJoinedFromGitUserId::class.java,
-                    "no UserEventPayloadAdminWithPlanRemovedUsersValueJoinedFromGitUserId branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                node.isNumber ->
+                    DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        UserEventPayloadAdminWithPlanRemovedUsersValueJoinedFromGitUserId::class
+                            .java,
+                        "no UserEventPayloadAdminWithPlanRemovedUsersValueJoinedFromGitUserId branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class StringValue(@get:JsonValue val value: String) : UserEventPayloadAdminWithPlanRemovedUsersValueJoinedFromGitUserId
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class StringValue(@get:JsonValue val value: String) :
+        UserEventPayloadAdminWithPlanRemovedUsersValueJoinedFromGitUserId
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class DoubleValue(@get:JsonValue val value: Double) : UserEventPayloadAdminWithPlanRemovedUsersValueJoinedFromGitUserId
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class DoubleValue(@get:JsonValue val value: Double) :
+        UserEventPayloadAdminWithPlanRemovedUsersValueJoinedFromGitUserId
 
     companion object {
-        fun of(value: String): UserEventPayloadAdminWithPlanRemovedUsersValueJoinedFromGitUserId = StringValue(value)
-        fun of(value: Double): UserEventPayloadAdminWithPlanRemovedUsersValueJoinedFromGitUserId = DoubleValue(value)
+        fun of(value: String): UserEventPayloadAdminWithPlanRemovedUsersValueJoinedFromGitUserId =
+            StringValue(value)
+
+        fun of(value: Double): UserEventPayloadAdminWithPlanRemovedUsersValueJoinedFromGitUserId =
+            DoubleValue(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class UserEventPayloadWithApplyToAllCustomEnvironmentsLastEditedByPrincipalUser(
     val id: String,
     val type: UserEventPayloadWithApplyToAllCustomEnvironmentsLastEditedByPrincipalUserTypeEnum,
     val username: String,
     val avatar: String? = null,
-    val name: String? = null
+    val name: String? = null,
 ) : SdkResource(), UserEventPayloadWithApplyToAllCustomEnvironmentsLastEditedByPrincipal
 
-enum class UserEventPayloadWithApplyToAllCustomEnvironmentsLastEditedByPrincipalUserTypeEnum(@JsonValue val value: String) {
+enum class UserEventPayloadWithApplyToAllCustomEnvironmentsLastEditedByPrincipalUserTypeEnum(
+    @JsonValue val value: String
+) {
     USER("user");
 
     override fun toString() = value
@@ -67,20 +85,24 @@ enum class UserEventPayloadWithApplyToAllCustomEnvironmentsLastEditedByPrincipal
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class UserEventPayloadWithApplyToAllCustomEnvironmentsLastEditedByPrincipalApp(
     val id: String,
     val name: String,
     val type: UserEventPayloadWithApplyToAllCustomEnvironmentsLastEditedByPrincipalAppTypeEnum,
-    val avatar: String? = null
+    val avatar: String? = null,
 ) : SdkResource(), UserEventPayloadWithApplyToAllCustomEnvironmentsLastEditedByPrincipal
 
-enum class UserEventPayloadWithApplyToAllCustomEnvironmentsLastEditedByPrincipalAppTypeEnum(@JsonValue val value: String) {
+enum class UserEventPayloadWithApplyToAllCustomEnvironmentsLastEditedByPrincipalAppTypeEnum(
+    @JsonValue val value: String
+) {
     APP("app");
 
     override fun toString() = value
@@ -88,8 +110,9 @@ enum class UserEventPayloadWithApplyToAllCustomEnvironmentsLastEditedByPrincipal
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
@@ -97,19 +120,22 @@ enum class UserEventPayloadWithApplyToAllCustomEnvironmentsLastEditedByPrincipal
 @JsonSubTypes(
     JsonSubTypes.Type(
         value = UserEventPayloadWithApplyToAllCustomEnvironmentsLastEditedByPrincipalUser::class,
-        name = "user"
+        name = "user",
     ),
     JsonSubTypes.Type(
         value = UserEventPayloadWithApplyToAllCustomEnvironmentsLastEditedByPrincipalApp::class,
-        name = "app"
-    )
+        name = "app",
+    ),
 )
 sealed interface UserEventPayloadWithApplyToAllCustomEnvironmentsLastEditedByPrincipal
 
-@JsonDeserialize(using = UserEventPayloadWithChoiceConfigVersionAndProjectIdConfigVersion.Deserializer::class)
+@JsonDeserialize(
+    using = UserEventPayloadWithChoiceConfigVersionAndProjectIdConfigVersion.Deserializer::class
+)
 sealed interface UserEventPayloadWithChoiceConfigVersionAndProjectIdConfigVersion {
     /** Chooses the branch this payload is shaped like. */
-    class Deserializer : JsonDeserializer<UserEventPayloadWithChoiceConfigVersionAndProjectIdConfigVersion>() {
+    class Deserializer :
+        JsonDeserializer<UserEventPayloadWithChoiceConfigVersionAndProjectIdConfigVersion>() {
         override fun deserialize(
             parser: JsonParser,
             context: DeserializationContext,
@@ -117,25 +143,37 @@ sealed interface UserEventPayloadWithChoiceConfigVersionAndProjectIdConfigVersio
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                node.isNumber -> DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    UserEventPayloadWithChoiceConfigVersionAndProjectIdConfigVersion::class.java,
-                    "no UserEventPayloadWithChoiceConfigVersionAndProjectIdConfigVersion branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                node.isNumber ->
+                    DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        UserEventPayloadWithChoiceConfigVersionAndProjectIdConfigVersion::class
+                            .java,
+                        "no UserEventPayloadWithChoiceConfigVersionAndProjectIdConfigVersion branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class StringValue(@get:JsonValue val value: String) : UserEventPayloadWithChoiceConfigVersionAndProjectIdConfigVersion
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class StringValue(@get:JsonValue val value: String) :
+        UserEventPayloadWithChoiceConfigVersionAndProjectIdConfigVersion
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class DoubleValue(@get:JsonValue val value: Double) : UserEventPayloadWithChoiceConfigVersionAndProjectIdConfigVersion
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class DoubleValue(@get:JsonValue val value: Double) :
+        UserEventPayloadWithChoiceConfigVersionAndProjectIdConfigVersion
 
     companion object {
-        fun of(value: String): UserEventPayloadWithChoiceConfigVersionAndProjectIdConfigVersion = StringValue(value)
-        fun of(value: Double): UserEventPayloadWithChoiceConfigVersionAndProjectIdConfigVersion = DoubleValue(value)
+        fun of(value: String): UserEventPayloadWithChoiceConfigVersionAndProjectIdConfigVersion =
+            StringValue(value)
+
+        fun of(value: Double): UserEventPayloadWithChoiceConfigVersionAndProjectIdConfigVersion =
+            DoubleValue(value)
     }
 }
 
@@ -151,36 +189,52 @@ sealed interface UserEventPayloadWithChoiceFactorsFactors {
             val node: JsonNode = parser.readValueAsTree()
             if (node.isArray) {
                 try {
-                    return ListValue(mapper.convertValue(node, object : TypeReference<List<Map<String, Any>>>() {}))
+                    return ListValue(
+                        mapper.convertValue(
+                            node,
+                            object : TypeReference<List<Map<String, Any>>>() {},
+                        )
+                    )
                 } catch (ignored: IllegalArgumentException) {
                     // Not this branch.
                 }
             }
             return when {
-                node.isArray -> UserEventPayloadWithChoiceFactorsFactorsChoiceListItemListValue(
-                    mapper.convertValue(
-                        node,
-                        object : TypeReference<List<UserEventPayloadWithChoiceFactorsFactorsChoiceListItem>>() {}
+                node.isArray ->
+                    UserEventPayloadWithChoiceFactorsFactorsChoiceListItemListValue(
+                        mapper.convertValue(
+                            node,
+                            object :
+                                TypeReference<
+                                    List<UserEventPayloadWithChoiceFactorsFactorsChoiceListItem>
+                                >() {},
+                        )
                     )
-                )
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    UserEventPayloadWithChoiceFactorsFactors::class.java,
-                    "no UserEventPayloadWithChoiceFactorsFactors branch accepts this payload")
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        UserEventPayloadWithChoiceFactorsFactors::class.java,
+                        "no UserEventPayloadWithChoiceFactorsFactors branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class ListValue(@get:JsonValue val value: List<Map<String, Any>>) : UserEventPayloadWithChoiceFactorsFactors
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class ListValue(@get:JsonValue val value: List<Map<String, Any>>) :
+        UserEventPayloadWithChoiceFactorsFactors
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class UserEventPayloadWithChoiceFactorsFactorsChoiceListItemListValue(
         @get:JsonValue val value: List<UserEventPayloadWithChoiceFactorsFactorsChoiceListItem>
     ) : UserEventPayloadWithChoiceFactorsFactors
 
     companion object {
-        fun of(value: List<Map<String, Any>>): UserEventPayloadWithChoiceFactorsFactors = ListValue(value)
+        fun of(value: List<Map<String, Any>>): UserEventPayloadWithChoiceFactorsFactors =
+            ListValue(value)
+
         @JvmName("ofUserEventPayloadWithChoiceFactorsFactorsChoiceListItemListValue")
         fun of(
             value: List<UserEventPayloadWithChoiceFactorsFactorsChoiceListItem>
@@ -189,105 +243,164 @@ sealed interface UserEventPayloadWithChoiceFactorsFactors {
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class UserEventPayloadWithChoiceFactorsFactorsChoiceListItemWithLegacy(
     val origin: UserEventPayloadWithChoiceFactorsFactorsChoiceListItemWithLegacyOriginEnum,
     val legacy: Boolean? = null,
     val ssoType: String? = null,
     val teamId: String? = null,
-    val username: String? = null
+    val username: String? = null,
 ) : SdkResource(), UserEventPayloadWithChoiceFactorsFactorsChoiceListItem
 
-class UserEventPayloadWithChoiceFactorsFactorsChoiceListItemWithLegacyOriginEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class UserEventPayloadWithChoiceFactorsFactorsChoiceListItemWithLegacyOriginEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is UserEventPayloadWithChoiceFactorsFactorsChoiceListItemWithLegacyOriginEnum && value == other.value
+        other is UserEventPayloadWithChoiceFactorsFactorsChoiceListItemWithLegacyOriginEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val APPLE = UserEventPayloadWithChoiceFactorsFactorsChoiceListItemWithLegacyOriginEnum("apple")
         @JvmField
-        val BITBUCKET = UserEventPayloadWithChoiceFactorsFactorsChoiceListItemWithLegacyOriginEnum("bitbucket")
-        @JvmField val CHATGPT = UserEventPayloadWithChoiceFactorsFactorsChoiceListItemWithLegacyOriginEnum("chatgpt")
-        @JvmField val EMAIL = UserEventPayloadWithChoiceFactorsFactorsChoiceListItemWithLegacyOriginEnum("email")
+        val APPLE =
+            UserEventPayloadWithChoiceFactorsFactorsChoiceListItemWithLegacyOriginEnum("apple")
         @JvmField
-        val EMU_RECOVERY = UserEventPayloadWithChoiceFactorsFactorsChoiceListItemWithLegacyOriginEnum("emu-recovery")
-        @JvmField val GITHUB = UserEventPayloadWithChoiceFactorsFactorsChoiceListItemWithLegacyOriginEnum("github")
-        @JvmField val GITLAB = UserEventPayloadWithChoiceFactorsFactorsChoiceListItemWithLegacyOriginEnum("gitlab")
-        @JvmField val GOOGLE = UserEventPayloadWithChoiceFactorsFactorsChoiceListItemWithLegacyOriginEnum("google")
-        @JvmField val INVITE = UserEventPayloadWithChoiceFactorsFactorsChoiceListItemWithLegacyOriginEnum("invite")
+        val BITBUCKET =
+            UserEventPayloadWithChoiceFactorsFactorsChoiceListItemWithLegacyOriginEnum("bitbucket")
         @JvmField
-        val MAGIC_LINK = UserEventPayloadWithChoiceFactorsFactorsChoiceListItemWithLegacyOriginEnum("magic-link")
-        @JvmField val OTP = UserEventPayloadWithChoiceFactorsFactorsChoiceListItemWithLegacyOriginEnum("otp")
-        @JvmField val OTP_LINK = UserEventPayloadWithChoiceFactorsFactorsChoiceListItemWithLegacyOriginEnum("otp-link")
-        @JvmField val SAML = UserEventPayloadWithChoiceFactorsFactorsChoiceListItemWithLegacyOriginEnum("saml")
-        @JvmField val WEBAUTHN = UserEventPayloadWithChoiceFactorsFactorsChoiceListItemWithLegacyOriginEnum("webauthn")
+        val CHATGPT =
+            UserEventPayloadWithChoiceFactorsFactorsChoiceListItemWithLegacyOriginEnum("chatgpt")
+        @JvmField
+        val EMAIL =
+            UserEventPayloadWithChoiceFactorsFactorsChoiceListItemWithLegacyOriginEnum("email")
+        @JvmField
+        val EMU_RECOVERY =
+            UserEventPayloadWithChoiceFactorsFactorsChoiceListItemWithLegacyOriginEnum(
+                "emu-recovery"
+            )
+        @JvmField
+        val GITHUB =
+            UserEventPayloadWithChoiceFactorsFactorsChoiceListItemWithLegacyOriginEnum("github")
+        @JvmField
+        val GITLAB =
+            UserEventPayloadWithChoiceFactorsFactorsChoiceListItemWithLegacyOriginEnum("gitlab")
+        @JvmField
+        val GOOGLE =
+            UserEventPayloadWithChoiceFactorsFactorsChoiceListItemWithLegacyOriginEnum("google")
+        @JvmField
+        val INVITE =
+            UserEventPayloadWithChoiceFactorsFactorsChoiceListItemWithLegacyOriginEnum("invite")
+        @JvmField
+        val MAGIC_LINK =
+            UserEventPayloadWithChoiceFactorsFactorsChoiceListItemWithLegacyOriginEnum("magic-link")
+        @JvmField
+        val OTP = UserEventPayloadWithChoiceFactorsFactorsChoiceListItemWithLegacyOriginEnum("otp")
+        @JvmField
+        val OTP_LINK =
+            UserEventPayloadWithChoiceFactorsFactorsChoiceListItemWithLegacyOriginEnum("otp-link")
+        @JvmField
+        val SAML =
+            UserEventPayloadWithChoiceFactorsFactorsChoiceListItemWithLegacyOriginEnum("saml")
+        @JvmField
+        val WEBAUTHN =
+            UserEventPayloadWithChoiceFactorsFactorsChoiceListItemWithLegacyOriginEnum("webauthn")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = UserEventPayloadWithChoiceFactorsFactorsChoiceListItemWithLegacyOriginEnum(value)
+        fun fromValue(value: String) =
+            UserEventPayloadWithChoiceFactorsFactorsChoiceListItemWithLegacyOriginEnum(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class UserEventPayloadWithChoiceFactorsFactorsChoiceListItemWithOriginRecoveryCode(
-    val origin: UserEventPayloadWithChoiceFactorsFactorsChoiceListItemWithOriginRecoveryCodeOriginEnum
+    val origin:
+        UserEventPayloadWithChoiceFactorsFactorsChoiceListItemWithOriginRecoveryCodeOriginEnum
 ) : SdkResource(), UserEventPayloadWithChoiceFactorsFactorsChoiceListItem
 
-class UserEventPayloadWithChoiceFactorsFactorsChoiceListItemWithOriginRecoveryCodeOriginEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class UserEventPayloadWithChoiceFactorsFactorsChoiceListItemWithOriginRecoveryCodeOriginEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is UserEventPayloadWithChoiceFactorsFactorsChoiceListItemWithOriginRecoveryCodeOriginEnum &&
+        other is
+            UserEventPayloadWithChoiceFactorsFactorsChoiceListItemWithOriginRecoveryCodeOriginEnum &&
             value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val RECOVERY_CODE = UserEventPayloadWithChoiceFactorsFactorsChoiceListItemWithOriginRecoveryCodeOriginEnum("recovery-code")
+        val RECOVERY_CODE =
+            UserEventPayloadWithChoiceFactorsFactorsChoiceListItemWithOriginRecoveryCodeOriginEnum(
+                "recovery-code"
+            )
         @JvmField
-        val TOTP = UserEventPayloadWithChoiceFactorsFactorsChoiceListItemWithOriginRecoveryCodeOriginEnum("totp")
+        val TOTP =
+            UserEventPayloadWithChoiceFactorsFactorsChoiceListItemWithOriginRecoveryCodeOriginEnum(
+                "totp"
+            )
         @JvmField
-        val WEBAUTHN = UserEventPayloadWithChoiceFactorsFactorsChoiceListItemWithOriginRecoveryCodeOriginEnum("webauthn")
+        val WEBAUTHN =
+            UserEventPayloadWithChoiceFactorsFactorsChoiceListItemWithOriginRecoveryCodeOriginEnum(
+                "webauthn"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = UserEventPayloadWithChoiceFactorsFactorsChoiceListItemWithOriginRecoveryCodeOriginEnum(value)
+        fun fromValue(value: String) =
+            UserEventPayloadWithChoiceFactorsFactorsChoiceListItemWithOriginRecoveryCodeOriginEnum(
+                value
+            )
     }
 }
 
 @JsonDeserialize(using = UserEventPayloadWithChoiceFactorsFactorsChoiceListItem.Deserializer::class)
 sealed interface UserEventPayloadWithChoiceFactorsFactorsChoiceListItem {
     /** Chooses the branch this payload is shaped like. */
-    class Deserializer : JsonDeserializer<UserEventPayloadWithChoiceFactorsFactorsChoiceListItem>() {
+    class Deserializer :
+        JsonDeserializer<UserEventPayloadWithChoiceFactorsFactorsChoiceListItem>() {
         override fun deserialize(
             parser: JsonParser,
             context: DeserializationContext,
         ): UserEventPayloadWithChoiceFactorsFactorsChoiceListItem {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val ownedType = UserEventPayloadWithChoiceFactorsFactorsChoiceListItemOwnedTypes.firstOrNull {
-                (keys, _) -> keys.any(node::has)
-            }?.second
-            val objectTypes: List<Class<out UserEventPayloadWithChoiceFactorsFactorsChoiceListItem>> = listOf(
-                UserEventPayloadWithChoiceFactorsFactorsChoiceListItemWithLegacy::class.java,
-                UserEventPayloadWithChoiceFactorsFactorsChoiceListItemWithOriginRecoveryCode::class.java
-            )
-            dev.octri.showcase.vercel.sdkObjectBranch(
-                mapper,
-                node,
-                listOfNotNull(ownedType) + objectTypes
-            )?.let { return it }
+            val ownedType =
+                UserEventPayloadWithChoiceFactorsFactorsChoiceListItemOwnedTypes.firstOrNull {
+                        (keys, _) ->
+                        keys.any(node::has)
+                    }
+                    ?.second
+            val objectTypes:
+                List<Class<out UserEventPayloadWithChoiceFactorsFactorsChoiceListItem>> =
+                listOf(
+                    UserEventPayloadWithChoiceFactorsFactorsChoiceListItemWithLegacy::class.java,
+                    UserEventPayloadWithChoiceFactorsFactorsChoiceListItemWithOriginRecoveryCode::class
+                        .java,
+                )
+            dev.octri.showcase.vercel
+                .sdkObjectBranch(
+                    mapper,
+                    node,
+                    listOfNotNull(ownedType) + objectTypes,
+                )
+                ?.let {
+                    return it
+                }
             return when {
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    UserEventPayloadWithChoiceFactorsFactorsChoiceListItem::class.java,
-                    "no UserEventPayloadWithChoiceFactorsFactorsChoiceListItem branch accepts this payload")
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        UserEventPayloadWithChoiceFactorsFactorsChoiceListItem::class.java,
+                        "no UserEventPayloadWithChoiceFactorsFactorsChoiceListItem branch accepts this payload",
+                    )
             }
         }
     }
@@ -296,69 +409,79 @@ sealed interface UserEventPayloadWithChoiceFactorsFactorsChoiceListItem {
 internal val UserEventPayloadWithChoiceFactorsFactorsChoiceListItemOwnedTypes:
     List<Pair<List<String>, Class<out UserEventPayloadWithChoiceFactorsFactorsChoiceListItem>>> =
     listOf(
-    listOf(
-        "legacy",
-        "ssoType",
-        "teamId",
-        "username"
-    ) to UserEventPayloadWithChoiceFactorsFactorsChoiceListItemWithLegacy::class.java,
-)
+        listOf(
+            "legacy",
+            "ssoType",
+            "teamId",
+            "username",
+        ) to UserEventPayloadWithChoiceFactorsFactorsChoiceListItemWithLegacy::class.java
+    )
 
 data class UserEventPayloadWithChoiceJobJobBitbucketPushHeadInfo(
     val owner: String,
     val ref: String,
     val repoUuid: String,
     val sha: String,
-    val slug: String
+    val slug: String,
 ) : SdkResource()
 
 data class UserEventPayloadWithChoiceJobJobBitbucketPushDeployHook(
     val createdAt: Double,
     val id: String,
     val name: String,
-    val ref: String
+    val ref: String,
 ) : SdkResource()
 
 /**
- * Since June 2023 Determines if comments should be posted to the git host. Replaces `github.silent` in the vercel.json.
+ * Since June 2023 Determines if comments should be posted to the git host. Replaces `github.silent`
+ * in the vercel.json.
  */
 data class UserEventPayloadWithChoiceJobJobBitbucketPushGitComments(
     val onCommit: Boolean,
-    val onPullRequest: Boolean
+    val onPullRequest: Boolean,
 ) : SdkResource()
 
 /**
- * Since March 2026 Records a successful NSNB auto-add result so later GitHub PR comments can deterministically explain
- * why this SHA was allowed to deploy.
+ * Since March 2026 Records a successful NSNB auto-add result so later GitHub PR comments can
+ * deterministically explain why this SHA was allowed to deploy.
  */
 data class UserEventPayloadWithChoiceJobJobBitbucketPushNsnbSideEffect(
     val action: UserEventPayloadWithChoiceJobJobBitbucketPushNsnbSideEffectActionEnum,
-    val gitUserLogin: String
+    val gitUserLogin: String,
 ) : SdkResource()
 
-class UserEventPayloadWithChoiceJobJobBitbucketPushNsnbSideEffectActionEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class UserEventPayloadWithChoiceJobJobBitbucketPushNsnbSideEffectActionEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is UserEventPayloadWithChoiceJobJobBitbucketPushNsnbSideEffectActionEnum && value == other.value
+        other is UserEventPayloadWithChoiceJobJobBitbucketPushNsnbSideEffectActionEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val AUTO_APPROVED_MEMBER = UserEventPayloadWithChoiceJobJobBitbucketPushNsnbSideEffectActionEnum("auto-approved-member")
+        val AUTO_APPROVED_MEMBER =
+            UserEventPayloadWithChoiceJobJobBitbucketPushNsnbSideEffectActionEnum(
+                "auto-approved-member"
+            )
         @JvmField
         val AUTO_APPROVED_PENDING_INVITE =
-            UserEventPayloadWithChoiceJobJobBitbucketPushNsnbSideEffectActionEnum("auto-approved-pending-invite")
+            UserEventPayloadWithChoiceJobJobBitbucketPushNsnbSideEffectActionEnum(
+                "auto-approved-pending-invite"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = UserEventPayloadWithChoiceJobJobBitbucketPushNsnbSideEffectActionEnum(value)
+        fun fromValue(value: String) =
+            UserEventPayloadWithChoiceJobJobBitbucketPushNsnbSideEffectActionEnum(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 class UserEventPayloadWithChoiceJobJobBitbucketPush(
     val headInfo: UserEventPayloadWithChoiceJobJobBitbucketPushHeadInfo,
     val name: String,
@@ -373,13 +496,15 @@ class UserEventPayloadWithChoiceJobJobBitbucketPush(
     val authorized: Boolean? = null,
     val authorizedBy: String? = null,
     /**
-     * Since 6 Nov 2025 The verification status of the commit. - 'verified' if the commit is verified - 'unverified' if
-     * the commit is not verified - 'unknown' if the commit verification status is unknown or not supported
+     * Since 6 Nov 2025 The verification status of the commit. - 'verified' if the commit is
+     * verified - 'unverified' if the commit is not verified - 'unknown' if the commit verification
+     * status is unknown or not supported
      */
-    val commitVerification: UserEventPayloadWithChoiceJobJobBitbucketPushCommitVerificationEnum? = null,
+    val commitVerification: UserEventPayloadWithChoiceJobJobBitbucketPushCommitVerificationEnum? =
+        null,
     /**
-     * Since April 2023 Cached count of how many projects are connected to the repo. Saves a few Cosmos queries down the
-     * road in the main flow.
+     * Since April 2023 Cached count of how many projects are connected to the repo. Saves a few
+     * Cosmos queries down the road in the main flow.
      */
     val connectedProjectCount: Double? = null,
     val createdAt: Double? = null,
@@ -389,66 +514,73 @@ class UserEventPayloadWithChoiceJobJobBitbucketPush(
     val eventful: Boolean? = null,
     val forceNew: Boolean? = null,
     /**
-     * Since June 2023 Determines if comments should be posted to the git host. Replaces `github.silent` in the
-     * vercel.json.
+     * Since June 2023 Determines if comments should be posted to the git host. Replaces
+     * `github.silent` in the vercel.json.
      */
     val gitComments: UserEventPayloadWithChoiceJobJobBitbucketPushGitComments? = null,
     /**
-     * Since February 2022 All the hashtag-vercel tags found in the commit message triggering the deploy. For example, #VERCEL_DO_SOMETHING
+     * Since February 2022 All the hashtag-vercel tags found in the commit message triggering the
+     * deploy. For example, #VERCEL_DO_SOMETHING
      */
-    val gitHashtagVercel: List<UserEventPayloadWithChoiceJobJobBitbucketPushGitHashtagVercelItemEnum>? = null,
+    val gitHashtagVercel:
+        List<UserEventPayloadWithChoiceJobJobBitbucketPushGitHashtagVercelItemEnum>? =
+        null,
     /**
-     * Since 28 Feb 2024 If set to true, identifies that the git job was created for a manual git deployment
+     * Since 28 Feb 2024 If set to true, identifies that the git job was created for a manual git
+     * deployment
      */
     val isManualGitDeploy: Boolean? = null,
-    /**
-     * Since December 2022 Pairs of projects and owner ids to build for this build request.
-     */
+    /** Since December 2022 Pairs of projects and owner ids to build for this build request. */
     val jobPairs: List<List<String>>? = null,
     /**
-     * Since December 2022 All project ids associated to this job. Think monorepo. This job will be for one of these
-     * project.
+     * Since December 2022 All project ids associated to this job. Think monorepo. This job will be
+     * for one of these project.
      */
     val jobProjectIds: List<String>? = null,
     val linkedProjectId: String? = null,
     /**
-     * Since March 2026 Records a successful NSNB auto-add result so later GitHub PR comments can deterministically
-     * explain why this SHA was allowed to deploy.
+     * Since March 2026 Records a successful NSNB auto-add result so later GitHub PR comments can
+     * deterministically explain why this SHA was allowed to deploy.
      */
     val nsnbSideEffect: UserEventPayloadWithChoiceJobJobBitbucketPushNsnbSideEffect? = null,
     val prId: Double? = null,
     /**
-     * Since April 2023 If set then it is a cached result of asking the remote for the PR ID the commit that triggered
-     * this Job. Or zero if it was not a PR. This prevents a few git round trips by the git updater.
+     * Since April 2023 If set then it is a cached result of asking the remote for the PR ID the
+     * commit that triggered this Job. Or zero if it was not a PR. This prevents a few git round
+     * trips by the git updater.
      */
     val prIdOrZero: Double? = null,
     val projectId: String? = null,
     val repoPushedAt: Double? = null,
     val silent: Boolean? = null,
     /**
-     * Since June 2024 Pairs of projects and owner ids to immediately finish (without building) because we want to
-     * create them in a skipped state.
+     * Since June 2024 Pairs of projects and owner ids to immediately finish (without building)
+     * because we want to create them in a skipped state.
      */
     val skippedJobPairs: List<List<String>>? = null,
     val target: String? = null,
     val url: String? = null,
-    val withCache: Boolean? = null
+    val withCache: Boolean? = null,
 ) : SdkResource(), UserEventPayloadWithChoiceJobJob
 
-class UserEventPayloadWithChoiceJobJobBitbucketPushProviderEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class UserEventPayloadWithChoiceJobJobBitbucketPushProviderEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is UserEventPayloadWithChoiceJobJobBitbucketPushProviderEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val BITBUCKET = UserEventPayloadWithChoiceJobJobBitbucketPushProviderEnum("bitbucket")
+        @JvmField
+        val BITBUCKET = UserEventPayloadWithChoiceJobJobBitbucketPushProviderEnum("bitbucket")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = UserEventPayloadWithChoiceJobJobBitbucketPushProviderEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            UserEventPayloadWithChoiceJobJobBitbucketPushProviderEnum(value)
     }
 }
 
@@ -460,105 +592,159 @@ enum class UserEventPayloadWithChoiceJobJobBitbucketPushTypeEnum(@JsonValue val 
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 /**
- * Since 6 Nov 2025 The verification status of the commit. - 'verified' if the commit is verified - 'unverified' if the
- * commit is not verified - 'unknown' if the commit verification status is unknown or not supported
+ * Since 6 Nov 2025 The verification status of the commit. - 'verified' if the commit is verified -
+ * 'unverified' if the commit is not verified - 'unknown' if the commit verification status is
+ * unknown or not supported
  */
-class UserEventPayloadWithChoiceJobJobBitbucketPushCommitVerificationEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class UserEventPayloadWithChoiceJobJobBitbucketPushCommitVerificationEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is UserEventPayloadWithChoiceJobJobBitbucketPushCommitVerificationEnum && value == other.value
+        other is UserEventPayloadWithChoiceJobJobBitbucketPushCommitVerificationEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val UNKNOWN = UserEventPayloadWithChoiceJobJobBitbucketPushCommitVerificationEnum("unknown")
-        @JvmField val UNVERIFIED = UserEventPayloadWithChoiceJobJobBitbucketPushCommitVerificationEnum("unverified")
-        @JvmField val VERIFIED = UserEventPayloadWithChoiceJobJobBitbucketPushCommitVerificationEnum("verified")
+        @JvmField
+        val UNKNOWN = UserEventPayloadWithChoiceJobJobBitbucketPushCommitVerificationEnum("unknown")
+        @JvmField
+        val UNVERIFIED =
+            UserEventPayloadWithChoiceJobJobBitbucketPushCommitVerificationEnum("unverified")
+        @JvmField
+        val VERIFIED =
+            UserEventPayloadWithChoiceJobJobBitbucketPushCommitVerificationEnum("verified")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = UserEventPayloadWithChoiceJobJobBitbucketPushCommitVerificationEnum(value)
+        fun fromValue(value: String) =
+            UserEventPayloadWithChoiceJobJobBitbucketPushCommitVerificationEnum(value)
     }
 }
 
 /**
- * Since February 2022 All the hashtag-vercel tags found in the commit message triggering the deploy. For example, #VERCEL_DO_SOMETHING
+ * Since February 2022 All the hashtag-vercel tags found in the commit message triggering the
+ * deploy. For example, #VERCEL_DO_SOMETHING
  */
-class UserEventPayloadWithChoiceJobJobBitbucketPushGitHashtagVercelItemEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class UserEventPayloadWithChoiceJobJobBitbucketPushGitHashtagVercelItemEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is UserEventPayloadWithChoiceJobJobBitbucketPushGitHashtagVercelItemEnum && value == other.value
+        other is UserEventPayloadWithChoiceJobJobBitbucketPushGitHashtagVercelItemEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
         val VERCEL_BUILD_MACHINE_TURBO =
-            UserEventPayloadWithChoiceJobJobBitbucketPushGitHashtagVercelItemEnum("#VERCEL_BUILD_MACHINE=TURBO")
+            UserEventPayloadWithChoiceJobJobBitbucketPushGitHashtagVercelItemEnum(
+                "#VERCEL_BUILD_MACHINE=TURBO"
+            )
         @JvmField
-        val VERCEL_BUILD_PRIO_1 = UserEventPayloadWithChoiceJobJobBitbucketPushGitHashtagVercelItemEnum("#VERCEL_BUILD_PRIO_1")
+        val VERCEL_BUILD_PRIO_1 =
+            UserEventPayloadWithChoiceJobJobBitbucketPushGitHashtagVercelItemEnum(
+                "#VERCEL_BUILD_PRIO_1"
+            )
         @JvmField
-        val VERCEL_BUILD_PRIO_10 = UserEventPayloadWithChoiceJobJobBitbucketPushGitHashtagVercelItemEnum("#VERCEL_BUILD_PRIO_10")
+        val VERCEL_BUILD_PRIO_10 =
+            UserEventPayloadWithChoiceJobJobBitbucketPushGitHashtagVercelItemEnum(
+                "#VERCEL_BUILD_PRIO_10"
+            )
         @JvmField
-        val VERCEL_BUILD_PRIO_2 = UserEventPayloadWithChoiceJobJobBitbucketPushGitHashtagVercelItemEnum("#VERCEL_BUILD_PRIO_2")
+        val VERCEL_BUILD_PRIO_2 =
+            UserEventPayloadWithChoiceJobJobBitbucketPushGitHashtagVercelItemEnum(
+                "#VERCEL_BUILD_PRIO_2"
+            )
         @JvmField
-        val VERCEL_BUILD_PRIO_3 = UserEventPayloadWithChoiceJobJobBitbucketPushGitHashtagVercelItemEnum("#VERCEL_BUILD_PRIO_3")
+        val VERCEL_BUILD_PRIO_3 =
+            UserEventPayloadWithChoiceJobJobBitbucketPushGitHashtagVercelItemEnum(
+                "#VERCEL_BUILD_PRIO_3"
+            )
         @JvmField
-        val VERCEL_BUILD_PRIO_4 = UserEventPayloadWithChoiceJobJobBitbucketPushGitHashtagVercelItemEnum("#VERCEL_BUILD_PRIO_4")
+        val VERCEL_BUILD_PRIO_4 =
+            UserEventPayloadWithChoiceJobJobBitbucketPushGitHashtagVercelItemEnum(
+                "#VERCEL_BUILD_PRIO_4"
+            )
         @JvmField
-        val VERCEL_BUILD_PRIO_5 = UserEventPayloadWithChoiceJobJobBitbucketPushGitHashtagVercelItemEnum("#VERCEL_BUILD_PRIO_5")
+        val VERCEL_BUILD_PRIO_5 =
+            UserEventPayloadWithChoiceJobJobBitbucketPushGitHashtagVercelItemEnum(
+                "#VERCEL_BUILD_PRIO_5"
+            )
         @JvmField
-        val VERCEL_BUILD_PRIO_6 = UserEventPayloadWithChoiceJobJobBitbucketPushGitHashtagVercelItemEnum("#VERCEL_BUILD_PRIO_6")
+        val VERCEL_BUILD_PRIO_6 =
+            UserEventPayloadWithChoiceJobJobBitbucketPushGitHashtagVercelItemEnum(
+                "#VERCEL_BUILD_PRIO_6"
+            )
         @JvmField
-        val VERCEL_BUILD_PRIO_7 = UserEventPayloadWithChoiceJobJobBitbucketPushGitHashtagVercelItemEnum("#VERCEL_BUILD_PRIO_7")
+        val VERCEL_BUILD_PRIO_7 =
+            UserEventPayloadWithChoiceJobJobBitbucketPushGitHashtagVercelItemEnum(
+                "#VERCEL_BUILD_PRIO_7"
+            )
         @JvmField
-        val VERCEL_BUILD_PRIO_8 = UserEventPayloadWithChoiceJobJobBitbucketPushGitHashtagVercelItemEnum("#VERCEL_BUILD_PRIO_8")
+        val VERCEL_BUILD_PRIO_8 =
+            UserEventPayloadWithChoiceJobJobBitbucketPushGitHashtagVercelItemEnum(
+                "#VERCEL_BUILD_PRIO_8"
+            )
         @JvmField
-        val VERCEL_BUILD_PRIO_9 = UserEventPayloadWithChoiceJobJobBitbucketPushGitHashtagVercelItemEnum("#VERCEL_BUILD_PRIO_9")
+        val VERCEL_BUILD_PRIO_9 =
+            UserEventPayloadWithChoiceJobJobBitbucketPushGitHashtagVercelItemEnum(
+                "#VERCEL_BUILD_PRIO_9"
+            )
         @JvmField
         val VERCEL_SDDJ_AFTER_GET_REPO_FORCE_CANCEL =
             UserEventPayloadWithChoiceJobJobBitbucketPushGitHashtagVercelItemEnum(
-            "#VERCEL_SDDJ_AFTER_GET_REPO_FORCE_CANCEL"
-        )
+                "#VERCEL_SDDJ_AFTER_GET_REPO_FORCE_CANCEL"
+            )
         @JvmField
         val VERCEL_SDDJ_AFTER_GET_REPO_FORCE_ERROR =
             UserEventPayloadWithChoiceJobJobBitbucketPushGitHashtagVercelItemEnum(
-            "#VERCEL_SDDJ_AFTER_GET_REPO_FORCE_ERROR"
-        )
+                "#VERCEL_SDDJ_AFTER_GET_REPO_FORCE_ERROR"
+            )
         @JvmField
         val VERCEL_SDDJ_AFTER_VERIFY_FORCE_CANCEL =
             UserEventPayloadWithChoiceJobJobBitbucketPushGitHashtagVercelItemEnum(
-            "#VERCEL_SDDJ_AFTER_VERIFY_FORCE_CANCEL"
-        )
+                "#VERCEL_SDDJ_AFTER_VERIFY_FORCE_CANCEL"
+            )
         @JvmField
         val VERCEL_SDDJ_AFTER_VERIFY_FORCE_ERROR =
-            UserEventPayloadWithChoiceJobJobBitbucketPushGitHashtagVercelItemEnum("#VERCEL_SDDJ_AFTER_VERIFY_FORCE_ERROR")
+            UserEventPayloadWithChoiceJobJobBitbucketPushGitHashtagVercelItemEnum(
+                "#VERCEL_SDDJ_AFTER_VERIFY_FORCE_ERROR"
+            )
         @JvmField
         val VERCEL_SDDJ_BEFORE_BUILD_JOB_QUEUED_ERROR =
             UserEventPayloadWithChoiceJobJobBitbucketPushGitHashtagVercelItemEnum(
-            "#VERCEL_SDDJ_BEFORE_BUILD_JOB_QUEUED_ERROR"
-        )
+                "#VERCEL_SDDJ_BEFORE_BUILD_JOB_QUEUED_ERROR"
+            )
         @JvmField
         val VERCEL_SDDJ_FORCE_GIT_FORK_ERROR =
-            UserEventPayloadWithChoiceJobJobBitbucketPushGitHashtagVercelItemEnum("#VERCEL_SDDJ_FORCE_GIT_FORK_ERROR")
+            UserEventPayloadWithChoiceJobJobBitbucketPushGitHashtagVercelItemEnum(
+                "#VERCEL_SDDJ_FORCE_GIT_FORK_ERROR"
+            )
         @JvmField
-        val VERCEL_SKIP = UserEventPayloadWithChoiceJobJobBitbucketPushGitHashtagVercelItemEnum("#VERCEL_SKIP")
+        val VERCEL_SKIP =
+            UserEventPayloadWithChoiceJobJobBitbucketPushGitHashtagVercelItemEnum("#VERCEL_SKIP")
         @JvmField
-        val VERCEL_V0_MESSAGE = UserEventPayloadWithChoiceJobJobBitbucketPushGitHashtagVercelItemEnum("#VERCEL_V0_MESSAGE")
+        val VERCEL_V0_MESSAGE =
+            UserEventPayloadWithChoiceJobJobBitbucketPushGitHashtagVercelItemEnum(
+                "#VERCEL_V0_MESSAGE"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = UserEventPayloadWithChoiceJobJobBitbucketPushGitHashtagVercelItemEnum(value)
+        fun fromValue(value: String) =
+            UserEventPayloadWithChoiceJobJobBitbucketPushGitHashtagVercelItemEnum(value)
     }
 }
 
@@ -567,15 +753,16 @@ data class UserEventPayloadWithChoiceJobJobBitbucketNowCommentHeadInfo(
     val ref: String,
     val repoUuid: String,
     val sha: String,
-    val slug: String
+    val slug: String,
 ) : SdkResource()
 
 data class UserEventPayloadWithChoiceJobJobBitbucketNowCommentGitComments(
     val onCommit: Boolean,
-    val onPullRequest: Boolean
+    val onPullRequest: Boolean,
 ) : SdkResource()
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class UserEventPayloadWithChoiceJobJobBitbucketNowComment(
     val headInfo: UserEventPayloadWithChoiceJobJobBitbucketNowCommentHeadInfo,
     val name: String,
@@ -593,27 +780,34 @@ data class UserEventPayloadWithChoiceJobJobBitbucketNowComment(
     val eventful: Boolean? = null,
     val gitComments: UserEventPayloadWithChoiceJobJobBitbucketNowCommentGitComments? = null,
     val linkedProjectId: String? = null,
-    val projectId: String? = null
+    val projectId: String? = null,
 ) : SdkResource(), UserEventPayloadWithChoiceJobJob
 
-class UserEventPayloadWithChoiceJobJobBitbucketNowCommentProviderEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class UserEventPayloadWithChoiceJobJobBitbucketNowCommentProviderEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is UserEventPayloadWithChoiceJobJobBitbucketNowCommentProviderEnum && value == other.value
+        other is UserEventPayloadWithChoiceJobJobBitbucketNowCommentProviderEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val BITBUCKET = UserEventPayloadWithChoiceJobJobBitbucketNowCommentProviderEnum("bitbucket")
+        @JvmField
+        val BITBUCKET = UserEventPayloadWithChoiceJobJobBitbucketNowCommentProviderEnum("bitbucket")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = UserEventPayloadWithChoiceJobJobBitbucketNowCommentProviderEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            UserEventPayloadWithChoiceJobJobBitbucketNowCommentProviderEnum(value)
     }
 }
 
-enum class UserEventPayloadWithChoiceJobJobBitbucketNowCommentTypeEnum(@JsonValue val value: String) {
+enum class UserEventPayloadWithChoiceJobJobBitbucketNowCommentTypeEnum(
+    @JsonValue val value: String
+) {
     BITBUCKET_NOW_COMMENT("bitbucket-now-comment");
 
     override fun toString() = value
@@ -621,63 +815,69 @@ enum class UserEventPayloadWithChoiceJobJobBitbucketNowCommentTypeEnum(@JsonValu
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Information about the head commit/branch for a GitHub repository
- */
+/** Information about the head commit/branch for a GitHub repository */
 data class UserEventPayloadWithChoiceJobJobPrHeadInfo(
     val org: String,
     val ref: String,
     val repo: String,
     val repoId: Double,
-    val sha: String
+    val sha: String,
 ) : SdkResource()
 
 data class UserEventPayloadWithChoiceJobJobPrDeployHook(
     val createdAt: Double,
     val id: String,
     val name: String,
-    val ref: String
+    val ref: String,
 ) : SdkResource()
 
 /**
- * Since June 2023 Determines if comments should be posted to the git host. Replaces `github.silent` in the vercel.json.
+ * Since June 2023 Determines if comments should be posted to the git host. Replaces `github.silent`
+ * in the vercel.json.
  */
 data class UserEventPayloadWithChoiceJobJobPrGitComments(
     val onCommit: Boolean,
-    val onPullRequest: Boolean
+    val onPullRequest: Boolean,
 ) : SdkResource()
 
 /**
- * Since March 2026 Records a successful NSNB auto-add result so later GitHub PR comments can deterministically explain
- * why this SHA was allowed to deploy.
+ * Since March 2026 Records a successful NSNB auto-add result so later GitHub PR comments can
+ * deterministically explain why this SHA was allowed to deploy.
  */
 data class UserEventPayloadWithChoiceJobJobPrNsnbSideEffect(
     val action: UserEventPayloadWithChoiceJobJobPrNsnbSideEffectActionEnum,
-    val gitUserLogin: String
+    val gitUserLogin: String,
 ) : SdkResource()
 
-class UserEventPayloadWithChoiceJobJobPrNsnbSideEffectActionEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class UserEventPayloadWithChoiceJobJobPrNsnbSideEffectActionEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is UserEventPayloadWithChoiceJobJobPrNsnbSideEffectActionEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val AUTO_APPROVED_MEMBER = UserEventPayloadWithChoiceJobJobPrNsnbSideEffectActionEnum("auto-approved-member")
+        val AUTO_APPROVED_MEMBER =
+            UserEventPayloadWithChoiceJobJobPrNsnbSideEffectActionEnum("auto-approved-member")
         @JvmField
         val AUTO_APPROVED_PENDING_INVITE =
-            UserEventPayloadWithChoiceJobJobPrNsnbSideEffectActionEnum("auto-approved-pending-invite")
+            UserEventPayloadWithChoiceJobJobPrNsnbSideEffectActionEnum(
+                "auto-approved-pending-invite"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = UserEventPayloadWithChoiceJobJobPrNsnbSideEffectActionEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            UserEventPayloadWithChoiceJobJobPrNsnbSideEffectActionEnum(value)
     }
 }

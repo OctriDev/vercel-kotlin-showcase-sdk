@@ -14,68 +14,78 @@ import dev.octri.showcase.vercel.SdkResource
 
 data class UserEventPayloadWithNextRoleAccessGroup(
     val id: String,
-    val name: String
+    val name: String,
 ) : SdkResource()
 
 data class UserEventPayloadWithNextRoleProject(
     val id: String,
-    val name: String? = null
+    val name: String? = null,
 ) : SdkResource()
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class UserEventPayloadWithNextRole(
     val accessGroup: UserEventPayloadWithNextRoleAccessGroup,
     val project: UserEventPayloadWithNextRoleProject,
     @JsonProperty("next_role") val nextRole: UserEventPayloadWithNextRoleNextRoleEnum? = null,
-    @JsonProperty("previous_role") val previousRole: UserEventPayloadWithNextRolePreviousRoleEnum? = null
+    @JsonProperty("previous_role")
+    val previousRole: UserEventPayloadWithNextRolePreviousRoleEnum? = null,
 ) : SdkResource(), UserEventPayload
 
-class UserEventPayloadWithNextRoleNextRoleEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class UserEventPayloadWithNextRoleNextRoleEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is UserEventPayloadWithNextRoleNextRoleEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField val ADMIN = UserEventPayloadWithNextRoleNextRoleEnum("ADMIN")
-        @JvmField val PROJECT_DEVELOPER = UserEventPayloadWithNextRoleNextRoleEnum("PROJECT_DEVELOPER")
+        @JvmField
+        val PROJECT_DEVELOPER = UserEventPayloadWithNextRoleNextRoleEnum("PROJECT_DEVELOPER")
         @JvmField val PROJECT_GUEST = UserEventPayloadWithNextRoleNextRoleEnum("PROJECT_GUEST")
         @JvmField val PROJECT_VIEWER = UserEventPayloadWithNextRoleNextRoleEnum("PROJECT_VIEWER")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = UserEventPayloadWithNextRoleNextRoleEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = UserEventPayloadWithNextRoleNextRoleEnum(value)
     }
 }
 
-class UserEventPayloadWithNextRolePreviousRoleEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class UserEventPayloadWithNextRolePreviousRoleEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is UserEventPayloadWithNextRolePreviousRoleEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField val ADMIN = UserEventPayloadWithNextRolePreviousRoleEnum("ADMIN")
-        @JvmField val PROJECT_DEVELOPER = UserEventPayloadWithNextRolePreviousRoleEnum("PROJECT_DEVELOPER")
+        @JvmField
+        val PROJECT_DEVELOPER = UserEventPayloadWithNextRolePreviousRoleEnum("PROJECT_DEVELOPER")
         @JvmField val PROJECT_GUEST = UserEventPayloadWithNextRolePreviousRoleEnum("PROJECT_GUEST")
-        @JvmField val PROJECT_VIEWER = UserEventPayloadWithNextRolePreviousRoleEnum("PROJECT_VIEWER")
+        @JvmField
+        val PROJECT_VIEWER = UserEventPayloadWithNextRolePreviousRoleEnum("PROJECT_VIEWER")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = UserEventPayloadWithNextRolePreviousRoleEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = UserEventPayloadWithNextRolePreviousRoleEnum(value)
     }
 }
 
 data class UserEventPayloadWithEntitlementsAddedAccessGroup(
     val id: String,
-    val name: String
+    val name: String,
 ) : SdkResource()
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class UserEventPayloadWithEntitlementsAdded(
     val accessGroup: UserEventPayloadWithEntitlementsAddedAccessGroup,
     val entitlementsAdded: List<String>? = null,
@@ -85,30 +95,32 @@ data class UserEventPayloadWithEntitlementsAdded(
     val previousTeamPermissions: List<String>? = null,
     val previousTeamRoles: List<String>? = null,
     val teamPermissions: List<String>? = null,
-    val teamRoles: List<String>? = null
+    val teamRoles: List<String>? = null,
 ) : SdkResource(), UserEventPayload
 
 data class UserEventPayloadWithOptionalAccessGroupNameAccessGroup(
     val id: String,
-    val name: String? = null
+    val name: String? = null,
 ) : SdkResource()
 
 data class UserEventPayloadWithOptionalAccessGroupNameUser(
     val id: String,
-    val username: String? = null
+    val username: String? = null,
 ) : SdkResource()
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class UserEventPayloadWithOptionalAccessGroupName(
     val accessGroup: UserEventPayloadWithOptionalAccessGroupNameAccessGroup,
     val user: UserEventPayloadWithOptionalAccessGroupNameUser,
-    val directoryType: String? = null
+    val directoryType: String? = null,
 ) : SdkResource(), UserEventPayload
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class UserEventPayloadWithOnlyCurrencyAndPrice(
     val currency: String? = null,
-    val price: Double? = null
+    val price: Double? = null,
 ) : SdkResource(), UserEventPayload
 
 data class UserEventPayloadWithAliasUpdatedAtDeployment(
@@ -117,49 +129,73 @@ data class UserEventPayloadWithAliasUpdatedAtDeployment(
     val name: String,
     val url: String,
     /**
-     * A narrowed subset of the deployment's `readyStateReasonInternal` — only values in the public allowlist are
-     * permitted here. Callers should run their raw reason through `toAllowListedReadyStateReasonInternal` from
-     * `@api/events` before assigning. This keeps abuse / moderation / admin reasons out of the public activity log.
+     * A narrowed subset of the deployment's `readyStateReasonInternal` — only values in the public
+     * allowlist are permitted here. Callers should run their raw reason through
+     * `toAllowListedReadyStateReasonInternal` from `@api/events` before assigning. This keeps abuse
+     * / moderation / admin reasons out of the public activity log.
      */
-    val allowListedReadyStateReasonInternal: UserEventPayloadWithAliasUpdatedAtDeploymentAllowListedReadyStateReasonInternalEnum? =
+    val allowListedReadyStateReasonInternal:
+        UserEventPayloadWithAliasUpdatedAtDeploymentAllowListedReadyStateReasonInternalEnum? =
         null,
-    val readyState: String? = null
+    val readyState: String? = null,
 ) : SdkResource()
 
 /**
- * A narrowed subset of the deployment's `readyStateReasonInternal` — only values in the public allowlist are permitted
- * here. Callers should run their raw reason through `toAllowListedReadyStateReasonInternal` from `@api/events` before
- * assigning. This keeps abuse / moderation / admin reasons out of the public activity log.
+ * A narrowed subset of the deployment's `readyStateReasonInternal` — only values in the public
+ * allowlist are permitted here. Callers should run their raw reason through
+ * `toAllowListedReadyStateReasonInternal` from `@api/events` before assigning. This keeps abuse /
+ * moderation / admin reasons out of the public activity log.
  */
-class UserEventPayloadWithAliasUpdatedAtDeploymentAllowListedReadyStateReasonInternalEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class UserEventPayloadWithAliasUpdatedAtDeploymentAllowListedReadyStateReasonInternalEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is UserEventPayloadWithAliasUpdatedAtDeploymentAllowListedReadyStateReasonInternalEnum &&
+        other is
+            UserEventPayloadWithAliasUpdatedAtDeploymentAllowListedReadyStateReasonInternalEnum &&
             value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val EARLY_IGNORE_STEP = UserEventPayloadWithAliasUpdatedAtDeploymentAllowListedReadyStateReasonInternalEnum("EARLY_IGNORE_STEP")
+        val EARLY_IGNORE_STEP =
+            UserEventPayloadWithAliasUpdatedAtDeploymentAllowListedReadyStateReasonInternalEnum(
+                "EARLY_IGNORE_STEP"
+            )
         @JvmField
-        val IGNORE_STEP = UserEventPayloadWithAliasUpdatedAtDeploymentAllowListedReadyStateReasonInternalEnum("IGNORE_STEP")
+        val IGNORE_STEP =
+            UserEventPayloadWithAliasUpdatedAtDeploymentAllowListedReadyStateReasonInternalEnum(
+                "IGNORE_STEP"
+            )
         @JvmField
-        val NAMESPACE_PRUNED = UserEventPayloadWithAliasUpdatedAtDeploymentAllowListedReadyStateReasonInternalEnum("NAMESPACE_PRUNED")
+        val NAMESPACE_PRUNED =
+            UserEventPayloadWithAliasUpdatedAtDeploymentAllowListedReadyStateReasonInternalEnum(
+                "NAMESPACE_PRUNED"
+            )
         @JvmField
-        val UNAFFECTED_PROJECT = UserEventPayloadWithAliasUpdatedAtDeploymentAllowListedReadyStateReasonInternalEnum("UNAFFECTED_PROJECT")
+        val UNAFFECTED_PROJECT =
+            UserEventPayloadWithAliasUpdatedAtDeploymentAllowListedReadyStateReasonInternalEnum(
+                "UNAFFECTED_PROJECT"
+            )
         @JvmField
-        val UNVERIFIED_COMMIT = UserEventPayloadWithAliasUpdatedAtDeploymentAllowListedReadyStateReasonInternalEnum("UNVERIFIED_COMMIT")
+        val UNVERIFIED_COMMIT =
+            UserEventPayloadWithAliasUpdatedAtDeploymentAllowListedReadyStateReasonInternalEnum(
+                "UNVERIFIED_COMMIT"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = UserEventPayloadWithAliasUpdatedAtDeploymentAllowListedReadyStateReasonInternalEnum(value)
+        fun fromValue(value: String) =
+            UserEventPayloadWithAliasUpdatedAtDeploymentAllowListedReadyStateReasonInternalEnum(
+                value
+            )
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class UserEventPayloadWithAliasUpdatedAt(
     val alias: String? = null,
     val aliasId: String? = null,
@@ -172,7 +208,7 @@ data class UserEventPayloadWithAliasUpdatedAt(
     val redirectStatusCode: Double? = null,
     val ruleCount: Double? = null,
     val system: Boolean? = null,
-    val target: String? = null
+    val target: String? = null,
 ) : SdkResource(), UserEventPayload
 
 data class UserEventPayloadWithAliasCountDeployment(
@@ -181,118 +217,143 @@ data class UserEventPayloadWithAliasCountDeployment(
     val name: String,
     val url: String,
     /**
-     * A narrowed subset of the deployment's `readyStateReasonInternal` — only values in the public allowlist are
-     * permitted here. Callers should run their raw reason through `toAllowListedReadyStateReasonInternal` from
-     * `@api/events` before assigning. This keeps abuse / moderation / admin reasons out of the public activity log.
+     * A narrowed subset of the deployment's `readyStateReasonInternal` — only values in the public
+     * allowlist are permitted here. Callers should run their raw reason through
+     * `toAllowListedReadyStateReasonInternal` from `@api/events` before assigning. This keeps abuse
+     * / moderation / admin reasons out of the public activity log.
      */
-    val allowListedReadyStateReasonInternal: UserEventPayloadWithAliasCountDeploymentAllowListedReadyStateReasonInternalEnum? =
+    val allowListedReadyStateReasonInternal:
+        UserEventPayloadWithAliasCountDeploymentAllowListedReadyStateReasonInternalEnum? =
         null,
-    val readyState: String? = null
+    val readyState: String? = null,
 ) : SdkResource()
 
 /**
- * A narrowed subset of the deployment's `readyStateReasonInternal` — only values in the public allowlist are permitted
- * here. Callers should run their raw reason through `toAllowListedReadyStateReasonInternal` from `@api/events` before
- * assigning. This keeps abuse / moderation / admin reasons out of the public activity log.
+ * A narrowed subset of the deployment's `readyStateReasonInternal` — only values in the public
+ * allowlist are permitted here. Callers should run their raw reason through
+ * `toAllowListedReadyStateReasonInternal` from `@api/events` before assigning. This keeps abuse /
+ * moderation / admin reasons out of the public activity log.
  */
-class UserEventPayloadWithAliasCountDeploymentAllowListedReadyStateReasonInternalEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class UserEventPayloadWithAliasCountDeploymentAllowListedReadyStateReasonInternalEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is UserEventPayloadWithAliasCountDeploymentAllowListedReadyStateReasonInternalEnum && value == other.value
+        other is UserEventPayloadWithAliasCountDeploymentAllowListedReadyStateReasonInternalEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val EARLY_IGNORE_STEP = UserEventPayloadWithAliasCountDeploymentAllowListedReadyStateReasonInternalEnum("EARLY_IGNORE_STEP")
+        val EARLY_IGNORE_STEP =
+            UserEventPayloadWithAliasCountDeploymentAllowListedReadyStateReasonInternalEnum(
+                "EARLY_IGNORE_STEP"
+            )
         @JvmField
-        val IGNORE_STEP = UserEventPayloadWithAliasCountDeploymentAllowListedReadyStateReasonInternalEnum("IGNORE_STEP")
+        val IGNORE_STEP =
+            UserEventPayloadWithAliasCountDeploymentAllowListedReadyStateReasonInternalEnum(
+                "IGNORE_STEP"
+            )
         @JvmField
-        val NAMESPACE_PRUNED = UserEventPayloadWithAliasCountDeploymentAllowListedReadyStateReasonInternalEnum("NAMESPACE_PRUNED")
+        val NAMESPACE_PRUNED =
+            UserEventPayloadWithAliasCountDeploymentAllowListedReadyStateReasonInternalEnum(
+                "NAMESPACE_PRUNED"
+            )
         @JvmField
-        val UNAFFECTED_PROJECT = UserEventPayloadWithAliasCountDeploymentAllowListedReadyStateReasonInternalEnum("UNAFFECTED_PROJECT")
+        val UNAFFECTED_PROJECT =
+            UserEventPayloadWithAliasCountDeploymentAllowListedReadyStateReasonInternalEnum(
+                "UNAFFECTED_PROJECT"
+            )
         @JvmField
-        val UNVERIFIED_COMMIT = UserEventPayloadWithAliasCountDeploymentAllowListedReadyStateReasonInternalEnum("UNVERIFIED_COMMIT")
+        val UNVERIFIED_COMMIT =
+            UserEventPayloadWithAliasCountDeploymentAllowListedReadyStateReasonInternalEnum(
+                "UNVERIFIED_COMMIT"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = UserEventPayloadWithAliasCountDeploymentAllowListedReadyStateReasonInternalEnum(value)
+        fun fromValue(value: String) =
+            UserEventPayloadWithAliasCountDeploymentAllowListedReadyStateReasonInternalEnum(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class UserEventPayloadWithAliasCount(
     val aliasCount: Double,
     val projectId: String,
-    val deployment: UserEventPayloadWithAliasCountDeployment? = null
+    val deployment: UserEventPayloadWithAliasCountDeployment? = null,
 ) : SdkResource(), UserEventPayload
 
-data class UserEventPayloadWithNewTeamAndAliasNewTeam(
-    val name: String
-) : SdkResource()
+data class UserEventPayloadWithNewTeamAndAliasNewTeam(val name: String) : SdkResource()
 
-data class UserEventPayloadWithNewTeamAndAliasOldTeam(
-    val name: String
-) : SdkResource()
+data class UserEventPayloadWithNewTeamAndAliasOldTeam(val name: String) : SdkResource()
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class UserEventPayloadWithNewTeamAndAlias(
     val alias: String,
     val name: String? = null,
     val newTeam: UserEventPayloadWithNewTeamAndAliasNewTeam? = null,
-    val oldTeam: UserEventPayloadWithNewTeamAndAliasOldTeam? = null
+    val oldTeam: UserEventPayloadWithNewTeamAndAliasOldTeam? = null,
 ) : SdkResource(), UserEventPayload
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class UserEventPayloadWithAliasId(
     val alias: String,
     val aliasId: String,
     @get:JsonInclude val deploymentId: String?,
-    val name: String? = null
+    val name: String? = null,
 ) : SdkResource(), UserEventPayload
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class UserEventPayloadWithOptionalEmailAndUsername(
     val alias: String? = null,
     val email: String? = null,
-    val username: String? = null
+    val username: String? = null,
 ) : SdkResource(), UserEventPayload
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-data class UserEventPayloadWithOnlyAlias(
-    val alias: String? = null
-) : SdkResource(), UserEventPayload
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+data class UserEventPayloadWithOnlyAlias(val alias: String? = null) :
+    SdkResource(), UserEventPayload
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class UserEventPayloadWithOnlyAliasAndEmail(
     val alias: String? = null,
-    val email: String? = null
+    val email: String? = null,
 ) : SdkResource(), UserEventPayload
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class UserEventPayloadWithOptionalAliasIdAndProjectId(
     val alias: String? = null,
     val aliasId: String? = null,
     val projectId: String? = null,
-    val projectName: String? = null
+    val projectName: String? = null,
 ) : SdkResource(), UserEventPayload
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class UserEventPayloadWithActionRemoved(
     val action: UserEventPayloadWithActionRemovedActionEnum,
     val alias: String,
     val projectName: String,
-    val projectId: String? = null
+    val projectId: String? = null,
 ) : SdkResource(), UserEventPayload
 
-class UserEventPayloadWithActionRemovedActionEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class UserEventPayloadWithActionRemovedActionEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is UserEventPayloadWithActionRemovedActionEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -301,45 +362,51 @@ class UserEventPayloadWithActionRemovedActionEnum private constructor(
         @JvmField val REMOVED = UserEventPayloadWithActionRemovedActionEnum("removed")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = UserEventPayloadWithActionRemovedActionEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = UserEventPayloadWithActionRemovedActionEnum(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class UserEventPayloadWithOnlyAliasAndDeploymentUrl(
     val alias: String,
-    val deploymentUrl: String
+    val deploymentUrl: String,
 ) : SdkResource(), UserEventPayload
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class UserEventPayloadWithOptionalUserIdAndAliasWithoutAliasId(
     val alias: String? = null,
     val userId: String? = null,
-    val username: String? = null
+    val username: String? = null,
 ) : SdkResource(), UserEventPayload
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class UserEventPayloadWithOptionalAliasIdAndUserId(
     val alias: String? = null,
     val aliasId: String? = null,
     val userId: String? = null,
-    val username: String? = null
+    val username: String? = null,
 ) : SdkResource(), UserEventPayload
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class UserEventPayloadWithScopes(
     val appName: String,
     val scopes: List<UserEventPayloadWithScopesScopesItemEnum>,
     val appId: String? = null,
-    val permissions: List<UserEventPayloadWithScopesPermissionsItemEnum>? = null
+    val permissions: List<UserEventPayloadWithScopesPermissionsItemEnum>? = null,
 ) : SdkResource(), UserEventPayload
 
-class UserEventPayloadWithScopesScopesItemEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class UserEventPayloadWithScopesScopesItemEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is UserEventPayloadWithScopesScopesItemEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -350,23 +417,29 @@ class UserEventPayloadWithScopesScopesItemEnum private constructor(
         @JvmField val PROFILE = UserEventPayloadWithScopesScopesItemEnum("profile")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = UserEventPayloadWithScopesScopesItemEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = UserEventPayloadWithScopesScopesItemEnum(value)
     }
 }
 
-class UserEventPayloadWithScopesPermissionsItemEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class UserEventPayloadWithScopesPermissionsItemEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is UserEventPayloadWithScopesPermissionsItemEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField val UNKNOWN = UserEventPayloadWithScopesPermissionsItemEnum("*")
-        @JvmField val MANAGE_SPEED_INSIGHTS = UserEventPayloadWithScopesPermissionsItemEnum("manage:speed-insights")
-        @JvmField val MANAGE_WEB_ANALYTICS = UserEventPayloadWithScopesPermissionsItemEnum("manage:web-analytics")
+        @JvmField
+        val MANAGE_SPEED_INSIGHTS =
+            UserEventPayloadWithScopesPermissionsItemEnum("manage:speed-insights")
+        @JvmField
+        val MANAGE_WEB_ANALYTICS =
+            UserEventPayloadWithScopesPermissionsItemEnum("manage:web-analytics")
         @JvmField
         val READ_WRITE_AI_GATEWAY_API_KEY =
             UserEventPayloadWithScopesPermissionsItemEnum("read-write:ai-gateway-api-key")
@@ -380,80 +453,121 @@ class UserEventPayloadWithScopesPermissionsItemEnum private constructor(
         val READ_WRITE_AI_GATEWAY_PRIVATE_MODELS =
             UserEventPayloadWithScopesPermissionsItemEnum("read-write:ai-gateway-private-models")
         @JvmField
-        val READ_WRITE_AI_GATEWAY_RULES = UserEventPayloadWithScopesPermissionsItemEnum("read-write:ai-gateway-rules")
+        val READ_WRITE_AI_GATEWAY_RULES =
+            UserEventPayloadWithScopesPermissionsItemEnum("read-write:ai-gateway-rules")
         @JvmField
-        val READ_WRITE_AI_GATEWAY_VIRTUAL_MODEL_CONFIGS = UserEventPayloadWithScopesPermissionsItemEnum(
-            "read-write:ai-gateway-virtual-model-configs"
-        )
-        @JvmField val READ_WRITE_ALERTS = UserEventPayloadWithScopesPermissionsItemEnum("read-write:alerts")
-        @JvmField val READ_WRITE_AUTOMATIONS = UserEventPayloadWithScopesPermissionsItemEnum("read-write:automations")
-        @JvmField val READ_WRITE_BILLING = UserEventPayloadWithScopesPermissionsItemEnum("read-write:billing")
-        @JvmField val READ_WRITE_BLOB = UserEventPayloadWithScopesPermissionsItemEnum("read-write:blob")
-        @JvmField val READ_WRITE_CONNECT = UserEventPayloadWithScopesPermissionsItemEnum("read-write:connect")
-        @JvmField val READ_WRITE_DEPLOYMENT = UserEventPayloadWithScopesPermissionsItemEnum("read-write:deployment")
-        @JvmField val READ_WRITE_DOMAIN = UserEventPayloadWithScopesPermissionsItemEnum("read-write:domain")
+        val READ_WRITE_AI_GATEWAY_VIRTUAL_MODEL_CONFIGS =
+            UserEventPayloadWithScopesPermissionsItemEnum(
+                "read-write:ai-gateway-virtual-model-configs"
+            )
         @JvmField
-        val READ_WRITE_DOMAIN_REGISTRAR = UserEventPayloadWithScopesPermissionsItemEnum("read-write:domain-registrar")
-        @JvmField val READ_WRITE_DRAINS = UserEventPayloadWithScopesPermissionsItemEnum("read-write:drains")
-        @JvmField val READ_WRITE_EDGE_CACHE = UserEventPayloadWithScopesPermissionsItemEnum("read-write:edge-cache")
-        @JvmField val READ_WRITE_EDGE_CONFIG = UserEventPayloadWithScopesPermissionsItemEnum("read-write:edge-config")
-        @JvmField val READ_WRITE_FIREWALL = UserEventPayloadWithScopesPermissionsItemEnum("read-write:firewall")
+        val READ_WRITE_ALERTS = UserEventPayloadWithScopesPermissionsItemEnum("read-write:alerts")
+        @JvmField
+        val READ_WRITE_AUTOMATIONS =
+            UserEventPayloadWithScopesPermissionsItemEnum("read-write:automations")
+        @JvmField
+        val READ_WRITE_BILLING = UserEventPayloadWithScopesPermissionsItemEnum("read-write:billing")
+        @JvmField
+        val READ_WRITE_BLOB = UserEventPayloadWithScopesPermissionsItemEnum("read-write:blob")
+        @JvmField
+        val READ_WRITE_CONNECT = UserEventPayloadWithScopesPermissionsItemEnum("read-write:connect")
+        @JvmField
+        val READ_WRITE_DEPLOYMENT =
+            UserEventPayloadWithScopesPermissionsItemEnum("read-write:deployment")
+        @JvmField
+        val READ_WRITE_DOMAIN = UserEventPayloadWithScopesPermissionsItemEnum("read-write:domain")
+        @JvmField
+        val READ_WRITE_DOMAIN_REGISTRAR =
+            UserEventPayloadWithScopesPermissionsItemEnum("read-write:domain-registrar")
+        @JvmField
+        val READ_WRITE_DRAINS = UserEventPayloadWithScopesPermissionsItemEnum("read-write:drains")
+        @JvmField
+        val READ_WRITE_EDGE_CACHE =
+            UserEventPayloadWithScopesPermissionsItemEnum("read-write:edge-cache")
+        @JvmField
+        val READ_WRITE_EDGE_CONFIG =
+            UserEventPayloadWithScopesPermissionsItemEnum("read-write:edge-config")
+        @JvmField
+        val READ_WRITE_FIREWALL =
+            UserEventPayloadWithScopesPermissionsItemEnum("read-write:firewall")
         @JvmField
         val READ_WRITE_INTEGRATION_CONFIGURATION =
             UserEventPayloadWithScopesPermissionsItemEnum("read-write:integration-configuration")
         @JvmField
         val READ_WRITE_INTEGRATION_RESOURCE =
             UserEventPayloadWithScopesPermissionsItemEnum("read-write:integration-resource")
-        @JvmField val READ_WRITE_KMS = UserEventPayloadWithScopesPermissionsItemEnum("read-write:kms")
-        @JvmField val READ_WRITE_MESSAGEBOARD = UserEventPayloadWithScopesPermissionsItemEnum("read-write:messageboard")
-        @JvmField val READ_WRITE_PROJECT = UserEventPayloadWithScopesPermissionsItemEnum("read-write:project")
         @JvmField
-        val READ_WRITE_PROJECT_ENV_VARS = UserEventPayloadWithScopesPermissionsItemEnum("read-write:project-env-vars")
+        val READ_WRITE_KMS = UserEventPayloadWithScopesPermissionsItemEnum("read-write:kms")
         @JvmField
-        val READ_WRITE_PROJECT_ENV_VARS_NON_PRODUCTION = UserEventPayloadWithScopesPermissionsItemEnum(
-            "read-write:project-env-vars-non-production"
-        )
+        val READ_WRITE_MESSAGEBOARD =
+            UserEventPayloadWithScopesPermissionsItemEnum("read-write:messageboard")
         @JvmField
-        val READ_WRITE_PROJECT_ENV_VARS_PRODUCTION = UserEventPayloadWithScopesPermissionsItemEnum(
-            "read-write:project-env-vars-production"
-        )
+        val READ_WRITE_PROJECT = UserEventPayloadWithScopesPermissionsItemEnum("read-write:project")
         @JvmField
-        val READ_WRITE_PROJECT_FLAGS_NON_PRODUCTION = UserEventPayloadWithScopesPermissionsItemEnum(
-            "read-write:project-flags-non-production"
-        )
+        val READ_WRITE_PROJECT_ENV_VARS =
+            UserEventPayloadWithScopesPermissionsItemEnum("read-write:project-env-vars")
+        @JvmField
+        val READ_WRITE_PROJECT_ENV_VARS_NON_PRODUCTION =
+            UserEventPayloadWithScopesPermissionsItemEnum(
+                "read-write:project-env-vars-non-production"
+            )
+        @JvmField
+        val READ_WRITE_PROJECT_ENV_VARS_PRODUCTION =
+            UserEventPayloadWithScopesPermissionsItemEnum("read-write:project-env-vars-production")
+        @JvmField
+        val READ_WRITE_PROJECT_FLAGS_NON_PRODUCTION =
+            UserEventPayloadWithScopesPermissionsItemEnum("read-write:project-flags-non-production")
         @JvmField
         val READ_WRITE_PROJECT_FLAGS_PRODUCTION =
             UserEventPayloadWithScopesPermissionsItemEnum("read-write:project-flags-production")
         @JvmField
-        val READ_WRITE_PROJECT_MEMBERS = UserEventPayloadWithScopesPermissionsItemEnum("read-write:project-members")
+        val READ_WRITE_PROJECT_MEMBERS =
+            UserEventPayloadWithScopesPermissionsItemEnum("read-write:project-members")
         @JvmField
         val READ_WRITE_PROJECT_PROTECTION_BYPASS =
             UserEventPayloadWithScopesPermissionsItemEnum("read-write:project-protection-bypass")
         @JvmField
         val READ_WRITE_PROJECT_TRUSTED_SOURCES =
             UserEventPayloadWithScopesPermissionsItemEnum("read-write:project-trusted-sources")
-        @JvmField val READ_WRITE_REMOTE_CACHE = UserEventPayloadWithScopesPermissionsItemEnum("read-write:remote-cache")
-        @JvmField val READ_WRITE_SANDBOX = UserEventPayloadWithScopesPermissionsItemEnum("read-write:sandbox")
-        @JvmField val READ_WRITE_SCHEDULE = UserEventPayloadWithScopesPermissionsItemEnum("read-write:schedule")
-        @JvmField val READ_WRITE_TEAM_MEMBERS = UserEventPayloadWithScopesPermissionsItemEnum("read-write:team-members")
-        @JvmField val READ_WRITE_VCR = UserEventPayloadWithScopesPermissionsItemEnum("read-write:vcr")
-        @JvmField val READ_ACCESS_GROUP = UserEventPayloadWithScopesPermissionsItemEnum("read:access-group")
-        @JvmField val READ_AI_GATEWAY_BUDGETS = UserEventPayloadWithScopesPermissionsItemEnum("read:ai-gateway-budgets")
         @JvmField
-        val READ_AI_GATEWAY_GUARDRAILS = UserEventPayloadWithScopesPermissionsItemEnum("read:ai-gateway-guardrails")
+        val READ_WRITE_REMOTE_CACHE =
+            UserEventPayloadWithScopesPermissionsItemEnum("read-write:remote-cache")
+        @JvmField
+        val READ_WRITE_SANDBOX = UserEventPayloadWithScopesPermissionsItemEnum("read-write:sandbox")
+        @JvmField
+        val READ_WRITE_SCHEDULE =
+            UserEventPayloadWithScopesPermissionsItemEnum("read-write:schedule")
+        @JvmField
+        val READ_WRITE_TEAM_MEMBERS =
+            UserEventPayloadWithScopesPermissionsItemEnum("read-write:team-members")
+        @JvmField
+        val READ_WRITE_VCR = UserEventPayloadWithScopesPermissionsItemEnum("read-write:vcr")
+        @JvmField
+        val READ_ACCESS_GROUP = UserEventPayloadWithScopesPermissionsItemEnum("read:access-group")
+        @JvmField
+        val READ_AI_GATEWAY_BUDGETS =
+            UserEventPayloadWithScopesPermissionsItemEnum("read:ai-gateway-budgets")
+        @JvmField
+        val READ_AI_GATEWAY_GUARDRAILS =
+            UserEventPayloadWithScopesPermissionsItemEnum("read:ai-gateway-guardrails")
         @JvmField
         val READ_AI_GATEWAY_PRIVATE_MODELS =
             UserEventPayloadWithScopesPermissionsItemEnum("read:ai-gateway-private-models")
-        @JvmField val READ_AI_GATEWAY_RULES = UserEventPayloadWithScopesPermissionsItemEnum("read:ai-gateway-rules")
+        @JvmField
+        val READ_AI_GATEWAY_RULES =
+            UserEventPayloadWithScopesPermissionsItemEnum("read:ai-gateway-rules")
         @JvmField
         val READ_AI_GATEWAY_VIRTUAL_MODEL_CONFIGS =
             UserEventPayloadWithScopesPermissionsItemEnum("read:ai-gateway-virtual-model-configs")
         @JvmField val READ_ALERTS = UserEventPayloadWithScopesPermissionsItemEnum("read:alerts")
-        @JvmField val READ_AUDIT_LOG = UserEventPayloadWithScopesPermissionsItemEnum("read:audit-log")
-        @JvmField val READ_AUTOMATIONS = UserEventPayloadWithScopesPermissionsItemEnum("read:automations")
+        @JvmField
+        val READ_AUDIT_LOG = UserEventPayloadWithScopesPermissionsItemEnum("read:audit-log")
+        @JvmField
+        val READ_AUTOMATIONS = UserEventPayloadWithScopesPermissionsItemEnum("read:automations")
         @JvmField val READ_BILLING = UserEventPayloadWithScopesPermissionsItemEnum("read:billing")
         @JvmField val READ_CONNECT = UserEventPayloadWithScopesPermissionsItemEnum("read:connect")
-        @JvmField val READ_DEPLOYMENT = UserEventPayloadWithScopesPermissionsItemEnum("read:deployment")
+        @JvmField
+        val READ_DEPLOYMENT = UserEventPayloadWithScopesPermissionsItemEnum("read:deployment")
         @JvmField val READ_DOMAIN = UserEventPayloadWithScopesPermissionsItemEnum("read:domain")
         @JvmField val READ_EVENT = UserEventPayloadWithScopesPermissionsItemEnum("read:event")
         @JvmField val READ_FIREWALL = UserEventPayloadWithScopesPermissionsItemEnum("read:firewall")
@@ -461,10 +575,13 @@ class UserEventPayloadWithScopesPermissionsItemEnum private constructor(
         val READ_INTEGRATION_CONFIGURATION =
             UserEventPayloadWithScopesPermissionsItemEnum("read:integration-configuration")
         @JvmField
-        val READ_INTEGRATION_RESOURCE = UserEventPayloadWithScopesPermissionsItemEnum("read:integration-resource")
+        val READ_INTEGRATION_RESOURCE =
+            UserEventPayloadWithScopesPermissionsItemEnum("read:integration-resource")
         @JvmField val READ_KMS = UserEventPayloadWithScopesPermissionsItemEnum("read:kms")
-        @JvmField val READ_MESSAGEBOARD = UserEventPayloadWithScopesPermissionsItemEnum("read:messageboard")
-        @JvmField val READ_MONITORING = UserEventPayloadWithScopesPermissionsItemEnum("read:monitoring")
+        @JvmField
+        val READ_MESSAGEBOARD = UserEventPayloadWithScopesPermissionsItemEnum("read:messageboard")
+        @JvmField
+        val READ_MONITORING = UserEventPayloadWithScopesPermissionsItemEnum("read:monitoring")
         @JvmField val READ_PROJECT = UserEventPayloadWithScopesPermissionsItemEnum("read:project")
         @JvmField
         val READ_PROJECT_ENV_VARS_NON_PRODUCTION =
@@ -472,75 +589,93 @@ class UserEventPayloadWithScopesPermissionsItemEnum private constructor(
         @JvmField
         val READ_PROJECT_ENV_VARS_PRODUCTION =
             UserEventPayloadWithScopesPermissionsItemEnum("read:project-env-vars-production")
-        @JvmField val READ_PROJECT_FLAGS = UserEventPayloadWithScopesPermissionsItemEnum("read:project-flags")
-        @JvmField val READ_PROJECT_MEMBERS = UserEventPayloadWithScopesPermissionsItemEnum("read:project-members")
         @JvmField
-        val READ_PROJECT_TRUSTED_SOURCES = UserEventPayloadWithScopesPermissionsItemEnum("read:project-trusted-sources")
-        @JvmField val READ_REMOTE_CACHE = UserEventPayloadWithScopesPermissionsItemEnum("read:remote-cache")
+        val READ_PROJECT_FLAGS = UserEventPayloadWithScopesPermissionsItemEnum("read:project-flags")
+        @JvmField
+        val READ_PROJECT_MEMBERS =
+            UserEventPayloadWithScopesPermissionsItemEnum("read:project-members")
+        @JvmField
+        val READ_PROJECT_TRUSTED_SOURCES =
+            UserEventPayloadWithScopesPermissionsItemEnum("read:project-trusted-sources")
+        @JvmField
+        val READ_REMOTE_CACHE = UserEventPayloadWithScopesPermissionsItemEnum("read:remote-cache")
         @JvmField val READ_SANDBOX = UserEventPayloadWithScopesPermissionsItemEnum("read:sandbox")
         @JvmField val READ_SCHEDULE = UserEventPayloadWithScopesPermissionsItemEnum("read:schedule")
-        @JvmField val READ_SPEED_INSIGHTS = UserEventPayloadWithScopesPermissionsItemEnum("read:speed-insights")
+        @JvmField
+        val READ_SPEED_INSIGHTS =
+            UserEventPayloadWithScopesPermissionsItemEnum("read:speed-insights")
         @JvmField val READ_TEAM = UserEventPayloadWithScopesPermissionsItemEnum("read:team")
         @JvmField val READ_USER = UserEventPayloadWithScopesPermissionsItemEnum("read:user")
         @JvmField val READ_VCR = UserEventPayloadWithScopesPermissionsItemEnum("read:vcr")
-        @JvmField val READ_WEB_ANALYTICS = UserEventPayloadWithScopesPermissionsItemEnum("read:web-analytics")
+        @JvmField
+        val READ_WEB_ANALYTICS = UserEventPayloadWithScopesPermissionsItemEnum("read:web-analytics")
         @JvmField val READ_WEBHOOKS = UserEventPayloadWithScopesPermissionsItemEnum("read:webhooks")
-        @JvmField val USE_AI_GATEWAY = UserEventPayloadWithScopesPermissionsItemEnum("use:ai-gateway")
+        @JvmField
+        val USE_AI_GATEWAY = UserEventPayloadWithScopesPermissionsItemEnum("use:ai-gateway")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = UserEventPayloadWithScopesPermissionsItemEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = UserEventPayloadWithScopesPermissionsItemEnum(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class UserEventPayloadWithOnlyAppNameAndAppId(
     val appName: String,
-    val appId: String? = null
+    val appId: String? = null,
 ) : SdkResource(), UserEventPayload
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class UserEventPayloadWithNextScopes(
     val appName: String,
     val nextScopes: List<UserEventPayloadWithNextScopesNextScopesItemEnum>,
     val appId: String? = null,
-    val nextPermissions: List<UserEventPayloadWithNextScopesNextPermissionsItemEnum>? = null
+    val nextPermissions: List<UserEventPayloadWithNextScopesNextPermissionsItemEnum>? = null,
 ) : SdkResource(), UserEventPayload
 
-class UserEventPayloadWithNextScopesNextScopesItemEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class UserEventPayloadWithNextScopesNextScopesItemEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is UserEventPayloadWithNextScopesNextScopesItemEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField val EMAIL = UserEventPayloadWithNextScopesNextScopesItemEnum("email")
-        @JvmField val OFFLINE_ACCESS = UserEventPayloadWithNextScopesNextScopesItemEnum("offline_access")
+        @JvmField
+        val OFFLINE_ACCESS = UserEventPayloadWithNextScopesNextScopesItemEnum("offline_access")
         @JvmField val OPENID = UserEventPayloadWithNextScopesNextScopesItemEnum("openid")
         @JvmField val PROFILE = UserEventPayloadWithNextScopesNextScopesItemEnum("profile")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = UserEventPayloadWithNextScopesNextScopesItemEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = UserEventPayloadWithNextScopesNextScopesItemEnum(value)
     }
 }
 
-class UserEventPayloadWithNextScopesNextPermissionsItemEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class UserEventPayloadWithNextScopesNextPermissionsItemEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is UserEventPayloadWithNextScopesNextPermissionsItemEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField val UNKNOWN = UserEventPayloadWithNextScopesNextPermissionsItemEnum("*")
         @JvmField
-        val MANAGE_SPEED_INSIGHTS = UserEventPayloadWithNextScopesNextPermissionsItemEnum("manage:speed-insights")
+        val MANAGE_SPEED_INSIGHTS =
+            UserEventPayloadWithNextScopesNextPermissionsItemEnum("manage:speed-insights")
         @JvmField
-        val MANAGE_WEB_ANALYTICS = UserEventPayloadWithNextScopesNextPermissionsItemEnum("manage:web-analytics")
+        val MANAGE_WEB_ANALYTICS =
+            UserEventPayloadWithNextScopesNextPermissionsItemEnum("manage:web-analytics")
         @JvmField
         val READ_WRITE_AI_GATEWAY_API_KEY =
             UserEventPayloadWithNextScopesNextPermissionsItemEnum("read-write:ai-gateway-api-key")
@@ -549,82 +684,130 @@ class UserEventPayloadWithNextScopesNextPermissionsItemEnum private constructor(
             UserEventPayloadWithNextScopesNextPermissionsItemEnum("read-write:ai-gateway-budgets")
         @JvmField
         val READ_WRITE_AI_GATEWAY_GUARDRAILS =
-            UserEventPayloadWithNextScopesNextPermissionsItemEnum("read-write:ai-gateway-guardrails")
+            UserEventPayloadWithNextScopesNextPermissionsItemEnum(
+                "read-write:ai-gateway-guardrails"
+            )
         @JvmField
         val READ_WRITE_AI_GATEWAY_PRIVATE_MODELS =
-            UserEventPayloadWithNextScopesNextPermissionsItemEnum("read-write:ai-gateway-private-models")
+            UserEventPayloadWithNextScopesNextPermissionsItemEnum(
+                "read-write:ai-gateway-private-models"
+            )
         @JvmField
         val READ_WRITE_AI_GATEWAY_RULES =
             UserEventPayloadWithNextScopesNextPermissionsItemEnum("read-write:ai-gateway-rules")
         @JvmField
-        val READ_WRITE_AI_GATEWAY_VIRTUAL_MODEL_CONFIGS = UserEventPayloadWithNextScopesNextPermissionsItemEnum(
-            "read-write:ai-gateway-virtual-model-configs"
-        )
-        @JvmField val READ_WRITE_ALERTS = UserEventPayloadWithNextScopesNextPermissionsItemEnum("read-write:alerts")
+        val READ_WRITE_AI_GATEWAY_VIRTUAL_MODEL_CONFIGS =
+            UserEventPayloadWithNextScopesNextPermissionsItemEnum(
+                "read-write:ai-gateway-virtual-model-configs"
+            )
         @JvmField
-        val READ_WRITE_AUTOMATIONS = UserEventPayloadWithNextScopesNextPermissionsItemEnum("read-write:automations")
-        @JvmField val READ_WRITE_BILLING = UserEventPayloadWithNextScopesNextPermissionsItemEnum("read-write:billing")
-        @JvmField val READ_WRITE_BLOB = UserEventPayloadWithNextScopesNextPermissionsItemEnum("read-write:blob")
-        @JvmField val READ_WRITE_CONNECT = UserEventPayloadWithNextScopesNextPermissionsItemEnum("read-write:connect")
+        val READ_WRITE_ALERTS =
+            UserEventPayloadWithNextScopesNextPermissionsItemEnum("read-write:alerts")
         @JvmField
-        val READ_WRITE_DEPLOYMENT = UserEventPayloadWithNextScopesNextPermissionsItemEnum("read-write:deployment")
-        @JvmField val READ_WRITE_DOMAIN = UserEventPayloadWithNextScopesNextPermissionsItemEnum("read-write:domain")
+        val READ_WRITE_AUTOMATIONS =
+            UserEventPayloadWithNextScopesNextPermissionsItemEnum("read-write:automations")
+        @JvmField
+        val READ_WRITE_BILLING =
+            UserEventPayloadWithNextScopesNextPermissionsItemEnum("read-write:billing")
+        @JvmField
+        val READ_WRITE_BLOB =
+            UserEventPayloadWithNextScopesNextPermissionsItemEnum("read-write:blob")
+        @JvmField
+        val READ_WRITE_CONNECT =
+            UserEventPayloadWithNextScopesNextPermissionsItemEnum("read-write:connect")
+        @JvmField
+        val READ_WRITE_DEPLOYMENT =
+            UserEventPayloadWithNextScopesNextPermissionsItemEnum("read-write:deployment")
+        @JvmField
+        val READ_WRITE_DOMAIN =
+            UserEventPayloadWithNextScopesNextPermissionsItemEnum("read-write:domain")
         @JvmField
         val READ_WRITE_DOMAIN_REGISTRAR =
             UserEventPayloadWithNextScopesNextPermissionsItemEnum("read-write:domain-registrar")
-        @JvmField val READ_WRITE_DRAINS = UserEventPayloadWithNextScopesNextPermissionsItemEnum("read-write:drains")
         @JvmField
-        val READ_WRITE_EDGE_CACHE = UserEventPayloadWithNextScopesNextPermissionsItemEnum("read-write:edge-cache")
+        val READ_WRITE_DRAINS =
+            UserEventPayloadWithNextScopesNextPermissionsItemEnum("read-write:drains")
         @JvmField
-        val READ_WRITE_EDGE_CONFIG = UserEventPayloadWithNextScopesNextPermissionsItemEnum("read-write:edge-config")
-        @JvmField val READ_WRITE_FIREWALL = UserEventPayloadWithNextScopesNextPermissionsItemEnum("read-write:firewall")
+        val READ_WRITE_EDGE_CACHE =
+            UserEventPayloadWithNextScopesNextPermissionsItemEnum("read-write:edge-cache")
+        @JvmField
+        val READ_WRITE_EDGE_CONFIG =
+            UserEventPayloadWithNextScopesNextPermissionsItemEnum("read-write:edge-config")
+        @JvmField
+        val READ_WRITE_FIREWALL =
+            UserEventPayloadWithNextScopesNextPermissionsItemEnum("read-write:firewall")
         @JvmField
         val READ_WRITE_INTEGRATION_CONFIGURATION =
-            UserEventPayloadWithNextScopesNextPermissionsItemEnum("read-write:integration-configuration")
+            UserEventPayloadWithNextScopesNextPermissionsItemEnum(
+                "read-write:integration-configuration"
+            )
         @JvmField
         val READ_WRITE_INTEGRATION_RESOURCE =
             UserEventPayloadWithNextScopesNextPermissionsItemEnum("read-write:integration-resource")
-        @JvmField val READ_WRITE_KMS = UserEventPayloadWithNextScopesNextPermissionsItemEnum("read-write:kms")
         @JvmField
-        val READ_WRITE_MESSAGEBOARD = UserEventPayloadWithNextScopesNextPermissionsItemEnum("read-write:messageboard")
-        @JvmField val READ_WRITE_PROJECT = UserEventPayloadWithNextScopesNextPermissionsItemEnum("read-write:project")
+        val READ_WRITE_KMS = UserEventPayloadWithNextScopesNextPermissionsItemEnum("read-write:kms")
+        @JvmField
+        val READ_WRITE_MESSAGEBOARD =
+            UserEventPayloadWithNextScopesNextPermissionsItemEnum("read-write:messageboard")
+        @JvmField
+        val READ_WRITE_PROJECT =
+            UserEventPayloadWithNextScopesNextPermissionsItemEnum("read-write:project")
         @JvmField
         val READ_WRITE_PROJECT_ENV_VARS =
             UserEventPayloadWithNextScopesNextPermissionsItemEnum("read-write:project-env-vars")
         @JvmField
-        val READ_WRITE_PROJECT_ENV_VARS_NON_PRODUCTION = UserEventPayloadWithNextScopesNextPermissionsItemEnum(
-            "read-write:project-env-vars-non-production"
-        )
+        val READ_WRITE_PROJECT_ENV_VARS_NON_PRODUCTION =
+            UserEventPayloadWithNextScopesNextPermissionsItemEnum(
+                "read-write:project-env-vars-non-production"
+            )
         @JvmField
-        val READ_WRITE_PROJECT_ENV_VARS_PRODUCTION = UserEventPayloadWithNextScopesNextPermissionsItemEnum(
-            "read-write:project-env-vars-production"
-        )
+        val READ_WRITE_PROJECT_ENV_VARS_PRODUCTION =
+            UserEventPayloadWithNextScopesNextPermissionsItemEnum(
+                "read-write:project-env-vars-production"
+            )
         @JvmField
-        val READ_WRITE_PROJECT_FLAGS_NON_PRODUCTION = UserEventPayloadWithNextScopesNextPermissionsItemEnum(
-            "read-write:project-flags-non-production"
-        )
+        val READ_WRITE_PROJECT_FLAGS_NON_PRODUCTION =
+            UserEventPayloadWithNextScopesNextPermissionsItemEnum(
+                "read-write:project-flags-non-production"
+            )
         @JvmField
         val READ_WRITE_PROJECT_FLAGS_PRODUCTION =
-            UserEventPayloadWithNextScopesNextPermissionsItemEnum("read-write:project-flags-production")
+            UserEventPayloadWithNextScopesNextPermissionsItemEnum(
+                "read-write:project-flags-production"
+            )
         @JvmField
         val READ_WRITE_PROJECT_MEMBERS =
             UserEventPayloadWithNextScopesNextPermissionsItemEnum("read-write:project-members")
         @JvmField
         val READ_WRITE_PROJECT_PROTECTION_BYPASS =
-            UserEventPayloadWithNextScopesNextPermissionsItemEnum("read-write:project-protection-bypass")
+            UserEventPayloadWithNextScopesNextPermissionsItemEnum(
+                "read-write:project-protection-bypass"
+            )
         @JvmField
         val READ_WRITE_PROJECT_TRUSTED_SOURCES =
-            UserEventPayloadWithNextScopesNextPermissionsItemEnum("read-write:project-trusted-sources")
+            UserEventPayloadWithNextScopesNextPermissionsItemEnum(
+                "read-write:project-trusted-sources"
+            )
         @JvmField
-        val READ_WRITE_REMOTE_CACHE = UserEventPayloadWithNextScopesNextPermissionsItemEnum("read-write:remote-cache")
-        @JvmField val READ_WRITE_SANDBOX = UserEventPayloadWithNextScopesNextPermissionsItemEnum("read-write:sandbox")
-        @JvmField val READ_WRITE_SCHEDULE = UserEventPayloadWithNextScopesNextPermissionsItemEnum("read-write:schedule")
+        val READ_WRITE_REMOTE_CACHE =
+            UserEventPayloadWithNextScopesNextPermissionsItemEnum("read-write:remote-cache")
         @JvmField
-        val READ_WRITE_TEAM_MEMBERS = UserEventPayloadWithNextScopesNextPermissionsItemEnum("read-write:team-members")
-        @JvmField val READ_WRITE_VCR = UserEventPayloadWithNextScopesNextPermissionsItemEnum("read-write:vcr")
-        @JvmField val READ_ACCESS_GROUP = UserEventPayloadWithNextScopesNextPermissionsItemEnum("read:access-group")
+        val READ_WRITE_SANDBOX =
+            UserEventPayloadWithNextScopesNextPermissionsItemEnum("read-write:sandbox")
         @JvmField
-        val READ_AI_GATEWAY_BUDGETS = UserEventPayloadWithNextScopesNextPermissionsItemEnum("read:ai-gateway-budgets")
+        val READ_WRITE_SCHEDULE =
+            UserEventPayloadWithNextScopesNextPermissionsItemEnum("read-write:schedule")
+        @JvmField
+        val READ_WRITE_TEAM_MEMBERS =
+            UserEventPayloadWithNextScopesNextPermissionsItemEnum("read-write:team-members")
+        @JvmField
+        val READ_WRITE_VCR = UserEventPayloadWithNextScopesNextPermissionsItemEnum("read-write:vcr")
+        @JvmField
+        val READ_ACCESS_GROUP =
+            UserEventPayloadWithNextScopesNextPermissionsItemEnum("read:access-group")
+        @JvmField
+        val READ_AI_GATEWAY_BUDGETS =
+            UserEventPayloadWithNextScopesNextPermissionsItemEnum("read:ai-gateway-budgets")
         @JvmField
         val READ_AI_GATEWAY_GUARDRAILS =
             UserEventPayloadWithNextScopesNextPermissionsItemEnum("read:ai-gateway-guardrails")
@@ -632,53 +815,91 @@ class UserEventPayloadWithNextScopesNextPermissionsItemEnum private constructor(
         val READ_AI_GATEWAY_PRIVATE_MODELS =
             UserEventPayloadWithNextScopesNextPermissionsItemEnum("read:ai-gateway-private-models")
         @JvmField
-        val READ_AI_GATEWAY_RULES = UserEventPayloadWithNextScopesNextPermissionsItemEnum("read:ai-gateway-rules")
+        val READ_AI_GATEWAY_RULES =
+            UserEventPayloadWithNextScopesNextPermissionsItemEnum("read:ai-gateway-rules")
         @JvmField
         val READ_AI_GATEWAY_VIRTUAL_MODEL_CONFIGS =
-            UserEventPayloadWithNextScopesNextPermissionsItemEnum("read:ai-gateway-virtual-model-configs")
-        @JvmField val READ_ALERTS = UserEventPayloadWithNextScopesNextPermissionsItemEnum("read:alerts")
-        @JvmField val READ_AUDIT_LOG = UserEventPayloadWithNextScopesNextPermissionsItemEnum("read:audit-log")
-        @JvmField val READ_AUTOMATIONS = UserEventPayloadWithNextScopesNextPermissionsItemEnum("read:automations")
-        @JvmField val READ_BILLING = UserEventPayloadWithNextScopesNextPermissionsItemEnum("read:billing")
-        @JvmField val READ_CONNECT = UserEventPayloadWithNextScopesNextPermissionsItemEnum("read:connect")
-        @JvmField val READ_DEPLOYMENT = UserEventPayloadWithNextScopesNextPermissionsItemEnum("read:deployment")
-        @JvmField val READ_DOMAIN = UserEventPayloadWithNextScopesNextPermissionsItemEnum("read:domain")
-        @JvmField val READ_EVENT = UserEventPayloadWithNextScopesNextPermissionsItemEnum("read:event")
-        @JvmField val READ_FIREWALL = UserEventPayloadWithNextScopesNextPermissionsItemEnum("read:firewall")
+            UserEventPayloadWithNextScopesNextPermissionsItemEnum(
+                "read:ai-gateway-virtual-model-configs"
+            )
+        @JvmField
+        val READ_ALERTS = UserEventPayloadWithNextScopesNextPermissionsItemEnum("read:alerts")
+        @JvmField
+        val READ_AUDIT_LOG = UserEventPayloadWithNextScopesNextPermissionsItemEnum("read:audit-log")
+        @JvmField
+        val READ_AUTOMATIONS =
+            UserEventPayloadWithNextScopesNextPermissionsItemEnum("read:automations")
+        @JvmField
+        val READ_BILLING = UserEventPayloadWithNextScopesNextPermissionsItemEnum("read:billing")
+        @JvmField
+        val READ_CONNECT = UserEventPayloadWithNextScopesNextPermissionsItemEnum("read:connect")
+        @JvmField
+        val READ_DEPLOYMENT =
+            UserEventPayloadWithNextScopesNextPermissionsItemEnum("read:deployment")
+        @JvmField
+        val READ_DOMAIN = UserEventPayloadWithNextScopesNextPermissionsItemEnum("read:domain")
+        @JvmField
+        val READ_EVENT = UserEventPayloadWithNextScopesNextPermissionsItemEnum("read:event")
+        @JvmField
+        val READ_FIREWALL = UserEventPayloadWithNextScopesNextPermissionsItemEnum("read:firewall")
         @JvmField
         val READ_INTEGRATION_CONFIGURATION =
             UserEventPayloadWithNextScopesNextPermissionsItemEnum("read:integration-configuration")
         @JvmField
-        val READ_INTEGRATION_RESOURCE = UserEventPayloadWithNextScopesNextPermissionsItemEnum("read:integration-resource")
+        val READ_INTEGRATION_RESOURCE =
+            UserEventPayloadWithNextScopesNextPermissionsItemEnum("read:integration-resource")
         @JvmField val READ_KMS = UserEventPayloadWithNextScopesNextPermissionsItemEnum("read:kms")
-        @JvmField val READ_MESSAGEBOARD = UserEventPayloadWithNextScopesNextPermissionsItemEnum("read:messageboard")
-        @JvmField val READ_MONITORING = UserEventPayloadWithNextScopesNextPermissionsItemEnum("read:monitoring")
-        @JvmField val READ_PROJECT = UserEventPayloadWithNextScopesNextPermissionsItemEnum("read:project")
+        @JvmField
+        val READ_MESSAGEBOARD =
+            UserEventPayloadWithNextScopesNextPermissionsItemEnum("read:messageboard")
+        @JvmField
+        val READ_MONITORING =
+            UserEventPayloadWithNextScopesNextPermissionsItemEnum("read:monitoring")
+        @JvmField
+        val READ_PROJECT = UserEventPayloadWithNextScopesNextPermissionsItemEnum("read:project")
         @JvmField
         val READ_PROJECT_ENV_VARS_NON_PRODUCTION =
-            UserEventPayloadWithNextScopesNextPermissionsItemEnum("read:project-env-vars-non-production")
+            UserEventPayloadWithNextScopesNextPermissionsItemEnum(
+                "read:project-env-vars-non-production"
+            )
         @JvmField
         val READ_PROJECT_ENV_VARS_PRODUCTION =
-            UserEventPayloadWithNextScopesNextPermissionsItemEnum("read:project-env-vars-production")
-        @JvmField val READ_PROJECT_FLAGS = UserEventPayloadWithNextScopesNextPermissionsItemEnum("read:project-flags")
+            UserEventPayloadWithNextScopesNextPermissionsItemEnum(
+                "read:project-env-vars-production"
+            )
         @JvmField
-        val READ_PROJECT_MEMBERS = UserEventPayloadWithNextScopesNextPermissionsItemEnum("read:project-members")
+        val READ_PROJECT_FLAGS =
+            UserEventPayloadWithNextScopesNextPermissionsItemEnum("read:project-flags")
+        @JvmField
+        val READ_PROJECT_MEMBERS =
+            UserEventPayloadWithNextScopesNextPermissionsItemEnum("read:project-members")
         @JvmField
         val READ_PROJECT_TRUSTED_SOURCES =
             UserEventPayloadWithNextScopesNextPermissionsItemEnum("read:project-trusted-sources")
-        @JvmField val READ_REMOTE_CACHE = UserEventPayloadWithNextScopesNextPermissionsItemEnum("read:remote-cache")
-        @JvmField val READ_SANDBOX = UserEventPayloadWithNextScopesNextPermissionsItemEnum("read:sandbox")
-        @JvmField val READ_SCHEDULE = UserEventPayloadWithNextScopesNextPermissionsItemEnum("read:schedule")
-        @JvmField val READ_SPEED_INSIGHTS = UserEventPayloadWithNextScopesNextPermissionsItemEnum("read:speed-insights")
+        @JvmField
+        val READ_REMOTE_CACHE =
+            UserEventPayloadWithNextScopesNextPermissionsItemEnum("read:remote-cache")
+        @JvmField
+        val READ_SANDBOX = UserEventPayloadWithNextScopesNextPermissionsItemEnum("read:sandbox")
+        @JvmField
+        val READ_SCHEDULE = UserEventPayloadWithNextScopesNextPermissionsItemEnum("read:schedule")
+        @JvmField
+        val READ_SPEED_INSIGHTS =
+            UserEventPayloadWithNextScopesNextPermissionsItemEnum("read:speed-insights")
         @JvmField val READ_TEAM = UserEventPayloadWithNextScopesNextPermissionsItemEnum("read:team")
         @JvmField val READ_USER = UserEventPayloadWithNextScopesNextPermissionsItemEnum("read:user")
         @JvmField val READ_VCR = UserEventPayloadWithNextScopesNextPermissionsItemEnum("read:vcr")
-        @JvmField val READ_WEB_ANALYTICS = UserEventPayloadWithNextScopesNextPermissionsItemEnum("read:web-analytics")
-        @JvmField val READ_WEBHOOKS = UserEventPayloadWithNextScopesNextPermissionsItemEnum("read:webhooks")
-        @JvmField val USE_AI_GATEWAY = UserEventPayloadWithNextScopesNextPermissionsItemEnum("use:ai-gateway")
+        @JvmField
+        val READ_WEB_ANALYTICS =
+            UserEventPayloadWithNextScopesNextPermissionsItemEnum("read:web-analytics")
+        @JvmField
+        val READ_WEBHOOKS = UserEventPayloadWithNextScopesNextPermissionsItemEnum("read:webhooks")
+        @JvmField
+        val USE_AI_GATEWAY = UserEventPayloadWithNextScopesNextPermissionsItemEnum("use:ai-gateway")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = UserEventPayloadWithNextScopesNextPermissionsItemEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = UserEventPayloadWithNextScopesNextPermissionsItemEnum(value)
     }
 }
 
@@ -686,59 +907,64 @@ data class UserEventPayloadWithOptionalAfterAfterResourcesProjectIdsItems(
     val type: UserEventPayloadWithOptionalAfterAfterResourcesProjectIdsItemsTypeEnum
 ) : SdkResource()
 
-class UserEventPayloadWithOptionalAfterAfterResourcesProjectIdsItemsTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class UserEventPayloadWithOptionalAfterAfterResourcesProjectIdsItemsTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is UserEventPayloadWithOptionalAfterAfterResourcesProjectIdsItemsTypeEnum && value == other.value
+        other is UserEventPayloadWithOptionalAfterAfterResourcesProjectIdsItemsTypeEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val STRING = UserEventPayloadWithOptionalAfterAfterResourcesProjectIdsItemsTypeEnum("string")
+        @JvmField
+        val STRING =
+            UserEventPayloadWithOptionalAfterAfterResourcesProjectIdsItemsTypeEnum("string")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = UserEventPayloadWithOptionalAfterAfterResourcesProjectIdsItemsTypeEnum(value)
+        fun fromValue(value: String) =
+            UserEventPayloadWithOptionalAfterAfterResourcesProjectIdsItemsTypeEnum(value)
     }
 }
 
-/**
- * Specific project IDs or all projects on the team (`['*']`).
- */
+/** Specific project IDs or all projects on the team (`['*']`). */
 data class UserEventPayloadWithOptionalAfterAfterResourcesProjectIds(
     val items: UserEventPayloadWithOptionalAfterAfterResourcesProjectIdsItems,
     val required: Boolean,
-    val type: UserEventPayloadWithOptionalAfterAfterResourcesProjectIdsTypeEnum
+    val type: UserEventPayloadWithOptionalAfterAfterResourcesProjectIdsTypeEnum,
 ) : SdkResource()
 
-class UserEventPayloadWithOptionalAfterAfterResourcesProjectIdsTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class UserEventPayloadWithOptionalAfterAfterResourcesProjectIdsTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is UserEventPayloadWithOptionalAfterAfterResourcesProjectIdsTypeEnum && value == other.value
+        other is UserEventPayloadWithOptionalAfterAfterResourcesProjectIdsTypeEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val LIST = UserEventPayloadWithOptionalAfterAfterResourcesProjectIdsTypeEnum("list")
+        @JvmField
+        val LIST = UserEventPayloadWithOptionalAfterAfterResourcesProjectIdsTypeEnum("list")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = UserEventPayloadWithOptionalAfterAfterResourcesProjectIdsTypeEnum(value)
+        fun fromValue(value: String) =
+            UserEventPayloadWithOptionalAfterAfterResourcesProjectIdsTypeEnum(value)
     }
 }
 
 data class UserEventPayloadWithOptionalAfterAfterResources(
-    /**
-     * Specific project IDs or all projects on the team (`['*']`).
-     */
+    /** Specific project IDs or all projects on the team (`['*']`). */
     val projectIds: UserEventPayloadWithOptionalAfterAfterResourcesProjectIds
 ) : SdkResource()
 
 data class UserEventPayloadWithOptionalAfterAfter(
     val permissions: List<UserEventPayloadWithOptionalAfterAfterPermissionsItemEnum>? = null,
-    val resources: UserEventPayloadWithOptionalAfterAfterResources? = null
+    val resources: UserEventPayloadWithOptionalAfterAfterResources? = null,
 ) : SdkResource()

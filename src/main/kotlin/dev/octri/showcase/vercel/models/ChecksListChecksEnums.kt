@@ -6,12 +6,13 @@ package dev.octri.showcase.vercel.models
 import com.fasterxml.jackson.annotation.JsonCreator
 import com.fasterxml.jackson.annotation.JsonValue
 
-class ListChecksResponseChecksItemConclusionEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class ListChecksResponseChecksItemConclusionEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is ListChecksResponseChecksItemConclusionEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -24,102 +25,120 @@ class ListChecksResponseChecksItemConclusionEnum private constructor(
         @JvmField val SUCCEEDED = ListChecksResponseChecksItemConclusionEnum("succeeded")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ListChecksResponseChecksItemConclusionEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = ListChecksResponseChecksItemConclusionEnum(value)
     }
 }
 
-class ListChecksResponseChecksItemOutputMetricsCLSSourceEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class ListChecksResponseChecksItemOutputMetricsCLSSourceEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is ListChecksResponseChecksItemOutputMetricsCLSSourceEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
-    override fun toString(): String = value
 
-    companion object {
-
-        @JvmField val WEB_VITALS = ListChecksResponseChecksItemOutputMetricsCLSSourceEnum("web-vitals")
-
-        @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ListChecksResponseChecksItemOutputMetricsCLSSourceEnum(value)
-    }
-}
-
-class ListChecksResponseChecksItemOutputMetricsFCPSourceEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean =
-        other is ListChecksResponseChecksItemOutputMetricsFCPSourceEnum && value == other.value
-    override fun hashCode(): Int = value.hashCode()
-    override fun toString(): String = value
-
-    companion object {
-
-        @JvmField val WEB_VITALS = ListChecksResponseChecksItemOutputMetricsFCPSourceEnum("web-vitals")
-
-        @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ListChecksResponseChecksItemOutputMetricsFCPSourceEnum(value)
-    }
-}
-
-class ListChecksResponseChecksItemOutputMetricsLCPSourceEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean =
-        other is ListChecksResponseChecksItemOutputMetricsLCPSourceEnum && value == other.value
-    override fun hashCode(): Int = value.hashCode()
-    override fun toString(): String = value
-
-    companion object {
-
-        @JvmField val WEB_VITALS = ListChecksResponseChecksItemOutputMetricsLCPSourceEnum("web-vitals")
-
-        @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ListChecksResponseChecksItemOutputMetricsLCPSourceEnum(value)
-    }
-}
-
-class ListChecksResponseChecksItemOutputMetricsTBTSourceEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean =
-        other is ListChecksResponseChecksItemOutputMetricsTBTSourceEnum && value == other.value
-    override fun hashCode(): Int = value.hashCode()
-    override fun toString(): String = value
-
-    companion object {
-
-        @JvmField val WEB_VITALS = ListChecksResponseChecksItemOutputMetricsTBTSourceEnum("web-vitals")
-
-        @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ListChecksResponseChecksItemOutputMetricsTBTSourceEnum(value)
-    }
-}
-
-class ListChecksResponseChecksItemOutputMetricsVirtualExperienceScoreSourceEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean =
-        other is ListChecksResponseChecksItemOutputMetricsVirtualExperienceScoreSourceEnum && value == other.value
-    override fun hashCode(): Int = value.hashCode()
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val WEB_VITALS = ListChecksResponseChecksItemOutputMetricsVirtualExperienceScoreSourceEnum("web-vitals")
+        val WEB_VITALS = ListChecksResponseChecksItemOutputMetricsCLSSourceEnum("web-vitals")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = ListChecksResponseChecksItemOutputMetricsVirtualExperienceScoreSourceEnum(value)
+        fun fromValue(value: String) = ListChecksResponseChecksItemOutputMetricsCLSSourceEnum(value)
     }
 }
 
-class ListChecksResponseChecksItemStatusEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is ListChecksResponseChecksItemStatusEnum && value == other.value
+class ListChecksResponseChecksItemOutputMetricsFCPSourceEnum
+private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is ListChecksResponseChecksItemOutputMetricsFCPSourceEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
+    override fun toString(): String = value
+
+    companion object {
+
+        @JvmField
+        val WEB_VITALS = ListChecksResponseChecksItemOutputMetricsFCPSourceEnum("web-vitals")
+
+        @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+        @JvmStatic
+        fun fromValue(value: String) = ListChecksResponseChecksItemOutputMetricsFCPSourceEnum(value)
+    }
+}
+
+class ListChecksResponseChecksItemOutputMetricsLCPSourceEnum
+private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is ListChecksResponseChecksItemOutputMetricsLCPSourceEnum && value == other.value
+
+    override fun hashCode(): Int = value.hashCode()
+
+    override fun toString(): String = value
+
+    companion object {
+
+        @JvmField
+        val WEB_VITALS = ListChecksResponseChecksItemOutputMetricsLCPSourceEnum("web-vitals")
+
+        @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+        @JvmStatic
+        fun fromValue(value: String) = ListChecksResponseChecksItemOutputMetricsLCPSourceEnum(value)
+    }
+}
+
+class ListChecksResponseChecksItemOutputMetricsTBTSourceEnum
+private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is ListChecksResponseChecksItemOutputMetricsTBTSourceEnum && value == other.value
+
+    override fun hashCode(): Int = value.hashCode()
+
+    override fun toString(): String = value
+
+    companion object {
+
+        @JvmField
+        val WEB_VITALS = ListChecksResponseChecksItemOutputMetricsTBTSourceEnum("web-vitals")
+
+        @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+        @JvmStatic
+        fun fromValue(value: String) = ListChecksResponseChecksItemOutputMetricsTBTSourceEnum(value)
+    }
+}
+
+class ListChecksResponseChecksItemOutputMetricsVirtualExperienceScoreSourceEnum
+private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is ListChecksResponseChecksItemOutputMetricsVirtualExperienceScoreSourceEnum &&
+            value == other.value
+
+    override fun hashCode(): Int = value.hashCode()
+
+    override fun toString(): String = value
+
+    companion object {
+
+        @JvmField
+        val WEB_VITALS =
+            ListChecksResponseChecksItemOutputMetricsVirtualExperienceScoreSourceEnum("web-vitals")
+
+        @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+        @JvmStatic
+        fun fromValue(value: String) =
+            ListChecksResponseChecksItemOutputMetricsVirtualExperienceScoreSourceEnum(value)
+    }
+}
+
+class ListChecksResponseChecksItemStatusEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is ListChecksResponseChecksItemStatusEnum && value == other.value
+
+    override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -129,6 +148,7 @@ class ListChecksResponseChecksItemStatusEnum private constructor(
         @JvmField val RUNNING = ListChecksResponseChecksItemStatusEnum("running")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ListChecksResponseChecksItemStatusEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = ListChecksResponseChecksItemStatusEnum(value)
     }
 }

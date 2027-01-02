@@ -25,14 +25,15 @@ data class AddBypassIpResponseWithPaginationResultItem(
     @JsonProperty("Note") val note: String,
     @JsonProperty("OwnerId") val ownerId: String,
     @JsonProperty("ProjectId") val projectId: String,
-    @JsonProperty("Ip") val ip: String? = null
+    @JsonProperty("Ip") val ip: String? = null,
 ) : SdkResource()
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class AddBypassIpResponseWithPagination(
     val ok: Boolean,
     @get:JsonInclude val pagination: Any?,
-    val result: List<AddBypassIpResponseWithPaginationResultItem>
+    val result: List<AddBypassIpResponseWithPaginationResultItem>,
 ) : SdkResource(), AddBypassIpResponse
 
 data class AddBypassIpResponseWithOnlyOkAndResultResultItem(
@@ -43,21 +44,23 @@ data class AddBypassIpResponseWithOnlyOkAndResultResultItem(
     @JsonProperty("OwnerId") val ownerId: String,
     @JsonProperty("UpdatedAt") val updatedAt: String,
     @JsonProperty("UpdatedAtHour") val updatedAtHour: String,
-    @JsonProperty("Action") val action: AddBypassIpResponseWithOnlyOkAndResultResultItemActionEnum? = null,
+    @JsonProperty("Action")
+    val action: AddBypassIpResponseWithOnlyOkAndResultResultItemActionEnum? = null,
     @JsonProperty("ActorId") val actorId: String? = null,
     @JsonProperty("DeletedAt") val deletedAt: String? = null,
     @JsonProperty("ExpiresAt") val expiresAt: Double? = null,
     @JsonProperty("IsProjectRule") val isProjectRule: Boolean? = null,
     @JsonProperty("Note") val note: String? = null,
-    @JsonProperty("ProjectId") val projectId: String? = null
+    @JsonProperty("ProjectId") val projectId: String? = null,
 ) : SdkResource()
 
-class AddBypassIpResponseWithOnlyOkAndResultResultItemActionEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class AddBypassIpResponseWithOnlyOkAndResultResultItemActionEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is AddBypassIpResponseWithOnlyOkAndResultResultItemActionEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -66,14 +69,17 @@ class AddBypassIpResponseWithOnlyOkAndResultResultItemActionEnum private constru
         @JvmField val BYPASS = AddBypassIpResponseWithOnlyOkAndResultResultItemActionEnum("bypass")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = AddBypassIpResponseWithOnlyOkAndResultResultItemActionEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            AddBypassIpResponseWithOnlyOkAndResultResultItemActionEnum(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class AddBypassIpResponseWithOnlyOkAndResult(
     val ok: Boolean,
-    val result: List<AddBypassIpResponseWithOnlyOkAndResultResultItem>? = null
+    val result: List<AddBypassIpResponseWithOnlyOkAndResultResultItem>? = null,
 ) : SdkResource(), AddBypassIpResponse
 
 @JsonDeserialize(using = AddBypassIpResponse.Deserializer::class)
@@ -86,32 +92,47 @@ sealed interface AddBypassIpResponse {
         ): AddBypassIpResponse {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val ownedType = AddBypassIpResponseOwnedTypes.firstOrNull { (keys, _) -> keys.any(node::has) }?.second
-            val objectTypes: List<Class<out AddBypassIpResponse>> = listOf(
-                AddBypassIpResponseWithPagination::class.java,
-                AddBypassIpResponseWithOnlyOkAndResult::class.java
-            )
-            dev.octri.showcase.vercel.sdkObjectBranch(
-                mapper,
-                node,
-                listOfNotNull(ownedType) + objectTypes
-            )?.let { return it }
+            val ownedType =
+                AddBypassIpResponseOwnedTypes.firstOrNull { (keys, _) -> keys.any(node::has) }
+                    ?.second
+            val objectTypes: List<Class<out AddBypassIpResponse>> =
+                listOf(
+                    AddBypassIpResponseWithPagination::class.java,
+                    AddBypassIpResponseWithOnlyOkAndResult::class.java,
+                )
+            dev.octri.showcase.vercel
+                .sdkObjectBranch(
+                    mapper,
+                    node,
+                    listOfNotNull(ownedType) + objectTypes,
+                )
+                ?.let {
+                    return it
+                }
             return when {
-                else -> throw MismatchedInputException.from(
-                    parser, AddBypassIpResponse::class.java, "no AddBypassIpResponse branch accepts this payload")
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        AddBypassIpResponse::class.java,
+                        "no AddBypassIpResponse branch accepts this payload",
+                    )
             }
         }
     }
 }
 
-internal val AddBypassIpResponseOwnedTypes: List<Pair<List<String>, Class<out AddBypassIpResponse>>> = listOf(
-    listOf("pagination") to AddBypassIpResponseWithPagination::class.java,
-)
+internal val AddBypassIpResponseOwnedTypes:
+    List<Pair<List<String>, Class<out AddBypassIpResponse>>> =
+    listOf(listOf("pagination") to AddBypassIpResponseWithPagination::class.java)
 
-@JsonDeserialize(using = GenerateFirewallRuleResponseRuleConditionGroupItemConditionsItemValue.Deserializer::class)
+@JsonDeserialize(
+    using =
+        GenerateFirewallRuleResponseRuleConditionGroupItemConditionsItemValue.Deserializer::class
+)
 sealed interface GenerateFirewallRuleResponseRuleConditionGroupItemConditionsItemValue {
     /** Chooses the branch this payload is shaped like. */
-    class Deserializer : JsonDeserializer<GenerateFirewallRuleResponseRuleConditionGroupItemConditionsItemValue>() {
+    class Deserializer :
+        JsonDeserializer<GenerateFirewallRuleResponseRuleConditionGroupItemConditionsItemValue>() {
         override fun deserialize(
             parser: JsonParser,
             context: DeserializationContext,
@@ -119,32 +140,51 @@ sealed interface GenerateFirewallRuleResponseRuleConditionGroupItemConditionsIte
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                node.isNumber -> DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
-                node.isArray -> ListValue(mapper.convertValue(node, object : TypeReference<List<String>>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    GenerateFirewallRuleResponseRuleConditionGroupItemConditionsItemValue::class.java,
-                    "no GenerateFirewallRuleResponseRuleConditionGroupItemConditionsItemValue branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                node.isNumber ->
+                    DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
+                node.isArray ->
+                    ListValue(mapper.convertValue(node, object : TypeReference<List<String>>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        GenerateFirewallRuleResponseRuleConditionGroupItemConditionsItemValue::class
+                            .java,
+                        "no GenerateFirewallRuleResponseRuleConditionGroupItemConditionsItemValue branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class StringValue(@get:JsonValue val value: String) : GenerateFirewallRuleResponseRuleConditionGroupItemConditionsItemValue
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class StringValue(@get:JsonValue val value: String) :
+        GenerateFirewallRuleResponseRuleConditionGroupItemConditionsItemValue
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class DoubleValue(@get:JsonValue val value: Double) : GenerateFirewallRuleResponseRuleConditionGroupItemConditionsItemValue
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class DoubleValue(@get:JsonValue val value: Double) :
+        GenerateFirewallRuleResponseRuleConditionGroupItemConditionsItemValue
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class ListValue(@get:JsonValue val value: List<String>) : GenerateFirewallRuleResponseRuleConditionGroupItemConditionsItemValue
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class ListValue(@get:JsonValue val value: List<String>) :
+        GenerateFirewallRuleResponseRuleConditionGroupItemConditionsItemValue
 
     companion object {
-        fun of(value: String): GenerateFirewallRuleResponseRuleConditionGroupItemConditionsItemValue =
+        fun of(
+            value: String
+        ): GenerateFirewallRuleResponseRuleConditionGroupItemConditionsItemValue =
             StringValue(value)
-        fun of(value: Double): GenerateFirewallRuleResponseRuleConditionGroupItemConditionsItemValue =
+
+        fun of(
+            value: Double
+        ): GenerateFirewallRuleResponseRuleConditionGroupItemConditionsItemValue =
             DoubleValue(value)
-        fun of(value: List<String>): GenerateFirewallRuleResponseRuleConditionGroupItemConditionsItemValue =
-            ListValue(value)
+
+        fun of(
+            value: List<String>
+        ): GenerateFirewallRuleResponseRuleConditionGroupItemConditionsItemValue = ListValue(value)
     }
 }

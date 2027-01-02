@@ -29,71 +29,103 @@ sealed interface CreateIntegrationStoreDirectBodyMetadataValue {
             val node: JsonNode = parser.readValueAsTree()
             if (node.isArray) {
                 try {
-                    return ListValue(mapper.convertValue(node, object : TypeReference<List<String>>() {}))
+                    return ListValue(
+                        mapper.convertValue(node, object : TypeReference<List<String>>() {})
+                    )
                 } catch (ignored: IllegalArgumentException) {
                     // Not this branch.
                 }
             }
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                node.isNumber -> DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
-                node.isBoolean -> BooleanValue(mapper.convertValue(node, object : TypeReference<Boolean>() {}))
-                node.isArray -> DoubleModelListValue(
-                    mapper.convertValue(node, object : TypeReference<List<Double>>() {})
-                )
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    CreateIntegrationStoreDirectBodyMetadataValue::class.java,
-                    "no CreateIntegrationStoreDirectBodyMetadataValue branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                node.isNumber ->
+                    DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
+                node.isBoolean ->
+                    BooleanValue(mapper.convertValue(node, object : TypeReference<Boolean>() {}))
+                node.isArray ->
+                    DoubleModelListValue(
+                        mapper.convertValue(node, object : TypeReference<List<Double>>() {})
+                    )
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        CreateIntegrationStoreDirectBodyMetadataValue::class.java,
+                        "no CreateIntegrationStoreDirectBodyMetadataValue branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class StringValue(@get:JsonValue val value: String) : CreateIntegrationStoreDirectBodyMetadataValue
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class StringValue(@get:JsonValue val value: String) :
+        CreateIntegrationStoreDirectBodyMetadataValue
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class DoubleValue(@get:JsonValue val value: Double) : CreateIntegrationStoreDirectBodyMetadataValue
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class DoubleValue(@get:JsonValue val value: Double) :
+        CreateIntegrationStoreDirectBodyMetadataValue
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class BooleanValue(@get:JsonValue val value: Boolean) : CreateIntegrationStoreDirectBodyMetadataValue
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class BooleanValue(@get:JsonValue val value: Boolean) :
+        CreateIntegrationStoreDirectBodyMetadataValue
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class ListValue(@get:JsonValue val value: List<String>) : CreateIntegrationStoreDirectBodyMetadataValue
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class ListValue(@get:JsonValue val value: List<String>) :
+        CreateIntegrationStoreDirectBodyMetadataValue
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class DoubleModelListValue(@get:JsonValue val value: List<Double>) : CreateIntegrationStoreDirectBodyMetadataValue
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class DoubleModelListValue(@get:JsonValue val value: List<Double>) :
+        CreateIntegrationStoreDirectBodyMetadataValue
 
     companion object {
         fun of(value: String): CreateIntegrationStoreDirectBodyMetadataValue = StringValue(value)
+
         fun of(value: Double): CreateIntegrationStoreDirectBodyMetadataValue = DoubleValue(value)
+
         fun of(value: Boolean): CreateIntegrationStoreDirectBodyMetadataValue = BooleanValue(value)
-        fun of(value: List<String>): CreateIntegrationStoreDirectBodyMetadataValue = ListValue(value)
+
+        fun of(value: List<String>): CreateIntegrationStoreDirectBodyMetadataValue =
+            ListValue(value)
+
         @JvmName("ofDoubleModelListValue")
-        fun of(value: List<Double>): CreateIntegrationStoreDirectBodyMetadataValue = DoubleModelListValue(value)
+        fun of(value: List<Double>): CreateIntegrationStoreDirectBodyMetadataValue =
+            DoubleModelListValue(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class CreateIntegrationStoreDirectResponseStoreCapabilitiesSecretRotationObject(
     val maxDelayHours: Double,
-    val customRotationWarning: String? = null
+    val customRotationWarning: String? = null,
 ) : SdkResource(), CreateIntegrationStoreDirectResponseStoreCapabilitiesSecretRotation
 
-@JsonDeserialize(using = CreateIntegrationStoreDirectResponseStoreCapabilitiesSecretRotation.Deserializer::class)
+@JsonDeserialize(
+    using = CreateIntegrationStoreDirectResponseStoreCapabilitiesSecretRotation.Deserializer::class
+)
 sealed interface CreateIntegrationStoreDirectResponseStoreCapabilitiesSecretRotation {
     /** Chooses the branch this payload is shaped like. */
-    class Deserializer : JsonDeserializer<CreateIntegrationStoreDirectResponseStoreCapabilitiesSecretRotation>() {
+    class Deserializer :
+        JsonDeserializer<CreateIntegrationStoreDirectResponseStoreCapabilitiesSecretRotation>() {
         override fun deserialize(
             parser: JsonParser,
             context: DeserializationContext,
         ): CreateIntegrationStoreDirectResponseStoreCapabilitiesSecretRotation {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val objectTypes: List<Class<out CreateIntegrationStoreDirectResponseStoreCapabilitiesSecretRotation>> =
+            val objectTypes:
+                List<
+                    Class<out CreateIntegrationStoreDirectResponseStoreCapabilitiesSecretRotation>
+                > =
                 listOf(
-                CreateIntegrationStoreDirectResponseStoreCapabilitiesSecretRotationObject::class.java
-            )
+                    CreateIntegrationStoreDirectResponseStoreCapabilitiesSecretRotationObject::class
+                        .java
+                )
             for (objectType in objectTypes) {
                 try {
                     return mapper.convertValue(node, objectType)
@@ -102,28 +134,36 @@ sealed interface CreateIntegrationStoreDirectResponseStoreCapabilitiesSecretRota
                 }
             }
             return when {
-                node.isBoolean -> BooleanValue(mapper.convertValue(node, object : TypeReference<Boolean>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    CreateIntegrationStoreDirectResponseStoreCapabilitiesSecretRotation::class.java,
-                    "no CreateIntegrationStoreDirectResponseStoreCapabilitiesSecretRotation branch accepts this payload")
+                node.isBoolean ->
+                    BooleanValue(mapper.convertValue(node, object : TypeReference<Boolean>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        CreateIntegrationStoreDirectResponseStoreCapabilitiesSecretRotation::class
+                            .java,
+                        "no CreateIntegrationStoreDirectResponseStoreCapabilitiesSecretRotation branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class BooleanValue(@get:JsonValue val value: Boolean) : CreateIntegrationStoreDirectResponseStoreCapabilitiesSecretRotation
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class BooleanValue(@get:JsonValue val value: Boolean) :
+        CreateIntegrationStoreDirectResponseStoreCapabilitiesSecretRotation
 
     companion object {
-        fun of(value: Boolean): CreateIntegrationStoreDirectResponseStoreCapabilitiesSecretRotation =
-            BooleanValue(value)
+        fun of(
+            value: Boolean
+        ): CreateIntegrationStoreDirectResponseStoreCapabilitiesSecretRotation = BooleanValue(value)
     }
 }
 
 @JsonDeserialize(using = CreateIntegrationStoreDirectResponseStoreMetadataValue.Deserializer::class)
 sealed interface CreateIntegrationStoreDirectResponseStoreMetadataValue {
     /** Chooses the branch this payload is shaped like. */
-    class Deserializer : JsonDeserializer<CreateIntegrationStoreDirectResponseStoreMetadataValue>() {
+    class Deserializer :
+        JsonDeserializer<CreateIntegrationStoreDirectResponseStoreMetadataValue>() {
         override fun deserialize(
             parser: JsonParser,
             context: DeserializationContext,
@@ -132,72 +172,112 @@ sealed interface CreateIntegrationStoreDirectResponseStoreMetadataValue {
             val node: JsonNode = parser.readValueAsTree()
             if (node.isArray) {
                 try {
-                    return ListValue(mapper.convertValue(node, object : TypeReference<List<String>>() {}))
+                    return ListValue(
+                        mapper.convertValue(node, object : TypeReference<List<String>>() {})
+                    )
                 } catch (ignored: IllegalArgumentException) {
                     // Not this branch.
                 }
             }
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                node.isNumber -> DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
-                node.isArray -> DoubleModelListValue(
-                    mapper.convertValue(node, object : TypeReference<List<Double>>() {})
-                )
-                node.isBoolean -> BooleanValue(mapper.convertValue(node, object : TypeReference<Boolean>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    CreateIntegrationStoreDirectResponseStoreMetadataValue::class.java,
-                    "no CreateIntegrationStoreDirectResponseStoreMetadataValue branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                node.isNumber ->
+                    DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
+                node.isArray ->
+                    DoubleModelListValue(
+                        mapper.convertValue(node, object : TypeReference<List<Double>>() {})
+                    )
+                node.isBoolean ->
+                    BooleanValue(mapper.convertValue(node, object : TypeReference<Boolean>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        CreateIntegrationStoreDirectResponseStoreMetadataValue::class.java,
+                        "no CreateIntegrationStoreDirectResponseStoreMetadataValue branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class StringValue(@get:JsonValue val value: String) : CreateIntegrationStoreDirectResponseStoreMetadataValue
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class StringValue(@get:JsonValue val value: String) :
+        CreateIntegrationStoreDirectResponseStoreMetadataValue
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class DoubleValue(@get:JsonValue val value: Double) : CreateIntegrationStoreDirectResponseStoreMetadataValue
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class DoubleValue(@get:JsonValue val value: Double) :
+        CreateIntegrationStoreDirectResponseStoreMetadataValue
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class ListValue(@get:JsonValue val value: List<String>) : CreateIntegrationStoreDirectResponseStoreMetadataValue
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class ListValue(@get:JsonValue val value: List<String>) :
+        CreateIntegrationStoreDirectResponseStoreMetadataValue
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class DoubleModelListValue(@get:JsonValue val value: List<Double>) : CreateIntegrationStoreDirectResponseStoreMetadataValue
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class DoubleModelListValue(@get:JsonValue val value: List<Double>) :
+        CreateIntegrationStoreDirectResponseStoreMetadataValue
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class BooleanValue(@get:JsonValue val value: Boolean) : CreateIntegrationStoreDirectResponseStoreMetadataValue
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class BooleanValue(@get:JsonValue val value: Boolean) :
+        CreateIntegrationStoreDirectResponseStoreMetadataValue
 
     companion object {
-        fun of(value: String): CreateIntegrationStoreDirectResponseStoreMetadataValue = StringValue(value)
-        fun of(value: Double): CreateIntegrationStoreDirectResponseStoreMetadataValue = DoubleValue(value)
-        fun of(value: List<String>): CreateIntegrationStoreDirectResponseStoreMetadataValue = ListValue(value)
+        fun of(value: String): CreateIntegrationStoreDirectResponseStoreMetadataValue =
+            StringValue(value)
+
+        fun of(value: Double): CreateIntegrationStoreDirectResponseStoreMetadataValue =
+            DoubleValue(value)
+
+        fun of(value: List<String>): CreateIntegrationStoreDirectResponseStoreMetadataValue =
+            ListValue(value)
+
         @JvmName("ofDoubleModelListValue")
         fun of(value: List<Double>): CreateIntegrationStoreDirectResponseStoreMetadataValue =
             DoubleModelListValue(value)
-        fun of(value: Boolean): CreateIntegrationStoreDirectResponseStoreMetadataValue = BooleanValue(value)
+
+        fun of(value: Boolean): CreateIntegrationStoreDirectResponseStoreMetadataValue =
+            BooleanValue(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class CreateIntegrationStoreDirectResponseStoreProductCapabilitiesSecretRotationObject(
     val maxDelayHours: Double,
-    val customRotationWarning: String? = null
+    val customRotationWarning: String? = null,
 ) : SdkResource(), CreateIntegrationStoreDirectResponseStoreProductCapabilitiesSecretRotation
 
-@JsonDeserialize(using = CreateIntegrationStoreDirectResponseStoreProductCapabilitiesSecretRotation.Deserializer::class)
+@JsonDeserialize(
+    using =
+        CreateIntegrationStoreDirectResponseStoreProductCapabilitiesSecretRotation
+            .Deserializer::class
+)
 sealed interface CreateIntegrationStoreDirectResponseStoreProductCapabilitiesSecretRotation {
     /** Chooses the branch this payload is shaped like. */
-    class Deserializer : JsonDeserializer<CreateIntegrationStoreDirectResponseStoreProductCapabilitiesSecretRotation>() {
+    class Deserializer :
+        JsonDeserializer<
+            CreateIntegrationStoreDirectResponseStoreProductCapabilitiesSecretRotation
+        >() {
         override fun deserialize(
             parser: JsonParser,
             context: DeserializationContext,
         ): CreateIntegrationStoreDirectResponseStoreProductCapabilitiesSecretRotation {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val objectTypes: List<Class<out CreateIntegrationStoreDirectResponseStoreProductCapabilitiesSecretRotation>> =
+            val objectTypes:
+                List<
+                    Class<
+                        out CreateIntegrationStoreDirectResponseStoreProductCapabilitiesSecretRotation
+                    >
+                > =
                 listOf(
-                CreateIntegrationStoreDirectResponseStoreProductCapabilitiesSecretRotationObject::class.java
-            )
+                    CreateIntegrationStoreDirectResponseStoreProductCapabilitiesSecretRotationObject::class
+                        .java
+                )
             for (objectType in objectTypes) {
                 try {
                     return mapper.convertValue(node, objectType)
@@ -206,46 +286,68 @@ sealed interface CreateIntegrationStoreDirectResponseStoreProductCapabilitiesSec
                 }
             }
             return when {
-                node.isBoolean -> BooleanValue(mapper.convertValue(node, object : TypeReference<Boolean>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    CreateIntegrationStoreDirectResponseStoreProductCapabilitiesSecretRotation::class.java,
-                    "no CreateIntegrationStoreDirectResponseStoreProductCapabilitiesSecretRotation branch accepts this payload")
+                node.isBoolean ->
+                    BooleanValue(mapper.convertValue(node, object : TypeReference<Boolean>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        CreateIntegrationStoreDirectResponseStoreProductCapabilitiesSecretRotation::class
+                            .java,
+                        "no CreateIntegrationStoreDirectResponseStoreProductCapabilitiesSecretRotation branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class BooleanValue(@get:JsonValue val value: Boolean) : CreateIntegrationStoreDirectResponseStoreProductCapabilitiesSecretRotation
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class BooleanValue(@get:JsonValue val value: Boolean) :
+        CreateIntegrationStoreDirectResponseStoreProductCapabilitiesSecretRotation
 
     companion object {
-        fun of(value: Boolean): CreateIntegrationStoreDirectResponseStoreProductCapabilitiesSecretRotation =
+        fun of(
+            value: Boolean
+        ): CreateIntegrationStoreDirectResponseStoreProductCapabilitiesSecretRotation =
             BooleanValue(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class CreateIntegrationStoreDirectResponseStoreProductIntegrationCapabilitiesSecretRotationObject(
     val maxDelayHours: Double,
-    val customRotationWarning: String? = null
-) : SdkResource(), CreateIntegrationStoreDirectResponseStoreProductIntegrationCapabilitiesSecretRotation
+    val customRotationWarning: String? = null,
+) :
+    SdkResource(),
+    CreateIntegrationStoreDirectResponseStoreProductIntegrationCapabilitiesSecretRotation
 
 @JsonDeserialize(
-    using = CreateIntegrationStoreDirectResponseStoreProductIntegrationCapabilitiesSecretRotation.Deserializer::class
+    using =
+        CreateIntegrationStoreDirectResponseStoreProductIntegrationCapabilitiesSecretRotation
+            .Deserializer::class
 )
 sealed interface CreateIntegrationStoreDirectResponseStoreProductIntegrationCapabilitiesSecretRotation {
     /** Chooses the branch this payload is shaped like. */
-    class Deserializer : JsonDeserializer<CreateIntegrationStoreDirectResponseStoreProductIntegrationCapabilitiesSecretRotation>() {
+    class Deserializer :
+        JsonDeserializer<
+            CreateIntegrationStoreDirectResponseStoreProductIntegrationCapabilitiesSecretRotation
+        >() {
         override fun deserialize(
             parser: JsonParser,
             context: DeserializationContext,
         ): CreateIntegrationStoreDirectResponseStoreProductIntegrationCapabilitiesSecretRotation {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val objectTypes: List<Class<out CreateIntegrationStoreDirectResponseStoreProductIntegrationCapabilitiesSecretRotation>> =
+            val objectTypes:
+                List<
+                    Class<
+                        out CreateIntegrationStoreDirectResponseStoreProductIntegrationCapabilitiesSecretRotation
+                    >
+                > =
                 listOf(
-                CreateIntegrationStoreDirectResponseStoreProductIntegrationCapabilitiesSecretRotationObject::class.java
-            )
+                    CreateIntegrationStoreDirectResponseStoreProductIntegrationCapabilitiesSecretRotationObject::class
+                        .java
+                )
             for (objectType in objectTypes) {
                 try {
                     return mapper.convertValue(node, objectType)
@@ -254,20 +356,28 @@ sealed interface CreateIntegrationStoreDirectResponseStoreProductIntegrationCapa
                 }
             }
             return when {
-                node.isBoolean -> BooleanValue(mapper.convertValue(node, object : TypeReference<Boolean>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    CreateIntegrationStoreDirectResponseStoreProductIntegrationCapabilitiesSecretRotation::class.java,
-                    "no CreateIntegrationStoreDirectResponseStoreProductIntegrationCapabilitiesSecretRotation branch accepts this payload")
+                node.isBoolean ->
+                    BooleanValue(mapper.convertValue(node, object : TypeReference<Boolean>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        CreateIntegrationStoreDirectResponseStoreProductIntegrationCapabilitiesSecretRotation::class
+                            .java,
+                        "no CreateIntegrationStoreDirectResponseStoreProductIntegrationCapabilitiesSecretRotation branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class BooleanValue(@get:JsonValue val value: Boolean) : CreateIntegrationStoreDirectResponseStoreProductIntegrationCapabilitiesSecretRotation
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class BooleanValue(@get:JsonValue val value: Boolean) :
+        CreateIntegrationStoreDirectResponseStoreProductIntegrationCapabilitiesSecretRotation
 
     companion object {
-        fun of(value: Boolean): CreateIntegrationStoreDirectResponseStoreProductIntegrationCapabilitiesSecretRotation =
+        fun of(
+            value: Boolean
+        ): CreateIntegrationStoreDirectResponseStoreProductIntegrationCapabilitiesSecretRotation =
             BooleanValue(value)
     }
 }
@@ -276,72 +386,97 @@ data class CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaPropert
     val expr: String
 ) : SdkResource()
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaPropertiesValueString(
-    val type: CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaPropertiesValueStringTypeEnum,
+    val type:
+        CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaPropertiesValueStringTypeEnum,
     @JsonProperty("ui:control")
-    val uiControl: CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaPropertiesValueStringUiControlEnum,
+    val uiControl:
+        CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaPropertiesValueStringUiControlEnum,
     val default: String? = null,
     val description: String? = null,
     val maxLength: Double? = null,
     val minLength: Double? = null,
     val pattern: String? = null,
     @JsonProperty("ui:description")
-    val uiDescription: CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaPropertiesValueStringUiDescription? =
+    val uiDescription:
+        CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaPropertiesValueStringUiDescription? =
         null,
     @JsonProperty("ui:disabled")
-    val uiDisabled: CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaPropertiesValueStringUiDisabled? =
+    val uiDisabled:
+        CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaPropertiesValueStringUiDisabled? =
         null,
     @JsonProperty("ui:formatted-value")
-    val uiFormattedValue: CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaPropertiesValueStringUiFormattedValue? =
+    val uiFormattedValue:
+        CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaPropertiesValueStringUiFormattedValue? =
         null,
     @JsonProperty("ui:hidden")
-    val uiHidden: CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaPropertiesValueStringUiHidden? = null,
+    val uiHidden:
+        CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaPropertiesValueStringUiHidden? =
+        null,
     @JsonProperty("ui:label") val uiLabel: String? = null,
     @JsonProperty("ui:paid-only") val uiPaidOnly: Boolean? = null,
     @JsonProperty("ui:placeholder") val uiPlaceholder: String? = null,
     @JsonProperty("ui:read-only")
-    val uiReadOnly: CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaPropertiesValueStringUiReadOnly? =
-        null
+    val uiReadOnly:
+        CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaPropertiesValueStringUiReadOnly? =
+        null,
 ) : SdkResource(), CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaPropertiesValue
 
-class CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaPropertiesValueStringTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaPropertiesValueStringTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaPropertiesValueStringTypeEnum &&
+        other is
+            CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaPropertiesValueStringTypeEnum &&
             value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val STRING = CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaPropertiesValueStringTypeEnum("string")
+        val STRING =
+            CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaPropertiesValueStringTypeEnum(
+                "string"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaPropertiesValueStringTypeEnum(value)
+        fun fromValue(value: String) =
+            CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaPropertiesValueStringTypeEnum(
+                value
+            )
     }
 }
 
-class CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaPropertiesValueStringUiControlEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaPropertiesValueStringUiControlEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaPropertiesValueStringUiControlEnum &&
+        other is
+            CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaPropertiesValueStringUiControlEnum &&
             value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val INPUT = CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaPropertiesValueStringUiControlEnum("input")
+        val INPUT =
+            CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaPropertiesValueStringUiControlEnum(
+                "input"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaPropertiesValueStringUiControlEnum(value)
+        fun fromValue(value: String) =
+            CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaPropertiesValueStringUiControlEnum(
+                value
+            )
     }
 }
 
@@ -349,69 +484,94 @@ data class CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaPropert
     val expr: String
 ) : SdkResource()
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaPropertiesValueNumber(
-    val type: CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaPropertiesValueNumberTypeEnum,
+    val type:
+        CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaPropertiesValueNumberTypeEnum,
     @JsonProperty("ui:control")
-    val uiControl: CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaPropertiesValueNumberUiControlEnum,
+    val uiControl:
+        CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaPropertiesValueNumberUiControlEnum,
     val default: Double? = null,
     val description: String? = null,
     @JsonProperty("ui:description")
-    val uiDescription: CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaPropertiesValueNumberUiDescription? =
+    val uiDescription:
+        CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaPropertiesValueNumberUiDescription? =
         null,
     @JsonProperty("ui:disabled")
-    val uiDisabled: CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaPropertiesValueNumberUiDisabled? =
+    val uiDisabled:
+        CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaPropertiesValueNumberUiDisabled? =
         null,
     @JsonProperty("ui:formatted-value")
-    val uiFormattedValue: CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaPropertiesValueNumberUiFormattedValue? =
+    val uiFormattedValue:
+        CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaPropertiesValueNumberUiFormattedValue? =
         null,
     @JsonProperty("ui:hidden")
-    val uiHidden: CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaPropertiesValueNumberUiHidden? = null,
+    val uiHidden:
+        CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaPropertiesValueNumberUiHidden? =
+        null,
     @JsonProperty("ui:label") val uiLabel: String? = null,
     @JsonProperty("ui:paid-only") val uiPaidOnly: Boolean? = null,
     @JsonProperty("ui:placeholder") val uiPlaceholder: String? = null,
     @JsonProperty("ui:read-only")
-    val uiReadOnly: CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaPropertiesValueNumberUiReadOnly? =
-        null
+    val uiReadOnly:
+        CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaPropertiesValueNumberUiReadOnly? =
+        null,
 ) : SdkResource(), CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaPropertiesValue
 
-class CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaPropertiesValueNumberTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaPropertiesValueNumberTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaPropertiesValueNumberTypeEnum &&
+        other is
+            CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaPropertiesValueNumberTypeEnum &&
             value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val NUMBER = CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaPropertiesValueNumberTypeEnum("number")
+        val NUMBER =
+            CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaPropertiesValueNumberTypeEnum(
+                "number"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaPropertiesValueNumberTypeEnum(value)
+        fun fromValue(value: String) =
+            CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaPropertiesValueNumberTypeEnum(
+                value
+            )
     }
 }
 
-class CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaPropertiesValueNumberUiControlEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaPropertiesValueNumberUiControlEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaPropertiesValueNumberUiControlEnum &&
+        other is
+            CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaPropertiesValueNumberUiControlEnum &&
             value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val INPUT = CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaPropertiesValueNumberUiControlEnum("input")
+        val INPUT =
+            CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaPropertiesValueNumberUiControlEnum(
+                "input"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaPropertiesValueNumberUiControlEnum(value)
+        fun fromValue(value: String) =
+            CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaPropertiesValueNumberUiControlEnum(
+                value
+            )
     }
 }
 
@@ -419,94 +579,128 @@ data class CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaPropert
     val expr: String
 ) : SdkResource()
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaPropertiesValueBoolean(
-    val type: CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaPropertiesValueBooleanTypeEnum,
+    val type:
+        CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaPropertiesValueBooleanTypeEnum,
     @JsonProperty("ui:control")
-    val uiControl: CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaPropertiesValueBooleanUiControlEnum,
+    val uiControl:
+        CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaPropertiesValueBooleanUiControlEnum,
     val default: Boolean? = null,
     val description: String? = null,
     @JsonProperty("ui:description")
-    val uiDescription: CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaPropertiesValueBooleanUiDescription? =
+    val uiDescription:
+        CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaPropertiesValueBooleanUiDescription? =
         null,
     @JsonProperty("ui:disabled")
-    val uiDisabled: CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaPropertiesValueBooleanUiDisabled? =
+    val uiDisabled:
+        CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaPropertiesValueBooleanUiDisabled? =
         null,
     @JsonProperty("ui:formatted-value")
-    val uiFormattedValue: CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaPropertiesValueBooleanUiFormattedValue? =
+    val uiFormattedValue:
+        CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaPropertiesValueBooleanUiFormattedValue? =
         null,
     @JsonProperty("ui:hidden")
-    val uiHidden: CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaPropertiesValueBooleanUiHidden? = null,
+    val uiHidden:
+        CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaPropertiesValueBooleanUiHidden? =
+        null,
     @JsonProperty("ui:label") val uiLabel: String? = null,
     @JsonProperty("ui:paid-only") val uiPaidOnly: Boolean? = null,
     @JsonProperty("ui:read-only")
-    val uiReadOnly: CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaPropertiesValueBooleanUiReadOnly? =
-        null
+    val uiReadOnly:
+        CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaPropertiesValueBooleanUiReadOnly? =
+        null,
 ) : SdkResource(), CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaPropertiesValue
 
-class CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaPropertiesValueBooleanTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaPropertiesValueBooleanTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaPropertiesValueBooleanTypeEnum &&
+        other is
+            CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaPropertiesValueBooleanTypeEnum &&
             value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val BOOLEAN = CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaPropertiesValueBooleanTypeEnum("boolean")
+        val BOOLEAN =
+            CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaPropertiesValueBooleanTypeEnum(
+                "boolean"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaPropertiesValueBooleanTypeEnum(value)
+        fun fromValue(value: String) =
+            CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaPropertiesValueBooleanTypeEnum(
+                value
+            )
     }
 }
 
-class CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaPropertiesValueBooleanUiControlEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaPropertiesValueBooleanUiControlEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaPropertiesValueBooleanUiControlEnum &&
+        other is
+            CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaPropertiesValueBooleanUiControlEnum &&
             value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val TOGGLE = CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaPropertiesValueBooleanUiControlEnum("toggle")
+        val TOGGLE =
+            CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaPropertiesValueBooleanUiControlEnum(
+                "toggle"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaPropertiesValueBooleanUiControlEnum(value)
+        fun fromValue(value: String) =
+            CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaPropertiesValueBooleanUiControlEnum(
+                value
+            )
     }
 }
 
 data class CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaPropertiesValueArrayItems(
-    val type: CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaPropertiesValueArrayItemsTypeEnum,
+    val type:
+        CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaPropertiesValueArrayItemsTypeEnum,
     val default: Double? = null,
-    val description: String? = null
+    val description: String? = null,
 ) : SdkResource()
 
-class CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaPropertiesValueArrayItemsTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaPropertiesValueArrayItemsTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaPropertiesValueArrayItemsTypeEnum &&
+        other is
+            CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaPropertiesValueArrayItemsTypeEnum &&
             value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val NUMBER = CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaPropertiesValueArrayItemsTypeEnum("number")
+        val NUMBER =
+            CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaPropertiesValueArrayItemsTypeEnum(
+                "number"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaPropertiesValueArrayItemsTypeEnum(value)
+        fun fromValue(value: String) =
+            CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaPropertiesValueArrayItemsTypeEnum(
+                value
+            )
     }
 }
 
@@ -514,71 +708,98 @@ data class CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaPropert
     val expr: String
 ) : SdkResource()
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaPropertiesValueArray(
-    val items: CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaPropertiesValueArrayItems,
-    val type: CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaPropertiesValueArrayTypeEnum,
+    val items:
+        CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaPropertiesValueArrayItems,
+    val type:
+        CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaPropertiesValueArrayTypeEnum,
     @JsonProperty("ui:control")
-    val uiControl: CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaPropertiesValueArrayUiControlEnum,
+    val uiControl:
+        CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaPropertiesValueArrayUiControlEnum,
     @JsonProperty("ui:steps") val uiSteps: List<Double>,
     val default: List<Double>? = null,
     val description: String? = null,
     val maxItems: Double? = null,
     val minItems: Double? = null,
     @JsonProperty("ui:description")
-    val uiDescription: CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaPropertiesValueArrayUiDescription? =
+    val uiDescription:
+        CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaPropertiesValueArrayUiDescription? =
         null,
     @JsonProperty("ui:disabled")
-    val uiDisabled: CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaPropertiesValueArrayUiDisabled? =
+    val uiDisabled:
+        CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaPropertiesValueArrayUiDisabled? =
         null,
     @JsonProperty("ui:formatted-value")
-    val uiFormattedValue: CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaPropertiesValueArrayUiFormattedValue? =
+    val uiFormattedValue:
+        CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaPropertiesValueArrayUiFormattedValue? =
         null,
     @JsonProperty("ui:hidden")
-    val uiHidden: CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaPropertiesValueArrayUiHidden? = null,
+    val uiHidden:
+        CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaPropertiesValueArrayUiHidden? =
+        null,
     @JsonProperty("ui:label") val uiLabel: String? = null,
     @JsonProperty("ui:paid-only") val uiPaidOnly: Boolean? = null,
     @JsonProperty("ui:read-only")
-    val uiReadOnly: CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaPropertiesValueArrayUiReadOnly? = null
+    val uiReadOnly:
+        CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaPropertiesValueArrayUiReadOnly? =
+        null,
 ) : SdkResource(), CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaPropertiesValue
 
-class CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaPropertiesValueArrayTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaPropertiesValueArrayTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaPropertiesValueArrayTypeEnum &&
+        other is
+            CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaPropertiesValueArrayTypeEnum &&
             value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val ARRAY = CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaPropertiesValueArrayTypeEnum("array")
+        val ARRAY =
+            CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaPropertiesValueArrayTypeEnum(
+                "array"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaPropertiesValueArrayTypeEnum(value)
+        fun fromValue(value: String) =
+            CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaPropertiesValueArrayTypeEnum(
+                value
+            )
     }
 }
 
-class CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaPropertiesValueArrayUiControlEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaPropertiesValueArrayUiControlEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaPropertiesValueArrayUiControlEnum &&
+        other is
+            CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaPropertiesValueArrayUiControlEnum &&
             value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val SLIDER = CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaPropertiesValueArrayUiControlEnum("slider")
+        val SLIDER =
+            CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaPropertiesValueArrayUiControlEnum(
+                "slider"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaPropertiesValueArrayUiControlEnum(value)
+        fun fromValue(value: String) =
+            CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaPropertiesValueArrayUiControlEnum(
+                value
+            )
     }
 }
 
@@ -586,85 +807,114 @@ data class CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaValueSt
     val label: String,
     val value: String,
     val description: String? = null,
-    val disabled: CreateIntegrationStoreDirectResponseStoreProductMetadataValueStringWithUiControlSelectUiOptionsItemDisabled? =
+    val disabled:
+        CreateIntegrationStoreDirectResponseStoreProductMetadataValueStringWithUiControlSelectUiOptionsItemDisabled? =
         null,
-    val hidden: CreateIntegrationStoreDirectResponseStoreProductMetadataValueStringWithUiControlSelectUiOptionsItemHidden? =
-        null
+    val hidden:
+        CreateIntegrationStoreDirectResponseStoreProductMetadataValueStringWithUiControlSelectUiOptionsItemHidden? =
+        null,
 ) : SdkResource()
 
 data class CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaValueStringWithUiControlSelectUiFormattedValue(
     val expr: String
 ) : SdkResource()
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaPropertiesValueStringWithUiControlSelect(
-    val type: CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaPropertiesValueStringWithUiControlSelectTypeEnum,
+    val type:
+        CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaPropertiesValueStringWithUiControlSelectTypeEnum,
     @JsonProperty("ui:control")
-    val uiControl: CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaValueStringWithUiControlSelectUiControlEnum,
+    val uiControl:
+        CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaValueStringWithUiControlSelectUiControlEnum,
     @JsonProperty("ui:options")
-    val uiOptions: List<CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaValueStringWithUiControlSelectUiOptionsItem>,
+    val uiOptions:
+        List<
+            CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaValueStringWithUiControlSelectUiOptionsItem
+        >,
     val default: String? = null,
     val description: String? = null,
     val maxLength: Double? = null,
     val minLength: Double? = null,
     val pattern: String? = null,
     @JsonProperty("ui:description")
-    val uiDescription: CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaValueStringWithUiControlSelectUiDescription? =
+    val uiDescription:
+        CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaValueStringWithUiControlSelectUiDescription? =
         null,
     @JsonProperty("ui:disabled")
-    val uiDisabled: CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaValueStringWithUiControlSelectUiDisabled? =
+    val uiDisabled:
+        CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaValueStringWithUiControlSelectUiDisabled? =
         null,
     @JsonProperty("ui:formatted-value")
-    val uiFormattedValue: CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaValueStringWithUiControlSelectUiFormattedValue? =
+    val uiFormattedValue:
+        CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaValueStringWithUiControlSelectUiFormattedValue? =
         null,
     @JsonProperty("ui:hidden")
-    val uiHidden: CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaPropertiesValueStringWithUiControlSelectUiHidden? =
+    val uiHidden:
+        CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaPropertiesValueStringWithUiControlSelectUiHidden? =
         null,
     @JsonProperty("ui:label") val uiLabel: String? = null,
     @JsonProperty("ui:paid-only") val uiPaidOnly: Boolean? = null,
     @JsonProperty("ui:placeholder") val uiPlaceholder: String? = null,
     @JsonProperty("ui:read-only")
-    val uiReadOnly: CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaValueStringWithUiControlSelectUiReadOnly? =
-        null
+    val uiReadOnly:
+        CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaValueStringWithUiControlSelectUiReadOnly? =
+        null,
 ) : SdkResource(), CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaPropertiesValue
 
-class CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaPropertiesValueStringWithUiControlSelectTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaPropertiesValueStringWithUiControlSelectTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaPropertiesValueStringWithUiControlSelectTypeEnum &&
+        other is
+            CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaPropertiesValueStringWithUiControlSelectTypeEnum &&
             value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val STRING = CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaPropertiesValueStringWithUiControlSelectTypeEnum("string")
+        val STRING =
+            CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaPropertiesValueStringWithUiControlSelectTypeEnum(
+                "string"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaPropertiesValueStringWithUiControlSelectTypeEnum(value)
+        fun fromValue(value: String) =
+            CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaPropertiesValueStringWithUiControlSelectTypeEnum(
+                value
+            )
     }
 }
 
-class CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaValueStringWithUiControlSelectUiControlEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaValueStringWithUiControlSelectUiControlEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaValueStringWithUiControlSelectUiControlEnum &&
+        other is
+            CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaValueStringWithUiControlSelectUiControlEnum &&
             value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val SELECT = CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaValueStringWithUiControlSelectUiControlEnum("select")
+        val SELECT =
+            CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaValueStringWithUiControlSelectUiControlEnum(
+                "select"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaValueStringWithUiControlSelectUiControlEnum(value)
+        fun fromValue(value: String) =
+            CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaValueStringWithUiControlSelectUiControlEnum(
+                value
+            )
     }
 }
 
@@ -672,93 +922,123 @@ data class CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaValueSt
     val label: String,
     val value: String,
     val description: String? = null,
-    val disabled: CreateIntegrationStoreDirectResponseStoreProductValueStringWithUiControlRadioButtonUiOptionsItemDisabled? =
+    val disabled:
+        CreateIntegrationStoreDirectResponseStoreProductValueStringWithUiControlRadioButtonUiOptionsItemDisabled? =
         null,
-    val hidden: CreateIntegrationStoreDirectResponseStoreProductMetadataValueStringWithUiControlRadioButtonUiOptionsItemHidden? =
-        null
+    val hidden:
+        CreateIntegrationStoreDirectResponseStoreProductMetadataValueStringWithUiControlRadioButtonUiOptionsItemHidden? =
+        null,
 ) : SdkResource()
 
 data class CreateIntegrationStoreDirectResponseStoreProductMetadataValueStringWithUiControlRadioButtonUiFormattedValue(
     val expr: String
 ) : SdkResource()
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaPropertiesValueStringWithUiControlRadioButton(
-    val type: CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaValueStringWithUiControlRadioButtonTypeEnum,
+    val type:
+        CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaValueStringWithUiControlRadioButtonTypeEnum,
     @JsonProperty("ui:control")
-    val uiControl: CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaValueStringWithUiControlRadioButtonUiControlEnum,
+    val uiControl:
+        CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaValueStringWithUiControlRadioButtonUiControlEnum,
     @JsonProperty("ui:options")
-    val uiOptions: List<CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaValueStringWithUiControlRadioButtonUiOptionsItem>,
+    val uiOptions:
+        List<
+            CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaValueStringWithUiControlRadioButtonUiOptionsItem
+        >,
     val default: String? = null,
     val description: String? = null,
     val maxLength: Double? = null,
     val minLength: Double? = null,
     val pattern: String? = null,
     @JsonProperty("ui:description")
-    val uiDescription: CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaValueStringWithUiControlRadioButtonUiDescription? =
+    val uiDescription:
+        CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaValueStringWithUiControlRadioButtonUiDescription? =
         null,
     @JsonProperty("ui:disabled")
-    val uiDisabled: CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaValueStringWithUiControlRadioButtonUiDisabled? =
+    val uiDisabled:
+        CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaValueStringWithUiControlRadioButtonUiDisabled? =
         null,
     @JsonProperty("ui:formatted-value")
-    val uiFormattedValue: CreateIntegrationStoreDirectResponseStoreProductMetadataValueStringWithUiControlRadioButtonUiFormattedValue? =
+    val uiFormattedValue:
+        CreateIntegrationStoreDirectResponseStoreProductMetadataValueStringWithUiControlRadioButtonUiFormattedValue? =
         null,
     @JsonProperty("ui:hidden")
-    val uiHidden: CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaValueStringWithUiControlRadioButtonUiHidden? =
+    val uiHidden:
+        CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaValueStringWithUiControlRadioButtonUiHidden? =
         null,
     @JsonProperty("ui:label") val uiLabel: String? = null,
     @JsonProperty("ui:paid-only") val uiPaidOnly: Boolean? = null,
     @JsonProperty("ui:placeholder") val uiPlaceholder: String? = null,
     @JsonProperty("ui:read-only")
-    val uiReadOnly: CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaValueStringWithUiControlRadioButtonUiReadOnly? =
-        null
+    val uiReadOnly:
+        CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaValueStringWithUiControlRadioButtonUiReadOnly? =
+        null,
 ) : SdkResource(), CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaPropertiesValue
 
-class CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaValueStringWithUiControlRadioButtonTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaValueStringWithUiControlRadioButtonTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaValueStringWithUiControlRadioButtonTypeEnum &&
+        other is
+            CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaValueStringWithUiControlRadioButtonTypeEnum &&
             value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val STRING = CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaValueStringWithUiControlRadioButtonTypeEnum("string")
+        val STRING =
+            CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaValueStringWithUiControlRadioButtonTypeEnum(
+                "string"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaValueStringWithUiControlRadioButtonTypeEnum(value)
+        fun fromValue(value: String) =
+            CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaValueStringWithUiControlRadioButtonTypeEnum(
+                value
+            )
     }
 }
 
-class CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaValueStringWithUiControlRadioButtonUiControlEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaValueStringWithUiControlRadioButtonUiControlEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaValueStringWithUiControlRadioButtonUiControlEnum &&
+        other is
+            CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaValueStringWithUiControlRadioButtonUiControlEnum &&
             value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val RADIO_BUTTON = CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaValueStringWithUiControlRadioButtonUiControlEnum("radio-button")
+        val RADIO_BUTTON =
+            CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaValueStringWithUiControlRadioButtonUiControlEnum(
+                "radio-button"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaValueStringWithUiControlRadioButtonUiControlEnum(value)
+        fun fromValue(value: String) =
+            CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaValueStringWithUiControlRadioButtonUiControlEnum(
+                value
+            )
     }
 }
 
 data class CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaValueArrayWithUiControlMultiSelectItems(
-    val type: CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaValueArrayWithUiControlMultiSelectItemsTypeEnum,
+    val type:
+        CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaValueArrayWithUiControlMultiSelectItemsTypeEnum,
     val default: String? = null,
     val description: String? = null,
     val maxLength: Double? = null,
     val minLength: Double? = null,
-    val pattern: String? = null
+    val pattern: String? = null,
 ) : SdkResource()

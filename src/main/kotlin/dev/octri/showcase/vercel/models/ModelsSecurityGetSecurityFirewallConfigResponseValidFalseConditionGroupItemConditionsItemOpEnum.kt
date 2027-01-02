@@ -16,154 +16,316 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import com.fasterxml.jackson.databind.exc.MismatchedInputException
 import dev.octri.showcase.vercel.SdkResource
 
-class GetSecurityFirewallConfigResponseDraftRulesItemWithValidFalseConditionGroupItemConditionsItemOpEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class GetSecurityFirewallConfigResponseDraftRulesItemWithValidFalseConditionGroupItemConditionsItemOpEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is GetSecurityFirewallConfigResponseDraftRulesItemWithValidFalseConditionGroupItemConditionsItemOpEnum &&
+        other is
+            GetSecurityFirewallConfigResponseDraftRulesItemWithValidFalseConditionGroupItemConditionsItemOpEnum &&
             value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val EQ = GetSecurityFirewallConfigResponseDraftRulesItemWithValidFalseConditionGroupItemConditionsItemOpEnum("eq")
+        val EQ =
+            GetSecurityFirewallConfigResponseDraftRulesItemWithValidFalseConditionGroupItemConditionsItemOpEnum(
+                "eq"
+            )
         @JvmField
-        val EX = GetSecurityFirewallConfigResponseDraftRulesItemWithValidFalseConditionGroupItemConditionsItemOpEnum("ex")
+        val EX =
+            GetSecurityFirewallConfigResponseDraftRulesItemWithValidFalseConditionGroupItemConditionsItemOpEnum(
+                "ex"
+            )
         @JvmField
-        val GT = GetSecurityFirewallConfigResponseDraftRulesItemWithValidFalseConditionGroupItemConditionsItemOpEnum("gt")
+        val GT =
+            GetSecurityFirewallConfigResponseDraftRulesItemWithValidFalseConditionGroupItemConditionsItemOpEnum(
+                "gt"
+            )
         @JvmField
-        val GTE = GetSecurityFirewallConfigResponseDraftRulesItemWithValidFalseConditionGroupItemConditionsItemOpEnum("gte")
+        val GTE =
+            GetSecurityFirewallConfigResponseDraftRulesItemWithValidFalseConditionGroupItemConditionsItemOpEnum(
+                "gte"
+            )
         @JvmField
-        val INC = GetSecurityFirewallConfigResponseDraftRulesItemWithValidFalseConditionGroupItemConditionsItemOpEnum("inc")
+        val INC =
+            GetSecurityFirewallConfigResponseDraftRulesItemWithValidFalseConditionGroupItemConditionsItemOpEnum(
+                "inc"
+            )
         @JvmField
-        val LIST = GetSecurityFirewallConfigResponseDraftRulesItemWithValidFalseConditionGroupItemConditionsItemOpEnum("list")
+        val LIST =
+            GetSecurityFirewallConfigResponseDraftRulesItemWithValidFalseConditionGroupItemConditionsItemOpEnum(
+                "list"
+            )
         @JvmField
-        val LT = GetSecurityFirewallConfigResponseDraftRulesItemWithValidFalseConditionGroupItemConditionsItemOpEnum("lt")
+        val LT =
+            GetSecurityFirewallConfigResponseDraftRulesItemWithValidFalseConditionGroupItemConditionsItemOpEnum(
+                "lt"
+            )
         @JvmField
-        val LTE = GetSecurityFirewallConfigResponseDraftRulesItemWithValidFalseConditionGroupItemConditionsItemOpEnum("lte")
+        val LTE =
+            GetSecurityFirewallConfigResponseDraftRulesItemWithValidFalseConditionGroupItemConditionsItemOpEnum(
+                "lte"
+            )
         @JvmField
-        val NEQ = GetSecurityFirewallConfigResponseDraftRulesItemWithValidFalseConditionGroupItemConditionsItemOpEnum("neq")
+        val NEQ =
+            GetSecurityFirewallConfigResponseDraftRulesItemWithValidFalseConditionGroupItemConditionsItemOpEnum(
+                "neq"
+            )
         @JvmField
-        val NEX = GetSecurityFirewallConfigResponseDraftRulesItemWithValidFalseConditionGroupItemConditionsItemOpEnum("nex")
+        val NEX =
+            GetSecurityFirewallConfigResponseDraftRulesItemWithValidFalseConditionGroupItemConditionsItemOpEnum(
+                "nex"
+            )
         @JvmField
-        val NINC = GetSecurityFirewallConfigResponseDraftRulesItemWithValidFalseConditionGroupItemConditionsItemOpEnum("ninc")
+        val NINC =
+            GetSecurityFirewallConfigResponseDraftRulesItemWithValidFalseConditionGroupItemConditionsItemOpEnum(
+                "ninc"
+            )
         @JvmField
-        val PRE = GetSecurityFirewallConfigResponseDraftRulesItemWithValidFalseConditionGroupItemConditionsItemOpEnum("pre")
+        val PRE =
+            GetSecurityFirewallConfigResponseDraftRulesItemWithValidFalseConditionGroupItemConditionsItemOpEnum(
+                "pre"
+            )
         @JvmField
-        val RE = GetSecurityFirewallConfigResponseDraftRulesItemWithValidFalseConditionGroupItemConditionsItemOpEnum("re")
+        val RE =
+            GetSecurityFirewallConfigResponseDraftRulesItemWithValidFalseConditionGroupItemConditionsItemOpEnum(
+                "re"
+            )
         @JvmField
-        val SUB = GetSecurityFirewallConfigResponseDraftRulesItemWithValidFalseConditionGroupItemConditionsItemOpEnum("sub")
+        val SUB =
+            GetSecurityFirewallConfigResponseDraftRulesItemWithValidFalseConditionGroupItemConditionsItemOpEnum(
+                "sub"
+            )
         @JvmField
-        val SUF = GetSecurityFirewallConfigResponseDraftRulesItemWithValidFalseConditionGroupItemConditionsItemOpEnum("suf")
+        val SUF =
+            GetSecurityFirewallConfigResponseDraftRulesItemWithValidFalseConditionGroupItemConditionsItemOpEnum(
+                "suf"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = GetSecurityFirewallConfigResponseDraftRulesItemWithValidFalseConditionGroupItemConditionsItemOpEnum(value)
+        fun fromValue(value: String) =
+            GetSecurityFirewallConfigResponseDraftRulesItemWithValidFalseConditionGroupItemConditionsItemOpEnum(
+                value
+            )
     }
 }
 
-class GetSecurityFirewallConfigResponseDraftRulesItemWithValidFalseConditionGroupItemConditionsItemTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class GetSecurityFirewallConfigResponseDraftRulesItemWithValidFalseConditionGroupItemConditionsItemTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is GetSecurityFirewallConfigResponseDraftRulesItemWithValidFalseConditionGroupItemConditionsItemTypeEnum &&
+        other is
+            GetSecurityFirewallConfigResponseDraftRulesItemWithValidFalseConditionGroupItemConditionsItemTypeEnum &&
             value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val BOT_CATEGORY = GetSecurityFirewallConfigResponseDraftRulesItemWithValidFalseConditionGroupItemConditionsItemTypeEnum("bot_category")
+        val BOT_CATEGORY =
+            GetSecurityFirewallConfigResponseDraftRulesItemWithValidFalseConditionGroupItemConditionsItemTypeEnum(
+                "bot_category"
+            )
         @JvmField
-        val BOT_NAME = GetSecurityFirewallConfigResponseDraftRulesItemWithValidFalseConditionGroupItemConditionsItemTypeEnum("bot_name")
+        val BOT_NAME =
+            GetSecurityFirewallConfigResponseDraftRulesItemWithValidFalseConditionGroupItemConditionsItemTypeEnum(
+                "bot_name"
+            )
         @JvmField
-        val BOT_PROTECTION = GetSecurityFirewallConfigResponseDraftRulesItemWithValidFalseConditionGroupItemConditionsItemTypeEnum("bot_protection")
+        val BOT_PROTECTION =
+            GetSecurityFirewallConfigResponseDraftRulesItemWithValidFalseConditionGroupItemConditionsItemTypeEnum(
+                "bot_protection"
+            )
         @JvmField
-        val BOT_STATUS = GetSecurityFirewallConfigResponseDraftRulesItemWithValidFalseConditionGroupItemConditionsItemTypeEnum("bot_status")
+        val BOT_STATUS =
+            GetSecurityFirewallConfigResponseDraftRulesItemWithValidFalseConditionGroupItemConditionsItemTypeEnum(
+                "bot_status"
+            )
         @JvmField
-        val COOKIE = GetSecurityFirewallConfigResponseDraftRulesItemWithValidFalseConditionGroupItemConditionsItemTypeEnum("cookie")
+        val COOKIE =
+            GetSecurityFirewallConfigResponseDraftRulesItemWithValidFalseConditionGroupItemConditionsItemTypeEnum(
+                "cookie"
+            )
         @JvmField
-        val DOMAIN_ENVIRONMENT = GetSecurityFirewallConfigResponseDraftRulesItemWithValidFalseConditionGroupItemConditionsItemTypeEnum("domain_environment")
+        val DOMAIN_ENVIRONMENT =
+            GetSecurityFirewallConfigResponseDraftRulesItemWithValidFalseConditionGroupItemConditionsItemTypeEnum(
+                "domain_environment"
+            )
         @JvmField
-        val ENVIRONMENT = GetSecurityFirewallConfigResponseDraftRulesItemWithValidFalseConditionGroupItemConditionsItemTypeEnum("environment")
+        val ENVIRONMENT =
+            GetSecurityFirewallConfigResponseDraftRulesItemWithValidFalseConditionGroupItemConditionsItemTypeEnum(
+                "environment"
+            )
         @JvmField
-        val GEO_AS_NUMBER = GetSecurityFirewallConfigResponseDraftRulesItemWithValidFalseConditionGroupItemConditionsItemTypeEnum("geo_as_number")
+        val GEO_AS_NUMBER =
+            GetSecurityFirewallConfigResponseDraftRulesItemWithValidFalseConditionGroupItemConditionsItemTypeEnum(
+                "geo_as_number"
+            )
         @JvmField
-        val GEO_CITY = GetSecurityFirewallConfigResponseDraftRulesItemWithValidFalseConditionGroupItemConditionsItemTypeEnum("geo_city")
+        val GEO_CITY =
+            GetSecurityFirewallConfigResponseDraftRulesItemWithValidFalseConditionGroupItemConditionsItemTypeEnum(
+                "geo_city"
+            )
         @JvmField
-        val GEO_CONTINENT = GetSecurityFirewallConfigResponseDraftRulesItemWithValidFalseConditionGroupItemConditionsItemTypeEnum("geo_continent")
+        val GEO_CONTINENT =
+            GetSecurityFirewallConfigResponseDraftRulesItemWithValidFalseConditionGroupItemConditionsItemTypeEnum(
+                "geo_continent"
+            )
         @JvmField
-        val GEO_COUNTRY = GetSecurityFirewallConfigResponseDraftRulesItemWithValidFalseConditionGroupItemConditionsItemTypeEnum("geo_country")
+        val GEO_COUNTRY =
+            GetSecurityFirewallConfigResponseDraftRulesItemWithValidFalseConditionGroupItemConditionsItemTypeEnum(
+                "geo_country"
+            )
         @JvmField
-        val GEO_COUNTRY_REGION = GetSecurityFirewallConfigResponseDraftRulesItemWithValidFalseConditionGroupItemConditionsItemTypeEnum("geo_country_region")
+        val GEO_COUNTRY_REGION =
+            GetSecurityFirewallConfigResponseDraftRulesItemWithValidFalseConditionGroupItemConditionsItemTypeEnum(
+                "geo_country_region"
+            )
         @JvmField
-        val HEADER = GetSecurityFirewallConfigResponseDraftRulesItemWithValidFalseConditionGroupItemConditionsItemTypeEnum("header")
+        val HEADER =
+            GetSecurityFirewallConfigResponseDraftRulesItemWithValidFalseConditionGroupItemConditionsItemTypeEnum(
+                "header"
+            )
         @JvmField
-        val HOST = GetSecurityFirewallConfigResponseDraftRulesItemWithValidFalseConditionGroupItemConditionsItemTypeEnum("host")
+        val HOST =
+            GetSecurityFirewallConfigResponseDraftRulesItemWithValidFalseConditionGroupItemConditionsItemTypeEnum(
+                "host"
+            )
         @JvmField
-        val IP_ADDRESS = GetSecurityFirewallConfigResponseDraftRulesItemWithValidFalseConditionGroupItemConditionsItemTypeEnum("ip_address")
+        val IP_ADDRESS =
+            GetSecurityFirewallConfigResponseDraftRulesItemWithValidFalseConditionGroupItemConditionsItemTypeEnum(
+                "ip_address"
+            )
         @JvmField
-        val JA3_DIGEST = GetSecurityFirewallConfigResponseDraftRulesItemWithValidFalseConditionGroupItemConditionsItemTypeEnum("ja3_digest")
+        val JA3_DIGEST =
+            GetSecurityFirewallConfigResponseDraftRulesItemWithValidFalseConditionGroupItemConditionsItemTypeEnum(
+                "ja3_digest"
+            )
         @JvmField
-        val JA4_DIGEST = GetSecurityFirewallConfigResponseDraftRulesItemWithValidFalseConditionGroupItemConditionsItemTypeEnum("ja4_digest")
+        val JA4_DIGEST =
+            GetSecurityFirewallConfigResponseDraftRulesItemWithValidFalseConditionGroupItemConditionsItemTypeEnum(
+                "ja4_digest"
+            )
         @JvmField
-        val METHOD = GetSecurityFirewallConfigResponseDraftRulesItemWithValidFalseConditionGroupItemConditionsItemTypeEnum("method")
+        val METHOD =
+            GetSecurityFirewallConfigResponseDraftRulesItemWithValidFalseConditionGroupItemConditionsItemTypeEnum(
+                "method"
+            )
         @JvmField
-        val PATH = GetSecurityFirewallConfigResponseDraftRulesItemWithValidFalseConditionGroupItemConditionsItemTypeEnum("path")
+        val PATH =
+            GetSecurityFirewallConfigResponseDraftRulesItemWithValidFalseConditionGroupItemConditionsItemTypeEnum(
+                "path"
+            )
         @JvmField
-        val PROTOCOL = GetSecurityFirewallConfigResponseDraftRulesItemWithValidFalseConditionGroupItemConditionsItemTypeEnum("protocol")
+        val PROTOCOL =
+            GetSecurityFirewallConfigResponseDraftRulesItemWithValidFalseConditionGroupItemConditionsItemTypeEnum(
+                "protocol"
+            )
         @JvmField
-        val QUERY = GetSecurityFirewallConfigResponseDraftRulesItemWithValidFalseConditionGroupItemConditionsItemTypeEnum("query")
+        val QUERY =
+            GetSecurityFirewallConfigResponseDraftRulesItemWithValidFalseConditionGroupItemConditionsItemTypeEnum(
+                "query"
+            )
         @JvmField
-        val RATE_LIMIT_API_ID = GetSecurityFirewallConfigResponseDraftRulesItemWithValidFalseConditionGroupItemConditionsItemTypeEnum("rate_limit_api_id")
+        val RATE_LIMIT_API_ID =
+            GetSecurityFirewallConfigResponseDraftRulesItemWithValidFalseConditionGroupItemConditionsItemTypeEnum(
+                "rate_limit_api_id"
+            )
         @JvmField
-        val RAW_PATH = GetSecurityFirewallConfigResponseDraftRulesItemWithValidFalseConditionGroupItemConditionsItemTypeEnum("raw_path")
+        val RAW_PATH =
+            GetSecurityFirewallConfigResponseDraftRulesItemWithValidFalseConditionGroupItemConditionsItemTypeEnum(
+                "raw_path"
+            )
         @JvmField
-        val REGION = GetSecurityFirewallConfigResponseDraftRulesItemWithValidFalseConditionGroupItemConditionsItemTypeEnum("region")
+        val REGION =
+            GetSecurityFirewallConfigResponseDraftRulesItemWithValidFalseConditionGroupItemConditionsItemTypeEnum(
+                "region"
+            )
         @JvmField
-        val RESPONSE_CODE = GetSecurityFirewallConfigResponseDraftRulesItemWithValidFalseConditionGroupItemConditionsItemTypeEnum("response_code")
+        val RESPONSE_CODE =
+            GetSecurityFirewallConfigResponseDraftRulesItemWithValidFalseConditionGroupItemConditionsItemTypeEnum(
+                "response_code"
+            )
         @JvmField
-        val ROUTE = GetSecurityFirewallConfigResponseDraftRulesItemWithValidFalseConditionGroupItemConditionsItemTypeEnum("route")
+        val ROUTE =
+            GetSecurityFirewallConfigResponseDraftRulesItemWithValidFalseConditionGroupItemConditionsItemTypeEnum(
+                "route"
+            )
         @JvmField
-        val RULESET = GetSecurityFirewallConfigResponseDraftRulesItemWithValidFalseConditionGroupItemConditionsItemTypeEnum("ruleset")
+        val RULESET =
+            GetSecurityFirewallConfigResponseDraftRulesItemWithValidFalseConditionGroupItemConditionsItemTypeEnum(
+                "ruleset"
+            )
         @JvmField
-        val SCHEME = GetSecurityFirewallConfigResponseDraftRulesItemWithValidFalseConditionGroupItemConditionsItemTypeEnum("scheme")
+        val SCHEME =
+            GetSecurityFirewallConfigResponseDraftRulesItemWithValidFalseConditionGroupItemConditionsItemTypeEnum(
+                "scheme"
+            )
         @JvmField
-        val SERVER_ACTION = GetSecurityFirewallConfigResponseDraftRulesItemWithValidFalseConditionGroupItemConditionsItemTypeEnum("server_action")
+        val SERVER_ACTION =
+            GetSecurityFirewallConfigResponseDraftRulesItemWithValidFalseConditionGroupItemConditionsItemTypeEnum(
+                "server_action"
+            )
         @JvmField
-        val SHARED_CONDITION = GetSecurityFirewallConfigResponseDraftRulesItemWithValidFalseConditionGroupItemConditionsItemTypeEnum("shared_condition")
+        val SHARED_CONDITION =
+            GetSecurityFirewallConfigResponseDraftRulesItemWithValidFalseConditionGroupItemConditionsItemTypeEnum(
+                "shared_condition"
+            )
         @JvmField
-        val TARGET_PATH = GetSecurityFirewallConfigResponseDraftRulesItemWithValidFalseConditionGroupItemConditionsItemTypeEnum("target_path")
+        val TARGET_PATH =
+            GetSecurityFirewallConfigResponseDraftRulesItemWithValidFalseConditionGroupItemConditionsItemTypeEnum(
+                "target_path"
+            )
         @JvmField
-        val TRAFFIC_SOURCE = GetSecurityFirewallConfigResponseDraftRulesItemWithValidFalseConditionGroupItemConditionsItemTypeEnum("traffic_source")
+        val TRAFFIC_SOURCE =
+            GetSecurityFirewallConfigResponseDraftRulesItemWithValidFalseConditionGroupItemConditionsItemTypeEnum(
+                "traffic_source"
+            )
         @JvmField
-        val TRUSTED_SOURCE = GetSecurityFirewallConfigResponseDraftRulesItemWithValidFalseConditionGroupItemConditionsItemTypeEnum("trusted_source")
+        val TRUSTED_SOURCE =
+            GetSecurityFirewallConfigResponseDraftRulesItemWithValidFalseConditionGroupItemConditionsItemTypeEnum(
+                "trusted_source"
+            )
         @JvmField
-        val USER_AGENT = GetSecurityFirewallConfigResponseDraftRulesItemWithValidFalseConditionGroupItemConditionsItemTypeEnum("user_agent")
+        val USER_AGENT =
+            GetSecurityFirewallConfigResponseDraftRulesItemWithValidFalseConditionGroupItemConditionsItemTypeEnum(
+                "user_agent"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = GetSecurityFirewallConfigResponseDraftRulesItemWithValidFalseConditionGroupItemConditionsItemTypeEnum(value)
+        fun fromValue(value: String) =
+            GetSecurityFirewallConfigResponseDraftRulesItemWithValidFalseConditionGroupItemConditionsItemTypeEnum(
+                value
+            )
     }
 }
 
 data class GetSecurityFirewallConfigResponseDraftRulesItemWithValidFalseConditionGroupItem(
-    val conditions: List<GetSecurityFirewallConfigResponseDraftRulesItemWithValidFalseConditionGroupItemConditionsItem>
+    val conditions:
+        List<
+            GetSecurityFirewallConfigResponseDraftRulesItemWithValidFalseConditionGroupItemConditionsItem
+        >
 ) : SdkResource()
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class GetSecurityFirewallConfigResponseDraftRulesItemWithValidFalse(
     val action: GetSecurityFirewallConfigResponseDraftRulesItemWithValidFalseAction,
     val active: Boolean,
-    val conditionGroup: List<GetSecurityFirewallConfigResponseDraftRulesItemWithValidFalseConditionGroupItem>,
+    val conditionGroup:
+        List<GetSecurityFirewallConfigResponseDraftRulesItemWithValidFalseConditionGroupItem>,
     val id: String,
     val name: String,
     val valid: Boolean,
     val validationErrors: List<String>,
-    val description: String? = null
+    val description: String? = null,
 ) : SdkResource(), GetSecurityFirewallConfigResponseDraftRulesItem
 
 @JsonDeserialize(using = GetSecurityFirewallConfigResponseDraftRulesItem.Deserializer::class)
@@ -176,27 +338,37 @@ sealed interface GetSecurityFirewallConfigResponseDraftRulesItem {
         ): GetSecurityFirewallConfigResponseDraftRulesItem {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val objectTypes: List<Class<out GetSecurityFirewallConfigResponseDraftRulesItem>> = listOf(
-                GetSecurityFirewallConfigResponseDraftRulesItemWithValidTrue::class.java,
-                GetSecurityFirewallConfigResponseDraftRulesItemWithValidFalse::class.java
-            )
-            dev.octri.showcase.vercel.sdkObjectBranch(mapper, node, objectTypes)?.let { return it }
+            val objectTypes: List<Class<out GetSecurityFirewallConfigResponseDraftRulesItem>> =
+                listOf(
+                    GetSecurityFirewallConfigResponseDraftRulesItemWithValidTrue::class.java,
+                    GetSecurityFirewallConfigResponseDraftRulesItemWithValidFalse::class.java,
+                )
+            dev.octri.showcase.vercel.sdkObjectBranch(mapper, node, objectTypes)?.let {
+                return it
+            }
             return when {
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    GetSecurityFirewallConfigResponseDraftRulesItem::class.java,
-                    "no GetSecurityFirewallConfigResponseDraftRulesItem branch accepts this payload")
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        GetSecurityFirewallConfigResponseDraftRulesItem::class.java,
+                        "no GetSecurityFirewallConfigResponseDraftRulesItem branch accepts this payload",
+                    )
             }
         }
     }
 }
 
 @JsonDeserialize(
-    using = GetSecurityFirewallConfigResponseDraftRulesItemWithValidFalseActionMitigateLogHeaders.Deserializer::class
+    using =
+        GetSecurityFirewallConfigResponseDraftRulesItemWithValidFalseActionMitigateLogHeaders
+            .Deserializer::class
 )
 sealed interface GetSecurityFirewallConfigResponseDraftRulesItemWithValidFalseActionMitigateLogHeaders {
     /** Chooses the branch this payload is shaped like. */
-    class Deserializer : JsonDeserializer<GetSecurityFirewallConfigResponseDraftRulesItemWithValidFalseActionMitigateLogHeaders>() {
+    class Deserializer :
+        JsonDeserializer<
+            GetSecurityFirewallConfigResponseDraftRulesItemWithValidFalseActionMitigateLogHeaders
+        >() {
         override fun deserialize(
             parser: JsonParser,
             context: DeserializationContext,
@@ -204,36 +376,55 @@ sealed interface GetSecurityFirewallConfigResponseDraftRulesItemWithValidFalseAc
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isArray -> ListValue(mapper.convertValue(node, object : TypeReference<List<String>>() {}))
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    GetSecurityFirewallConfigResponseDraftRulesItemWithValidFalseActionMitigateLogHeaders::class.java,
-                    "no GetSecurityFirewallConfigResponseDraftRulesItemWithValidFalseActionMitigateLogHeaders branch accepts this payload")
+                node.isArray ->
+                    ListValue(mapper.convertValue(node, object : TypeReference<List<String>>() {}))
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        GetSecurityFirewallConfigResponseDraftRulesItemWithValidFalseActionMitigateLogHeaders::class
+                            .java,
+                        "no GetSecurityFirewallConfigResponseDraftRulesItemWithValidFalseActionMitigateLogHeaders branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class ListValue(@get:JsonValue val value: List<String>) : GetSecurityFirewallConfigResponseDraftRulesItemWithValidFalseActionMitigateLogHeaders
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class ListValue(@get:JsonValue val value: List<String>) :
+        GetSecurityFirewallConfigResponseDraftRulesItemWithValidFalseActionMitigateLogHeaders
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class StringValue(@get:JsonValue val value: String) : GetSecurityFirewallConfigResponseDraftRulesItemWithValidFalseActionMitigateLogHeaders
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class StringValue(@get:JsonValue val value: String) :
+        GetSecurityFirewallConfigResponseDraftRulesItemWithValidFalseActionMitigateLogHeaders
 
     companion object {
-        fun of(value: List<String>): GetSecurityFirewallConfigResponseDraftRulesItemWithValidFalseActionMitigateLogHeaders =
+        fun of(
+            value: List<String>
+        ): GetSecurityFirewallConfigResponseDraftRulesItemWithValidFalseActionMitigateLogHeaders =
             ListValue(value)
-        fun of(value: String): GetSecurityFirewallConfigResponseDraftRulesItemWithValidFalseActionMitigateLogHeaders =
+
+        fun of(
+            value: String
+        ): GetSecurityFirewallConfigResponseDraftRulesItemWithValidFalseActionMitigateLogHeaders =
             StringValue(value)
     }
 }
 
 @JsonDeserialize(
-    using = GetSecurityFirewallConfigResponseDraftRulesItemWithValidFalseConditionGroupItemConditionsItemValue.Deserializer::class
+    using =
+        GetSecurityFirewallConfigResponseDraftRulesItemWithValidFalseConditionGroupItemConditionsItemValue
+            .Deserializer::class
 )
 sealed interface GetSecurityFirewallConfigResponseDraftRulesItemWithValidFalseConditionGroupItemConditionsItemValue {
     /** Chooses the branch this payload is shaped like. */
-    class Deserializer : JsonDeserializer<GetSecurityFirewallConfigResponseDraftRulesItemWithValidFalseConditionGroupItemConditionsItemValue>() {
+    class Deserializer :
+        JsonDeserializer<
+            GetSecurityFirewallConfigResponseDraftRulesItemWithValidFalseConditionGroupItemConditionsItemValue
+        >() {
         override fun deserialize(
             parser: JsonParser,
             context: DeserializationContext,
@@ -241,42 +432,67 @@ sealed interface GetSecurityFirewallConfigResponseDraftRulesItemWithValidFalseCo
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                node.isNumber -> DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
-                node.isArray -> ListValue(mapper.convertValue(node, object : TypeReference<List<String>>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    GetSecurityFirewallConfigResponseDraftRulesItemWithValidFalseConditionGroupItemConditionsItemValue::class.java,
-                    "no GetSecurityFirewallConfigResponseDraftRulesItemWithValidFalseConditionGroupItemConditionsItemValue branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                node.isNumber ->
+                    DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
+                node.isArray ->
+                    ListValue(mapper.convertValue(node, object : TypeReference<List<String>>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        GetSecurityFirewallConfigResponseDraftRulesItemWithValidFalseConditionGroupItemConditionsItemValue::class
+                            .java,
+                        "no GetSecurityFirewallConfigResponseDraftRulesItemWithValidFalseConditionGroupItemConditionsItemValue branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class StringValue(@get:JsonValue val value: String) : GetSecurityFirewallConfigResponseDraftRulesItemWithValidFalseConditionGroupItemConditionsItemValue
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class StringValue(@get:JsonValue val value: String) :
+        GetSecurityFirewallConfigResponseDraftRulesItemWithValidFalseConditionGroupItemConditionsItemValue
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class DoubleValue(@get:JsonValue val value: Double) : GetSecurityFirewallConfigResponseDraftRulesItemWithValidFalseConditionGroupItemConditionsItemValue
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class DoubleValue(@get:JsonValue val value: Double) :
+        GetSecurityFirewallConfigResponseDraftRulesItemWithValidFalseConditionGroupItemConditionsItemValue
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class ListValue(@get:JsonValue val value: List<String>) : GetSecurityFirewallConfigResponseDraftRulesItemWithValidFalseConditionGroupItemConditionsItemValue
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class ListValue(@get:JsonValue val value: List<String>) :
+        GetSecurityFirewallConfigResponseDraftRulesItemWithValidFalseConditionGroupItemConditionsItemValue
 
     companion object {
-        fun of(value: String): GetSecurityFirewallConfigResponseDraftRulesItemWithValidFalseConditionGroupItemConditionsItemValue =
+        fun of(
+            value: String
+        ): GetSecurityFirewallConfigResponseDraftRulesItemWithValidFalseConditionGroupItemConditionsItemValue =
             StringValue(value)
-        fun of(value: Double): GetSecurityFirewallConfigResponseDraftRulesItemWithValidFalseConditionGroupItemConditionsItemValue =
+
+        fun of(
+            value: Double
+        ): GetSecurityFirewallConfigResponseDraftRulesItemWithValidFalseConditionGroupItemConditionsItemValue =
             DoubleValue(value)
-        fun of(value: List<String>): GetSecurityFirewallConfigResponseDraftRulesItemWithValidFalseConditionGroupItemConditionsItemValue =
+
+        fun of(
+            value: List<String>
+        ): GetSecurityFirewallConfigResponseDraftRulesItemWithValidFalseConditionGroupItemConditionsItemValue =
             ListValue(value)
     }
 }
 
 @JsonDeserialize(
-    using = GetSecurityFirewallConfigResponseDraftRulesItemWithValidTrueActionMitigateLogHeaders.Deserializer::class
+    using =
+        GetSecurityFirewallConfigResponseDraftRulesItemWithValidTrueActionMitigateLogHeaders
+            .Deserializer::class
 )
 sealed interface GetSecurityFirewallConfigResponseDraftRulesItemWithValidTrueActionMitigateLogHeaders {
     /** Chooses the branch this payload is shaped like. */
-    class Deserializer : JsonDeserializer<GetSecurityFirewallConfigResponseDraftRulesItemWithValidTrueActionMitigateLogHeaders>() {
+    class Deserializer :
+        JsonDeserializer<
+            GetSecurityFirewallConfigResponseDraftRulesItemWithValidTrueActionMitigateLogHeaders
+        >() {
         override fun deserialize(
             parser: JsonParser,
             context: DeserializationContext,
@@ -284,36 +500,55 @@ sealed interface GetSecurityFirewallConfigResponseDraftRulesItemWithValidTrueAct
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isArray -> ListValue(mapper.convertValue(node, object : TypeReference<List<String>>() {}))
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    GetSecurityFirewallConfigResponseDraftRulesItemWithValidTrueActionMitigateLogHeaders::class.java,
-                    "no GetSecurityFirewallConfigResponseDraftRulesItemWithValidTrueActionMitigateLogHeaders branch accepts this payload")
+                node.isArray ->
+                    ListValue(mapper.convertValue(node, object : TypeReference<List<String>>() {}))
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        GetSecurityFirewallConfigResponseDraftRulesItemWithValidTrueActionMitigateLogHeaders::class
+                            .java,
+                        "no GetSecurityFirewallConfigResponseDraftRulesItemWithValidTrueActionMitigateLogHeaders branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class ListValue(@get:JsonValue val value: List<String>) : GetSecurityFirewallConfigResponseDraftRulesItemWithValidTrueActionMitigateLogHeaders
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class ListValue(@get:JsonValue val value: List<String>) :
+        GetSecurityFirewallConfigResponseDraftRulesItemWithValidTrueActionMitigateLogHeaders
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class StringValue(@get:JsonValue val value: String) : GetSecurityFirewallConfigResponseDraftRulesItemWithValidTrueActionMitigateLogHeaders
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class StringValue(@get:JsonValue val value: String) :
+        GetSecurityFirewallConfigResponseDraftRulesItemWithValidTrueActionMitigateLogHeaders
 
     companion object {
-        fun of(value: List<String>): GetSecurityFirewallConfigResponseDraftRulesItemWithValidTrueActionMitigateLogHeaders =
+        fun of(
+            value: List<String>
+        ): GetSecurityFirewallConfigResponseDraftRulesItemWithValidTrueActionMitigateLogHeaders =
             ListValue(value)
-        fun of(value: String): GetSecurityFirewallConfigResponseDraftRulesItemWithValidTrueActionMitigateLogHeaders =
+
+        fun of(
+            value: String
+        ): GetSecurityFirewallConfigResponseDraftRulesItemWithValidTrueActionMitigateLogHeaders =
             StringValue(value)
     }
 }
 
 @JsonDeserialize(
-    using = GetSecurityFirewallConfigResponseDraftRulesItemWithValidTrueConditionGroupItemConditionsItemValue.Deserializer::class
+    using =
+        GetSecurityFirewallConfigResponseDraftRulesItemWithValidTrueConditionGroupItemConditionsItemValue
+            .Deserializer::class
 )
 sealed interface GetSecurityFirewallConfigResponseDraftRulesItemWithValidTrueConditionGroupItemConditionsItemValue {
     /** Chooses the branch this payload is shaped like. */
-    class Deserializer : JsonDeserializer<GetSecurityFirewallConfigResponseDraftRulesItemWithValidTrueConditionGroupItemConditionsItemValue>() {
+    class Deserializer :
+        JsonDeserializer<
+            GetSecurityFirewallConfigResponseDraftRulesItemWithValidTrueConditionGroupItemConditionsItemValue
+        >() {
         override fun deserialize(
             parser: JsonParser,
             context: DeserializationContext,
@@ -321,42 +556,67 @@ sealed interface GetSecurityFirewallConfigResponseDraftRulesItemWithValidTrueCon
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                node.isNumber -> DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
-                node.isArray -> ListValue(mapper.convertValue(node, object : TypeReference<List<String>>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    GetSecurityFirewallConfigResponseDraftRulesItemWithValidTrueConditionGroupItemConditionsItemValue::class.java,
-                    "no GetSecurityFirewallConfigResponseDraftRulesItemWithValidTrueConditionGroupItemConditionsItemValue branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                node.isNumber ->
+                    DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
+                node.isArray ->
+                    ListValue(mapper.convertValue(node, object : TypeReference<List<String>>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        GetSecurityFirewallConfigResponseDraftRulesItemWithValidTrueConditionGroupItemConditionsItemValue::class
+                            .java,
+                        "no GetSecurityFirewallConfigResponseDraftRulesItemWithValidTrueConditionGroupItemConditionsItemValue branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class StringValue(@get:JsonValue val value: String) : GetSecurityFirewallConfigResponseDraftRulesItemWithValidTrueConditionGroupItemConditionsItemValue
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class StringValue(@get:JsonValue val value: String) :
+        GetSecurityFirewallConfigResponseDraftRulesItemWithValidTrueConditionGroupItemConditionsItemValue
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class DoubleValue(@get:JsonValue val value: Double) : GetSecurityFirewallConfigResponseDraftRulesItemWithValidTrueConditionGroupItemConditionsItemValue
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class DoubleValue(@get:JsonValue val value: Double) :
+        GetSecurityFirewallConfigResponseDraftRulesItemWithValidTrueConditionGroupItemConditionsItemValue
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class ListValue(@get:JsonValue val value: List<String>) : GetSecurityFirewallConfigResponseDraftRulesItemWithValidTrueConditionGroupItemConditionsItemValue
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class ListValue(@get:JsonValue val value: List<String>) :
+        GetSecurityFirewallConfigResponseDraftRulesItemWithValidTrueConditionGroupItemConditionsItemValue
 
     companion object {
-        fun of(value: String): GetSecurityFirewallConfigResponseDraftRulesItemWithValidTrueConditionGroupItemConditionsItemValue =
+        fun of(
+            value: String
+        ): GetSecurityFirewallConfigResponseDraftRulesItemWithValidTrueConditionGroupItemConditionsItemValue =
             StringValue(value)
-        fun of(value: Double): GetSecurityFirewallConfigResponseDraftRulesItemWithValidTrueConditionGroupItemConditionsItemValue =
+
+        fun of(
+            value: Double
+        ): GetSecurityFirewallConfigResponseDraftRulesItemWithValidTrueConditionGroupItemConditionsItemValue =
             DoubleValue(value)
-        fun of(value: List<String>): GetSecurityFirewallConfigResponseDraftRulesItemWithValidTrueConditionGroupItemConditionsItemValue =
+
+        fun of(
+            value: List<String>
+        ): GetSecurityFirewallConfigResponseDraftRulesItemWithValidTrueConditionGroupItemConditionsItemValue =
             ListValue(value)
     }
 }
 
 @JsonDeserialize(
-    using = GetSecurityFirewallConfigResponseVersionsItemConditionsItemConditionGroupItemConditionsItemValue.Deserializer::class
+    using =
+        GetSecurityFirewallConfigResponseVersionsItemConditionsItemConditionGroupItemConditionsItemValue
+            .Deserializer::class
 )
 sealed interface GetSecurityFirewallConfigResponseVersionsItemConditionsItemConditionGroupItemConditionsItemValue {
     /** Chooses the branch this payload is shaped like. */
-    class Deserializer : JsonDeserializer<GetSecurityFirewallConfigResponseVersionsItemConditionsItemConditionGroupItemConditionsItemValue>() {
+    class Deserializer :
+        JsonDeserializer<
+            GetSecurityFirewallConfigResponseVersionsItemConditionsItemConditionGroupItemConditionsItemValue
+        >() {
         override fun deserialize(
             parser: JsonParser,
             context: DeserializationContext,
@@ -364,40 +624,63 @@ sealed interface GetSecurityFirewallConfigResponseVersionsItemConditionsItemCond
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                node.isNumber -> DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
-                node.isArray -> ListValue(mapper.convertValue(node, object : TypeReference<List<String>>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    GetSecurityFirewallConfigResponseVersionsItemConditionsItemConditionGroupItemConditionsItemValue::class.java,
-                    "no GetSecurityFirewallConfigResponseVersionsItemConditionsItemConditionGroupItemConditionsItemValue branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                node.isNumber ->
+                    DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
+                node.isArray ->
+                    ListValue(mapper.convertValue(node, object : TypeReference<List<String>>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        GetSecurityFirewallConfigResponseVersionsItemConditionsItemConditionGroupItemConditionsItemValue::class
+                            .java,
+                        "no GetSecurityFirewallConfigResponseVersionsItemConditionsItemConditionGroupItemConditionsItemValue branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class StringValue(@get:JsonValue val value: String) : GetSecurityFirewallConfigResponseVersionsItemConditionsItemConditionGroupItemConditionsItemValue
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class StringValue(@get:JsonValue val value: String) :
+        GetSecurityFirewallConfigResponseVersionsItemConditionsItemConditionGroupItemConditionsItemValue
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class DoubleValue(@get:JsonValue val value: Double) : GetSecurityFirewallConfigResponseVersionsItemConditionsItemConditionGroupItemConditionsItemValue
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class DoubleValue(@get:JsonValue val value: Double) :
+        GetSecurityFirewallConfigResponseVersionsItemConditionsItemConditionGroupItemConditionsItemValue
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class ListValue(@get:JsonValue val value: List<String>) : GetSecurityFirewallConfigResponseVersionsItemConditionsItemConditionGroupItemConditionsItemValue
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class ListValue(@get:JsonValue val value: List<String>) :
+        GetSecurityFirewallConfigResponseVersionsItemConditionsItemConditionGroupItemConditionsItemValue
 
     companion object {
-        fun of(value: String): GetSecurityFirewallConfigResponseVersionsItemConditionsItemConditionGroupItemConditionsItemValue =
+        fun of(
+            value: String
+        ): GetSecurityFirewallConfigResponseVersionsItemConditionsItemConditionGroupItemConditionsItemValue =
             StringValue(value)
-        fun of(value: Double): GetSecurityFirewallConfigResponseVersionsItemConditionsItemConditionGroupItemConditionsItemValue =
+
+        fun of(
+            value: Double
+        ): GetSecurityFirewallConfigResponseVersionsItemConditionsItemConditionGroupItemConditionsItemValue =
             DoubleValue(value)
-        fun of(value: List<String>): GetSecurityFirewallConfigResponseVersionsItemConditionsItemConditionGroupItemConditionsItemValue =
+
+        fun of(
+            value: List<String>
+        ): GetSecurityFirewallConfigResponseVersionsItemConditionsItemConditionGroupItemConditionsItemValue =
             ListValue(value)
     }
 }
 
-@JsonDeserialize(using = GetSecurityFirewallConfigResponseVersionsItemLogHeaders.Deserializer::class)
+@JsonDeserialize(
+    using = GetSecurityFirewallConfigResponseVersionsItemLogHeaders.Deserializer::class
+)
 sealed interface GetSecurityFirewallConfigResponseVersionsItemLogHeaders {
     /** Chooses the branch this payload is shaped like. */
-    class Deserializer : JsonDeserializer<GetSecurityFirewallConfigResponseVersionsItemLogHeaders>() {
+    class Deserializer :
+        JsonDeserializer<GetSecurityFirewallConfigResponseVersionsItemLogHeaders>() {
         override fun deserialize(
             parser: JsonParser,
             context: DeserializationContext,
@@ -405,25 +688,36 @@ sealed interface GetSecurityFirewallConfigResponseVersionsItemLogHeaders {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isArray -> ListValue(mapper.convertValue(node, object : TypeReference<List<String>>() {}))
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    GetSecurityFirewallConfigResponseVersionsItemLogHeaders::class.java,
-                    "no GetSecurityFirewallConfigResponseVersionsItemLogHeaders branch accepts this payload")
+                node.isArray ->
+                    ListValue(mapper.convertValue(node, object : TypeReference<List<String>>() {}))
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        GetSecurityFirewallConfigResponseVersionsItemLogHeaders::class.java,
+                        "no GetSecurityFirewallConfigResponseVersionsItemLogHeaders branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class ListValue(@get:JsonValue val value: List<String>) : GetSecurityFirewallConfigResponseVersionsItemLogHeaders
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class ListValue(@get:JsonValue val value: List<String>) :
+        GetSecurityFirewallConfigResponseVersionsItemLogHeaders
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class StringValue(@get:JsonValue val value: String) : GetSecurityFirewallConfigResponseVersionsItemLogHeaders
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class StringValue(@get:JsonValue val value: String) :
+        GetSecurityFirewallConfigResponseVersionsItemLogHeaders
 
     companion object {
-        fun of(value: List<String>): GetSecurityFirewallConfigResponseVersionsItemLogHeaders = ListValue(value)
-        fun of(value: String): GetSecurityFirewallConfigResponseVersionsItemLogHeaders = StringValue(value)
+        fun of(value: List<String>): GetSecurityFirewallConfigResponseVersionsItemLogHeaders =
+            ListValue(value)
+
+        fun of(value: String): GetSecurityFirewallConfigResponseVersionsItemLogHeaders =
+            StringValue(value)
     }
 }
 
@@ -438,43 +732,62 @@ sealed interface GetSecurityFirewallConfigResponseVersionsItemRulesets {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isArray -> ListValue(
-                    mapper.convertValue(node, object : TypeReference<List<Map<String, Any>>>() {})
-                )
-                node.isObject -> MapValue(
-                    mapper.convertValue(node, object : TypeReference<Map<String, Map<String, Any>>>() {})
-                )
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    GetSecurityFirewallConfigResponseVersionsItemRulesets::class.java,
-                    "no GetSecurityFirewallConfigResponseVersionsItemRulesets branch accepts this payload")
+                node.isArray ->
+                    ListValue(
+                        mapper.convertValue(
+                            node,
+                            object : TypeReference<List<Map<String, Any>>>() {},
+                        )
+                    )
+                node.isObject ->
+                    MapValue(
+                        mapper.convertValue(
+                            node,
+                            object : TypeReference<Map<String, Map<String, Any>>>() {},
+                        )
+                    )
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        GetSecurityFirewallConfigResponseVersionsItemRulesets::class.java,
+                        "no GetSecurityFirewallConfigResponseVersionsItemRulesets branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class ListValue(
-        @get:JsonValue val value: List<Map<String, Any>>
-    ) : GetSecurityFirewallConfigResponseVersionsItemRulesets
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class ListValue(@get:JsonValue val value: List<Map<String, Any>>) :
+        GetSecurityFirewallConfigResponseVersionsItemRulesets
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class MapValue(
-        @get:JsonValue val value: Map<String, Map<String, Any>>
-    ) : GetSecurityFirewallConfigResponseVersionsItemRulesets
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class MapValue(@get:JsonValue val value: Map<String, Map<String, Any>>) :
+        GetSecurityFirewallConfigResponseVersionsItemRulesets
 
     companion object {
-        fun of(value: List<Map<String, Any>>): GetSecurityFirewallConfigResponseVersionsItemRulesets = ListValue(value)
-        fun of(value: Map<String, Map<String, Any>>): GetSecurityFirewallConfigResponseVersionsItemRulesets =
-            MapValue(value)
+        fun of(
+            value: List<Map<String, Any>>
+        ): GetSecurityFirewallConfigResponseVersionsItemRulesets = ListValue(value)
+
+        fun of(
+            value: Map<String, Map<String, Any>>
+        ): GetSecurityFirewallConfigResponseVersionsItemRulesets = MapValue(value)
     }
 }
 
 @JsonDeserialize(
-    using = GetSecurityFirewallConfigResponseVersionsItemRulesetsObjectListItemActionMitigateLogHeaders.Deserializer::class
+    using =
+        GetSecurityFirewallConfigResponseVersionsItemRulesetsObjectListItemActionMitigateLogHeaders
+            .Deserializer::class
 )
 sealed interface GetSecurityFirewallConfigResponseVersionsItemRulesetsObjectListItemActionMitigateLogHeaders {
     /** Chooses the branch this payload is shaped like. */
-    class Deserializer : JsonDeserializer<GetSecurityFirewallConfigResponseVersionsItemRulesetsObjectListItemActionMitigateLogHeaders>() {
+    class Deserializer :
+        JsonDeserializer<
+            GetSecurityFirewallConfigResponseVersionsItemRulesetsObjectListItemActionMitigateLogHeaders
+        >() {
         override fun deserialize(
             parser: JsonParser,
             context: DeserializationContext,
@@ -482,36 +795,55 @@ sealed interface GetSecurityFirewallConfigResponseVersionsItemRulesetsObjectList
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isArray -> ListValue(mapper.convertValue(node, object : TypeReference<List<String>>() {}))
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    GetSecurityFirewallConfigResponseVersionsItemRulesetsObjectListItemActionMitigateLogHeaders::class.java,
-                    "no GetSecurityFirewallConfigResponseVersionsItemRulesetsObjectListItemActionMitigateLogHeaders branch accepts this payload")
+                node.isArray ->
+                    ListValue(mapper.convertValue(node, object : TypeReference<List<String>>() {}))
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        GetSecurityFirewallConfigResponseVersionsItemRulesetsObjectListItemActionMitigateLogHeaders::class
+                            .java,
+                        "no GetSecurityFirewallConfigResponseVersionsItemRulesetsObjectListItemActionMitigateLogHeaders branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class ListValue(@get:JsonValue val value: List<String>) : GetSecurityFirewallConfigResponseVersionsItemRulesetsObjectListItemActionMitigateLogHeaders
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class ListValue(@get:JsonValue val value: List<String>) :
+        GetSecurityFirewallConfigResponseVersionsItemRulesetsObjectListItemActionMitigateLogHeaders
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class StringValue(@get:JsonValue val value: String) : GetSecurityFirewallConfigResponseVersionsItemRulesetsObjectListItemActionMitigateLogHeaders
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class StringValue(@get:JsonValue val value: String) :
+        GetSecurityFirewallConfigResponseVersionsItemRulesetsObjectListItemActionMitigateLogHeaders
 
     companion object {
-        fun of(value: List<String>): GetSecurityFirewallConfigResponseVersionsItemRulesetsObjectListItemActionMitigateLogHeaders =
+        fun of(
+            value: List<String>
+        ): GetSecurityFirewallConfigResponseVersionsItemRulesetsObjectListItemActionMitigateLogHeaders =
             ListValue(value)
-        fun of(value: String): GetSecurityFirewallConfigResponseVersionsItemRulesetsObjectListItemActionMitigateLogHeaders =
+
+        fun of(
+            value: String
+        ): GetSecurityFirewallConfigResponseVersionsItemRulesetsObjectListItemActionMitigateLogHeaders =
             StringValue(value)
     }
 }
 
 @JsonDeserialize(
-    using = GetSecurityFirewallConfigResponseVersionsItemRulesetsObjectListItemConditionGroupItemConditionsItemValue.Deserializer::class
+    using =
+        GetSecurityFirewallConfigResponseVersionsItemRulesetsObjectListItemConditionGroupItemConditionsItemValue
+            .Deserializer::class
 )
 sealed interface GetSecurityFirewallConfigResponseVersionsItemRulesetsObjectListItemConditionGroupItemConditionsItemValue {
     /** Chooses the branch this payload is shaped like. */
-    class Deserializer : JsonDeserializer<GetSecurityFirewallConfigResponseVersionsItemRulesetsObjectListItemConditionGroupItemConditionsItemValue>() {
+    class Deserializer :
+        JsonDeserializer<
+            GetSecurityFirewallConfigResponseVersionsItemRulesetsObjectListItemConditionGroupItemConditionsItemValue
+        >() {
         override fun deserialize(
             parser: JsonParser,
             context: DeserializationContext,
@@ -519,42 +851,67 @@ sealed interface GetSecurityFirewallConfigResponseVersionsItemRulesetsObjectList
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                node.isNumber -> DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
-                node.isArray -> ListValue(mapper.convertValue(node, object : TypeReference<List<String>>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    GetSecurityFirewallConfigResponseVersionsItemRulesetsObjectListItemConditionGroupItemConditionsItemValue::class.java,
-                    "no GetSecurityFirewallConfigResponseVersionsItemRulesetsObjectListItemConditionGroupItemConditionsItemValue branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                node.isNumber ->
+                    DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
+                node.isArray ->
+                    ListValue(mapper.convertValue(node, object : TypeReference<List<String>>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        GetSecurityFirewallConfigResponseVersionsItemRulesetsObjectListItemConditionGroupItemConditionsItemValue::class
+                            .java,
+                        "no GetSecurityFirewallConfigResponseVersionsItemRulesetsObjectListItemConditionGroupItemConditionsItemValue branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class StringValue(@get:JsonValue val value: String) : GetSecurityFirewallConfigResponseVersionsItemRulesetsObjectListItemConditionGroupItemConditionsItemValue
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class StringValue(@get:JsonValue val value: String) :
+        GetSecurityFirewallConfigResponseVersionsItemRulesetsObjectListItemConditionGroupItemConditionsItemValue
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class DoubleValue(@get:JsonValue val value: Double) : GetSecurityFirewallConfigResponseVersionsItemRulesetsObjectListItemConditionGroupItemConditionsItemValue
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class DoubleValue(@get:JsonValue val value: Double) :
+        GetSecurityFirewallConfigResponseVersionsItemRulesetsObjectListItemConditionGroupItemConditionsItemValue
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class ListValue(@get:JsonValue val value: List<String>) : GetSecurityFirewallConfigResponseVersionsItemRulesetsObjectListItemConditionGroupItemConditionsItemValue
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class ListValue(@get:JsonValue val value: List<String>) :
+        GetSecurityFirewallConfigResponseVersionsItemRulesetsObjectListItemConditionGroupItemConditionsItemValue
 
     companion object {
-        fun of(value: String): GetSecurityFirewallConfigResponseVersionsItemRulesetsObjectListItemConditionGroupItemConditionsItemValue =
+        fun of(
+            value: String
+        ): GetSecurityFirewallConfigResponseVersionsItemRulesetsObjectListItemConditionGroupItemConditionsItemValue =
             StringValue(value)
-        fun of(value: Double): GetSecurityFirewallConfigResponseVersionsItemRulesetsObjectListItemConditionGroupItemConditionsItemValue =
+
+        fun of(
+            value: Double
+        ): GetSecurityFirewallConfigResponseVersionsItemRulesetsObjectListItemConditionGroupItemConditionsItemValue =
             DoubleValue(value)
-        fun of(value: List<String>): GetSecurityFirewallConfigResponseVersionsItemRulesetsObjectListItemConditionGroupItemConditionsItemValue =
+
+        fun of(
+            value: List<String>
+        ): GetSecurityFirewallConfigResponseVersionsItemRulesetsObjectListItemConditionGroupItemConditionsItemValue =
             ListValue(value)
     }
 }
 
 @JsonDeserialize(
-    using = GetSecurityFirewallConfigResponseVersionsItemRulesetsObjectMapValueLogHeaders.Deserializer::class
+    using =
+        GetSecurityFirewallConfigResponseVersionsItemRulesetsObjectMapValueLogHeaders
+            .Deserializer::class
 )
 sealed interface GetSecurityFirewallConfigResponseVersionsItemRulesetsObjectMapValueLogHeaders {
     /** Chooses the branch this payload is shaped like. */
-    class Deserializer : JsonDeserializer<GetSecurityFirewallConfigResponseVersionsItemRulesetsObjectMapValueLogHeaders>() {
+    class Deserializer :
+        JsonDeserializer<
+            GetSecurityFirewallConfigResponseVersionsItemRulesetsObjectMapValueLogHeaders
+        >() {
         override fun deserialize(
             parser: JsonParser,
             context: DeserializationContext,
@@ -562,276 +919,515 @@ sealed interface GetSecurityFirewallConfigResponseVersionsItemRulesetsObjectMapV
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isArray -> ListValue(mapper.convertValue(node, object : TypeReference<List<String>>() {}))
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    GetSecurityFirewallConfigResponseVersionsItemRulesetsObjectMapValueLogHeaders::class.java,
-                    "no GetSecurityFirewallConfigResponseVersionsItemRulesetsObjectMapValueLogHeaders branch accepts this payload")
+                node.isArray ->
+                    ListValue(mapper.convertValue(node, object : TypeReference<List<String>>() {}))
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        GetSecurityFirewallConfigResponseVersionsItemRulesetsObjectMapValueLogHeaders::class
+                            .java,
+                        "no GetSecurityFirewallConfigResponseVersionsItemRulesetsObjectMapValueLogHeaders branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class ListValue(@get:JsonValue val value: List<String>) : GetSecurityFirewallConfigResponseVersionsItemRulesetsObjectMapValueLogHeaders
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class ListValue(@get:JsonValue val value: List<String>) :
+        GetSecurityFirewallConfigResponseVersionsItemRulesetsObjectMapValueLogHeaders
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class StringValue(@get:JsonValue val value: String) : GetSecurityFirewallConfigResponseVersionsItemRulesetsObjectMapValueLogHeaders
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class StringValue(@get:JsonValue val value: String) :
+        GetSecurityFirewallConfigResponseVersionsItemRulesetsObjectMapValueLogHeaders
 
     companion object {
-        fun of(value: List<String>): GetSecurityFirewallConfigResponseVersionsItemRulesetsObjectMapValueLogHeaders =
+        fun of(
+            value: List<String>
+        ): GetSecurityFirewallConfigResponseVersionsItemRulesetsObjectMapValueLogHeaders =
             ListValue(value)
-        fun of(value: String): GetSecurityFirewallConfigResponseVersionsItemRulesetsObjectMapValueLogHeaders =
+
+        fun of(
+            value: String
+        ): GetSecurityFirewallConfigResponseVersionsItemRulesetsObjectMapValueLogHeaders =
             StringValue(value)
     }
 }
 
 data class GetSecurityFirewallConfigResponseVersionsItemRulesItemWithValidTrueActionMitigateRateLimit(
-    val algo: GetSecurityFirewallConfigResponseVersionsItemRulesItemWithValidTrueActionMitigateRateLimitAlgoEnum,
+    val algo:
+        GetSecurityFirewallConfigResponseVersionsItemRulesItemWithValidTrueActionMitigateRateLimitAlgoEnum,
     val keys: List<String>,
     val limit: Double,
     val window: Double,
-    val action: GetSecurityFirewallConfigResponseVersionsItemRulesItemWithValidTrueActionMitigateRateLimitActionEnum? =
-        null
+    val action:
+        GetSecurityFirewallConfigResponseVersionsItemRulesItemWithValidTrueActionMitigateRateLimitActionEnum? =
+        null,
 ) : SdkResource()
 
-class GetSecurityFirewallConfigResponseVersionsItemRulesItemWithValidTrueActionMitigateRateLimitAlgoEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class GetSecurityFirewallConfigResponseVersionsItemRulesItemWithValidTrueActionMitigateRateLimitAlgoEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is GetSecurityFirewallConfigResponseVersionsItemRulesItemWithValidTrueActionMitigateRateLimitAlgoEnum &&
+        other is
+            GetSecurityFirewallConfigResponseVersionsItemRulesItemWithValidTrueActionMitigateRateLimitAlgoEnum &&
             value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val FIXED_WINDOW = GetSecurityFirewallConfigResponseVersionsItemRulesItemWithValidTrueActionMitigateRateLimitAlgoEnum("fixed_window")
+        val FIXED_WINDOW =
+            GetSecurityFirewallConfigResponseVersionsItemRulesItemWithValidTrueActionMitigateRateLimitAlgoEnum(
+                "fixed_window"
+            )
         @JvmField
-        val TOKEN_BUCKET = GetSecurityFirewallConfigResponseVersionsItemRulesItemWithValidTrueActionMitigateRateLimitAlgoEnum("token_bucket")
+        val TOKEN_BUCKET =
+            GetSecurityFirewallConfigResponseVersionsItemRulesItemWithValidTrueActionMitigateRateLimitAlgoEnum(
+                "token_bucket"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = GetSecurityFirewallConfigResponseVersionsItemRulesItemWithValidTrueActionMitigateRateLimitAlgoEnum(value)
+        fun fromValue(value: String) =
+            GetSecurityFirewallConfigResponseVersionsItemRulesItemWithValidTrueActionMitigateRateLimitAlgoEnum(
+                value
+            )
     }
 }
 
-class GetSecurityFirewallConfigResponseVersionsItemRulesItemWithValidTrueActionMitigateRateLimitActionEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class GetSecurityFirewallConfigResponseVersionsItemRulesItemWithValidTrueActionMitigateRateLimitActionEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is GetSecurityFirewallConfigResponseVersionsItemRulesItemWithValidTrueActionMitigateRateLimitActionEnum &&
+        other is
+            GetSecurityFirewallConfigResponseVersionsItemRulesItemWithValidTrueActionMitigateRateLimitActionEnum &&
             value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val CHALLENGE = GetSecurityFirewallConfigResponseVersionsItemRulesItemWithValidTrueActionMitigateRateLimitActionEnum("challenge")
+        val CHALLENGE =
+            GetSecurityFirewallConfigResponseVersionsItemRulesItemWithValidTrueActionMitigateRateLimitActionEnum(
+                "challenge"
+            )
         @JvmField
-        val DENY = GetSecurityFirewallConfigResponseVersionsItemRulesItemWithValidTrueActionMitigateRateLimitActionEnum("deny")
+        val DENY =
+            GetSecurityFirewallConfigResponseVersionsItemRulesItemWithValidTrueActionMitigateRateLimitActionEnum(
+                "deny"
+            )
         @JvmField
-        val LOG = GetSecurityFirewallConfigResponseVersionsItemRulesItemWithValidTrueActionMitigateRateLimitActionEnum("log")
+        val LOG =
+            GetSecurityFirewallConfigResponseVersionsItemRulesItemWithValidTrueActionMitigateRateLimitActionEnum(
+                "log"
+            )
         @JvmField
-        val RATE_LIMIT = GetSecurityFirewallConfigResponseVersionsItemRulesItemWithValidTrueActionMitigateRateLimitActionEnum("rate_limit")
+        val RATE_LIMIT =
+            GetSecurityFirewallConfigResponseVersionsItemRulesItemWithValidTrueActionMitigateRateLimitActionEnum(
+                "rate_limit"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = GetSecurityFirewallConfigResponseVersionsItemRulesItemWithValidTrueActionMitigateRateLimitActionEnum(value)
+        fun fromValue(value: String) =
+            GetSecurityFirewallConfigResponseVersionsItemRulesItemWithValidTrueActionMitigateRateLimitActionEnum(
+                value
+            )
     }
 }
 
 data class GetSecurityFirewallConfigResponseVersionsItemRulesItemWithValidTrueActionMitigateRedirect(
     val location: String,
-    val permanent: Boolean
+    val permanent: Boolean,
 ) : SdkResource()
 
 data class GetSecurityFirewallConfigResponseVersionsItemRulesItemWithValidTrueActionMitigate(
-    val action: GetSecurityFirewallConfigResponseVersionsItemRulesItemWithValidTrueActionMitigateActionEnum,
+    val action:
+        GetSecurityFirewallConfigResponseVersionsItemRulesItemWithValidTrueActionMitigateActionEnum,
     val actionDuration: String? = null,
     val bypassSystem: Boolean? = null,
-    val logHeaders: GetSecurityFirewallConfigResponseVersionsItemRulesItemWithValidTrueActionMitigateLogHeaders? = null,
-    val rateLimit: GetSecurityFirewallConfigResponseVersionsItemRulesItemWithValidTrueActionMitigateRateLimit? = null,
-    val redirect: GetSecurityFirewallConfigResponseVersionsItemRulesItemWithValidTrueActionMitigateRedirect? = null
+    val logHeaders:
+        GetSecurityFirewallConfigResponseVersionsItemRulesItemWithValidTrueActionMitigateLogHeaders? =
+        null,
+    val rateLimit:
+        GetSecurityFirewallConfigResponseVersionsItemRulesItemWithValidTrueActionMitigateRateLimit? =
+        null,
+    val redirect:
+        GetSecurityFirewallConfigResponseVersionsItemRulesItemWithValidTrueActionMitigateRedirect? =
+        null,
 ) : SdkResource()
 
-class GetSecurityFirewallConfigResponseVersionsItemRulesItemWithValidTrueActionMitigateActionEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class GetSecurityFirewallConfigResponseVersionsItemRulesItemWithValidTrueActionMitigateActionEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is GetSecurityFirewallConfigResponseVersionsItemRulesItemWithValidTrueActionMitigateActionEnum &&
+        other is
+            GetSecurityFirewallConfigResponseVersionsItemRulesItemWithValidTrueActionMitigateActionEnum &&
             value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val ALLOW = GetSecurityFirewallConfigResponseVersionsItemRulesItemWithValidTrueActionMitigateActionEnum("allow")
+        val ALLOW =
+            GetSecurityFirewallConfigResponseVersionsItemRulesItemWithValidTrueActionMitigateActionEnum(
+                "allow"
+            )
         @JvmField
-        val BYPASS = GetSecurityFirewallConfigResponseVersionsItemRulesItemWithValidTrueActionMitigateActionEnum("bypass")
+        val BYPASS =
+            GetSecurityFirewallConfigResponseVersionsItemRulesItemWithValidTrueActionMitigateActionEnum(
+                "bypass"
+            )
         @JvmField
-        val CHALLENGE = GetSecurityFirewallConfigResponseVersionsItemRulesItemWithValidTrueActionMitigateActionEnum("challenge")
+        val CHALLENGE =
+            GetSecurityFirewallConfigResponseVersionsItemRulesItemWithValidTrueActionMitigateActionEnum(
+                "challenge"
+            )
         @JvmField
-        val DENY = GetSecurityFirewallConfigResponseVersionsItemRulesItemWithValidTrueActionMitigateActionEnum("deny")
+        val DENY =
+            GetSecurityFirewallConfigResponseVersionsItemRulesItemWithValidTrueActionMitigateActionEnum(
+                "deny"
+            )
         @JvmField
-        val LOG = GetSecurityFirewallConfigResponseVersionsItemRulesItemWithValidTrueActionMitigateActionEnum("log")
+        val LOG =
+            GetSecurityFirewallConfigResponseVersionsItemRulesItemWithValidTrueActionMitigateActionEnum(
+                "log"
+            )
         @JvmField
-        val RATE_LIMIT = GetSecurityFirewallConfigResponseVersionsItemRulesItemWithValidTrueActionMitigateActionEnum("rate_limit")
+        val RATE_LIMIT =
+            GetSecurityFirewallConfigResponseVersionsItemRulesItemWithValidTrueActionMitigateActionEnum(
+                "rate_limit"
+            )
         @JvmField
-        val REDIRECT = GetSecurityFirewallConfigResponseVersionsItemRulesItemWithValidTrueActionMitigateActionEnum("redirect")
+        val REDIRECT =
+            GetSecurityFirewallConfigResponseVersionsItemRulesItemWithValidTrueActionMitigateActionEnum(
+                "redirect"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = GetSecurityFirewallConfigResponseVersionsItemRulesItemWithValidTrueActionMitigateActionEnum(value)
+        fun fromValue(value: String) =
+            GetSecurityFirewallConfigResponseVersionsItemRulesItemWithValidTrueActionMitigateActionEnum(
+                value
+            )
     }
 }
 
 data class GetSecurityFirewallConfigResponseVersionsItemRulesItemWithValidTrueAction(
-    val mitigate: GetSecurityFirewallConfigResponseVersionsItemRulesItemWithValidTrueActionMitigate? = null
-) : SdkResource()
-
-data class GetSecurityFirewallConfigResponseVersionsItemRulesItemWithValidTrueConditionGroupItemConditionsItem(
-    val op: GetSecurityFirewallConfigResponseVersionsItemRulesItemWithValidTrueConditionGroupItemConditionsItemOpEnum,
-    val type: GetSecurityFirewallConfigResponseVersionsItemRulesItemWithValidTrueConditionGroupItemConditionsItemTypeEnum,
-    val key: String? = null,
-    val neg: Boolean? = null,
-    val value: GetSecurityFirewallConfigResponseVersionsItemRulesItemWithValidTrueConditionGroupItemConditionsItemValue? =
+    val mitigate:
+        GetSecurityFirewallConfigResponseVersionsItemRulesItemWithValidTrueActionMitigate? =
         null
 ) : SdkResource()
 
-class GetSecurityFirewallConfigResponseVersionsItemRulesItemWithValidTrueConditionGroupItemConditionsItemOpEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+data class GetSecurityFirewallConfigResponseVersionsItemRulesItemWithValidTrueConditionGroupItemConditionsItem(
+    val op:
+        GetSecurityFirewallConfigResponseVersionsItemRulesItemWithValidTrueConditionGroupItemConditionsItemOpEnum,
+    val type:
+        GetSecurityFirewallConfigResponseVersionsItemRulesItemWithValidTrueConditionGroupItemConditionsItemTypeEnum,
+    val key: String? = null,
+    val neg: Boolean? = null,
+    val value:
+        GetSecurityFirewallConfigResponseVersionsItemRulesItemWithValidTrueConditionGroupItemConditionsItemValue? =
+        null,
+) : SdkResource()
+
+class GetSecurityFirewallConfigResponseVersionsItemRulesItemWithValidTrueConditionGroupItemConditionsItemOpEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is GetSecurityFirewallConfigResponseVersionsItemRulesItemWithValidTrueConditionGroupItemConditionsItemOpEnum &&
+        other is
+            GetSecurityFirewallConfigResponseVersionsItemRulesItemWithValidTrueConditionGroupItemConditionsItemOpEnum &&
             value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val EQ = GetSecurityFirewallConfigResponseVersionsItemRulesItemWithValidTrueConditionGroupItemConditionsItemOpEnum("eq")
+        val EQ =
+            GetSecurityFirewallConfigResponseVersionsItemRulesItemWithValidTrueConditionGroupItemConditionsItemOpEnum(
+                "eq"
+            )
         @JvmField
-        val EX = GetSecurityFirewallConfigResponseVersionsItemRulesItemWithValidTrueConditionGroupItemConditionsItemOpEnum("ex")
+        val EX =
+            GetSecurityFirewallConfigResponseVersionsItemRulesItemWithValidTrueConditionGroupItemConditionsItemOpEnum(
+                "ex"
+            )
         @JvmField
-        val GT = GetSecurityFirewallConfigResponseVersionsItemRulesItemWithValidTrueConditionGroupItemConditionsItemOpEnum("gt")
+        val GT =
+            GetSecurityFirewallConfigResponseVersionsItemRulesItemWithValidTrueConditionGroupItemConditionsItemOpEnum(
+                "gt"
+            )
         @JvmField
-        val GTE = GetSecurityFirewallConfigResponseVersionsItemRulesItemWithValidTrueConditionGroupItemConditionsItemOpEnum("gte")
+        val GTE =
+            GetSecurityFirewallConfigResponseVersionsItemRulesItemWithValidTrueConditionGroupItemConditionsItemOpEnum(
+                "gte"
+            )
         @JvmField
-        val INC = GetSecurityFirewallConfigResponseVersionsItemRulesItemWithValidTrueConditionGroupItemConditionsItemOpEnum("inc")
+        val INC =
+            GetSecurityFirewallConfigResponseVersionsItemRulesItemWithValidTrueConditionGroupItemConditionsItemOpEnum(
+                "inc"
+            )
         @JvmField
-        val LIST = GetSecurityFirewallConfigResponseVersionsItemRulesItemWithValidTrueConditionGroupItemConditionsItemOpEnum("list")
+        val LIST =
+            GetSecurityFirewallConfigResponseVersionsItemRulesItemWithValidTrueConditionGroupItemConditionsItemOpEnum(
+                "list"
+            )
         @JvmField
-        val LT = GetSecurityFirewallConfigResponseVersionsItemRulesItemWithValidTrueConditionGroupItemConditionsItemOpEnum("lt")
+        val LT =
+            GetSecurityFirewallConfigResponseVersionsItemRulesItemWithValidTrueConditionGroupItemConditionsItemOpEnum(
+                "lt"
+            )
         @JvmField
-        val LTE = GetSecurityFirewallConfigResponseVersionsItemRulesItemWithValidTrueConditionGroupItemConditionsItemOpEnum("lte")
+        val LTE =
+            GetSecurityFirewallConfigResponseVersionsItemRulesItemWithValidTrueConditionGroupItemConditionsItemOpEnum(
+                "lte"
+            )
         @JvmField
-        val NEQ = GetSecurityFirewallConfigResponseVersionsItemRulesItemWithValidTrueConditionGroupItemConditionsItemOpEnum("neq")
+        val NEQ =
+            GetSecurityFirewallConfigResponseVersionsItemRulesItemWithValidTrueConditionGroupItemConditionsItemOpEnum(
+                "neq"
+            )
         @JvmField
-        val NEX = GetSecurityFirewallConfigResponseVersionsItemRulesItemWithValidTrueConditionGroupItemConditionsItemOpEnum("nex")
+        val NEX =
+            GetSecurityFirewallConfigResponseVersionsItemRulesItemWithValidTrueConditionGroupItemConditionsItemOpEnum(
+                "nex"
+            )
         @JvmField
-        val NINC = GetSecurityFirewallConfigResponseVersionsItemRulesItemWithValidTrueConditionGroupItemConditionsItemOpEnum("ninc")
+        val NINC =
+            GetSecurityFirewallConfigResponseVersionsItemRulesItemWithValidTrueConditionGroupItemConditionsItemOpEnum(
+                "ninc"
+            )
         @JvmField
-        val PRE = GetSecurityFirewallConfigResponseVersionsItemRulesItemWithValidTrueConditionGroupItemConditionsItemOpEnum("pre")
+        val PRE =
+            GetSecurityFirewallConfigResponseVersionsItemRulesItemWithValidTrueConditionGroupItemConditionsItemOpEnum(
+                "pre"
+            )
         @JvmField
-        val RE = GetSecurityFirewallConfigResponseVersionsItemRulesItemWithValidTrueConditionGroupItemConditionsItemOpEnum("re")
+        val RE =
+            GetSecurityFirewallConfigResponseVersionsItemRulesItemWithValidTrueConditionGroupItemConditionsItemOpEnum(
+                "re"
+            )
         @JvmField
-        val SUB = GetSecurityFirewallConfigResponseVersionsItemRulesItemWithValidTrueConditionGroupItemConditionsItemOpEnum("sub")
+        val SUB =
+            GetSecurityFirewallConfigResponseVersionsItemRulesItemWithValidTrueConditionGroupItemConditionsItemOpEnum(
+                "sub"
+            )
         @JvmField
-        val SUF = GetSecurityFirewallConfigResponseVersionsItemRulesItemWithValidTrueConditionGroupItemConditionsItemOpEnum("suf")
+        val SUF =
+            GetSecurityFirewallConfigResponseVersionsItemRulesItemWithValidTrueConditionGroupItemConditionsItemOpEnum(
+                "suf"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = GetSecurityFirewallConfigResponseVersionsItemRulesItemWithValidTrueConditionGroupItemConditionsItemOpEnum(value)
+        fun fromValue(value: String) =
+            GetSecurityFirewallConfigResponseVersionsItemRulesItemWithValidTrueConditionGroupItemConditionsItemOpEnum(
+                value
+            )
     }
 }
 
-class GetSecurityFirewallConfigResponseVersionsItemRulesItemWithValidTrueConditionGroupItemConditionsItemTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class GetSecurityFirewallConfigResponseVersionsItemRulesItemWithValidTrueConditionGroupItemConditionsItemTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is GetSecurityFirewallConfigResponseVersionsItemRulesItemWithValidTrueConditionGroupItemConditionsItemTypeEnum &&
+        other is
+            GetSecurityFirewallConfigResponseVersionsItemRulesItemWithValidTrueConditionGroupItemConditionsItemTypeEnum &&
             value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val BOT_CATEGORY = GetSecurityFirewallConfigResponseVersionsItemRulesItemWithValidTrueConditionGroupItemConditionsItemTypeEnum("bot_category")
+        val BOT_CATEGORY =
+            GetSecurityFirewallConfigResponseVersionsItemRulesItemWithValidTrueConditionGroupItemConditionsItemTypeEnum(
+                "bot_category"
+            )
         @JvmField
-        val BOT_NAME = GetSecurityFirewallConfigResponseVersionsItemRulesItemWithValidTrueConditionGroupItemConditionsItemTypeEnum("bot_name")
+        val BOT_NAME =
+            GetSecurityFirewallConfigResponseVersionsItemRulesItemWithValidTrueConditionGroupItemConditionsItemTypeEnum(
+                "bot_name"
+            )
         @JvmField
-        val BOT_PROTECTION = GetSecurityFirewallConfigResponseVersionsItemRulesItemWithValidTrueConditionGroupItemConditionsItemTypeEnum("bot_protection")
+        val BOT_PROTECTION =
+            GetSecurityFirewallConfigResponseVersionsItemRulesItemWithValidTrueConditionGroupItemConditionsItemTypeEnum(
+                "bot_protection"
+            )
         @JvmField
-        val BOT_STATUS = GetSecurityFirewallConfigResponseVersionsItemRulesItemWithValidTrueConditionGroupItemConditionsItemTypeEnum("bot_status")
+        val BOT_STATUS =
+            GetSecurityFirewallConfigResponseVersionsItemRulesItemWithValidTrueConditionGroupItemConditionsItemTypeEnum(
+                "bot_status"
+            )
         @JvmField
-        val COOKIE = GetSecurityFirewallConfigResponseVersionsItemRulesItemWithValidTrueConditionGroupItemConditionsItemTypeEnum("cookie")
+        val COOKIE =
+            GetSecurityFirewallConfigResponseVersionsItemRulesItemWithValidTrueConditionGroupItemConditionsItemTypeEnum(
+                "cookie"
+            )
         @JvmField
-        val DOMAIN_ENVIRONMENT = GetSecurityFirewallConfigResponseVersionsItemRulesItemWithValidTrueConditionGroupItemConditionsItemTypeEnum("domain_environment")
+        val DOMAIN_ENVIRONMENT =
+            GetSecurityFirewallConfigResponseVersionsItemRulesItemWithValidTrueConditionGroupItemConditionsItemTypeEnum(
+                "domain_environment"
+            )
         @JvmField
-        val ENVIRONMENT = GetSecurityFirewallConfigResponseVersionsItemRulesItemWithValidTrueConditionGroupItemConditionsItemTypeEnum("environment")
+        val ENVIRONMENT =
+            GetSecurityFirewallConfigResponseVersionsItemRulesItemWithValidTrueConditionGroupItemConditionsItemTypeEnum(
+                "environment"
+            )
         @JvmField
-        val GEO_AS_NUMBER = GetSecurityFirewallConfigResponseVersionsItemRulesItemWithValidTrueConditionGroupItemConditionsItemTypeEnum("geo_as_number")
+        val GEO_AS_NUMBER =
+            GetSecurityFirewallConfigResponseVersionsItemRulesItemWithValidTrueConditionGroupItemConditionsItemTypeEnum(
+                "geo_as_number"
+            )
         @JvmField
-        val GEO_CITY = GetSecurityFirewallConfigResponseVersionsItemRulesItemWithValidTrueConditionGroupItemConditionsItemTypeEnum("geo_city")
+        val GEO_CITY =
+            GetSecurityFirewallConfigResponseVersionsItemRulesItemWithValidTrueConditionGroupItemConditionsItemTypeEnum(
+                "geo_city"
+            )
         @JvmField
-        val GEO_CONTINENT = GetSecurityFirewallConfigResponseVersionsItemRulesItemWithValidTrueConditionGroupItemConditionsItemTypeEnum("geo_continent")
+        val GEO_CONTINENT =
+            GetSecurityFirewallConfigResponseVersionsItemRulesItemWithValidTrueConditionGroupItemConditionsItemTypeEnum(
+                "geo_continent"
+            )
         @JvmField
-        val GEO_COUNTRY = GetSecurityFirewallConfigResponseVersionsItemRulesItemWithValidTrueConditionGroupItemConditionsItemTypeEnum("geo_country")
+        val GEO_COUNTRY =
+            GetSecurityFirewallConfigResponseVersionsItemRulesItemWithValidTrueConditionGroupItemConditionsItemTypeEnum(
+                "geo_country"
+            )
         @JvmField
-        val GEO_COUNTRY_REGION = GetSecurityFirewallConfigResponseVersionsItemRulesItemWithValidTrueConditionGroupItemConditionsItemTypeEnum("geo_country_region")
+        val GEO_COUNTRY_REGION =
+            GetSecurityFirewallConfigResponseVersionsItemRulesItemWithValidTrueConditionGroupItemConditionsItemTypeEnum(
+                "geo_country_region"
+            )
         @JvmField
-        val HEADER = GetSecurityFirewallConfigResponseVersionsItemRulesItemWithValidTrueConditionGroupItemConditionsItemTypeEnum("header")
+        val HEADER =
+            GetSecurityFirewallConfigResponseVersionsItemRulesItemWithValidTrueConditionGroupItemConditionsItemTypeEnum(
+                "header"
+            )
         @JvmField
-        val HOST = GetSecurityFirewallConfigResponseVersionsItemRulesItemWithValidTrueConditionGroupItemConditionsItemTypeEnum("host")
+        val HOST =
+            GetSecurityFirewallConfigResponseVersionsItemRulesItemWithValidTrueConditionGroupItemConditionsItemTypeEnum(
+                "host"
+            )
         @JvmField
-        val IP_ADDRESS = GetSecurityFirewallConfigResponseVersionsItemRulesItemWithValidTrueConditionGroupItemConditionsItemTypeEnum("ip_address")
+        val IP_ADDRESS =
+            GetSecurityFirewallConfigResponseVersionsItemRulesItemWithValidTrueConditionGroupItemConditionsItemTypeEnum(
+                "ip_address"
+            )
         @JvmField
-        val JA3_DIGEST = GetSecurityFirewallConfigResponseVersionsItemRulesItemWithValidTrueConditionGroupItemConditionsItemTypeEnum("ja3_digest")
+        val JA3_DIGEST =
+            GetSecurityFirewallConfigResponseVersionsItemRulesItemWithValidTrueConditionGroupItemConditionsItemTypeEnum(
+                "ja3_digest"
+            )
         @JvmField
-        val JA4_DIGEST = GetSecurityFirewallConfigResponseVersionsItemRulesItemWithValidTrueConditionGroupItemConditionsItemTypeEnum("ja4_digest")
+        val JA4_DIGEST =
+            GetSecurityFirewallConfigResponseVersionsItemRulesItemWithValidTrueConditionGroupItemConditionsItemTypeEnum(
+                "ja4_digest"
+            )
         @JvmField
-        val METHOD = GetSecurityFirewallConfigResponseVersionsItemRulesItemWithValidTrueConditionGroupItemConditionsItemTypeEnum("method")
+        val METHOD =
+            GetSecurityFirewallConfigResponseVersionsItemRulesItemWithValidTrueConditionGroupItemConditionsItemTypeEnum(
+                "method"
+            )
         @JvmField
-        val PATH = GetSecurityFirewallConfigResponseVersionsItemRulesItemWithValidTrueConditionGroupItemConditionsItemTypeEnum("path")
+        val PATH =
+            GetSecurityFirewallConfigResponseVersionsItemRulesItemWithValidTrueConditionGroupItemConditionsItemTypeEnum(
+                "path"
+            )
         @JvmField
-        val PROTOCOL = GetSecurityFirewallConfigResponseVersionsItemRulesItemWithValidTrueConditionGroupItemConditionsItemTypeEnum("protocol")
+        val PROTOCOL =
+            GetSecurityFirewallConfigResponseVersionsItemRulesItemWithValidTrueConditionGroupItemConditionsItemTypeEnum(
+                "protocol"
+            )
         @JvmField
-        val QUERY = GetSecurityFirewallConfigResponseVersionsItemRulesItemWithValidTrueConditionGroupItemConditionsItemTypeEnum("query")
+        val QUERY =
+            GetSecurityFirewallConfigResponseVersionsItemRulesItemWithValidTrueConditionGroupItemConditionsItemTypeEnum(
+                "query"
+            )
         @JvmField
-        val RATE_LIMIT_API_ID = GetSecurityFirewallConfigResponseVersionsItemRulesItemWithValidTrueConditionGroupItemConditionsItemTypeEnum("rate_limit_api_id")
+        val RATE_LIMIT_API_ID =
+            GetSecurityFirewallConfigResponseVersionsItemRulesItemWithValidTrueConditionGroupItemConditionsItemTypeEnum(
+                "rate_limit_api_id"
+            )
         @JvmField
-        val RAW_PATH = GetSecurityFirewallConfigResponseVersionsItemRulesItemWithValidTrueConditionGroupItemConditionsItemTypeEnum("raw_path")
+        val RAW_PATH =
+            GetSecurityFirewallConfigResponseVersionsItemRulesItemWithValidTrueConditionGroupItemConditionsItemTypeEnum(
+                "raw_path"
+            )
         @JvmField
-        val REGION = GetSecurityFirewallConfigResponseVersionsItemRulesItemWithValidTrueConditionGroupItemConditionsItemTypeEnum("region")
+        val REGION =
+            GetSecurityFirewallConfigResponseVersionsItemRulesItemWithValidTrueConditionGroupItemConditionsItemTypeEnum(
+                "region"
+            )
         @JvmField
-        val RESPONSE_CODE = GetSecurityFirewallConfigResponseVersionsItemRulesItemWithValidTrueConditionGroupItemConditionsItemTypeEnum("response_code")
+        val RESPONSE_CODE =
+            GetSecurityFirewallConfigResponseVersionsItemRulesItemWithValidTrueConditionGroupItemConditionsItemTypeEnum(
+                "response_code"
+            )
         @JvmField
-        val ROUTE = GetSecurityFirewallConfigResponseVersionsItemRulesItemWithValidTrueConditionGroupItemConditionsItemTypeEnum("route")
+        val ROUTE =
+            GetSecurityFirewallConfigResponseVersionsItemRulesItemWithValidTrueConditionGroupItemConditionsItemTypeEnum(
+                "route"
+            )
         @JvmField
-        val RULESET = GetSecurityFirewallConfigResponseVersionsItemRulesItemWithValidTrueConditionGroupItemConditionsItemTypeEnum("ruleset")
+        val RULESET =
+            GetSecurityFirewallConfigResponseVersionsItemRulesItemWithValidTrueConditionGroupItemConditionsItemTypeEnum(
+                "ruleset"
+            )
         @JvmField
-        val SCHEME = GetSecurityFirewallConfigResponseVersionsItemRulesItemWithValidTrueConditionGroupItemConditionsItemTypeEnum("scheme")
+        val SCHEME =
+            GetSecurityFirewallConfigResponseVersionsItemRulesItemWithValidTrueConditionGroupItemConditionsItemTypeEnum(
+                "scheme"
+            )
         @JvmField
-        val SERVER_ACTION = GetSecurityFirewallConfigResponseVersionsItemRulesItemWithValidTrueConditionGroupItemConditionsItemTypeEnum("server_action")
+        val SERVER_ACTION =
+            GetSecurityFirewallConfigResponseVersionsItemRulesItemWithValidTrueConditionGroupItemConditionsItemTypeEnum(
+                "server_action"
+            )
         @JvmField
-        val SHARED_CONDITION = GetSecurityFirewallConfigResponseVersionsItemRulesItemWithValidTrueConditionGroupItemConditionsItemTypeEnum("shared_condition")
+        val SHARED_CONDITION =
+            GetSecurityFirewallConfigResponseVersionsItemRulesItemWithValidTrueConditionGroupItemConditionsItemTypeEnum(
+                "shared_condition"
+            )
         @JvmField
-        val TARGET_PATH = GetSecurityFirewallConfigResponseVersionsItemRulesItemWithValidTrueConditionGroupItemConditionsItemTypeEnum("target_path")
+        val TARGET_PATH =
+            GetSecurityFirewallConfigResponseVersionsItemRulesItemWithValidTrueConditionGroupItemConditionsItemTypeEnum(
+                "target_path"
+            )
         @JvmField
-        val TRAFFIC_SOURCE = GetSecurityFirewallConfigResponseVersionsItemRulesItemWithValidTrueConditionGroupItemConditionsItemTypeEnum("traffic_source")
+        val TRAFFIC_SOURCE =
+            GetSecurityFirewallConfigResponseVersionsItemRulesItemWithValidTrueConditionGroupItemConditionsItemTypeEnum(
+                "traffic_source"
+            )
         @JvmField
-        val TRUSTED_SOURCE = GetSecurityFirewallConfigResponseVersionsItemRulesItemWithValidTrueConditionGroupItemConditionsItemTypeEnum("trusted_source")
+        val TRUSTED_SOURCE =
+            GetSecurityFirewallConfigResponseVersionsItemRulesItemWithValidTrueConditionGroupItemConditionsItemTypeEnum(
+                "trusted_source"
+            )
         @JvmField
-        val USER_AGENT = GetSecurityFirewallConfigResponseVersionsItemRulesItemWithValidTrueConditionGroupItemConditionsItemTypeEnum("user_agent")
+        val USER_AGENT =
+            GetSecurityFirewallConfigResponseVersionsItemRulesItemWithValidTrueConditionGroupItemConditionsItemTypeEnum(
+                "user_agent"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = GetSecurityFirewallConfigResponseVersionsItemRulesItemWithValidTrueConditionGroupItemConditionsItemTypeEnum(value)
+        fun fromValue(value: String) =
+            GetSecurityFirewallConfigResponseVersionsItemRulesItemWithValidTrueConditionGroupItemConditionsItemTypeEnum(
+                value
+            )
     }
 }

@@ -23,48 +23,52 @@ import dev.octri.showcase.vercel.models.SearchRepoResponse
 
 internal object IntegrationsGitNamespacesOperation {
     /**
-     * Lists Git namespaces for a supported provider. Use `provider` to select a provider, or omit it to let the API
-     * infer the provider from the authenticated user; provide `host` when using a custom Git host. Set `viewerMetadata`
-     * to include viewer information for each namespace.
+     * Lists Git namespaces for a supported provider. Use `provider` to select a provider, or omit
+     * it to let the API infer the provider from the authenticated user; provide `host` when using a
+     * custom Git host. Set `viewerMetadata` to include viewer information for each namespace.
      *
-     * Lists git namespaces for a supported provider. Supported providers are `github`, `gitlab` and `bitbucket`. If the
-     * provider is not provided, it will try to obtain it from the user that authenticated the request.
+     * Lists git namespaces for a supported provider. Supported providers are `github`, `gitlab` and
+     * `bitbucket`. If the provider is not provided, it will try to obtain it from the user that
+     * authenticated the request.
      *
-     * @param host The custom Git host if using a custom Git provider, like GitHub
-     *   Enterprise Server
-     * @param viewerMetadata When true, includes the viewer object for each
-     *   namespace.
+     * @param host The custom Git host if using a custom Git provider, like GitHub Enterprise Server
+     * @param viewerMetadata When true, includes the viewer object for each namespace.
      */
     suspend fun gitNamespaces(
         clientConfig: ClientConfig,
         host: String? = null,
         provider: GitNamespacesProvider? = null,
         viewerMetadata: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<Integrations.GitNamespacesResponseItem> {
-        return gitNamespacesWithRawResponse(clientConfig, host, provider, viewerMetadata, options).data
+        return gitNamespacesWithRawResponse(clientConfig, host, provider, viewerMetadata, options)
+            .data
     }
 
-    /** [gitNamespaces], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [gitNamespaces], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun gitNamespacesWithRawResponse(
         clientConfig: ClientConfig,
         host: String? = null,
         provider: GitNamespacesProvider? = null,
         viewerMetadata: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<Integrations.GitNamespacesResponseItem>> {
         return SdkClient.request<List<Integrations.GitNamespacesResponseItem>>(
             SdkClient.RequestSpec(
                 "GET",
                 "/v1/integrations/git-namespaces",
                 config = clientConfig,
-                query = mapOf(
-                    "host" to SdkClient.queryValue(host),
-                    "provider" to SdkClient.queryValue(provider),
-                    "viewerMetadata" to SdkClient.queryValue(viewerMetadata)
-                ),
+                query =
+                    mapOf(
+                        "host" to SdkClient.queryValue(host),
+                        "provider" to SdkClient.queryValue(provider),
+                        "viewerMetadata" to SdkClient.queryValue(viewerMetadata),
+                    ),
                 operationId = "gitNamespaces",
-                options = options
+                options = options,
             )
         )
     }
@@ -72,16 +76,17 @@ internal object IntegrationsGitNamespacesOperation {
 
 internal object IntegrationsSearchRepoOperation {
     /**
-     * Searches for Git repositories linked to a namespace for a supported provider. Use `namespaceId` and `provider` to
-     * narrow the search, or omit them to let the API infer values from the authenticated user; `query` can filter the
-     * repositories. Supply `host` when using a custom Git host.
+     * Searches for Git repositories linked to a namespace for a supported provider. Use
+     * `namespaceId` and `provider` to narrow the search, or omit them to let the API infer values
+     * from the authenticated user; `query` can filter the repositories. Supply `host` when using a
+     * custom Git host.
      *
-     * Lists git repositories linked to a namespace `id` for a supported provider. A specific namespace `id` can be
-     * obtained via the `git-namespaces` endpoint. Supported providers are `github`, `gitlab` and `bitbucket`. If the
-     * provider or namespace is not provided, it will try to obtain it from the user that authenticated the request.
+     * Lists git repositories linked to a namespace `id` for a supported provider. A specific
+     * namespace `id` can be obtained via the `git-namespaces` endpoint. Supported providers are
+     * `github`, `gitlab` and `bitbucket`. If the provider or namespace is not provided, it will try
+     * to obtain it from the user that authenticated the request.
      *
-     * @param host The custom Git host if using a custom Git provider, like GitHub
-     *   Enterprise Server
+     * @param host The custom Git host if using a custom Git provider, like GitHub Enterprise Server
      * @param teamId The Team identifier to perform the request on behalf of.
      * @param slug The Team slug to perform the request on behalf of.
      */
@@ -94,22 +99,26 @@ internal object IntegrationsSearchRepoOperation {
         host: String? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SearchRepoResponse {
         return searchRepoWithRawResponse(
-            clientConfig,
-            query,
-            namespaceId,
-            provider,
-            installationId,
-            host,
-            teamId,
-            slug,
-            options
-        ).data
+                clientConfig,
+                query,
+                namespaceId,
+                provider,
+                installationId,
+                host,
+                teamId,
+                slug,
+                options,
+            )
+            .data
     }
 
-    /** [searchRepo], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [searchRepo], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun searchRepoWithRawResponse(
         clientConfig: ClientConfig,
         query: String? = null,
@@ -119,24 +128,25 @@ internal object IntegrationsSearchRepoOperation {
         host: String? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<SearchRepoResponse> {
         return SdkClient.request<SearchRepoResponse>(
             SdkClient.RequestSpec(
                 "GET",
                 "/v1/integrations/search-repo",
                 config = clientConfig,
-                query = mapOf(
-                    "query" to SdkClient.queryValue(query),
-                    "namespaceId" to SdkClient.queryValue(namespaceId),
-                    "provider" to SdkClient.queryValue(provider),
-                    "installationId" to SdkClient.queryValue(installationId),
-                    "host" to SdkClient.queryValue(host),
-                    "teamId" to SdkClient.queryValue(teamId),
-                    "slug" to SdkClient.queryValue(slug)
-                ),
+                query =
+                    mapOf(
+                        "query" to SdkClient.queryValue(query),
+                        "namespaceId" to SdkClient.queryValue(namespaceId),
+                        "provider" to SdkClient.queryValue(provider),
+                        "installationId" to SdkClient.queryValue(installationId),
+                        "host" to SdkClient.queryValue(host),
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
                 operationId = "searchRepo",
-                options = options
+                options = options,
             )
         )
     }
@@ -144,9 +154,9 @@ internal object IntegrationsSearchRepoOperation {
 
 internal object IntegrationsGetBillingPlansOperation {
     /**
-     * Lists billing plans for an integration and product. Use `integrationIdOrSlug` and `productIdOrSlug` to identify
-     * them, and use `source` to filter by the source of the request. You can also provide `integrationConfigurationId`
-     * or `metadata` to scope the plan lookup.
+     * Lists billing plans for an integration and product. Use `integrationIdOrSlug` and
+     * `productIdOrSlug` to identify them, and use `source` to filter by the source of the request.
+     * You can also provide `integrationConfigurationId` or `metadata` to scope the plan lookup.
      *
      * Get a list of billing plans for an integration and product.
      *
@@ -162,22 +172,26 @@ internal object IntegrationsGetBillingPlansOperation {
         source: GetBillingPlansSource? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Integrations.GetBillingPlansResponse {
         return getBillingPlansWithRawResponse(
-            clientConfig,
-            integrationIdOrSlug,
-            productIdOrSlug,
-            integrationConfigurationId,
-            metadata,
-            source,
-            teamId,
-            slug,
-            options
-        ).data
+                clientConfig,
+                integrationIdOrSlug,
+                productIdOrSlug,
+                integrationConfigurationId,
+                metadata,
+                source,
+                teamId,
+                slug,
+                options,
+            )
+            .data
     }
 
-    /** [getBillingPlans], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [getBillingPlans], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun getBillingPlansWithRawResponse(
         clientConfig: ClientConfig,
         integrationIdOrSlug: String,
@@ -187,7 +201,7 @@ internal object IntegrationsGetBillingPlansOperation {
         source: GetBillingPlansSource? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Integrations.GetBillingPlansResponse> {
         return SdkClient.request<Integrations.GetBillingPlansResponse>(
             SdkClient.RequestSpec(
@@ -197,14 +211,17 @@ internal object IntegrationsGetBillingPlansOperation {
                     "/products" +
                     "/${SdkClient.encodePathSegment(productIdOrSlug, name = "productIdOrSlug")}/plans",
                 config = clientConfig,
-                query = mapOf("integrationConfigurationId" to
-                        SdkClient.queryValue(integrationConfigurationId),
+                query =
+                    mapOf(
+                        "integrationConfigurationId" to
+                            SdkClient.queryValue(integrationConfigurationId),
                         "metadata" to SdkClient.queryValue(metadata),
                         "source" to SdkClient.queryValue(source),
                         "teamId" to SdkClient.queryValue(teamId),
-                        "slug" to SdkClient.queryValue(slug)),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
                 operationId = "getBillingPlans",
-                options = options
+                options = options,
             )
         )
     }
@@ -212,13 +229,14 @@ internal object IntegrationsGetBillingPlansOperation {
 
 internal object IntegrationsConnectIntegrationResourceToProjectOperation {
     /**
-     * Connects a provisioned integration resource to a project. Supply `projectId` in the request body to establish the
-     * connection, and optionally choose which environments receive environment variables or mark those variables as
-     * sensitive. Use this operation for a resource that has already been provisioned through an integration.
+     * Connects a provisioned integration resource to a project. Supply `projectId` in the request
+     * body to establish the connection, and optionally choose which environments receive
+     * environment variables or mark those variables as sensitive. Use this operation for a resource
+     * that has already been provisioned through an integration.
      *
-     * Connects an integration resource to a Vercel project. This endpoint establishes a connection between a
-     * provisioned integration resource (from storage APIs like `POST /v1/storage/stores/integration/direct`) and a
-     * specific Vercel project.
+     * Connects an integration resource to a Vercel project. This endpoint establishes a connection
+     * between a provisioned integration resource (from storage APIs like `POST
+     * /v1/storage/stores/integration/direct`) and a specific Vercel project.
      *
      * @param teamId The Team identifier to perform the request on behalf of.
      * @param slug The Team slug to perform the request on behalf of.
@@ -230,26 +248,28 @@ internal object IntegrationsConnectIntegrationResourceToProjectOperation {
         projectId: String,
         teamId: String? = null,
         slug: String? = null,
-        envVarEnvironments: List<ConnectIntegrationResourceToProjectBodyEnvVarEnvironmentsItem>? = null,
+        envVarEnvironments: List<ConnectIntegrationResourceToProjectBodyEnvVarEnvironmentsItem>? =
+            null,
         makeEnvVarsSensitive: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return connectIntegrationResourceToProjectWithRawResponse(
-            clientConfig,
-            integrationConfigurationId,
-            resourceId,
-            projectId,
-            teamId,
-            slug,
-            envVarEnvironments,
-            makeEnvVarsSensitive,
-            options
-        ).data
+                clientConfig,
+                integrationConfigurationId,
+                resourceId,
+                projectId,
+                teamId,
+                slug,
+                envVarEnvironments,
+                makeEnvVarsSensitive,
+                options,
+            )
+            .data
     }
 
     /**
-     * [connectIntegrationResourceToProject], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [connectIntegrationResourceToProject], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun connectIntegrationResourceToProjectWithRawResponse(
         clientConfig: ClientConfig,
@@ -258,9 +278,10 @@ internal object IntegrationsConnectIntegrationResourceToProjectOperation {
         projectId: String,
         teamId: String? = null,
         slug: String? = null,
-        envVarEnvironments: List<ConnectIntegrationResourceToProjectBodyEnvVarEnvironmentsItem>? = null,
+        envVarEnvironments: List<ConnectIntegrationResourceToProjectBodyEnvVarEnvironmentsItem>? =
+            null,
         makeEnvVarsSensitive: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -270,13 +291,20 @@ internal object IntegrationsConnectIntegrationResourceToProjectOperation {
                     "/resources/${SdkClient.encodePathSegment(resourceId, name = "resourceId")}" +
                     "/connections",
                 config = clientConfig,
-                query = mapOf("teamId" to SdkClient.queryValue(teamId), "slug" to SdkClient.queryValue(slug)),
-                body = SdkClient.bodyMap("projectId" to projectId, "envVarEnvironments" to
-                        SdkClient.omitIfNull(envVarEnvironments), "makeEnvVarsSensitive" to
-                        SdkClient.omitIfNull(makeEnvVarsSensitive)),
+                query =
+                    mapOf(
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
+                body =
+                    SdkClient.bodyMap(
+                        "projectId" to projectId,
+                        "envVarEnvironments" to SdkClient.omitIfNull(envVarEnvironments),
+                        "makeEnvVarsSensitive" to SdkClient.omitIfNull(makeEnvVarsSensitive),
+                    ),
                 operationId = "connectIntegrationResourceToProject",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
-                options = options
+                options = options,
             )
         )
     }
@@ -284,12 +312,14 @@ internal object IntegrationsConnectIntegrationResourceToProjectOperation {
 
 internal object IntegrationsGetConfigurationsOperation {
     /**
-     * Lists integration configurations for the authenticated user or team. Set `view` to `account` or `project` to
-     * choose the configuration scope, and use the optional filters to narrow results by installation type, integration,
-     * or team. The `project` view excludes configurations generated for the authorization flow.
+     * Lists integration configurations for the authenticated user or team. Set `view` to `account`
+     * or `project` to choose the configuration scope, and use the optional filters to narrow
+     * results by installation type, integration, or team. The `project` view excludes
+     * configurations generated for the authorization flow.
      *
-     * Allows to retrieve all configurations for an authenticated integration. When the `project` view is used,
-     * configurations generated for the authorization flow will be filtered out of the results.
+     * Allows to retrieve all configurations for an authenticated integration. When the `project`
+     * view is used, configurations generated for the authorization flow will be filtered out of the
+     * results.
      *
      * @param integrationIdOrSlug ID of the integration
      * @param teamId The Team identifier to perform the request on behalf of.
@@ -302,20 +332,24 @@ internal object IntegrationsGetConfigurationsOperation {
         integrationIdOrSlug: String? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): GetConfigurationsResponse {
         return getConfigurationsWithRawResponse(
-            clientConfig,
-            view,
-            installationType,
-            integrationIdOrSlug,
-            teamId,
-            slug,
-            options
-        ).data
+                clientConfig,
+                view,
+                installationType,
+                integrationIdOrSlug,
+                teamId,
+                slug,
+                options,
+            )
+            .data
     }
 
-    /** [getConfigurations], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [getConfigurations], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun getConfigurationsWithRawResponse(
         clientConfig: ClientConfig,
         view: GetConfigurationsView,
@@ -323,22 +357,23 @@ internal object IntegrationsGetConfigurationsOperation {
         integrationIdOrSlug: String? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<GetConfigurationsResponse> {
         return SdkClient.request<GetConfigurationsResponse>(
             SdkClient.RequestSpec(
                 "GET",
                 "/v1/integrations/configurations",
                 config = clientConfig,
-                query = mapOf(
-                    "view" to SdkClient.queryValue(view),
-                    "installationType" to SdkClient.queryValue(installationType),
-                    "integrationIdOrSlug" to
-                            SdkClient.queryValue(integrationIdOrSlug),
-                            "teamId" to SdkClient.queryValue(teamId),
-                            "slug" to SdkClient.queryValue(slug)),
+                query =
+                    mapOf(
+                        "view" to SdkClient.queryValue(view),
+                        "installationType" to SdkClient.queryValue(installationType),
+                        "integrationIdOrSlug" to SdkClient.queryValue(integrationIdOrSlug),
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
                 operationId = "getConfigurations",
-                options = options
+                options = options,
             )
         )
     }
@@ -346,11 +381,12 @@ internal object IntegrationsGetConfigurationsOperation {
 
 internal object IntegrationsGetConfigurationOperation {
     /**
-     * Retrieves an integration configuration by its identifier. Use `teamId` or `slug` to make the request on behalf of
-     * a team, and access is limited to the configuration's owner. The response contains the configuration details.
+     * Retrieves an integration configuration by its identifier. Use `teamId` or `slug` to make the
+     * request on behalf of a team, and access is limited to the configuration's owner. The response
+     * contains the configuration details.
      *
-     * Allows to retrieve a the configuration with the provided id in case it exists. The authenticated user or team
-     * must be the owner of the config in order to access it.
+     * Allows to retrieve a the configuration with the provided id in case it exists. The
+     * authenticated user or team must be the owner of the config in order to access it.
      *
      * @param id ID of the configuration to check
      * @param teamId The Team identifier to perform the request on behalf of.
@@ -361,27 +397,34 @@ internal object IntegrationsGetConfigurationOperation {
         id: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): GetConfigurationResponse {
         return getConfigurationWithRawResponse(clientConfig, id, teamId, slug, options).data
     }
 
-    /** [getConfiguration], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [getConfiguration], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun getConfigurationWithRawResponse(
         clientConfig: ClientConfig,
         id: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<GetConfigurationResponse> {
         return SdkClient.request<GetConfigurationResponse>(
             SdkClient.RequestSpec(
                 "GET",
                 "/v1/integrations/configuration/${SdkClient.encodePathSegment(id, name = "id")}",
                 config = clientConfig,
-                query = mapOf("teamId" to SdkClient.queryValue(teamId), "slug" to SdkClient.queryValue(slug)),
+                query =
+                    mapOf(
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
                 operationId = "getConfiguration",
-                options = options
+                options = options,
             )
         )
     }
@@ -389,12 +432,13 @@ internal object IntegrationsGetConfigurationOperation {
 
 internal object IntegrationsDeleteConfigurationOperation {
     /**
-     * Deletes an integration configuration and all resources associated with it. Use `id` to identify the configuration
-     * and `teamId` or `slug` to make the request on behalf of a team. Deletion also removes associated webhooks, log
-     * drains, and project environment variables.
+     * Deletes an integration configuration and all resources associated with it. Use `id` to
+     * identify the configuration and `teamId` or `slug` to make the request on behalf of a team.
+     * Deletion also removes associated webhooks, log drains, and project environment variables.
      *
-     * Allows to remove the configuration with the `id` provided in the parameters. The configuration and all of its
-     * resources will be removed. This includes Webhooks, LogDrains and Project Env variables.
+     * Allows to remove the configuration with the `id` provided in the parameters. The
+     * configuration and all of its resources will be removed. This includes Webhooks, LogDrains and
+     * Project Env variables.
      *
      * @param teamId The Team identifier to perform the request on behalf of.
      * @param slug The Team slug to perform the request on behalf of.
@@ -404,28 +448,35 @@ internal object IntegrationsDeleteConfigurationOperation {
         id: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return deleteConfigurationWithRawResponse(clientConfig, id, teamId, slug, options).data
     }
 
-    /** [deleteConfiguration], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [deleteConfiguration], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun deleteConfigurationWithRawResponse(
         clientConfig: ClientConfig,
         id: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
                 "DELETE",
                 "/v1/integrations/configuration/${SdkClient.encodePathSegment(id, name = "id")}",
                 config = clientConfig,
-                query = mapOf("teamId" to SdkClient.queryValue(teamId), "slug" to SdkClient.queryValue(slug)),
+                query =
+                    mapOf(
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
                 operationId = "deleteConfiguration",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
-                options = options
+                options = options,
             )
         )
     }
@@ -433,12 +484,12 @@ internal object IntegrationsDeleteConfigurationOperation {
 
 internal object IntegrationsGetConfigurationProductsOperation {
     /**
-     * Lists the products available for an integration configuration. Use `id` to select the configuration, and use
-     * `teamId` or `slug` when making the request on behalf of a team. Each product includes a `metadataSchema`
-     * describing its required and optional metadata fields.
+     * Lists the products available for an integration configuration. Use `id` to select the
+     * configuration, and use `teamId` or `slug` when making the request on behalf of a team. Each
+     * product includes a `metadataSchema` describing its required and optional metadata fields.
      *
-     * Returns products available for an integration configuration. Each product includes a `metadataSchema` field with
-     * the JSON Schema for required and optional metadata fields.
+     * Returns products available for an integration configuration. Each product includes a
+     * `metadataSchema` field with the JSON Schema for required and optional metadata fields.
      *
      * @param id ID of the integration configuration
      * @param teamId The Team identifier to perform the request on behalf of.
@@ -449,20 +500,21 @@ internal object IntegrationsGetConfigurationProductsOperation {
         id: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Integrations.GetConfigurationProductsResponse {
         return getConfigurationProductsWithRawResponse(clientConfig, id, teamId, slug, options).data
     }
 
     /**
-     * [getConfigurationProducts], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [getConfigurationProducts], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun getConfigurationProductsWithRawResponse(
         clientConfig: ClientConfig,
         id: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Integrations.GetConfigurationProductsResponse> {
         return SdkClient.request<Integrations.GetConfigurationProductsResponse>(
             SdkClient.RequestSpec(
@@ -470,9 +522,13 @@ internal object IntegrationsGetConfigurationProductsOperation {
                 "/v1/integrations/configuration/${SdkClient.encodePathSegment(id, name = "id")}" +
                     "/products",
                 config = clientConfig,
-                query = mapOf("teamId" to SdkClient.queryValue(teamId), "slug" to SdkClient.queryValue(slug)),
+                query =
+                    mapOf(
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
                 operationId = "getConfigurationProducts",
-                options = options
+                options = options,
             )
         )
     }
@@ -480,31 +536,33 @@ internal object IntegrationsGetConfigurationProductsOperation {
 
 internal object IntegrationsCreateIntegrationStoreDirectOperation {
     /**
-     * Creates an integration store and handles free or paid billing plans. Supply `name`, `integrationConfigurationId`,
-     * and `integrationProductIdOrSlug`; omit `billingPlanId` to discover a free plan or provide one for a paid
-     * resource. Use `paymentMethodId` when you need to select a payment method other than the default.
+     * Creates an integration store and handles free or paid billing plans. Supply `name`,
+     * `integrationConfigurationId`, and `integrationProductIdOrSlug`; omit `billingPlanId` to
+     * discover a free plan or provide one for a paid resource. Use `paymentMethodId` when you need
+     * to select a payment method other than the default.
      *
-     * Creates an integration store with automatic billing plan handling. For free resources, omit `billingPlanId` to
-     * auto-discover free plans. For paid resources, provide a `billingPlanId` from the billing plans endpoint.
+     * Creates an integration store with automatic billing plan handling. For free resources, omit
+     * `billingPlanId` to auto-discover free plans. For paid resources, provide a `billingPlanId`
+     * from the billing plans endpoint.
      *
      * @param name Human-readable name for the storage resource
-     * @param integrationConfigurationId ID of your integration configuration. Get
-     *   this from GET /v1/integrations/configurations
-     * @param integrationProductIdOrSlug ID or slug of the integration product. Get
-     *   available products from GET /v1/integrations/configuration/{id}/products
+     * @param integrationConfigurationId ID of your integration configuration. Get this from GET
+     *   /v1/integrations/configurations
+     * @param integrationProductIdOrSlug ID or slug of the integration product. Get available
+     *   products from GET /v1/integrations/configuration/{id}/products
      * @param teamId The Team identifier to perform the request on behalf of.
      * @param slug The Team slug to perform the request on behalf of.
      * @param metadata Optional key-value pairs for resource metadata
      * @param externalId Optional external identifier for tracking purposes
      * @param protocolSettings Protocol-specific configuration settings
      * @param source Source of the store creation request
-     * @param billingPlanId ID of the billing plan for paid resources. Get available
-     *   plans from GET /integrations/integration/{id}/products/{productId}/plans. If
-     *   not provided, automatically discovers free billing plans.
-     * @param paymentMethodId Payment method ID for paid resources. Optional - uses
-     *   default payment method if not provided.
-     * @param prepaymentAmountCents Amount in cents for prepayment billing plans.
-     *   Required only for prepayment plans with variable amounts.
+     * @param billingPlanId ID of the billing plan for paid resources. Get available plans from GET
+     *   /integrations/integration/{id}/products/{productId}/plans. If not provided, automatically
+     *   discovers free billing plans.
+     * @param paymentMethodId Payment method ID for paid resources. Optional - uses default payment
+     *   method if not provided.
+     * @param prepaymentAmountCents Amount in cents for prepayment billing plans. Required only for
+     *   prepayment plans with variable amounts.
      */
     suspend fun createIntegrationStoreDirect(
         clientConfig: ClientConfig,
@@ -520,29 +578,30 @@ internal object IntegrationsCreateIntegrationStoreDirectOperation {
         billingPlanId: String? = null,
         paymentMethodId: String? = null,
         prepaymentAmountCents: Double? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Integrations.CreateIntegrationStoreDirectResponse {
         return createIntegrationStoreDirectWithRawResponse(
-            clientConfig,
-            name,
-            integrationConfigurationId,
-            integrationProductIdOrSlug,
-            teamId,
-            slug,
-            metadata,
-            externalId,
-            protocolSettings,
-            source,
-            billingPlanId,
-            paymentMethodId,
-            prepaymentAmountCents,
-            options
-        ).data
+                clientConfig,
+                name,
+                integrationConfigurationId,
+                integrationProductIdOrSlug,
+                teamId,
+                slug,
+                metadata,
+                externalId,
+                protocolSettings,
+                source,
+                billingPlanId,
+                paymentMethodId,
+                prepaymentAmountCents,
+                options,
+            )
+            .data
     }
 
     /**
-     * [createIntegrationStoreDirect], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [createIntegrationStoreDirect], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun createIntegrationStoreDirectWithRawResponse(
         clientConfig: ClientConfig,
@@ -558,14 +617,22 @@ internal object IntegrationsCreateIntegrationStoreDirectOperation {
         billingPlanId: String? = null,
         paymentMethodId: String? = null,
         prepaymentAmountCents: Double? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Integrations.CreateIntegrationStoreDirectResponse> {
         Validation.validateLength("name", name, Validation.LengthOpts(max = 128))
 
-        Validation.validatePattern("integrationConfigurationId", integrationConfigurationId, "^icfg_[a-zA-Z0-9]+$")
+        Validation.validatePattern(
+            "integrationConfigurationId",
+            integrationConfigurationId,
+            "^icfg_[a-zA-Z0-9]+$",
+        )
 
         if (prepaymentAmountCents != null) {
-            Validation.validateRange("prepaymentAmountCents", prepaymentAmountCents, Validation.RangeOpts(min = 50.0))
+            Validation.validateRange(
+                "prepaymentAmountCents",
+                prepaymentAmountCents,
+                Validation.RangeOpts(min = 50.0),
+            )
         }
 
         return SdkClient.request<Integrations.CreateIntegrationStoreDirectResponse>(
@@ -573,21 +640,26 @@ internal object IntegrationsCreateIntegrationStoreDirectOperation {
                 "POST",
                 "/v1/storage/stores/integration/direct",
                 config = clientConfig,
-                query = mapOf("teamId" to SdkClient.queryValue(teamId), "slug" to SdkClient.queryValue(slug)),
-                body = SdkClient.bodyMap(
-                    "name" to name,
-                    "integrationConfigurationId" to integrationConfigurationId,
-                    "integrationProductIdOrSlug" to integrationProductIdOrSlug,
-                    "metadata" to SdkClient.omitIfNull(metadata),
-                    "externalId" to SdkClient.omitIfNull(externalId),
-                    "protocolSettings" to SdkClient.omitIfNull(protocolSettings),
-                    "source" to SdkClient.omitIfNull(source),
-                    "billingPlanId" to SdkClient.omitIfNull(billingPlanId),
-                    "paymentMethodId" to SdkClient.omitIfNull(paymentMethodId),
-                    "prepaymentAmountCents" to
-                            SdkClient.omitIfNull(prepaymentAmountCents)),
+                query =
+                    mapOf(
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
+                body =
+                    SdkClient.bodyMap(
+                        "name" to name,
+                        "integrationConfigurationId" to integrationConfigurationId,
+                        "integrationProductIdOrSlug" to integrationProductIdOrSlug,
+                        "metadata" to SdkClient.omitIfNull(metadata),
+                        "externalId" to SdkClient.omitIfNull(externalId),
+                        "protocolSettings" to SdkClient.omitIfNull(protocolSettings),
+                        "source" to SdkClient.omitIfNull(source),
+                        "billingPlanId" to SdkClient.omitIfNull(billingPlanId),
+                        "paymentMethodId" to SdkClient.omitIfNull(paymentMethodId),
+                        "prepaymentAmountCents" to SdkClient.omitIfNull(prepaymentAmountCents),
+                    ),
                 operationId = "createIntegrationStoreDirect",
-                options = options
+                options = options,
             )
         )
     }

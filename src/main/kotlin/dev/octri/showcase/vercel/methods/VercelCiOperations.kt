@@ -118,9 +118,10 @@ import dev.octri.showcase.vercel.models.UpdateVercelCiRepositorySettingsUnauthor
 
 internal object VercelCiGetVercelCiRepositorySettingsOperation {
     /**
-     * Retrieves Vercel CI settings for a connected repository. Identify the repository with `provider`,
-     * `organizationId`, and `repository`; use `teamId` or `slug` to make the request on behalf of a team. The response
-     * includes whether Vercel CI is enabled and the associated timestamps.
+     * Retrieves Vercel CI settings for a connected repository. Identify the repository with
+     * `provider`, `organizationId`, and `repository`; use `teamId` or `slug` to make the request on
+     * behalf of a team. The response includes whether Vercel CI is enabled and the associated
+     * timestamps.
      *
      * Get Repository Settings
      *
@@ -134,22 +135,23 @@ internal object VercelCiGetVercelCiRepositorySettingsOperation {
         repository: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): VercelCi.GetVercelCiRepositorySettingsResponse {
         return getVercelCiRepositorySettingsWithRawResponse(
-            clientConfig,
-            provider,
-            organizationId,
-            repository,
-            teamId,
-            slug,
-            options
-        ).data
+                clientConfig,
+                provider,
+                organizationId,
+                repository,
+                teamId,
+                slug,
+                options,
+            )
+            .data
     }
 
     /**
-     * [getVercelCiRepositorySettings], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [getVercelCiRepositorySettings], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun getVercelCiRepositorySettingsWithRawResponse(
         clientConfig: ClientConfig,
@@ -158,28 +160,30 @@ internal object VercelCiGetVercelCiRepositorySettingsOperation {
         repository: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<VercelCi.GetVercelCiRepositorySettingsResponse> {
         return SdkClient.request<VercelCi.GetVercelCiRepositorySettingsResponse>(
             SdkClient.RequestSpec(
                 "GET",
                 "/v1/vercel-ci/repository-settings",
                 config = clientConfig,
-                query = mapOf(
-                    "provider" to SdkClient.queryValue(provider),
-                    "organizationId" to SdkClient.queryValue(organizationId),
-                    "repository" to SdkClient.queryValue(repository),
-                    "teamId" to SdkClient.queryValue(teamId),
-                    "slug" to SdkClient.queryValue(slug)
-                ),
+                query =
+                    mapOf(
+                        "provider" to SdkClient.queryValue(provider),
+                        "organizationId" to SdkClient.queryValue(organizationId),
+                        "repository" to SdkClient.queryValue(repository),
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
                 operationId = "getVercelCiRepositorySettings",
                 options = options,
-                errors = mapOf(
-                    "401" to GetVercelCiRepositorySettingsUnauthorizedError::class.java,
-                    "403" to GetVercelCiRepositorySettingsPermissionDeniedError::class.java,
-                    "429" to GetVercelCiRepositorySettingsRateLimitError::class.java,
-                    "500" to GetVercelCiRepositorySettingsInternalServerError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to GetVercelCiRepositorySettingsUnauthorizedError::class.java,
+                        "403" to GetVercelCiRepositorySettingsPermissionDeniedError::class.java,
+                        "429" to GetVercelCiRepositorySettingsRateLimitError::class.java,
+                        "500" to GetVercelCiRepositorySettingsInternalServerError::class.java,
+                    ),
             )
         )
     }
@@ -187,9 +191,9 @@ internal object VercelCiGetVercelCiRepositorySettingsOperation {
 
 internal object VercelCiUpdateVercelCiRepositorySettingsOperation {
     /**
-     * Updates the Vercel CI enabled state for a connected repository. Identify the repository with `provider`,
-     * `organizationId`, and `repository`, then set `ciEnabled` in the request body. Use `teamId` or `slug` to perform
-     * the request on behalf of a team.
+     * Updates the Vercel CI enabled state for a connected repository. Identify the repository with
+     * `provider`, `organizationId`, and `repository`, then set `ciEnabled` in the request body. Use
+     * `teamId` or `slug` to perform the request on behalf of a team.
      *
      * Update Repository Settings
      *
@@ -204,23 +208,24 @@ internal object VercelCiUpdateVercelCiRepositorySettingsOperation {
         ciEnabled: Boolean,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): VercelCi.UpdateVercelCiRepositorySettingsResponse {
         return updateVercelCiRepositorySettingsWithRawResponse(
-            clientConfig,
-            provider,
-            organizationId,
-            repository,
-            ciEnabled,
-            teamId,
-            slug,
-            options
-        ).data
+                clientConfig,
+                provider,
+                organizationId,
+                repository,
+                ciEnabled,
+                teamId,
+                slug,
+                options,
+            )
+            .data
     }
 
     /**
-     * [updateVercelCiRepositorySettings], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [updateVercelCiRepositorySettings], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun updateVercelCiRepositorySettingsWithRawResponse(
         clientConfig: ClientConfig,
@@ -230,29 +235,31 @@ internal object VercelCiUpdateVercelCiRepositorySettingsOperation {
         ciEnabled: Boolean,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<VercelCi.UpdateVercelCiRepositorySettingsResponse> {
         return SdkClient.request<VercelCi.UpdateVercelCiRepositorySettingsResponse>(
             SdkClient.RequestSpec(
                 "PATCH",
                 "/v1/vercel-ci/repository-settings",
                 config = clientConfig,
-                query = mapOf(
-                    "provider" to SdkClient.queryValue(provider),
-                    "organizationId" to SdkClient.queryValue(organizationId),
-                    "repository" to SdkClient.queryValue(repository),
-                    "teamId" to SdkClient.queryValue(teamId),
-                    "slug" to SdkClient.queryValue(slug)
-                ),
+                query =
+                    mapOf(
+                        "provider" to SdkClient.queryValue(provider),
+                        "organizationId" to SdkClient.queryValue(organizationId),
+                        "repository" to SdkClient.queryValue(repository),
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
                 body = SdkClient.bodyMap("ciEnabled" to ciEnabled),
                 operationId = "updateVercelCiRepositorySettings",
                 options = options,
-                errors = mapOf(
-                    "401" to UpdateVercelCiRepositorySettingsUnauthorizedError::class.java,
-                    "403" to UpdateVercelCiRepositorySettingsPermissionDeniedError::class.java,
-                    "429" to UpdateVercelCiRepositorySettingsRateLimitError::class.java,
-                    "500" to UpdateVercelCiRepositorySettingsInternalServerError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to UpdateVercelCiRepositorySettingsUnauthorizedError::class.java,
+                        "403" to UpdateVercelCiRepositorySettingsPermissionDeniedError::class.java,
+                        "429" to UpdateVercelCiRepositorySettingsRateLimitError::class.java,
+                        "500" to UpdateVercelCiRepositorySettingsInternalServerError::class.java,
+                    ),
             )
         )
     }
@@ -260,9 +267,10 @@ internal object VercelCiUpdateVercelCiRepositorySettingsOperation {
 
 internal object VercelCiListVercelCiInvocationsOperation {
     /**
-     * Lists Vercel CI invocations for a team, with optional filters for repository, branch, commit, status, conclusion,
-     * source, author, and creation time. Use `cursor` to continue from a previous response and `limit` to set the page
-     * size. The response includes invocation records, repository details, and pagination metadata.
+     * Lists Vercel CI invocations for a team, with optional filters for repository, branch, commit,
+     * status, conclusion, source, author, and creation time. Use `cursor` to continue from a
+     * previous response and `limit` to set the page size. The response includes invocation records,
+     * repository details, and pagination metadata.
      *
      * List Invocations
      *
@@ -293,31 +301,33 @@ internal object VercelCiListVercelCiInvocationsOperation {
         cursor: String? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): VercelCi.ListVercelCiInvocationsResponse {
         return listVercelCiInvocationsWithRawResponse(
-            clientConfig,
-            provider,
-            repository,
-            branchName,
-            snapshot,
-            status,
-            conclusion,
-            source,
-            authorGitHubId,
-            author,
-            createdAfter,
-            createdBefore,
-            limit,
-            cursor,
-            teamId,
-            slug,
-            options
-        ).data
+                clientConfig,
+                provider,
+                repository,
+                branchName,
+                snapshot,
+                status,
+                conclusion,
+                source,
+                authorGitHubId,
+                author,
+                createdAfter,
+                createdBefore,
+                limit,
+                cursor,
+                teamId,
+                slug,
+                options,
+            )
+            .data
     }
 
     /**
-     * [listVercelCiInvocations], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [listVercelCiInvocations], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun listVercelCiInvocationsWithRawResponse(
         clientConfig: ClientConfig,
@@ -336,7 +346,7 @@ internal object VercelCiListVercelCiInvocationsOperation {
         cursor: String? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<VercelCi.ListVercelCiInvocationsResponse> {
         if (status != null) {
             Validation.validateItems("status", status, Validation.LengthOpts(min = 1))
@@ -355,31 +365,33 @@ internal object VercelCiListVercelCiInvocationsOperation {
                 "GET",
                 "/v2/vercel-ci/invocations",
                 config = clientConfig,
-                query = mapOf(
-                    "provider" to SdkClient.queryValue(provider),
-                    "repository" to SdkClient.queryValue(repository),
-                    "branchName" to SdkClient.queryValue(branchName),
-                    "snapshot" to SdkClient.queryValue(snapshot),
-                    "status" to SdkClient.queryValue(status),
-                    "conclusion" to SdkClient.queryValue(conclusion),
-                    "source" to SdkClient.queryValue(source),
-                    "authorGitHubId" to SdkClient.queryValue(authorGitHubId),
-                    "author" to SdkClient.queryValue(author),
-                    "createdAfter" to SdkClient.queryValue(createdAfter),
-                    "createdBefore" to SdkClient.queryValue(createdBefore),
-                    "limit" to SdkClient.queryValue(limit),
-                    "cursor" to SdkClient.queryValue(cursor),
-                    "teamId" to SdkClient.queryValue(teamId),
-                    "slug" to SdkClient.queryValue(slug)
-                ),
+                query =
+                    mapOf(
+                        "provider" to SdkClient.queryValue(provider),
+                        "repository" to SdkClient.queryValue(repository),
+                        "branchName" to SdkClient.queryValue(branchName),
+                        "snapshot" to SdkClient.queryValue(snapshot),
+                        "status" to SdkClient.queryValue(status),
+                        "conclusion" to SdkClient.queryValue(conclusion),
+                        "source" to SdkClient.queryValue(source),
+                        "authorGitHubId" to SdkClient.queryValue(authorGitHubId),
+                        "author" to SdkClient.queryValue(author),
+                        "createdAfter" to SdkClient.queryValue(createdAfter),
+                        "createdBefore" to SdkClient.queryValue(createdBefore),
+                        "limit" to SdkClient.queryValue(limit),
+                        "cursor" to SdkClient.queryValue(cursor),
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
                 operationId = "listVercelCiInvocations",
                 options = options,
-                errors = mapOf(
-                    "401" to ListVercelCiInvocationsUnauthorizedError::class.java,
-                    "403" to ListVercelCiInvocationsPermissionDeniedError::class.java,
-                    "429" to ListVercelCiInvocationsRateLimitError::class.java,
-                    "500" to ListVercelCiInvocationsInternalServerError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ListVercelCiInvocationsUnauthorizedError::class.java,
+                        "403" to ListVercelCiInvocationsPermissionDeniedError::class.java,
+                        "429" to ListVercelCiInvocationsRateLimitError::class.java,
+                        "500" to ListVercelCiInvocationsInternalServerError::class.java,
+                    ),
             )
         )
     }
@@ -387,8 +399,9 @@ internal object VercelCiListVercelCiInvocationsOperation {
 
 internal object VercelCiListVercelCiBranchesOperation {
     /**
-     * Lists Vercel CI branch suggestions for a team. Use `query` to filter the suggestions and `limit` to control how
-     * many results are returned. The response contains branch names and their counts.
+     * Lists Vercel CI branch suggestions for a team. Use `query` to filter the suggestions and
+     * `limit` to control how many results are returned. The response contains branch names and
+     * their counts.
      *
      * List branches
      *
@@ -401,19 +414,30 @@ internal object VercelCiListVercelCiBranchesOperation {
         limit: Double? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): VercelCi.ListVercelCiBranchesResponse {
-        return listVercelCiBranchesWithRawResponse(clientConfig, query, limit, teamId, slug, options).data
+        return listVercelCiBranchesWithRawResponse(
+                clientConfig,
+                query,
+                limit,
+                teamId,
+                slug,
+                options,
+            )
+            .data
     }
 
-    /** [listVercelCiBranches], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [listVercelCiBranches], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun listVercelCiBranchesWithRawResponse(
         clientConfig: ClientConfig,
         query: String? = null,
         limit: Double? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<VercelCi.ListVercelCiBranchesResponse> {
         if (query != null) {
             Validation.validateLength("query", query, Validation.LengthOpts(max = 100))
@@ -428,20 +452,22 @@ internal object VercelCiListVercelCiBranchesOperation {
                 "GET",
                 "/v2/vercel-ci/branches",
                 config = clientConfig,
-                query = mapOf(
-                    "query" to SdkClient.queryValue(query),
-                    "limit" to SdkClient.queryValue(limit),
-                    "teamId" to SdkClient.queryValue(teamId),
-                    "slug" to SdkClient.queryValue(slug)
-                ),
+                query =
+                    mapOf(
+                        "query" to SdkClient.queryValue(query),
+                        "limit" to SdkClient.queryValue(limit),
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
                 operationId = "listVercelCiBranches",
                 options = options,
-                errors = mapOf(
-                    "401" to ListVercelCiBranchesUnauthorizedError::class.java,
-                    "403" to ListVercelCiBranchesPermissionDeniedError::class.java,
-                    "429" to ListVercelCiBranchesRateLimitError::class.java,
-                    "500" to ListVercelCiBranchesInternalServerError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ListVercelCiBranchesUnauthorizedError::class.java,
+                        "403" to ListVercelCiBranchesPermissionDeniedError::class.java,
+                        "429" to ListVercelCiBranchesRateLimitError::class.java,
+                        "500" to ListVercelCiBranchesInternalServerError::class.java,
+                    ),
             )
         )
     }
@@ -449,9 +475,10 @@ internal object VercelCiListVercelCiBranchesOperation {
 
 internal object VercelCiCreateVercelCiTaskAnalysisOperation {
     /**
-     * Starts an asynchronous Vercel CI task analysis for a repository. Supply the repository `owner` and `repo` in the
-     * request body, and use `teamId` or `slug` to perform the request on behalf of a team. A 202 response confirms
-     * acceptance and provides an `analysisId` to check the analysis status.
+     * Starts an asynchronous Vercel CI task analysis for a repository. Supply the repository
+     * `owner` and `repo` in the request body, and use `teamId` or `slug` to perform the request on
+     * behalf of a team. A 202 response confirms acceptance and provides an `analysisId` to check
+     * the analysis status.
      *
      * Create task analysis
      *
@@ -464,13 +491,22 @@ internal object VercelCiCreateVercelCiTaskAnalysisOperation {
         repo: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): VercelCi.CreateVercelCiTaskAnalysisResponse {
-        return createVercelCiTaskAnalysisWithRawResponse(clientConfig, owner, repo, teamId, slug, options).data
+        return createVercelCiTaskAnalysisWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                teamId,
+                slug,
+                options,
+            )
+            .data
     }
 
     /**
-     * [createVercelCiTaskAnalysis], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [createVercelCiTaskAnalysis], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun createVercelCiTaskAnalysisWithRawResponse(
         clientConfig: ClientConfig,
@@ -478,7 +514,7 @@ internal object VercelCiCreateVercelCiTaskAnalysisOperation {
         repo: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<VercelCi.CreateVercelCiTaskAnalysisResponse> {
         Validation.validateLength("owner", owner, Validation.LengthOpts(max = 100))
 
@@ -489,16 +525,21 @@ internal object VercelCiCreateVercelCiTaskAnalysisOperation {
                 "POST",
                 "/v1/vercel-ci/task-analyses",
                 config = clientConfig,
-                query = mapOf("teamId" to SdkClient.queryValue(teamId), "slug" to SdkClient.queryValue(slug)),
+                query =
+                    mapOf(
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
                 body = SdkClient.bodyMap("owner" to owner, "repo" to repo),
                 operationId = "createVercelCiTaskAnalysis",
                 options = options,
-                errors = mapOf(
-                    "401" to CreateVercelCiTaskAnalysisUnauthorizedError::class.java,
-                    "403" to CreateVercelCiTaskAnalysisPermissionDeniedError::class.java,
-                    "429" to CreateVercelCiTaskAnalysisRateLimitError::class.java,
-                    "500" to CreateVercelCiTaskAnalysisInternalServerError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to CreateVercelCiTaskAnalysisUnauthorizedError::class.java,
+                        "403" to CreateVercelCiTaskAnalysisPermissionDeniedError::class.java,
+                        "429" to CreateVercelCiTaskAnalysisRateLimitError::class.java,
+                        "500" to CreateVercelCiTaskAnalysisInternalServerError::class.java,
+                    ),
             )
         )
     }
@@ -506,9 +547,9 @@ internal object VercelCiCreateVercelCiTaskAnalysisOperation {
 
 internal object VercelCiGetVercelCiTaskAnalysisOperation {
     /**
-     * Retrieves the current status of a Vercel CI task analysis. Use `analysisId` to identify the analysis and
-     * optionally pass `teamId` or `slug` to make the request on behalf of a team. The response includes a failure
-     * reason when one is available.
+     * Retrieves the current status of a Vercel CI task analysis. Use `analysisId` to identify the
+     * analysis and optionally pass `teamId` or `slug` to make the request on behalf of a team. The
+     * response includes a failure reason when one is available.
      *
      * Get task analysis
      *
@@ -520,20 +561,28 @@ internal object VercelCiGetVercelCiTaskAnalysisOperation {
         analysisId: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): VercelCi.GetVercelCiTaskAnalysisResponse {
-        return getVercelCiTaskAnalysisWithRawResponse(clientConfig, analysisId, teamId, slug, options).data
+        return getVercelCiTaskAnalysisWithRawResponse(
+                clientConfig,
+                analysisId,
+                teamId,
+                slug,
+                options,
+            )
+            .data
     }
 
     /**
-     * [getVercelCiTaskAnalysis], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [getVercelCiTaskAnalysis], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun getVercelCiTaskAnalysisWithRawResponse(
         clientConfig: ClientConfig,
         analysisId: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<VercelCi.GetVercelCiTaskAnalysisResponse> {
         return SdkClient.request<VercelCi.GetVercelCiTaskAnalysisResponse>(
             SdkClient.RequestSpec(
@@ -541,15 +590,20 @@ internal object VercelCiGetVercelCiTaskAnalysisOperation {
                 "/v1/vercel-ci/task-analyses" +
                     "/${SdkClient.encodePathSegment(analysisId, name = "analysisId")}",
                 config = clientConfig,
-                query = mapOf("teamId" to SdkClient.queryValue(teamId), "slug" to SdkClient.queryValue(slug)),
+                query =
+                    mapOf(
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
                 operationId = "getVercelCiTaskAnalysis",
                 options = options,
-                errors = mapOf(
-                    "401" to GetVercelCiTaskAnalysisUnauthorizedError::class.java,
-                    "403" to GetVercelCiTaskAnalysisPermissionDeniedError::class.java,
-                    "429" to GetVercelCiTaskAnalysisRateLimitError::class.java,
-                    "500" to GetVercelCiTaskAnalysisInternalServerError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to GetVercelCiTaskAnalysisUnauthorizedError::class.java,
+                        "403" to GetVercelCiTaskAnalysisPermissionDeniedError::class.java,
+                        "429" to GetVercelCiTaskAnalysisRateLimitError::class.java,
+                        "500" to GetVercelCiTaskAnalysisInternalServerError::class.java,
+                    ),
             )
         )
     }
@@ -557,9 +611,10 @@ internal object VercelCiGetVercelCiTaskAnalysisOperation {
 
 internal object VercelCiCreateVercelCiTaskConfigurationPullRequestOperation {
     /**
-     * Creates a GitHub pull request that adds Vercel CI tags for tasks discovered in a completed analysis. Identify the
-     * analysis with `analysisId` and provide the tasks and configuration paths in the request body. The response
-     * includes the pull request URL and the names of changed tasks.
+     * Creates a GitHub pull request that adds Vercel CI tags for tasks discovered in a completed
+     * analysis. Identify the analysis with `analysisId` and provide the tasks and configuration
+     * paths in the request body. The response includes the pull request URL and the names of
+     * changed tasks.
      *
      * Create task configuration pull request
      *
@@ -572,21 +627,22 @@ internal object VercelCiCreateVercelCiTaskConfigurationPullRequestOperation {
         tasks: List<VercelCi.CreateVercelCiTaskConfigurationPullRequestTasksItem>,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): VercelCi.CreateVercelCiTaskConfigurationPullRequestResponse {
         return createVercelCiTaskConfigurationPullRequestWithRawResponse(
-            clientConfig,
-            analysisId,
-            tasks,
-            teamId,
-            slug,
-            options
-        ).data
+                clientConfig,
+                analysisId,
+                tasks,
+                teamId,
+                slug,
+                options,
+            )
+            .data
     }
 
     /**
-     * [createVercelCiTaskConfigurationPullRequest], returning the [SdkResponse] envelope: status code, headers, request
-     * ID and latency.
+     * [createVercelCiTaskConfigurationPullRequest], returning the [SdkResponse] envelope: status
+     * code, headers, request ID and latency.
      */
     suspend fun createVercelCiTaskConfigurationPullRequestWithRawResponse(
         clientConfig: ClientConfig,
@@ -594,7 +650,7 @@ internal object VercelCiCreateVercelCiTaskConfigurationPullRequestOperation {
         tasks: List<VercelCi.CreateVercelCiTaskConfigurationPullRequestTasksItem>,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<VercelCi.CreateVercelCiTaskConfigurationPullRequestResponse> {
         Validation.validateItems("tasks", tasks, Validation.LengthOpts(min = 1, max = 100))
 
@@ -604,16 +660,27 @@ internal object VercelCiCreateVercelCiTaskConfigurationPullRequestOperation {
                 "/v1/vercel-ci/task-analyses" +
                     "/${SdkClient.encodePathSegment(analysisId, name = "analysisId")}/pull-request",
                 config = clientConfig,
-                query = mapOf("teamId" to SdkClient.queryValue(teamId), "slug" to SdkClient.queryValue(slug)),
+                query =
+                    mapOf(
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
                 body = SdkClient.bodyMap("tasks" to tasks),
                 operationId = "createVercelCiTaskConfigurationPullRequest",
                 options = options,
-                errors = mapOf(
-                    "401" to CreateVercelCiTaskConfigurationPullRequestUnauthorizedError::class.java,
-                    "403" to CreateVercelCiTaskConfigurationPullRequestPermissionDeniedError::class.java,
-                    "429" to CreateVercelCiTaskConfigurationPullRequestRateLimitError::class.java,
-                    "500" to CreateVercelCiTaskConfigurationPullRequestInternalServerError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to
+                            CreateVercelCiTaskConfigurationPullRequestUnauthorizedError::class.java,
+                        "403" to
+                            CreateVercelCiTaskConfigurationPullRequestPermissionDeniedError::class
+                                .java,
+                        "429" to
+                            CreateVercelCiTaskConfigurationPullRequestRateLimitError::class.java,
+                        "500" to
+                            CreateVercelCiTaskConfigurationPullRequestInternalServerError::class
+                                .java,
+                    ),
             )
         )
     }
@@ -621,9 +688,9 @@ internal object VercelCiCreateVercelCiTaskConfigurationPullRequestOperation {
 
 internal object VercelCiListVercelCiTaskAnalysisTasksOperation {
     /**
-     * Lists tasks discovered by a completed Vercel CI task analysis. Identify the analysis with `analysisId`, and use
-     * `cursor` and `limit` to retrieve task results in pages. Each task includes its configuration path and
-     * recommendation reasons.
+     * Lists tasks discovered by a completed Vercel CI task analysis. Identify the analysis with
+     * `analysisId`, and use `cursor` and `limit` to retrieve task results in pages. Each task
+     * includes its configuration path and recommendation reasons.
      *
      * List task analysis tasks
      *
@@ -637,22 +704,23 @@ internal object VercelCiListVercelCiTaskAnalysisTasksOperation {
         limit: String? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): VercelCi.ListVercelCiTaskAnalysisTasksResponse {
         return listVercelCiTaskAnalysisTasksWithRawResponse(
-            clientConfig,
-            analysisId,
-            cursor,
-            limit,
-            teamId,
-            slug,
-            options
-        ).data
+                clientConfig,
+                analysisId,
+                cursor,
+                limit,
+                teamId,
+                slug,
+                options,
+            )
+            .data
     }
 
     /**
-     * [listVercelCiTaskAnalysisTasks], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [listVercelCiTaskAnalysisTasks], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun listVercelCiTaskAnalysisTasksWithRawResponse(
         clientConfig: ClientConfig,
@@ -661,7 +729,7 @@ internal object VercelCiListVercelCiTaskAnalysisTasksOperation {
         limit: String? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<VercelCi.ListVercelCiTaskAnalysisTasksResponse> {
         return SdkClient.request<VercelCi.ListVercelCiTaskAnalysisTasksResponse>(
             SdkClient.RequestSpec(
@@ -669,20 +737,22 @@ internal object VercelCiListVercelCiTaskAnalysisTasksOperation {
                 "/v1/vercel-ci/task-analyses" +
                     "/${SdkClient.encodePathSegment(analysisId, name = "analysisId")}/tasks",
                 config = clientConfig,
-                query = mapOf(
-                    "cursor" to SdkClient.queryValue(cursor),
-                    "limit" to SdkClient.queryValue(limit),
-                    "teamId" to SdkClient.queryValue(teamId),
-                    "slug" to SdkClient.queryValue(slug)
-                ),
+                query =
+                    mapOf(
+                        "cursor" to SdkClient.queryValue(cursor),
+                        "limit" to SdkClient.queryValue(limit),
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
                 operationId = "listVercelCiTaskAnalysisTasks",
                 options = options,
-                errors = mapOf(
-                    "401" to ListVercelCiTaskAnalysisTasksUnauthorizedError::class.java,
-                    "403" to ListVercelCiTaskAnalysisTasksPermissionDeniedError::class.java,
-                    "429" to ListVercelCiTaskAnalysisTasksRateLimitError::class.java,
-                    "500" to ListVercelCiTaskAnalysisTasksInternalServerError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ListVercelCiTaskAnalysisTasksUnauthorizedError::class.java,
+                        "403" to ListVercelCiTaskAnalysisTasksPermissionDeniedError::class.java,
+                        "429" to ListVercelCiTaskAnalysisTasksRateLimitError::class.java,
+                        "500" to ListVercelCiTaskAnalysisTasksInternalServerError::class.java,
+                    ),
             )
         )
     }
@@ -690,9 +760,9 @@ internal object VercelCiListVercelCiTaskAnalysisTasksOperation {
 
 internal object VercelCiListVercelCiInvocationAttemptsOperation {
     /**
-     * Lists all attempts for a Vercel CI invocation. Use `invocationId` to identify the invocation and optionally pass
-     * `teamId` or `slug` to make the request on behalf of a team. The response includes attempt records and repository
-     * details.
+     * Lists all attempts for a Vercel CI invocation. Use `invocationId` to identify the invocation
+     * and optionally pass `teamId` or `slug` to make the request on behalf of a team. The response
+     * includes attempt records and repository details.
      *
      * List Invocation Attempts
      *
@@ -704,21 +774,28 @@ internal object VercelCiListVercelCiInvocationAttemptsOperation {
         invocationId: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): VercelCi.ListVercelCiInvocationAttemptsResponse {
-        return listVercelCiInvocationAttemptsWithRawResponse(clientConfig, invocationId, teamId, slug, options).data
+        return listVercelCiInvocationAttemptsWithRawResponse(
+                clientConfig,
+                invocationId,
+                teamId,
+                slug,
+                options,
+            )
+            .data
     }
 
     /**
-     * [listVercelCiInvocationAttempts], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [listVercelCiInvocationAttempts], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun listVercelCiInvocationAttemptsWithRawResponse(
         clientConfig: ClientConfig,
         invocationId: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<VercelCi.ListVercelCiInvocationAttemptsResponse> {
         return SdkClient.request<VercelCi.ListVercelCiInvocationAttemptsResponse>(
             SdkClient.RequestSpec(
@@ -726,15 +803,20 @@ internal object VercelCiListVercelCiInvocationAttemptsOperation {
                 "/v1/vercel-ci/invocations" +
                     "/${SdkClient.encodePathSegment(invocationId, name = "invocationId")}/attempts",
                 config = clientConfig,
-                query = mapOf("teamId" to SdkClient.queryValue(teamId), "slug" to SdkClient.queryValue(slug)),
+                query =
+                    mapOf(
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
                 operationId = "listVercelCiInvocationAttempts",
                 options = options,
-                errors = mapOf(
-                    "401" to ListVercelCiInvocationAttemptsUnauthorizedError::class.java,
-                    "403" to ListVercelCiInvocationAttemptsPermissionDeniedError::class.java,
-                    "429" to ListVercelCiInvocationAttemptsRateLimitError::class.java,
-                    "500" to ListVercelCiInvocationAttemptsInternalServerError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ListVercelCiInvocationAttemptsUnauthorizedError::class.java,
+                        "403" to ListVercelCiInvocationAttemptsPermissionDeniedError::class.java,
+                        "429" to ListVercelCiInvocationAttemptsRateLimitError::class.java,
+                        "500" to ListVercelCiInvocationAttemptsInternalServerError::class.java,
+                    ),
             )
         )
     }
@@ -742,19 +824,20 @@ internal object VercelCiListVercelCiInvocationAttemptsOperation {
 
 internal object VercelCiGetVercelCiInvocationTreeOperation {
     /**
-     * Retrieves an invocation attempt with its job definitions, latest job runs, and task definitions and active task
-     * runs. Use `attempt` to select an attempt, or omit it to use the latest; set `follow` to `1` to receive
-     * newline-delimited JSON updates until the attempt finishes or the stream times out.
+     * Retrieves an invocation attempt with its job definitions, latest job runs, and task
+     * definitions and active task runs. Use `attempt` to select an attempt, or omit it to use the
+     * latest; set `follow` to `1` to receive newline-delimited JSON updates until the attempt
+     * finishes or the stream times out.
      *
-     * Returns an invocation attempt together with every job definition, its latest job run, and the task definitions
-     * and active task runs of that job run. Defaults to the latest attempt when `attempt` is omitted. With `follow=1`
-     * the response is a newline-delimited JSON stream: a `{"type":"tree", ...}` event with the full tree is sent
-     * immediately and again whenever it changes, and a final `{"type":"end","reason":...}` event is sent when the
-     * attempt finishes (`completed`) or the…
+     * Returns an invocation attempt together with every job definition, its latest job run, and the
+     * task definitions and active task runs of that job run. Defaults to the latest attempt when
+     * `attempt` is omitted. With `follow=1` the response is a newline-delimited JSON stream: a
+     * `{"type":"tree", ...}` event with the full tree is sent immediately and again whenever it
+     * changes, and a final `{"type":"end","reason":...}` event is sent when the attempt finishes
+     * (`completed`) or the…
      *
      * @param attempt Invocation attempt to return. Defaults to the latest attempt.
-     * @param follow When 1, stream the tree as newline-delimited JSON until the
-     *   attempt finishes.
+     * @param follow When 1, stream the tree as newline-delimited JSON until the attempt finishes.
      * @param teamId The Team identifier to perform the request on behalf of.
      * @param slug The Team slug to perform the request on behalf of.
      */
@@ -765,21 +848,23 @@ internal object VercelCiGetVercelCiInvocationTreeOperation {
         follow: GetVercelCiInvocationTreeFollowEnum? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): VercelCi.GetVercelCiInvocationTreeResponse {
         return getVercelCiInvocationTreeWithRawResponse(
-            clientConfig,
-            invocationId,
-            attempt,
-            follow,
-            teamId,
-            slug,
-            options
-        ).data
+                clientConfig,
+                invocationId,
+                attempt,
+                follow,
+                teamId,
+                slug,
+                options,
+            )
+            .data
     }
 
     /**
-     * [getVercelCiInvocationTree], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [getVercelCiInvocationTree], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun getVercelCiInvocationTreeWithRawResponse(
         clientConfig: ClientConfig,
@@ -788,7 +873,7 @@ internal object VercelCiGetVercelCiInvocationTreeOperation {
         follow: GetVercelCiInvocationTreeFollowEnum? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<VercelCi.GetVercelCiInvocationTreeResponse> {
         if (attempt != null) {
             Validation.validatePattern("attempt", attempt, "^[1-9][0-9]*$")
@@ -800,20 +885,22 @@ internal object VercelCiGetVercelCiInvocationTreeOperation {
                 "/v1/vercel-ci/invocations" +
                     "/${SdkClient.encodePathSegment(invocationId, name = "invocationId")}/tree",
                 config = clientConfig,
-                query = mapOf(
-                    "attempt" to SdkClient.queryValue(attempt),
-                    "follow" to SdkClient.queryValue(follow),
-                    "teamId" to SdkClient.queryValue(teamId),
-                    "slug" to SdkClient.queryValue(slug)
-                ),
+                query =
+                    mapOf(
+                        "attempt" to SdkClient.queryValue(attempt),
+                        "follow" to SdkClient.queryValue(follow),
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
                 operationId = "getVercelCiInvocationTree",
                 options = options,
-                errors = mapOf(
-                    "401" to GetVercelCiInvocationTreeUnauthorizedError::class.java,
-                    "403" to GetVercelCiInvocationTreePermissionDeniedError::class.java,
-                    "429" to GetVercelCiInvocationTreeRateLimitError::class.java,
-                    "500" to GetVercelCiInvocationTreeInternalServerError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to GetVercelCiInvocationTreeUnauthorizedError::class.java,
+                        "403" to GetVercelCiInvocationTreePermissionDeniedError::class.java,
+                        "429" to GetVercelCiInvocationTreeRateLimitError::class.java,
+                        "500" to GetVercelCiInvocationTreeInternalServerError::class.java,
+                    ),
             )
         )
     }
@@ -821,8 +908,9 @@ internal object VercelCiGetVercelCiInvocationTreeOperation {
 
 internal object VercelCiGetVercelCiInvocationOperation {
     /**
-     * Retrieves a specific invocation attempt and its repository details. Use `invocationId` and `attempt` to identify
-     * the attempt you want to inspect. The response includes the invocation record and associated repositories.
+     * Retrieves a specific invocation attempt and its repository details. Use `invocationId` and
+     * `attempt` to identify the attempt you want to inspect. The response includes the invocation
+     * record and associated repositories.
      *
      * Get Invocation
      *
@@ -835,19 +923,30 @@ internal object VercelCiGetVercelCiInvocationOperation {
         attempt: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): VercelCi.GetVercelCiInvocationResponse {
-        return getVercelCiInvocationWithRawResponse(clientConfig, invocationId, attempt, teamId, slug, options).data
+        return getVercelCiInvocationWithRawResponse(
+                clientConfig,
+                invocationId,
+                attempt,
+                teamId,
+                slug,
+                options,
+            )
+            .data
     }
 
-    /** [getVercelCiInvocation], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [getVercelCiInvocation], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun getVercelCiInvocationWithRawResponse(
         clientConfig: ClientConfig,
         invocationId: String,
         attempt: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<VercelCi.GetVercelCiInvocationResponse> {
         return SdkClient.request<VercelCi.GetVercelCiInvocationResponse>(
             SdkClient.RequestSpec(
@@ -856,15 +955,20 @@ internal object VercelCiGetVercelCiInvocationOperation {
                     "/${SdkClient.encodePathSegment(invocationId, name = "invocationId")}/attempts" +
                     "/${SdkClient.encodePathSegment(attempt, name = "attempt")}",
                 config = clientConfig,
-                query = mapOf("teamId" to SdkClient.queryValue(teamId), "slug" to SdkClient.queryValue(slug)),
+                query =
+                    mapOf(
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
                 operationId = "getVercelCiInvocation",
                 options = options,
-                errors = mapOf(
-                    "401" to GetVercelCiInvocationUnauthorizedError::class.java,
-                    "403" to GetVercelCiInvocationPermissionDeniedError::class.java,
-                    "429" to GetVercelCiInvocationRateLimitError::class.java,
-                    "500" to GetVercelCiInvocationInternalServerError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to GetVercelCiInvocationUnauthorizedError::class.java,
+                        "403" to GetVercelCiInvocationPermissionDeniedError::class.java,
+                        "429" to GetVercelCiInvocationRateLimitError::class.java,
+                        "500" to GetVercelCiInvocationInternalServerError::class.java,
+                    ),
             )
         )
     }
@@ -872,8 +976,9 @@ internal object VercelCiGetVercelCiInvocationOperation {
 
 internal object VercelCiRetryVercelCiInvocationOperation {
     /**
-     * Triggers a retry of a terminal Vercel CI invocation attempt. Use `invocationId` and `attempt` to identify the
-     * attempt to retry. The response confirms that the retry was scheduled and provides the new attempt number.
+     * Triggers a retry of a terminal Vercel CI invocation attempt. Use `invocationId` and `attempt`
+     * to identify the attempt to retry. The response confirms that the retry was scheduled and
+     * provides the new attempt number.
      *
      * Retry Invocation
      *
@@ -886,13 +991,22 @@ internal object VercelCiRetryVercelCiInvocationOperation {
         attempt: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): VercelCi.RetryVercelCiInvocationResponse {
-        return retryVercelCiInvocationWithRawResponse(clientConfig, invocationId, attempt, teamId, slug, options).data
+        return retryVercelCiInvocationWithRawResponse(
+                clientConfig,
+                invocationId,
+                attempt,
+                teamId,
+                slug,
+                options,
+            )
+            .data
     }
 
     /**
-     * [retryVercelCiInvocation], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [retryVercelCiInvocation], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun retryVercelCiInvocationWithRawResponse(
         clientConfig: ClientConfig,
@@ -900,7 +1014,7 @@ internal object VercelCiRetryVercelCiInvocationOperation {
         attempt: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<VercelCi.RetryVercelCiInvocationResponse> {
         return SdkClient.request<VercelCi.RetryVercelCiInvocationResponse>(
             SdkClient.RequestSpec(
@@ -909,15 +1023,20 @@ internal object VercelCiRetryVercelCiInvocationOperation {
                     "/${SdkClient.encodePathSegment(invocationId, name = "invocationId")}/attempts" +
                     "/${SdkClient.encodePathSegment(attempt, name = "attempt")}/retry",
                 config = clientConfig,
-                query = mapOf("teamId" to SdkClient.queryValue(teamId), "slug" to SdkClient.queryValue(slug)),
+                query =
+                    mapOf(
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
                 operationId = "retryVercelCiInvocation",
                 options = options,
-                errors = mapOf(
-                    "401" to RetryVercelCiInvocationUnauthorizedError::class.java,
-                    "403" to RetryVercelCiInvocationPermissionDeniedError::class.java,
-                    "429" to RetryVercelCiInvocationRateLimitError::class.java,
-                    "500" to RetryVercelCiInvocationInternalServerError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to RetryVercelCiInvocationUnauthorizedError::class.java,
+                        "403" to RetryVercelCiInvocationPermissionDeniedError::class.java,
+                        "429" to RetryVercelCiInvocationRateLimitError::class.java,
+                        "500" to RetryVercelCiInvocationInternalServerError::class.java,
+                    ),
             )
         )
     }
@@ -925,9 +1044,9 @@ internal object VercelCiRetryVercelCiInvocationOperation {
 
 internal object VercelCiListVercelCiJobDefinitionsOperation {
     /**
-     * Lists the job definitions associated with an invocation attempt. Use `invocationId` and `attempt` to select the
-     * attempt whose jobs you want to inspect. Each result includes the job definition's identifier, kind, name,
-     * command, and creation time.
+     * Lists the job definitions associated with an invocation attempt. Use `invocationId` and
+     * `attempt` to select the attempt whose jobs you want to inspect. Each result includes the job
+     * definition's identifier, kind, name, command, and creation time.
      *
      * List Job Definitions
      *
@@ -940,20 +1059,22 @@ internal object VercelCiListVercelCiJobDefinitionsOperation {
         attempt: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): VercelCi.ListVercelCiJobDefinitionsResponse {
         return listVercelCiJobDefinitionsWithRawResponse(
-            clientConfig,
-            invocationId,
-            attempt,
-            teamId,
-            slug,
-            options
-        ).data
+                clientConfig,
+                invocationId,
+                attempt,
+                teamId,
+                slug,
+                options,
+            )
+            .data
     }
 
     /**
-     * [listVercelCiJobDefinitions], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [listVercelCiJobDefinitions], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun listVercelCiJobDefinitionsWithRawResponse(
         clientConfig: ClientConfig,
@@ -961,7 +1082,7 @@ internal object VercelCiListVercelCiJobDefinitionsOperation {
         attempt: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<VercelCi.ListVercelCiJobDefinitionsResponse> {
         return SdkClient.request<VercelCi.ListVercelCiJobDefinitionsResponse>(
             SdkClient.RequestSpec(
@@ -970,15 +1091,20 @@ internal object VercelCiListVercelCiJobDefinitionsOperation {
                     "/${SdkClient.encodePathSegment(invocationId, name = "invocationId")}/attempts" +
                     "/${SdkClient.encodePathSegment(attempt, name = "attempt")}/job-definitions",
                 config = clientConfig,
-                query = mapOf("teamId" to SdkClient.queryValue(teamId), "slug" to SdkClient.queryValue(slug)),
+                query =
+                    mapOf(
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
                 operationId = "listVercelCiJobDefinitions",
                 options = options,
-                errors = mapOf(
-                    "401" to ListVercelCiJobDefinitionsUnauthorizedError::class.java,
-                    "403" to ListVercelCiJobDefinitionsPermissionDeniedError::class.java,
-                    "429" to ListVercelCiJobDefinitionsRateLimitError::class.java,
-                    "500" to ListVercelCiJobDefinitionsInternalServerError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ListVercelCiJobDefinitionsUnauthorizedError::class.java,
+                        "403" to ListVercelCiJobDefinitionsPermissionDeniedError::class.java,
+                        "429" to ListVercelCiJobDefinitionsRateLimitError::class.java,
+                        "500" to ListVercelCiJobDefinitionsInternalServerError::class.java,
+                    ),
             )
         )
     }
@@ -986,9 +1112,9 @@ internal object VercelCiListVercelCiJobDefinitionsOperation {
 
 internal object VercelCiGetVercelCiJobDefinitionOperation {
     /**
-     * Retrieves a specific job definition for an invocation attempt. Use `invocationId`, `attempt`, and
-     * `jobDefinitionId` to identify the definition. The response contains the job definition's kind, name, command, and
-     * creation time.
+     * Retrieves a specific job definition for an invocation attempt. Use `invocationId`, `attempt`,
+     * and `jobDefinitionId` to identify the definition. The response contains the job definition's
+     * kind, name, command, and creation time.
      *
      * Get Job Definition
      *
@@ -1002,21 +1128,23 @@ internal object VercelCiGetVercelCiJobDefinitionOperation {
         jobDefinitionId: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): VercelCi.GetVercelCiJobDefinitionResponse {
         return getVercelCiJobDefinitionWithRawResponse(
-            clientConfig,
-            invocationId,
-            attempt,
-            jobDefinitionId,
-            teamId,
-            slug,
-            options
-        ).data
+                clientConfig,
+                invocationId,
+                attempt,
+                jobDefinitionId,
+                teamId,
+                slug,
+                options,
+            )
+            .data
     }
 
     /**
-     * [getVercelCiJobDefinition], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [getVercelCiJobDefinition], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun getVercelCiJobDefinitionWithRawResponse(
         clientConfig: ClientConfig,
@@ -1025,7 +1153,7 @@ internal object VercelCiGetVercelCiJobDefinitionOperation {
         jobDefinitionId: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<VercelCi.GetVercelCiJobDefinitionResponse> {
         return SdkClient.request<VercelCi.GetVercelCiJobDefinitionResponse>(
             SdkClient.RequestSpec(
@@ -1035,15 +1163,20 @@ internal object VercelCiGetVercelCiJobDefinitionOperation {
                     "/${SdkClient.encodePathSegment(attempt, name = "attempt")}/job-definitions" +
                     "/${SdkClient.encodePathSegment(jobDefinitionId, name = "jobDefinitionId")}",
                 config = clientConfig,
-                query = mapOf("teamId" to SdkClient.queryValue(teamId), "slug" to SdkClient.queryValue(slug)),
+                query =
+                    mapOf(
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
                 operationId = "getVercelCiJobDefinition",
                 options = options,
-                errors = mapOf(
-                    "401" to GetVercelCiJobDefinitionUnauthorizedError::class.java,
-                    "403" to GetVercelCiJobDefinitionPermissionDeniedError::class.java,
-                    "429" to GetVercelCiJobDefinitionRateLimitError::class.java,
-                    "500" to GetVercelCiJobDefinitionInternalServerError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to GetVercelCiJobDefinitionUnauthorizedError::class.java,
+                        "403" to GetVercelCiJobDefinitionPermissionDeniedError::class.java,
+                        "429" to GetVercelCiJobDefinitionRateLimitError::class.java,
+                        "500" to GetVercelCiJobDefinitionInternalServerError::class.java,
+                    ),
             )
         )
     }
@@ -1051,9 +1184,10 @@ internal object VercelCiGetVercelCiJobDefinitionOperation {
 
 internal object VercelCiListVercelCiJobRunsOperation {
     /**
-     * Lists the runs for a job definition in a specific invocation attempt. Use `invocationId`, `attempt`, and
-     * `jobDefinitionId` to select the job whose run history you want to inspect. Each result includes the run attempt
-     * number and creation time, with start and completion details when available.
+     * Lists the runs for a job definition in a specific invocation attempt. Use `invocationId`,
+     * `attempt`, and `jobDefinitionId` to select the job whose run history you want to inspect.
+     * Each result includes the run attempt number and creation time, with start and completion
+     * details when available.
      *
      * List Job Runs
      *
@@ -1067,20 +1201,24 @@ internal object VercelCiListVercelCiJobRunsOperation {
         jobDefinitionId: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): VercelCi.ListVercelCiJobRunsResponse {
         return listVercelCiJobRunsWithRawResponse(
-            clientConfig,
-            invocationId,
-            attempt,
-            jobDefinitionId,
-            teamId,
-            slug,
-            options
-        ).data
+                clientConfig,
+                invocationId,
+                attempt,
+                jobDefinitionId,
+                teamId,
+                slug,
+                options,
+            )
+            .data
     }
 
-    /** [listVercelCiJobRuns], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [listVercelCiJobRuns], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun listVercelCiJobRunsWithRawResponse(
         clientConfig: ClientConfig,
         invocationId: String,
@@ -1088,7 +1226,7 @@ internal object VercelCiListVercelCiJobRunsOperation {
         jobDefinitionId: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<VercelCi.ListVercelCiJobRunsResponse> {
         return SdkClient.request<VercelCi.ListVercelCiJobRunsResponse>(
             SdkClient.RequestSpec(
@@ -1098,15 +1236,20 @@ internal object VercelCiListVercelCiJobRunsOperation {
                     "/${SdkClient.encodePathSegment(attempt, name = "attempt")}/job-definitions" +
                     "/${SdkClient.encodePathSegment(jobDefinitionId, name = "jobDefinitionId")}/runs",
                 config = clientConfig,
-                query = mapOf("teamId" to SdkClient.queryValue(teamId), "slug" to SdkClient.queryValue(slug)),
+                query =
+                    mapOf(
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
                 operationId = "listVercelCiJobRuns",
                 options = options,
-                errors = mapOf(
-                    "401" to ListVercelCiJobRunsUnauthorizedError::class.java,
-                    "403" to ListVercelCiJobRunsPermissionDeniedError::class.java,
-                    "429" to ListVercelCiJobRunsRateLimitError::class.java,
-                    "500" to ListVercelCiJobRunsInternalServerError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ListVercelCiJobRunsUnauthorizedError::class.java,
+                        "403" to ListVercelCiJobRunsPermissionDeniedError::class.java,
+                        "429" to ListVercelCiJobRunsRateLimitError::class.java,
+                        "500" to ListVercelCiJobRunsInternalServerError::class.java,
+                    ),
             )
         )
     }
@@ -1114,9 +1257,9 @@ internal object VercelCiListVercelCiJobRunsOperation {
 
 internal object VercelCiGetVercelCiJobRunOperation {
     /**
-     * Retrieves a specific run attempt for a job definition. Use `invocationId`, `attempt`, `jobDefinitionId`, and
-     * `runAttempt` to identify the run. The response contains the run's creation time and any available start and
-     * completion details.
+     * Retrieves a specific run attempt for a job definition. Use `invocationId`, `attempt`,
+     * `jobDefinitionId`, and `runAttempt` to identify the run. The response contains the run's
+     * creation time and any available start and completion details.
      *
      * Get Job Run
      *
@@ -1131,21 +1274,25 @@ internal object VercelCiGetVercelCiJobRunOperation {
         runAttempt: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): VercelCi.GetVercelCiJobRunResponse {
         return getVercelCiJobRunWithRawResponse(
-            clientConfig,
-            invocationId,
-            attempt,
-            jobDefinitionId,
-            runAttempt,
-            teamId,
-            slug,
-            options
-        ).data
+                clientConfig,
+                invocationId,
+                attempt,
+                jobDefinitionId,
+                runAttempt,
+                teamId,
+                slug,
+                options,
+            )
+            .data
     }
 
-    /** [getVercelCiJobRun], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [getVercelCiJobRun], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun getVercelCiJobRunWithRawResponse(
         clientConfig: ClientConfig,
         invocationId: String,
@@ -1154,7 +1301,7 @@ internal object VercelCiGetVercelCiJobRunOperation {
         runAttempt: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<VercelCi.GetVercelCiJobRunResponse> {
         return SdkClient.request<VercelCi.GetVercelCiJobRunResponse>(
             SdkClient.RequestSpec(
@@ -1165,15 +1312,20 @@ internal object VercelCiGetVercelCiJobRunOperation {
                     "/${SdkClient.encodePathSegment(jobDefinitionId, name = "jobDefinitionId")}/runs" +
                     "/${SdkClient.encodePathSegment(runAttempt, name = "runAttempt")}",
                 config = clientConfig,
-                query = mapOf("teamId" to SdkClient.queryValue(teamId), "slug" to SdkClient.queryValue(slug)),
+                query =
+                    mapOf(
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
                 operationId = "getVercelCiJobRun",
                 options = options,
-                errors = mapOf(
-                    "401" to GetVercelCiJobRunUnauthorizedError::class.java,
-                    "403" to GetVercelCiJobRunPermissionDeniedError::class.java,
-                    "429" to GetVercelCiJobRunRateLimitError::class.java,
-                    "500" to GetVercelCiJobRunInternalServerError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to GetVercelCiJobRunUnauthorizedError::class.java,
+                        "403" to GetVercelCiJobRunPermissionDeniedError::class.java,
+                        "429" to GetVercelCiJobRunRateLimitError::class.java,
+                        "500" to GetVercelCiJobRunInternalServerError::class.java,
+                    ),
             )
         )
     }
@@ -1181,9 +1333,9 @@ internal object VercelCiGetVercelCiJobRunOperation {
 
 internal object VercelCiListVercelCiTaskDefinitionsOperation {
     /**
-     * Lists the task definitions associated with a job run. Use `invocationId`, `attempt`, `jobDefinitionId`, and
-     * `runAttempt` to select the run. Each result includes its task definition identifier, name, operation,
-     * dependencies, and creation time.
+     * Lists the task definitions associated with a job run. Use `invocationId`, `attempt`,
+     * `jobDefinitionId`, and `runAttempt` to select the run. Each result includes its task
+     * definition identifier, name, operation, dependencies, and creation time.
      *
      * List Task Definitions
      *
@@ -1198,23 +1350,24 @@ internal object VercelCiListVercelCiTaskDefinitionsOperation {
         runAttempt: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): VercelCi.ListVercelCiTaskDefinitionsResponse {
         return listVercelCiTaskDefinitionsWithRawResponse(
-            clientConfig,
-            invocationId,
-            attempt,
-            jobDefinitionId,
-            runAttempt,
-            teamId,
-            slug,
-            options
-        ).data
+                clientConfig,
+                invocationId,
+                attempt,
+                jobDefinitionId,
+                runAttempt,
+                teamId,
+                slug,
+                options,
+            )
+            .data
     }
 
     /**
-     * [listVercelCiTaskDefinitions], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [listVercelCiTaskDefinitions], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun listVercelCiTaskDefinitionsWithRawResponse(
         clientConfig: ClientConfig,
@@ -1224,7 +1377,7 @@ internal object VercelCiListVercelCiTaskDefinitionsOperation {
         runAttempt: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<VercelCi.ListVercelCiTaskDefinitionsResponse> {
         return SdkClient.request<VercelCi.ListVercelCiTaskDefinitionsResponse>(
             SdkClient.RequestSpec(
@@ -1236,15 +1389,20 @@ internal object VercelCiListVercelCiTaskDefinitionsOperation {
                     "/${SdkClient.encodePathSegment(runAttempt, name = "runAttempt")}" +
                     "/task-definitions",
                 config = clientConfig,
-                query = mapOf("teamId" to SdkClient.queryValue(teamId), "slug" to SdkClient.queryValue(slug)),
+                query =
+                    mapOf(
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
                 operationId = "listVercelCiTaskDefinitions",
                 options = options,
-                errors = mapOf(
-                    "401" to ListVercelCiTaskDefinitionsUnauthorizedError::class.java,
-                    "403" to ListVercelCiTaskDefinitionsPermissionDeniedError::class.java,
-                    "429" to ListVercelCiTaskDefinitionsRateLimitError::class.java,
-                    "500" to ListVercelCiTaskDefinitionsInternalServerError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ListVercelCiTaskDefinitionsUnauthorizedError::class.java,
+                        "403" to ListVercelCiTaskDefinitionsPermissionDeniedError::class.java,
+                        "429" to ListVercelCiTaskDefinitionsRateLimitError::class.java,
+                        "500" to ListVercelCiTaskDefinitionsInternalServerError::class.java,
+                    ),
             )
         )
     }
@@ -1252,9 +1410,10 @@ internal object VercelCiListVercelCiTaskDefinitionsOperation {
 
 internal object VercelCiListVercelCiTaskRunsOperation {
     /**
-     * Lists the task runs for a job run. Use `invocationId`, `attempt`, `jobDefinitionId`, and `runAttempt` to select
-     * the job run, and use `taskRunAttempt` to filter the results by task run attempt. Each result includes task
-     * identifiers, the attempt number, creation time, and available start, completion, and deployment binding details.
+     * Lists the task runs for a job run. Use `invocationId`, `attempt`, `jobDefinitionId`, and
+     * `runAttempt` to select the job run, and use `taskRunAttempt` to filter the results by task
+     * run attempt. Each result includes task identifiers, the attempt number, creation time, and
+     * available start, completion, and deployment binding details.
      *
      * List Task Runs
      *
@@ -1270,22 +1429,26 @@ internal object VercelCiListVercelCiTaskRunsOperation {
         taskRunAttempt: String? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): VercelCi.ListVercelCiTaskRunsResponse {
         return listVercelCiTaskRunsWithRawResponse(
-            clientConfig,
-            invocationId,
-            attempt,
-            jobDefinitionId,
-            runAttempt,
-            taskRunAttempt,
-            teamId,
-            slug,
-            options
-        ).data
+                clientConfig,
+                invocationId,
+                attempt,
+                jobDefinitionId,
+                runAttempt,
+                taskRunAttempt,
+                teamId,
+                slug,
+                options,
+            )
+            .data
     }
 
-    /** [listVercelCiTaskRuns], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [listVercelCiTaskRuns], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun listVercelCiTaskRunsWithRawResponse(
         clientConfig: ClientConfig,
         invocationId: String,
@@ -1295,7 +1458,7 @@ internal object VercelCiListVercelCiTaskRunsOperation {
         taskRunAttempt: String? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<VercelCi.ListVercelCiTaskRunsResponse> {
         return SdkClient.request<VercelCi.ListVercelCiTaskRunsResponse>(
             SdkClient.RequestSpec(
@@ -1306,19 +1469,21 @@ internal object VercelCiListVercelCiTaskRunsOperation {
                     "/${SdkClient.encodePathSegment(jobDefinitionId, name = "jobDefinitionId")}/runs" +
                     "/${SdkClient.encodePathSegment(runAttempt, name = "runAttempt")}/task-runs",
                 config = clientConfig,
-                query = mapOf(
-                    "taskRunAttempt" to SdkClient.queryValue(taskRunAttempt),
-                    "teamId" to SdkClient.queryValue(teamId),
-                    "slug" to SdkClient.queryValue(slug)
-                ),
+                query =
+                    mapOf(
+                        "taskRunAttempt" to SdkClient.queryValue(taskRunAttempt),
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
                 operationId = "listVercelCiTaskRuns",
                 options = options,
-                errors = mapOf(
-                    "401" to ListVercelCiTaskRunsUnauthorizedError::class.java,
-                    "403" to ListVercelCiTaskRunsPermissionDeniedError::class.java,
-                    "429" to ListVercelCiTaskRunsRateLimitError::class.java,
-                    "500" to ListVercelCiTaskRunsInternalServerError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ListVercelCiTaskRunsUnauthorizedError::class.java,
+                        "403" to ListVercelCiTaskRunsPermissionDeniedError::class.java,
+                        "429" to ListVercelCiTaskRunsRateLimitError::class.java,
+                        "500" to ListVercelCiTaskRunsInternalServerError::class.java,
+                    ),
             )
         )
     }
@@ -1326,8 +1491,9 @@ internal object VercelCiListVercelCiTaskRunsOperation {
 
 internal object VercelCiGetVercelCiInvocationLogsOperation {
     /**
-     * Retrieves log lines for a specific invocation attempt. Use `level` to filter the results to one or more log
-     * levels, such as `warn` or `error`. Each returned line includes its level, timestamp, and message.
+     * Retrieves log lines for a specific invocation attempt. Use `level` to filter the results to
+     * one or more log levels, such as `warn` or `error`. Each returned line includes its level,
+     * timestamp, and message.
      *
      * Get Invocation Logs
      *
@@ -1342,21 +1508,23 @@ internal object VercelCiGetVercelCiInvocationLogsOperation {
         level: List<GetVercelCiInvocationLogsLevel>? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): VercelCi.GetVercelCiInvocationLogsResponse {
         return getVercelCiInvocationLogsWithRawResponse(
-            clientConfig,
-            invocationId,
-            attempt,
-            level,
-            teamId,
-            slug,
-            options
-        ).data
+                clientConfig,
+                invocationId,
+                attempt,
+                level,
+                teamId,
+                slug,
+                options,
+            )
+            .data
     }
 
     /**
-     * [getVercelCiInvocationLogs], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [getVercelCiInvocationLogs], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun getVercelCiInvocationLogsWithRawResponse(
         clientConfig: ClientConfig,
@@ -1365,7 +1533,7 @@ internal object VercelCiGetVercelCiInvocationLogsOperation {
         level: List<GetVercelCiInvocationLogsLevel>? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<VercelCi.GetVercelCiInvocationLogsResponse> {
         if (level != null) {
             Validation.validateItems("level", level, Validation.LengthOpts(min = 1))
@@ -1378,19 +1546,21 @@ internal object VercelCiGetVercelCiInvocationLogsOperation {
                     "/${SdkClient.encodePathSegment(invocationId, name = "invocationId")}/attempts" +
                     "/${SdkClient.encodePathSegment(attempt, name = "attempt")}/logs",
                 config = clientConfig,
-                query = mapOf(
-                    "level" to SdkClient.queryValue(level),
-                    "teamId" to SdkClient.queryValue(teamId),
-                    "slug" to SdkClient.queryValue(slug)
-                ),
+                query =
+                    mapOf(
+                        "level" to SdkClient.queryValue(level),
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
                 operationId = "getVercelCiInvocationLogs",
                 options = options,
-                errors = mapOf(
-                    "401" to GetVercelCiInvocationLogsUnauthorizedError::class.java,
-                    "403" to GetVercelCiInvocationLogsPermissionDeniedError::class.java,
-                    "429" to GetVercelCiInvocationLogsRateLimitError::class.java,
-                    "500" to GetVercelCiInvocationLogsInternalServerError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to GetVercelCiInvocationLogsUnauthorizedError::class.java,
+                        "403" to GetVercelCiInvocationLogsPermissionDeniedError::class.java,
+                        "429" to GetVercelCiInvocationLogsRateLimitError::class.java,
+                        "500" to GetVercelCiInvocationLogsInternalServerError::class.java,
+                    ),
             )
         )
     }
@@ -1398,20 +1568,20 @@ internal object VercelCiGetVercelCiInvocationLogsOperation {
 
 internal object VercelCiGetVercelCiTaskLogsOperation {
     /**
-     * Lists log lines for tasks in a specific invocation attempt, grouped by task. Use `task`, `conclusion`, and
-     * `level` to filter the results, or use `search` to return only tasks with matching lines. Search returns at most
-     * 1,000 matching lines and ignores `limit`.
+     * Lists log lines for tasks in a specific invocation attempt, grouped by task. Use `task`,
+     * `conclusion`, and `level` to filter the results, or use `search` to return only tasks with
+     * matching lines. Search returns at most 1,000 matching lines and ignores `limit`.
      *
-     * Returns log lines for the tasks of an invocation attempt in a single request, grouped by task. Tasks can be
-     * narrowed by name and by conclusion, for example `conclusion=failed` to fetch only the logs of failed tasks. With
-     * `search`, every matching task is searched at once and only tasks with matching lines are returned.
+     * Returns log lines for the tasks of an invocation attempt in a single request, grouped by
+     * task. Tasks can be narrowed by name and by conclusion, for example `conclusion=failed` to
+     * fetch only the logs of failed tasks. With `search`, every matching task is searched at once
+     * and only tasks with matching lines are returned.
      *
      * @param task Only return tasks with one of these names (e.g., \"web#test\").
      * @param conclusion Only return completed tasks with one of these conclusions.
      * @param level Only return log lines with one of these levels.
-     * @param search Only return log lines containing this text, ignoring case. Tasks
-     *   without matching lines are left out, `limit` is ignored, and at most 1000
-     *   lines are returned.
+     * @param search Only return log lines containing this text, ignoring case. Tasks without
+     *   matching lines are left out, `limit` is ignored, and at most 1000 lines are returned.
      * @param limit Maximum number of tasks to return (default: 10, max: 25).
      * @param teamId The Team identifier to perform the request on behalf of.
      * @param slug The Team slug to perform the request on behalf of.
@@ -1427,24 +1597,28 @@ internal object VercelCiGetVercelCiTaskLogsOperation {
         limit: Double? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): VercelCi.GetVercelCiTaskLogsResponse {
         return getVercelCiTaskLogsWithRawResponse(
-            clientConfig,
-            invocationId,
-            attempt,
-            task,
-            conclusion,
-            level,
-            search,
-            limit,
-            teamId,
-            slug,
-            options
-        ).data
+                clientConfig,
+                invocationId,
+                attempt,
+                task,
+                conclusion,
+                level,
+                search,
+                limit,
+                teamId,
+                slug,
+                options,
+            )
+            .data
     }
 
-    /** [getVercelCiTaskLogs], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [getVercelCiTaskLogs], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun getVercelCiTaskLogsWithRawResponse(
         clientConfig: ClientConfig,
         invocationId: String,
@@ -1456,7 +1630,7 @@ internal object VercelCiGetVercelCiTaskLogsOperation {
         limit: Double? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<VercelCi.GetVercelCiTaskLogsResponse> {
         if (task != null) {
             Validation.validateItems("task", task, Validation.LengthOpts(min = 1))
@@ -1481,23 +1655,25 @@ internal object VercelCiGetVercelCiTaskLogsOperation {
                     "/${SdkClient.encodePathSegment(invocationId, name = "invocationId")}/attempts" +
                     "/${SdkClient.encodePathSegment(attempt, name = "attempt")}/task-logs",
                 config = clientConfig,
-                query = mapOf(
-                    "task" to SdkClient.queryValue(task),
-                    "conclusion" to SdkClient.queryValue(conclusion),
-                    "level" to SdkClient.queryValue(level),
-                    "search" to SdkClient.queryValue(search),
-                    "limit" to SdkClient.queryValue(limit),
-                    "teamId" to SdkClient.queryValue(teamId),
-                    "slug" to SdkClient.queryValue(slug)
-                ),
+                query =
+                    mapOf(
+                        "task" to SdkClient.queryValue(task),
+                        "conclusion" to SdkClient.queryValue(conclusion),
+                        "level" to SdkClient.queryValue(level),
+                        "search" to SdkClient.queryValue(search),
+                        "limit" to SdkClient.queryValue(limit),
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
                 operationId = "getVercelCiTaskLogs",
                 options = options,
-                errors = mapOf(
-                    "401" to GetVercelCiTaskLogsUnauthorizedError::class.java,
-                    "403" to GetVercelCiTaskLogsPermissionDeniedError::class.java,
-                    "429" to GetVercelCiTaskLogsRateLimitError::class.java,
-                    "500" to GetVercelCiTaskLogsInternalServerError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to GetVercelCiTaskLogsUnauthorizedError::class.java,
+                        "403" to GetVercelCiTaskLogsPermissionDeniedError::class.java,
+                        "429" to GetVercelCiTaskLogsRateLimitError::class.java,
+                        "500" to GetVercelCiTaskLogsInternalServerError::class.java,
+                    ),
             )
         )
     }
@@ -1505,16 +1681,17 @@ internal object VercelCiGetVercelCiTaskLogsOperation {
 
 internal object VercelCiSearchVercelCiLogsOperation {
     /**
-     * Searches task logs across multiple invocation attempts and returns only invocations and tasks with matching
-     * lines. Supply up to 50 unique invocation attempts in `invocation` and a search string in `search`; matching is
-     * case-insensitive. When more than 1,000 lines match, the response keeps the newest lines.
+     * Searches task logs across multiple invocation attempts and returns only invocations and tasks
+     * with matching lines. Supply up to 50 unique invocation attempts in `invocation` and a search
+     * string in `search`; matching is case-insensitive. When more than 1,000 lines match, the
+     * response keeps the newest lines.
      *
-     * Searches the task logs of up to 50 invocation attempts at once, for example the most recent runs of a branch from
-     * `GET /v2/vercel-ci/invocations`. Only invocations and tasks with matching lines are returned. When more than 1000
-     * lines match, the newest are kept.
+     * Searches the task logs of up to 50 invocation attempts at once, for example the most recent
+     * runs of a branch from `GET /v2/vercel-ci/invocations`. Only invocations and tasks with
+     * matching lines are returned. When more than 1000 lines match, the newest are kept.
      *
-     * @param invocation Invocation attempts to search, as
-     *   \"<invocationId>:<attempt>\" (at most 50).
+     * @param invocation Invocation attempts to search, as \"<invocationId>:<attempt>\" (at most
+     *   50).
      * @param search Only return log lines containing this text, ignoring case.
      * @param level Only return log lines with one of these levels.
      * @param teamId The Team identifier to perform the request on behalf of.
@@ -1527,12 +1704,24 @@ internal object VercelCiSearchVercelCiLogsOperation {
         level: List<SearchVercelCiLogsLevel>? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): VercelCi.SearchVercelCiLogsResponse {
-        return searchVercelCiLogsWithRawResponse(clientConfig, invocation, search, level, teamId, slug, options).data
+        return searchVercelCiLogsWithRawResponse(
+                clientConfig,
+                invocation,
+                search,
+                level,
+                teamId,
+                slug,
+                options,
+            )
+            .data
     }
 
-    /** [searchVercelCiLogs], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [searchVercelCiLogs], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun searchVercelCiLogsWithRawResponse(
         clientConfig: ClientConfig,
         invocation: List<String>,
@@ -1540,7 +1729,7 @@ internal object VercelCiSearchVercelCiLogsOperation {
         level: List<SearchVercelCiLogsLevel>? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<VercelCi.SearchVercelCiLogsResponse> {
         Validation.validateItems("invocation", invocation, Validation.LengthOpts(min = 1, max = 50))
 
@@ -1555,21 +1744,23 @@ internal object VercelCiSearchVercelCiLogsOperation {
                 "GET",
                 "/v1/vercel-ci/log-search",
                 config = clientConfig,
-                query = mapOf(
-                    "invocation" to SdkClient.queryValue(invocation),
-                    "search" to SdkClient.queryValue(search),
-                    "level" to SdkClient.queryValue(level),
-                    "teamId" to SdkClient.queryValue(teamId),
-                    "slug" to SdkClient.queryValue(slug)
-                ),
+                query =
+                    mapOf(
+                        "invocation" to SdkClient.queryValue(invocation),
+                        "search" to SdkClient.queryValue(search),
+                        "level" to SdkClient.queryValue(level),
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
                 operationId = "searchVercelCiLogs",
                 options = options,
-                errors = mapOf(
-                    "401" to SearchVercelCiLogsUnauthorizedError::class.java,
-                    "403" to SearchVercelCiLogsPermissionDeniedError::class.java,
-                    "429" to SearchVercelCiLogsRateLimitError::class.java,
-                    "500" to SearchVercelCiLogsInternalServerError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to SearchVercelCiLogsUnauthorizedError::class.java,
+                        "403" to SearchVercelCiLogsPermissionDeniedError::class.java,
+                        "429" to SearchVercelCiLogsRateLimitError::class.java,
+                        "500" to SearchVercelCiLogsInternalServerError::class.java,
+                    ),
             )
         )
     }
@@ -1577,8 +1768,9 @@ internal object VercelCiSearchVercelCiLogsOperation {
 
 internal object VercelCiGetVercelCiJobRunLogsOperation {
     /**
-     * Retrieves log lines for a specific job run attempt. Use `level` to filter the returned lines, or provide `since`
-     * to retrieve lines from a specified point. Set `follow` to 1 to request ongoing log output.
+     * Retrieves log lines for a specific job run attempt. Use `level` to filter the returned lines,
+     * or provide `since` to retrieve lines from a specified point. Set `follow` to 1 to request
+     * ongoing log output.
      *
      * Get Job Run Logs
      *
@@ -1597,24 +1789,28 @@ internal object VercelCiGetVercelCiJobRunLogsOperation {
         level: List<GetVercelCiJobRunLogsLevel>? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): VercelCi.GetVercelCiJobRunLogsResponse {
         return getVercelCiJobRunLogsWithRawResponse(
-            clientConfig,
-            invocationId,
-            attempt,
-            jobDefinitionId,
-            runAttempt,
-            follow,
-            since,
-            level,
-            teamId,
-            slug,
-            options
-        ).data
+                clientConfig,
+                invocationId,
+                attempt,
+                jobDefinitionId,
+                runAttempt,
+                follow,
+                since,
+                level,
+                teamId,
+                slug,
+                options,
+            )
+            .data
     }
 
-    /** [getVercelCiJobRunLogs], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [getVercelCiJobRunLogs], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun getVercelCiJobRunLogsWithRawResponse(
         clientConfig: ClientConfig,
         invocationId: String,
@@ -1626,7 +1822,7 @@ internal object VercelCiGetVercelCiJobRunLogsOperation {
         level: List<GetVercelCiJobRunLogsLevel>? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<VercelCi.GetVercelCiJobRunLogsResponse> {
         if (level != null) {
             Validation.validateItems("level", level, Validation.LengthOpts(min = 1))
@@ -1641,21 +1837,23 @@ internal object VercelCiGetVercelCiJobRunLogsOperation {
                     "/${SdkClient.encodePathSegment(jobDefinitionId, name = "jobDefinitionId")}/runs" +
                     "/${SdkClient.encodePathSegment(runAttempt, name = "runAttempt")}/logs",
                 config = clientConfig,
-                query = mapOf(
-                    "follow" to SdkClient.queryValue(follow),
-                    "since" to SdkClient.queryValue(since),
-                    "level" to SdkClient.queryValue(level),
-                    "teamId" to SdkClient.queryValue(teamId),
-                    "slug" to SdkClient.queryValue(slug)
-                ),
+                query =
+                    mapOf(
+                        "follow" to SdkClient.queryValue(follow),
+                        "since" to SdkClient.queryValue(since),
+                        "level" to SdkClient.queryValue(level),
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
                 operationId = "getVercelCiJobRunLogs",
                 options = options,
-                errors = mapOf(
-                    "401" to GetVercelCiJobRunLogsUnauthorizedError::class.java,
-                    "403" to GetVercelCiJobRunLogsPermissionDeniedError::class.java,
-                    "429" to GetVercelCiJobRunLogsRateLimitError::class.java,
-                    "500" to GetVercelCiJobRunLogsInternalServerError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to GetVercelCiJobRunLogsUnauthorizedError::class.java,
+                        "403" to GetVercelCiJobRunLogsPermissionDeniedError::class.java,
+                        "429" to GetVercelCiJobRunLogsRateLimitError::class.java,
+                        "500" to GetVercelCiJobRunLogsInternalServerError::class.java,
+                    ),
             )
         )
     }
@@ -1663,15 +1861,16 @@ internal object VercelCiGetVercelCiJobRunLogsOperation {
 
 internal object VercelCiGetVercelCiTaskRunLogsOperation {
     /**
-     * Retrieves log lines for a specific task run attempt. Use `level` to filter the returned lines, or provide `since`
-     * to retrieve lines from a specified point. Set `follow` to 1 to stream newline-delimited JSON log lines until the
-     * task run finishes or the stream reaches its maximum duration.
+     * Retrieves log lines for a specific task run attempt. Use `level` to filter the returned
+     * lines, or provide `since` to retrieve lines from a specified point. Set `follow` to 1 to
+     * stream newline-delimited JSON log lines until the task run finishes or the stream reaches its
+     * maximum duration.
      *
-     * Get Task Run Logs With `follow=1` the response is a newline-delimited JSON stream of log lines that ends once the
-     * task run has finished and its logs are flushed, or when the stream reaches its maximum duration.
+     * Get Task Run Logs With `follow=1` the response is a newline-delimited JSON stream of log
+     * lines that ends once the task run has finished and its logs are flushed, or when the stream
+     * reaches its maximum duration.
      *
-     * @param follow When 1, stream log lines as newline-delimited JSON until the
-     *   task run finishes.
+     * @param follow When 1, stream log lines as newline-delimited JSON until the task run finishes.
      * @param level Only return log lines with one of these levels.
      * @param teamId The Team identifier to perform the request on behalf of.
      * @param slug The Team slug to perform the request on behalf of.
@@ -1689,26 +1888,30 @@ internal object VercelCiGetVercelCiTaskRunLogsOperation {
         level: List<GetVercelCiTaskRunLogsLevel>? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): VercelCi.GetVercelCiTaskRunLogsResponse {
         return getVercelCiTaskRunLogsWithRawResponse(
-            clientConfig,
-            invocationId,
-            attempt,
-            jobDefinitionId,
-            runAttempt,
-            taskDefinitionId,
-            taskRunAttempt,
-            follow,
-            since,
-            level,
-            teamId,
-            slug,
-            options
-        ).data
+                clientConfig,
+                invocationId,
+                attempt,
+                jobDefinitionId,
+                runAttempt,
+                taskDefinitionId,
+                taskRunAttempt,
+                follow,
+                since,
+                level,
+                teamId,
+                slug,
+                options,
+            )
+            .data
     }
 
-    /** [getVercelCiTaskRunLogs], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [getVercelCiTaskRunLogs], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun getVercelCiTaskRunLogsWithRawResponse(
         clientConfig: ClientConfig,
         invocationId: String,
@@ -1722,7 +1925,7 @@ internal object VercelCiGetVercelCiTaskRunLogsOperation {
         level: List<GetVercelCiTaskRunLogsLevel>? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<VercelCi.GetVercelCiTaskRunLogsResponse> {
         if (level != null) {
             Validation.validateItems("level", level, Validation.LengthOpts(min = 1))
@@ -1741,21 +1944,23 @@ internal object VercelCiGetVercelCiTaskRunLogsOperation {
                     "/runs/${SdkClient.encodePathSegment(taskRunAttempt, name = "taskRunAttempt")}" +
                     "/logs",
                 config = clientConfig,
-                query = mapOf(
-                    "follow" to SdkClient.queryValue(follow),
-                    "since" to SdkClient.queryValue(since),
-                    "level" to SdkClient.queryValue(level),
-                    "teamId" to SdkClient.queryValue(teamId),
-                    "slug" to SdkClient.queryValue(slug)
-                ),
+                query =
+                    mapOf(
+                        "follow" to SdkClient.queryValue(follow),
+                        "since" to SdkClient.queryValue(since),
+                        "level" to SdkClient.queryValue(level),
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
                 operationId = "getVercelCiTaskRunLogs",
                 options = options,
-                errors = mapOf(
-                    "401" to GetVercelCiTaskRunLogsUnauthorizedError::class.java,
-                    "403" to GetVercelCiTaskRunLogsPermissionDeniedError::class.java,
-                    "429" to GetVercelCiTaskRunLogsRateLimitError::class.java,
-                    "500" to GetVercelCiTaskRunLogsInternalServerError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to GetVercelCiTaskRunLogsUnauthorizedError::class.java,
+                        "403" to GetVercelCiTaskRunLogsPermissionDeniedError::class.java,
+                        "429" to GetVercelCiTaskRunLogsRateLimitError::class.java,
+                        "500" to GetVercelCiTaskRunLogsInternalServerError::class.java,
+                    ),
             )
         )
     }

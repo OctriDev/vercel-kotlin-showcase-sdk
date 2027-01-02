@@ -16,12 +16,14 @@ import dev.octri.showcase.vercel.models.CountPageviewsUntil
 
 class WebAnalyticsNamespace(private val clientConfig: ClientConfig) {
     /**
-     * Aggregates page views for a project within a requested date range. Use `by` to group results by up to two
-     * dimensions and `filter` to restrict the data; `since` and `until` define the inclusive range. The optional
-     * `limit` controls the number of distinct results, with remaining results grouped as “Others.”
+     * Aggregates page views for a project within a requested date range. Use `by` to group results
+     * by up to two dimensions and `filter` to restrict the data; `since` and `until` define the
+     * inclusive range. The optional `limit` controls the number of distinct results, with remaining
+     * results grouped as “Others.”
      *
-     * Counts pageviews on a project, within the requested date range. Results are either aggregated or broken down over
-     * time. Results can additionally be broken down by one dimension, and filtered by multiple dimensions.
+     * Counts pageviews on a project, within the requested date range. Results are either aggregated
+     * or broken down over time. Results can additionally be broken down by one dimension, and
+     * filtered by multiple dimensions.
      */
     suspend fun aggregatePageviews(
         projectId: String,
@@ -32,7 +34,7 @@ class WebAnalyticsNamespace(private val clientConfig: ClientConfig) {
         filter: String? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.vercel.methods.WebAnalytics.AggregatePageviewsResponse {
         return dev.octri.showcase.vercel.methods.WebAnalytics.aggregatePageviews(
             clientConfig,
@@ -44,17 +46,19 @@ class WebAnalyticsNamespace(private val clientConfig: ClientConfig) {
             filter,
             teamId,
             slug,
-            options
+            options,
         )
     }
 
     /**
-     * Aggregates custom events for a project within a requested date range. Use `by` to group results by up to two
-     * dimensions and `filter` to restrict the data; `since` and `until` define the inclusive range. The optional
-     * `limit` controls the number of distinct results, with remaining results grouped as “Others.”
+     * Aggregates custom events for a project within a requested date range. Use `by` to group
+     * results by up to two dimensions and `filter` to restrict the data; `since` and `until` define
+     * the inclusive range. The optional `limit` controls the number of distinct results, with
+     * remaining results grouped as “Others.”
      *
-     * Counts custom events on a project, within the requested date range. Results are either aggregated or broken down
-     * over time. Results can additionally be broken down by one dimension, and filtered by multiple dimensions.
+     * Counts custom events on a project, within the requested date range. Results are either
+     * aggregated or broken down over time. Results can additionally be broken down by one
+     * dimension, and filtered by multiple dimensions.
      */
     suspend fun aggregateEvents(
         projectId: String,
@@ -65,7 +69,7 @@ class WebAnalyticsNamespace(private val clientConfig: ClientConfig) {
         filter: String? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.vercel.methods.WebAnalytics.AggregateEventsResponse {
         return dev.octri.showcase.vercel.methods.WebAnalytics.aggregateEvents(
             clientConfig,
@@ -77,17 +81,18 @@ class WebAnalyticsNamespace(private val clientConfig: ClientConfig) {
             filter,
             teamId,
             slug,
-            options
+            options,
         )
     }
 
     /**
-     * Counts page views for a project since Web Analytics was enabled; the count covers production data only. Use
-     * `since` and `until` to select a date range, and `filter` to restrict results by supported dimensions. The date
-     * bounds accept timestamps in milliseconds or valid date strings.
+     * Counts page views for a project since Web Analytics was enabled; the count covers production
+     * data only. Use `since` and `until` to select a date range, and `filter` to restrict results
+     * by supported dimensions. The date bounds accept timestamps in milliseconds or valid date
+     * strings.
      *
-     * Counts the number of page views on a project (production only), since Web Analytics was enabled. Results can be
-     * filtered on supported dimensions.
+     * Counts the number of page views on a project (production only), since Web Analytics was
+     * enabled. Results can be filtered on supported dimensions.
      */
     suspend fun countPageviews(
         projectId: String,
@@ -96,7 +101,7 @@ class WebAnalyticsNamespace(private val clientConfig: ClientConfig) {
         filter: String? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.vercel.methods.WebAnalytics.CountPageviewsResponse {
         return dev.octri.showcase.vercel.methods.WebAnalytics.countPageviews(
             clientConfig,
@@ -106,17 +111,18 @@ class WebAnalyticsNamespace(private val clientConfig: ClientConfig) {
             filter,
             teamId,
             slug,
-            options
+            options,
         )
     }
 
     /**
-     * Counts custom events for a project since Web Analytics was enabled; the count covers production data only. Use
-     * `since` and `until` to select a date range, and `filter` to restrict results by supported dimensions, including
-     * `eventName` and event data. The date bounds accept timestamps in milliseconds or valid date strings.
+     * Counts custom events for a project since Web Analytics was enabled; the count covers
+     * production data only. Use `since` and `until` to select a date range, and `filter` to
+     * restrict results by supported dimensions, including `eventName` and event data. The date
+     * bounds accept timestamps in milliseconds or valid date strings.
      *
-     * Counts the number of custom events on a project (production only), since Web Analytics was enabled. Results can
-     * be filtered on supported dimensions.
+     * Counts the number of custom events on a project (production only), since Web Analytics was
+     * enabled. Results can be filtered on supported dimensions.
      */
     suspend fun countEvents(
         projectId: String,
@@ -125,7 +131,7 @@ class WebAnalyticsNamespace(private val clientConfig: ClientConfig) {
         filter: String? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.vercel.methods.WebAnalytics.CountEventsResponse {
         return dev.octri.showcase.vercel.methods.WebAnalytics.countEvents(
             clientConfig,
@@ -135,22 +141,30 @@ class WebAnalyticsNamespace(private val clientConfig: ClientConfig) {
             filter,
             teamId,
             slug,
-            options
+            options,
         )
     }
 
-    /** These operations, each returning its [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * These operations, each returning its [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun withRawResponse(): WithRawResponse = WithRawResponse(clientConfig)
 
-    /** The operations of [WebAnalyticsNamespace], returning the [SdkResponse] envelope around each result. */
+    /**
+     * The operations of [WebAnalyticsNamespace], returning the [SdkResponse] envelope around each
+     * result.
+     */
     class WithRawResponse internal constructor(private val clientConfig: ClientConfig) {
         /**
-         * Aggregates page views for a project within a requested date range. Use `by` to group results by up to two
-         * dimensions and `filter` to restrict the data; `since` and `until` define the inclusive range. The optional
-         * `limit` controls the number of distinct results, with remaining results grouped as “Others.”
+         * Aggregates page views for a project within a requested date range. Use `by` to group
+         * results by up to two dimensions and `filter` to restrict the data; `since` and `until`
+         * define the inclusive range. The optional `limit` controls the number of distinct results,
+         * with remaining results grouped as “Others.”
          *
-         * Counts pageviews on a project, within the requested date range. Results are either aggregated or broken down
-         * over time. Results can additionally be broken down by one dimension, and filtered by multiple dimensions.
+         * Counts pageviews on a project, within the requested date range. Results are either
+         * aggregated or broken down over time. Results can additionally be broken down by one
+         * dimension, and filtered by multiple dimensions.
          */
         suspend fun aggregatePageviews(
             projectId: String,
@@ -161,7 +175,7 @@ class WebAnalyticsNamespace(private val clientConfig: ClientConfig) {
             filter: String? = null,
             teamId: String? = null,
             slug: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<dev.octri.showcase.vercel.methods.WebAnalytics.AggregatePageviewsResponse> {
             return dev.octri.showcase.vercel.methods.WebAnalytics.aggregatePageviewsWithRawResponse(
                 clientConfig,
@@ -173,18 +187,19 @@ class WebAnalyticsNamespace(private val clientConfig: ClientConfig) {
                 filter,
                 teamId,
                 slug,
-                options
+                options,
             )
         }
 
         /**
-         * Aggregates custom events for a project within a requested date range. Use `by` to group results by up to two
-         * dimensions and `filter` to restrict the data; `since` and `until` define the inclusive range. The optional
-         * `limit` controls the number of distinct results, with remaining results grouped as “Others.”
+         * Aggregates custom events for a project within a requested date range. Use `by` to group
+         * results by up to two dimensions and `filter` to restrict the data; `since` and `until`
+         * define the inclusive range. The optional `limit` controls the number of distinct results,
+         * with remaining results grouped as “Others.”
          *
-         * Counts custom events on a project, within the requested date range. Results are either aggregated or broken
-         * down over time. Results can additionally be broken down by one dimension, and filtered by multiple
-         * dimensions.
+         * Counts custom events on a project, within the requested date range. Results are either
+         * aggregated or broken down over time. Results can additionally be broken down by one
+         * dimension, and filtered by multiple dimensions.
          */
         suspend fun aggregateEvents(
             projectId: String,
@@ -195,7 +210,7 @@ class WebAnalyticsNamespace(private val clientConfig: ClientConfig) {
             filter: String? = null,
             teamId: String? = null,
             slug: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<dev.octri.showcase.vercel.methods.WebAnalytics.AggregateEventsResponse> {
             return dev.octri.showcase.vercel.methods.WebAnalytics.aggregateEventsWithRawResponse(
                 clientConfig,
@@ -207,17 +222,18 @@ class WebAnalyticsNamespace(private val clientConfig: ClientConfig) {
                 filter,
                 teamId,
                 slug,
-                options
+                options,
             )
         }
 
         /**
-         * Counts page views for a project since Web Analytics was enabled; the count covers production data only. Use
-         * `since` and `until` to select a date range, and `filter` to restrict results by supported dimensions. The
-         * date bounds accept timestamps in milliseconds or valid date strings.
+         * Counts page views for a project since Web Analytics was enabled; the count covers
+         * production data only. Use `since` and `until` to select a date range, and `filter` to
+         * restrict results by supported dimensions. The date bounds accept timestamps in
+         * milliseconds or valid date strings.
          *
-         * Counts the number of page views on a project (production only), since Web Analytics was enabled. Results can
-         * be filtered on supported dimensions.
+         * Counts the number of page views on a project (production only), since Web Analytics was
+         * enabled. Results can be filtered on supported dimensions.
          */
         suspend fun countPageviews(
             projectId: String,
@@ -226,7 +242,7 @@ class WebAnalyticsNamespace(private val clientConfig: ClientConfig) {
             filter: String? = null,
             teamId: String? = null,
             slug: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<dev.octri.showcase.vercel.methods.WebAnalytics.CountPageviewsResponse> {
             return dev.octri.showcase.vercel.methods.WebAnalytics.countPageviewsWithRawResponse(
                 clientConfig,
@@ -236,18 +252,18 @@ class WebAnalyticsNamespace(private val clientConfig: ClientConfig) {
                 filter,
                 teamId,
                 slug,
-                options
+                options,
             )
         }
 
         /**
-         * Counts custom events for a project since Web Analytics was enabled; the count covers production data only.
-         * Use `since` and `until` to select a date range, and `filter` to restrict results by supported dimensions,
-         * including `eventName` and event data. The date bounds accept timestamps in milliseconds or valid date
-         * strings.
+         * Counts custom events for a project since Web Analytics was enabled; the count covers
+         * production data only. Use `since` and `until` to select a date range, and `filter` to
+         * restrict results by supported dimensions, including `eventName` and event data. The date
+         * bounds accept timestamps in milliseconds or valid date strings.
          *
-         * Counts the number of custom events on a project (production only), since Web Analytics was enabled. Results
-         * can be filtered on supported dimensions.
+         * Counts the number of custom events on a project (production only), since Web Analytics
+         * was enabled. Results can be filtered on supported dimensions.
          */
         suspend fun countEvents(
             projectId: String,
@@ -256,7 +272,7 @@ class WebAnalyticsNamespace(private val clientConfig: ClientConfig) {
             filter: String? = null,
             teamId: String? = null,
             slug: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<dev.octri.showcase.vercel.methods.WebAnalytics.CountEventsResponse> {
             return dev.octri.showcase.vercel.methods.WebAnalytics.countEventsWithRawResponse(
                 clientConfig,
@@ -266,9 +282,8 @@ class WebAnalyticsNamespace(private val clientConfig: ClientConfig) {
                 filter,
                 teamId,
                 slug,
-                options
+                options,
             )
         }
-
     }
 }

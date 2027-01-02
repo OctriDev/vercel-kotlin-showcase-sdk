@@ -7,14 +7,15 @@ import com.fasterxml.jackson.annotation.JsonCreator
 import com.fasterxml.jackson.annotation.JsonValue
 
 /**
- * One of `HIT` or `MISS`. `HIT` specifies that a cached artifact for `hash` was found in the cache. `MISS` specifies
- * that a cached artifact with `hash` was not found.
+ * One of `HIT` or `MISS`. `HIT` specifies that a cached artifact for `hash` was found in the cache.
+ * `MISS` specifies that a cached artifact with `hash` was not found.
  */
-class RecordEventsItemEventEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is RecordEventsItemEventEnum && value == other.value
+class RecordEventsItemEventEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is RecordEventsItemEventEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -23,19 +24,21 @@ class RecordEventsItemEventEnum private constructor(
         @JvmField val MISS = RecordEventsItemEventEnum("MISS")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = RecordEventsItemEventEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = RecordEventsItemEventEnum(value)
     }
 }
 
 /**
- * One of `LOCAL` or `REMOTE`. `LOCAL` specifies that the cache event was from the user's filesystem cache. `REMOTE`
- * specifies that the cache event is from a remote cache.
+ * One of `LOCAL` or `REMOTE`. `LOCAL` specifies that the cache event was from the user's filesystem
+ * cache. `REMOTE` specifies that the cache event is from a remote cache.
  */
-class RecordEventsItemSourceEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is RecordEventsItemSourceEnum && value == other.value
+class RecordEventsItemSourceEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is RecordEventsItemSourceEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -44,6 +47,7 @@ class RecordEventsItemSourceEnum private constructor(
         @JvmField val REMOTE = RecordEventsItemSourceEnum("REMOTE")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = RecordEventsItemSourceEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = RecordEventsItemSourceEnum(value)
     }
 }

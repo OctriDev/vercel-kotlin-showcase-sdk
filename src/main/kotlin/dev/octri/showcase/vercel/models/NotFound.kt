@@ -10,14 +10,14 @@ import dev.octri.showcase.vercel.SdkResource
 data class NotFound(
     val status: Long,
     val code: NotFoundCodeEnum,
-    val message: String
+    val message: String,
 ) : SdkResource(), dev.octri.showcase.vercel.ErrorBody
 
-class NotFoundCodeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class NotFoundCodeEnum private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean = other is NotFoundCodeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -25,6 +25,7 @@ class NotFoundCodeEnum private constructor(
         @JvmField val NOT_FOUND = NotFoundCodeEnum("not_found")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = NotFoundCodeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = NotFoundCodeEnum(value)
     }
 }

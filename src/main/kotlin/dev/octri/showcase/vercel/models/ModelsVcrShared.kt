@@ -5,55 +5,33 @@ package dev.octri.showcase.vercel.models
 
 import dev.octri.showcase.vercel.SdkResource
 
-/**
- * A Vercel Container Registry repository.
- */
+/** A Vercel Container Registry repository. */
 data class VcrRepository(
-    /**
-     * ISO 8601 timestamp of when the repository was created.
-     */
+    /** ISO 8601 timestamp of when the repository was created. */
     val createdAt: String,
-    /**
-     * Unique identifier of the repository.
-     */
+    /** Unique identifier of the repository. */
     val id: String,
-    /**
-     * Name of the repository.
-     */
+    /** Name of the repository. */
     val name: String,
-    /**
-     * Identifier of the project the repository belongs to.
-     */
+    /** Identifier of the project the repository belongs to. */
     val projectId: String,
     /**
-     * Whether the repository is public. Images in public repositories can be pulled by anyone. Defaults to `false`
-     * (private).
+     * Whether the repository is public. Images in public repositories can be pulled by anyone.
+     * Defaults to `false` (private).
      */
     val public: Boolean,
-    /**
-     * ISO 8601 timestamp of when the repository was last updated.
-     */
-    val updatedAt: String
+    /** ISO 8601 timestamp of when the repository was last updated. */
+    val updatedAt: String,
 ) : SdkResource()
 
-/**
- * A team's access grant to a Vercel Container Registry repository.
- */
+/** A team's access grant to a Vercel Container Registry repository. */
 data class VcrRepositoryPermission(
-    /**
-     * ISO 8601 timestamp of when the permission was created.
-     */
+    /** ISO 8601 timestamp of when the permission was created. */
     val createdAt: String,
-    /**
-     * Identifier of the repository the permission grants access to.
-     */
+    /** Identifier of the repository the permission grants access to. */
     val repositoryId: String,
-    /**
-     * Identifier of the team that is granted access to the repository.
-     */
+    /** Identifier of the team that is granted access to the repository. */
     val teamId: String,
-    /**
-     * Slug of the team that is granted access to the repository.
-     */
-    val teamSlug: String
+    /** Slug of the team that is granted access to the repository. */
+    val teamSlug: String,
 ) : SdkResource()

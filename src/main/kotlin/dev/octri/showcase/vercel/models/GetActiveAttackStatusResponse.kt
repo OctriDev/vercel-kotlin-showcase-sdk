@@ -22,32 +22,42 @@ data class GetActiveAttackStatusResponseObjectAnomaliesItemAffectedHostMapValueA
     @JsonProperty("avg_requests") val avgRequests: Double,
     @JsonProperty("stddev_requests") val stddevRequests: Double,
     @JsonProperty("total_requests_minute") val totalRequestsMinute: Double,
-    val zscore: Double
+    val zscore: Double,
 ) : SdkResource()
 
 data class GetActiveAttackStatusResponseObjectAnomaliesItemAffectedHostMapValueDdosAlertsValue(
     val atMinute: String,
-    val totalReqs: Double
+    val totalReqs: Double,
 ) : SdkResource()
 
 data class GetActiveAttackStatusResponseObjectAnomaliesItemAffectedHostMapValue(
-    val anomalyAlerts: Map<String, GetActiveAttackStatusResponseObjectAnomaliesItemAffectedHostMapValueAnomalyAlertsValue>? =
+    val anomalyAlerts:
+        Map<
+            String,
+            GetActiveAttackStatusResponseObjectAnomaliesItemAffectedHostMapValueAnomalyAlertsValue,
+        >? =
         null,
-    val ddosAlerts: Map<String, GetActiveAttackStatusResponseObjectAnomaliesItemAffectedHostMapValueDdosAlertsValue>? =
-        null
+    val ddosAlerts:
+        Map<
+            String,
+            GetActiveAttackStatusResponseObjectAnomaliesItemAffectedHostMapValueDdosAlertsValue,
+        >? =
+        null,
 ) : SdkResource()
 
 data class GetActiveAttackStatusResponseObjectAnomaliesItem(
-    val affectedHostMap: Map<String, GetActiveAttackStatusResponseObjectAnomaliesItemAffectedHostMapValue>,
+    val affectedHostMap:
+        Map<String, GetActiveAttackStatusResponseObjectAnomaliesItemAffectedHostMapValue>,
     val atMinute: Double,
     @get:JsonInclude val endTime: Double?,
     val ownerId: String,
     val projectId: String,
     val startTime: Double,
-    val state: String? = null
+    val state: String? = null,
 ) : SdkResource()
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class GetActiveAttackStatusResponseObject(
     val anomalies: List<GetActiveAttackStatusResponseObjectAnomaliesItem>
 ) : SdkResource(), GetActiveAttackStatusResponse
@@ -62,9 +72,8 @@ sealed interface GetActiveAttackStatusResponse {
         ): GetActiveAttackStatusResponse {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val objectTypes: List<Class<out GetActiveAttackStatusResponse>> = listOf(
-                GetActiveAttackStatusResponseObject::class.java
-            )
+            val objectTypes: List<Class<out GetActiveAttackStatusResponse>> =
+                listOf(GetActiveAttackStatusResponseObject::class.java)
             for (objectType in objectTypes) {
                 try {
                     return mapper.convertValue(node, objectType)
@@ -73,16 +82,22 @@ sealed interface GetActiveAttackStatusResponse {
                 }
             }
             return when {
-                node.isObject -> MapValue(mapper.convertValue(node, object : TypeReference<Map<String, Any>>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    GetActiveAttackStatusResponse::class.java,
-                    "no GetActiveAttackStatusResponse branch accepts this payload")
+                node.isObject ->
+                    MapValue(
+                        mapper.convertValue(node, object : TypeReference<Map<String, Any>>() {})
+                    )
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        GetActiveAttackStatusResponse::class.java,
+                        "no GetActiveAttackStatusResponse branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class MapValue(@get:JsonValue val value: Map<String, Any>) : GetActiveAttackStatusResponse
 
     companion object {

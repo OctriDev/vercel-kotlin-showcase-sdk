@@ -11,8 +11,9 @@ import dev.octri.showcase.vercel.Validation
 
 internal object ProjectsGetProjectTokenOperation {
     /**
-     * Creates an OIDC token for a project identified by its ID or name. Provide the project identifier and optionally
-     * specify a `source` to identify what is calling the endpoint. The response contains the generated token.
+     * Creates an OIDC token for a project identified by its ID or name. Provide the project
+     * identifier and optionally specify a `source` to identify what is calling the endpoint. The
+     * response contains the generated token.
      *
      * Generates an OIDC token for the project and returns it.
      *
@@ -27,19 +28,23 @@ internal object ProjectsGetProjectTokenOperation {
         teamId: String? = null,
         slug: String? = null,
         source: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Projects.GetProjectTokenResponse {
-        return getProjectTokenWithRawResponse(clientConfig, idOrName, teamId, slug, source, options).data
+        return getProjectTokenWithRawResponse(clientConfig, idOrName, teamId, slug, source, options)
+            .data
     }
 
-    /** [getProjectToken], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [getProjectToken], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun getProjectTokenWithRawResponse(
         clientConfig: ClientConfig,
         idOrName: String,
         teamId: String? = null,
         slug: String? = null,
         source: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Projects.GetProjectTokenResponse> {
         Validation.validateLength("idOrName", idOrName, Validation.LengthOpts(max = 150))
 
@@ -52,10 +57,14 @@ internal object ProjectsGetProjectTokenOperation {
                 "POST",
                 "/v1/projects/${SdkClient.encodePathSegment(idOrName, name = "idOrName")}/token",
                 config = clientConfig,
-                query = mapOf("teamId" to SdkClient.queryValue(teamId), "slug" to SdkClient.queryValue(slug)),
+                query =
+                    mapOf(
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
                 body = SdkClient.bodyMap("source" to SdkClient.omitIfNull(source)),
                 operationId = "getProjectToken",
-                options = options
+                options = options,
             )
         )
     }

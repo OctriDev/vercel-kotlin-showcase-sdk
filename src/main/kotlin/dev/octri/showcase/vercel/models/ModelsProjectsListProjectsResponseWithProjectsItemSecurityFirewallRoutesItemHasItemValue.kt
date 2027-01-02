@@ -17,21 +17,32 @@ import com.fasterxml.jackson.databind.exc.MismatchedInputException
 import dev.octri.showcase.vercel.SdkResource
 
 @JsonDeserialize(
-    using = ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemSecurityFirewallRoutesItemHasItemValue.Deserializer::class
+    using =
+        ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemSecurityFirewallRoutesItemHasItemValue
+            .Deserializer::class
 )
 sealed interface ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemSecurityFirewallRoutesItemHasItemValue {
     /** Chooses the branch this payload is shaped like. */
-    class Deserializer : JsonDeserializer<ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemSecurityFirewallRoutesItemHasItemValue>() {
+    class Deserializer :
+        JsonDeserializer<
+            ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemSecurityFirewallRoutesItemHasItemValue
+        >() {
         override fun deserialize(
             parser: JsonParser,
             context: DeserializationContext,
         ): ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemSecurityFirewallRoutesItemHasItemValue {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val objectTypes: List<Class<out ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemSecurityFirewallRoutesItemHasItemValue>> =
+            val objectTypes:
+                List<
+                    Class<
+                        out ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemSecurityFirewallRoutesItemHasItemValue
+                    >
+                > =
                 listOf(
-                ListProjectsResponseWithProjectsServerlessFunctionRegionProjectsSecurityFirewallRoutesItemHasItemValueObject::class.java
-            )
+                    ListProjectsResponseWithProjectsServerlessFunctionRegionProjectsSecurityFirewallRoutesItemHasItemValueObject::class
+                        .java
+                )
             for (objectType in objectTypes) {
                 try {
                     return mapper.convertValue(node, objectType)
@@ -40,25 +51,34 @@ sealed interface ListProjectsResponseWithProjectsItemServerlessFunctionRegionPro
                 }
             }
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemSecurityFirewallRoutesItemHasItemValue::class.java,
-                    "no ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemSecurityFirewallRoutesItemHasItemValue branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemSecurityFirewallRoutesItemHasItemValue::class
+                            .java,
+                        "no ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemSecurityFirewallRoutesItemHasItemValue branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class StringValue(@get:JsonValue val value: String) : ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemSecurityFirewallRoutesItemHasItemValue
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class StringValue(@get:JsonValue val value: String) :
+        ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemSecurityFirewallRoutesItemHasItemValue
 
     companion object {
-        fun of(value: String): ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemSecurityFirewallRoutesItemHasItemValue =
+        fun of(
+            value: String
+        ): ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemSecurityFirewallRoutesItemHasItemValue =
             StringValue(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ListProjectsResponseWithProjectsServerlessFunctionRegionProjectsSecurityFirewallRoutesMissingItemValueObject(
     val eq: String? = null,
     val gt: Double? = null,
@@ -71,26 +91,38 @@ data class ListProjectsResponseWithProjectsServerlessFunctionRegionProjectsSecur
     val ninc: List<String>? = null,
     val pre: String? = null,
     val re: String? = null,
-    val suf: String? = null
-) : SdkResource(),
-ListProjectsResponseWithProjectsServerlessFunctionRegionProjectsItemSecurityFirewallRoutesItemMissingItemValue
+    val suf: String? = null,
+) :
+    SdkResource(),
+    ListProjectsResponseWithProjectsServerlessFunctionRegionProjectsItemSecurityFirewallRoutesItemMissingItemValue
 
 @JsonDeserialize(
-    using = ListProjectsResponseWithProjectsServerlessFunctionRegionProjectsItemSecurityFirewallRoutesItemMissingItemValue.Deserializer::class
+    using =
+        ListProjectsResponseWithProjectsServerlessFunctionRegionProjectsItemSecurityFirewallRoutesItemMissingItemValue
+            .Deserializer::class
 )
 sealed interface ListProjectsResponseWithProjectsServerlessFunctionRegionProjectsItemSecurityFirewallRoutesItemMissingItemValue {
     /** Chooses the branch this payload is shaped like. */
-    class Deserializer : JsonDeserializer<ListProjectsResponseWithProjectsServerlessFunctionRegionProjectsItemSecurityFirewallRoutesItemMissingItemValue>() {
+    class Deserializer :
+        JsonDeserializer<
+            ListProjectsResponseWithProjectsServerlessFunctionRegionProjectsItemSecurityFirewallRoutesItemMissingItemValue
+        >() {
         override fun deserialize(
             parser: JsonParser,
             context: DeserializationContext,
         ): ListProjectsResponseWithProjectsServerlessFunctionRegionProjectsItemSecurityFirewallRoutesItemMissingItemValue {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val objectTypes: List<Class<out ListProjectsResponseWithProjectsServerlessFunctionRegionProjectsItemSecurityFirewallRoutesItemMissingItemValue>> =
+            val objectTypes:
+                List<
+                    Class<
+                        out ListProjectsResponseWithProjectsServerlessFunctionRegionProjectsItemSecurityFirewallRoutesItemMissingItemValue
+                    >
+                > =
                 listOf(
-                ListProjectsResponseWithProjectsServerlessFunctionRegionProjectsSecurityFirewallRoutesMissingItemValueObject::class.java
-            )
+                    ListProjectsResponseWithProjectsServerlessFunctionRegionProjectsSecurityFirewallRoutesMissingItemValueObject::class
+                        .java
+                )
             for (objectType in objectTypes) {
                 try {
                     return mapper.convertValue(node, objectType)
@@ -99,30 +131,43 @@ sealed interface ListProjectsResponseWithProjectsServerlessFunctionRegionProject
                 }
             }
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    ListProjectsResponseWithProjectsServerlessFunctionRegionProjectsItemSecurityFirewallRoutesItemMissingItemValue::class.java,
-                    "no ListProjectsResponseWithProjectsServerlessFunctionRegionProjectsItemSecurityFirewallRoutesItemMissingItemValue branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        ListProjectsResponseWithProjectsServerlessFunctionRegionProjectsItemSecurityFirewallRoutesItemMissingItemValue::class
+                            .java,
+                        "no ListProjectsResponseWithProjectsServerlessFunctionRegionProjectsItemSecurityFirewallRoutesItemMissingItemValue branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class StringValue(@get:JsonValue val value: String) : ListProjectsResponseWithProjectsServerlessFunctionRegionProjectsItemSecurityFirewallRoutesItemMissingItemValue
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class StringValue(@get:JsonValue val value: String) :
+        ListProjectsResponseWithProjectsServerlessFunctionRegionProjectsItemSecurityFirewallRoutesItemMissingItemValue
 
     companion object {
-        fun of(value: String): ListProjectsResponseWithProjectsServerlessFunctionRegionProjectsItemSecurityFirewallRoutesItemMissingItemValue =
+        fun of(
+            value: String
+        ): ListProjectsResponseWithProjectsServerlessFunctionRegionProjectsItemSecurityFirewallRoutesItemMissingItemValue =
             StringValue(value)
     }
 }
 
 @JsonDeserialize(
-    using = ListProjectsResponseWithProjectsServerlessFunctionRegionProjectsSecurityFirewallRoutesItemMitigateLogHeaders.Deserializer::class
+    using =
+        ListProjectsResponseWithProjectsServerlessFunctionRegionProjectsSecurityFirewallRoutesItemMitigateLogHeaders
+            .Deserializer::class
 )
 sealed interface ListProjectsResponseWithProjectsServerlessFunctionRegionProjectsSecurityFirewallRoutesItemMitigateLogHeaders {
     /** Chooses the branch this payload is shaped like. */
-    class Deserializer : JsonDeserializer<ListProjectsResponseWithProjectsServerlessFunctionRegionProjectsSecurityFirewallRoutesItemMitigateLogHeaders>() {
+    class Deserializer :
+        JsonDeserializer<
+            ListProjectsResponseWithProjectsServerlessFunctionRegionProjectsSecurityFirewallRoutesItemMitigateLogHeaders
+        >() {
         override fun deserialize(
             parser: JsonParser,
             context: DeserializationContext,
@@ -130,31 +175,46 @@ sealed interface ListProjectsResponseWithProjectsServerlessFunctionRegionProject
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isArray -> ListValue(mapper.convertValue(node, object : TypeReference<List<String>>() {}))
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    ListProjectsResponseWithProjectsServerlessFunctionRegionProjectsSecurityFirewallRoutesItemMitigateLogHeaders::class.java,
-                    "no ListProjectsResponseWithProjectsServerlessFunctionRegionProjectsSecurityFirewallRoutesItemMitigateLogHeaders branch accepts this payload")
+                node.isArray ->
+                    ListValue(mapper.convertValue(node, object : TypeReference<List<String>>() {}))
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        ListProjectsResponseWithProjectsServerlessFunctionRegionProjectsSecurityFirewallRoutesItemMitigateLogHeaders::class
+                            .java,
+                        "no ListProjectsResponseWithProjectsServerlessFunctionRegionProjectsSecurityFirewallRoutesItemMitigateLogHeaders branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class ListValue(@get:JsonValue val value: List<String>) : ListProjectsResponseWithProjectsServerlessFunctionRegionProjectsSecurityFirewallRoutesItemMitigateLogHeaders
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class ListValue(@get:JsonValue val value: List<String>) :
+        ListProjectsResponseWithProjectsServerlessFunctionRegionProjectsSecurityFirewallRoutesItemMitigateLogHeaders
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class StringValue(@get:JsonValue val value: String) : ListProjectsResponseWithProjectsServerlessFunctionRegionProjectsSecurityFirewallRoutesItemMitigateLogHeaders
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class StringValue(@get:JsonValue val value: String) :
+        ListProjectsResponseWithProjectsServerlessFunctionRegionProjectsSecurityFirewallRoutesItemMitigateLogHeaders
 
     companion object {
-        fun of(value: List<String>): ListProjectsResponseWithProjectsServerlessFunctionRegionProjectsSecurityFirewallRoutesItemMitigateLogHeaders =
+        fun of(
+            value: List<String>
+        ): ListProjectsResponseWithProjectsServerlessFunctionRegionProjectsSecurityFirewallRoutesItemMitigateLogHeaders =
             ListValue(value)
-        fun of(value: String): ListProjectsResponseWithProjectsServerlessFunctionRegionProjectsSecurityFirewallRoutesItemMitigateLogHeaders =
+
+        fun of(
+            value: String
+        ): ListProjectsResponseWithProjectsServerlessFunctionRegionProjectsSecurityFirewallRoutesItemMitigateLogHeaders =
             StringValue(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ListProjectsResponseWithProjectsServerlessFunctionRegionProjectsSecurityFirewallRoutesResponseHasValueObject(
     val eq: String? = null,
     val gt: Double? = null,
@@ -167,26 +227,38 @@ data class ListProjectsResponseWithProjectsServerlessFunctionRegionProjectsSecur
     val ninc: List<String>? = null,
     val pre: String? = null,
     val re: String? = null,
-    val suf: String? = null
-) : SdkResource(),
-ListProjectsResponseWithProjectsServerlessFunctionRegionProjectsSecurityFirewallRoutesItemResponseHasItemValue
+    val suf: String? = null,
+) :
+    SdkResource(),
+    ListProjectsResponseWithProjectsServerlessFunctionRegionProjectsSecurityFirewallRoutesItemResponseHasItemValue
 
 @JsonDeserialize(
-    using = ListProjectsResponseWithProjectsServerlessFunctionRegionProjectsSecurityFirewallRoutesItemResponseHasItemValue.Deserializer::class
+    using =
+        ListProjectsResponseWithProjectsServerlessFunctionRegionProjectsSecurityFirewallRoutesItemResponseHasItemValue
+            .Deserializer::class
 )
 sealed interface ListProjectsResponseWithProjectsServerlessFunctionRegionProjectsSecurityFirewallRoutesItemResponseHasItemValue {
     /** Chooses the branch this payload is shaped like. */
-    class Deserializer : JsonDeserializer<ListProjectsResponseWithProjectsServerlessFunctionRegionProjectsSecurityFirewallRoutesItemResponseHasItemValue>() {
+    class Deserializer :
+        JsonDeserializer<
+            ListProjectsResponseWithProjectsServerlessFunctionRegionProjectsSecurityFirewallRoutesItemResponseHasItemValue
+        >() {
         override fun deserialize(
             parser: JsonParser,
             context: DeserializationContext,
         ): ListProjectsResponseWithProjectsServerlessFunctionRegionProjectsSecurityFirewallRoutesItemResponseHasItemValue {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val objectTypes: List<Class<out ListProjectsResponseWithProjectsServerlessFunctionRegionProjectsSecurityFirewallRoutesItemResponseHasItemValue>> =
+            val objectTypes:
+                List<
+                    Class<
+                        out ListProjectsResponseWithProjectsServerlessFunctionRegionProjectsSecurityFirewallRoutesItemResponseHasItemValue
+                    >
+                > =
                 listOf(
-                ListProjectsResponseWithProjectsServerlessFunctionRegionProjectsSecurityFirewallRoutesResponseHasValueObject::class.java
-            )
+                    ListProjectsResponseWithProjectsServerlessFunctionRegionProjectsSecurityFirewallRoutesResponseHasValueObject::class
+                        .java
+                )
             for (objectType in objectTypes) {
                 try {
                     return mapper.convertValue(node, objectType)
@@ -195,25 +267,34 @@ sealed interface ListProjectsResponseWithProjectsServerlessFunctionRegionProject
                 }
             }
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    ListProjectsResponseWithProjectsServerlessFunctionRegionProjectsSecurityFirewallRoutesItemResponseHasItemValue::class.java,
-                    "no ListProjectsResponseWithProjectsServerlessFunctionRegionProjectsSecurityFirewallRoutesItemResponseHasItemValue branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        ListProjectsResponseWithProjectsServerlessFunctionRegionProjectsSecurityFirewallRoutesItemResponseHasItemValue::class
+                            .java,
+                        "no ListProjectsResponseWithProjectsServerlessFunctionRegionProjectsSecurityFirewallRoutesItemResponseHasItemValue branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class StringValue(@get:JsonValue val value: String) : ListProjectsResponseWithProjectsServerlessFunctionRegionProjectsSecurityFirewallRoutesItemResponseHasItemValue
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class StringValue(@get:JsonValue val value: String) :
+        ListProjectsResponseWithProjectsServerlessFunctionRegionProjectsSecurityFirewallRoutesItemResponseHasItemValue
 
     companion object {
-        fun of(value: String): ListProjectsResponseWithProjectsServerlessFunctionRegionProjectsSecurityFirewallRoutesItemResponseHasItemValue =
+        fun of(
+            value: String
+        ): ListProjectsResponseWithProjectsServerlessFunctionRegionProjectsSecurityFirewallRoutesItemResponseHasItemValue =
             StringValue(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemSecurityFirewallRoutesItemSrcObject(
     val eq: String? = null,
     val gt: Double? = null,
@@ -226,25 +307,38 @@ data class ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsI
     val ninc: List<String>? = null,
     val pre: String? = null,
     val re: String? = null,
-    val suf: String? = null
-) : SdkResource(), ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemSecurityFirewallRoutesItemSrc
+    val suf: String? = null,
+) :
+    SdkResource(),
+    ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemSecurityFirewallRoutesItemSrc
 
 @JsonDeserialize(
-    using = ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemSecurityFirewallRoutesItemSrc.Deserializer::class
+    using =
+        ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemSecurityFirewallRoutesItemSrc
+            .Deserializer::class
 )
 sealed interface ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemSecurityFirewallRoutesItemSrc {
     /** Chooses the branch this payload is shaped like. */
-    class Deserializer : JsonDeserializer<ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemSecurityFirewallRoutesItemSrc>() {
+    class Deserializer :
+        JsonDeserializer<
+            ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemSecurityFirewallRoutesItemSrc
+        >() {
         override fun deserialize(
             parser: JsonParser,
             context: DeserializationContext,
         ): ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemSecurityFirewallRoutesItemSrc {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val objectTypes: List<Class<out ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemSecurityFirewallRoutesItemSrc>> =
+            val objectTypes:
+                List<
+                    Class<
+                        out ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemSecurityFirewallRoutesItemSrc
+                    >
+                > =
                 listOf(
-                ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemSecurityFirewallRoutesItemSrcObject::class.java
-            )
+                    ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemSecurityFirewallRoutesItemSrcObject::class
+                        .java
+                )
             for (objectType in objectTypes) {
                 try {
                     return mapper.convertValue(node, objectType)
@@ -253,30 +347,43 @@ sealed interface ListProjectsResponseWithProjectsItemServerlessFunctionRegionPro
                 }
             }
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemSecurityFirewallRoutesItemSrc::class.java,
-                    "no ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemSecurityFirewallRoutesItemSrc branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemSecurityFirewallRoutesItemSrc::class
+                            .java,
+                        "no ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemSecurityFirewallRoutesItemSrc branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class StringValue(@get:JsonValue val value: String) : ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemSecurityFirewallRoutesItemSrc
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class StringValue(@get:JsonValue val value: String) :
+        ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemSecurityFirewallRoutesItemSrc
 
     companion object {
-        fun of(value: String): ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemSecurityFirewallRoutesItemSrc =
+        fun of(
+            value: String
+        ): ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemSecurityFirewallRoutesItemSrc =
             StringValue(value)
     }
 }
 
 @JsonDeserialize(
-    using = ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemSecurityLogHeaders.Deserializer::class
+    using =
+        ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemSecurityLogHeaders
+            .Deserializer::class
 )
 sealed interface ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemSecurityLogHeaders {
     /** Chooses the branch this payload is shaped like. */
-    class Deserializer : JsonDeserializer<ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemSecurityLogHeaders>() {
+    class Deserializer :
+        JsonDeserializer<
+            ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemSecurityLogHeaders
+        >() {
         override fun deserialize(
             parser: JsonParser,
             context: DeserializationContext,
@@ -284,36 +391,55 @@ sealed interface ListProjectsResponseWithProjectsItemServerlessFunctionRegionPro
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isArray -> ListValue(mapper.convertValue(node, object : TypeReference<List<String>>() {}))
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemSecurityLogHeaders::class.java,
-                    "no ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemSecurityLogHeaders branch accepts this payload")
+                node.isArray ->
+                    ListValue(mapper.convertValue(node, object : TypeReference<List<String>>() {}))
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemSecurityLogHeaders::class
+                            .java,
+                        "no ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemSecurityLogHeaders branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class ListValue(@get:JsonValue val value: List<String>) : ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemSecurityLogHeaders
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class ListValue(@get:JsonValue val value: List<String>) :
+        ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemSecurityLogHeaders
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class StringValue(@get:JsonValue val value: String) : ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemSecurityLogHeaders
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class StringValue(@get:JsonValue val value: String) :
+        ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemSecurityLogHeaders
 
     companion object {
-        fun of(value: List<String>): ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemSecurityLogHeaders =
+        fun of(
+            value: List<String>
+        ): ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemSecurityLogHeaders =
             ListValue(value)
-        fun of(value: String): ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemSecurityLogHeaders =
+
+        fun of(
+            value: String
+        ): ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemSecurityLogHeaders =
             StringValue(value)
     }
 }
 
 @JsonDeserialize(
-    using = ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemSecurityRulesetsValueLogHeaders.Deserializer::class
+    using =
+        ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemSecurityRulesetsValueLogHeaders
+            .Deserializer::class
 )
 sealed interface ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemSecurityRulesetsValueLogHeaders {
     /** Chooses the branch this payload is shaped like. */
-    class Deserializer : JsonDeserializer<ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemSecurityRulesetsValueLogHeaders>() {
+    class Deserializer :
+        JsonDeserializer<
+            ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemSecurityRulesetsValueLogHeaders
+        >() {
         override fun deserialize(
             parser: JsonParser,
             context: DeserializationContext,
@@ -321,36 +447,55 @@ sealed interface ListProjectsResponseWithProjectsItemServerlessFunctionRegionPro
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isArray -> ListValue(mapper.convertValue(node, object : TypeReference<List<String>>() {}))
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemSecurityRulesetsValueLogHeaders::class.java,
-                    "no ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemSecurityRulesetsValueLogHeaders branch accepts this payload")
+                node.isArray ->
+                    ListValue(mapper.convertValue(node, object : TypeReference<List<String>>() {}))
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemSecurityRulesetsValueLogHeaders::class
+                            .java,
+                        "no ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemSecurityRulesetsValueLogHeaders branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class ListValue(@get:JsonValue val value: List<String>) : ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemSecurityRulesetsValueLogHeaders
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class ListValue(@get:JsonValue val value: List<String>) :
+        ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemSecurityRulesetsValueLogHeaders
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class StringValue(@get:JsonValue val value: String) : ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemSecurityRulesetsValueLogHeaders
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class StringValue(@get:JsonValue val value: String) :
+        ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemSecurityRulesetsValueLogHeaders
 
     companion object {
-        fun of(value: List<String>): ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemSecurityRulesetsValueLogHeaders =
+        fun of(
+            value: List<String>
+        ): ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemSecurityRulesetsValueLogHeaders =
             ListValue(value)
-        fun of(value: String): ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemSecurityRulesetsValueLogHeaders =
+
+        fun of(
+            value: String
+        ): ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemSecurityRulesetsValueLogHeaders =
             StringValue(value)
     }
 }
 
 @JsonDeserialize(
-    using = ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemTargetsValueAliasAssigned.Deserializer::class
+    using =
+        ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemTargetsValueAliasAssigned
+            .Deserializer::class
 )
 sealed interface ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemTargetsValueAliasAssigned {
     /** Chooses the branch this payload is shaped like. */
-    class Deserializer : JsonDeserializer<ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemTargetsValueAliasAssigned>() {
+    class Deserializer :
+        JsonDeserializer<
+            ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemTargetsValueAliasAssigned
+        >() {
         override fun deserialize(
             parser: JsonParser,
             context: DeserializationContext,
@@ -358,298 +503,429 @@ sealed interface ListProjectsResponseWithProjectsItemServerlessFunctionRegionPro
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isNumber -> DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
-                node.isBoolean -> BooleanValue(mapper.convertValue(node, object : TypeReference<Boolean>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemTargetsValueAliasAssigned::class.java,
-                    "no ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemTargetsValueAliasAssigned branch accepts this payload")
+                node.isNumber ->
+                    DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
+                node.isBoolean ->
+                    BooleanValue(mapper.convertValue(node, object : TypeReference<Boolean>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemTargetsValueAliasAssigned::class
+                            .java,
+                        "no ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemTargetsValueAliasAssigned branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class DoubleValue(@get:JsonValue val value: Double) : ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemTargetsValueAliasAssigned
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class DoubleValue(@get:JsonValue val value: Double) :
+        ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemTargetsValueAliasAssigned
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class BooleanValue(@get:JsonValue val value: Boolean) : ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemTargetsValueAliasAssigned
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class BooleanValue(@get:JsonValue val value: Boolean) :
+        ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemTargetsValueAliasAssigned
 
     companion object {
-        fun of(value: Double): ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemTargetsValueAliasAssigned =
+        fun of(
+            value: Double
+        ): ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemTargetsValueAliasAssigned =
             DoubleValue(value)
-        fun of(value: Boolean): ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemTargetsValueAliasAssigned =
+
+        fun of(
+            value: Boolean
+        ): ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemTargetsValueAliasAssigned =
             BooleanValue(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ListProjectsResponseWithProjectsServerlessFunctionRegionProjectsTrustedSourcesOidcProvidersValueToWithSlugs(
     /**
-     * System environment slugs (`production`, `preview`) and/or custom environment slugs defined on the referenced
-     * project.
+     * System environment slugs (`production`, `preview`) and/or custom environment slugs defined on
+     * the referenced project.
      */
     val slugs: List<String>,
-    val preset: ListProjectsResponseProjectsServerlessFunctionRegionProjectsTrustedSourcesOidcProvidersToWithSlugsPresetEnum? =
-        null
-) : SdkResource(),
-ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemTrustedSourcesOidcProvidersValueItemTo
+    val preset:
+        ListProjectsResponseProjectsServerlessFunctionRegionProjectsTrustedSourcesOidcProvidersToWithSlugsPresetEnum? =
+        null,
+) :
+    SdkResource(),
+    ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemTrustedSourcesOidcProvidersValueItemTo
 
-class ListProjectsResponseProjectsServerlessFunctionRegionProjectsTrustedSourcesOidcProvidersToWithSlugsPresetEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class ListProjectsResponseProjectsServerlessFunctionRegionProjectsTrustedSourcesOidcProvidersToWithSlugsPresetEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is ListProjectsResponseProjectsServerlessFunctionRegionProjectsTrustedSourcesOidcProvidersToWithSlugsPresetEnum &&
+        other is
+            ListProjectsResponseProjectsServerlessFunctionRegionProjectsTrustedSourcesOidcProvidersToWithSlugsPresetEnum &&
             value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val ALL_CUSTOM = ListProjectsResponseProjectsServerlessFunctionRegionProjectsTrustedSourcesOidcProvidersToWithSlugsPresetEnum("all-custom")
+        val ALL_CUSTOM =
+            ListProjectsResponseProjectsServerlessFunctionRegionProjectsTrustedSourcesOidcProvidersToWithSlugsPresetEnum(
+                "all-custom"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = ListProjectsResponseProjectsServerlessFunctionRegionProjectsTrustedSourcesOidcProvidersToWithSlugsPresetEnum(value)
+        fun fromValue(value: String) =
+            ListProjectsResponseProjectsServerlessFunctionRegionProjectsTrustedSourcesOidcProvidersToWithSlugsPresetEnum(
+                value
+            )
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ListProjectsResponseWithProjectsServerlessFunctionRegionProjectsTrustedSourcesOidcProvidersValueToWithPreset(
-    val preset: ListProjectsResponseProjectsServerlessFunctionRegionProjectsTrustedSourcesOidcProvidersToWithPresetPresetEnum,
+    val preset:
+        ListProjectsResponseProjectsServerlessFunctionRegionProjectsTrustedSourcesOidcProvidersToWithPresetPresetEnum,
     /**
-     * System environment slugs (`production`, `preview`) and/or custom environment slugs defined on the referenced
-     * project.
+     * System environment slugs (`production`, `preview`) and/or custom environment slugs defined on
+     * the referenced project.
      */
-    val slugs: List<String>? = null
-) : SdkResource(),
-ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemTrustedSourcesOidcProvidersValueItemTo
+    val slugs: List<String>? = null,
+) :
+    SdkResource(),
+    ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemTrustedSourcesOidcProvidersValueItemTo
 
-class ListProjectsResponseProjectsServerlessFunctionRegionProjectsTrustedSourcesOidcProvidersToWithPresetPresetEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class ListProjectsResponseProjectsServerlessFunctionRegionProjectsTrustedSourcesOidcProvidersToWithPresetPresetEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is ListProjectsResponseProjectsServerlessFunctionRegionProjectsTrustedSourcesOidcProvidersToWithPresetPresetEnum &&
+        other is
+            ListProjectsResponseProjectsServerlessFunctionRegionProjectsTrustedSourcesOidcProvidersToWithPresetPresetEnum &&
             value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val ALL_CUSTOM = ListProjectsResponseProjectsServerlessFunctionRegionProjectsTrustedSourcesOidcProvidersToWithPresetPresetEnum("all-custom")
+        val ALL_CUSTOM =
+            ListProjectsResponseProjectsServerlessFunctionRegionProjectsTrustedSourcesOidcProvidersToWithPresetPresetEnum(
+                "all-custom"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = ListProjectsResponseProjectsServerlessFunctionRegionProjectsTrustedSourcesOidcProvidersToWithPresetPresetEnum(value)
+        fun fromValue(value: String) =
+            ListProjectsResponseProjectsServerlessFunctionRegionProjectsTrustedSourcesOidcProvidersToWithPresetPresetEnum(
+                value
+            )
     }
 }
 
 @JsonDeserialize(
-    using = ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemTrustedSourcesOidcProvidersValueItemTo.Deserializer::class
+    using =
+        ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemTrustedSourcesOidcProvidersValueItemTo
+            .Deserializer::class
 )
 sealed interface ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemTrustedSourcesOidcProvidersValueItemTo {
     /** Chooses the branch this payload is shaped like. */
-    class Deserializer : JsonDeserializer<ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemTrustedSourcesOidcProvidersValueItemTo>() {
+    class Deserializer :
+        JsonDeserializer<
+            ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemTrustedSourcesOidcProvidersValueItemTo
+        >() {
         override fun deserialize(
             parser: JsonParser,
             context: DeserializationContext,
         ): ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemTrustedSourcesOidcProvidersValueItemTo {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val objectTypes: List<Class<out ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemTrustedSourcesOidcProvidersValueItemTo>> =
+            val objectTypes:
+                List<
+                    Class<
+                        out ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemTrustedSourcesOidcProvidersValueItemTo
+                    >
+                > =
                 listOf(
-                ListProjectsResponseWithProjectsServerlessFunctionRegionProjectsTrustedSourcesOidcProvidersValueToWithSlugs::class.java,
-                ListProjectsResponseWithProjectsServerlessFunctionRegionProjectsTrustedSourcesOidcProvidersValueToWithPreset::class.java
-            )
-            dev.octri.showcase.vercel.sdkObjectBranch(mapper, node, objectTypes)?.let { return it }
+                    ListProjectsResponseWithProjectsServerlessFunctionRegionProjectsTrustedSourcesOidcProvidersValueToWithSlugs::class
+                        .java,
+                    ListProjectsResponseWithProjectsServerlessFunctionRegionProjectsTrustedSourcesOidcProvidersValueToWithPreset::class
+                        .java,
+                )
+            dev.octri.showcase.vercel.sdkObjectBranch(mapper, node, objectTypes)?.let {
+                return it
+            }
             return when {
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemTrustedSourcesOidcProvidersValueItemTo::class.java,
-                    "no ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemTrustedSourcesOidcProvidersValueItemTo branch accepts this payload")
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemTrustedSourcesOidcProvidersValueItemTo::class
+                            .java,
+                        "no ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemTrustedSourcesOidcProvidersValueItemTo branch accepts this payload",
+                    )
             }
         }
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ListProjectsResponseWithProjectsServerlessFunctionRegionProjectsTrustedSourcesProjectsCustomAllowFromWithSlugs(
     /**
-     * System environment slugs (`production`, `preview`) and/or custom environment slugs defined on the referenced
-     * project.
+     * System environment slugs (`production`, `preview`) and/or custom environment slugs defined on
+     * the referenced project.
      */
     val slugs: List<String>,
-    val preset: ListProjectsResponseProjectsServerlessFunctionRegionProjectsSourcesProjectsCustomAllowFromSlugsPresetEnum? =
-        null
-) : SdkResource(),
-ListProjectsResponseWithProjectsServerlessFunctionRegionProjectsTrustedSourcesProjectsValueCustomAllowItemFrom
+    val preset:
+        ListProjectsResponseProjectsServerlessFunctionRegionProjectsSourcesProjectsCustomAllowFromSlugsPresetEnum? =
+        null,
+) :
+    SdkResource(),
+    ListProjectsResponseWithProjectsServerlessFunctionRegionProjectsTrustedSourcesProjectsValueCustomAllowItemFrom
 
-class ListProjectsResponseProjectsServerlessFunctionRegionProjectsSourcesProjectsCustomAllowFromSlugsPresetEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class ListProjectsResponseProjectsServerlessFunctionRegionProjectsSourcesProjectsCustomAllowFromSlugsPresetEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is ListProjectsResponseProjectsServerlessFunctionRegionProjectsSourcesProjectsCustomAllowFromSlugsPresetEnum &&
+        other is
+            ListProjectsResponseProjectsServerlessFunctionRegionProjectsSourcesProjectsCustomAllowFromSlugsPresetEnum &&
             value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val ALL_CUSTOM = ListProjectsResponseProjectsServerlessFunctionRegionProjectsSourcesProjectsCustomAllowFromSlugsPresetEnum("all-custom")
+        val ALL_CUSTOM =
+            ListProjectsResponseProjectsServerlessFunctionRegionProjectsSourcesProjectsCustomAllowFromSlugsPresetEnum(
+                "all-custom"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = ListProjectsResponseProjectsServerlessFunctionRegionProjectsSourcesProjectsCustomAllowFromSlugsPresetEnum(value)
+        fun fromValue(value: String) =
+            ListProjectsResponseProjectsServerlessFunctionRegionProjectsSourcesProjectsCustomAllowFromSlugsPresetEnum(
+                value
+            )
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ListProjectsResponseProjectsServerlessFunctionRegionProjectsTrustedSourcesProjectsCustomAllowFromWithPreset(
-    val preset: ListProjectsResponseProjectsServerlessFunctionRegionProjectsSourcesProjectsCustomAllowFromPresetPresetEnum,
+    val preset:
+        ListProjectsResponseProjectsServerlessFunctionRegionProjectsSourcesProjectsCustomAllowFromPresetPresetEnum,
     /**
-     * System environment slugs (`production`, `preview`) and/or custom environment slugs defined on the referenced
-     * project.
+     * System environment slugs (`production`, `preview`) and/or custom environment slugs defined on
+     * the referenced project.
      */
-    val slugs: List<String>? = null
-) : SdkResource(),
-ListProjectsResponseWithProjectsServerlessFunctionRegionProjectsTrustedSourcesProjectsValueCustomAllowItemFrom
+    val slugs: List<String>? = null,
+) :
+    SdkResource(),
+    ListProjectsResponseWithProjectsServerlessFunctionRegionProjectsTrustedSourcesProjectsValueCustomAllowItemFrom
 
-class ListProjectsResponseProjectsServerlessFunctionRegionProjectsSourcesProjectsCustomAllowFromPresetPresetEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class ListProjectsResponseProjectsServerlessFunctionRegionProjectsSourcesProjectsCustomAllowFromPresetPresetEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is ListProjectsResponseProjectsServerlessFunctionRegionProjectsSourcesProjectsCustomAllowFromPresetPresetEnum &&
+        other is
+            ListProjectsResponseProjectsServerlessFunctionRegionProjectsSourcesProjectsCustomAllowFromPresetPresetEnum &&
             value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val ALL_CUSTOM = ListProjectsResponseProjectsServerlessFunctionRegionProjectsSourcesProjectsCustomAllowFromPresetPresetEnum("all-custom")
+        val ALL_CUSTOM =
+            ListProjectsResponseProjectsServerlessFunctionRegionProjectsSourcesProjectsCustomAllowFromPresetPresetEnum(
+                "all-custom"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = ListProjectsResponseProjectsServerlessFunctionRegionProjectsSourcesProjectsCustomAllowFromPresetPresetEnum(value)
+        fun fromValue(value: String) =
+            ListProjectsResponseProjectsServerlessFunctionRegionProjectsSourcesProjectsCustomAllowFromPresetPresetEnum(
+                value
+            )
     }
 }
 
 @JsonDeserialize(
-    using = ListProjectsResponseWithProjectsServerlessFunctionRegionProjectsTrustedSourcesProjectsValueCustomAllowItemFrom.Deserializer::class
+    using =
+        ListProjectsResponseWithProjectsServerlessFunctionRegionProjectsTrustedSourcesProjectsValueCustomAllowItemFrom
+            .Deserializer::class
 )
 sealed interface ListProjectsResponseWithProjectsServerlessFunctionRegionProjectsTrustedSourcesProjectsValueCustomAllowItemFrom {
     /** Chooses the branch this payload is shaped like. */
-    class Deserializer : JsonDeserializer<ListProjectsResponseWithProjectsServerlessFunctionRegionProjectsTrustedSourcesProjectsValueCustomAllowItemFrom>() {
+    class Deserializer :
+        JsonDeserializer<
+            ListProjectsResponseWithProjectsServerlessFunctionRegionProjectsTrustedSourcesProjectsValueCustomAllowItemFrom
+        >() {
         override fun deserialize(
             parser: JsonParser,
             context: DeserializationContext,
         ): ListProjectsResponseWithProjectsServerlessFunctionRegionProjectsTrustedSourcesProjectsValueCustomAllowItemFrom {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val objectTypes: List<Class<out ListProjectsResponseWithProjectsServerlessFunctionRegionProjectsTrustedSourcesProjectsValueCustomAllowItemFrom>> =
+            val objectTypes:
+                List<
+                    Class<
+                        out ListProjectsResponseWithProjectsServerlessFunctionRegionProjectsTrustedSourcesProjectsValueCustomAllowItemFrom
+                    >
+                > =
                 listOf(
-                ListProjectsResponseWithProjectsServerlessFunctionRegionProjectsTrustedSourcesProjectsCustomAllowFromWithSlugs::class.java,
-                ListProjectsResponseProjectsServerlessFunctionRegionProjectsTrustedSourcesProjectsCustomAllowFromWithPreset::class.java
-            )
-            dev.octri.showcase.vercel.sdkObjectBranch(mapper, node, objectTypes)?.let { return it }
+                    ListProjectsResponseWithProjectsServerlessFunctionRegionProjectsTrustedSourcesProjectsCustomAllowFromWithSlugs::class
+                        .java,
+                    ListProjectsResponseProjectsServerlessFunctionRegionProjectsTrustedSourcesProjectsCustomAllowFromWithPreset::class
+                        .java,
+                )
+            dev.octri.showcase.vercel.sdkObjectBranch(mapper, node, objectTypes)?.let {
+                return it
+            }
             return when {
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    ListProjectsResponseWithProjectsServerlessFunctionRegionProjectsTrustedSourcesProjectsValueCustomAllowItemFrom::class.java,
-                    "no ListProjectsResponseWithProjectsServerlessFunctionRegionProjectsTrustedSourcesProjectsValueCustomAllowItemFrom branch accepts this payload")
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        ListProjectsResponseWithProjectsServerlessFunctionRegionProjectsTrustedSourcesProjectsValueCustomAllowItemFrom::class
+                            .java,
+                        "no ListProjectsResponseWithProjectsServerlessFunctionRegionProjectsTrustedSourcesProjectsValueCustomAllowItemFrom branch accepts this payload",
+                    )
             }
         }
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ListProjectsResponseWithProjectsServerlessFunctionRegionProjectsTrustedSourcesProjectsCustomAllowToWithSlugs(
     /**
-     * System environment slugs (`production`, `preview`) and/or custom environment slugs defined on the referenced
-     * project.
+     * System environment slugs (`production`, `preview`) and/or custom environment slugs defined on
+     * the referenced project.
      */
     val slugs: List<String>,
-    val preset: ListProjectsResponseProjectsServerlessFunctionRegionProjectsTrustedSourcesProjectsCustomAllowToSlugsPresetEnum? =
-        null
-) : SdkResource(),
-ListProjectsResponseWithProjectsServerlessFunctionRegionProjectsTrustedSourcesProjectsValueCustomAllowItemTo
+    val preset:
+        ListProjectsResponseProjectsServerlessFunctionRegionProjectsTrustedSourcesProjectsCustomAllowToSlugsPresetEnum? =
+        null,
+) :
+    SdkResource(),
+    ListProjectsResponseWithProjectsServerlessFunctionRegionProjectsTrustedSourcesProjectsValueCustomAllowItemTo
 
-class ListProjectsResponseProjectsServerlessFunctionRegionProjectsTrustedSourcesProjectsCustomAllowToSlugsPresetEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class ListProjectsResponseProjectsServerlessFunctionRegionProjectsTrustedSourcesProjectsCustomAllowToSlugsPresetEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is ListProjectsResponseProjectsServerlessFunctionRegionProjectsTrustedSourcesProjectsCustomAllowToSlugsPresetEnum &&
+        other is
+            ListProjectsResponseProjectsServerlessFunctionRegionProjectsTrustedSourcesProjectsCustomAllowToSlugsPresetEnum &&
             value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val ALL_CUSTOM = ListProjectsResponseProjectsServerlessFunctionRegionProjectsTrustedSourcesProjectsCustomAllowToSlugsPresetEnum("all-custom")
+        val ALL_CUSTOM =
+            ListProjectsResponseProjectsServerlessFunctionRegionProjectsTrustedSourcesProjectsCustomAllowToSlugsPresetEnum(
+                "all-custom"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = ListProjectsResponseProjectsServerlessFunctionRegionProjectsTrustedSourcesProjectsCustomAllowToSlugsPresetEnum(value)
+        fun fromValue(value: String) =
+            ListProjectsResponseProjectsServerlessFunctionRegionProjectsTrustedSourcesProjectsCustomAllowToSlugsPresetEnum(
+                value
+            )
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ListProjectsResponseWithProjectsServerlessFunctionRegionProjectsTrustedSourcesProjectsCustomAllowToWithPreset(
-    val preset: ListProjectsResponseProjectsServerlessFunctionRegionProjectsSourcesProjectsCustomAllowToPresetPresetEnum,
+    val preset:
+        ListProjectsResponseProjectsServerlessFunctionRegionProjectsSourcesProjectsCustomAllowToPresetPresetEnum,
     /**
-     * System environment slugs (`production`, `preview`) and/or custom environment slugs defined on the referenced
-     * project.
+     * System environment slugs (`production`, `preview`) and/or custom environment slugs defined on
+     * the referenced project.
      */
-    val slugs: List<String>? = null
-) : SdkResource(),
-ListProjectsResponseWithProjectsServerlessFunctionRegionProjectsTrustedSourcesProjectsValueCustomAllowItemTo
+    val slugs: List<String>? = null,
+) :
+    SdkResource(),
+    ListProjectsResponseWithProjectsServerlessFunctionRegionProjectsTrustedSourcesProjectsValueCustomAllowItemTo
 
-class ListProjectsResponseProjectsServerlessFunctionRegionProjectsSourcesProjectsCustomAllowToPresetPresetEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class ListProjectsResponseProjectsServerlessFunctionRegionProjectsSourcesProjectsCustomAllowToPresetPresetEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is ListProjectsResponseProjectsServerlessFunctionRegionProjectsSourcesProjectsCustomAllowToPresetPresetEnum &&
+        other is
+            ListProjectsResponseProjectsServerlessFunctionRegionProjectsSourcesProjectsCustomAllowToPresetPresetEnum &&
             value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val ALL_CUSTOM = ListProjectsResponseProjectsServerlessFunctionRegionProjectsSourcesProjectsCustomAllowToPresetPresetEnum("all-custom")
+        val ALL_CUSTOM =
+            ListProjectsResponseProjectsServerlessFunctionRegionProjectsSourcesProjectsCustomAllowToPresetPresetEnum(
+                "all-custom"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = ListProjectsResponseProjectsServerlessFunctionRegionProjectsSourcesProjectsCustomAllowToPresetPresetEnum(value)
+        fun fromValue(value: String) =
+            ListProjectsResponseProjectsServerlessFunctionRegionProjectsSourcesProjectsCustomAllowToPresetPresetEnum(
+                value
+            )
     }
 }
 
 @JsonDeserialize(
-    using = ListProjectsResponseWithProjectsServerlessFunctionRegionProjectsTrustedSourcesProjectsValueCustomAllowItemTo.Deserializer::class
+    using =
+        ListProjectsResponseWithProjectsServerlessFunctionRegionProjectsTrustedSourcesProjectsValueCustomAllowItemTo
+            .Deserializer::class
 )
 sealed interface ListProjectsResponseWithProjectsServerlessFunctionRegionProjectsTrustedSourcesProjectsValueCustomAllowItemTo {
     /** Chooses the branch this payload is shaped like. */
-    class Deserializer : JsonDeserializer<ListProjectsResponseWithProjectsServerlessFunctionRegionProjectsTrustedSourcesProjectsValueCustomAllowItemTo>() {
+    class Deserializer :
+        JsonDeserializer<
+            ListProjectsResponseWithProjectsServerlessFunctionRegionProjectsTrustedSourcesProjectsValueCustomAllowItemTo
+        >() {
         override fun deserialize(
             parser: JsonParser,
             context: DeserializationContext,
         ): ListProjectsResponseWithProjectsServerlessFunctionRegionProjectsTrustedSourcesProjectsValueCustomAllowItemTo {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val objectTypes: List<Class<out ListProjectsResponseWithProjectsServerlessFunctionRegionProjectsTrustedSourcesProjectsValueCustomAllowItemTo>> =
+            val objectTypes:
+                List<
+                    Class<
+                        out ListProjectsResponseWithProjectsServerlessFunctionRegionProjectsTrustedSourcesProjectsValueCustomAllowItemTo
+                    >
+                > =
                 listOf(
-                ListProjectsResponseWithProjectsServerlessFunctionRegionProjectsTrustedSourcesProjectsCustomAllowToWithSlugs::class.java,
-                ListProjectsResponseWithProjectsServerlessFunctionRegionProjectsTrustedSourcesProjectsCustomAllowToWithPreset::class.java
-            )
-            dev.octri.showcase.vercel.sdkObjectBranch(mapper, node, objectTypes)?.let { return it }
+                    ListProjectsResponseWithProjectsServerlessFunctionRegionProjectsTrustedSourcesProjectsCustomAllowToWithSlugs::class
+                        .java,
+                    ListProjectsResponseWithProjectsServerlessFunctionRegionProjectsTrustedSourcesProjectsCustomAllowToWithPreset::class
+                        .java,
+                )
+            dev.octri.showcase.vercel.sdkObjectBranch(mapper, node, objectTypes)?.let {
+                return it
+            }
             return when {
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    ListProjectsResponseWithProjectsServerlessFunctionRegionProjectsTrustedSourcesProjectsValueCustomAllowItemTo::class.java,
-                    "no ListProjectsResponseWithProjectsServerlessFunctionRegionProjectsTrustedSourcesProjectsValueCustomAllowItemTo branch accepts this payload")
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        ListProjectsResponseWithProjectsServerlessFunctionRegionProjectsTrustedSourcesProjectsValueCustomAllowItemTo::class
+                            .java,
+                        "no ListProjectsResponseWithProjectsServerlessFunctionRegionProjectsTrustedSourcesProjectsValueCustomAllowItemTo branch accepts this payload",
+                    )
             }
         }
     }

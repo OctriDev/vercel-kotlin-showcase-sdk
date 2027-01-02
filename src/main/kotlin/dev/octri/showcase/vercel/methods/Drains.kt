@@ -31,57 +31,39 @@ object Drains {
 
     data class CreateDrainFilter(
         val version: String,
-        val filter: CreateDrainRequestFilterFilter
+        val filter: CreateDrainRequestFilterFilter,
     ) : SdkResource()
 
     data class CreateDrainSamplingItem(
         val type: String,
-        /**
-         * Sampling rate from 0 to 1 (e.g., 0.1 for 10%)
-         */
+        /** Sampling rate from 0 to 1 (e.g., 0.1 for 10%) */
         val rate: Double,
-        /**
-         * Environment to apply sampling to
-         */
+        /** Environment to apply sampling to */
         val env: CreateDrainSamplingItemEnvEnum? = null,
-        /**
-         * Request path prefix to apply the sampling rule to
-         */
-        val requestPath: String? = null
+        /** Request path prefix to apply the sampling rule to */
+        val requestPath: String? = null,
     ) : SdkResource()
 
-    data class CreateDrainTransformsItem(
-        val id: String
-    ) : SdkResource()
+    data class CreateDrainTransformsItem(val id: String) : SdkResource()
 
-    data class GetDrainsResponse(
-        val drains: GetDrainsResponseDrains
-    ) : SdkResource()
+    data class GetDrainsResponse(val drains: GetDrainsResponseDrains) : SdkResource()
 
     data class UpdateDrainSamplingItem(
         val type: String,
-        /**
-         * Sampling rate from 0 to 1 (e.g., 0.1 for 10%)
-         */
+        /** Sampling rate from 0 to 1 (e.g., 0.1 for 10%) */
         val rate: Double,
-        /**
-         * Environment to apply sampling to
-         */
+        /** Environment to apply sampling to */
         val env: UpdateDrainSamplingItemEnvEnum? = null,
-        /**
-         * Request path prefix to apply the sampling rule to
-         */
-        val requestPath: String? = null
+        /** Request path prefix to apply the sampling rule to */
+        val requestPath: String? = null,
     ) : SdkResource()
 
-    data class UpdateDrainTransformsItem(
-        val id: String
-    ) : SdkResource()
+    data class UpdateDrainTransformsItem(val id: String) : SdkResource()
 
     /**
-     * Creates a new Drain with the supplied configuration. Provide `name`, `projects`, and `schemas`; configure
-     * `delivery` and optionally scope the Drain to project IDs with `projectIds`. You can also set filters, sampling
-     * rules, transforms, and a source.
+     * Creates a new Drain with the supplied configuration. Provide `name`, `projects`, and
+     * `schemas`; configure `delivery` and optionally scope the Drain to project IDs with
+     * `projectIds`. You can also set filters, sampling rules, transforms, and a source.
      *
      * Create a new Drain with the provided configuration.
      *
@@ -101,26 +83,30 @@ object Drains {
         sampling: List<CreateDrainSamplingItem>? = null,
         transforms: List<CreateDrainTransformsItem>? = null,
         source: CreateDrainRequestSource? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CreateDrainResponse {
         return createDrainWithRawResponse(
-            clientConfig,
-            name,
-            projects,
-            schemas,
-            teamId,
-            slug,
-            projectIds,
-            filter,
-            delivery,
-            sampling,
-            transforms,
-            source,
-            options
-        ).data
+                clientConfig,
+                name,
+                projects,
+                schemas,
+                teamId,
+                slug,
+                projectIds,
+                filter,
+                delivery,
+                sampling,
+                transforms,
+                source,
+                options,
+            )
+            .data
     }
 
-    /** [createDrain], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [createDrain], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun createDrainWithRawResponse(
         clientConfig: ClientConfig,
         name: String,
@@ -134,7 +120,7 @@ object Drains {
         sampling: List<CreateDrainSamplingItem>? = null,
         transforms: List<CreateDrainTransformsItem>? = null,
         source: CreateDrainRequestSource? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<CreateDrainResponse> {
         if (sampling != null) {
             Validation.validateItems("sampling", sampling, Validation.LengthOpts(max = 10))
@@ -145,27 +131,32 @@ object Drains {
                 "POST",
                 "/v1/drains",
                 config = clientConfig,
-                query = mapOf("teamId" to SdkClient.queryValue(teamId), "slug" to SdkClient.queryValue(slug)),
-                body = SdkClient.bodyMap(
-                    "name" to name,
-                    "projects" to projects,
-                    "schemas" to schemas,
-                    "projectIds" to SdkClient.omitIfNull(projectIds),
-                    "filter" to SdkClient.omitIfNull(filter),
-                    "delivery" to SdkClient.omitIfNull(delivery),
-                    "sampling" to SdkClient.omitIfNull(sampling),
-                    "transforms" to SdkClient.omitIfNull(transforms),
-                    "source" to SdkClient.omitIfNull(source)
-                ),
+                query =
+                    mapOf(
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
+                body =
+                    SdkClient.bodyMap(
+                        "name" to name,
+                        "projects" to projects,
+                        "schemas" to schemas,
+                        "projectIds" to SdkClient.omitIfNull(projectIds),
+                        "filter" to SdkClient.omitIfNull(filter),
+                        "delivery" to SdkClient.omitIfNull(delivery),
+                        "sampling" to SdkClient.omitIfNull(sampling),
+                        "transforms" to SdkClient.omitIfNull(transforms),
+                        "source" to SdkClient.omitIfNull(source),
+                    ),
                 operationId = "createDrain",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Lists drains owned by the authenticated team. Use `projectId` to filter the results and `includeMetadata` to
-     * control whether metadata is included; metadata is excluded by default.
+     * Lists drains owned by the authenticated team. Use `projectId` to filter the results and
+     * `includeMetadata` to control whether metadata is included; metadata is excluded by default.
      *
      * Allows to retrieve the list of Drains of the authenticated team.
      *
@@ -178,40 +169,52 @@ object Drains {
         includeMetadata: Boolean? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): GetDrainsResponse {
-        return getDrainsWithRawResponse(clientConfig, projectId, includeMetadata, teamId, slug, options).data
+        return getDrainsWithRawResponse(
+                clientConfig,
+                projectId,
+                includeMetadata,
+                teamId,
+                slug,
+                options,
+            )
+            .data
     }
 
-    /** [getDrains], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [getDrains], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun getDrainsWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String? = null,
         includeMetadata: Boolean? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<GetDrainsResponse> {
         return SdkClient.request<GetDrainsResponse>(
             SdkClient.RequestSpec(
                 "GET",
                 "/v1/drains",
                 config = clientConfig,
-                query = mapOf(
-                    "projectId" to SdkClient.queryValue(projectId),
-                    "includeMetadata" to SdkClient.queryValue(includeMetadata),
-                    "teamId" to SdkClient.queryValue(teamId),
-                    "slug" to SdkClient.queryValue(slug)
-                ),
+                query =
+                    mapOf(
+                        "projectId" to SdkClient.queryValue(projectId),
+                        "includeMetadata" to SdkClient.queryValue(includeMetadata),
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
                 operationId = "getDrains",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Deletes a specific Drain identified by its path parameter. Use `teamId` or `slug` to perform the request on
-     * behalf of a team. The successful response has no content.
+     * Deletes a specific Drain identified by its path parameter. Use `teamId` or `slug` to perform
+     * the request on behalf of a team. The successful response has no content.
      *
      * Delete a specific Drain by passing the drain id in the URL.
      *
@@ -223,35 +226,42 @@ object Drains {
         id: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return deleteDrainWithRawResponse(clientConfig, id, teamId, slug, options).data
     }
 
-    /** [deleteDrain], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [deleteDrain], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun deleteDrainWithRawResponse(
         clientConfig: ClientConfig,
         id: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
                 "DELETE",
                 "/v1/drains/${SdkClient.encodePathSegment(id, name = "id")}",
                 config = clientConfig,
-                query = mapOf("teamId" to SdkClient.queryValue(teamId), "slug" to SdkClient.queryValue(slug)),
+                query =
+                    mapOf(
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
                 operationId = "deleteDrain",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Retrieves a Drain by its identifier. Use `id` in the path to select the Drain, and use `teamId` or `slug` to make
-     * the request on behalf of a team.
+     * Retrieves a Drain by its identifier. Use `id` in the path to select the Drain, and use
+     * `teamId` or `slug` to make the request on behalf of a team.
      *
      * Get the information for a specific Drain by passing the drain id in the URL.
      *
@@ -263,35 +273,42 @@ object Drains {
         id: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): GetDrainResponse {
         return getDrainWithRawResponse(clientConfig, id, teamId, slug, options).data
     }
 
-    /** [getDrain], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [getDrain], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun getDrainWithRawResponse(
         clientConfig: ClientConfig,
         id: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<GetDrainResponse> {
         return SdkClient.request<GetDrainResponse>(
             SdkClient.RequestSpec(
                 "GET",
                 "/v1/drains/${SdkClient.encodePathSegment(id, name = "id")}",
                 config = clientConfig,
-                query = mapOf("teamId" to SdkClient.queryValue(teamId), "slug" to SdkClient.queryValue(slug)),
+                query =
+                    mapOf(
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
                 operationId = "getDrain",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Updates the configuration of an existing Drain. Send only the fields you want to change, such as `name`,
-     * `delivery`, or `status`; `status` can be `enabled` or `disabled`. You can also update its project scope, schemas,
-     * sampling rules, transforms, filter, or source.
+     * Updates the configuration of an existing Drain. Send only the fields you want to change, such
+     * as `name`, `delivery`, or `status`; `status` can be `enabled` or `disabled`. You can also
+     * update its project scope, schemas, sampling rules, transforms, filter, or source.
      *
      * Update the configuration of an existing drain.
      *
@@ -313,28 +330,32 @@ object Drains {
         transforms: List<UpdateDrainTransformsItem>? = null,
         status: UpdateDrainStatusEnum? = null,
         source: UpdateDrainRequestSource? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): UpdateDrainResponse {
         return updateDrainWithRawResponse(
-            clientConfig,
-            id,
-            teamId,
-            slug,
-            name,
-            projects,
-            projectIds,
-            filter,
-            schemas,
-            delivery,
-            sampling,
-            transforms,
-            status,
-            source,
-            options
-        ).data
+                clientConfig,
+                id,
+                teamId,
+                slug,
+                name,
+                projects,
+                projectIds,
+                filter,
+                schemas,
+                delivery,
+                sampling,
+                transforms,
+                status,
+                source,
+                options,
+            )
+            .data
     }
 
-    /** [updateDrain], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [updateDrain], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun updateDrainWithRawResponse(
         clientConfig: ClientConfig,
         id: String,
@@ -350,7 +371,7 @@ object Drains {
         transforms: List<UpdateDrainTransformsItem>? = null,
         status: UpdateDrainStatusEnum? = null,
         source: UpdateDrainRequestSource? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<UpdateDrainResponse> {
         if (sampling != null) {
             Validation.validateItems("sampling", sampling, Validation.LengthOpts(max = 10))
@@ -361,28 +382,34 @@ object Drains {
                 "PATCH",
                 "/v1/drains/${SdkClient.encodePathSegment(id, name = "id")}",
                 config = clientConfig,
-                query = mapOf("teamId" to SdkClient.queryValue(teamId), "slug" to SdkClient.queryValue(slug)),
-                body = SdkClient.bodyMap(
-                    "name" to SdkClient.omitIfNull(name),
-                    "projects" to SdkClient.omitIfNull(projects),
-                    "projectIds" to SdkClient.omitIfNull(projectIds),
-                    "filter" to SdkClient.omitIfNull(filter),
-                    "schemas" to SdkClient.omitIfNull(schemas),
-                    "delivery" to SdkClient.omitIfNull(delivery),
-                    "sampling" to SdkClient.omitIfNull(sampling),
-                    "transforms" to SdkClient.omitIfNull(transforms),
-                    "status" to SdkClient.omitIfNull(status),
-                    "source" to SdkClient.omitIfNull(source)
-                ),
+                query =
+                    mapOf(
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
+                body =
+                    SdkClient.bodyMap(
+                        "name" to SdkClient.omitIfNull(name),
+                        "projects" to SdkClient.omitIfNull(projects),
+                        "projectIds" to SdkClient.omitIfNull(projectIds),
+                        "filter" to SdkClient.omitIfNull(filter),
+                        "schemas" to SdkClient.omitIfNull(schemas),
+                        "delivery" to SdkClient.omitIfNull(delivery),
+                        "sampling" to SdkClient.omitIfNull(sampling),
+                        "transforms" to SdkClient.omitIfNull(transforms),
+                        "status" to SdkClient.omitIfNull(status),
+                        "source" to SdkClient.omitIfNull(source),
+                    ),
                 operationId = "updateDrain",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Validates a Drain delivery configuration by sending sample events. Provide `schemas` and `delivery` to check the
-     * configuration without creating or updating a Drain. The response reports the validation result.
+     * Validates a Drain delivery configuration by sending sample events. Provide `schemas` and
+     * `delivery` to check the configuration without creating or updating a Drain. The response
+     * reports the validation result.
      *
      * Validate the delivery configuration of a Drain using sample events.
      *
@@ -395,31 +422,37 @@ object Drains {
         delivery: TestDrainRequestDelivery,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): TestDrainResponse {
         return testDrainWithRawResponse(clientConfig, schemas, delivery, teamId, slug, options).data
     }
 
-    /** [testDrain], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [testDrain], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun testDrainWithRawResponse(
         clientConfig: ClientConfig,
         schemas: Map<String, Map<String, Any>>,
         delivery: TestDrainRequestDelivery,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<TestDrainResponse> {
         return SdkClient.request<TestDrainResponse>(
             SdkClient.RequestSpec(
                 "POST",
                 "/v1/drains/test",
                 config = clientConfig,
-                query = mapOf("teamId" to SdkClient.queryValue(teamId), "slug" to SdkClient.queryValue(slug)),
+                query =
+                    mapOf(
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
                 body = SdkClient.bodyMap("schemas" to schemas, "delivery" to delivery),
                 operationId = "testDrain",
-                options = options
+                options = options,
             )
         )
     }
-
 }

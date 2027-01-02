@@ -10,27 +10,24 @@ import dev.octri.showcase.vercel.SdkResponse
 
 internal object ProjectsUpdateMicrofrontendsOperation {
     /**
-     * Updates the microfrontends settings for a project. Use the optional fields to change the project's group,
-     * enablement, default application, route, or observability routing configuration. The two routing options can only
-     * be set for child applications.
+     * Updates the microfrontends settings for a project. Use the optional fields to change the
+     * project's group, enablement, default application, route, or observability routing
+     * configuration. The two routing options can only be set for child applications.
      *
      * Update the microfrontends settings for a project.
      *
      * @param projectId The unique project identifier
      * @param teamId The Team identifier to perform the request on behalf of.
      * @param slug The Team slug to perform the request on behalf of.
-     * @param microfrontendsGroupId The unique group identifier to add this
-     *   microfrontend to
+     * @param microfrontendsGroupId The unique group identifier to add this microfrontend to
      * @param enabled Enable or disable microfrontends for the project
-     * @param isDefaultApp Whether the application is the default application for the
-     *   microfrontends group
-     * @param defaultRoute The default route used for screenshots and preview links
-     *   for the project
-     * @param routeObservabilityToThisProject Whether observability data should be
-     *   routed to this project or a root project. Can only be set for child
-     *   applications.
-     * @param doNotRouteWithMicrofrontendsRouting Whether domains in this project
-     *   should route as a microfrontend. Can only be set for child applications.
+     * @param isDefaultApp Whether the application is the default application for the microfrontends
+     *   group
+     * @param defaultRoute The default route used for screenshots and preview links for the project
+     * @param routeObservabilityToThisProject Whether observability data should be routed to this
+     *   project or a root project. Can only be set for child applications.
+     * @param doNotRouteWithMicrofrontendsRouting Whether domains in this project should route as a
+     *   microfrontend. Can only be set for child applications.
      */
     suspend fun updateMicrofrontends(
         clientConfig: ClientConfig,
@@ -43,24 +40,28 @@ internal object ProjectsUpdateMicrofrontendsOperation {
         defaultRoute: String? = null,
         routeObservabilityToThisProject: Boolean? = null,
         doNotRouteWithMicrofrontendsRouting: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Projects.UpdateMicrofrontendsResponse {
         return updateMicrofrontendsWithRawResponse(
-            clientConfig,
-            projectId,
-            teamId,
-            slug,
-            microfrontendsGroupId,
-            enabled,
-            isDefaultApp,
-            defaultRoute,
-            routeObservabilityToThisProject,
-            doNotRouteWithMicrofrontendsRouting,
-            options
-        ).data
+                clientConfig,
+                projectId,
+                teamId,
+                slug,
+                microfrontendsGroupId,
+                enabled,
+                isDefaultApp,
+                defaultRoute,
+                routeObservabilityToThisProject,
+                doNotRouteWithMicrofrontendsRouting,
+                options,
+            )
+            .data
     }
 
-    /** [updateMicrofrontends], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [updateMicrofrontends], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun updateMicrofrontendsWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String,
@@ -72,7 +73,7 @@ internal object ProjectsUpdateMicrofrontendsOperation {
         defaultRoute: String? = null,
         routeObservabilityToThisProject: Boolean? = null,
         doNotRouteWithMicrofrontendsRouting: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Projects.UpdateMicrofrontendsResponse> {
         return SdkClient.request<Projects.UpdateMicrofrontendsResponse>(
             SdkClient.RequestSpec(
@@ -80,17 +81,24 @@ internal object ProjectsUpdateMicrofrontendsOperation {
                 "/v1/projects/${SdkClient.encodePathSegment(projectId, name = "projectId")}" +
                     "/microfrontends",
                 config = clientConfig,
-                query = mapOf("teamId" to SdkClient.queryValue(teamId), "slug" to SdkClient.queryValue(slug)),
-                body = SdkClient.bodyMap("microfrontendsGroupId" to
-                        SdkClient.omitIfNull(microfrontendsGroupId),
+                query =
+                    mapOf(
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
+                body =
+                    SdkClient.bodyMap(
+                        "microfrontendsGroupId" to SdkClient.omitIfNull(microfrontendsGroupId),
                         "enabled" to SdkClient.omitIfNull(enabled),
                         "isDefaultApp" to SdkClient.omitIfNull(isDefaultApp),
                         "defaultRoute" to SdkClient.omitIfNull(defaultRoute),
                         "routeObservabilityToThisProject" to
-                        SdkClient.omitIfNull(routeObservabilityToThisProject), "doNotRouteWithMicrofrontendsRouting" to
-                        SdkClient.omitIfNull(doNotRouteWithMicrofrontendsRouting)),
+                            SdkClient.omitIfNull(routeObservabilityToThisProject),
+                        "doNotRouteWithMicrofrontendsRouting" to
+                            SdkClient.omitIfNull(doNotRouteWithMicrofrontendsRouting),
+                    ),
                 operationId = "updateMicrofrontends",
-                options = options
+                options = options,
             )
         )
     }

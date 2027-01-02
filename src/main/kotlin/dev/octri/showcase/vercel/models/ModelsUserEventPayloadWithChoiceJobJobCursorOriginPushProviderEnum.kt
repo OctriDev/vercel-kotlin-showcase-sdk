@@ -18,20 +18,26 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import com.fasterxml.jackson.databind.exc.MismatchedInputException
 import dev.octri.showcase.vercel.SdkResource
 
-class UserEventPayloadWithChoiceJobJobCursorOriginPushProviderEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class UserEventPayloadWithChoiceJobJobCursorOriginPushProviderEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is UserEventPayloadWithChoiceJobJobCursorOriginPushProviderEnum && value == other.value
+        other is UserEventPayloadWithChoiceJobJobCursorOriginPushProviderEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val CURSOR_ORIGIN = UserEventPayloadWithChoiceJobJobCursorOriginPushProviderEnum("cursor-origin")
+        @JvmField
+        val CURSOR_ORIGIN =
+            UserEventPayloadWithChoiceJobJobCursorOriginPushProviderEnum("cursor-origin")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = UserEventPayloadWithChoiceJobJobCursorOriginPushProviderEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            UserEventPayloadWithChoiceJobJobCursorOriginPushProviderEnum(value)
     }
 }
 
@@ -43,146 +49,188 @@ enum class UserEventPayloadWithChoiceJobJobCursorOriginPushTypeEnum(@JsonValue v
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 /**
- * Since 6 Nov 2025 The verification status of the commit. - 'verified' if the commit is verified - 'unverified' if the
- * commit is not verified - 'unknown' if the commit verification status is unknown or not supported
+ * Since 6 Nov 2025 The verification status of the commit. - 'verified' if the commit is verified -
+ * 'unverified' if the commit is not verified - 'unknown' if the commit verification status is
+ * unknown or not supported
  */
-class UserEventPayloadWithChoiceJobJobCursorOriginPushCommitVerificationEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class UserEventPayloadWithChoiceJobJobCursorOriginPushCommitVerificationEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is UserEventPayloadWithChoiceJobJobCursorOriginPushCommitVerificationEnum && value == other.value
+        other is UserEventPayloadWithChoiceJobJobCursorOriginPushCommitVerificationEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val UNKNOWN = UserEventPayloadWithChoiceJobJobCursorOriginPushCommitVerificationEnum("unknown")
-        @JvmField val UNVERIFIED = UserEventPayloadWithChoiceJobJobCursorOriginPushCommitVerificationEnum("unverified")
-        @JvmField val VERIFIED = UserEventPayloadWithChoiceJobJobCursorOriginPushCommitVerificationEnum("verified")
+        @JvmField
+        val UNKNOWN =
+            UserEventPayloadWithChoiceJobJobCursorOriginPushCommitVerificationEnum("unknown")
+        @JvmField
+        val UNVERIFIED =
+            UserEventPayloadWithChoiceJobJobCursorOriginPushCommitVerificationEnum("unverified")
+        @JvmField
+        val VERIFIED =
+            UserEventPayloadWithChoiceJobJobCursorOriginPushCommitVerificationEnum("verified")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = UserEventPayloadWithChoiceJobJobCursorOriginPushCommitVerificationEnum(value)
+        fun fromValue(value: String) =
+            UserEventPayloadWithChoiceJobJobCursorOriginPushCommitVerificationEnum(value)
     }
 }
 
 /**
- * Since February 2022 All the hashtag-vercel tags found in the commit message triggering the deploy. For example, #VERCEL_DO_SOMETHING
+ * Since February 2022 All the hashtag-vercel tags found in the commit message triggering the
+ * deploy. For example, #VERCEL_DO_SOMETHING
  */
-class UserEventPayloadWithChoiceJobJobCursorOriginPushGitHashtagVercelItemEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class UserEventPayloadWithChoiceJobJobCursorOriginPushGitHashtagVercelItemEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is UserEventPayloadWithChoiceJobJobCursorOriginPushGitHashtagVercelItemEnum && value == other.value
+        other is UserEventPayloadWithChoiceJobJobCursorOriginPushGitHashtagVercelItemEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
         val VERCEL_BUILD_MACHINE_TURBO =
-            UserEventPayloadWithChoiceJobJobCursorOriginPushGitHashtagVercelItemEnum("#VERCEL_BUILD_MACHINE=TURBO")
+            UserEventPayloadWithChoiceJobJobCursorOriginPushGitHashtagVercelItemEnum(
+                "#VERCEL_BUILD_MACHINE=TURBO"
+            )
         @JvmField
-        val VERCEL_BUILD_PRIO_1 = UserEventPayloadWithChoiceJobJobCursorOriginPushGitHashtagVercelItemEnum("#VERCEL_BUILD_PRIO_1")
+        val VERCEL_BUILD_PRIO_1 =
+            UserEventPayloadWithChoiceJobJobCursorOriginPushGitHashtagVercelItemEnum(
+                "#VERCEL_BUILD_PRIO_1"
+            )
         @JvmField
-        val VERCEL_BUILD_PRIO_10 = UserEventPayloadWithChoiceJobJobCursorOriginPushGitHashtagVercelItemEnum("#VERCEL_BUILD_PRIO_10")
+        val VERCEL_BUILD_PRIO_10 =
+            UserEventPayloadWithChoiceJobJobCursorOriginPushGitHashtagVercelItemEnum(
+                "#VERCEL_BUILD_PRIO_10"
+            )
         @JvmField
-        val VERCEL_BUILD_PRIO_2 = UserEventPayloadWithChoiceJobJobCursorOriginPushGitHashtagVercelItemEnum("#VERCEL_BUILD_PRIO_2")
+        val VERCEL_BUILD_PRIO_2 =
+            UserEventPayloadWithChoiceJobJobCursorOriginPushGitHashtagVercelItemEnum(
+                "#VERCEL_BUILD_PRIO_2"
+            )
         @JvmField
-        val VERCEL_BUILD_PRIO_3 = UserEventPayloadWithChoiceJobJobCursorOriginPushGitHashtagVercelItemEnum("#VERCEL_BUILD_PRIO_3")
+        val VERCEL_BUILD_PRIO_3 =
+            UserEventPayloadWithChoiceJobJobCursorOriginPushGitHashtagVercelItemEnum(
+                "#VERCEL_BUILD_PRIO_3"
+            )
         @JvmField
-        val VERCEL_BUILD_PRIO_4 = UserEventPayloadWithChoiceJobJobCursorOriginPushGitHashtagVercelItemEnum("#VERCEL_BUILD_PRIO_4")
+        val VERCEL_BUILD_PRIO_4 =
+            UserEventPayloadWithChoiceJobJobCursorOriginPushGitHashtagVercelItemEnum(
+                "#VERCEL_BUILD_PRIO_4"
+            )
         @JvmField
-        val VERCEL_BUILD_PRIO_5 = UserEventPayloadWithChoiceJobJobCursorOriginPushGitHashtagVercelItemEnum("#VERCEL_BUILD_PRIO_5")
+        val VERCEL_BUILD_PRIO_5 =
+            UserEventPayloadWithChoiceJobJobCursorOriginPushGitHashtagVercelItemEnum(
+                "#VERCEL_BUILD_PRIO_5"
+            )
         @JvmField
-        val VERCEL_BUILD_PRIO_6 = UserEventPayloadWithChoiceJobJobCursorOriginPushGitHashtagVercelItemEnum("#VERCEL_BUILD_PRIO_6")
+        val VERCEL_BUILD_PRIO_6 =
+            UserEventPayloadWithChoiceJobJobCursorOriginPushGitHashtagVercelItemEnum(
+                "#VERCEL_BUILD_PRIO_6"
+            )
         @JvmField
-        val VERCEL_BUILD_PRIO_7 = UserEventPayloadWithChoiceJobJobCursorOriginPushGitHashtagVercelItemEnum("#VERCEL_BUILD_PRIO_7")
+        val VERCEL_BUILD_PRIO_7 =
+            UserEventPayloadWithChoiceJobJobCursorOriginPushGitHashtagVercelItemEnum(
+                "#VERCEL_BUILD_PRIO_7"
+            )
         @JvmField
-        val VERCEL_BUILD_PRIO_8 = UserEventPayloadWithChoiceJobJobCursorOriginPushGitHashtagVercelItemEnum("#VERCEL_BUILD_PRIO_8")
+        val VERCEL_BUILD_PRIO_8 =
+            UserEventPayloadWithChoiceJobJobCursorOriginPushGitHashtagVercelItemEnum(
+                "#VERCEL_BUILD_PRIO_8"
+            )
         @JvmField
-        val VERCEL_BUILD_PRIO_9 = UserEventPayloadWithChoiceJobJobCursorOriginPushGitHashtagVercelItemEnum("#VERCEL_BUILD_PRIO_9")
+        val VERCEL_BUILD_PRIO_9 =
+            UserEventPayloadWithChoiceJobJobCursorOriginPushGitHashtagVercelItemEnum(
+                "#VERCEL_BUILD_PRIO_9"
+            )
         @JvmField
         val VERCEL_SDDJ_AFTER_GET_REPO_FORCE_CANCEL =
             UserEventPayloadWithChoiceJobJobCursorOriginPushGitHashtagVercelItemEnum(
-            "#VERCEL_SDDJ_AFTER_GET_REPO_FORCE_CANCEL"
-        )
+                "#VERCEL_SDDJ_AFTER_GET_REPO_FORCE_CANCEL"
+            )
         @JvmField
         val VERCEL_SDDJ_AFTER_GET_REPO_FORCE_ERROR =
             UserEventPayloadWithChoiceJobJobCursorOriginPushGitHashtagVercelItemEnum(
-            "#VERCEL_SDDJ_AFTER_GET_REPO_FORCE_ERROR"
-        )
+                "#VERCEL_SDDJ_AFTER_GET_REPO_FORCE_ERROR"
+            )
         @JvmField
         val VERCEL_SDDJ_AFTER_VERIFY_FORCE_CANCEL =
             UserEventPayloadWithChoiceJobJobCursorOriginPushGitHashtagVercelItemEnum(
-            "#VERCEL_SDDJ_AFTER_VERIFY_FORCE_CANCEL"
-        )
+                "#VERCEL_SDDJ_AFTER_VERIFY_FORCE_CANCEL"
+            )
         @JvmField
         val VERCEL_SDDJ_AFTER_VERIFY_FORCE_ERROR =
-            UserEventPayloadWithChoiceJobJobCursorOriginPushGitHashtagVercelItemEnum("#VERCEL_SDDJ_AFTER_VERIFY_FORCE_ERROR")
+            UserEventPayloadWithChoiceJobJobCursorOriginPushGitHashtagVercelItemEnum(
+                "#VERCEL_SDDJ_AFTER_VERIFY_FORCE_ERROR"
+            )
         @JvmField
         val VERCEL_SDDJ_BEFORE_BUILD_JOB_QUEUED_ERROR =
             UserEventPayloadWithChoiceJobJobCursorOriginPushGitHashtagVercelItemEnum(
-            "#VERCEL_SDDJ_BEFORE_BUILD_JOB_QUEUED_ERROR"
-        )
+                "#VERCEL_SDDJ_BEFORE_BUILD_JOB_QUEUED_ERROR"
+            )
         @JvmField
         val VERCEL_SDDJ_FORCE_GIT_FORK_ERROR =
-            UserEventPayloadWithChoiceJobJobCursorOriginPushGitHashtagVercelItemEnum("#VERCEL_SDDJ_FORCE_GIT_FORK_ERROR")
+            UserEventPayloadWithChoiceJobJobCursorOriginPushGitHashtagVercelItemEnum(
+                "#VERCEL_SDDJ_FORCE_GIT_FORK_ERROR"
+            )
         @JvmField
-        val VERCEL_SKIP = UserEventPayloadWithChoiceJobJobCursorOriginPushGitHashtagVercelItemEnum("#VERCEL_SKIP")
+        val VERCEL_SKIP =
+            UserEventPayloadWithChoiceJobJobCursorOriginPushGitHashtagVercelItemEnum("#VERCEL_SKIP")
         @JvmField
-        val VERCEL_V0_MESSAGE = UserEventPayloadWithChoiceJobJobCursorOriginPushGitHashtagVercelItemEnum("#VERCEL_V0_MESSAGE")
+        val VERCEL_V0_MESSAGE =
+            UserEventPayloadWithChoiceJobJobCursorOriginPushGitHashtagVercelItemEnum(
+                "#VERCEL_V0_MESSAGE"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = UserEventPayloadWithChoiceJobJobCursorOriginPushGitHashtagVercelItemEnum(value)
+        fun fromValue(value: String) =
+            UserEventPayloadWithChoiceJobJobCursorOriginPushGitHashtagVercelItemEnum(value)
     }
 }
 
-/**
- * Cursor Origin
- */
+/** Cursor Origin */
 data class UserEventPayloadWithChoiceJobJobCursorOriginNowCommentHeadInfo(
-    /**
-     * Owner (namespace) slug, e.g. `acme`.
-     */
+    /** Owner (namespace) slug, e.g. `acme`. */
     val owner: String,
-    /**
-     * Origin namespace id (`ns_…`).
-     */
+    /** Origin namespace id (`ns_…`). */
     val ownerId: String,
     val ref: String,
-    /**
-     * Repository name, e.g. `api`.
-     */
+    /** Repository name, e.g. `api`. */
     val repo: String,
-    /**
-     * Origin repository id.
-     */
+    /** Origin repository id. */
     val repoId: String,
-    val sha: String
+    val sha: String,
 ) : SdkResource()
 
 data class UserEventPayloadWithChoiceJobJobCursorOriginNowCommentGitComments(
     val onCommit: Boolean,
-    val onPullRequest: Boolean
+    val onPullRequest: Boolean,
 ) : SdkResource()
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class UserEventPayloadWithChoiceJobJobCursorOriginNowComment(
-    /**
-     * Cursor Origin
-     */
+    /** Cursor Origin */
     val headInfo: UserEventPayloadWithChoiceJobJobCursorOriginNowCommentHeadInfo,
-    /**
-     * Origin installation id (`i_…`) used to resolve the credential.
-     */
+    /** Origin installation id (`i_…`) used to resolve the credential. */
     val installationId: String,
     val owner: String,
     val prId: Double,
@@ -195,29 +243,35 @@ data class UserEventPayloadWithChoiceJobJobCursorOriginNowComment(
     val customEnvId: Any? = null,
     val eventful: Boolean? = null,
     val gitComments: UserEventPayloadWithChoiceJobJobCursorOriginNowCommentGitComments? = null,
-    val linkedProjectId: String? = null
+    val linkedProjectId: String? = null,
 ) : SdkResource(), UserEventPayloadWithChoiceJobJob
 
-class UserEventPayloadWithChoiceJobJobCursorOriginNowCommentProviderEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class UserEventPayloadWithChoiceJobJobCursorOriginNowCommentProviderEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is UserEventPayloadWithChoiceJobJobCursorOriginNowCommentProviderEnum && value == other.value
+        other is UserEventPayloadWithChoiceJobJobCursorOriginNowCommentProviderEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val CURSOR_ORIGIN = UserEventPayloadWithChoiceJobJobCursorOriginNowCommentProviderEnum("cursor-origin")
+        val CURSOR_ORIGIN =
+            UserEventPayloadWithChoiceJobJobCursorOriginNowCommentProviderEnum("cursor-origin")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = UserEventPayloadWithChoiceJobJobCursorOriginNowCommentProviderEnum(value)
+        fun fromValue(value: String) =
+            UserEventPayloadWithChoiceJobJobCursorOriginNowCommentProviderEnum(value)
     }
 }
 
-enum class UserEventPayloadWithChoiceJobJobCursorOriginNowCommentTypeEnum(@JsonValue val value: String) {
+enum class UserEventPayloadWithChoiceJobJobCursorOriginNowCommentTypeEnum(
+    @JsonValue val value: String
+) {
     CURSOR_ORIGIN_NOW_COMMENT("cursor-origin-now-comment");
 
     override fun toString() = value
@@ -225,124 +279,223 @@ enum class UserEventPayloadWithChoiceJobJobCursorOriginNowCommentTypeEnum(@JsonV
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 @JsonTypeInfo(use = JsonTypeInfo.Id.NAME, property = "type", visible = true)
 @JsonSubTypes(
-    JsonSubTypes.Type(value = UserEventPayloadWithChoiceJobJobBitbucketPush::class, name = "bitbucket-push"),
+    JsonSubTypes.Type(
+        value = UserEventPayloadWithChoiceJobJobBitbucketPush::class,
+        name = "bitbucket-push",
+    ),
     JsonSubTypes.Type(
         value = UserEventPayloadWithChoiceJobJobBitbucketNowComment::class,
-        name = "bitbucket-now-comment"
+        name = "bitbucket-now-comment",
     ),
     JsonSubTypes.Type(value = UserEventPayloadWithChoiceJobJobPr::class, name = "pr"),
     JsonSubTypes.Type(value = UserEventPayloadWithChoiceJobJobPush::class, name = "push"),
-    JsonSubTypes.Type(value = UserEventPayloadWithChoiceJobJobNowComment::class, name = "now-comment"),
-    JsonSubTypes.Type(value = UserEventPayloadWithChoiceJobJobGitlabPush::class, name = "gitlab-push"),
-    JsonSubTypes.Type(value = UserEventPayloadWithChoiceJobJobGitlabNowComment::class, name = "gitlab-now-comment"),
-    JsonSubTypes.Type(value = UserEventPayloadWithChoiceJobJobVercelPush::class, name = "vercel-push"),
-    JsonSubTypes.Type(value = UserEventPayloadWithChoiceJobJobCursorOriginPush::class, name = "cursor-origin-push"),
+    JsonSubTypes.Type(
+        value = UserEventPayloadWithChoiceJobJobNowComment::class,
+        name = "now-comment",
+    ),
+    JsonSubTypes.Type(
+        value = UserEventPayloadWithChoiceJobJobGitlabPush::class,
+        name = "gitlab-push",
+    ),
+    JsonSubTypes.Type(
+        value = UserEventPayloadWithChoiceJobJobGitlabNowComment::class,
+        name = "gitlab-now-comment",
+    ),
+    JsonSubTypes.Type(
+        value = UserEventPayloadWithChoiceJobJobVercelPush::class,
+        name = "vercel-push",
+    ),
+    JsonSubTypes.Type(
+        value = UserEventPayloadWithChoiceJobJobCursorOriginPush::class,
+        name = "cursor-origin-push",
+    ),
     JsonSubTypes.Type(
         value = UserEventPayloadWithChoiceJobJobCursorOriginNowComment::class,
-        name = "cursor-origin-now-comment"
-    )
+        name = "cursor-origin-now-comment",
+    ),
 )
 sealed interface UserEventPayloadWithChoiceJobJob
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-data class UserEventPayloadWithChoiceMapNextNextValueWithAccessGroupId(
-    val accessGroupId: String
-) : SdkResource(), UserEventPayloadWithChoiceMapNextNextValue
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+data class UserEventPayloadWithChoiceMapNextNextValueWithAccessGroupId(val accessGroupId: String) :
+    SdkResource(), UserEventPayloadWithChoiceMapNextNextValue
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class UserEventPayloadWithChoiceMapNextNextValueWithTeamRoles(
     val teamRoles: List<UserEventPayloadWithChoiceMapNextNextValueWithTeamRolesTeamRolesItemEnum>,
-    val teamPermissions: List<UserEventPayloadWithChoiceMapNextNextValueWithTeamRolesTeamPermissionsItemEnum>? = null
+    val teamPermissions:
+        List<UserEventPayloadWithChoiceMapNextNextValueWithTeamRolesTeamPermissionsItemEnum>? =
+        null,
 ) : SdkResource(), UserEventPayloadWithChoiceMapNextNextValue
 
-class UserEventPayloadWithChoiceMapNextNextValueWithTeamRolesTeamRolesItemEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class UserEventPayloadWithChoiceMapNextNextValueWithTeamRolesTeamRolesItemEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is UserEventPayloadWithChoiceMapNextNextValueWithTeamRolesTeamRolesItemEnum && value == other.value
+        other is UserEventPayloadWithChoiceMapNextNextValueWithTeamRolesTeamRolesItemEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val BILLING = UserEventPayloadWithChoiceMapNextNextValueWithTeamRolesTeamRolesItemEnum("BILLING")
         @JvmField
-        val CONTRIBUTOR = UserEventPayloadWithChoiceMapNextNextValueWithTeamRolesTeamRolesItemEnum("CONTRIBUTOR")
-        @JvmField val DEVELOPER = UserEventPayloadWithChoiceMapNextNextValueWithTeamRolesTeamRolesItemEnum("DEVELOPER")
-        @JvmField val MEMBER = UserEventPayloadWithChoiceMapNextNextValueWithTeamRolesTeamRolesItemEnum("MEMBER")
-        @JvmField val OWNER = UserEventPayloadWithChoiceMapNextNextValueWithTeamRolesTeamRolesItemEnum("OWNER")
-        @JvmField val SECURITY = UserEventPayloadWithChoiceMapNextNextValueWithTeamRolesTeamRolesItemEnum("SECURITY")
-        @JvmField val VIEWER = UserEventPayloadWithChoiceMapNextNextValueWithTeamRolesTeamRolesItemEnum("VIEWER")
+        val BILLING =
+            UserEventPayloadWithChoiceMapNextNextValueWithTeamRolesTeamRolesItemEnum("BILLING")
         @JvmField
-        val VIEWER_FOR_PLUS = UserEventPayloadWithChoiceMapNextNextValueWithTeamRolesTeamRolesItemEnum("VIEWER_FOR_PLUS")
+        val CONTRIBUTOR =
+            UserEventPayloadWithChoiceMapNextNextValueWithTeamRolesTeamRolesItemEnum("CONTRIBUTOR")
+        @JvmField
+        val DEVELOPER =
+            UserEventPayloadWithChoiceMapNextNextValueWithTeamRolesTeamRolesItemEnum("DEVELOPER")
+        @JvmField
+        val MEMBER =
+            UserEventPayloadWithChoiceMapNextNextValueWithTeamRolesTeamRolesItemEnum("MEMBER")
+        @JvmField
+        val OWNER =
+            UserEventPayloadWithChoiceMapNextNextValueWithTeamRolesTeamRolesItemEnum("OWNER")
+        @JvmField
+        val SECURITY =
+            UserEventPayloadWithChoiceMapNextNextValueWithTeamRolesTeamRolesItemEnum("SECURITY")
+        @JvmField
+        val VIEWER =
+            UserEventPayloadWithChoiceMapNextNextValueWithTeamRolesTeamRolesItemEnum("VIEWER")
+        @JvmField
+        val VIEWER_FOR_PLUS =
+            UserEventPayloadWithChoiceMapNextNextValueWithTeamRolesTeamRolesItemEnum(
+                "VIEWER_FOR_PLUS"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = UserEventPayloadWithChoiceMapNextNextValueWithTeamRolesTeamRolesItemEnum(value)
+        fun fromValue(value: String) =
+            UserEventPayloadWithChoiceMapNextNextValueWithTeamRolesTeamRolesItemEnum(value)
     }
 }
 
-class UserEventPayloadWithChoiceMapNextNextValueWithTeamRolesTeamPermissionsItemEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class UserEventPayloadWithChoiceMapNextNextValueWithTeamRolesTeamPermissionsItemEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is UserEventPayloadWithChoiceMapNextNextValueWithTeamRolesTeamPermissionsItemEnum && value == other.value
+        other is UserEventPayloadWithChoiceMapNextNextValueWithTeamRolesTeamPermissionsItemEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val AIGATEWAYBUDGETMANAGER = UserEventPayloadWithChoiceMapNextNextValueWithTeamRolesTeamPermissionsItemEnum("AiGatewayBudgetManager")
+        val AIGATEWAYBUDGETMANAGER =
+            UserEventPayloadWithChoiceMapNextNextValueWithTeamRolesTeamPermissionsItemEnum(
+                "AiGatewayBudgetManager"
+            )
         @JvmField
-        val AIGATEWAYCREDITS = UserEventPayloadWithChoiceMapNextNextValueWithTeamRolesTeamPermissionsItemEnum("AiGatewayCredits")
+        val AIGATEWAYCREDITS =
+            UserEventPayloadWithChoiceMapNextNextValueWithTeamRolesTeamPermissionsItemEnum(
+                "AiGatewayCredits"
+            )
         @JvmField
-        val AIGATEWAYSETTINGS = UserEventPayloadWithChoiceMapNextNextValueWithTeamRolesTeamPermissionsItemEnum("AiGatewaySettings")
+        val AIGATEWAYSETTINGS =
+            UserEventPayloadWithChoiceMapNextNextValueWithTeamRolesTeamPermissionsItemEnum(
+                "AiGatewaySettings"
+            )
         @JvmField
         val AIGATEWAYTRANSCRIPTSMANAGER =
-            UserEventPayloadWithChoiceMapNextNextValueWithTeamRolesTeamPermissionsItemEnum("AiGatewayTranscriptsManager")
+            UserEventPayloadWithChoiceMapNextNextValueWithTeamRolesTeamPermissionsItemEnum(
+                "AiGatewayTranscriptsManager"
+            )
         @JvmField
         val AIGATEWAYTRANSCRIPTSVIEWER =
-            UserEventPayloadWithChoiceMapNextNextValueWithTeamRolesTeamPermissionsItemEnum("AiGatewayTranscriptsViewer")
+            UserEventPayloadWithChoiceMapNextNextValueWithTeamRolesTeamPermissionsItemEnum(
+                "AiGatewayTranscriptsViewer"
+            )
         @JvmField
-        val AIGATEWAYUSER = UserEventPayloadWithChoiceMapNextNextValueWithTeamRolesTeamPermissionsItemEnum("AiGatewayUser")
+        val AIGATEWAYUSER =
+            UserEventPayloadWithChoiceMapNextNextValueWithTeamRolesTeamPermissionsItemEnum(
+                "AiGatewayUser"
+            )
         @JvmField
-        val CONNECTORMANAGER = UserEventPayloadWithChoiceMapNextNextValueWithTeamRolesTeamPermissionsItemEnum("ConnectorManager")
+        val CONNECTORMANAGER =
+            UserEventPayloadWithChoiceMapNextNextValueWithTeamRolesTeamPermissionsItemEnum(
+                "ConnectorManager"
+            )
         @JvmField
-        val CREATEPROJECT = UserEventPayloadWithChoiceMapNextNextValueWithTeamRolesTeamPermissionsItemEnum("CreateProject")
+        val CREATEPROJECT =
+            UserEventPayloadWithChoiceMapNextNextValueWithTeamRolesTeamPermissionsItemEnum(
+                "CreateProject"
+            )
         @JvmField
-        val ENVVARIABLEMANAGER = UserEventPayloadWithChoiceMapNextNextValueWithTeamRolesTeamPermissionsItemEnum("EnvVariableManager")
+        val ENVVARIABLEMANAGER =
+            UserEventPayloadWithChoiceMapNextNextValueWithTeamRolesTeamPermissionsItemEnum(
+                "EnvVariableManager"
+            )
         @JvmField
-        val ENVIRONMENTMANAGER = UserEventPayloadWithChoiceMapNextNextValueWithTeamRolesTeamPermissionsItemEnum("EnvironmentManager")
+        val ENVIRONMENTMANAGER =
+            UserEventPayloadWithChoiceMapNextNextValueWithTeamRolesTeamPermissionsItemEnum(
+                "EnvironmentManager"
+            )
         @JvmField
-        val FULLPRODUCTIONDEPLOYMENT = UserEventPayloadWithChoiceMapNextNextValueWithTeamRolesTeamPermissionsItemEnum("FullProductionDeployment")
+        val FULLPRODUCTIONDEPLOYMENT =
+            UserEventPayloadWithChoiceMapNextNextValueWithTeamRolesTeamPermissionsItemEnum(
+                "FullProductionDeployment"
+            )
         @JvmField
-        val INTEGRATIONMANAGER = UserEventPayloadWithChoiceMapNextNextValueWithTeamRolesTeamPermissionsItemEnum("IntegrationManager")
+        val INTEGRATIONMANAGER =
+            UserEventPayloadWithChoiceMapNextNextValueWithTeamRolesTeamPermissionsItemEnum(
+                "IntegrationManager"
+            )
         @JvmField
-        val ORGADMIN = UserEventPayloadWithChoiceMapNextNextValueWithTeamRolesTeamPermissionsItemEnum("OrgAdmin")
+        val ORGADMIN =
+            UserEventPayloadWithChoiceMapNextNextValueWithTeamRolesTeamPermissionsItemEnum(
+                "OrgAdmin"
+            )
         @JvmField
-        val ORGVIEWER = UserEventPayloadWithChoiceMapNextNextValueWithTeamRolesTeamPermissionsItemEnum("OrgViewer")
+        val ORGVIEWER =
+            UserEventPayloadWithChoiceMapNextNextValueWithTeamRolesTeamPermissionsItemEnum(
+                "OrgViewer"
+            )
         @JvmField
-        val USAGEVIEWER = UserEventPayloadWithChoiceMapNextNextValueWithTeamRolesTeamPermissionsItemEnum("UsageViewer")
+        val USAGEVIEWER =
+            UserEventPayloadWithChoiceMapNextNextValueWithTeamRolesTeamPermissionsItemEnum(
+                "UsageViewer"
+            )
         @JvmField
-        val V0BUILDER = UserEventPayloadWithChoiceMapNextNextValueWithTeamRolesTeamPermissionsItemEnum("V0Builder")
+        val V0BUILDER =
+            UserEventPayloadWithChoiceMapNextNextValueWithTeamRolesTeamPermissionsItemEnum(
+                "V0Builder"
+            )
         @JvmField
-        val V0CHATTER = UserEventPayloadWithChoiceMapNextNextValueWithTeamRolesTeamPermissionsItemEnum("V0Chatter")
+        val V0CHATTER =
+            UserEventPayloadWithChoiceMapNextNextValueWithTeamRolesTeamPermissionsItemEnum(
+                "V0Chatter"
+            )
         @JvmField
-        val V0VIEWER = UserEventPayloadWithChoiceMapNextNextValueWithTeamRolesTeamPermissionsItemEnum("V0Viewer")
+        val V0VIEWER =
+            UserEventPayloadWithChoiceMapNextNextValueWithTeamRolesTeamPermissionsItemEnum(
+                "V0Viewer"
+            )
         @JvmField
-        val WORKFLOWDECRYPTOR = UserEventPayloadWithChoiceMapNextNextValueWithTeamRolesTeamPermissionsItemEnum("WorkflowDecryptor")
+        val WORKFLOWDECRYPTOR =
+            UserEventPayloadWithChoiceMapNextNextValueWithTeamRolesTeamPermissionsItemEnum(
+                "WorkflowDecryptor"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = UserEventPayloadWithChoiceMapNextNextValueWithTeamRolesTeamPermissionsItemEnum(value)
+        fun fromValue(value: String) =
+            UserEventPayloadWithChoiceMapNextNextValueWithTeamRolesTeamPermissionsItemEnum(value)
     }
 }
 
@@ -356,125 +509,218 @@ sealed interface UserEventPayloadWithChoiceMapNextNextValue {
         ): UserEventPayloadWithChoiceMapNextNextValue {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val objectTypes: List<Class<out UserEventPayloadWithChoiceMapNextNextValue>> = listOf(
-                UserEventPayloadWithChoiceMapNextNextValueWithAccessGroupId::class.java,
-                UserEventPayloadWithChoiceMapNextNextValueWithTeamRoles::class.java
-            )
-            dev.octri.showcase.vercel.sdkObjectBranch(mapper, node, objectTypes)?.let { return it }
+            val objectTypes: List<Class<out UserEventPayloadWithChoiceMapNextNextValue>> =
+                listOf(
+                    UserEventPayloadWithChoiceMapNextNextValueWithAccessGroupId::class.java,
+                    UserEventPayloadWithChoiceMapNextNextValueWithTeamRoles::class.java,
+                )
+            dev.octri.showcase.vercel.sdkObjectBranch(mapper, node, objectTypes)?.let {
+                return it
+            }
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    UserEventPayloadWithChoiceMapNextNextValue::class.java,
-                    "no UserEventPayloadWithChoiceMapNextNextValue branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        UserEventPayloadWithChoiceMapNextNextValue::class.java,
+                        "no UserEventPayloadWithChoiceMapNextNextValue branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class StringValue(@get:JsonValue val value: String) : UserEventPayloadWithChoiceMapNextNextValue
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class StringValue(@get:JsonValue val value: String) :
+        UserEventPayloadWithChoiceMapNextNextValue
 
     companion object {
         fun of(value: String): UserEventPayloadWithChoiceMapNextNextValue = StringValue(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class UserEventPayloadWithChoiceMapNextPreviousValueWithAccessGroupId(
     val accessGroupId: String
 ) : SdkResource(), UserEventPayloadWithChoiceMapNextPreviousValue
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class UserEventPayloadWithChoiceMapNextPreviousValueWithTeamRoles(
-    val teamRoles: List<UserEventPayloadWithChoiceMapNextPreviousValueWithTeamRolesTeamRolesItemEnum>,
-    val teamPermissions: List<UserEventPayloadWithChoiceMapNextPreviousValueWithTeamRolesTeamPermissionsItemEnum>? =
-        null
+    val teamRoles:
+        List<UserEventPayloadWithChoiceMapNextPreviousValueWithTeamRolesTeamRolesItemEnum>,
+    val teamPermissions:
+        List<UserEventPayloadWithChoiceMapNextPreviousValueWithTeamRolesTeamPermissionsItemEnum>? =
+        null,
 ) : SdkResource(), UserEventPayloadWithChoiceMapNextPreviousValue
 
-class UserEventPayloadWithChoiceMapNextPreviousValueWithTeamRolesTeamRolesItemEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class UserEventPayloadWithChoiceMapNextPreviousValueWithTeamRolesTeamRolesItemEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is UserEventPayloadWithChoiceMapNextPreviousValueWithTeamRolesTeamRolesItemEnum && value == other.value
+        other is UserEventPayloadWithChoiceMapNextPreviousValueWithTeamRolesTeamRolesItemEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val BILLING = UserEventPayloadWithChoiceMapNextPreviousValueWithTeamRolesTeamRolesItemEnum("BILLING")
         @JvmField
-        val CONTRIBUTOR = UserEventPayloadWithChoiceMapNextPreviousValueWithTeamRolesTeamRolesItemEnum("CONTRIBUTOR")
+        val BILLING =
+            UserEventPayloadWithChoiceMapNextPreviousValueWithTeamRolesTeamRolesItemEnum("BILLING")
         @JvmField
-        val DEVELOPER = UserEventPayloadWithChoiceMapNextPreviousValueWithTeamRolesTeamRolesItemEnum("DEVELOPER")
-        @JvmField val MEMBER = UserEventPayloadWithChoiceMapNextPreviousValueWithTeamRolesTeamRolesItemEnum("MEMBER")
-        @JvmField val OWNER = UserEventPayloadWithChoiceMapNextPreviousValueWithTeamRolesTeamRolesItemEnum("OWNER")
+        val CONTRIBUTOR =
+            UserEventPayloadWithChoiceMapNextPreviousValueWithTeamRolesTeamRolesItemEnum(
+                "CONTRIBUTOR"
+            )
         @JvmField
-        val SECURITY = UserEventPayloadWithChoiceMapNextPreviousValueWithTeamRolesTeamRolesItemEnum("SECURITY")
-        @JvmField val VIEWER = UserEventPayloadWithChoiceMapNextPreviousValueWithTeamRolesTeamRolesItemEnum("VIEWER")
+        val DEVELOPER =
+            UserEventPayloadWithChoiceMapNextPreviousValueWithTeamRolesTeamRolesItemEnum(
+                "DEVELOPER"
+            )
         @JvmField
-        val VIEWER_FOR_PLUS = UserEventPayloadWithChoiceMapNextPreviousValueWithTeamRolesTeamRolesItemEnum("VIEWER_FOR_PLUS")
+        val MEMBER =
+            UserEventPayloadWithChoiceMapNextPreviousValueWithTeamRolesTeamRolesItemEnum("MEMBER")
+        @JvmField
+        val OWNER =
+            UserEventPayloadWithChoiceMapNextPreviousValueWithTeamRolesTeamRolesItemEnum("OWNER")
+        @JvmField
+        val SECURITY =
+            UserEventPayloadWithChoiceMapNextPreviousValueWithTeamRolesTeamRolesItemEnum("SECURITY")
+        @JvmField
+        val VIEWER =
+            UserEventPayloadWithChoiceMapNextPreviousValueWithTeamRolesTeamRolesItemEnum("VIEWER")
+        @JvmField
+        val VIEWER_FOR_PLUS =
+            UserEventPayloadWithChoiceMapNextPreviousValueWithTeamRolesTeamRolesItemEnum(
+                "VIEWER_FOR_PLUS"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = UserEventPayloadWithChoiceMapNextPreviousValueWithTeamRolesTeamRolesItemEnum(value)
+        fun fromValue(value: String) =
+            UserEventPayloadWithChoiceMapNextPreviousValueWithTeamRolesTeamRolesItemEnum(value)
     }
 }
 
-class UserEventPayloadWithChoiceMapNextPreviousValueWithTeamRolesTeamPermissionsItemEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class UserEventPayloadWithChoiceMapNextPreviousValueWithTeamRolesTeamPermissionsItemEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is UserEventPayloadWithChoiceMapNextPreviousValueWithTeamRolesTeamPermissionsItemEnum &&
+        other is
+            UserEventPayloadWithChoiceMapNextPreviousValueWithTeamRolesTeamPermissionsItemEnum &&
             value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val AIGATEWAYBUDGETMANAGER = UserEventPayloadWithChoiceMapNextPreviousValueWithTeamRolesTeamPermissionsItemEnum("AiGatewayBudgetManager")
+        val AIGATEWAYBUDGETMANAGER =
+            UserEventPayloadWithChoiceMapNextPreviousValueWithTeamRolesTeamPermissionsItemEnum(
+                "AiGatewayBudgetManager"
+            )
         @JvmField
-        val AIGATEWAYCREDITS = UserEventPayloadWithChoiceMapNextPreviousValueWithTeamRolesTeamPermissionsItemEnum("AiGatewayCredits")
+        val AIGATEWAYCREDITS =
+            UserEventPayloadWithChoiceMapNextPreviousValueWithTeamRolesTeamPermissionsItemEnum(
+                "AiGatewayCredits"
+            )
         @JvmField
-        val AIGATEWAYSETTINGS = UserEventPayloadWithChoiceMapNextPreviousValueWithTeamRolesTeamPermissionsItemEnum("AiGatewaySettings")
+        val AIGATEWAYSETTINGS =
+            UserEventPayloadWithChoiceMapNextPreviousValueWithTeamRolesTeamPermissionsItemEnum(
+                "AiGatewaySettings"
+            )
         @JvmField
         val AIGATEWAYTRANSCRIPTSMANAGER =
-            UserEventPayloadWithChoiceMapNextPreviousValueWithTeamRolesTeamPermissionsItemEnum("AiGatewayTranscriptsManager")
+            UserEventPayloadWithChoiceMapNextPreviousValueWithTeamRolesTeamPermissionsItemEnum(
+                "AiGatewayTranscriptsManager"
+            )
         @JvmField
         val AIGATEWAYTRANSCRIPTSVIEWER =
-            UserEventPayloadWithChoiceMapNextPreviousValueWithTeamRolesTeamPermissionsItemEnum("AiGatewayTranscriptsViewer")
+            UserEventPayloadWithChoiceMapNextPreviousValueWithTeamRolesTeamPermissionsItemEnum(
+                "AiGatewayTranscriptsViewer"
+            )
         @JvmField
-        val AIGATEWAYUSER = UserEventPayloadWithChoiceMapNextPreviousValueWithTeamRolesTeamPermissionsItemEnum("AiGatewayUser")
+        val AIGATEWAYUSER =
+            UserEventPayloadWithChoiceMapNextPreviousValueWithTeamRolesTeamPermissionsItemEnum(
+                "AiGatewayUser"
+            )
         @JvmField
-        val CONNECTORMANAGER = UserEventPayloadWithChoiceMapNextPreviousValueWithTeamRolesTeamPermissionsItemEnum("ConnectorManager")
+        val CONNECTORMANAGER =
+            UserEventPayloadWithChoiceMapNextPreviousValueWithTeamRolesTeamPermissionsItemEnum(
+                "ConnectorManager"
+            )
         @JvmField
-        val CREATEPROJECT = UserEventPayloadWithChoiceMapNextPreviousValueWithTeamRolesTeamPermissionsItemEnum("CreateProject")
+        val CREATEPROJECT =
+            UserEventPayloadWithChoiceMapNextPreviousValueWithTeamRolesTeamPermissionsItemEnum(
+                "CreateProject"
+            )
         @JvmField
-        val ENVVARIABLEMANAGER = UserEventPayloadWithChoiceMapNextPreviousValueWithTeamRolesTeamPermissionsItemEnum("EnvVariableManager")
+        val ENVVARIABLEMANAGER =
+            UserEventPayloadWithChoiceMapNextPreviousValueWithTeamRolesTeamPermissionsItemEnum(
+                "EnvVariableManager"
+            )
         @JvmField
-        val ENVIRONMENTMANAGER = UserEventPayloadWithChoiceMapNextPreviousValueWithTeamRolesTeamPermissionsItemEnum("EnvironmentManager")
+        val ENVIRONMENTMANAGER =
+            UserEventPayloadWithChoiceMapNextPreviousValueWithTeamRolesTeamPermissionsItemEnum(
+                "EnvironmentManager"
+            )
         @JvmField
-        val FULLPRODUCTIONDEPLOYMENT = UserEventPayloadWithChoiceMapNextPreviousValueWithTeamRolesTeamPermissionsItemEnum("FullProductionDeployment")
+        val FULLPRODUCTIONDEPLOYMENT =
+            UserEventPayloadWithChoiceMapNextPreviousValueWithTeamRolesTeamPermissionsItemEnum(
+                "FullProductionDeployment"
+            )
         @JvmField
-        val INTEGRATIONMANAGER = UserEventPayloadWithChoiceMapNextPreviousValueWithTeamRolesTeamPermissionsItemEnum("IntegrationManager")
+        val INTEGRATIONMANAGER =
+            UserEventPayloadWithChoiceMapNextPreviousValueWithTeamRolesTeamPermissionsItemEnum(
+                "IntegrationManager"
+            )
         @JvmField
-        val ORGADMIN = UserEventPayloadWithChoiceMapNextPreviousValueWithTeamRolesTeamPermissionsItemEnum("OrgAdmin")
+        val ORGADMIN =
+            UserEventPayloadWithChoiceMapNextPreviousValueWithTeamRolesTeamPermissionsItemEnum(
+                "OrgAdmin"
+            )
         @JvmField
-        val ORGVIEWER = UserEventPayloadWithChoiceMapNextPreviousValueWithTeamRolesTeamPermissionsItemEnum("OrgViewer")
+        val ORGVIEWER =
+            UserEventPayloadWithChoiceMapNextPreviousValueWithTeamRolesTeamPermissionsItemEnum(
+                "OrgViewer"
+            )
         @JvmField
-        val USAGEVIEWER = UserEventPayloadWithChoiceMapNextPreviousValueWithTeamRolesTeamPermissionsItemEnum("UsageViewer")
+        val USAGEVIEWER =
+            UserEventPayloadWithChoiceMapNextPreviousValueWithTeamRolesTeamPermissionsItemEnum(
+                "UsageViewer"
+            )
         @JvmField
-        val V0BUILDER = UserEventPayloadWithChoiceMapNextPreviousValueWithTeamRolesTeamPermissionsItemEnum("V0Builder")
+        val V0BUILDER =
+            UserEventPayloadWithChoiceMapNextPreviousValueWithTeamRolesTeamPermissionsItemEnum(
+                "V0Builder"
+            )
         @JvmField
-        val V0CHATTER = UserEventPayloadWithChoiceMapNextPreviousValueWithTeamRolesTeamPermissionsItemEnum("V0Chatter")
+        val V0CHATTER =
+            UserEventPayloadWithChoiceMapNextPreviousValueWithTeamRolesTeamPermissionsItemEnum(
+                "V0Chatter"
+            )
         @JvmField
-        val V0VIEWER = UserEventPayloadWithChoiceMapNextPreviousValueWithTeamRolesTeamPermissionsItemEnum("V0Viewer")
+        val V0VIEWER =
+            UserEventPayloadWithChoiceMapNextPreviousValueWithTeamRolesTeamPermissionsItemEnum(
+                "V0Viewer"
+            )
         @JvmField
-        val WORKFLOWDECRYPTOR = UserEventPayloadWithChoiceMapNextPreviousValueWithTeamRolesTeamPermissionsItemEnum("WorkflowDecryptor")
+        val WORKFLOWDECRYPTOR =
+            UserEventPayloadWithChoiceMapNextPreviousValueWithTeamRolesTeamPermissionsItemEnum(
+                "WorkflowDecryptor"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = UserEventPayloadWithChoiceMapNextPreviousValueWithTeamRolesTeamPermissionsItemEnum(value)
+        fun fromValue(value: String) =
+            UserEventPayloadWithChoiceMapNextPreviousValueWithTeamRolesTeamPermissionsItemEnum(
+                value
+            )
     }
 }
 
@@ -488,75 +734,108 @@ sealed interface UserEventPayloadWithChoiceMapNextPreviousValue {
         ): UserEventPayloadWithChoiceMapNextPreviousValue {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val objectTypes: List<Class<out UserEventPayloadWithChoiceMapNextPreviousValue>> = listOf(
-                UserEventPayloadWithChoiceMapNextPreviousValueWithAccessGroupId::class.java,
-                UserEventPayloadWithChoiceMapNextPreviousValueWithTeamRoles::class.java
-            )
-            dev.octri.showcase.vercel.sdkObjectBranch(mapper, node, objectTypes)?.let { return it }
+            val objectTypes: List<Class<out UserEventPayloadWithChoiceMapNextPreviousValue>> =
+                listOf(
+                    UserEventPayloadWithChoiceMapNextPreviousValueWithAccessGroupId::class.java,
+                    UserEventPayloadWithChoiceMapNextPreviousValueWithTeamRoles::class.java,
+                )
+            dev.octri.showcase.vercel.sdkObjectBranch(mapper, node, objectTypes)?.let {
+                return it
+            }
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    UserEventPayloadWithChoiceMapNextPreviousValue::class.java,
-                    "no UserEventPayloadWithChoiceMapNextPreviousValue branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        UserEventPayloadWithChoiceMapNextPreviousValue::class.java,
+                        "no UserEventPayloadWithChoiceMapNextPreviousValue branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class StringValue(@get:JsonValue val value: String) : UserEventPayloadWithChoiceMapNextPreviousValue
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class StringValue(@get:JsonValue val value: String) :
+        UserEventPayloadWithChoiceMapNextPreviousValue
 
     companion object {
         fun of(value: String): UserEventPayloadWithChoiceMapNextPreviousValue = StringValue(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class UserEventPayloadWithChoiceOldPasswordProtectionOldPasswordProtectionObject(
-    val deploymentType: UserEventPayloadWithChoiceOldPasswordProtectionOldPasswordProtectionObjectDeploymentTypeEnum
+    val deploymentType:
+        UserEventPayloadWithChoiceOldPasswordProtectionOldPasswordProtectionObjectDeploymentTypeEnum
 ) : SdkResource(), UserEventPayloadWithChoiceOldPasswordProtectionOldPasswordProtection
 
-class UserEventPayloadWithChoiceOldPasswordProtectionOldPasswordProtectionObjectDeploymentTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class UserEventPayloadWithChoiceOldPasswordProtectionOldPasswordProtectionObjectDeploymentTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is UserEventPayloadWithChoiceOldPasswordProtectionOldPasswordProtectionObjectDeploymentTypeEnum &&
+        other is
+            UserEventPayloadWithChoiceOldPasswordProtectionOldPasswordProtectionObjectDeploymentTypeEnum &&
             value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val ALL = UserEventPayloadWithChoiceOldPasswordProtectionOldPasswordProtectionObjectDeploymentTypeEnum("all")
+        val ALL =
+            UserEventPayloadWithChoiceOldPasswordProtectionOldPasswordProtectionObjectDeploymentTypeEnum(
+                "all"
+            )
         @JvmField
-        val ALL_EXCEPT_CUSTOM_DOMAINS = UserEventPayloadWithChoiceOldPasswordProtectionOldPasswordProtectionObjectDeploymentTypeEnum("all_except_custom_domains")
+        val ALL_EXCEPT_CUSTOM_DOMAINS =
+            UserEventPayloadWithChoiceOldPasswordProtectionOldPasswordProtectionObjectDeploymentTypeEnum(
+                "all_except_custom_domains"
+            )
         @JvmField
-        val PREVIEW = UserEventPayloadWithChoiceOldPasswordProtectionOldPasswordProtectionObjectDeploymentTypeEnum("preview")
+        val PREVIEW =
+            UserEventPayloadWithChoiceOldPasswordProtectionOldPasswordProtectionObjectDeploymentTypeEnum(
+                "preview"
+            )
         @JvmField
         val PROD_DEPLOYMENT_URLS_AND_ALL_PREVIEWS =
-            UserEventPayloadWithChoiceOldPasswordProtectionOldPasswordProtectionObjectDeploymentTypeEnum("prod_deployment_urls_and_all_previews")
+            UserEventPayloadWithChoiceOldPasswordProtectionOldPasswordProtectionObjectDeploymentTypeEnum(
+                "prod_deployment_urls_and_all_previews"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = UserEventPayloadWithChoiceOldPasswordProtectionOldPasswordProtectionObjectDeploymentTypeEnum(value)
+        fun fromValue(value: String) =
+            UserEventPayloadWithChoiceOldPasswordProtectionOldPasswordProtectionObjectDeploymentTypeEnum(
+                value
+            )
     }
 }
 
-@JsonDeserialize(using = UserEventPayloadWithChoiceOldPasswordProtectionOldPasswordProtection.Deserializer::class)
+@JsonDeserialize(
+    using = UserEventPayloadWithChoiceOldPasswordProtectionOldPasswordProtection.Deserializer::class
+)
 sealed interface UserEventPayloadWithChoiceOldPasswordProtectionOldPasswordProtection {
     /** Chooses the branch this payload is shaped like. */
-    class Deserializer : JsonDeserializer<UserEventPayloadWithChoiceOldPasswordProtectionOldPasswordProtection>() {
+    class Deserializer :
+        JsonDeserializer<UserEventPayloadWithChoiceOldPasswordProtectionOldPasswordProtection>() {
         override fun deserialize(
             parser: JsonParser,
             context: DeserializationContext,
         ): UserEventPayloadWithChoiceOldPasswordProtectionOldPasswordProtection {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val objectTypes: List<Class<out UserEventPayloadWithChoiceOldPasswordProtectionOldPasswordProtection>> =
+            val objectTypes:
+                List<
+                    Class<out UserEventPayloadWithChoiceOldPasswordProtectionOldPasswordProtection>
+                > =
                 listOf(
-                UserEventPayloadWithChoiceOldPasswordProtectionOldPasswordProtectionObject::class.java
-            )
+                    UserEventPayloadWithChoiceOldPasswordProtectionOldPasswordProtectionObject::class
+                        .java
+                )
             for (objectType in objectTypes) {
                 try {
                     return mapper.convertValue(node, objectType)
@@ -565,69 +844,100 @@ sealed interface UserEventPayloadWithChoiceOldPasswordProtectionOldPasswordProte
                 }
             }
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    UserEventPayloadWithChoiceOldPasswordProtectionOldPasswordProtection::class.java,
-                    "no UserEventPayloadWithChoiceOldPasswordProtectionOldPasswordProtection branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        UserEventPayloadWithChoiceOldPasswordProtectionOldPasswordProtection::class
+                            .java,
+                        "no UserEventPayloadWithChoiceOldPasswordProtectionOldPasswordProtection branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class StringValue(@get:JsonValue val value: String) : UserEventPayloadWithChoiceOldPasswordProtectionOldPasswordProtection
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class StringValue(@get:JsonValue val value: String) :
+        UserEventPayloadWithChoiceOldPasswordProtectionOldPasswordProtection
 
     companion object {
-        fun of(value: String): UserEventPayloadWithChoiceOldPasswordProtectionOldPasswordProtection = StringValue(value)
+        fun of(
+            value: String
+        ): UserEventPayloadWithChoiceOldPasswordProtectionOldPasswordProtection = StringValue(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class UserEventPayloadWithChoiceOldPasswordProtectionPasswordProtectionObject(
-    val deploymentType: UserEventPayloadWithChoiceOldPasswordProtectionPasswordProtectionObjectDeploymentTypeEnum
+    val deploymentType:
+        UserEventPayloadWithChoiceOldPasswordProtectionPasswordProtectionObjectDeploymentTypeEnum
 ) : SdkResource(), UserEventPayloadWithChoiceOldPasswordProtectionPasswordProtection
 
-class UserEventPayloadWithChoiceOldPasswordProtectionPasswordProtectionObjectDeploymentTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class UserEventPayloadWithChoiceOldPasswordProtectionPasswordProtectionObjectDeploymentTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is UserEventPayloadWithChoiceOldPasswordProtectionPasswordProtectionObjectDeploymentTypeEnum &&
+        other is
+            UserEventPayloadWithChoiceOldPasswordProtectionPasswordProtectionObjectDeploymentTypeEnum &&
             value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val ALL = UserEventPayloadWithChoiceOldPasswordProtectionPasswordProtectionObjectDeploymentTypeEnum("all")
+        val ALL =
+            UserEventPayloadWithChoiceOldPasswordProtectionPasswordProtectionObjectDeploymentTypeEnum(
+                "all"
+            )
         @JvmField
-        val ALL_EXCEPT_CUSTOM_DOMAINS = UserEventPayloadWithChoiceOldPasswordProtectionPasswordProtectionObjectDeploymentTypeEnum("all_except_custom_domains")
+        val ALL_EXCEPT_CUSTOM_DOMAINS =
+            UserEventPayloadWithChoiceOldPasswordProtectionPasswordProtectionObjectDeploymentTypeEnum(
+                "all_except_custom_domains"
+            )
         @JvmField
-        val PREVIEW = UserEventPayloadWithChoiceOldPasswordProtectionPasswordProtectionObjectDeploymentTypeEnum("preview")
+        val PREVIEW =
+            UserEventPayloadWithChoiceOldPasswordProtectionPasswordProtectionObjectDeploymentTypeEnum(
+                "preview"
+            )
         @JvmField
         val PROD_DEPLOYMENT_URLS_AND_ALL_PREVIEWS =
-            UserEventPayloadWithChoiceOldPasswordProtectionPasswordProtectionObjectDeploymentTypeEnum("prod_deployment_urls_and_all_previews")
+            UserEventPayloadWithChoiceOldPasswordProtectionPasswordProtectionObjectDeploymentTypeEnum(
+                "prod_deployment_urls_and_all_previews"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = UserEventPayloadWithChoiceOldPasswordProtectionPasswordProtectionObjectDeploymentTypeEnum(value)
+        fun fromValue(value: String) =
+            UserEventPayloadWithChoiceOldPasswordProtectionPasswordProtectionObjectDeploymentTypeEnum(
+                value
+            )
     }
 }
 
-@JsonDeserialize(using = UserEventPayloadWithChoiceOldPasswordProtectionPasswordProtection.Deserializer::class)
+@JsonDeserialize(
+    using = UserEventPayloadWithChoiceOldPasswordProtectionPasswordProtection.Deserializer::class
+)
 sealed interface UserEventPayloadWithChoiceOldPasswordProtectionPasswordProtection {
     /** Chooses the branch this payload is shaped like. */
-    class Deserializer : JsonDeserializer<UserEventPayloadWithChoiceOldPasswordProtectionPasswordProtection>() {
+    class Deserializer :
+        JsonDeserializer<UserEventPayloadWithChoiceOldPasswordProtectionPasswordProtection>() {
         override fun deserialize(
             parser: JsonParser,
             context: DeserializationContext,
         ): UserEventPayloadWithChoiceOldPasswordProtectionPasswordProtection {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val objectTypes: List<Class<out UserEventPayloadWithChoiceOldPasswordProtectionPasswordProtection>> =
+            val objectTypes:
+                List<Class<out UserEventPayloadWithChoiceOldPasswordProtectionPasswordProtection>> =
                 listOf(
-                UserEventPayloadWithChoiceOldPasswordProtectionPasswordProtectionObject::class.java
-            )
+                    UserEventPayloadWithChoiceOldPasswordProtectionPasswordProtectionObject::class
+                        .java
+                )
             for (objectType in objectTypes) {
                 try {
                     return mapper.convertValue(node, objectType)
@@ -636,125 +946,188 @@ sealed interface UserEventPayloadWithChoiceOldPasswordProtectionPasswordProtecti
                 }
             }
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    UserEventPayloadWithChoiceOldPasswordProtectionPasswordProtection::class.java,
-                    "no UserEventPayloadWithChoiceOldPasswordProtectionPasswordProtection branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        UserEventPayloadWithChoiceOldPasswordProtectionPasswordProtection::class
+                            .java,
+                        "no UserEventPayloadWithChoiceOldPasswordProtectionPasswordProtection branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class StringValue(@get:JsonValue val value: String) : UserEventPayloadWithChoiceOldPasswordProtectionPasswordProtection
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class StringValue(@get:JsonValue val value: String) :
+        UserEventPayloadWithChoiceOldPasswordProtectionPasswordProtection
 
     companion object {
-        fun of(value: String): UserEventPayloadWithChoiceOldPasswordProtectionPasswordProtection = StringValue(value)
+        fun of(value: String): UserEventPayloadWithChoiceOldPasswordProtectionPasswordProtection =
+            StringValue(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class UserEventPayloadWithChoiceOldSsoProtectionOldSsoProtectionObject(
-    val deploymentType: UserEventPayloadWithChoiceOldSsoProtectionOldSsoProtectionObjectDeploymentTypeEnum,
-    val april2026SecurityIncidentMigrationAppliedFrom: UserEventPayloadWithChoiceOldSsoProtectionOldSsoProtectionApril2026SecurityIncidentMigrationAppliedFromEnum? =
+    val deploymentType:
+        UserEventPayloadWithChoiceOldSsoProtectionOldSsoProtectionObjectDeploymentTypeEnum,
+    val april2026SecurityIncidentMigrationAppliedFrom:
+        UserEventPayloadWithChoiceOldSsoProtectionOldSsoProtectionApril2026SecurityIncidentMigrationAppliedFromEnum? =
         null,
-    val cve55182MigrationAppliedFrom: UserEventPayloadWithChoiceOldSsoProtectionOldSsoProtectionObjectCve55182MigrationAppliedFromEnum? =
-        null
+    val cve55182MigrationAppliedFrom:
+        UserEventPayloadWithChoiceOldSsoProtectionOldSsoProtectionObjectCve55182MigrationAppliedFromEnum? =
+        null,
 ) : SdkResource(), UserEventPayloadWithChoiceOldSsoProtectionOldSsoProtection
 
-class UserEventPayloadWithChoiceOldSsoProtectionOldSsoProtectionObjectDeploymentTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class UserEventPayloadWithChoiceOldSsoProtectionOldSsoProtectionObjectDeploymentTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is UserEventPayloadWithChoiceOldSsoProtectionOldSsoProtectionObjectDeploymentTypeEnum &&
+        other is
+            UserEventPayloadWithChoiceOldSsoProtectionOldSsoProtectionObjectDeploymentTypeEnum &&
             value == other.value
+
     override fun hashCode(): Int = value.hashCode()
-    override fun toString(): String = value
 
-    companion object {
-
-        @JvmField val ALL = UserEventPayloadWithChoiceOldSsoProtectionOldSsoProtectionObjectDeploymentTypeEnum("all")
-        @JvmField
-        val ALL_EXCEPT_CUSTOM_DOMAINS = UserEventPayloadWithChoiceOldSsoProtectionOldSsoProtectionObjectDeploymentTypeEnum("all_except_custom_domains")
-        @JvmField
-        val PREVIEW = UserEventPayloadWithChoiceOldSsoProtectionOldSsoProtectionObjectDeploymentTypeEnum("preview")
-        @JvmField
-        val PROD_DEPLOYMENT_URLS_AND_ALL_PREVIEWS =
-            UserEventPayloadWithChoiceOldSsoProtectionOldSsoProtectionObjectDeploymentTypeEnum("prod_deployment_urls_and_all_previews")
-
-        @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic
-        fun fromValue(value: String) = UserEventPayloadWithChoiceOldSsoProtectionOldSsoProtectionObjectDeploymentTypeEnum(value)
-    }
-}
-
-class UserEventPayloadWithChoiceOldSsoProtectionOldSsoProtectionApril2026SecurityIncidentMigrationAppliedFromEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean =
-        other is UserEventPayloadWithChoiceOldSsoProtectionOldSsoProtectionApril2026SecurityIncidentMigrationAppliedFromEnum &&
-            value == other.value
-    override fun hashCode(): Int = value.hashCode()
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val ALL = UserEventPayloadWithChoiceOldSsoProtectionOldSsoProtectionApril2026SecurityIncidentMigrationAppliedFromEnum("all")
+        val ALL =
+            UserEventPayloadWithChoiceOldSsoProtectionOldSsoProtectionObjectDeploymentTypeEnum(
+                "all"
+            )
         @JvmField
-        val ALL_EXCEPT_CUSTOM_DOMAINS = UserEventPayloadWithChoiceOldSsoProtectionOldSsoProtectionApril2026SecurityIncidentMigrationAppliedFromEnum("all_except_custom_domains")
+        val ALL_EXCEPT_CUSTOM_DOMAINS =
+            UserEventPayloadWithChoiceOldSsoProtectionOldSsoProtectionObjectDeploymentTypeEnum(
+                "all_except_custom_domains"
+            )
         @JvmField
-        val PREVIEW = UserEventPayloadWithChoiceOldSsoProtectionOldSsoProtectionApril2026SecurityIncidentMigrationAppliedFromEnum("preview")
+        val PREVIEW =
+            UserEventPayloadWithChoiceOldSsoProtectionOldSsoProtectionObjectDeploymentTypeEnum(
+                "preview"
+            )
         @JvmField
         val PROD_DEPLOYMENT_URLS_AND_ALL_PREVIEWS =
-            UserEventPayloadWithChoiceOldSsoProtectionOldSsoProtectionApril2026SecurityIncidentMigrationAppliedFromEnum("prod_deployment_urls_and_all_previews")
+            UserEventPayloadWithChoiceOldSsoProtectionOldSsoProtectionObjectDeploymentTypeEnum(
+                "prod_deployment_urls_and_all_previews"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = UserEventPayloadWithChoiceOldSsoProtectionOldSsoProtectionApril2026SecurityIncidentMigrationAppliedFromEnum(value)
+        fun fromValue(value: String) =
+            UserEventPayloadWithChoiceOldSsoProtectionOldSsoProtectionObjectDeploymentTypeEnum(
+                value
+            )
     }
 }
 
-class UserEventPayloadWithChoiceOldSsoProtectionOldSsoProtectionObjectCve55182MigrationAppliedFromEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class UserEventPayloadWithChoiceOldSsoProtectionOldSsoProtectionApril2026SecurityIncidentMigrationAppliedFromEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is UserEventPayloadWithChoiceOldSsoProtectionOldSsoProtectionObjectCve55182MigrationAppliedFromEnum &&
+        other is
+            UserEventPayloadWithChoiceOldSsoProtectionOldSsoProtectionApril2026SecurityIncidentMigrationAppliedFromEnum &&
             value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val ALL = UserEventPayloadWithChoiceOldSsoProtectionOldSsoProtectionObjectCve55182MigrationAppliedFromEnum("all")
+        val ALL =
+            UserEventPayloadWithChoiceOldSsoProtectionOldSsoProtectionApril2026SecurityIncidentMigrationAppliedFromEnum(
+                "all"
+            )
         @JvmField
-        val ALL_EXCEPT_CUSTOM_DOMAINS = UserEventPayloadWithChoiceOldSsoProtectionOldSsoProtectionObjectCve55182MigrationAppliedFromEnum("all_except_custom_domains")
+        val ALL_EXCEPT_CUSTOM_DOMAINS =
+            UserEventPayloadWithChoiceOldSsoProtectionOldSsoProtectionApril2026SecurityIncidentMigrationAppliedFromEnum(
+                "all_except_custom_domains"
+            )
         @JvmField
-        val PREVIEW = UserEventPayloadWithChoiceOldSsoProtectionOldSsoProtectionObjectCve55182MigrationAppliedFromEnum("preview")
+        val PREVIEW =
+            UserEventPayloadWithChoiceOldSsoProtectionOldSsoProtectionApril2026SecurityIncidentMigrationAppliedFromEnum(
+                "preview"
+            )
         @JvmField
         val PROD_DEPLOYMENT_URLS_AND_ALL_PREVIEWS =
-            UserEventPayloadWithChoiceOldSsoProtectionOldSsoProtectionObjectCve55182MigrationAppliedFromEnum("prod_deployment_urls_and_all_previews")
+            UserEventPayloadWithChoiceOldSsoProtectionOldSsoProtectionApril2026SecurityIncidentMigrationAppliedFromEnum(
+                "prod_deployment_urls_and_all_previews"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = UserEventPayloadWithChoiceOldSsoProtectionOldSsoProtectionObjectCve55182MigrationAppliedFromEnum(value)
+        fun fromValue(value: String) =
+            UserEventPayloadWithChoiceOldSsoProtectionOldSsoProtectionApril2026SecurityIncidentMigrationAppliedFromEnum(
+                value
+            )
     }
 }
 
-@JsonDeserialize(using = UserEventPayloadWithChoiceOldSsoProtectionOldSsoProtection.Deserializer::class)
+class UserEventPayloadWithChoiceOldSsoProtectionOldSsoProtectionObjectCve55182MigrationAppliedFromEnum
+private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is
+            UserEventPayloadWithChoiceOldSsoProtectionOldSsoProtectionObjectCve55182MigrationAppliedFromEnum &&
+            value == other.value
+
+    override fun hashCode(): Int = value.hashCode()
+
+    override fun toString(): String = value
+
+    companion object {
+
+        @JvmField
+        val ALL =
+            UserEventPayloadWithChoiceOldSsoProtectionOldSsoProtectionObjectCve55182MigrationAppliedFromEnum(
+                "all"
+            )
+        @JvmField
+        val ALL_EXCEPT_CUSTOM_DOMAINS =
+            UserEventPayloadWithChoiceOldSsoProtectionOldSsoProtectionObjectCve55182MigrationAppliedFromEnum(
+                "all_except_custom_domains"
+            )
+        @JvmField
+        val PREVIEW =
+            UserEventPayloadWithChoiceOldSsoProtectionOldSsoProtectionObjectCve55182MigrationAppliedFromEnum(
+                "preview"
+            )
+        @JvmField
+        val PROD_DEPLOYMENT_URLS_AND_ALL_PREVIEWS =
+            UserEventPayloadWithChoiceOldSsoProtectionOldSsoProtectionObjectCve55182MigrationAppliedFromEnum(
+                "prod_deployment_urls_and_all_previews"
+            )
+
+        @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+        @JvmStatic
+        fun fromValue(value: String) =
+            UserEventPayloadWithChoiceOldSsoProtectionOldSsoProtectionObjectCve55182MigrationAppliedFromEnum(
+                value
+            )
+    }
+}
+
+@JsonDeserialize(
+    using = UserEventPayloadWithChoiceOldSsoProtectionOldSsoProtection.Deserializer::class
+)
 sealed interface UserEventPayloadWithChoiceOldSsoProtectionOldSsoProtection {
     /** Chooses the branch this payload is shaped like. */
-    class Deserializer : JsonDeserializer<UserEventPayloadWithChoiceOldSsoProtectionOldSsoProtection>() {
+    class Deserializer :
+        JsonDeserializer<UserEventPayloadWithChoiceOldSsoProtectionOldSsoProtection>() {
         override fun deserialize(
             parser: JsonParser,
             context: DeserializationContext,
         ): UserEventPayloadWithChoiceOldSsoProtectionOldSsoProtection {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val objectTypes: List<Class<out UserEventPayloadWithChoiceOldSsoProtectionOldSsoProtection>> = listOf(
-                UserEventPayloadWithChoiceOldSsoProtectionOldSsoProtectionObject::class.java
-            )
+            val objectTypes:
+                List<Class<out UserEventPayloadWithChoiceOldSsoProtectionOldSsoProtection>> =
+                listOf(UserEventPayloadWithChoiceOldSsoProtectionOldSsoProtectionObject::class.java)
             for (objectType in objectTypes) {
                 try {
                     return mapper.convertValue(node, objectType)
@@ -763,28 +1136,38 @@ sealed interface UserEventPayloadWithChoiceOldSsoProtectionOldSsoProtection {
                 }
             }
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    UserEventPayloadWithChoiceOldSsoProtectionOldSsoProtection::class.java,
-                    "no UserEventPayloadWithChoiceOldSsoProtectionOldSsoProtection branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        UserEventPayloadWithChoiceOldSsoProtectionOldSsoProtection::class.java,
+                        "no UserEventPayloadWithChoiceOldSsoProtectionOldSsoProtection branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class StringValue(@get:JsonValue val value: String) : UserEventPayloadWithChoiceOldSsoProtectionOldSsoProtection
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class StringValue(@get:JsonValue val value: String) :
+        UserEventPayloadWithChoiceOldSsoProtectionOldSsoProtection
 
     companion object {
-        fun of(value: String): UserEventPayloadWithChoiceOldSsoProtectionOldSsoProtection = StringValue(value)
+        fun of(value: String): UserEventPayloadWithChoiceOldSsoProtectionOldSsoProtection =
+            StringValue(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class UserEventPayloadWithChoiceOldSsoProtectionSsoProtectionObject(
-    val deploymentType: UserEventPayloadWithChoiceOldSsoProtectionSsoProtectionObjectDeploymentTypeEnum,
-    val april2026SecurityIncidentMigrationAppliedFrom: UserEventPayloadWithChoiceOldSsoProtectionSsoProtectionObjectApril2026SecurityIncidentMigrationAppliedFromEnum? =
+    val deploymentType:
+        UserEventPayloadWithChoiceOldSsoProtectionSsoProtectionObjectDeploymentTypeEnum,
+    val april2026SecurityIncidentMigrationAppliedFrom:
+        UserEventPayloadWithChoiceOldSsoProtectionSsoProtectionObjectApril2026SecurityIncidentMigrationAppliedFromEnum? =
         null,
-    val cve55182MigrationAppliedFrom: UserEventPayloadWithChoiceOldSsoProtectionSsoProtectionObjectCve55182MigrationAppliedFromEnum? =
-        null
+    val cve55182MigrationAppliedFrom:
+        UserEventPayloadWithChoiceOldSsoProtectionSsoProtectionObjectCve55182MigrationAppliedFromEnum? =
+        null,
 ) : SdkResource(), UserEventPayloadWithChoiceOldSsoProtectionSsoProtection

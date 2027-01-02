@@ -6,11 +6,12 @@ package dev.octri.showcase.vercel.models
 import com.fasterxml.jackson.annotation.JsonCreator
 import com.fasterxml.jackson.annotation.JsonValue
 
-class GetCheckResponseConclusionEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is GetCheckResponseConclusionEnum && value == other.value
+class GetCheckResponseConclusionEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is GetCheckResponseConclusionEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -23,16 +24,18 @@ class GetCheckResponseConclusionEnum private constructor(
         @JvmField val SUCCEEDED = GetCheckResponseConclusionEnum("succeeded")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = GetCheckResponseConclusionEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = GetCheckResponseConclusionEnum(value)
     }
 }
 
-class GetCheckResponseOutputMetricsCLSSourceEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class GetCheckResponseOutputMetricsCLSSourceEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is GetCheckResponseOutputMetricsCLSSourceEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -40,16 +43,18 @@ class GetCheckResponseOutputMetricsCLSSourceEnum private constructor(
         @JvmField val WEB_VITALS = GetCheckResponseOutputMetricsCLSSourceEnum("web-vitals")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = GetCheckResponseOutputMetricsCLSSourceEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = GetCheckResponseOutputMetricsCLSSourceEnum(value)
     }
 }
 
-class GetCheckResponseOutputMetricsFCPSourceEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class GetCheckResponseOutputMetricsFCPSourceEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is GetCheckResponseOutputMetricsFCPSourceEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -57,16 +62,18 @@ class GetCheckResponseOutputMetricsFCPSourceEnum private constructor(
         @JvmField val WEB_VITALS = GetCheckResponseOutputMetricsFCPSourceEnum("web-vitals")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = GetCheckResponseOutputMetricsFCPSourceEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = GetCheckResponseOutputMetricsFCPSourceEnum(value)
     }
 }
 
-class GetCheckResponseOutputMetricsLCPSourceEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class GetCheckResponseOutputMetricsLCPSourceEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is GetCheckResponseOutputMetricsLCPSourceEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -74,16 +81,18 @@ class GetCheckResponseOutputMetricsLCPSourceEnum private constructor(
         @JvmField val WEB_VITALS = GetCheckResponseOutputMetricsLCPSourceEnum("web-vitals")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = GetCheckResponseOutputMetricsLCPSourceEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = GetCheckResponseOutputMetricsLCPSourceEnum(value)
     }
 }
 
-class GetCheckResponseOutputMetricsTBTSourceEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class GetCheckResponseOutputMetricsTBTSourceEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is GetCheckResponseOutputMetricsTBTSourceEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -91,32 +100,39 @@ class GetCheckResponseOutputMetricsTBTSourceEnum private constructor(
         @JvmField val WEB_VITALS = GetCheckResponseOutputMetricsTBTSourceEnum("web-vitals")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = GetCheckResponseOutputMetricsTBTSourceEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = GetCheckResponseOutputMetricsTBTSourceEnum(value)
     }
 }
 
-class GetCheckResponseOutputMetricsVirtualExperienceScoreSourceEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class GetCheckResponseOutputMetricsVirtualExperienceScoreSourceEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is GetCheckResponseOutputMetricsVirtualExperienceScoreSourceEnum && value == other.value
+        other is GetCheckResponseOutputMetricsVirtualExperienceScoreSourceEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val WEB_VITALS = GetCheckResponseOutputMetricsVirtualExperienceScoreSourceEnum("web-vitals")
+        @JvmField
+        val WEB_VITALS = GetCheckResponseOutputMetricsVirtualExperienceScoreSourceEnum("web-vitals")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = GetCheckResponseOutputMetricsVirtualExperienceScoreSourceEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            GetCheckResponseOutputMetricsVirtualExperienceScoreSourceEnum(value)
     }
 }
 
-class GetCheckResponseStatusEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is GetCheckResponseStatusEnum && value == other.value
+class GetCheckResponseStatusEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is GetCheckResponseStatusEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -126,6 +142,7 @@ class GetCheckResponseStatusEnum private constructor(
         @JvmField val RUNNING = GetCheckResponseStatusEnum("running")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = GetCheckResponseStatusEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = GetCheckResponseStatusEnum(value)
     }
 }

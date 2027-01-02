@@ -16,74 +16,122 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import com.fasterxml.jackson.databind.exc.MismatchedInputException
 import dev.octri.showcase.vercel.SdkResource
 
-class CancelDeploymentResponseServicesItemExperimentalServicesV2HeadersItemMissingItemWithKeyTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class CancelDeploymentResponseServicesItemExperimentalServicesV2HeadersItemMissingItemWithKeyTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is CancelDeploymentResponseServicesItemExperimentalServicesV2HeadersItemMissingItemWithKeyTypeEnum &&
+        other is
+            CancelDeploymentResponseServicesItemExperimentalServicesV2HeadersItemMissingItemWithKeyTypeEnum &&
             value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val COOKIE = CancelDeploymentResponseServicesItemExperimentalServicesV2HeadersItemMissingItemWithKeyTypeEnum("cookie")
+        val COOKIE =
+            CancelDeploymentResponseServicesItemExperimentalServicesV2HeadersItemMissingItemWithKeyTypeEnum(
+                "cookie"
+            )
         @JvmField
-        val HEADER = CancelDeploymentResponseServicesItemExperimentalServicesV2HeadersItemMissingItemWithKeyTypeEnum("header")
+        val HEADER =
+            CancelDeploymentResponseServicesItemExperimentalServicesV2HeadersItemMissingItemWithKeyTypeEnum(
+                "header"
+            )
         @JvmField
-        val QUERY = CancelDeploymentResponseServicesItemExperimentalServicesV2HeadersItemMissingItemWithKeyTypeEnum("query")
+        val QUERY =
+            CancelDeploymentResponseServicesItemExperimentalServicesV2HeadersItemMissingItemWithKeyTypeEnum(
+                "query"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = CancelDeploymentResponseServicesItemExperimentalServicesV2HeadersItemMissingItemWithKeyTypeEnum(value)
+        fun fromValue(value: String) =
+            CancelDeploymentResponseServicesItemExperimentalServicesV2HeadersItemMissingItemWithKeyTypeEnum(
+                value
+            )
     }
 }
 
 @JsonDeserialize(
-    using = CancelDeploymentResponseServicesItemExperimentalServicesV2HeadersItemMissingItem.Deserializer::class
+    using =
+        CancelDeploymentResponseServicesItemExperimentalServicesV2HeadersItemMissingItem
+            .Deserializer::class
 )
 sealed interface CancelDeploymentResponseServicesItemExperimentalServicesV2HeadersItemMissingItem {
     /** Chooses the branch this payload is shaped like. */
-    class Deserializer : JsonDeserializer<CancelDeploymentResponseServicesItemExperimentalServicesV2HeadersItemMissingItem>() {
+    class Deserializer :
+        JsonDeserializer<
+            CancelDeploymentResponseServicesItemExperimentalServicesV2HeadersItemMissingItem
+        >() {
         override fun deserialize(
             parser: JsonParser,
             context: DeserializationContext,
         ): CancelDeploymentResponseServicesItemExperimentalServicesV2HeadersItemMissingItem {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val ownedType = CancelDeploymentResponseServicesItemExperimentalServicesV2HeadersItemMissingItemOwnedTypes.firstOrNull {
-                (keys, _) -> keys.any(node::has)
-            }?.second
-            val objectTypes: List<Class<out CancelDeploymentResponseServicesItemExperimentalServicesV2HeadersItemMissingItem>> =
+            val ownedType =
+                CancelDeploymentResponseServicesItemExperimentalServicesV2HeadersItemMissingItemOwnedTypes
+                    .firstOrNull { (keys, _) ->
+                        keys.any(node::has)
+                    }
+                    ?.second
+            val objectTypes:
+                List<
+                    Class<
+                        out CancelDeploymentResponseServicesItemExperimentalServicesV2HeadersItemMissingItem
+                    >
+                > =
                 listOf(
-                CancelDeploymentResponseServicesItemExperimentalServicesV2HeadersItemMissingItemHost::class.java,
-                CancelDeploymentResponseServicesItemExperimentalServicesV2HeadersItemMissingItemWithKey::class.java
-            )
-            dev.octri.showcase.vercel.sdkObjectBranch(
-                mapper,
-                node,
-                listOfNotNull(ownedType) + objectTypes
-            )?.let { return it }
+                    CancelDeploymentResponseServicesItemExperimentalServicesV2HeadersItemMissingItemHost::class
+                        .java,
+                    CancelDeploymentResponseServicesItemExperimentalServicesV2HeadersItemMissingItemWithKey::class
+                        .java,
+                )
+            dev.octri.showcase.vercel
+                .sdkObjectBranch(
+                    mapper,
+                    node,
+                    listOfNotNull(ownedType) + objectTypes,
+                )
+                ?.let {
+                    return it
+                }
             return when {
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    CancelDeploymentResponseServicesItemExperimentalServicesV2HeadersItemMissingItem::class.java,
-                    "no CancelDeploymentResponseServicesItemExperimentalServicesV2HeadersItemMissingItem branch accepts this payload")
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        CancelDeploymentResponseServicesItemExperimentalServicesV2HeadersItemMissingItem::class
+                            .java,
+                        "no CancelDeploymentResponseServicesItemExperimentalServicesV2HeadersItemMissingItem branch accepts this payload",
+                    )
             }
         }
     }
 }
 
 internal val CancelDeploymentResponseServicesItemExperimentalServicesV2HeadersItemMissingItemOwnedTypes:
-    List<Pair<List<String>, Class<out CancelDeploymentResponseServicesItemExperimentalServicesV2HeadersItemMissingItem>>> =
+    List<
+        Pair<
+            List<String>,
+            Class<
+                out CancelDeploymentResponseServicesItemExperimentalServicesV2HeadersItemMissingItem
+            >,
+        >
+    > =
     listOf(
-    listOf("key") to CancelDeploymentResponseServicesItemExperimentalServicesV2HeadersItemMissingItemWithKey::class.java,
-)
+        listOf("key") to
+            CancelDeploymentResponseServicesItemExperimentalServicesV2HeadersItemMissingItemWithKey::class
+                .java
+    )
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class CancelDeploymentResponseServicesItemExperimentalServicesV2HeadersItemMissingItemHostValueObject(
-    val eq: CancelDeploymentResponseServicesItemExperimentalServicesV2HeadersItemMissingItemHostValueObjectEq? = null,
+    val eq:
+        CancelDeploymentResponseServicesItemExperimentalServicesV2HeadersItemMissingItemHostValueObjectEq? =
+        null,
     val gt: Double? = null,
     val gte: Double? = null,
     val inc: List<String>? = null,
@@ -93,25 +141,38 @@ data class CancelDeploymentResponseServicesItemExperimentalServicesV2HeadersItem
     val ninc: List<String>? = null,
     val pre: String? = null,
     val re: String? = null,
-    val suf: String? = null
-) : SdkResource(), CancelDeploymentResponseServicesItemExperimentalServicesV2HeadersItemMissingItemHostValue
+    val suf: String? = null,
+) :
+    SdkResource(),
+    CancelDeploymentResponseServicesItemExperimentalServicesV2HeadersItemMissingItemHostValue
 
 @JsonDeserialize(
-    using = CancelDeploymentResponseServicesItemExperimentalServicesV2HeadersItemMissingItemHostValue.Deserializer::class
+    using =
+        CancelDeploymentResponseServicesItemExperimentalServicesV2HeadersItemMissingItemHostValue
+            .Deserializer::class
 )
 sealed interface CancelDeploymentResponseServicesItemExperimentalServicesV2HeadersItemMissingItemHostValue {
     /** Chooses the branch this payload is shaped like. */
-    class Deserializer : JsonDeserializer<CancelDeploymentResponseServicesItemExperimentalServicesV2HeadersItemMissingItemHostValue>() {
+    class Deserializer :
+        JsonDeserializer<
+            CancelDeploymentResponseServicesItemExperimentalServicesV2HeadersItemMissingItemHostValue
+        >() {
         override fun deserialize(
             parser: JsonParser,
             context: DeserializationContext,
         ): CancelDeploymentResponseServicesItemExperimentalServicesV2HeadersItemMissingItemHostValue {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val objectTypes: List<Class<out CancelDeploymentResponseServicesItemExperimentalServicesV2HeadersItemMissingItemHostValue>> =
+            val objectTypes:
+                List<
+                    Class<
+                        out CancelDeploymentResponseServicesItemExperimentalServicesV2HeadersItemMissingItemHostValue
+                    >
+                > =
                 listOf(
-                CancelDeploymentResponseServicesItemExperimentalServicesV2HeadersItemMissingItemHostValueObject::class.java
-            )
+                    CancelDeploymentResponseServicesItemExperimentalServicesV2HeadersItemMissingItemHostValueObject::class
+                        .java
+                )
             for (objectType in objectTypes) {
                 try {
                     return mapper.convertValue(node, objectType)
@@ -120,30 +181,43 @@ sealed interface CancelDeploymentResponseServicesItemExperimentalServicesV2Heade
                 }
             }
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    CancelDeploymentResponseServicesItemExperimentalServicesV2HeadersItemMissingItemHostValue::class.java,
-                    "no CancelDeploymentResponseServicesItemExperimentalServicesV2HeadersItemMissingItemHostValue branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        CancelDeploymentResponseServicesItemExperimentalServicesV2HeadersItemMissingItemHostValue::class
+                            .java,
+                        "no CancelDeploymentResponseServicesItemExperimentalServicesV2HeadersItemMissingItemHostValue branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class StringValue(@get:JsonValue val value: String) : CancelDeploymentResponseServicesItemExperimentalServicesV2HeadersItemMissingItemHostValue
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class StringValue(@get:JsonValue val value: String) :
+        CancelDeploymentResponseServicesItemExperimentalServicesV2HeadersItemMissingItemHostValue
 
     companion object {
-        fun of(value: String): CancelDeploymentResponseServicesItemExperimentalServicesV2HeadersItemMissingItemHostValue =
+        fun of(
+            value: String
+        ): CancelDeploymentResponseServicesItemExperimentalServicesV2HeadersItemMissingItemHostValue =
             StringValue(value)
     }
 }
 
 @JsonDeserialize(
-    using = CancelDeploymentResponseServicesItemExperimentalServicesV2HeadersItemMissingItemHostValueObjectEq.Deserializer::class
+    using =
+        CancelDeploymentResponseServicesItemExperimentalServicesV2HeadersItemMissingItemHostValueObjectEq
+            .Deserializer::class
 )
 sealed interface CancelDeploymentResponseServicesItemExperimentalServicesV2HeadersItemMissingItemHostValueObjectEq {
     /** Chooses the branch this payload is shaped like. */
-    class Deserializer : JsonDeserializer<CancelDeploymentResponseServicesItemExperimentalServicesV2HeadersItemMissingItemHostValueObjectEq>() {
+    class Deserializer :
+        JsonDeserializer<
+            CancelDeploymentResponseServicesItemExperimentalServicesV2HeadersItemMissingItemHostValueObjectEq
+        >() {
         override fun deserialize(
             parser: JsonParser,
             context: DeserializationContext,
@@ -151,33 +225,49 @@ sealed interface CancelDeploymentResponseServicesItemExperimentalServicesV2Heade
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                node.isNumber -> DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    CancelDeploymentResponseServicesItemExperimentalServicesV2HeadersItemMissingItemHostValueObjectEq::class.java,
-                    "no CancelDeploymentResponseServicesItemExperimentalServicesV2HeadersItemMissingItemHostValueObjectEq branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                node.isNumber ->
+                    DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        CancelDeploymentResponseServicesItemExperimentalServicesV2HeadersItemMissingItemHostValueObjectEq::class
+                            .java,
+                        "no CancelDeploymentResponseServicesItemExperimentalServicesV2HeadersItemMissingItemHostValueObjectEq branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class StringValue(@get:JsonValue val value: String) : CancelDeploymentResponseServicesItemExperimentalServicesV2HeadersItemMissingItemHostValueObjectEq
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class StringValue(@get:JsonValue val value: String) :
+        CancelDeploymentResponseServicesItemExperimentalServicesV2HeadersItemMissingItemHostValueObjectEq
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class DoubleValue(@get:JsonValue val value: Double) : CancelDeploymentResponseServicesItemExperimentalServicesV2HeadersItemMissingItemHostValueObjectEq
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class DoubleValue(@get:JsonValue val value: Double) :
+        CancelDeploymentResponseServicesItemExperimentalServicesV2HeadersItemMissingItemHostValueObjectEq
 
     companion object {
-        fun of(value: String): CancelDeploymentResponseServicesItemExperimentalServicesV2HeadersItemMissingItemHostValueObjectEq =
+        fun of(
+            value: String
+        ): CancelDeploymentResponseServicesItemExperimentalServicesV2HeadersItemMissingItemHostValueObjectEq =
             StringValue(value)
-        fun of(value: Double): CancelDeploymentResponseServicesItemExperimentalServicesV2HeadersItemMissingItemHostValueObjectEq =
+
+        fun of(
+            value: Double
+        ): CancelDeploymentResponseServicesItemExperimentalServicesV2HeadersItemMissingItemHostValueObjectEq =
             DoubleValue(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class CancelDeploymentResponseServicesItemExperimentalServicesV2HeadersItemMissingItemWithKeyValueObject(
-    val eq: CancelDeploymentResponseServicesItemExperimentalServicesV2HeadersItemMissingItemWithKeyValueObjectEq? =
+    val eq:
+        CancelDeploymentResponseServicesItemExperimentalServicesV2HeadersItemMissingItemWithKeyValueObjectEq? =
         null,
     val gt: Double? = null,
     val gte: Double? = null,
@@ -188,25 +278,38 @@ data class CancelDeploymentResponseServicesItemExperimentalServicesV2HeadersItem
     val ninc: List<String>? = null,
     val pre: String? = null,
     val re: String? = null,
-    val suf: String? = null
-) : SdkResource(), CancelDeploymentResponseServicesItemExperimentalServicesV2HeadersItemMissingItemWithKeyValue
+    val suf: String? = null,
+) :
+    SdkResource(),
+    CancelDeploymentResponseServicesItemExperimentalServicesV2HeadersItemMissingItemWithKeyValue
 
 @JsonDeserialize(
-    using = CancelDeploymentResponseServicesItemExperimentalServicesV2HeadersItemMissingItemWithKeyValue.Deserializer::class
+    using =
+        CancelDeploymentResponseServicesItemExperimentalServicesV2HeadersItemMissingItemWithKeyValue
+            .Deserializer::class
 )
 sealed interface CancelDeploymentResponseServicesItemExperimentalServicesV2HeadersItemMissingItemWithKeyValue {
     /** Chooses the branch this payload is shaped like. */
-    class Deserializer : JsonDeserializer<CancelDeploymentResponseServicesItemExperimentalServicesV2HeadersItemMissingItemWithKeyValue>() {
+    class Deserializer :
+        JsonDeserializer<
+            CancelDeploymentResponseServicesItemExperimentalServicesV2HeadersItemMissingItemWithKeyValue
+        >() {
         override fun deserialize(
             parser: JsonParser,
             context: DeserializationContext,
         ): CancelDeploymentResponseServicesItemExperimentalServicesV2HeadersItemMissingItemWithKeyValue {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val objectTypes: List<Class<out CancelDeploymentResponseServicesItemExperimentalServicesV2HeadersItemMissingItemWithKeyValue>> =
+            val objectTypes:
+                List<
+                    Class<
+                        out CancelDeploymentResponseServicesItemExperimentalServicesV2HeadersItemMissingItemWithKeyValue
+                    >
+                > =
                 listOf(
-                CancelDeploymentResponseServicesItemExperimentalServicesV2HeadersItemMissingItemWithKeyValueObject::class.java
-            )
+                    CancelDeploymentResponseServicesItemExperimentalServicesV2HeadersItemMissingItemWithKeyValueObject::class
+                        .java
+                )
             for (objectType in objectTypes) {
                 try {
                     return mapper.convertValue(node, objectType)
@@ -215,30 +318,43 @@ sealed interface CancelDeploymentResponseServicesItemExperimentalServicesV2Heade
                 }
             }
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    CancelDeploymentResponseServicesItemExperimentalServicesV2HeadersItemMissingItemWithKeyValue::class.java,
-                    "no CancelDeploymentResponseServicesItemExperimentalServicesV2HeadersItemMissingItemWithKeyValue branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        CancelDeploymentResponseServicesItemExperimentalServicesV2HeadersItemMissingItemWithKeyValue::class
+                            .java,
+                        "no CancelDeploymentResponseServicesItemExperimentalServicesV2HeadersItemMissingItemWithKeyValue branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class StringValue(@get:JsonValue val value: String) : CancelDeploymentResponseServicesItemExperimentalServicesV2HeadersItemMissingItemWithKeyValue
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class StringValue(@get:JsonValue val value: String) :
+        CancelDeploymentResponseServicesItemExperimentalServicesV2HeadersItemMissingItemWithKeyValue
 
     companion object {
-        fun of(value: String): CancelDeploymentResponseServicesItemExperimentalServicesV2HeadersItemMissingItemWithKeyValue =
+        fun of(
+            value: String
+        ): CancelDeploymentResponseServicesItemExperimentalServicesV2HeadersItemMissingItemWithKeyValue =
             StringValue(value)
     }
 }
 
 @JsonDeserialize(
-    using = CancelDeploymentResponseServicesItemExperimentalServicesV2HeadersItemMissingItemWithKeyValueObjectEq.Deserializer::class
+    using =
+        CancelDeploymentResponseServicesItemExperimentalServicesV2HeadersItemMissingItemWithKeyValueObjectEq
+            .Deserializer::class
 )
 sealed interface CancelDeploymentResponseServicesItemExperimentalServicesV2HeadersItemMissingItemWithKeyValueObjectEq {
     /** Chooses the branch this payload is shaped like. */
-    class Deserializer : JsonDeserializer<CancelDeploymentResponseServicesItemExperimentalServicesV2HeadersItemMissingItemWithKeyValueObjectEq>() {
+    class Deserializer :
+        JsonDeserializer<
+            CancelDeploymentResponseServicesItemExperimentalServicesV2HeadersItemMissingItemWithKeyValueObjectEq
+        >() {
         override fun deserialize(
             parser: JsonParser,
             context: DeserializationContext,
@@ -246,511 +362,207 @@ sealed interface CancelDeploymentResponseServicesItemExperimentalServicesV2Heade
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                node.isNumber -> DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    CancelDeploymentResponseServicesItemExperimentalServicesV2HeadersItemMissingItemWithKeyValueObjectEq::class.java,
-                    "no CancelDeploymentResponseServicesItemExperimentalServicesV2HeadersItemMissingItemWithKeyValueObjectEq branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                node.isNumber ->
+                    DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        CancelDeploymentResponseServicesItemExperimentalServicesV2HeadersItemMissingItemWithKeyValueObjectEq::class
+                            .java,
+                        "no CancelDeploymentResponseServicesItemExperimentalServicesV2HeadersItemMissingItemWithKeyValueObjectEq branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class StringValue(@get:JsonValue val value: String) : CancelDeploymentResponseServicesItemExperimentalServicesV2HeadersItemMissingItemWithKeyValueObjectEq
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class StringValue(@get:JsonValue val value: String) :
+        CancelDeploymentResponseServicesItemExperimentalServicesV2HeadersItemMissingItemWithKeyValueObjectEq
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class DoubleValue(@get:JsonValue val value: Double) : CancelDeploymentResponseServicesItemExperimentalServicesV2HeadersItemMissingItemWithKeyValueObjectEq
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class DoubleValue(@get:JsonValue val value: Double) :
+        CancelDeploymentResponseServicesItemExperimentalServicesV2HeadersItemMissingItemWithKeyValueObjectEq
 
     companion object {
-        fun of(value: String): CancelDeploymentResponseServicesItemExperimentalServicesV2HeadersItemMissingItemWithKeyValueObjectEq =
+        fun of(
+            value: String
+        ): CancelDeploymentResponseServicesItemExperimentalServicesV2HeadersItemMissingItemWithKeyValueObjectEq =
             StringValue(value)
-        fun of(value: Double): CancelDeploymentResponseServicesItemExperimentalServicesV2HeadersItemMissingItemWithKeyValueObjectEq =
+
+        fun of(
+            value: Double
+        ): CancelDeploymentResponseServicesItemExperimentalServicesV2HeadersItemMissingItemWithKeyValueObjectEq =
             DoubleValue(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemHasItemHost(
-    val type: CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemHasItemHostTypeEnum,
-    val value: CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemHasItemHostValue
+    val type:
+        CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemHasItemHostTypeEnum,
+    val value:
+        CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemHasItemHostValue,
 ) : SdkResource(), CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemHasItem
 
-class CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemHasItemHostTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemHasItemHostTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemHasItemHostTypeEnum &&
+        other is
+            CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemHasItemHostTypeEnum &&
             value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val HOST = CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemHasItemHostTypeEnum("host")
+        val HOST =
+            CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemHasItemHostTypeEnum(
+                "host"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemHasItemHostTypeEnum(value)
+        fun fromValue(value: String) =
+            CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemHasItemHostTypeEnum(
+                value
+            )
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemHasItemWithKey(
     val key: String,
-    val type: CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemHasItemWithKeyTypeEnum,
-    val value: CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemHasItemWithKeyValue? = null
+    val type:
+        CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemHasItemWithKeyTypeEnum,
+    val value:
+        CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemHasItemWithKeyValue? =
+        null,
 ) : SdkResource(), CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemHasItem
 
-class CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemHasItemWithKeyTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemHasItemWithKeyTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemHasItemWithKeyTypeEnum &&
+        other is
+            CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemHasItemWithKeyTypeEnum &&
             value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val COOKIE = CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemHasItemWithKeyTypeEnum("cookie")
+        val COOKIE =
+            CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemHasItemWithKeyTypeEnum(
+                "cookie"
+            )
         @JvmField
-        val HEADER = CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemHasItemWithKeyTypeEnum("header")
+        val HEADER =
+            CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemHasItemWithKeyTypeEnum(
+                "header"
+            )
         @JvmField
-        val QUERY = CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemHasItemWithKeyTypeEnum("query")
+        val QUERY =
+            CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemHasItemWithKeyTypeEnum(
+                "query"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemHasItemWithKeyTypeEnum(value)
+        fun fromValue(value: String) =
+            CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemHasItemWithKeyTypeEnum(
+                value
+            )
     }
 }
 
 @JsonDeserialize(
-    using = CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemHasItem.Deserializer::class
+    using =
+        CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemHasItem
+            .Deserializer::class
 )
 sealed interface CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemHasItem {
     /** Chooses the branch this payload is shaped like. */
-    class Deserializer : JsonDeserializer<CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemHasItem>() {
+    class Deserializer :
+        JsonDeserializer<
+            CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemHasItem
+        >() {
         override fun deserialize(
             parser: JsonParser,
             context: DeserializationContext,
         ): CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemHasItem {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val ownedType = CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemHasItemOwnedTypes.firstOrNull {
-                (keys, _) -> keys.any(node::has)
-            }?.second
-            val objectTypes: List<Class<out CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemHasItem>> =
+            val ownedType =
+                CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemHasItemOwnedTypes
+                    .firstOrNull { (keys, _) ->
+                        keys.any(node::has)
+                    }
+                    ?.second
+            val objectTypes:
+                List<
+                    Class<
+                        out CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemHasItem
+                    >
+                > =
                 listOf(
-                CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemHasItemHost::class.java,
-                CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemHasItemWithKey::class.java
-            )
-            dev.octri.showcase.vercel.sdkObjectBranch(
-                mapper,
-                node,
-                listOfNotNull(ownedType) + objectTypes
-            )?.let { return it }
+                    CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemHasItemHost::class
+                        .java,
+                    CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemHasItemWithKey::class
+                        .java,
+                )
+            dev.octri.showcase.vercel
+                .sdkObjectBranch(
+                    mapper,
+                    node,
+                    listOfNotNull(ownedType) + objectTypes,
+                )
+                ?.let {
+                    return it
+                }
             return when {
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemHasItem::class.java,
-                    "no CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemHasItem branch accepts this payload")
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemHasItem::class
+                            .java,
+                        "no CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemHasItem branch accepts this payload",
+                    )
             }
         }
     }
 }
 
 internal val CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemHasItemOwnedTypes:
-    List<Pair<List<String>, Class<out CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemHasItem>>> =
+    List<
+        Pair<
+            List<String>,
+            Class<
+                out CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemHasItem
+            >,
+        >
+    > =
     listOf(
-    listOf("key") to CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemHasItemWithKey::class.java,
-)
+        listOf("key") to
+            CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemHasItemWithKey::class
+                .java
+    )
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemHasItemHostValueObject(
-    val eq: CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemHasItemHostValueObjectEq? = null,
-    val gt: Double? = null,
-    val gte: Double? = null,
-    val inc: List<String>? = null,
-    val lt: Double? = null,
-    val lte: Double? = null,
-    val neq: String? = null,
-    val ninc: List<String>? = null,
-    val pre: String? = null,
-    val re: String? = null,
-    val suf: String? = null
-) : SdkResource(), CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemHasItemHostValue
-
-@JsonDeserialize(
-    using = CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemHasItemHostValue.Deserializer::class
-)
-sealed interface CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemHasItemHostValue {
-    /** Chooses the branch this payload is shaped like. */
-    class Deserializer : JsonDeserializer<CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemHasItemHostValue>() {
-        override fun deserialize(
-            parser: JsonParser,
-            context: DeserializationContext,
-        ): CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemHasItemHostValue {
-            val mapper = parser.codec as ObjectMapper
-            val node: JsonNode = parser.readValueAsTree()
-            val objectTypes: List<Class<out CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemHasItemHostValue>> =
-                listOf(
-                CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemHasItemHostValueObject::class.java
-            )
-            for (objectType in objectTypes) {
-                try {
-                    return mapper.convertValue(node, objectType)
-                } catch (ignored: IllegalArgumentException) {
-                    // Not this branch.
-                }
-            }
-            return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemHasItemHostValue::class.java,
-                    "no CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemHasItemHostValue branch accepts this payload")
-            }
-        }
-    }
-
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class StringValue(@get:JsonValue val value: String) : CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemHasItemHostValue
-
-    companion object {
-        fun of(value: String): CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemHasItemHostValue =
-            StringValue(value)
-    }
-}
-
-@JsonDeserialize(
-    using = CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemHasItemHostValueObjectEq.Deserializer::class
-)
-sealed interface CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemHasItemHostValueObjectEq {
-    /** Chooses the branch this payload is shaped like. */
-    class Deserializer : JsonDeserializer<CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemHasItemHostValueObjectEq>() {
-        override fun deserialize(
-            parser: JsonParser,
-            context: DeserializationContext,
-        ): CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemHasItemHostValueObjectEq {
-            val mapper = parser.codec as ObjectMapper
-            val node: JsonNode = parser.readValueAsTree()
-            return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                node.isNumber -> DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemHasItemHostValueObjectEq::class.java,
-                    "no CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemHasItemHostValueObjectEq branch accepts this payload")
-            }
-        }
-    }
-
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class StringValue(@get:JsonValue val value: String) : CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemHasItemHostValueObjectEq
-
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class DoubleValue(@get:JsonValue val value: Double) : CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemHasItemHostValueObjectEq
-
-    companion object {
-        fun of(value: String): CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemHasItemHostValueObjectEq =
-            StringValue(value)
-        fun of(value: Double): CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemHasItemHostValueObjectEq =
-            DoubleValue(value)
-    }
-}
-
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-data class CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemHasItemWithKeyValueObject(
-    val eq: CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemHasItemWithKeyValueObjectEq? = null,
-    val gt: Double? = null,
-    val gte: Double? = null,
-    val inc: List<String>? = null,
-    val lt: Double? = null,
-    val lte: Double? = null,
-    val neq: String? = null,
-    val ninc: List<String>? = null,
-    val pre: String? = null,
-    val re: String? = null,
-    val suf: String? = null
-) : SdkResource(), CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemHasItemWithKeyValue
-
-@JsonDeserialize(
-    using = CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemHasItemWithKeyValue.Deserializer::class
-)
-sealed interface CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemHasItemWithKeyValue {
-    /** Chooses the branch this payload is shaped like. */
-    class Deserializer : JsonDeserializer<CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemHasItemWithKeyValue>() {
-        override fun deserialize(
-            parser: JsonParser,
-            context: DeserializationContext,
-        ): CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemHasItemWithKeyValue {
-            val mapper = parser.codec as ObjectMapper
-            val node: JsonNode = parser.readValueAsTree()
-            val objectTypes: List<Class<out CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemHasItemWithKeyValue>> =
-                listOf(
-                CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemHasItemWithKeyValueObject::class.java
-            )
-            for (objectType in objectTypes) {
-                try {
-                    return mapper.convertValue(node, objectType)
-                } catch (ignored: IllegalArgumentException) {
-                    // Not this branch.
-                }
-            }
-            return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemHasItemWithKeyValue::class.java,
-                    "no CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemHasItemWithKeyValue branch accepts this payload")
-            }
-        }
-    }
-
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class StringValue(@get:JsonValue val value: String) : CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemHasItemWithKeyValue
-
-    companion object {
-        fun of(value: String): CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemHasItemWithKeyValue =
-            StringValue(value)
-    }
-}
-
-@JsonDeserialize(
-    using = CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemHasItemWithKeyValueObjectEq.Deserializer::class
-)
-sealed interface CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemHasItemWithKeyValueObjectEq {
-    /** Chooses the branch this payload is shaped like. */
-    class Deserializer : JsonDeserializer<CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemHasItemWithKeyValueObjectEq>() {
-        override fun deserialize(
-            parser: JsonParser,
-            context: DeserializationContext,
-        ): CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemHasItemWithKeyValueObjectEq {
-            val mapper = parser.codec as ObjectMapper
-            val node: JsonNode = parser.readValueAsTree()
-            return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                node.isNumber -> DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemHasItemWithKeyValueObjectEq::class.java,
-                    "no CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemHasItemWithKeyValueObjectEq branch accepts this payload")
-            }
-        }
-    }
-
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class StringValue(@get:JsonValue val value: String) : CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemHasItemWithKeyValueObjectEq
-
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class DoubleValue(@get:JsonValue val value: Double) : CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemHasItemWithKeyValueObjectEq
-
-    companion object {
-        fun of(value: String): CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemHasItemWithKeyValueObjectEq =
-            StringValue(value)
-        fun of(value: Double): CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemHasItemWithKeyValueObjectEq =
-            DoubleValue(value)
-    }
-}
-
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-data class CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemMissingItemHost(
-    val type: CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemMissingItemHostTypeEnum,
-    val value: CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemMissingItemHostValue
-) : SdkResource(), CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemMissingItem
-
-class CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemMissingItemHostTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean =
-        other is CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemMissingItemHostTypeEnum &&
-            value == other.value
-    override fun hashCode(): Int = value.hashCode()
-    override fun toString(): String = value
-
-    companion object {
-
-        @JvmField
-        val HOST = CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemMissingItemHostTypeEnum("host")
-
-        @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic
-        fun fromValue(value: String) = CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemMissingItemHostTypeEnum(value)
-    }
-}
-
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-data class CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemMissingItemWithKey(
-    val key: String,
-    val type: CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemMissingItemWithKeyTypeEnum,
-    val value: CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemMissingItemWithKeyValue? = null
-) : SdkResource(), CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemMissingItem
-
-class CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemMissingItemWithKeyTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean =
-        other is CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemMissingItemWithKeyTypeEnum &&
-            value == other.value
-    override fun hashCode(): Int = value.hashCode()
-    override fun toString(): String = value
-
-    companion object {
-
-        @JvmField
-        val COOKIE = CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemMissingItemWithKeyTypeEnum("cookie")
-        @JvmField
-        val HEADER = CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemMissingItemWithKeyTypeEnum("header")
-        @JvmField
-        val QUERY = CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemMissingItemWithKeyTypeEnum("query")
-
-        @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic
-        fun fromValue(value: String) = CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemMissingItemWithKeyTypeEnum(value)
-    }
-}
-
-@JsonDeserialize(
-    using = CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemMissingItem.Deserializer::class
-)
-sealed interface CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemMissingItem {
-    /** Chooses the branch this payload is shaped like. */
-    class Deserializer : JsonDeserializer<CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemMissingItem>() {
-        override fun deserialize(
-            parser: JsonParser,
-            context: DeserializationContext,
-        ): CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemMissingItem {
-            val mapper = parser.codec as ObjectMapper
-            val node: JsonNode = parser.readValueAsTree()
-            val ownedType = CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemMissingItemOwnedTypes.firstOrNull {
-                (keys, _) -> keys.any(node::has)
-            }?.second
-            val objectTypes: List<Class<out CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemMissingItem>> =
-                listOf(
-                CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemMissingItemHost::class.java,
-                CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemMissingItemWithKey::class.java
-            )
-            dev.octri.showcase.vercel.sdkObjectBranch(
-                mapper,
-                node,
-                listOfNotNull(ownedType) + objectTypes
-            )?.let { return it }
-            return when {
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemMissingItem::class.java,
-                    "no CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemMissingItem branch accepts this payload")
-            }
-        }
-    }
-}
-
-internal val CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemMissingItemOwnedTypes:
-    List<Pair<List<String>, Class<out CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemMissingItem>>> =
-    listOf(
-    listOf("key") to CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemMissingItemWithKey::class.java,
-)
-
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-data class CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemMissingItemHostValueObject(
-    val eq: CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemMissingItemHostValueObjectEq? = null,
-    val gt: Double? = null,
-    val gte: Double? = null,
-    val inc: List<String>? = null,
-    val lt: Double? = null,
-    val lte: Double? = null,
-    val neq: String? = null,
-    val ninc: List<String>? = null,
-    val pre: String? = null,
-    val re: String? = null,
-    val suf: String? = null
-) : SdkResource(), CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemMissingItemHostValue
-
-@JsonDeserialize(
-    using = CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemMissingItemHostValue.Deserializer::class
-)
-sealed interface CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemMissingItemHostValue {
-    /** Chooses the branch this payload is shaped like. */
-    class Deserializer : JsonDeserializer<CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemMissingItemHostValue>() {
-        override fun deserialize(
-            parser: JsonParser,
-            context: DeserializationContext,
-        ): CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemMissingItemHostValue {
-            val mapper = parser.codec as ObjectMapper
-            val node: JsonNode = parser.readValueAsTree()
-            val objectTypes: List<Class<out CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemMissingItemHostValue>> =
-                listOf(
-                CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemMissingItemHostValueObject::class.java
-            )
-            for (objectType in objectTypes) {
-                try {
-                    return mapper.convertValue(node, objectType)
-                } catch (ignored: IllegalArgumentException) {
-                    // Not this branch.
-                }
-            }
-            return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemMissingItemHostValue::class.java,
-                    "no CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemMissingItemHostValue branch accepts this payload")
-            }
-        }
-    }
-
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class StringValue(@get:JsonValue val value: String) : CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemMissingItemHostValue
-
-    companion object {
-        fun of(value: String): CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemMissingItemHostValue =
-            StringValue(value)
-    }
-}
-
-@JsonDeserialize(
-    using = CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemMissingItemHostValueObjectEq.Deserializer::class
-)
-sealed interface CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemMissingItemHostValueObjectEq {
-    /** Chooses the branch this payload is shaped like. */
-    class Deserializer : JsonDeserializer<CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemMissingItemHostValueObjectEq>() {
-        override fun deserialize(
-            parser: JsonParser,
-            context: DeserializationContext,
-        ): CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemMissingItemHostValueObjectEq {
-            val mapper = parser.codec as ObjectMapper
-            val node: JsonNode = parser.readValueAsTree()
-            return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                node.isNumber -> DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemMissingItemHostValueObjectEq::class.java,
-                    "no CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemMissingItemHostValueObjectEq branch accepts this payload")
-            }
-        }
-    }
-
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class StringValue(@get:JsonValue val value: String) : CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemMissingItemHostValueObjectEq
-
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class DoubleValue(@get:JsonValue val value: Double) : CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemMissingItemHostValueObjectEq
-
-    companion object {
-        fun of(value: String): CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemMissingItemHostValueObjectEq =
-            StringValue(value)
-        fun of(value: Double): CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemMissingItemHostValueObjectEq =
-            DoubleValue(value)
-    }
-}
-
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-data class CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemMissingItemWithKeyValueObject(
-    val eq: CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemMissingItemWithKeyValueObjectEq? =
+    val eq:
+        CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemHasItemHostValueObjectEq? =
         null,
     val gt: Double? = null,
     val gte: Double? = null,
@@ -761,5 +573,580 @@ data class CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsIt
     val ninc: List<String>? = null,
     val pre: String? = null,
     val re: String? = null,
-    val suf: String? = null
-) : SdkResource(), CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemMissingItemWithKeyValue
+    val suf: String? = null,
+) :
+    SdkResource(),
+    CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemHasItemHostValue
+
+@JsonDeserialize(
+    using =
+        CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemHasItemHostValue
+            .Deserializer::class
+)
+sealed interface CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemHasItemHostValue {
+    /** Chooses the branch this payload is shaped like. */
+    class Deserializer :
+        JsonDeserializer<
+            CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemHasItemHostValue
+        >() {
+        override fun deserialize(
+            parser: JsonParser,
+            context: DeserializationContext,
+        ): CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemHasItemHostValue {
+            val mapper = parser.codec as ObjectMapper
+            val node: JsonNode = parser.readValueAsTree()
+            val objectTypes:
+                List<
+                    Class<
+                        out CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemHasItemHostValue
+                    >
+                > =
+                listOf(
+                    CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemHasItemHostValueObject::class
+                        .java
+                )
+            for (objectType in objectTypes) {
+                try {
+                    return mapper.convertValue(node, objectType)
+                } catch (ignored: IllegalArgumentException) {
+                    // Not this branch.
+                }
+            }
+            return when {
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemHasItemHostValue::class
+                            .java,
+                        "no CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemHasItemHostValue branch accepts this payload",
+                    )
+            }
+        }
+    }
+
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class StringValue(@get:JsonValue val value: String) :
+        CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemHasItemHostValue
+
+    companion object {
+        fun of(
+            value: String
+        ): CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemHasItemHostValue =
+            StringValue(value)
+    }
+}
+
+@JsonDeserialize(
+    using =
+        CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemHasItemHostValueObjectEq
+            .Deserializer::class
+)
+sealed interface CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemHasItemHostValueObjectEq {
+    /** Chooses the branch this payload is shaped like. */
+    class Deserializer :
+        JsonDeserializer<
+            CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemHasItemHostValueObjectEq
+        >() {
+        override fun deserialize(
+            parser: JsonParser,
+            context: DeserializationContext,
+        ): CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemHasItemHostValueObjectEq {
+            val mapper = parser.codec as ObjectMapper
+            val node: JsonNode = parser.readValueAsTree()
+            return when {
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                node.isNumber ->
+                    DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemHasItemHostValueObjectEq::class
+                            .java,
+                        "no CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemHasItemHostValueObjectEq branch accepts this payload",
+                    )
+            }
+        }
+    }
+
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class StringValue(@get:JsonValue val value: String) :
+        CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemHasItemHostValueObjectEq
+
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class DoubleValue(@get:JsonValue val value: Double) :
+        CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemHasItemHostValueObjectEq
+
+    companion object {
+        fun of(
+            value: String
+        ): CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemHasItemHostValueObjectEq =
+            StringValue(value)
+
+        fun of(
+            value: Double
+        ): CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemHasItemHostValueObjectEq =
+            DoubleValue(value)
+    }
+}
+
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+data class CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemHasItemWithKeyValueObject(
+    val eq:
+        CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemHasItemWithKeyValueObjectEq? =
+        null,
+    val gt: Double? = null,
+    val gte: Double? = null,
+    val inc: List<String>? = null,
+    val lt: Double? = null,
+    val lte: Double? = null,
+    val neq: String? = null,
+    val ninc: List<String>? = null,
+    val pre: String? = null,
+    val re: String? = null,
+    val suf: String? = null,
+) :
+    SdkResource(),
+    CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemHasItemWithKeyValue
+
+@JsonDeserialize(
+    using =
+        CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemHasItemWithKeyValue
+            .Deserializer::class
+)
+sealed interface CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemHasItemWithKeyValue {
+    /** Chooses the branch this payload is shaped like. */
+    class Deserializer :
+        JsonDeserializer<
+            CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemHasItemWithKeyValue
+        >() {
+        override fun deserialize(
+            parser: JsonParser,
+            context: DeserializationContext,
+        ): CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemHasItemWithKeyValue {
+            val mapper = parser.codec as ObjectMapper
+            val node: JsonNode = parser.readValueAsTree()
+            val objectTypes:
+                List<
+                    Class<
+                        out CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemHasItemWithKeyValue
+                    >
+                > =
+                listOf(
+                    CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemHasItemWithKeyValueObject::class
+                        .java
+                )
+            for (objectType in objectTypes) {
+                try {
+                    return mapper.convertValue(node, objectType)
+                } catch (ignored: IllegalArgumentException) {
+                    // Not this branch.
+                }
+            }
+            return when {
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemHasItemWithKeyValue::class
+                            .java,
+                        "no CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemHasItemWithKeyValue branch accepts this payload",
+                    )
+            }
+        }
+    }
+
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class StringValue(@get:JsonValue val value: String) :
+        CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemHasItemWithKeyValue
+
+    companion object {
+        fun of(
+            value: String
+        ): CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemHasItemWithKeyValue =
+            StringValue(value)
+    }
+}
+
+@JsonDeserialize(
+    using =
+        CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemHasItemWithKeyValueObjectEq
+            .Deserializer::class
+)
+sealed interface CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemHasItemWithKeyValueObjectEq {
+    /** Chooses the branch this payload is shaped like. */
+    class Deserializer :
+        JsonDeserializer<
+            CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemHasItemWithKeyValueObjectEq
+        >() {
+        override fun deserialize(
+            parser: JsonParser,
+            context: DeserializationContext,
+        ): CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemHasItemWithKeyValueObjectEq {
+            val mapper = parser.codec as ObjectMapper
+            val node: JsonNode = parser.readValueAsTree()
+            return when {
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                node.isNumber ->
+                    DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemHasItemWithKeyValueObjectEq::class
+                            .java,
+                        "no CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemHasItemWithKeyValueObjectEq branch accepts this payload",
+                    )
+            }
+        }
+    }
+
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class StringValue(@get:JsonValue val value: String) :
+        CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemHasItemWithKeyValueObjectEq
+
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class DoubleValue(@get:JsonValue val value: Double) :
+        CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemHasItemWithKeyValueObjectEq
+
+    companion object {
+        fun of(
+            value: String
+        ): CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemHasItemWithKeyValueObjectEq =
+            StringValue(value)
+
+        fun of(
+            value: Double
+        ): CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemHasItemWithKeyValueObjectEq =
+            DoubleValue(value)
+    }
+}
+
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+data class CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemMissingItemHost(
+    val type:
+        CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemMissingItemHostTypeEnum,
+    val value:
+        CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemMissingItemHostValue,
+) :
+    SdkResource(),
+    CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemMissingItem
+
+class CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemMissingItemHostTypeEnum
+private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is
+            CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemMissingItemHostTypeEnum &&
+            value == other.value
+
+    override fun hashCode(): Int = value.hashCode()
+
+    override fun toString(): String = value
+
+    companion object {
+
+        @JvmField
+        val HOST =
+            CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemMissingItemHostTypeEnum(
+                "host"
+            )
+
+        @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+        @JvmStatic
+        fun fromValue(value: String) =
+            CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemMissingItemHostTypeEnum(
+                value
+            )
+    }
+}
+
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+data class CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemMissingItemWithKey(
+    val key: String,
+    val type:
+        CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemMissingItemWithKeyTypeEnum,
+    val value:
+        CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemMissingItemWithKeyValue? =
+        null,
+) :
+    SdkResource(),
+    CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemMissingItem
+
+class CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemMissingItemWithKeyTypeEnum
+private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is
+            CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemMissingItemWithKeyTypeEnum &&
+            value == other.value
+
+    override fun hashCode(): Int = value.hashCode()
+
+    override fun toString(): String = value
+
+    companion object {
+
+        @JvmField
+        val COOKIE =
+            CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemMissingItemWithKeyTypeEnum(
+                "cookie"
+            )
+        @JvmField
+        val HEADER =
+            CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemMissingItemWithKeyTypeEnum(
+                "header"
+            )
+        @JvmField
+        val QUERY =
+            CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemMissingItemWithKeyTypeEnum(
+                "query"
+            )
+
+        @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+        @JvmStatic
+        fun fromValue(value: String) =
+            CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemMissingItemWithKeyTypeEnum(
+                value
+            )
+    }
+}
+
+@JsonDeserialize(
+    using =
+        CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemMissingItem
+            .Deserializer::class
+)
+sealed interface CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemMissingItem {
+    /** Chooses the branch this payload is shaped like. */
+    class Deserializer :
+        JsonDeserializer<
+            CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemMissingItem
+        >() {
+        override fun deserialize(
+            parser: JsonParser,
+            context: DeserializationContext,
+        ): CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemMissingItem {
+            val mapper = parser.codec as ObjectMapper
+            val node: JsonNode = parser.readValueAsTree()
+            val ownedType =
+                CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemMissingItemOwnedTypes
+                    .firstOrNull { (keys, _) ->
+                        keys.any(node::has)
+                    }
+                    ?.second
+            val objectTypes:
+                List<
+                    Class<
+                        out CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemMissingItem
+                    >
+                > =
+                listOf(
+                    CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemMissingItemHost::class
+                        .java,
+                    CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemMissingItemWithKey::class
+                        .java,
+                )
+            dev.octri.showcase.vercel
+                .sdkObjectBranch(
+                    mapper,
+                    node,
+                    listOfNotNull(ownedType) + objectTypes,
+                )
+                ?.let {
+                    return it
+                }
+            return when {
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemMissingItem::class
+                            .java,
+                        "no CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemMissingItem branch accepts this payload",
+                    )
+            }
+        }
+    }
+}
+
+internal val CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemMissingItemOwnedTypes:
+    List<
+        Pair<
+            List<String>,
+            Class<
+                out CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemMissingItem
+            >,
+        >
+    > =
+    listOf(
+        listOf("key") to
+            CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemMissingItemWithKey::class
+                .java
+    )
+
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+data class CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemMissingItemHostValueObject(
+    val eq:
+        CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemMissingItemHostValueObjectEq? =
+        null,
+    val gt: Double? = null,
+    val gte: Double? = null,
+    val inc: List<String>? = null,
+    val lt: Double? = null,
+    val lte: Double? = null,
+    val neq: String? = null,
+    val ninc: List<String>? = null,
+    val pre: String? = null,
+    val re: String? = null,
+    val suf: String? = null,
+) :
+    SdkResource(),
+    CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemMissingItemHostValue
+
+@JsonDeserialize(
+    using =
+        CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemMissingItemHostValue
+            .Deserializer::class
+)
+sealed interface CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemMissingItemHostValue {
+    /** Chooses the branch this payload is shaped like. */
+    class Deserializer :
+        JsonDeserializer<
+            CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemMissingItemHostValue
+        >() {
+        override fun deserialize(
+            parser: JsonParser,
+            context: DeserializationContext,
+        ): CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemMissingItemHostValue {
+            val mapper = parser.codec as ObjectMapper
+            val node: JsonNode = parser.readValueAsTree()
+            val objectTypes:
+                List<
+                    Class<
+                        out CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemMissingItemHostValue
+                    >
+                > =
+                listOf(
+                    CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemMissingItemHostValueObject::class
+                        .java
+                )
+            for (objectType in objectTypes) {
+                try {
+                    return mapper.convertValue(node, objectType)
+                } catch (ignored: IllegalArgumentException) {
+                    // Not this branch.
+                }
+            }
+            return when {
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemMissingItemHostValue::class
+                            .java,
+                        "no CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemMissingItemHostValue branch accepts this payload",
+                    )
+            }
+        }
+    }
+
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class StringValue(@get:JsonValue val value: String) :
+        CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemMissingItemHostValue
+
+    companion object {
+        fun of(
+            value: String
+        ): CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemMissingItemHostValue =
+            StringValue(value)
+    }
+}
+
+@JsonDeserialize(
+    using =
+        CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemMissingItemHostValueObjectEq
+            .Deserializer::class
+)
+sealed interface CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemMissingItemHostValueObjectEq {
+    /** Chooses the branch this payload is shaped like. */
+    class Deserializer :
+        JsonDeserializer<
+            CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemMissingItemHostValueObjectEq
+        >() {
+        override fun deserialize(
+            parser: JsonParser,
+            context: DeserializationContext,
+        ): CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemMissingItemHostValueObjectEq {
+            val mapper = parser.codec as ObjectMapper
+            val node: JsonNode = parser.readValueAsTree()
+            return when {
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                node.isNumber ->
+                    DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemMissingItemHostValueObjectEq::class
+                            .java,
+                        "no CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemMissingItemHostValueObjectEq branch accepts this payload",
+                    )
+            }
+        }
+    }
+
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class StringValue(@get:JsonValue val value: String) :
+        CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemMissingItemHostValueObjectEq
+
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class DoubleValue(@get:JsonValue val value: Double) :
+        CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemMissingItemHostValueObjectEq
+
+    companion object {
+        fun of(
+            value: String
+        ): CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemMissingItemHostValueObjectEq =
+            StringValue(value)
+
+        fun of(
+            value: Double
+        ): CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemMissingItemHostValueObjectEq =
+            DoubleValue(value)
+    }
+}
+
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+data class CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemMissingItemWithKeyValueObject(
+    val eq:
+        CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemMissingItemWithKeyValueObjectEq? =
+        null,
+    val gt: Double? = null,
+    val gte: Double? = null,
+    val inc: List<String>? = null,
+    val lt: Double? = null,
+    val lte: Double? = null,
+    val neq: String? = null,
+    val ninc: List<String>? = null,
+    val pre: String? = null,
+    val re: String? = null,
+    val suf: String? = null,
+) :
+    SdkResource(),
+    CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemMissingItemWithKeyValue

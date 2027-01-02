@@ -17,7 +17,8 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import com.fasterxml.jackson.databind.exc.MismatchedInputException
 import dev.octri.showcase.vercel.SdkResource
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class SegmentDataRulesItemConditionsItemLhsSegment(
     val type: SegmentDataRulesItemConditionsItemLhsSegmentTypeEnum
 ) : SdkResource(), SegmentDataRulesItemConditionsItemLhs
@@ -30,16 +31,18 @@ enum class SegmentDataRulesItemConditionsItemLhsSegmentTypeEnum(@JsonValue val v
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class SegmentDataRulesItemConditionsItemLhsEntity(
     val attribute: String,
     val kind: String,
-    val type: SegmentDataRulesItemConditionsItemLhsEntityTypeEnum
+    val type: SegmentDataRulesItemConditionsItemLhsEntityTypeEnum,
 ) : SdkResource(), SegmentDataRulesItemConditionsItemLhs
 
 enum class SegmentDataRulesItemConditionsItemLhsEntityTypeEnum(@JsonValue val value: String) {
@@ -50,55 +53,65 @@ enum class SegmentDataRulesItemConditionsItemLhsEntityTypeEnum(@JsonValue val va
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 @JsonTypeInfo(use = JsonTypeInfo.Id.NAME, property = "type", visible = true)
 @JsonSubTypes(
-    JsonSubTypes.Type(value = SegmentDataRulesItemConditionsItemLhsSegment::class, name = "segment"),
-    JsonSubTypes.Type(value = SegmentDataRulesItemConditionsItemLhsEntity::class, name = "entity")
+    JsonSubTypes.Type(
+        value = SegmentDataRulesItemConditionsItemLhsSegment::class,
+        name = "segment",
+    ),
+    JsonSubTypes.Type(value = SegmentDataRulesItemConditionsItemLhsEntity::class, name = "entity"),
 )
 sealed interface SegmentDataRulesItemConditionsItemLhs
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class SegmentDataRulesItemConditionsItemRhsWithItems(
     val items: List<SegmentDataRulesItemConditionsItemRhsWithItemsItemsItem>,
-    val type: SegmentDataRulesItemConditionsItemRhsWithItemsTypeEnum
+    val type: SegmentDataRulesItemConditionsItemRhsWithItemsTypeEnum,
 ) : SdkResource(), SegmentDataRulesItemConditionsItemRhs
 
-class SegmentDataRulesItemConditionsItemRhsWithItemsTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class SegmentDataRulesItemConditionsItemRhsWithItemsTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is SegmentDataRulesItemConditionsItemRhsWithItemsTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField val LIST = SegmentDataRulesItemConditionsItemRhsWithItemsTypeEnum("list")
-        @JvmField val LIST_INLINE = SegmentDataRulesItemConditionsItemRhsWithItemsTypeEnum("list/inline")
+        @JvmField
+        val LIST_INLINE = SegmentDataRulesItemConditionsItemRhsWithItemsTypeEnum("list/inline")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = SegmentDataRulesItemConditionsItemRhsWithItemsTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = SegmentDataRulesItemConditionsItemRhsWithItemsTypeEnum(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class SegmentDataRulesItemConditionsItemRhsRegex(
     val flags: String,
     val pattern: String,
-    val type: SegmentDataRulesItemConditionsItemRhsRegexTypeEnum
+    val type: SegmentDataRulesItemConditionsItemRhsRegexTypeEnum,
 ) : SdkResource(), SegmentDataRulesItemConditionsItemRhs
 
-class SegmentDataRulesItemConditionsItemRhsRegexTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class SegmentDataRulesItemConditionsItemRhsRegexTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is SegmentDataRulesItemConditionsItemRhsRegexTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -106,7 +119,8 @@ class SegmentDataRulesItemConditionsItemRhsRegexTypeEnum private constructor(
         @JvmField val REGEX = SegmentDataRulesItemConditionsItemRhsRegexTypeEnum("regex")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = SegmentDataRulesItemConditionsItemRhsRegexTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = SegmentDataRulesItemConditionsItemRhsRegexTypeEnum(value)
     }
 }
 
@@ -120,82 +134,109 @@ sealed interface SegmentDataRulesItemConditionsItemRhs {
         ): SegmentDataRulesItemConditionsItemRhs {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val objectTypes: List<Class<out SegmentDataRulesItemConditionsItemRhs>> = listOf(
-                SegmentDataRulesItemConditionsItemRhsWithItems::class.java,
-                SegmentDataRulesItemConditionsItemRhsRegex::class.java
-            )
-            dev.octri.showcase.vercel.sdkObjectBranch(mapper, node, objectTypes)?.let { return it }
+            val objectTypes: List<Class<out SegmentDataRulesItemConditionsItemRhs>> =
+                listOf(
+                    SegmentDataRulesItemConditionsItemRhsWithItems::class.java,
+                    SegmentDataRulesItemConditionsItemRhsRegex::class.java,
+                )
+            dev.octri.showcase.vercel.sdkObjectBranch(mapper, node, objectTypes)?.let {
+                return it
+            }
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                node.isNumber -> DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
-                node.isBoolean -> BooleanValue(mapper.convertValue(node, object : TypeReference<Boolean>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    SegmentDataRulesItemConditionsItemRhs::class.java,
-                    "no SegmentDataRulesItemConditionsItemRhs branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                node.isNumber ->
+                    DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
+                node.isBoolean ->
+                    BooleanValue(mapper.convertValue(node, object : TypeReference<Boolean>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        SegmentDataRulesItemConditionsItemRhs::class.java,
+                        "no SegmentDataRulesItemConditionsItemRhs branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class StringValue(@get:JsonValue val value: String) : SegmentDataRulesItemConditionsItemRhs
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class DoubleValue(@get:JsonValue val value: Double) : SegmentDataRulesItemConditionsItemRhs
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class BooleanValue(@get:JsonValue val value: Boolean) : SegmentDataRulesItemConditionsItemRhs
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class BooleanValue(@get:JsonValue val value: Boolean) :
+        SegmentDataRulesItemConditionsItemRhs
 
     companion object {
         fun of(value: String): SegmentDataRulesItemConditionsItemRhs = StringValue(value)
+
         fun of(value: Double): SegmentDataRulesItemConditionsItemRhs = DoubleValue(value)
+
         fun of(value: Boolean): SegmentDataRulesItemConditionsItemRhs = BooleanValue(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class SegmentDataRulesItemConditionsItemRhsWithItemsItemsItemWithNumberValue(
     val value: Double,
     val label: String? = null,
-    val note: String? = null
+    val note: String? = null,
 ) : SdkResource(), SegmentDataRulesItemConditionsItemRhsWithItemsItemsItem
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class SegmentDataRulesItemConditionsItemRhsWithItemsItemsItemWithStringValue(
     val value: String,
     val label: String? = null,
-    val note: String? = null
+    val note: String? = null,
 ) : SdkResource(), SegmentDataRulesItemConditionsItemRhsWithItemsItemsItem
 
-@JsonDeserialize(using = SegmentDataRulesItemConditionsItemRhsWithItemsItemsItem.Deserializer::class)
+@JsonDeserialize(
+    using = SegmentDataRulesItemConditionsItemRhsWithItemsItemsItem.Deserializer::class
+)
 sealed interface SegmentDataRulesItemConditionsItemRhsWithItemsItemsItem {
     /** Chooses the branch this payload is shaped like. */
-    class Deserializer : JsonDeserializer<SegmentDataRulesItemConditionsItemRhsWithItemsItemsItem>() {
+    class Deserializer :
+        JsonDeserializer<SegmentDataRulesItemConditionsItemRhsWithItemsItemsItem>() {
         override fun deserialize(
             parser: JsonParser,
             context: DeserializationContext,
         ): SegmentDataRulesItemConditionsItemRhsWithItemsItemsItem {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val objectTypes: List<Class<out SegmentDataRulesItemConditionsItemRhsWithItemsItemsItem>> = listOf(
-                SegmentDataRulesItemConditionsItemRhsWithItemsItemsItemWithNumberValue::class.java,
-                SegmentDataRulesItemConditionsItemRhsWithItemsItemsItemWithStringValue::class.java
-            )
-            dev.octri.showcase.vercel.sdkObjectBranch(mapper, node, objectTypes)?.let { return it }
+            val objectTypes:
+                List<Class<out SegmentDataRulesItemConditionsItemRhsWithItemsItemsItem>> =
+                listOf(
+                    SegmentDataRulesItemConditionsItemRhsWithItemsItemsItemWithNumberValue::class
+                        .java,
+                    SegmentDataRulesItemConditionsItemRhsWithItemsItemsItemWithStringValue::class
+                        .java,
+                )
+            dev.octri.showcase.vercel.sdkObjectBranch(mapper, node, objectTypes)?.let {
+                return it
+            }
             return when {
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    SegmentDataRulesItemConditionsItemRhsWithItemsItemsItem::class.java,
-                    "no SegmentDataRulesItemConditionsItemRhsWithItemsItemsItem branch accepts this payload")
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        SegmentDataRulesItemConditionsItemRhsWithItemsItemsItem::class.java,
+                        "no SegmentDataRulesItemConditionsItemRhsWithItemsItemsItem branch accepts this payload",
+                    )
             }
         }
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-data class SegmentDataRulesItemOutcomeAll(
-    val type: SegmentDataRulesItemOutcomeAllTypeEnum
-) : SdkResource(), SegmentDataRulesItemOutcome
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+data class SegmentDataRulesItemOutcomeAll(val type: SegmentDataRulesItemOutcomeAllTypeEnum) :
+    SdkResource(), SegmentDataRulesItemOutcome
 
 enum class SegmentDataRulesItemOutcomeAllTypeEnum(@JsonValue val value: String) {
     ALL("all");
@@ -205,23 +246,25 @@ enum class SegmentDataRulesItemOutcomeAllTypeEnum(@JsonValue val value: String) 
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 data class SegmentDataRulesItemOutcomeSplitBase(
     val attribute: String,
     val kind: String,
-    val type: SegmentDataRulesItemOutcomeSplitBaseTypeEnum
+    val type: SegmentDataRulesItemOutcomeSplitBaseTypeEnum,
 ) : SdkResource()
 
-class SegmentDataRulesItemOutcomeSplitBaseTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class SegmentDataRulesItemOutcomeSplitBaseTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is SegmentDataRulesItemOutcomeSplitBaseTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -229,15 +272,17 @@ class SegmentDataRulesItemOutcomeSplitBaseTypeEnum private constructor(
         @JvmField val ENTITY = SegmentDataRulesItemOutcomeSplitBaseTypeEnum("entity")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = SegmentDataRulesItemOutcomeSplitBaseTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = SegmentDataRulesItemOutcomeSplitBaseTypeEnum(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class SegmentDataRulesItemOutcomeSplit(
     val base: SegmentDataRulesItemOutcomeSplitBase,
     val passPromille: Double,
-    val type: SegmentDataRulesItemOutcomeSplitTypeEnum
+    val type: SegmentDataRulesItemOutcomeSplitTypeEnum,
 ) : SdkResource(), SegmentDataRulesItemOutcome
 
 enum class SegmentDataRulesItemOutcomeSplitTypeEnum(@JsonValue val value: String) {
@@ -248,14 +293,15 @@ enum class SegmentDataRulesItemOutcomeSplitTypeEnum(@JsonValue val value: String
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 @JsonTypeInfo(use = JsonTypeInfo.Id.NAME, property = "type", visible = true)
 @JsonSubTypes(
     JsonSubTypes.Type(value = SegmentDataRulesItemOutcomeAll::class, name = "all"),
-    JsonSubTypes.Type(value = SegmentDataRulesItemOutcomeSplit::class, name = "split")
+    JsonSubTypes.Type(value = SegmentDataRulesItemOutcomeSplit::class, name = "split"),
 )
 sealed interface SegmentDataRulesItemOutcome

@@ -16,92 +16,68 @@ import dev.octri.showcase.vercel.SdkOpenBranch
 import dev.octri.showcase.vercel.SdkResource
 
 data class TeamResourceConfig(
-    /**
-     * The maximum number of blob stores an account can create.
-     */
+    /** The maximum number of blob stores an account can create. */
     val blobStores: Double? = null,
     val buildEntitlements: TeamResourceConfigBuildEntitlements? = null,
-    /**
-     * Build machine configuration
-     */
+    /** Build machine configuration */
     val buildMachine: TeamResourceConfigBuildMachine? = null,
-    /**
-     * The total amount of concurrent builds that can be used.
-     */
+    /** The total amount of concurrent builds that can be used. */
     val concurrentBuilds: Double? = null,
-    /**
-     * The maximum number of custom environments allowed per project.
-     */
+    /** The maximum number of custom environments allowed per project. */
     val customEnvironmentsPerProject: Double? = null,
-    /**
-     * The maximum number of edge configs an account can create.
-     */
+    /** The maximum number of edge configs an account can create. */
     val edgeConfigs: Double? = null,
     /**
      * The maximum size in kilobytes of a Global Config. Only specified if a custom limit is set.
      */
     val edgeConfigSize: Double? = null,
-    /**
-     * Whether every build for this team / user has elastic concurrency enabled automatically.
-     */
+    /** Whether every build for this team / user has elastic concurrency enabled automatically. */
     val elasticConcurrencyEnabled: Boolean? = null,
-    /**
-     * The maximum number of kv databases an account can create.
-     */
+    /** The maximum number of kv databases an account can create. */
     val kvDatabases: Double? = null,
-    /**
-     * The maximum number of postgres databases an account can create.
-     */
+    /** The maximum number of postgres databases an account can create. */
     val postgresDatabases: Double? = null,
     /**
-     * The maximum memory size (in MB) for a serverless function. Only specified if a custom limit is set.
+     * The maximum memory size (in MB) for a serverless function. Only specified if a custom limit
+     * is set.
      */
-    val serverlessFunctionMaxMemorySize: Double? = null
+    val serverlessFunctionMaxMemorySize: Double? = null,
 ) : SdkResource()
 
-/**
- * Information for the SAML Single Sign-On configuration.
- */
+/** Information for the SAML Single Sign-On configuration. */
 data class TeamSamlConnection(
-    /**
-     * Timestamp (in milliseconds) of when the configuration was connected.
-     */
+    /** Timestamp (in milliseconds) of when the configuration was connected. */
     val connectedAt: Double,
-    /**
-     * Current state of the connection.
-     */
+    /** Current state of the connection. */
     val state: String,
-    /**
-     * The Identity Provider "type", for example Okta.
-     */
+    /** The Identity Provider "type", for example Okta. */
     val type: String,
     val status: String,
-    /**
-     * Timestamp (in milliseconds) of when the last webhook event was received from WorkOS.
-     */
+    /** Timestamp (in milliseconds) of when the last webhook event was received from WorkOS. */
     val lastReceivedWebhookEvent: Double? = null,
-    /**
-     * Timestamp (in milliseconds) of when the last directory sync was performed.
-     */
+    /** Timestamp (in milliseconds) of when the last directory sync was performed. */
     val lastSyncedAt: Double? = null,
     /**
-     * Controls whether directory sync events are processed. - 'SETUP': Directory connected but role mappings not yet
-     * configured. Events are acknowledged but not processed. - 'ACTIVE': Fully configured. Events are processed
-     * normally. - undefined: Legacy directory (pre-feature), treat as 'ACTIVE' for backwards compatibility.
+     * Controls whether directory sync events are processed. - 'SETUP': Directory connected but role
+     * mappings not yet configured. Events are acknowledged but not processed. - 'ACTIVE': Fully
+     * configured. Events are processed normally. - undefined: Legacy directory (pre-feature), treat
+     * as 'ACTIVE' for backwards compatibility.
      */
-    val syncState: TeamSamlConnectionSyncStateEnum? = null
+    val syncState: TeamSamlConnectionSyncStateEnum? = null,
 ) : SdkResource()
 
 /**
- * Controls whether directory sync events are processed. - 'SETUP': Directory connected but role mappings not yet
- * configured. Events are acknowledged but not processed. - 'ACTIVE': Fully configured. Events are processed normally. -
- * undefined: Legacy directory (pre-feature), treat as 'ACTIVE' for backwards compatibility.
+ * Controls whether directory sync events are processed. - 'SETUP': Directory connected but role
+ * mappings not yet configured. Events are acknowledged but not processed. - 'ACTIVE': Fully
+ * configured. Events are processed normally. - undefined: Legacy directory (pre-feature), treat as
+ * 'ACTIVE' for backwards compatibility.
  */
-class TeamSamlConnectionSyncStateEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is TeamSamlConnectionSyncStateEnum && value == other.value
+class TeamSamlConnectionSyncStateEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is TeamSamlConnectionSyncStateEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -110,52 +86,44 @@ class TeamSamlConnectionSyncStateEnum private constructor(
         @JvmField val SETUP = TeamSamlConnectionSyncStateEnum("SETUP")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = TeamSamlConnectionSyncStateEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = TeamSamlConnectionSyncStateEnum(value)
     }
 }
 
-/**
- * Information for the Directory Sync configuration.
- */
+/** Information for the Directory Sync configuration. */
 data class TeamSamlDirectory(
-    /**
-     * Timestamp (in milliseconds) of when the configuration was connected.
-     */
+    /** Timestamp (in milliseconds) of when the configuration was connected. */
     val connectedAt: Double,
-    /**
-     * Current state of the connection.
-     */
+    /** Current state of the connection. */
     val state: String,
-    /**
-     * The Identity Provider "type", for example Okta.
-     */
+    /** The Identity Provider "type", for example Okta. */
     val type: String,
-    /**
-     * Timestamp (in milliseconds) of when the last webhook event was received from WorkOS.
-     */
+    /** Timestamp (in milliseconds) of when the last webhook event was received from WorkOS. */
     val lastReceivedWebhookEvent: Double? = null,
-    /**
-     * Timestamp (in milliseconds) of when the last directory sync was performed.
-     */
+    /** Timestamp (in milliseconds) of when the last directory sync was performed. */
     val lastSyncedAt: Double? = null,
     /**
-     * Controls whether directory sync events are processed. - 'SETUP': Directory connected but role mappings not yet
-     * configured. Events are acknowledged but not processed. - 'ACTIVE': Fully configured. Events are processed
-     * normally. - undefined: Legacy directory (pre-feature), treat as 'ACTIVE' for backwards compatibility.
+     * Controls whether directory sync events are processed. - 'SETUP': Directory connected but role
+     * mappings not yet configured. Events are acknowledged but not processed. - 'ACTIVE': Fully
+     * configured. Events are processed normally. - undefined: Legacy directory (pre-feature), treat
+     * as 'ACTIVE' for backwards compatibility.
      */
-    val syncState: TeamSamlDirectorySyncStateEnum? = null
+    val syncState: TeamSamlDirectorySyncStateEnum? = null,
 ) : SdkResource()
 
 /**
- * Controls whether directory sync events are processed. - 'SETUP': Directory connected but role mappings not yet
- * configured. Events are acknowledged but not processed. - 'ACTIVE': Fully configured. Events are processed normally. -
- * undefined: Legacy directory (pre-feature), treat as 'ACTIVE' for backwards compatibility.
+ * Controls whether directory sync events are processed. - 'SETUP': Directory connected but role
+ * mappings not yet configured. Events are acknowledged but not processed. - 'ACTIVE': Fully
+ * configured. Events are processed normally. - undefined: Legacy directory (pre-feature), treat as
+ * 'ACTIVE' for backwards compatibility.
  */
-class TeamSamlDirectorySyncStateEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is TeamSamlDirectorySyncStateEnum && value == other.value
+class TeamSamlDirectorySyncStateEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is TeamSamlDirectorySyncStateEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -164,48 +132,42 @@ class TeamSamlDirectorySyncStateEnum private constructor(
         @JvmField val SETUP = TeamSamlDirectorySyncStateEnum("SETUP")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = TeamSamlDirectorySyncStateEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = TeamSamlDirectorySyncStateEnum(value)
     }
 }
 
 /**
- * When "Single Sign-On (SAML)" is configured, this object contains information regarding the configuration of the
- * Identity Provider (IdP).
+ * When "Single Sign-On (SAML)" is configured, this object contains information regarding the
+ * configuration of the Identity Provider (IdP).
  */
 data class TeamSaml(
     /**
-     * When `true`, interactions with the Team **must** be done with an authentication token that has been authenticated
-     * with the Team's SAML Single Sign-On provider.
+     * When `true`, interactions with the Team **must** be done with an authentication token that
+     * has been authenticated with the Team's SAML Single Sign-On provider.
      */
     val enforced: Boolean,
-    /**
-     * Information for the SAML Single Sign-On configuration.
-     */
+    /** Information for the SAML Single Sign-On configuration. */
     val connection: TeamSamlConnection? = null,
-    /**
-     * The default redirect URI to use after successful SAML authentication.
-     */
+    /** The default redirect URI to use after successful SAML authentication. */
     val defaultRedirectUri: TeamSamlDefaultRedirectUriEnum? = null,
-    /**
-     * Information for the Directory Sync configuration.
-     */
+    /** Information for the Directory Sync configuration. */
     val directory: TeamSamlDirectory? = null,
     /**
-     * When "Directory Sync" is configured, this object contains a mapping of which Directory Group (by ID) should be
-     * assigned to which Vercel Team roles and permissions, or an access group. Bare team roles are deprecated in favor
-     * of DirectorySyncRolesMapping.
+     * When "Directory Sync" is configured, this object contains a mapping of which Directory Group
+     * (by ID) should be assigned to which Vercel Team roles and permissions, or an access group.
+     * Bare team roles are deprecated in favor of DirectorySyncRolesMapping.
      */
-    val roles: Map<String, TeamSamlRolesValue>? = null
+    val roles: Map<String, TeamSamlRolesValue>? = null,
 ) : SdkResource()
 
-/**
- * The default redirect URI to use after successful SAML authentication.
- */
-class TeamSamlDefaultRedirectUriEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is TeamSamlDefaultRedirectUriEnum && value == other.value
+/** The default redirect URI to use after successful SAML authentication. */
+class TeamSamlDefaultRedirectUriEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is TeamSamlDefaultRedirectUriEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -215,247 +177,186 @@ class TeamSamlDefaultRedirectUriEnum private constructor(
         @JvmField val VERCEL_COM = TeamSamlDefaultRedirectUriEnum("vercel.com")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = TeamSamlDefaultRedirectUriEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = TeamSamlDefaultRedirectUriEnum(value)
     }
 }
 
 /**
- * When enabled, creating and managing connectors requires Owner role or the ConnectorManager permission.
+ * When enabled, creating and managing connectors requires Owner role or the ConnectorManager
+ * permission.
  */
 data class TeamStrictConnectors(
     val enabled: Boolean,
-    val updatedAt: Double
+    val updatedAt: Double,
 ) : SdkResource()
 
-/**
- * When enabled, deployment protection settings require stricter permissions (owner-only).
- */
+/** When enabled, deployment protection settings require stricter permissions (owner-only). */
 data class TeamStrictDeploymentProtectionSettings(
     val enabled: Boolean,
-    val updatedAt: Double
+    val updatedAt: Double,
 ) : SdkResource()
 
-/**
- * When enabled, adding, changing, or removing project password protection requires Owner role.
- */
+/** When enabled, adding, changing, or removing project password protection requires Owner role. */
 data class TeamStrictPasswordProtectionSettings(
     val enabled: Boolean,
-    val updatedAt: Double
+    val updatedAt: Double,
 ) : SdkResource()
 
-/**
- * When enabled, creating shareable links requires Owner role.
- */
+/** When enabled, creating shareable links requires Owner role. */
 data class TeamStrictShareableLinks(
     val enabled: Boolean,
-    val updatedAt: Double
+    val updatedAt: Double,
 ) : SdkResource()
 
-/**
- * Data representing a Team.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Data representing a Team. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 class Team(
-    /**
-     * The ID of the file used as avatar for this Team.
-     */
+    /** The ID of the file used as avatar for this Team. */
     @get:JsonInclude val avatar: String?,
-    /**
-     * The team's billing plan.
-     */
+    /** The team's billing plan. */
     @get:JsonInclude val billing: TeamBilling?,
-    /**
-     * UNIX timestamp (in milliseconds) when the Team was created.
-     */
+    /** UNIX timestamp (in milliseconds) when the Team was created. */
     val createdAt: Double,
-    /**
-     * The ID of the user who created the Team.
-     */
+    /** The ID of the user who created the Team. */
     val creatorId: String,
-    /**
-     * A short description of the Team.
-     */
+    /** A short description of the Team. */
     @get:JsonInclude val description: String?,
-    /**
-     * The Team's unique identifier.
-     */
+    /** The Team's unique identifier. */
     val id: String,
     /**
-     * Property indicating that this Team data contains full information. Limited Team data has `limited: true`.
+     * Property indicating that this Team data contains full information. Limited Team data has
+     * `limited: true`.
      */
     val limited: Boolean,
-    /**
-     * Name associated with the Team account, or `null` if none has been provided.
-     */
+    /** Name associated with the Team account, or `null` if none has been provided. */
     @get:JsonInclude val name: String?,
-    /**
-     * The Team's slug, which is unique across the Vercel platform.
-     */
+    /** The Team's slug, which is unique across the Vercel platform. */
     val slug: String,
-    /**
-     * The prefix that is prepended to automatic aliases.
-     */
+    /** The prefix that is prepended to automatic aliases. */
     val stagingPrefix: String,
-    /**
-     * Timestamp (in milliseconds) of when the Team was last updated.
-     */
+    /** Timestamp (in milliseconds) of when the Team was last updated. */
     val updatedAt: Double,
     /**
-     * Timestamp (ms) after which API keys created at or before this time are considered invalid for this team.
+     * Timestamp (ms) after which API keys created at or before this time are considered invalid for
+     * this team.
      */
     val apiKeysInvalidatedAt: Double? = null,
     /**
-     * Timestamp (ms) after which Vercel App tokens created at or before this time are considered invalid for this team.
+     * Timestamp (ms) after which Vercel App tokens created at or before this time are considered
+     * invalid for this team.
      */
     val appTokensInvalidatedAt: Double? = null,
     val connect: TeamConnect? = null,
     /**
-     * Default continuous-usage billing kind for projects under this team. Absent means projects stay unmetered.
+     * Default continuous-usage billing kind for projects under this team. Absent means projects
+     * stay unmetered.
      */
     val defaultContinuousUsageKind: TeamDefaultContinuousUsageKindEnum? = null,
-    /**
-     * Default deployment protection for this team null indicates protection is disabled
-     */
+    /** Default deployment protection for this team null indicates protection is disabled */
     val defaultDeploymentProtection: TeamDefaultDeploymentProtection? = null,
-    /**
-     * Default deployment expiration settings for this team
-     */
+    /** Default deployment expiration settings for this team */
     val defaultExpirationSettings: TeamDefaultExpirationSettings? = null,
-    /**
-     * Default Passport configuration for new projects in this team.
-     */
+    /** Default Passport configuration for new projects in this team. */
     val defaultPassport: TeamDefaultPassport? = null,
-    /**
-     * Default job configuration applied to new projects created in this team.
-     */
+    /** Default job configuration applied to new projects created in this team. */
     val defaultProjectJobs: TeamDefaultProjectJobs? = null,
-    /**
-     * Default roles for the team.
-     */
+    /** Default roles for the team. */
     val defaultRoles: TeamDefaultRoles? = null,
     /**
-     * Composable deployment-time policy for the team. Used as the default for every project on the team, with optional
-     * per-project overrides on `project.deploymentPolicy`.
+     * Composable deployment-time policy for the team. Used as the default for every project on the
+     * team, with optional per-project overrides on `project.deploymentPolicy`.
      */
     val deploymentPolicy: TeamDeploymentPolicy? = null,
     /**
-     * Pro deployment-storage pricing rollout cohort and milestones. Absent when the team has not been placed in a
-     * rollout cohort yet.
+     * Pro deployment-storage pricing rollout cohort and milestones. Absent when the team has not
+     * been placed in a rollout cohort yet.
      */
     val deploymentStorageRollout: TeamDeploymentStorageRollout? = null,
     val disableHardAutoBlocks: TeamDisableHardAutoBlocks? = null,
     /**
-     * Default for projects in the team. When `true`, projects in this team will not emit GitHub repository-dispatch
-     * events on deployment events unless the project explicitly overrides this setting via
-     * `project.gitProviderOptions.disableRepositoryDispatchEvents`.
+     * Default for projects in the team. When `true`, projects in this team will not emit GitHub
+     * repository-dispatch events on deployment events unless the project explicitly overrides this
+     * setting via `project.gitProviderOptions.disableRepositoryDispatchEvents`.
      */
     val disableRepositoryDispatchEvents: Boolean? = null,
-    /**
-     * Require production secrets to use a different value than preview or development.
-     */
+    /** Require production secrets to use a different value than preview or development. */
     val disjunctiveProductionSecretPolicy: TeamDisjunctiveProductionSecretPolicyEnum? = null,
-    /**
-     * Controls who can request access to protected deployments.
-     */
+    /** Controls who can request access to protected deployments. */
     val dpAccessRequestsMode: TeamDpAccessRequestsModeEnum? = null,
-    /**
-     * Hostname that'll be matched with emails on sign-up to automatically join the Team.
-     */
+    /** Hostname that'll be matched with emails on sign-up to automatically join the Team. */
     val emailDomain: String? = null,
-    /**
-     * Whether toolbar is enabled on preview deployments
-     */
+    /** Whether toolbar is enabled on preview deployments */
     val enablePreviewFeedback: TeamEnablePreviewFeedbackEnum? = null,
-    /**
-     * Whether toolbar is enabled on production deployments
-     */
+    /** Whether toolbar is enabled on production deployments */
     val enableProductionFeedback: TeamEnableProductionFeedbackEnum? = null,
-    /**
-     * Indicates if IP addresses should be accessible in observability (o11y) tooling
-     */
+    /** Indicates if IP addresses should be accessible in observability (o11y) tooling */
     val hideIpAddresses: Boolean? = null,
-    /**
-     * Indicates if IP addresses should be accessible in log drains
-     */
+    /** Indicates if IP addresses should be accessible in log drains */
     val hideIpAddressesInLogDrains: Boolean? = null,
     /**
-     * Timestamp (ms) after which integration tokens created at or before this time are considered invalid for this
-     * team.
+     * Timestamp (ms) after which integration tokens created at or before this time are considered
+     * invalid for this team.
      */
     val integrationTokensInvalidatedAt: Double? = null,
-    /**
-     * Code that can be used to join this Team. Only visible to Team owners.
-     */
+    /** Code that can be used to join this Team. Only visible to Team owners. */
     val inviteCode: String? = null,
     val ipBuckets: List<TeamIpBucketsItem>? = null,
-    /**
-     * The membership of the authenticated User in relation to the Team.
-     */
+    /** The membership of the authenticated User in relation to the Team. */
     val membership: TeamMembership? = null,
-    /**
-     * NSNB configuration for the team.
-     */
+    /** NSNB configuration for the team. */
     val nsnbConfig: TeamNsnbConfig? = null,
     /**
-     * Best-effort ID of the organization’s root billing team. When present, compare `orgRootTeamId === id` to identify
-     * the root team. It may be omitted even when `parentId` is set if organization resolution fails or the referenced
-     * organization is missing. Always omitted for non-organization teams.
+     * Best-effort ID of the organization’s root billing team. When present, compare `orgRootTeamId
+     * === id` to identify the root team. It may be omitted even when `parentId` is set if
+     * organization resolution fails or the referenced organization is missing. Always omitted for
+     * non-organization teams.
      */
     val orgRootTeamId: String? = null,
     /**
-     * The organizationId for teams that belong to an organization (set on both the organization's root team and its
-     * child teams).
+     * The organizationId for teams that belong to an organization (set on both the organization's
+     * root team and its child teams).
      */
     val parentId: String? = null,
     /**
-     * Timestamp (ms) after which personal access tokens created at or before this time are considered invalid for this
-     * team.
+     * Timestamp (ms) after which personal access tokens created at or before this time are
+     * considered invalid for this team.
      */
     val personalAccessTokensInvalidatedAt: Double? = null,
-    /**
-     * Whether the team is a platform team.
-     */
+    /** Whether the team is a platform team. */
     val platform: Boolean? = null,
-    /**
-     * The hostname that is current set as preview deployment suffix.
-     */
+    /** The hostname that is current set as preview deployment suffix. */
     val previewDeploymentSuffix: String? = null,
-    /**
-     * Is remote caching enabled for this team
-     */
+    /** Is remote caching enabled for this team */
     val remoteCaching: TeamRemoteCaching? = null,
     /**
-     * When enabled, all projects in the team require commits to be signed and verified by the git provider before
-     * deployments will be created. Projects may override this via `project.gitProviderOptions.requireVerifiedCommits`
-     * (gated by `Project:Update`).
+     * When enabled, all projects in the team require commits to be signed and verified by the git
+     * provider before deployments will be created. Projects may override this via
+     * `project.gitProviderOptions.requireVerifiedCommits` (gated by `Project:Update`).
      */
     val requireVerifiedCommits: Boolean? = null,
     val resourceConfig: TeamResourceConfig? = null,
     /**
-     * When "Single Sign-On (SAML)" is configured, this object contains information regarding the configuration of the
-     * Identity Provider (IdP).
+     * When "Single Sign-On (SAML)" is configured, this object contains information regarding the
+     * configuration of the Identity Provider (IdP).
      */
     val saml: TeamSaml? = null,
-    /**
-     * Sensitive environment variable policy for this team
-     */
+    /** Sensitive environment variable policy for this team */
     val sensitiveEnvironmentVariablePolicy: TeamSensitiveEnvironmentVariablePolicyEnum? = null,
     /**
-     * When enabled, creating and managing connectors requires Owner role or the ConnectorManager permission.
+     * When enabled, creating and managing connectors requires Owner role or the ConnectorManager
+     * permission.
      */
     val strictConnectors: TeamStrictConnectors? = null,
-    /**
-     * When enabled, deployment protection settings require stricter permissions (owner-only).
-     */
+    /** When enabled, deployment protection settings require stricter permissions (owner-only). */
     val strictDeploymentProtectionSettings: TeamStrictDeploymentProtectionSettings? = null,
     /**
      * When enabled, adding, changing, or removing project password protection requires Owner role.
      */
     val strictPasswordProtectionSettings: TeamStrictPasswordProtectionSettings? = null,
-    /**
-     * When enabled, creating shareable links requires Owner role.
-     */
-    val strictShareableLinks: TeamStrictShareableLinks? = null
+    /** When enabled, creating shareable links requires Owner role. */
+    val strictShareableLinks: TeamStrictShareableLinks? = null,
 ) : SdkResource(), SdkOpenBranch, ListTeamsResponseTeamsItem {
     @field:JsonAnySetter
     @get:JsonAnyGetter
@@ -463,13 +364,15 @@ class Team(
 }
 
 /**
- * Default continuous-usage billing kind for projects under this team. Absent means projects stay unmetered.
+ * Default continuous-usage billing kind for projects under this team. Absent means projects stay
+ * unmetered.
  */
-class TeamDefaultContinuousUsageKindEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is TeamDefaultContinuousUsageKindEnum && value == other.value
+class TeamDefaultContinuousUsageKindEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is TeamDefaultContinuousUsageKindEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -478,19 +381,19 @@ class TeamDefaultContinuousUsageKindEnum private constructor(
         @JvmField val UNMETERED = TeamDefaultContinuousUsageKindEnum("unmetered")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = TeamDefaultContinuousUsageKindEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = TeamDefaultContinuousUsageKindEnum(value)
     }
 }
 
-/**
- * Require production secrets to use a different value than preview or development.
- */
-class TeamDisjunctiveProductionSecretPolicyEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** Require production secrets to use a different value than preview or development. */
+class TeamDisjunctiveProductionSecretPolicyEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is TeamDisjunctiveProductionSecretPolicyEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -500,18 +403,18 @@ class TeamDisjunctiveProductionSecretPolicyEnum private constructor(
         @JvmField val ON = TeamDisjunctiveProductionSecretPolicyEnum("on")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = TeamDisjunctiveProductionSecretPolicyEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = TeamDisjunctiveProductionSecretPolicyEnum(value)
     }
 }
 
-/**
- * Controls who can request access to protected deployments.
- */
-class TeamDpAccessRequestsModeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is TeamDpAccessRequestsModeEnum && value == other.value
+/** Controls who can request access to protected deployments. */
+class TeamDpAccessRequestsModeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is TeamDpAccessRequestsModeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -521,18 +424,18 @@ class TeamDpAccessRequestsModeEnum private constructor(
         @JvmField val NONE = TeamDpAccessRequestsModeEnum("none")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = TeamDpAccessRequestsModeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = TeamDpAccessRequestsModeEnum(value)
     }
 }
 
-/**
- * Whether toolbar is enabled on preview deployments
- */
-class TeamEnablePreviewFeedbackEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is TeamEnablePreviewFeedbackEnum && value == other.value
+/** Whether toolbar is enabled on preview deployments */
+class TeamEnablePreviewFeedbackEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is TeamEnablePreviewFeedbackEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -545,18 +448,18 @@ class TeamEnablePreviewFeedbackEnum private constructor(
         @JvmField val ON_FORCE = TeamEnablePreviewFeedbackEnum("on-force")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = TeamEnablePreviewFeedbackEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = TeamEnablePreviewFeedbackEnum(value)
     }
 }
 
-/**
- * Whether toolbar is enabled on production deployments
- */
-class TeamEnableProductionFeedbackEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is TeamEnableProductionFeedbackEnum && value == other.value
+/** Whether toolbar is enabled on production deployments */
+class TeamEnableProductionFeedbackEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is TeamEnableProductionFeedbackEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -569,19 +472,19 @@ class TeamEnableProductionFeedbackEnum private constructor(
         @JvmField val ON_FORCE = TeamEnableProductionFeedbackEnum("on-force")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = TeamEnableProductionFeedbackEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = TeamEnableProductionFeedbackEnum(value)
     }
 }
 
-/**
- * Sensitive environment variable policy for this team
- */
-class TeamSensitiveEnvironmentVariablePolicyEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** Sensitive environment variable policy for this team */
+class TeamSensitiveEnvironmentVariablePolicyEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is TeamSensitiveEnvironmentVariablePolicyEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -591,37 +494,47 @@ class TeamSensitiveEnvironmentVariablePolicyEnum private constructor(
         @JvmField val ON = TeamSensitiveEnvironmentVariablePolicyEnum("on")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = TeamSensitiveEnvironmentVariablePolicyEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = TeamSensitiveEnvironmentVariablePolicyEnum(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class TeamDeploymentPolicyDeploymentSourcesItemEnvironmentsItemSystem(
     val target: TeamDeploymentPolicyDeploymentSourcesItemEnvironmentsItemSystemTargetEnum,
-    val type: TeamDeploymentPolicyDeploymentSourcesItemEnvironmentsItemSystemTypeEnum
+    val type: TeamDeploymentPolicyDeploymentSourcesItemEnvironmentsItemSystemTypeEnum,
 ) : SdkResource(), TeamDeploymentPolicyDeploymentSourcesItemEnvironmentsItem
 
-class TeamDeploymentPolicyDeploymentSourcesItemEnvironmentsItemSystemTargetEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class TeamDeploymentPolicyDeploymentSourcesItemEnvironmentsItemSystemTargetEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is TeamDeploymentPolicyDeploymentSourcesItemEnvironmentsItemSystemTargetEnum && value == other.value
+        other is TeamDeploymentPolicyDeploymentSourcesItemEnvironmentsItemSystemTargetEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val PREVIEW = TeamDeploymentPolicyDeploymentSourcesItemEnvironmentsItemSystemTargetEnum("preview")
         @JvmField
-        val PRODUCTION = TeamDeploymentPolicyDeploymentSourcesItemEnvironmentsItemSystemTargetEnum("production")
+        val PREVIEW =
+            TeamDeploymentPolicyDeploymentSourcesItemEnvironmentsItemSystemTargetEnum("preview")
+        @JvmField
+        val PRODUCTION =
+            TeamDeploymentPolicyDeploymentSourcesItemEnvironmentsItemSystemTargetEnum("production")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = TeamDeploymentPolicyDeploymentSourcesItemEnvironmentsItemSystemTargetEnum(value)
+        fun fromValue(value: String) =
+            TeamDeploymentPolicyDeploymentSourcesItemEnvironmentsItemSystemTargetEnum(value)
     }
 }
 
-enum class TeamDeploymentPolicyDeploymentSourcesItemEnvironmentsItemSystemTypeEnum(@JsonValue val value: String) {
+enum class TeamDeploymentPolicyDeploymentSourcesItemEnvironmentsItemSystemTypeEnum(
+    @JsonValue val value: String
+) {
     SYSTEM("system");
 
     override fun toString() = value
@@ -629,18 +542,22 @@ enum class TeamDeploymentPolicyDeploymentSourcesItemEnvironmentsItemSystemTypeEn
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class TeamDeploymentPolicyDeploymentSourcesItemEnvironmentsItemCustom(
     val environmentId: String,
-    val type: TeamDeploymentPolicyDeploymentSourcesItemEnvironmentsItemCustomTypeEnum
+    val type: TeamDeploymentPolicyDeploymentSourcesItemEnvironmentsItemCustomTypeEnum,
 ) : SdkResource(), TeamDeploymentPolicyDeploymentSourcesItemEnvironmentsItem
 
-enum class TeamDeploymentPolicyDeploymentSourcesItemEnvironmentsItemCustomTypeEnum(@JsonValue val value: String) {
+enum class TeamDeploymentPolicyDeploymentSourcesItemEnvironmentsItemCustomTypeEnum(
+    @JsonValue val value: String
+) {
     CUSTOM("custom");
 
     override fun toString() = value
@@ -648,14 +565,21 @@ enum class TeamDeploymentPolicyDeploymentSourcesItemEnvironmentsItemCustomTypeEn
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 @JsonTypeInfo(use = JsonTypeInfo.Id.NAME, property = "type", visible = true)
 @JsonSubTypes(
-    JsonSubTypes.Type(value = TeamDeploymentPolicyDeploymentSourcesItemEnvironmentsItemSystem::class, name = "system"),
-    JsonSubTypes.Type(value = TeamDeploymentPolicyDeploymentSourcesItemEnvironmentsItemCustom::class, name = "custom")
+    JsonSubTypes.Type(
+        value = TeamDeploymentPolicyDeploymentSourcesItemEnvironmentsItemSystem::class,
+        name = "system",
+    ),
+    JsonSubTypes.Type(
+        value = TeamDeploymentPolicyDeploymentSourcesItemEnvironmentsItemCustom::class,
+        name = "custom",
+    ),
 )
 sealed interface TeamDeploymentPolicyDeploymentSourcesItemEnvironmentsItem

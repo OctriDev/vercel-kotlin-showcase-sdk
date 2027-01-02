@@ -6,14 +6,13 @@ package dev.octri.showcase.vercel.models
 import com.fasterxml.jackson.annotation.JsonCreator
 import com.fasterxml.jackson.annotation.JsonValue
 
-/**
- * The type of credits to purchase.
- */
-class BuyCreditsItemCreditTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is BuyCreditsItemCreditTypeEnum && value == other.value
+/** The type of credits to purchase. */
+class BuyCreditsItemCreditTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is BuyCreditsItemCreditTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -23,18 +22,18 @@ class BuyCreditsItemCreditTypeEnum private constructor(
         @JvmField val AGENT = BuyCreditsItemCreditTypeEnum("agent")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = BuyCreditsItemCreditTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = BuyCreditsItemCreditTypeEnum(value)
     }
 }
 
-/**
- * The type of item to purchase.
- */
-class BuyCreditsItemTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is BuyCreditsItemTypeEnum && value == other.value
+/** The type of item to purchase. */
+class BuyCreditsItemTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is BuyCreditsItemTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -42,19 +41,19 @@ class BuyCreditsItemTypeEnum private constructor(
         @JvmField val CREDITS = BuyCreditsItemTypeEnum("credits")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = BuyCreditsItemTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = BuyCreditsItemTypeEnum(value)
     }
 }
 
-/**
- * Currency used for billing (ISO 4217)
- */
-class ListBillingChargesResponseBillingCurrencyEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** Currency used for billing (ISO 4217) */
+class ListBillingChargesResponseBillingCurrencyEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is ListBillingChargesResponseBillingCurrencyEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -62,19 +61,19 @@ class ListBillingChargesResponseBillingCurrencyEnum private constructor(
         @JvmField val USD = ListBillingChargesResponseBillingCurrencyEnum("USD")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ListBillingChargesResponseBillingCurrencyEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = ListBillingChargesResponseBillingCurrencyEnum(value)
     }
 }
 
-/**
- * Classification of the charge
- */
-class ListBillingChargesResponseChargeCategoryEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** Classification of the charge */
+class ListBillingChargesResponseChargeCategoryEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is ListBillingChargesResponseChargeCategoryEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -86,19 +85,19 @@ class ListBillingChargesResponseChargeCategoryEnum private constructor(
         @JvmField val USAGE = ListBillingChargesResponseChargeCategoryEnum("Usage")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ListBillingChargesResponseChargeCategoryEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = ListBillingChargesResponseChargeCategoryEnum(value)
     }
 }
 
-/**
- * Pricing model used for the charge.
- */
-class ListBillingChargesResponsePricingCategoryEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** Pricing model used for the charge. */
+class ListBillingChargesResponsePricingCategoryEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is ListBillingChargesResponsePricingCategoryEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -109,16 +108,18 @@ class ListBillingChargesResponsePricingCategoryEnum private constructor(
         @JvmField val STANDARD = ListBillingChargesResponsePricingCategoryEnum("Standard")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ListBillingChargesResponsePricingCategoryEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = ListBillingChargesResponsePricingCategoryEnum(value)
     }
 }
 
-class ListBillingChargesResponsePricingCurrencyEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class ListBillingChargesResponsePricingCurrencyEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is ListBillingChargesResponsePricingCurrencyEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -126,34 +127,41 @@ class ListBillingChargesResponsePricingCurrencyEnum private constructor(
         @JvmField val USD = ListBillingChargesResponsePricingCurrencyEnum("USD")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ListBillingChargesResponsePricingCurrencyEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = ListBillingChargesResponsePricingCurrencyEnum(value)
     }
 }
 
-/**
- * High-level category of the service
- */
-class ListBillingChargesResponseServiceCategoryEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** High-level category of the service */
+class ListBillingChargesResponseServiceCategoryEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is ListBillingChargesResponseServiceCategoryEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val AI_AND_MACHINE_LEARNING = ListBillingChargesResponseServiceCategoryEnum("AI and Machine Learning")
+        @JvmField
+        val AI_AND_MACHINE_LEARNING =
+            ListBillingChargesResponseServiceCategoryEnum("AI and Machine Learning")
         @JvmField val ANALYTICS = ListBillingChargesResponseServiceCategoryEnum("Analytics")
-        @JvmField val BUSINESS_APPLICATIONS = ListBillingChargesResponseServiceCategoryEnum("Business Applications")
+        @JvmField
+        val BUSINESS_APPLICATIONS =
+            ListBillingChargesResponseServiceCategoryEnum("Business Applications")
         @JvmField val COMPUTE = ListBillingChargesResponseServiceCategoryEnum("Compute")
         @JvmField val DATABASES = ListBillingChargesResponseServiceCategoryEnum("Databases")
-        @JvmField val DEVELOPER_TOOLS = ListBillingChargesResponseServiceCategoryEnum("Developer Tools")
+        @JvmField
+        val DEVELOPER_TOOLS = ListBillingChargesResponseServiceCategoryEnum("Developer Tools")
         @JvmField val IDENTITY = ListBillingChargesResponseServiceCategoryEnum("Identity")
         @JvmField val INTEGRATION = ListBillingChargesResponseServiceCategoryEnum("Integration")
-        @JvmField val INTERNET_OF_THINGS = ListBillingChargesResponseServiceCategoryEnum("Internet of Things")
         @JvmField
-        val MANAGEMENT_AND_GOVERNANCE = ListBillingChargesResponseServiceCategoryEnum("Management and Governance")
+        val INTERNET_OF_THINGS = ListBillingChargesResponseServiceCategoryEnum("Internet of Things")
+        @JvmField
+        val MANAGEMENT_AND_GOVERNANCE =
+            ListBillingChargesResponseServiceCategoryEnum("Management and Governance")
         @JvmField val MEDIA = ListBillingChargesResponseServiceCategoryEnum("Media")
         @JvmField val MIGRATION = ListBillingChargesResponseServiceCategoryEnum("Migration")
         @JvmField val MOBILE = ListBillingChargesResponseServiceCategoryEnum("Mobile")
@@ -165,20 +173,23 @@ class ListBillingChargesResponseServiceCategoryEnum private constructor(
         @JvmField val WEB = ListBillingChargesResponseServiceCategoryEnum("Web")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ListBillingChargesResponseServiceCategoryEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = ListBillingChargesResponseServiceCategoryEnum(value)
     }
 }
 
 /**
- * Highest-level classification of the contract commitment. 'Spend' for Pro ($20/month), 'Usage' for Enterprise (MIU
- * allocation).
+ * Highest-level classification of the contract commitment. 'Spend' for Pro ($20/month), 'Usage' for
+ * Enterprise (MIU allocation).
  */
-class ListContractCommitmentsResponseContractCommitmentCategoryEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class ListContractCommitmentsResponseContractCommitmentCategoryEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is ListContractCommitmentsResponseContractCommitmentCategoryEnum && value == other.value
+        other is ListContractCommitmentsResponseContractCommitmentCategoryEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -187,6 +198,8 @@ class ListContractCommitmentsResponseContractCommitmentCategoryEnum private cons
         @JvmField val USAGE = ListContractCommitmentsResponseContractCommitmentCategoryEnum("Usage")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ListContractCommitmentsResponseContractCommitmentCategoryEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            ListContractCommitmentsResponseContractCommitmentCategoryEnum(value)
     }
 }

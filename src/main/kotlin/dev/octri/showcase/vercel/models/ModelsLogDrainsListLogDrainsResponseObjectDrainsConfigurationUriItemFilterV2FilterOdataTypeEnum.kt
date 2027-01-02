@@ -11,7 +11,9 @@ import com.fasterxml.jackson.databind.JsonDeserializer
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import dev.octri.showcase.vercel.SdkResource
 
-enum class ListLogDrainsResponseObjectDrainsObjectListWithoutIntegrationConfigurationUriItemFilterV2FilterOdataTypeEnum(@JsonValue val value: String) {
+enum class ListLogDrainsResponseObjectDrainsObjectListWithoutIntegrationConfigurationUriItemFilterV2FilterOdataTypeEnum(
+    @JsonValue val value: String
+) {
     ODATA("odata");
 
     override fun toString() = value
@@ -19,35 +21,43 @@ enum class ListLogDrainsResponseObjectDrainsObjectListWithoutIntegrationConfigur
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 @JsonTypeInfo(use = JsonTypeInfo.Id.NAME, property = "type", visible = true)
 @JsonSubTypes(
     JsonSubTypes.Type(
-        value = ListLogDrainsResponseObjectDrainsObjectListWithoutItemIntegrationConfigurationUriItemFilterV2FilterBasic::class,
-        name = "basic"
+        value =
+            ListLogDrainsResponseObjectDrainsObjectListWithoutItemIntegrationConfigurationUriItemFilterV2FilterBasic::class,
+        name = "basic",
     ),
     JsonSubTypes.Type(
-        value = ListLogDrainsResponseObjectDrainsObjectListWithoutItemIntegrationConfigurationUriItemFilterV2FilterOdata::class,
-        name = "odata"
-    )
+        value =
+            ListLogDrainsResponseObjectDrainsObjectListWithoutItemIntegrationConfigurationUriItemFilterV2FilterOdata::class,
+        name = "odata",
+    ),
 )
 sealed interface ListLogDrainsResponseObjectDrainsObjectListWithoutItemIntegrationConfigurationUriItemFilterV2Filter
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ListLogDrainsResponseObjectDrainsObjectListWithoutItemIntegrationConfigurationUriItemSourceSelfServed(
-    val kind: ListLogDrainsResponseObjectDrainsObjectListWithoutItemIntegrationConfigurationUriItemSourceSelfServedKindEnum,
-    /**
-     * Informational marker for a system-owned default drain.
-     */
-    val defaultFor: ListLogDrainsResponseObjectDrainsObjectListWithoutIntegrationConfigurationUriSourceSelfServedDefaultForEnum? =
-        null
-) : SdkResource(), ListLogDrainsResponseObjectDrainsObjectListWithoutItemIntegrationConfigurationUriItemSource
+    val kind:
+        ListLogDrainsResponseObjectDrainsObjectListWithoutItemIntegrationConfigurationUriItemSourceSelfServedKindEnum,
+    /** Informational marker for a system-owned default drain. */
+    val defaultFor:
+        ListLogDrainsResponseObjectDrainsObjectListWithoutIntegrationConfigurationUriSourceSelfServedDefaultForEnum? =
+        null,
+) :
+    SdkResource(),
+    ListLogDrainsResponseObjectDrainsObjectListWithoutItemIntegrationConfigurationUriItemSource
 
-enum class ListLogDrainsResponseObjectDrainsObjectListWithoutItemIntegrationConfigurationUriItemSourceSelfServedKindEnum(@JsonValue val value: String) {
+enum class ListLogDrainsResponseObjectDrainsObjectListWithoutItemIntegrationConfigurationUriItemSourceSelfServedKindEnum(
+    @JsonValue val value: String
+) {
     SELF_SERVED("self-served");
 
     override fun toString() = value
@@ -55,44 +65,57 @@ enum class ListLogDrainsResponseObjectDrainsObjectListWithoutItemIntegrationConf
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Informational marker for a system-owned default drain.
- */
-class ListLogDrainsResponseObjectDrainsObjectListWithoutIntegrationConfigurationUriSourceSelfServedDefaultForEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** Informational marker for a system-owned default drain. */
+class ListLogDrainsResponseObjectDrainsObjectListWithoutIntegrationConfigurationUriSourceSelfServedDefaultForEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is ListLogDrainsResponseObjectDrainsObjectListWithoutIntegrationConfigurationUriSourceSelfServedDefaultForEnum &&
+        other is
+            ListLogDrainsResponseObjectDrainsObjectListWithoutIntegrationConfigurationUriSourceSelfServedDefaultForEnum &&
             value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val EVE_TRACING = ListLogDrainsResponseObjectDrainsObjectListWithoutIntegrationConfigurationUriSourceSelfServedDefaultForEnum("eve-tracing")
+        val EVE_TRACING =
+            ListLogDrainsResponseObjectDrainsObjectListWithoutIntegrationConfigurationUriSourceSelfServedDefaultForEnum(
+                "eve-tracing"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = ListLogDrainsResponseObjectDrainsObjectListWithoutIntegrationConfigurationUriSourceSelfServedDefaultForEnum(value)
+        fun fromValue(value: String) =
+            ListLogDrainsResponseObjectDrainsObjectListWithoutIntegrationConfigurationUriSourceSelfServedDefaultForEnum(
+                value
+            )
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ListLogDrainsResponseObjectDrainsObjectListWithoutItemIntegrationConfigurationUriItemSourceIntegration(
     val integrationConfigurationId: String,
     val integrationId: String,
-    val kind: ListLogDrainsResponseObjectDrainsObjectListWithoutItemIntegrationConfigurationUriItemSourceIntegrationKindEnum,
+    val kind:
+        ListLogDrainsResponseObjectDrainsObjectListWithoutItemIntegrationConfigurationUriItemSourceIntegrationKindEnum,
     val externalResourceId: String? = null,
-    val resourceId: String? = null
-) : SdkResource(), ListLogDrainsResponseObjectDrainsObjectListWithoutItemIntegrationConfigurationUriItemSource
+    val resourceId: String? = null,
+) :
+    SdkResource(),
+    ListLogDrainsResponseObjectDrainsObjectListWithoutItemIntegrationConfigurationUriItemSource
 
-enum class ListLogDrainsResponseObjectDrainsObjectListWithoutItemIntegrationConfigurationUriItemSourceIntegrationKindEnum(@JsonValue val value: String) {
+enum class ListLogDrainsResponseObjectDrainsObjectListWithoutItemIntegrationConfigurationUriItemSourceIntegrationKindEnum(
+    @JsonValue val value: String
+) {
     INTEGRATION("integration");
 
     override fun toString() = value
@@ -100,20 +123,23 @@ enum class ListLogDrainsResponseObjectDrainsObjectListWithoutItemIntegrationConf
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 @JsonTypeInfo(use = JsonTypeInfo.Id.NAME, property = "kind", visible = true)
 @JsonSubTypes(
     JsonSubTypes.Type(
-        value = ListLogDrainsResponseObjectDrainsObjectListWithoutItemIntegrationConfigurationUriItemSourceSelfServed::class,
-        name = "self-served"
+        value =
+            ListLogDrainsResponseObjectDrainsObjectListWithoutItemIntegrationConfigurationUriItemSourceSelfServed::class,
+        name = "self-served",
     ),
     JsonSubTypes.Type(
-        value = ListLogDrainsResponseObjectDrainsObjectListWithoutItemIntegrationConfigurationUriItemSourceIntegration::class,
-        name = "integration"
-    )
+        value =
+            ListLogDrainsResponseObjectDrainsObjectListWithoutItemIntegrationConfigurationUriItemSourceIntegration::class,
+        name = "integration",
+    ),
 )
 sealed interface ListLogDrainsResponseObjectDrainsObjectListWithoutItemIntegrationConfigurationUriItemSource

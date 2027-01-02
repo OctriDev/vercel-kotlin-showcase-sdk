@@ -6,12 +6,13 @@ package dev.octri.showcase.vercel.models
 import com.fasterxml.jackson.annotation.JsonCreator
 import com.fasterxml.jackson.annotation.JsonValue
 
-class GetBillingPlansResponsePlansItemScopeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class GetBillingPlansResponsePlansItemScopeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is GetBillingPlansResponsePlansItemScopeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -20,16 +21,18 @@ class GetBillingPlansResponsePlansItemScopeEnum private constructor(
         @JvmField val RESOURCE = GetBillingPlansResponsePlansItemScopeEnum("resource")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = GetBillingPlansResponsePlansItemScopeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = GetBillingPlansResponsePlansItemScopeEnum(value)
     }
 }
 
-class GetBillingPlansResponsePlansItemTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class GetBillingPlansResponsePlansItemTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is GetBillingPlansResponsePlansItemTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -38,6 +41,7 @@ class GetBillingPlansResponsePlansItemTypeEnum private constructor(
         @JvmField val SUBSCRIPTION = GetBillingPlansResponsePlansItemTypeEnum("subscription")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = GetBillingPlansResponsePlansItemTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = GetBillingPlansResponsePlansItemTypeEnum(value)
     }
 }

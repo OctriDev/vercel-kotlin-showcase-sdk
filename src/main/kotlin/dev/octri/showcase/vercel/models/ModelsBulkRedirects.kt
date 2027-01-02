@@ -19,122 +19,95 @@ import dev.octri.showcase.vercel.SdkResource
 
 data class DeleteRedirectsResponseWithOptionalAliasVersion(
     val createdBy: String,
-    /**
-     * The unique identifier for the version.
-     */
+    /** The unique identifier for the version. */
     val id: String,
     /**
-     * The key of the version. The key may be duplicated across versions if the contents are the same as a different
-     * version.
+     * The key of the version. The key may be duplicated across versions if the contents are the
+     * same as a different version.
      */
     val key: String,
     val lastModified: Double,
-    /**
-     * The staging link for previewing redirects in this version.
-     */
+    /** The staging link for previewing redirects in this version. */
     val alias: String? = null,
-    /**
-     * Whether this version is currently live in production.
-     */
+    /** Whether this version is currently live in production. */
     val isLive: Boolean? = null,
     /**
      * Whether this version has not been promoted to production yet and is not serving end users.
      */
     val isStaging: Boolean? = null,
-    /**
-     * Optional name for the version. If not provided, defaults to an ISO timestamp string.
-     */
+    /** Optional name for the version. If not provided, defaults to an ISO timestamp string. */
     val name: String? = null,
-    /**
-     * The number of redirects in this version.
-     */
-    val redirectCount: Double? = null
+    /** The number of redirects in this version. */
+    val redirectCount: Double? = null,
 ) : SdkResource()
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class DeleteRedirectsResponseWithOptionalAlias(
     val version: DeleteRedirectsResponseWithOptionalAliasVersion,
-    val alias: String? = null
+    val alias: String? = null,
 ) : SdkResource(), DeleteRedirectsResponse
 
 data class DeleteRedirectsResponseWithAnyAliasVersion(
     val createdBy: String,
-    /**
-     * The unique identifier for the version.
-     */
+    /** The unique identifier for the version. */
     val id: String,
     /**
-     * The key of the version. The key may be duplicated across versions if the contents are the same as a different
-     * version.
+     * The key of the version. The key may be duplicated across versions if the contents are the
+     * same as a different version.
      */
     val key: String,
     val lastModified: Double,
-    /**
-     * The staging link for previewing redirects in this version.
-     */
+    /** The staging link for previewing redirects in this version. */
     val alias: String? = null,
-    /**
-     * Whether this version is currently live in production.
-     */
+    /** Whether this version is currently live in production. */
     val isLive: Boolean? = null,
     /**
      * Whether this version has not been promoted to production yet and is not serving end users.
      */
     val isStaging: Boolean? = null,
-    /**
-     * Optional name for the version. If not provided, defaults to an ISO timestamp string.
-     */
+    /** Optional name for the version. If not provided, defaults to an ISO timestamp string. */
     val name: String? = null,
-    /**
-     * The number of redirects in this version.
-     */
-    val redirectCount: Double? = null
+    /** The number of redirects in this version. */
+    val redirectCount: Double? = null,
 ) : SdkResource()
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class DeleteRedirectsResponseWithAnyAlias(
     @get:JsonInclude val alias: Any?,
-    val version: DeleteRedirectsResponseWithAnyAliasVersion
+    val version: DeleteRedirectsResponseWithAnyAliasVersion,
 ) : SdkResource(), DeleteRedirectsResponse
 
 data class DeleteRedirectsResponseWithAliasAndStringAliasVersion(
     val createdBy: String,
-    /**
-     * The unique identifier for the version.
-     */
+    /** The unique identifier for the version. */
     val id: String,
     /**
-     * The key of the version. The key may be duplicated across versions if the contents are the same as a different
-     * version.
+     * The key of the version. The key may be duplicated across versions if the contents are the
+     * same as a different version.
      */
     val key: String,
     val lastModified: Double,
-    /**
-     * The staging link for previewing redirects in this version.
-     */
+    /** The staging link for previewing redirects in this version. */
     val alias: String? = null,
-    /**
-     * Whether this version is currently live in production.
-     */
+    /** Whether this version is currently live in production. */
     val isLive: Boolean? = null,
     /**
      * Whether this version has not been promoted to production yet and is not serving end users.
      */
     val isStaging: Boolean? = null,
-    /**
-     * Optional name for the version. If not provided, defaults to an ISO timestamp string.
-     */
+    /** Optional name for the version. If not provided, defaults to an ISO timestamp string. */
     val name: String? = null,
-    /**
-     * The number of redirects in this version.
-     */
-    val redirectCount: Double? = null
+    /** The number of redirects in this version. */
+    val redirectCount: Double? = null,
 ) : SdkResource()
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class DeleteRedirectsResponseWithAliasAndStringAlias(
     @get:JsonInclude val alias: String?,
-    val version: DeleteRedirectsResponseWithAliasAndStringAliasVersion
+    val version: DeleteRedirectsResponseWithAliasAndStringAliasVersion,
 ) : SdkResource(), DeleteRedirectsResponse
 
 @JsonDeserialize(using = DeleteRedirectsResponse.Deserializer::class)
@@ -147,17 +120,22 @@ sealed interface DeleteRedirectsResponse {
         ): DeleteRedirectsResponse {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val objectTypes: List<Class<out DeleteRedirectsResponse>> = listOf(
-                DeleteRedirectsResponseWithOptionalAlias::class.java,
-                DeleteRedirectsResponseWithAnyAlias::class.java,
-                DeleteRedirectsResponseWithAliasAndStringAlias::class.java
-            )
-            dev.octri.showcase.vercel.sdkObjectBranch(mapper, node, objectTypes)?.let { return it }
+            val objectTypes: List<Class<out DeleteRedirectsResponse>> =
+                listOf(
+                    DeleteRedirectsResponseWithOptionalAlias::class.java,
+                    DeleteRedirectsResponseWithAnyAlias::class.java,
+                    DeleteRedirectsResponseWithAliasAndStringAlias::class.java,
+                )
+            dev.octri.showcase.vercel.sdkObjectBranch(mapper, node, objectTypes)?.let {
+                return it
+            }
             return when {
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    DeleteRedirectsResponse::class.java,
-                    "no DeleteRedirectsResponse branch accepts this payload")
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        DeleteRedirectsResponse::class.java,
+                        "no DeleteRedirectsResponse branch accepts this payload",
+                    )
             }
         }
     }
@@ -174,22 +152,31 @@ sealed interface GetRedirectsDiff {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isBoolean -> BooleanValue(mapper.convertValue(node, object : TypeReference<Boolean>() {}))
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser, GetRedirectsDiff::class.java, "no GetRedirectsDiff branch accepts this payload")
+                node.isBoolean ->
+                    BooleanValue(mapper.convertValue(node, object : TypeReference<Boolean>() {}))
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        GetRedirectsDiff::class.java,
+                        "no GetRedirectsDiff branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class BooleanValue(@get:JsonValue val value: Boolean) : GetRedirectsDiff
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class StringValue(@get:JsonValue val value: String) : GetRedirectsDiff
 
     companion object {
         fun of(value: Boolean): GetRedirectsDiff = BooleanValue(value)
+
         fun of(value: String): GetRedirectsDiff = StringValue(value)
     }
 }
@@ -197,7 +184,7 @@ sealed interface GetRedirectsDiff {
 data class GetRedirectsResponseWithOptionalVersionPagination(
     val numPages: Double,
     val page: Double,
-    @JsonProperty("per_page") val perPage: Double
+    @JsonProperty("per_page") val perPage: Double,
 ) : SdkResource()
 
 data class GetRedirectsResponseWithOptionalVersionRedirectsItem(
@@ -208,54 +195,45 @@ data class GetRedirectsResponseWithOptionalVersionRedirectsItem(
     val preserveQueryParams: Boolean? = null,
     val query: Boolean? = null,
     val sensitive: Boolean? = null,
-    val statusCode: Double? = null
+    val statusCode: Double? = null,
 ) : SdkResource()
 
 data class GetRedirectsResponseWithOptionalVersionVersion(
     val createdBy: String,
-    /**
-     * The unique identifier for the version.
-     */
+    /** The unique identifier for the version. */
     val id: String,
     /**
-     * The key of the version. The key may be duplicated across versions if the contents are the same as a different
-     * version.
+     * The key of the version. The key may be duplicated across versions if the contents are the
+     * same as a different version.
      */
     val key: String,
     val lastModified: Double,
-    /**
-     * The staging link for previewing redirects in this version.
-     */
+    /** The staging link for previewing redirects in this version. */
     val alias: String? = null,
-    /**
-     * Whether this version is currently live in production.
-     */
+    /** Whether this version is currently live in production. */
     val isLive: Boolean? = null,
     /**
      * Whether this version has not been promoted to production yet and is not serving end users.
      */
     val isStaging: Boolean? = null,
-    /**
-     * Optional name for the version. If not provided, defaults to an ISO timestamp string.
-     */
+    /** Optional name for the version. If not provided, defaults to an ISO timestamp string. */
     val name: String? = null,
-    /**
-     * The number of redirects in this version.
-     */
-    val redirectCount: Double? = null
+    /** The number of redirects in this version. */
+    val redirectCount: Double? = null,
 ) : SdkResource()
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class GetRedirectsResponseWithOptionalVersion(
     val pagination: GetRedirectsResponseWithOptionalVersionPagination,
     val redirects: List<GetRedirectsResponseWithOptionalVersionRedirectsItem>,
-    val version: GetRedirectsResponseWithOptionalVersionVersion? = null
+    val version: GetRedirectsResponseWithOptionalVersionVersion? = null,
 ) : SdkResource(), GetRedirectsResponse
 
 data class GetRedirectsResponseWithVersionPagination(
     val numPages: Double,
     val page: Double,
-    @JsonProperty("per_page") val perPage: Double
+    @JsonProperty("per_page") val perPage: Double,
 ) : SdkResource()
 
 data class GetRedirectsResponseWithVersionRedirectsItem(
@@ -266,48 +244,39 @@ data class GetRedirectsResponseWithVersionRedirectsItem(
     val preserveQueryParams: Boolean? = null,
     val query: Boolean? = null,
     val sensitive: Boolean? = null,
-    val statusCode: Double? = null
+    val statusCode: Double? = null,
 ) : SdkResource()
 
 data class GetRedirectsResponseWithVersionVersion(
     val createdBy: String,
-    /**
-     * The unique identifier for the version.
-     */
+    /** The unique identifier for the version. */
     val id: String,
     /**
-     * The key of the version. The key may be duplicated across versions if the contents are the same as a different
-     * version.
+     * The key of the version. The key may be duplicated across versions if the contents are the
+     * same as a different version.
      */
     val key: String,
     val lastModified: Double,
-    /**
-     * The staging link for previewing redirects in this version.
-     */
+    /** The staging link for previewing redirects in this version. */
     val alias: String? = null,
-    /**
-     * Whether this version is currently live in production.
-     */
+    /** Whether this version is currently live in production. */
     val isLive: Boolean? = null,
     /**
      * Whether this version has not been promoted to production yet and is not serving end users.
      */
     val isStaging: Boolean? = null,
-    /**
-     * Optional name for the version. If not provided, defaults to an ISO timestamp string.
-     */
+    /** Optional name for the version. If not provided, defaults to an ISO timestamp string. */
     val name: String? = null,
-    /**
-     * The number of redirects in this version.
-     */
-    val redirectCount: Double? = null
+    /** The number of redirects in this version. */
+    val redirectCount: Double? = null,
 ) : SdkResource()
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class GetRedirectsResponseWithVersion(
     val pagination: GetRedirectsResponseWithVersionPagination,
     val redirects: List<GetRedirectsResponseWithVersionRedirectsItem>,
-    val version: GetRedirectsResponseWithVersionVersion
+    val version: GetRedirectsResponseWithVersionVersion,
 ) : SdkResource(), GetRedirectsResponse
 
 @JsonDeserialize(using = GetRedirectsResponse.Deserializer::class)
@@ -320,20 +289,31 @@ sealed interface GetRedirectsResponse {
         ): GetRedirectsResponse {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val objectTypes: List<Class<out GetRedirectsResponse>> = listOf(
-                GetRedirectsResponseWithOptionalVersion::class.java,
-                GetRedirectsResponseWithVersion::class.java
-            )
-            dev.octri.showcase.vercel.sdkObjectBranch(mapper, node, objectTypes)?.let { return it }
+            val objectTypes: List<Class<out GetRedirectsResponse>> =
+                listOf(
+                    GetRedirectsResponseWithOptionalVersion::class.java,
+                    GetRedirectsResponseWithVersion::class.java,
+                )
+            dev.octri.showcase.vercel.sdkObjectBranch(mapper, node, objectTypes)?.let {
+                return it
+            }
             return when {
-                node.isObject -> MapValue(mapper.convertValue(node, object : TypeReference<Map<String, Any>>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser, GetRedirectsResponse::class.java, "no GetRedirectsResponse branch accepts this payload")
+                node.isObject ->
+                    MapValue(
+                        mapper.convertValue(node, object : TypeReference<Map<String, Any>>() {})
+                    )
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        GetRedirectsResponse::class.java,
+                        "no GetRedirectsResponse branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class MapValue(@get:JsonValue val value: Map<String, Any>) : GetRedirectsResponse
 
     companion object {
@@ -352,24 +332,33 @@ sealed interface StageRedirectsBodyRedirectsItemStatusCode {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isNumber -> DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    StageRedirectsBodyRedirectsItemStatusCode::class.java,
-                    "no StageRedirectsBodyRedirectsItemStatusCode branch accepts this payload")
+                node.isNumber ->
+                    DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        StageRedirectsBodyRedirectsItemStatusCode::class.java,
+                        "no StageRedirectsBodyRedirectsItemStatusCode branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class DoubleValue(@get:JsonValue val value: Double) : StageRedirectsBodyRedirectsItemStatusCode
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class DoubleValue(@get:JsonValue val value: Double) :
+        StageRedirectsBodyRedirectsItemStatusCode
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class StringValue(@get:JsonValue val value: String) : StageRedirectsBodyRedirectsItemStatusCode
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class StringValue(@get:JsonValue val value: String) :
+        StageRedirectsBodyRedirectsItemStatusCode
 
     companion object {
         fun of(value: Double): StageRedirectsBodyRedirectsItemStatusCode = DoubleValue(value)
+
         fun of(value: String): StageRedirectsBodyRedirectsItemStatusCode = StringValue(value)
     }
 }

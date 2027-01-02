@@ -28,92 +28,57 @@ import dev.octri.showcase.vercel.models.UpdateAccessGroupResponseEntitlementsIte
 object AccessGroups {
 
     data class ReadAccessGroupResponse(
-        /**
-         * ID of the access group.
-         */
+        /** ID of the access group. */
         val accessGroupId: String,
-        /**
-         * Timestamp in milliseconds when the access group was created.
-         */
+        /** Timestamp in milliseconds when the access group was created. */
         val createdAt: String,
         val isDsyncManaged: Boolean,
-        /**
-         * Number of members in the access group.
-         */
+        /** Number of members in the access group. */
         val membersCount: Double,
-        /**
-         * The name of this access group.
-         */
+        /** The name of this access group. */
         val name: String,
-        /**
-         * Number of projects in the access group.
-         */
+        /** Number of projects in the access group. */
         val projectsCount: Double,
-        /**
-         * ID of the team that this access group belongs to.
-         */
+        /** ID of the team that this access group belongs to. */
         val teamId: String,
-        /**
-         * Timestamp in milliseconds when the access group was last updated.
-         */
+        /** Timestamp in milliseconds when the access group was last updated. */
         val updatedAt: String,
         val entitlements: List<ReadAccessGroupResponseEntitlementsItemEnum>? = null,
         val teamPermissions: List<ReadAccessGroupResponseTeamPermissionsItemEnum>? = null,
-        /**
-         * Roles that the team has in the access group.
-         */
-        val teamRoles: List<String>? = null
+        /** Roles that the team has in the access group. */
+        val teamRoles: List<String>? = null,
     ) : SdkResource()
 
     data class UpdateAccessGroupProjectsItem(
-        /**
-         * The ID of the project.
-         */
+        /** The ID of the project. */
         val projectId: String,
         /**
-         * The project role that will be added to this Access Group. "null" will remove this project level role.
+         * The project role that will be added to this Access Group. "null" will remove this project
+         * level role.
          */
-        @get:JsonInclude val role: UpdateAccessGroupProjectsItemRoleEnum?
+        @get:JsonInclude val role: UpdateAccessGroupProjectsItemRoleEnum?,
     ) : SdkResource()
 
     data class UpdateAccessGroupResponse(
-        /**
-         * ID of the access group.
-         */
+        /** ID of the access group. */
         val accessGroupId: String,
-        /**
-         * Timestamp in milliseconds when the access group was created.
-         */
+        /** Timestamp in milliseconds when the access group was created. */
         val createdAt: String,
         val entitlements: List<UpdateAccessGroupResponseEntitlementsItemEnum>,
-        /**
-         * Number of members in the access group.
-         */
+        /** Number of members in the access group. */
         val membersCount: Double,
-        /**
-         * The name of this access group.
-         */
+        /** The name of this access group. */
         val name: String,
-        /**
-         * Number of projects in the access group.
-         */
+        /** Number of projects in the access group. */
         val projectsCount: Double,
-        /**
-         * ID of the team that this access group belongs to.
-         */
+        /** ID of the team that this access group belongs to. */
         val teamId: String,
-        /**
-         * Timestamp in milliseconds when the access group was last updated.
-         */
+        /** Timestamp in milliseconds when the access group was last updated. */
         val updatedAt: String,
-        /**
-         * Permissions that the team has in the access group.
-         */
+        /** Permissions that the team has in the access group. */
         val teamPermissions: List<String>? = null,
-        /**
-         * Roles that the team has in the access group.
-         */
-        val teamRoles: List<String>? = null
+        /** Roles that the team has in the access group. */
+        val teamRoles: List<String>? = null,
     ) : SdkResource()
 
     data class ListAccessGroupMembersResponseMembersItem(
@@ -123,73 +88,58 @@ object AccessGroups {
         val username: String,
         val avatar: String? = null,
         val createdAt: String? = null,
-        val name: String? = null
+        val name: String? = null,
     ) : SdkResource()
 
     data class ListAccessGroupMembersResponsePagination(
         val count: Double,
-        @get:JsonInclude val next: String?
+        @get:JsonInclude val next: String?,
     ) : SdkResource()
 
     data class ListAccessGroupMembersResponse(
         val members: List<ListAccessGroupMembersResponseMembersItem>,
-        val pagination: ListAccessGroupMembersResponsePagination
+        val pagination: ListAccessGroupMembersResponsePagination,
     ) : SdkResource()
 
     data class CreateAccessGroupProjectsItem(
-        /**
-         * The ID of the project.
-         */
+        /** The ID of the project. */
         val projectId: String,
         /**
-         * The project role that will be added to this Access Group. "null" will remove this project level role.
+         * The project role that will be added to this Access Group. "null" will remove this project
+         * level role.
          */
-        @get:JsonInclude val role: CreateAccessGroupProjectsItemRoleEnum?
+        @get:JsonInclude val role: CreateAccessGroupProjectsItemRoleEnum?,
     ) : SdkResource()
 
     data class CreateAccessGroupResponse(
-        /**
-         * ID of the access group.
-         */
+        /** ID of the access group. */
         val accessGroupId: String,
-        /**
-         * Timestamp in milliseconds when the access group was created.
-         */
+        /** Timestamp in milliseconds when the access group was created. */
         val createdAt: String,
         val entitlements: List<CreateAccessGroupResponseEntitlementsItemEnum>,
         val membersCount: Double,
-        /**
-         * The name of this access group.
-         */
+        /** The name of this access group. */
         val name: String,
         val projectsCount: Double,
-        /**
-         * ID of the team that this access group belongs to.
-         */
+        /** ID of the team that this access group belongs to. */
         val teamId: String,
-        /**
-         * Timestamp in milliseconds when the access group was last updated.
-         */
+        /** Timestamp in milliseconds when the access group was last updated. */
         val updatedAt: String,
-        /**
-         * Permissions that the team has in the access group.
-         */
+        /** Permissions that the team has in the access group. */
         val teamPermissions: List<String>? = null,
-        /**
-         * Roles that the team has in the access group.
-         */
-        val teamRoles: List<String>? = null
+        /** Roles that the team has in the access group. */
+        val teamRoles: List<String>? = null,
     ) : SdkResource()
 
     data class ListAccessGroupProjectsResponsePagination(
         val count: Double,
-        @get:JsonInclude val next: String?
+        @get:JsonInclude val next: String?,
     ) : SdkResource()
 
     data class ListAccessGroupProjectsResponseProjectsItemProject(
         val framework: String? = null,
         val latestDeploymentId: String? = null,
-        val name: String? = null
+        val name: String? = null,
     ) : SdkResource()
 
     data class ListAccessGroupProjectsResponseProjectsItem(
@@ -197,12 +147,12 @@ object AccessGroups {
         val project: ListAccessGroupProjectsResponseProjectsItemProject,
         val projectId: String,
         val role: ListAccessGroupProjectsResponseProjectsItemRoleEnum,
-        val updatedAt: String
+        val updatedAt: String,
     ) : SdkResource()
 
     data class ListAccessGroupProjectsResponse(
         val pagination: ListAccessGroupProjectsResponsePagination,
-        val projects: List<ListAccessGroupProjectsResponseProjectsItem>
+        val projects: List<ListAccessGroupProjectsResponseProjectsItem>,
     ) : SdkResource()
 
     data class CreateAccessGroupProjectResponse(
@@ -211,7 +161,7 @@ object AccessGroups {
         val projectId: String,
         val role: CreateAccessGroupProjectResponseRoleEnum,
         val teamId: String,
-        val updatedAt: String
+        val updatedAt: String,
     ) : SdkResource()
 
     data class ReadAccessGroupProjectResponse(
@@ -220,7 +170,7 @@ object AccessGroups {
         val projectId: String,
         val role: ReadAccessGroupProjectResponseRoleEnum,
         val teamId: String,
-        val updatedAt: String
+        val updatedAt: String,
     ) : SdkResource()
 
     data class UpdateAccessGroupProjectResponse(
@@ -229,12 +179,12 @@ object AccessGroups {
         val projectId: String,
         val role: UpdateAccessGroupProjectResponseRoleEnum,
         val teamId: String,
-        val updatedAt: String
+        val updatedAt: String,
     ) : SdkResource()
 
     /**
-     * Retrieves an access group by its ID or name. Use `idOrName` to identify the group and `teamId` or `slug` to
-     * select the team for the request.
+     * Retrieves an access group by its ID or name. Use `idOrName` to identify the group and
+     * `teamId` or `slug` to select the team for the request.
      *
      * Allows to read an access group
      *
@@ -246,34 +196,42 @@ object AccessGroups {
         idOrName: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ReadAccessGroupResponse {
         return readAccessGroupWithRawResponse(clientConfig, idOrName, teamId, slug, options).data
     }
 
-    /** [readAccessGroup], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [readAccessGroup], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun readAccessGroupWithRawResponse(
         clientConfig: ClientConfig,
         idOrName: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ReadAccessGroupResponse> {
         return SdkClient.request<ReadAccessGroupResponse>(
             SdkClient.RequestSpec(
                 "GET",
                 "/v1/access-groups/${SdkClient.encodePathSegment(idOrName, name = "idOrName")}",
                 config = clientConfig,
-                query = mapOf("teamId" to SdkClient.queryValue(teamId), "slug" to SdkClient.queryValue(slug)),
+                query =
+                    mapOf(
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
                 operationId = "readAccessGroup",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Updates an access group's metadata, members, or project roles. Supply only the fields you want to change; `name`
-     * is limited to 50 characters and `projects` associates projects with roles.
+     * Updates an access group's metadata, members, or project roles. Supply only the fields you
+     * want to change; `name` is limited to 50 characters and `projects` associates projects with
+     * roles.
      *
      * Allows to update an access group metadata
      *
@@ -292,22 +250,26 @@ object AccessGroups {
         projects: List<UpdateAccessGroupProjectsItem>? = null,
         membersToAdd: List<String>? = null,
         membersToRemove: List<String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): UpdateAccessGroupResponse {
         return updateAccessGroupWithRawResponse(
-            clientConfig,
-            idOrName,
-            teamId,
-            slug,
-            name,
-            projects,
-            membersToAdd,
-            membersToRemove,
-            options
-        ).data
+                clientConfig,
+                idOrName,
+                teamId,
+                slug,
+                name,
+                projects,
+                membersToAdd,
+                membersToRemove,
+                options,
+            )
+            .data
     }
 
-    /** [updateAccessGroup], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [updateAccessGroup], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun updateAccessGroupWithRawResponse(
         clientConfig: ClientConfig,
         idOrName: String,
@@ -317,7 +279,7 @@ object AccessGroups {
         projects: List<UpdateAccessGroupProjectsItem>? = null,
         membersToAdd: List<String>? = null,
         membersToRemove: List<String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<UpdateAccessGroupResponse> {
         if (name != null) {
             Validation.validateLength("name", name, Validation.LengthOpts(max = 50))
@@ -329,22 +291,27 @@ object AccessGroups {
                 "POST",
                 "/v1/access-groups/${SdkClient.encodePathSegment(idOrName, name = "idOrName")}",
                 config = clientConfig,
-                query = mapOf("teamId" to SdkClient.queryValue(teamId), "slug" to SdkClient.queryValue(slug)),
-                body = SdkClient.bodyMap(
-                    "name" to SdkClient.omitIfNull(name),
-                    "projects" to SdkClient.omitIfNull(projects),
-                    "membersToAdd" to SdkClient.omitIfNull(membersToAdd),
-                    "membersToRemove" to SdkClient.omitIfNull(membersToRemove)
-                ),
+                query =
+                    mapOf(
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
+                body =
+                    SdkClient.bodyMap(
+                        "name" to SdkClient.omitIfNull(name),
+                        "projects" to SdkClient.omitIfNull(projects),
+                        "membersToAdd" to SdkClient.omitIfNull(membersToAdd),
+                        "membersToRemove" to SdkClient.omitIfNull(membersToRemove),
+                    ),
                 operationId = "updateAccessGroup",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Deletes an access group. Use `idOrName` to identify the group and `teamId` or `slug` to select the team for the
-     * request.
+     * Deletes an access group. Use `idOrName` to identify the group and `teamId` or `slug` to
+     * select the team for the request.
      *
      * Allows to delete an access group
      *
@@ -356,35 +323,42 @@ object AccessGroups {
         idOrName: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return deleteAccessGroupWithRawResponse(clientConfig, idOrName, teamId, slug, options).data
     }
 
-    /** [deleteAccessGroup], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [deleteAccessGroup], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun deleteAccessGroupWithRawResponse(
         clientConfig: ClientConfig,
         idOrName: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
                 "DELETE",
                 "/v1/access-groups/${SdkClient.encodePathSegment(idOrName, name = "idOrName")}",
                 config = clientConfig,
-                query = mapOf("teamId" to SdkClient.queryValue(teamId), "slug" to SdkClient.queryValue(slug)),
+                query =
+                    mapOf(
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
                 operationId = "deleteAccessGroup",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Lists members of an access group, with optional search and cursor-based pagination. Use `search` to match members
-     * by name, username, or email, and `next` to retrieve the next page.
+     * Lists members of an access group, with optional search and cursor-based pagination. Use
+     * `search` to match members by name, username, or email, and `next` to retrieve the next page.
      *
      * List members of an access group
      *
@@ -403,21 +377,25 @@ object AccessGroups {
         search: String? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ListAccessGroupMembersResponse {
         return listAccessGroupMembersWithRawResponse(
-            clientConfig,
-            idOrName,
-            limit,
-            next,
-            search,
-            teamId,
-            slug,
-            options
-        ).data
+                clientConfig,
+                idOrName,
+                limit,
+                next,
+                search,
+                teamId,
+                slug,
+                options,
+            )
+            .data
     }
 
-    /** [listAccessGroupMembers], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [listAccessGroupMembers], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun listAccessGroupMembersWithRawResponse(
         clientConfig: ClientConfig,
         idOrName: String,
@@ -426,7 +404,7 @@ object AccessGroups {
         search: String? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ListAccessGroupMembersResponse> {
         if (limit != null) {
             Validation.validateRange("limit", limit, Validation.RangeOpts(min = 1.0, max = 100.0))
@@ -438,22 +416,24 @@ object AccessGroups {
                 "/v1/access-groups/${SdkClient.encodePathSegment(idOrName, name = "idOrName")}" +
                     "/members",
                 config = clientConfig,
-                query = mapOf(
-                    "limit" to SdkClient.queryValue(limit),
-                    "next" to SdkClient.queryValue(next),
-                    "search" to SdkClient.queryValue(search),
-                    "teamId" to SdkClient.queryValue(teamId),
-                    "slug" to SdkClient.queryValue(slug)
-                ),
+                query =
+                    mapOf(
+                        "limit" to SdkClient.queryValue(limit),
+                        "next" to SdkClient.queryValue(next),
+                        "search" to SdkClient.queryValue(search),
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
                 operationId = "listAccessGroupMembers",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Lists access groups, with optional filters for project and group name. Use `membersLimit` and `projectsLimit` to
-     * control how many associated members and projects are included, and `next` to continue through paginated results.
+     * Lists access groups, with optional filters for project and group name. Use `membersLimit` and
+     * `projectsLimit` to control how many associated members and projects are included, and `next`
+     * to continue through paginated results.
      *
      * List access groups
      *
@@ -476,23 +456,27 @@ object AccessGroups {
         next: String? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ListAccessGroupsResponse {
         return listAccessGroupsWithRawResponse(
-            clientConfig,
-            projectId,
-            search,
-            membersLimit,
-            projectsLimit,
-            limit,
-            next,
-            teamId,
-            slug,
-            options
-        ).data
+                clientConfig,
+                projectId,
+                search,
+                membersLimit,
+                projectsLimit,
+                limit,
+                next,
+                teamId,
+                slug,
+                options,
+            )
+            .data
     }
 
-    /** [listAccessGroups], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [listAccessGroups], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun listAccessGroupsWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String? = null,
@@ -503,14 +487,22 @@ object AccessGroups {
         next: String? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ListAccessGroupsResponse> {
         if (membersLimit != null) {
-            Validation.validateRange("membersLimit", membersLimit, Validation.RangeOpts(min = 1.0, max = 100.0))
+            Validation.validateRange(
+                "membersLimit",
+                membersLimit,
+                Validation.RangeOpts(min = 1.0, max = 100.0),
+            )
         }
 
         if (projectsLimit != null) {
-            Validation.validateRange("projectsLimit", projectsLimit, Validation.RangeOpts(min = 1.0, max = 100.0))
+            Validation.validateRange(
+                "projectsLimit",
+                projectsLimit,
+                Validation.RangeOpts(min = 1.0, max = 100.0),
+            )
         }
 
         if (limit != null) {
@@ -522,25 +514,26 @@ object AccessGroups {
                 "GET",
                 "/v1/access-groups",
                 config = clientConfig,
-                query = mapOf(
-                    "projectId" to SdkClient.queryValue(projectId),
-                    "search" to SdkClient.queryValue(search),
-                    "membersLimit" to SdkClient.queryValue(membersLimit),
-                    "projectsLimit" to SdkClient.queryValue(projectsLimit),
-                    "limit" to SdkClient.queryValue(limit),
-                    "next" to SdkClient.queryValue(next),
-                    "teamId" to SdkClient.queryValue(teamId),
-                    "slug" to SdkClient.queryValue(slug)
-                ),
+                query =
+                    mapOf(
+                        "projectId" to SdkClient.queryValue(projectId),
+                        "search" to SdkClient.queryValue(search),
+                        "membersLimit" to SdkClient.queryValue(membersLimit),
+                        "projectsLimit" to SdkClient.queryValue(projectsLimit),
+                        "limit" to SdkClient.queryValue(limit),
+                        "next" to SdkClient.queryValue(next),
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
                 operationId = "listAccessGroups",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Creates an access group for a team, optionally assigning projects and adding members. Provide a `name` that
-     * matches the allowed character pattern and is no longer than 50 characters.
+     * Creates an access group for a team, optionally assigning projects and adding members. Provide
+     * a `name` that matches the allowed character pattern and is no longer than 50 characters.
      *
      * Allows to create an access group
      *
@@ -556,12 +549,24 @@ object AccessGroups {
         slug: String? = null,
         projects: List<CreateAccessGroupProjectsItem>? = null,
         membersToAdd: List<String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CreateAccessGroupResponse {
-        return createAccessGroupWithRawResponse(clientConfig, name, teamId, slug, projects, membersToAdd, options).data
+        return createAccessGroupWithRawResponse(
+                clientConfig,
+                name,
+                teamId,
+                slug,
+                projects,
+                membersToAdd,
+                options,
+            )
+            .data
     }
 
-    /** [createAccessGroup], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [createAccessGroup], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun createAccessGroupWithRawResponse(
         clientConfig: ClientConfig,
         name: String,
@@ -569,7 +574,7 @@ object AccessGroups {
         slug: String? = null,
         projects: List<CreateAccessGroupProjectsItem>? = null,
         membersToAdd: List<String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<CreateAccessGroupResponse> {
         Validation.validateLength("name", name, Validation.LengthOpts(max = 50))
         Validation.validatePattern("name", name, "^[A-z0-9_ -]+$")
@@ -579,21 +584,26 @@ object AccessGroups {
                 "POST",
                 "/v1/access-groups",
                 config = clientConfig,
-                query = mapOf("teamId" to SdkClient.queryValue(teamId), "slug" to SdkClient.queryValue(slug)),
-                body = SdkClient.bodyMap(
-                    "name" to name,
-                    "projects" to SdkClient.omitIfNull(projects),
-                    "membersToAdd" to SdkClient.omitIfNull(membersToAdd)
-                ),
+                query =
+                    mapOf(
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
+                body =
+                    SdkClient.bodyMap(
+                        "name" to name,
+                        "projects" to SdkClient.omitIfNull(projects),
+                        "membersToAdd" to SdkClient.omitIfNull(membersToAdd),
+                    ),
                 operationId = "createAccessGroup",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Lists the projects associated with an access group. Use `limit` to control the number of project assignments
-     * returned and `next` to continue through the cursor-based results.
+     * Lists the projects associated with an access group. Use `limit` to control the number of
+     * project assignments returned and `next` to continue through the cursor-based results.
      *
      * List projects of an access group
      *
@@ -610,13 +620,23 @@ object AccessGroups {
         next: String? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ListAccessGroupProjectsResponse {
-        return listAccessGroupProjectsWithRawResponse(clientConfig, idOrName, limit, next, teamId, slug, options).data
+        return listAccessGroupProjectsWithRawResponse(
+                clientConfig,
+                idOrName,
+                limit,
+                next,
+                teamId,
+                slug,
+                options,
+            )
+            .data
     }
 
     /**
-     * [listAccessGroupProjects], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [listAccessGroupProjects], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun listAccessGroupProjectsWithRawResponse(
         clientConfig: ClientConfig,
@@ -625,7 +645,7 @@ object AccessGroups {
         next: String? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ListAccessGroupProjectsResponse> {
         if (limit != null) {
             Validation.validateRange("limit", limit, Validation.RangeOpts(min = 1.0, max = 100.0))
@@ -637,21 +657,22 @@ object AccessGroups {
                 "/v1/access-groups/${SdkClient.encodePathSegment(idOrName, name = "idOrName")}" +
                     "/projects",
                 config = clientConfig,
-                query = mapOf(
-                    "limit" to SdkClient.queryValue(limit),
-                    "next" to SdkClient.queryValue(next),
-                    "teamId" to SdkClient.queryValue(teamId),
-                    "slug" to SdkClient.queryValue(slug)
-                ),
+                query =
+                    mapOf(
+                        "limit" to SdkClient.queryValue(limit),
+                        "next" to SdkClient.queryValue(next),
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
                 operationId = "listAccessGroupProjects",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Adds a project and its role to an access group. Provide both `projectId` and `role`; the role must be one of the
-     * supported project roles.
+     * Adds a project and its role to an access group. Provide both `projectId` and `role`; the role
+     * must be one of the supported project roles.
      *
      * Allows creation of an access group project
      *
@@ -667,21 +688,23 @@ object AccessGroups {
         role: CreateAccessGroupProjectRoleEnum,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CreateAccessGroupProjectResponse {
         return createAccessGroupProjectWithRawResponse(
-            clientConfig,
-            accessGroupIdOrName,
-            projectId,
-            role,
-            teamId,
-            slug,
-            options
-        ).data
+                clientConfig,
+                accessGroupIdOrName,
+                projectId,
+                role,
+                teamId,
+                slug,
+                options,
+            )
+            .data
     }
 
     /**
-     * [createAccessGroupProject], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [createAccessGroupProject], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun createAccessGroupProjectWithRawResponse(
         clientConfig: ClientConfig,
@@ -690,7 +713,7 @@ object AccessGroups {
         role: CreateAccessGroupProjectRoleEnum,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<CreateAccessGroupProjectResponse> {
         Validation.validateLength("projectId", projectId, Validation.LengthOpts(max = 256))
 
@@ -701,17 +724,21 @@ object AccessGroups {
                     "/${SdkClient.encodePathSegment(accessGroupIdOrName, name = "accessGroupIdOrName")}" +
                     "/projects",
                 config = clientConfig,
-                query = mapOf("teamId" to SdkClient.queryValue(teamId), "slug" to SdkClient.queryValue(slug)),
+                query =
+                    mapOf(
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
                 body = SdkClient.bodyMap("projectId" to projectId, "role" to role),
                 operationId = "createAccessGroupProject",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Retrieves a project's assignment in an access group. Use both `accessGroupIdOrName` and `projectId` to identify
-     * the association you want to read.
+     * Retrieves a project's assignment in an access group. Use both `accessGroupIdOrName` and
+     * `projectId` to identify the association you want to read.
      *
      * Allows reading an access group project
      *
@@ -724,26 +751,30 @@ object AccessGroups {
         projectId: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ReadAccessGroupProjectResponse {
         return readAccessGroupProjectWithRawResponse(
-            clientConfig,
-            accessGroupIdOrName,
-            projectId,
-            teamId,
-            slug,
-            options
-        ).data
+                clientConfig,
+                accessGroupIdOrName,
+                projectId,
+                teamId,
+                slug,
+                options,
+            )
+            .data
     }
 
-    /** [readAccessGroupProject], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [readAccessGroupProject], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun readAccessGroupProjectWithRawResponse(
         clientConfig: ClientConfig,
         accessGroupIdOrName: String,
         projectId: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ReadAccessGroupProjectResponse> {
         return SdkClient.request<ReadAccessGroupProjectResponse>(
             SdkClient.RequestSpec(
@@ -752,16 +783,20 @@ object AccessGroups {
                     "/${SdkClient.encodePathSegment(accessGroupIdOrName, name = "accessGroupIdOrName")}" +
                     "/projects/${SdkClient.encodePathSegment(projectId, name = "projectId")}",
                 config = clientConfig,
-                query = mapOf("teamId" to SdkClient.queryValue(teamId), "slug" to SdkClient.queryValue(slug)),
+                query =
+                    mapOf(
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
                 operationId = "readAccessGroupProject",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Updates the role assigned to a project in an access group. Supply `role` with a supported project role, or null
-     * to remove the project-level role.
+     * Updates the role assigned to a project in an access group. Supply `role` with a supported
+     * project role, or null to remove the project-level role.
      *
      * Allows update of an access group project
      *
@@ -776,21 +811,23 @@ object AccessGroups {
         role: UpdateAccessGroupProjectRoleEnum,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): UpdateAccessGroupProjectResponse {
         return updateAccessGroupProjectWithRawResponse(
-            clientConfig,
-            accessGroupIdOrName,
-            projectId,
-            role,
-            teamId,
-            slug,
-            options
-        ).data
+                clientConfig,
+                accessGroupIdOrName,
+                projectId,
+                role,
+                teamId,
+                slug,
+                options,
+            )
+            .data
     }
 
     /**
-     * [updateAccessGroupProject], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [updateAccessGroupProject], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun updateAccessGroupProjectWithRawResponse(
         clientConfig: ClientConfig,
@@ -799,7 +836,7 @@ object AccessGroups {
         role: UpdateAccessGroupProjectRoleEnum,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<UpdateAccessGroupProjectResponse> {
         return SdkClient.request<UpdateAccessGroupProjectResponse>(
             SdkClient.RequestSpec(
@@ -808,17 +845,21 @@ object AccessGroups {
                     "/${SdkClient.encodePathSegment(accessGroupIdOrName, name = "accessGroupIdOrName")}" +
                     "/projects/${SdkClient.encodePathSegment(projectId, name = "projectId")}",
                 config = clientConfig,
-                query = mapOf("teamId" to SdkClient.queryValue(teamId), "slug" to SdkClient.queryValue(slug)),
+                query =
+                    mapOf(
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
                 body = SdkClient.bodyMap("role" to role),
                 operationId = "updateAccessGroupProject",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Deletes a project association from an access group. Use `accessGroupIdOrName` and `projectId` to identify the
-     * association, and optionally specify the team context with `teamId` or `slug`.
+     * Deletes a project association from an access group. Use `accessGroupIdOrName` and `projectId`
+     * to identify the association, and optionally specify the team context with `teamId` or `slug`.
      *
      * Allows deletion of an access group project
      *
@@ -831,20 +872,22 @@ object AccessGroups {
         projectId: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return deleteAccessGroupProjectWithRawResponse(
-            clientConfig,
-            accessGroupIdOrName,
-            projectId,
-            teamId,
-            slug,
-            options
-        ).data
+                clientConfig,
+                accessGroupIdOrName,
+                projectId,
+                teamId,
+                slug,
+                options,
+            )
+            .data
     }
 
     /**
-     * [deleteAccessGroupProject], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [deleteAccessGroupProject], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun deleteAccessGroupProjectWithRawResponse(
         clientConfig: ClientConfig,
@@ -852,7 +895,7 @@ object AccessGroups {
         projectId: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -861,12 +904,15 @@ object AccessGroups {
                     "/${SdkClient.encodePathSegment(accessGroupIdOrName, name = "accessGroupIdOrName")}" +
                     "/projects/${SdkClient.encodePathSegment(projectId, name = "projectId")}",
                 config = clientConfig,
-                query = mapOf("teamId" to SdkClient.queryValue(teamId), "slug" to SdkClient.queryValue(slug)),
+                query =
+                    mapOf(
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
                 operationId = "deleteAccessGroupProject",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
-                options = options
+                options = options,
             )
         )
     }
-
 }

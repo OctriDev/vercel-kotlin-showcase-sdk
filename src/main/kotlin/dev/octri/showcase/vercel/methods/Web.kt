@@ -11,31 +11,30 @@ import dev.octri.showcase.vercel.SdkResponse
 
 object Web {
 
-    data class CreateWebInsightsToggleResponse(
-        val value: Boolean
-    ) : SdkResource()
+    data class CreateWebInsightsToggleResponse(val value: Boolean) : SdkResource()
 
     /**
-     * Updates the Web Insights setting for a project. Supply `projectId` and the `value` to set the toggle to true or
-     * false. The response returns the resulting toggle value.
+     * Updates the Web Insights setting for a project. Supply `projectId` and the `value` to set the
+     * toggle to true or false. The response returns the resulting toggle value.
      */
     suspend fun createWebInsightsToggle(
         clientConfig: ClientConfig,
         projectId: String,
         value: Boolean,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CreateWebInsightsToggleResponse {
         return createWebInsightsToggleWithRawResponse(clientConfig, projectId, value, options).data
     }
 
     /**
-     * [createWebInsightsToggle], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [createWebInsightsToggle], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun createWebInsightsToggleWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String,
         value: Boolean,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<CreateWebInsightsToggleResponse> {
         return SdkClient.request<CreateWebInsightsToggleResponse>(
             SdkClient.RequestSpec(
@@ -45,9 +44,8 @@ object Web {
                 query = mapOf("projectId" to SdkClient.queryValue(projectId)),
                 body = SdkClient.bodyMap("value" to value),
                 operationId = "createWebInsightsToggle",
-                options = options
+                options = options,
             )
         )
     }
-
 }

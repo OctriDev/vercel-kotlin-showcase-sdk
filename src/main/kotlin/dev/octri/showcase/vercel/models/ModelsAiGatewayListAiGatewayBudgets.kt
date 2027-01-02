@@ -7,25 +7,26 @@ import com.fasterxml.jackson.annotation.JsonProperty
 import dev.octri.showcase.vercel.SdkResource
 
 /**
- * Paged requests only: `source: 'default'` rows per scope type across the whole `scopeType`-filtered list, independent
- * of the page and of `includeDefaultCovered`.
+ * Paged requests only: `source: 'default'` rows per scope type across the whole
+ * `scopeType`-filtered list, independent of the page and of `includeDefaultCovered`.
  */
 data class AiGatewayBudgetListDefaultCoveredCounts(
     @JsonProperty("api-key") val apiKey: Double,
     val project: Double,
     val team: Double,
-    val user: Double
+    val user: Double,
 ) : SdkResource()
 
 data class AiGatewayBudgetList(
     val budgets: List<AiGatewayBudget>,
     /**
-     * Paged requests only: `source: 'default'` rows per scope type across the whole `scopeType`-filtered list,
-     * independent of the page and of `includeDefaultCovered`.
+     * Paged requests only: `source: 'default'` rows per scope type across the whole
+     * `scopeType`-filtered list, independent of the page and of `includeDefaultCovered`.
      */
     val defaultCoveredCounts: AiGatewayBudgetListDefaultCoveredCounts? = null,
     /**
-     * Paged requests only (`limit` or `cursor` set): pass as `cursor` to read the next page; null on the last page.
+     * Paged requests only (`limit` or `cursor` set): pass as `cursor` to read the next page; null
+     * on the last page.
      */
-    val nextCursor: String? = null
+    val nextCursor: String? = null,
 ) : SdkResource()

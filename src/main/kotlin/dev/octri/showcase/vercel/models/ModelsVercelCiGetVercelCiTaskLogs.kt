@@ -13,7 +13,7 @@ import dev.octri.showcase.vercel.SdkResource
 
 data class GetVercelCiTaskLogsInternalServerErrorError(
     val code: String,
-    val message: String
+    val message: String,
 ) : SdkResource()
 
 data class GetVercelCiTaskLogsInternalServerError(
@@ -22,7 +22,7 @@ data class GetVercelCiTaskLogsInternalServerError(
 
 data class GetVercelCiTaskLogsPermissionDeniedErrorError(
     val code: String,
-    val message: String
+    val message: String,
 ) : SdkResource()
 
 data class GetVercelCiTaskLogsPermissionDeniedError(
@@ -33,19 +33,21 @@ data class GetVercelCiTaskLogsRateLimitErrorError(
     val code: String,
     val name: String,
     val message: String,
-    val limit: Double
+    val limit: Double,
 ) : SdkResource()
 
-data class GetVercelCiTaskLogsRateLimitError(
-    val error: GetVercelCiTaskLogsRateLimitErrorError
-) : SdkResource(), dev.octri.showcase.vercel.ErrorBody
+data class GetVercelCiTaskLogsRateLimitError(val error: GetVercelCiTaskLogsRateLimitErrorError) :
+    SdkResource(), dev.octri.showcase.vercel.ErrorBody
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class GetVercelCiTaskLogsResponseTasksItemConclusionSucceeded(
     val result: GetVercelCiTaskLogsResponseTasksItemConclusionSucceededResultEnum
 ) : SdkResource(), GetVercelCiTaskLogsResponseTasksItemConclusion
 
-enum class GetVercelCiTaskLogsResponseTasksItemConclusionSucceededResultEnum(@JsonValue val value: String) {
+enum class GetVercelCiTaskLogsResponseTasksItemConclusionSucceededResultEnum(
+    @JsonValue val value: String
+) {
     SUCCEEDED("succeeded");
 
     override fun toString() = value
@@ -53,17 +55,21 @@ enum class GetVercelCiTaskLogsResponseTasksItemConclusionSucceededResultEnum(@Js
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class GetVercelCiTaskLogsResponseTasksItemConclusionCached(
     val result: GetVercelCiTaskLogsResponseTasksItemConclusionCachedResultEnum
 ) : SdkResource(), GetVercelCiTaskLogsResponseTasksItemConclusion
 
-enum class GetVercelCiTaskLogsResponseTasksItemConclusionCachedResultEnum(@JsonValue val value: String) {
+enum class GetVercelCiTaskLogsResponseTasksItemConclusionCachedResultEnum(
+    @JsonValue val value: String
+) {
     CACHED("cached");
 
     override fun toString() = value
@@ -71,18 +77,22 @@ enum class GetVercelCiTaskLogsResponseTasksItemConclusionCachedResultEnum(@JsonV
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class GetVercelCiTaskLogsResponseTasksItemConclusionFailed(
     val result: GetVercelCiTaskLogsResponseTasksItemConclusionFailedResultEnum,
-    val reason: String
+    val reason: String,
 ) : SdkResource(), GetVercelCiTaskLogsResponseTasksItemConclusion
 
-enum class GetVercelCiTaskLogsResponseTasksItemConclusionFailedResultEnum(@JsonValue val value: String) {
+enum class GetVercelCiTaskLogsResponseTasksItemConclusionFailedResultEnum(
+    @JsonValue val value: String
+) {
     FAILED("failed");
 
     override fun toString() = value
@@ -90,18 +100,22 @@ enum class GetVercelCiTaskLogsResponseTasksItemConclusionFailedResultEnum(@JsonV
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class GetVercelCiTaskLogsResponseTasksItemConclusionSkipped(
     val result: GetVercelCiTaskLogsResponseTasksItemConclusionSkippedResultEnum,
-    val reason: String
+    val reason: String,
 ) : SdkResource(), GetVercelCiTaskLogsResponseTasksItemConclusion
 
-enum class GetVercelCiTaskLogsResponseTasksItemConclusionSkippedResultEnum(@JsonValue val value: String) {
+enum class GetVercelCiTaskLogsResponseTasksItemConclusionSkippedResultEnum(
+    @JsonValue val value: String
+) {
     SKIPPED("skipped");
 
     override fun toString() = value
@@ -109,23 +123,36 @@ enum class GetVercelCiTaskLogsResponseTasksItemConclusionSkippedResultEnum(@Json
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 @JsonTypeInfo(use = JsonTypeInfo.Id.NAME, property = "result", visible = true)
 @JsonSubTypes(
-    JsonSubTypes.Type(value = GetVercelCiTaskLogsResponseTasksItemConclusionSucceeded::class, name = "succeeded"),
-    JsonSubTypes.Type(value = GetVercelCiTaskLogsResponseTasksItemConclusionCached::class, name = "cached"),
-    JsonSubTypes.Type(value = GetVercelCiTaskLogsResponseTasksItemConclusionFailed::class, name = "failed"),
-    JsonSubTypes.Type(value = GetVercelCiTaskLogsResponseTasksItemConclusionSkipped::class, name = "skipped")
+    JsonSubTypes.Type(
+        value = GetVercelCiTaskLogsResponseTasksItemConclusionSucceeded::class,
+        name = "succeeded",
+    ),
+    JsonSubTypes.Type(
+        value = GetVercelCiTaskLogsResponseTasksItemConclusionCached::class,
+        name = "cached",
+    ),
+    JsonSubTypes.Type(
+        value = GetVercelCiTaskLogsResponseTasksItemConclusionFailed::class,
+        name = "failed",
+    ),
+    JsonSubTypes.Type(
+        value = GetVercelCiTaskLogsResponseTasksItemConclusionSkipped::class,
+        name = "skipped",
+    ),
 )
 sealed interface GetVercelCiTaskLogsResponseTasksItemConclusion
 
 data class GetVercelCiTaskLogsUnauthorizedErrorError(
     val code: String,
-    val message: String
+    val message: String,
 ) : SdkResource()
 
 data class GetVercelCiTaskLogsUnauthorizedError(

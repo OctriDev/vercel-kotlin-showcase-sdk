@@ -13,57 +13,59 @@ import dev.octri.showcase.vercel.models.ListLogDrainsResponse
 
 class LogDrainsNamespace(private val clientConfig: ClientConfig) {
     /**
-     * Retrieves a configurable log drain owned by the authenticated team. Call this deprecated operation with a team
-     * AccessToken; integration OAuth2 clients are not allowed.
+     * Retrieves a configurable log drain owned by the authenticated team. Call this deprecated
+     * operation with a team AccessToken; integration OAuth2 clients are not allowed.
      *
-     * Retrieves a Configurable Log Drain. This endpoint must be called with a team AccessToken (integration OAuth2
-     * clients are not allowed). Only log drains owned by the authenticated team can be accessed.
+     * Retrieves a Configurable Log Drain. This endpoint must be called with a team AccessToken
+     * (integration OAuth2 clients are not allowed). Only log drains owned by the authenticated team
+     * can be accessed.
      */
     suspend fun getConfigurable(
         id: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.vercel.methods.LogDrains.GetConfigurableLogDrainResponse {
         return dev.octri.showcase.vercel.methods.LogDrains.getConfigurableLogDrain(
             clientConfig,
             id,
             teamId,
             slug,
-            options
+            options,
         )
     }
 
     /**
-     * Deletes a configurable log drain owned by the authenticated team. Call this deprecated operation with a team
-     * AccessToken; integration OAuth2 clients are not allowed.
+     * Deletes a configurable log drain owned by the authenticated team. Call this deprecated
+     * operation with a team AccessToken; integration OAuth2 clients are not allowed.
      *
-     * Deletes a Configurable Log Drain. This endpoint must be called with a team AccessToken (integration OAuth2
-     * clients are not allowed). Only log drains owned by the authenticated team can be deleted.
+     * Deletes a Configurable Log Drain. This endpoint must be called with a team AccessToken
+     * (integration OAuth2 clients are not allowed). Only log drains owned by the authenticated team
+     * can be deleted.
      */
     suspend fun deleteConfigurable(
         id: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return dev.octri.showcase.vercel.methods.LogDrains.deleteConfigurableLogDrain(
             clientConfig,
             id,
             teamId,
             slug,
-            options
+            options,
         )
     }
 
     /**
-     * Lists log drains owned by the authenticated account. Use `projectId` or `projectIdOrName` to scope the list to a
-     * project, and `includeMetadata` to control whether project metadata is included; this deprecated operation
-     * requires an account AccessToken.
+     * Lists log drains owned by the authenticated account. Use `projectId` or `projectIdOrName` to
+     * scope the list to a project, and `includeMetadata` to control whether project metadata is
+     * included; this deprecated operation requires an account AccessToken.
      *
-     * Retrieves a list of all the Log Drains owned by the account. This endpoint must be called with an account
-     * AccessToken (integration OAuth2 clients are not allowed). Only log drains owned by the authenticated account can
-     * be accessed.
+     * Retrieves a list of all the Log Drains owned by the account. This endpoint must be called
+     * with an account AccessToken (integration OAuth2 clients are not allowed). Only log drains
+     * owned by the authenticated account can be accessed.
      */
     suspend fun list(
         projectId: String? = null,
@@ -71,7 +73,7 @@ class LogDrainsNamespace(private val clientConfig: ClientConfig) {
         includeMetadata: Boolean? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ListLogDrainsResponse {
         return dev.octri.showcase.vercel.methods.LogDrains.listLogDrains(
             clientConfig,
@@ -80,17 +82,18 @@ class LogDrainsNamespace(private val clientConfig: ClientConfig) {
             includeMetadata,
             teamId,
             slug,
-            options
+            options,
         )
     }
 
     /**
-     * Creates a configurable log drain for the authenticated team. Supply `deliveryFormat`, `url`, and `sources`; use
-     * the remaining fields to select projects, environments, headers, and sampling behavior. Call this deprecated
-     * operation with a team AccessToken, not an integration OAuth2 client.
+     * Creates a configurable log drain for the authenticated team. Supply `deliveryFormat`, `url`,
+     * and `sources`; use the remaining fields to select projects, environments, headers, and
+     * sampling behavior. Call this deprecated operation with a team AccessToken, not an integration
+     * OAuth2 client.
      *
-     * Creates a configurable log drain. This endpoint must be called with a team AccessToken (integration OAuth2
-     * clients are not allowed)
+     * Creates a configurable log drain. This endpoint must be called with a team AccessToken
+     * (integration OAuth2 clients are not allowed)
      */
     suspend fun createConfigurable(
         deliveryFormat: CreateConfigurableLogDrainDeliveryFormatEnum,
@@ -104,7 +107,7 @@ class LogDrainsNamespace(private val clientConfig: ClientConfig) {
         secret: String? = null,
         samplingRate: Double? = null,
         name: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Map<String, Any> {
         return dev.octri.showcase.vercel.methods.LogDrains.createConfigurableLogDrain(
             clientConfig,
@@ -119,33 +122,41 @@ class LogDrainsNamespace(private val clientConfig: ClientConfig) {
             secret,
             samplingRate,
             name,
-            options
+            options,
         )
     }
 
     /**
-     * Lists integration log drains defined for the authenticated user or team. When you use an OAuth2 token, the
-     * results are limited to log drains created by the authenticated integration. Use `teamId` or `slug` to scope the
-     * request to a team.
+     * Lists integration log drains defined for the authenticated user or team. When you use an
+     * OAuth2 token, the results are limited to log drains created by the authenticated integration.
+     * Use `teamId` or `slug` to scope the request to a team.
      *
-     * Retrieves a list of all Integration log drains that are defined for the authenticated user or team. When using an
-     * OAuth2 token, the list is limited to log drains created by the authenticated integration.
+     * Retrieves a list of all Integration log drains that are defined for the authenticated user or
+     * team. When using an OAuth2 token, the list is limited to log drains created by the
+     * authenticated integration.
      */
     suspend fun getIntegration(
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<dev.octri.showcase.vercel.methods.LogDrains.GetIntegrationLogDrainsResponseItem> {
-        return dev.octri.showcase.vercel.methods.LogDrains.getIntegrationLogDrains(clientConfig, teamId, slug, options)
+        return dev.octri.showcase.vercel.methods.LogDrains.getIntegrationLogDrains(
+            clientConfig,
+            teamId,
+            slug,
+            options,
+        )
     }
 
     /**
-     * Creates an integration log drain for delivering logs to a destination URL. Use an OAuth2 client token because log
-     * drains created through this operation are tied to integrations. Provide `name` and `url`; you can also configure
-     * projects, sources, environments, headers, and delivery format.
+     * Creates an integration log drain for delivering logs to a destination URL. Use an OAuth2
+     * client token because log drains created through this operation are tied to integrations.
+     * Provide `name` and `url`; you can also configure projects, sources, environments, headers,
+     * and delivery format.
      *
-     * Creates an Integration log drain. This endpoint must be called with an OAuth2 client (integration), since log
-     * drains are tied to integrations. If it is called with a different token type it will produce a 400 error.
+     * Creates an Integration log drain. This endpoint must be called with an OAuth2 client
+     * (integration), since log drains are tied to integrations. If it is called with a different
+     * token type it will produce a 400 error.
      */
     suspend fun create(
         name: String,
@@ -158,7 +169,7 @@ class LogDrainsNamespace(private val clientConfig: ClientConfig) {
         sources: List<CreateLogDrainSourcesItemEnum>? = null,
         headers: Map<String, String>? = null,
         environments: List<CreateLogDrainEnvironmentsItemEnum>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.vercel.methods.LogDrains.CreateLogDrainResponse {
         return dev.octri.showcase.vercel.methods.LogDrains.createLogDrain(
             clientConfig,
@@ -172,89 +183,102 @@ class LogDrainsNamespace(private val clientConfig: ClientConfig) {
             sources,
             headers,
             environments,
-            options
+            options,
         )
     }
 
     /**
-     * Deletes an integration log drain by its identifier. When using an OAuth2 token, you can delete only a log drain
-     * owned by the authenticated integration. Use `teamId` or `slug` to make the request on behalf of a team.
+     * Deletes an integration log drain by its identifier. When using an OAuth2 token, you can
+     * delete only a log drain owned by the authenticated integration. Use `teamId` or `slug` to
+     * make the request on behalf of a team.
      *
-     * Deletes the Integration log drain with the provided `id`. When using an OAuth2 Token, the log drain can be
-     * deleted only if the integration owns it.
+     * Deletes the Integration log drain with the provided `id`. When using an OAuth2 Token, the log
+     * drain can be deleted only if the integration owns it.
      */
     suspend fun deleteIntegration(
         id: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return dev.octri.showcase.vercel.methods.LogDrains.deleteIntegrationLogDrain(
             clientConfig,
             id,
             teamId,
             slug,
-            options
+            options,
         )
     }
 
-    /** These operations, each returning its [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * These operations, each returning its [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun withRawResponse(): WithRawResponse = WithRawResponse(clientConfig)
 
-    /** The operations of [LogDrainsNamespace], returning the [SdkResponse] envelope around each result. */
+    /**
+     * The operations of [LogDrainsNamespace], returning the [SdkResponse] envelope around each
+     * result.
+     */
     class WithRawResponse internal constructor(private val clientConfig: ClientConfig) {
         /**
-         * Retrieves a configurable log drain owned by the authenticated team. Call this deprecated operation with a
-         * team AccessToken; integration OAuth2 clients are not allowed.
+         * Retrieves a configurable log drain owned by the authenticated team. Call this deprecated
+         * operation with a team AccessToken; integration OAuth2 clients are not allowed.
          *
-         * Retrieves a Configurable Log Drain. This endpoint must be called with a team AccessToken (integration OAuth2
-         * clients are not allowed). Only log drains owned by the authenticated team can be accessed.
+         * Retrieves a Configurable Log Drain. This endpoint must be called with a team AccessToken
+         * (integration OAuth2 clients are not allowed). Only log drains owned by the authenticated
+         * team can be accessed.
          */
         suspend fun getConfigurable(
             id: String,
             teamId: String? = null,
             slug: String? = null,
-            options: RequestOptions? = null
-        ): SdkResponse<dev.octri.showcase.vercel.methods.LogDrains.GetConfigurableLogDrainResponse> {
-            return dev.octri.showcase.vercel.methods.LogDrains.getConfigurableLogDrainWithRawResponse(
-                clientConfig,
-                id,
-                teamId,
-                slug,
-                options
-            )
+            options: RequestOptions? = null,
+        ): SdkResponse<
+            dev.octri.showcase.vercel.methods.LogDrains.GetConfigurableLogDrainResponse
+        > {
+            return dev.octri.showcase.vercel.methods.LogDrains
+                .getConfigurableLogDrainWithRawResponse(
+                    clientConfig,
+                    id,
+                    teamId,
+                    slug,
+                    options,
+                )
         }
 
         /**
-         * Deletes a configurable log drain owned by the authenticated team. Call this deprecated operation with a team
-         * AccessToken; integration OAuth2 clients are not allowed.
+         * Deletes a configurable log drain owned by the authenticated team. Call this deprecated
+         * operation with a team AccessToken; integration OAuth2 clients are not allowed.
          *
-         * Deletes a Configurable Log Drain. This endpoint must be called with a team AccessToken (integration OAuth2
-         * clients are not allowed). Only log drains owned by the authenticated team can be deleted.
+         * Deletes a Configurable Log Drain. This endpoint must be called with a team AccessToken
+         * (integration OAuth2 clients are not allowed). Only log drains owned by the authenticated
+         * team can be deleted.
          */
         suspend fun deleteConfigurable(
             id: String,
             teamId: String? = null,
             slug: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Unit> {
-            return dev.octri.showcase.vercel.methods.LogDrains.deleteConfigurableLogDrainWithRawResponse(
-                clientConfig,
-                id,
-                teamId,
-                slug,
-                options
-            )
+            return dev.octri.showcase.vercel.methods.LogDrains
+                .deleteConfigurableLogDrainWithRawResponse(
+                    clientConfig,
+                    id,
+                    teamId,
+                    slug,
+                    options,
+                )
         }
 
         /**
-         * Lists log drains owned by the authenticated account. Use `projectId` or `projectIdOrName` to scope the list
-         * to a project, and `includeMetadata` to control whether project metadata is included; this deprecated
-         * operation requires an account AccessToken.
+         * Lists log drains owned by the authenticated account. Use `projectId` or `projectIdOrName`
+         * to scope the list to a project, and `includeMetadata` to control whether project metadata
+         * is included; this deprecated operation requires an account AccessToken.
          *
-         * Retrieves a list of all the Log Drains owned by the account. This endpoint must be called with an account
-         * AccessToken (integration OAuth2 clients are not allowed). Only log drains owned by the authenticated account
-         * can be accessed.
+         * Retrieves a list of all the Log Drains owned by the account. This endpoint must be called
+         * with an account AccessToken (integration OAuth2 clients are not allowed). Only log drains
+         * owned by the authenticated account can be accessed.
          */
         suspend fun list(
             projectId: String? = null,
@@ -262,7 +286,7 @@ class LogDrainsNamespace(private val clientConfig: ClientConfig) {
             includeMetadata: Boolean? = null,
             teamId: String? = null,
             slug: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ListLogDrainsResponse> {
             return dev.octri.showcase.vercel.methods.LogDrains.listLogDrainsWithRawResponse(
                 clientConfig,
@@ -271,17 +295,18 @@ class LogDrainsNamespace(private val clientConfig: ClientConfig) {
                 includeMetadata,
                 teamId,
                 slug,
-                options
+                options,
             )
         }
 
         /**
-         * Creates a configurable log drain for the authenticated team. Supply `deliveryFormat`, `url`, and `sources`;
-         * use the remaining fields to select projects, environments, headers, and sampling behavior. Call this
-         * deprecated operation with a team AccessToken, not an integration OAuth2 client.
+         * Creates a configurable log drain for the authenticated team. Supply `deliveryFormat`,
+         * `url`, and `sources`; use the remaining fields to select projects, environments, headers,
+         * and sampling behavior. Call this deprecated operation with a team AccessToken, not an
+         * integration OAuth2 client.
          *
-         * Creates a configurable log drain. This endpoint must be called with a team AccessToken (integration OAuth2
-         * clients are not allowed)
+         * Creates a configurable log drain. This endpoint must be called with a team AccessToken
+         * (integration OAuth2 clients are not allowed)
          */
         suspend fun createConfigurable(
             deliveryFormat: CreateConfigurableLogDrainDeliveryFormatEnum,
@@ -295,53 +320,60 @@ class LogDrainsNamespace(private val clientConfig: ClientConfig) {
             secret: String? = null,
             samplingRate: Double? = null,
             name: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Map<String, Any>> {
-            return dev.octri.showcase.vercel.methods.LogDrains.createConfigurableLogDrainWithRawResponse(
-                clientConfig,
-                deliveryFormat,
-                url,
-                sources,
-                teamId,
-                slug,
-                headers,
-                projectIds,
-                environments,
-                secret,
-                samplingRate,
-                name,
-                options
-            )
+            return dev.octri.showcase.vercel.methods.LogDrains
+                .createConfigurableLogDrainWithRawResponse(
+                    clientConfig,
+                    deliveryFormat,
+                    url,
+                    sources,
+                    teamId,
+                    slug,
+                    headers,
+                    projectIds,
+                    environments,
+                    secret,
+                    samplingRate,
+                    name,
+                    options,
+                )
         }
 
         /**
-         * Lists integration log drains defined for the authenticated user or team. When you use an OAuth2 token, the
-         * results are limited to log drains created by the authenticated integration. Use `teamId` or `slug` to scope
-         * the request to a team.
+         * Lists integration log drains defined for the authenticated user or team. When you use an
+         * OAuth2 token, the results are limited to log drains created by the authenticated
+         * integration. Use `teamId` or `slug` to scope the request to a team.
          *
-         * Retrieves a list of all Integration log drains that are defined for the authenticated user or team. When
-         * using an OAuth2 token, the list is limited to log drains created by the authenticated integration.
+         * Retrieves a list of all Integration log drains that are defined for the authenticated
+         * user or team. When using an OAuth2 token, the list is limited to log drains created by
+         * the authenticated integration.
          */
         suspend fun getIntegration(
             teamId: String? = null,
             slug: String? = null,
-            options: RequestOptions? = null
-        ): SdkResponse<List<dev.octri.showcase.vercel.methods.LogDrains.GetIntegrationLogDrainsResponseItem>> {
-            return dev.octri.showcase.vercel.methods.LogDrains.getIntegrationLogDrainsWithRawResponse(
-                clientConfig,
-                teamId,
-                slug,
-                options
-            )
+            options: RequestOptions? = null,
+        ): SdkResponse<
+            List<dev.octri.showcase.vercel.methods.LogDrains.GetIntegrationLogDrainsResponseItem>
+        > {
+            return dev.octri.showcase.vercel.methods.LogDrains
+                .getIntegrationLogDrainsWithRawResponse(
+                    clientConfig,
+                    teamId,
+                    slug,
+                    options,
+                )
         }
 
         /**
-         * Creates an integration log drain for delivering logs to a destination URL. Use an OAuth2 client token because
-         * log drains created through this operation are tied to integrations. Provide `name` and `url`; you can also
-         * configure projects, sources, environments, headers, and delivery format.
+         * Creates an integration log drain for delivering logs to a destination URL. Use an OAuth2
+         * client token because log drains created through this operation are tied to integrations.
+         * Provide `name` and `url`; you can also configure projects, sources, environments,
+         * headers, and delivery format.
          *
-         * Creates an Integration log drain. This endpoint must be called with an OAuth2 client (integration), since log
-         * drains are tied to integrations. If it is called with a different token type it will produce a 400 error.
+         * Creates an Integration log drain. This endpoint must be called with an OAuth2 client
+         * (integration), since log drains are tied to integrations. If it is called with a
+         * different token type it will produce a 400 error.
          */
         suspend fun create(
             name: String,
@@ -354,7 +386,7 @@ class LogDrainsNamespace(private val clientConfig: ClientConfig) {
             sources: List<CreateLogDrainSourcesItemEnum>? = null,
             headers: Map<String, String>? = null,
             environments: List<CreateLogDrainEnvironmentsItemEnum>? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<dev.octri.showcase.vercel.methods.LogDrains.CreateLogDrainResponse> {
             return dev.octri.showcase.vercel.methods.LogDrains.createLogDrainWithRawResponse(
                 clientConfig,
@@ -368,31 +400,32 @@ class LogDrainsNamespace(private val clientConfig: ClientConfig) {
                 sources,
                 headers,
                 environments,
-                options
+                options,
             )
         }
 
         /**
-         * Deletes an integration log drain by its identifier. When using an OAuth2 token, you can delete only a log
-         * drain owned by the authenticated integration. Use `teamId` or `slug` to make the request on behalf of a team.
+         * Deletes an integration log drain by its identifier. When using an OAuth2 token, you can
+         * delete only a log drain owned by the authenticated integration. Use `teamId` or `slug` to
+         * make the request on behalf of a team.
          *
-         * Deletes the Integration log drain with the provided `id`. When using an OAuth2 Token, the log drain can be
-         * deleted only if the integration owns it.
+         * Deletes the Integration log drain with the provided `id`. When using an OAuth2 Token, the
+         * log drain can be deleted only if the integration owns it.
          */
         suspend fun deleteIntegration(
             id: String,
             teamId: String? = null,
             slug: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Unit> {
-            return dev.octri.showcase.vercel.methods.LogDrains.deleteIntegrationLogDrainWithRawResponse(
-                clientConfig,
-                id,
-                teamId,
-                slug,
-                options
-            )
+            return dev.octri.showcase.vercel.methods.LogDrains
+                .deleteIntegrationLogDrainWithRawResponse(
+                    clientConfig,
+                    id,
+                    teamId,
+                    slug,
+                    options,
+                )
         }
-
     }
 }

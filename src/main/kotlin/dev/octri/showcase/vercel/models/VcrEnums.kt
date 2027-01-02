@@ -6,12 +6,13 @@ package dev.octri.showcase.vercel.models
 import com.fasterxml.jackson.annotation.JsonCreator
 import com.fasterxml.jackson.annotation.JsonValue
 
-class ListRepositoryTagsResponseTagsItemKindEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class ListRepositoryTagsResponseTagsItemKindEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is ListRepositoryTagsResponseTagsItemKindEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -21,16 +22,18 @@ class ListRepositoryTagsResponseTagsItemKindEnum private constructor(
         @JvmField val MANIFEST = ListRepositoryTagsResponseTagsItemKindEnum("manifest")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ListRepositoryTagsResponseTagsItemKindEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = ListRepositoryTagsResponseTagsItemKindEnum(value)
     }
 }
 
-class ListRepositoryTagsResponseTagsItemStatusEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class ListRepositoryTagsResponseTagsItemStatusEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is ListRepositoryTagsResponseTagsItemStatusEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -41,6 +44,7 @@ class ListRepositoryTagsResponseTagsItemStatusEnum private constructor(
         @JvmField val UNOPTIMIZED = ListRepositoryTagsResponseTagsItemStatusEnum("unoptimized")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ListRepositoryTagsResponseTagsItemStatusEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = ListRepositoryTagsResponseTagsItemStatusEnum(value)
     }
 }

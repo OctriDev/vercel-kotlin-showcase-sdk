@@ -11,9 +11,9 @@ import dev.octri.showcase.vercel.Validation
 
 internal object ProjectsGetProjectTraceOperation {
     /**
-     * Retrieves the OpenTelemetry trace associated with a Vercel CLI request. Provide the project identifier and
-     * request identifier to locate the trace. The response includes the trace spans and identifier, and may include
-     * resource data and a root span identifier.
+     * Retrieves the OpenTelemetry trace associated with a Vercel CLI request. Provide the project
+     * identifier and request identifier to locate the trace. The response includes the trace spans
+     * and identifier, and may include resource data and a root span identifier.
      *
      * Returns the OTEL trace for a given Vercel CLI request.
      *
@@ -28,19 +28,30 @@ internal object ProjectsGetProjectTraceOperation {
         requestId: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Projects.GetProjectTraceResponse {
-        return getProjectTraceWithRawResponse(clientConfig, projectId, requestId, teamId, slug, options).data
+        return getProjectTraceWithRawResponse(
+                clientConfig,
+                projectId,
+                requestId,
+                teamId,
+                slug,
+                options,
+            )
+            .data
     }
 
-    /** [getProjectTrace], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [getProjectTrace], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun getProjectTraceWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String,
         requestId: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Projects.GetProjectTraceResponse> {
         Validation.validateLength("projectId", projectId, Validation.LengthOpts(max = 150))
 
@@ -51,14 +62,15 @@ internal object ProjectsGetProjectTraceOperation {
                 "GET",
                 "/v1/projects/traces",
                 config = clientConfig,
-                query = mapOf(
-                    "projectId" to SdkClient.queryValue(projectId),
-                    "requestId" to SdkClient.queryValue(requestId),
-                    "teamId" to SdkClient.queryValue(teamId),
-                    "slug" to SdkClient.queryValue(slug)
-                ),
+                query =
+                    mapOf(
+                        "projectId" to SdkClient.queryValue(projectId),
+                        "requestId" to SdkClient.queryValue(requestId),
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
                 operationId = "getProjectTrace",
-                options = options
+                options = options,
             )
         )
     }
@@ -66,12 +78,12 @@ internal object ProjectsGetProjectTraceOperation {
 
 internal object ProjectsCreateTraceSessionOperation {
     /**
-     * Creates a short-lived HS256 JWT scoped to a deployment hostname. Supply the project identifier and deployment
-     * hostname in the request body to define the token scope. The Vercel CLI presents the token to the proxy with
-     * requests it wants traced.
+     * Creates a short-lived HS256 JWT scoped to a deployment hostname. Supply the project
+     * identifier and deployment hostname in the request body to define the token scope. The Vercel
+     * CLI presents the token to the proxy with requests it wants traced.
      *
-     * Mints a short-lived HS256 JWT scoped to a deployment hostname. The Vercel CLI presents this JWT to the Vercel
-     * proxy on requests it wants traced.
+     * Mints a short-lived HS256 JWT scoped to a deployment hostname. The Vercel CLI presents this
+     * JWT to the Vercel proxy on requests it wants traced.
      *
      * @param projectId The project ID the deployment belongs to.
      * @param hostname The deployment hostname to scope the trace session to.
@@ -84,29 +96,44 @@ internal object ProjectsCreateTraceSessionOperation {
         hostname: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Projects.CreateTraceSessionResponse {
-        return createTraceSessionWithRawResponse(clientConfig, projectId, hostname, teamId, slug, options).data
+        return createTraceSessionWithRawResponse(
+                clientConfig,
+                projectId,
+                hostname,
+                teamId,
+                slug,
+                options,
+            )
+            .data
     }
 
-    /** [createTraceSession], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [createTraceSession], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun createTraceSessionWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String,
         hostname: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Projects.CreateTraceSessionResponse> {
         return SdkClient.request<Projects.CreateTraceSessionResponse>(
             SdkClient.RequestSpec(
                 "POST",
                 "/v1/projects/traces/session",
                 config = clientConfig,
-                query = mapOf("teamId" to SdkClient.queryValue(teamId), "slug" to SdkClient.queryValue(slug)),
+                query =
+                    mapOf(
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
                 body = SdkClient.bodyMap("projectId" to projectId, "hostname" to hostname),
                 operationId = "createTraceSession",
-                options = options
+                options = options,
             )
         )
     }

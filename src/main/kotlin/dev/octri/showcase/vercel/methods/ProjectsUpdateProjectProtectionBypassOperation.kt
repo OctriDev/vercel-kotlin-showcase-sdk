@@ -10,19 +10,19 @@ import dev.octri.showcase.vercel.SdkResponse
 
 internal object ProjectsUpdateProjectProtectionBypassOperation {
     /**
-     * Updates a project's deployment protection automation bypass settings. Use `generate` to create a bypass, `revoke`
-     * to revoke one and optionally regenerate it, or `update` to change an existing bypass. If none of these actions is
-     * provided, the API generates a new random secret.
+     * Updates a project's deployment protection automation bypass settings. Use `generate` to
+     * create a bypass, `revoke` to revoke one and optionally regenerate it, or `update` to change
+     * an existing bypass. If none of these actions is provided, the API generates a new random
+     * secret.
      *
      * Update the deployment protection automation bypass for a project
      *
      * @param idOrName The unique project identifier or the project name
      * @param teamId The Team identifier to perform the request on behalf of.
      * @param slug The Team slug to perform the request on behalf of.
-     * @param revoke Optional instructions for revoking and regenerating a automation
-     *   bypass
-     * @param generate Generate a new secret. If neither generate or revoke are
-     *   provided, a new random secret will be generated.
+     * @param revoke Optional instructions for revoking and regenerating a automation bypass
+     * @param generate Generate a new secret. If neither generate or revoke are provided, a new
+     *   random secret will be generated.
      * @param update Update an existing bypass
      */
     suspend fun updateProjectProtectionBypass(
@@ -33,23 +33,24 @@ internal object ProjectsUpdateProjectProtectionBypassOperation {
         revoke: Projects.UpdateProjectProtectionBypassRevoke? = null,
         generate: Projects.UpdateProjectProtectionBypassGenerate? = null,
         update: Projects.UpdateProjectProtectionBypassUpdate? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Projects.UpdateProjectProtectionBypassResponse {
         return updateProjectProtectionBypassWithRawResponse(
-            clientConfig,
-            idOrName,
-            teamId,
-            slug,
-            revoke,
-            generate,
-            update,
-            options
-        ).data
+                clientConfig,
+                idOrName,
+                teamId,
+                slug,
+                revoke,
+                generate,
+                update,
+                options,
+            )
+            .data
     }
 
     /**
-     * [updateProjectProtectionBypass], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [updateProjectProtectionBypass], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun updateProjectProtectionBypassWithRawResponse(
         clientConfig: ClientConfig,
@@ -59,7 +60,7 @@ internal object ProjectsUpdateProjectProtectionBypassOperation {
         revoke: Projects.UpdateProjectProtectionBypassRevoke? = null,
         generate: Projects.UpdateProjectProtectionBypassGenerate? = null,
         update: Projects.UpdateProjectProtectionBypassUpdate? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Projects.UpdateProjectProtectionBypassResponse> {
         return SdkClient.request<Projects.UpdateProjectProtectionBypassResponse>(
             SdkClient.RequestSpec(
@@ -67,14 +68,19 @@ internal object ProjectsUpdateProjectProtectionBypassOperation {
                 "/v1/projects/${SdkClient.encodePathSegment(idOrName, name = "idOrName")}" +
                     "/protection-bypass",
                 config = clientConfig,
-                query = mapOf("teamId" to SdkClient.queryValue(teamId), "slug" to SdkClient.queryValue(slug)),
-                body = SdkClient.bodyMap(
-                    "revoke" to SdkClient.omitIfNull(revoke),
-                    "generate" to SdkClient.omitIfNull(generate),
-                    "update" to SdkClient.omitIfNull(update)
-                ),
+                query =
+                    mapOf(
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
+                body =
+                    SdkClient.bodyMap(
+                        "revoke" to SdkClient.omitIfNull(revoke),
+                        "generate" to SdkClient.omitIfNull(generate),
+                        "update" to SdkClient.omitIfNull(update),
+                    ),
                 operationId = "updateProjectProtectionBypass",
-                options = options
+                options = options,
             )
         )
     }

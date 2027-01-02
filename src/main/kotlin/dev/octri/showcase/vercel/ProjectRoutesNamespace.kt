@@ -10,12 +10,13 @@ import dev.octri.showcase.vercel.models.UpdateRouteVersionsActionEnum
 
 class ProjectRoutesNamespace(private val clientConfig: ClientConfig) {
     /**
-     * Lists routing rules for a project, with options to search, filter by route type, or compare staged changes with
-     * production. Use `q` to search by name, ID, or pattern, and `filter` to select a route type. Set `diff` to compare
-     * changes; the response can include a diff count and version information.
+     * Lists routing rules for a project, with options to search, filter by route type, or compare
+     * staged changes with production. Use `q` to search by name, ID, or pattern, and `filter` to
+     * select a route type. Set `diff` to compare changes; the response can include a diff count and
+     * version information.
      *
-     * Get the routing rules for a project. Supports searching by name/ID/pattern, filtering by route type, and diffing
-     * staged changes against production.
+     * Get the routing rules for a project. Supports searching by name/ID/pattern, filtering by
+     * route type, and diffing staged changes against production.
      */
     suspend fun getRoutes(
         projectId: String,
@@ -25,7 +26,7 @@ class ProjectRoutesNamespace(private val clientConfig: ClientConfig) {
         diff: GetRoutesDiff? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): GetRoutesResponse {
         return dev.octri.showcase.vercel.methods.ProjectRoutes.getRoutes(
             clientConfig,
@@ -36,17 +37,17 @@ class ProjectRoutesNamespace(private val clientConfig: ClientConfig) {
             diff,
             teamId,
             slug,
-            options
+            options,
         )
     }
 
     /**
-     * Stages routing rules for a project and returns the new staged version. Set `overwrite` to replace all existing
-     * rules; otherwise, submitted rules are merged with existing rules by ID. Each item in `routes` must include an
-     * `id`, `name`, and route configuration with `src`.
+     * Stages routing rules for a project and returns the new staged version. Set `overwrite` to
+     * replace all existing rules; otherwise, submitted rules are merged with existing rules by ID.
+     * Each item in `routes` must include an `id`, `name`, and route configuration with `src`.
      *
-     * Stage routing rules for a project. Set `overwrite` to true to replace all existing rules, or omit it to merge
-     * with existing rules by ID. Returns the new staged version.
+     * Stage routing rules for a project. Set `overwrite` to true to replace all existing rules, or
+     * omit it to merge with existing rules by ID. Returns the new staged version.
      */
     suspend fun stageRoutes(
         projectId: String,
@@ -54,7 +55,7 @@ class ProjectRoutesNamespace(private val clientConfig: ClientConfig) {
         slug: String? = null,
         overwrite: Boolean? = null,
         routes: List<dev.octri.showcase.vercel.methods.ProjectRoutes.StageRoutesRoutesItem>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.vercel.methods.ProjectRoutes.StageRoutesResponse {
         return dev.octri.showcase.vercel.methods.ProjectRoutes.stageRoutes(
             clientConfig,
@@ -63,17 +64,18 @@ class ProjectRoutesNamespace(private val clientConfig: ClientConfig) {
             slug,
             overwrite,
             routes,
-            options
+            options,
         )
     }
 
     /**
-     * Adds a routing rule to a project and stages a new routing-rule version. Supply a `route` with its `name` and
-     * route configuration; the route configuration must include `src`. Use `position` to choose where to insert the
-     * rule, or omit it to add the rule at the end.
+     * Adds a routing rule to a project and stages a new routing-rule version. Supply a `route` with
+     * its `name` and route configuration; the route configuration must include `src`. Use
+     * `position` to choose where to insert the rule, or omit it to add the rule at the end.
      *
-     * Add a single routing rule to a project at a specified position. Defaults to the end of the list if no position is
-     * provided. The route is enabled by default. Stages a new version with the added route.
+     * Add a single routing rule to a project at a specified position. Defaults to the end of the
+     * list if no position is provided. The route is enabled by default. Stages a new version with
+     * the added route.
      */
     suspend fun addRoute(
         projectId: String,
@@ -81,7 +83,7 @@ class ProjectRoutesNamespace(private val clientConfig: ClientConfig) {
         teamId: String? = null,
         slug: String? = null,
         position: dev.octri.showcase.vercel.methods.ProjectRoutes.AddRoutePosition? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.vercel.methods.ProjectRoutes.AddRouteResponse {
         return dev.octri.showcase.vercel.methods.ProjectRoutes.addRoute(
             clientConfig,
@@ -90,23 +92,24 @@ class ProjectRoutesNamespace(private val clientConfig: ClientConfig) {
             teamId,
             slug,
             position,
-            options
+            options,
         )
     }
 
     /**
-     * Deletes one or more routing rules from a project by ID and stages a new version with those rules removed. Supply
-     * the IDs in `routeIds`; the array must contain at least one route ID. The response includes the number of deleted
-     * rules and the staged version.
+     * Deletes one or more routing rules from a project by ID and stages a new version with those
+     * rules removed. Supply the IDs in `routeIds`; the array must contain at least one route ID.
+     * The response includes the number of deleted rules and the staged version.
      *
-     * Delete one or more routing rules from a project by ID. Stages a new version with the routes removed.
+     * Delete one or more routing rules from a project by ID. Stages a new version with the routes
+     * removed.
      */
     suspend fun deleteRoutes(
         projectId: String,
         routeIds: List<String>,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.vercel.methods.ProjectRoutes.DeleteRoutesResponse {
         return dev.octri.showcase.vercel.methods.ProjectRoutes.deleteRoutes(
             clientConfig,
@@ -114,17 +117,17 @@ class ProjectRoutesNamespace(private val clientConfig: ClientConfig) {
             routeIds,
             teamId,
             slug,
-            options
+            options,
         )
     }
 
     /**
-     * Updates a routing rule in a project by replacing it or restoring its value from the current production version.
-     * Supply `route` with the complete replacement rule, or set `restore` to restore the production value. The update
-     * stages a new routing-rule version.
+     * Updates a routing rule in a project by replacing it or restoring its value from the current
+     * production version. Supply `route` with the complete replacement rule, or set `restore` to
+     * restore the production value. The update stages a new routing-rule version.
      *
-     * Replace a routing rule identified by its ID, or restore it from the current production version. Stages a new
-     * version with the modified route.
+     * Replace a routing rule identified by its ID, or restore it from the current production
+     * version. Stages a new version with the modified route.
      */
     suspend fun editRoute(
         projectId: String,
@@ -133,7 +136,7 @@ class ProjectRoutesNamespace(private val clientConfig: ClientConfig) {
         slug: String? = null,
         route: dev.octri.showcase.vercel.methods.ProjectRoutes.EditRouteRoute? = null,
         restore: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.vercel.methods.ProjectRoutes.EditRouteResponse {
         return dev.octri.showcase.vercel.methods.ProjectRoutes.editRoute(
             clientConfig,
@@ -143,25 +146,27 @@ class ProjectRoutesNamespace(private val clientConfig: ClientConfig) {
             slug,
             route,
             restore,
-            options
+            options,
         )
     }
 
     /**
-     * Generates a suggested routing-rule configuration from a natural-language description. Provide the request in
-     * `prompt`, which can be up to 2000 characters, and optionally include `currentRoute` as context. Review the
-     * suggested route before saving it with a routing-rule operation.
+     * Generates a suggested routing-rule configuration from a natural-language description. Provide
+     * the request in `prompt`, which can be up to 2000 characters, and optionally include
+     * `currentRoute` as context. Review the suggested route before saving it with a routing-rule
+     * operation.
      *
-     * Generate a routing rule configuration from a natural language description. Returns a suggested route
-     * configuration that can be reviewed and saved.
+     * Generate a routing rule configuration from a natural language description. Returns a
+     * suggested route configuration that can be reviewed and saved.
      */
     suspend fun generateRoute(
         projectId: String,
         prompt: String,
         teamId: String? = null,
         slug: String? = null,
-        currentRoute: dev.octri.showcase.vercel.methods.ProjectRoutes.GenerateRouteCurrentRoute? = null,
-        options: RequestOptions? = null
+        currentRoute: dev.octri.showcase.vercel.methods.ProjectRoutes.GenerateRouteCurrentRoute? =
+            null,
+        options: RequestOptions? = null,
     ): dev.octri.showcase.vercel.methods.ProjectRoutes.GenerateRouteResponse {
         return dev.octri.showcase.vercel.methods.ProjectRoutes.generateRoute(
             clientConfig,
@@ -170,42 +175,44 @@ class ProjectRoutesNamespace(private val clientConfig: ClientConfig) {
             teamId,
             slug,
             currentRoute,
-            options
+            options,
         )
     }
 
     /**
-     * Lists the version history for a project's routing rules. The results include the staging version, when one
-     * exists, followed by production versions in descending recency. Use `isStaging` to identify the staged version and
-     * `isLive` to identify the current production version.
+     * Lists the version history for a project's routing rules. The results include the staging
+     * version, when one exists, followed by production versions in descending recency. Use
+     * `isStaging` to identify the staged version and `isLive` to identify the current production
+     * version.
      *
-     * Get the version history for a project's routing rules. Returns the staging version (if one exists) followed by
-     * production versions, most recent first. The staging version has `isStaging: true` and the current production
-     * version has `isLive: true`.
+     * Get the version history for a project's routing rules. Returns the staging version (if one
+     * exists) followed by production versions, most recent first. The staging version has
+     * `isStaging: true` and the current production version has `isLive: true`.
      */
     suspend fun getRouteVersions(
         projectId: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.vercel.methods.ProjectRoutes.GetRouteVersionsResponse {
         return dev.octri.showcase.vercel.methods.ProjectRoutes.getRouteVersions(
             clientConfig,
             projectId,
             teamId,
             slug,
-            options
+            options,
         )
     }
 
     /**
-     * Promotes staged routing rules to production, restores an earlier production version, or discards staged changes.
-     * Supply the version `id` and choose an `action` of `promote`, `restore`, or `discard`. The response returns the
-     * resulting routing-rule version.
+     * Promotes staged routing rules to production, restores an earlier production version, or
+     * discards staged changes. Supply the version `id` and choose an `action` of `promote`,
+     * `restore`, or `discard`. The response returns the resulting routing-rule version.
      *
-     * Promote staged routing rules to production, restore a previous production version, or discard staged changes. -
-     * `promote`: Publishes the staging version to production. - `restore`: Rolls back to a previous production version. -
-     * `discard`: Removes the staging version without publishing.
+     * Promote staged routing rules to production, restore a previous production version, or discard
+     * staged changes. - `promote`: Publishes the staging version to production. - `restore`: Rolls
+     * back to a previous production version. - `discard`: Removes the staging version without
+     * publishing.
      */
     suspend fun updateRouteVersions(
         projectId: String,
@@ -213,7 +220,7 @@ class ProjectRoutesNamespace(private val clientConfig: ClientConfig) {
         action: UpdateRouteVersionsActionEnum,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.vercel.methods.ProjectRoutes.UpdateRouteVersionsResponse {
         return dev.octri.showcase.vercel.methods.ProjectRoutes.updateRouteVersions(
             clientConfig,
@@ -222,22 +229,29 @@ class ProjectRoutesNamespace(private val clientConfig: ClientConfig) {
             action,
             teamId,
             slug,
-            options
+            options,
         )
     }
 
-    /** These operations, each returning its [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * These operations, each returning its [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun withRawResponse(): WithRawResponse = WithRawResponse(clientConfig)
 
-    /** The operations of [ProjectRoutesNamespace], returning the [SdkResponse] envelope around each result. */
+    /**
+     * The operations of [ProjectRoutesNamespace], returning the [SdkResponse] envelope around each
+     * result.
+     */
     class WithRawResponse internal constructor(private val clientConfig: ClientConfig) {
         /**
-         * Lists routing rules for a project, with options to search, filter by route type, or compare staged changes
-         * with production. Use `q` to search by name, ID, or pattern, and `filter` to select a route type. Set `diff`
-         * to compare changes; the response can include a diff count and version information.
+         * Lists routing rules for a project, with options to search, filter by route type, or
+         * compare staged changes with production. Use `q` to search by name, ID, or pattern, and
+         * `filter` to select a route type. Set `diff` to compare changes; the response can include
+         * a diff count and version information.
          *
-         * Get the routing rules for a project. Supports searching by name/ID/pattern, filtering by route type, and
-         * diffing staged changes against production.
+         * Get the routing rules for a project. Supports searching by name/ID/pattern, filtering by
+         * route type, and diffing staged changes against production.
          */
         suspend fun getRoutes(
             projectId: String,
@@ -247,7 +261,7 @@ class ProjectRoutesNamespace(private val clientConfig: ClientConfig) {
             diff: GetRoutesDiff? = null,
             teamId: String? = null,
             slug: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<GetRoutesResponse> {
             return dev.octri.showcase.vercel.methods.ProjectRoutes.getRoutesWithRawResponse(
                 clientConfig,
@@ -258,25 +272,27 @@ class ProjectRoutesNamespace(private val clientConfig: ClientConfig) {
                 diff,
                 teamId,
                 slug,
-                options
+                options,
             )
         }
 
         /**
-         * Stages routing rules for a project and returns the new staged version. Set `overwrite` to replace all
-         * existing rules; otherwise, submitted rules are merged with existing rules by ID. Each item in `routes` must
-         * include an `id`, `name`, and route configuration with `src`.
+         * Stages routing rules for a project and returns the new staged version. Set `overwrite` to
+         * replace all existing rules; otherwise, submitted rules are merged with existing rules by
+         * ID. Each item in `routes` must include an `id`, `name`, and route configuration with
+         * `src`.
          *
-         * Stage routing rules for a project. Set `overwrite` to true to replace all existing rules, or omit it to merge
-         * with existing rules by ID. Returns the new staged version.
+         * Stage routing rules for a project. Set `overwrite` to true to replace all existing rules,
+         * or omit it to merge with existing rules by ID. Returns the new staged version.
          */
         suspend fun stageRoutes(
             projectId: String,
             teamId: String? = null,
             slug: String? = null,
             overwrite: Boolean? = null,
-            routes: List<dev.octri.showcase.vercel.methods.ProjectRoutes.StageRoutesRoutesItem>? = null,
-            options: RequestOptions? = null
+            routes: List<dev.octri.showcase.vercel.methods.ProjectRoutes.StageRoutesRoutesItem>? =
+                null,
+            options: RequestOptions? = null,
         ): SdkResponse<dev.octri.showcase.vercel.methods.ProjectRoutes.StageRoutesResponse> {
             return dev.octri.showcase.vercel.methods.ProjectRoutes.stageRoutesWithRawResponse(
                 clientConfig,
@@ -285,17 +301,18 @@ class ProjectRoutesNamespace(private val clientConfig: ClientConfig) {
                 slug,
                 overwrite,
                 routes,
-                options
+                options,
             )
         }
 
         /**
-         * Adds a routing rule to a project and stages a new routing-rule version. Supply a `route` with its `name` and
-         * route configuration; the route configuration must include `src`. Use `position` to choose where to insert the
-         * rule, or omit it to add the rule at the end.
+         * Adds a routing rule to a project and stages a new routing-rule version. Supply a `route`
+         * with its `name` and route configuration; the route configuration must include `src`. Use
+         * `position` to choose where to insert the rule, or omit it to add the rule at the end.
          *
-         * Add a single routing rule to a project at a specified position. Defaults to the end of the list if no
-         * position is provided. The route is enabled by default. Stages a new version with the added route.
+         * Add a single routing rule to a project at a specified position. Defaults to the end of
+         * the list if no position is provided. The route is enabled by default. Stages a new
+         * version with the added route.
          */
         suspend fun addRoute(
             projectId: String,
@@ -303,7 +320,7 @@ class ProjectRoutesNamespace(private val clientConfig: ClientConfig) {
             teamId: String? = null,
             slug: String? = null,
             position: dev.octri.showcase.vercel.methods.ProjectRoutes.AddRoutePosition? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<dev.octri.showcase.vercel.methods.ProjectRoutes.AddRouteResponse> {
             return dev.octri.showcase.vercel.methods.ProjectRoutes.addRouteWithRawResponse(
                 clientConfig,
@@ -312,23 +329,24 @@ class ProjectRoutesNamespace(private val clientConfig: ClientConfig) {
                 teamId,
                 slug,
                 position,
-                options
+                options,
             )
         }
 
         /**
-         * Deletes one or more routing rules from a project by ID and stages a new version with those rules removed.
-         * Supply the IDs in `routeIds`; the array must contain at least one route ID. The response includes the number
-         * of deleted rules and the staged version.
+         * Deletes one or more routing rules from a project by ID and stages a new version with
+         * those rules removed. Supply the IDs in `routeIds`; the array must contain at least one
+         * route ID. The response includes the number of deleted rules and the staged version.
          *
-         * Delete one or more routing rules from a project by ID. Stages a new version with the routes removed.
+         * Delete one or more routing rules from a project by ID. Stages a new version with the
+         * routes removed.
          */
         suspend fun deleteRoutes(
             projectId: String,
             routeIds: List<String>,
             teamId: String? = null,
             slug: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<dev.octri.showcase.vercel.methods.ProjectRoutes.DeleteRoutesResponse> {
             return dev.octri.showcase.vercel.methods.ProjectRoutes.deleteRoutesWithRawResponse(
                 clientConfig,
@@ -336,17 +354,17 @@ class ProjectRoutesNamespace(private val clientConfig: ClientConfig) {
                 routeIds,
                 teamId,
                 slug,
-                options
+                options,
             )
         }
 
         /**
-         * Updates a routing rule in a project by replacing it or restoring its value from the current production
-         * version. Supply `route` with the complete replacement rule, or set `restore` to restore the production value.
-         * The update stages a new routing-rule version.
+         * Updates a routing rule in a project by replacing it or restoring its value from the
+         * current production version. Supply `route` with the complete replacement rule, or set
+         * `restore` to restore the production value. The update stages a new routing-rule version.
          *
-         * Replace a routing rule identified by its ID, or restore it from the current production version. Stages a new
-         * version with the modified route.
+         * Replace a routing rule identified by its ID, or restore it from the current production
+         * version. Stages a new version with the modified route.
          */
         suspend fun editRoute(
             projectId: String,
@@ -355,7 +373,7 @@ class ProjectRoutesNamespace(private val clientConfig: ClientConfig) {
             slug: String? = null,
             route: dev.octri.showcase.vercel.methods.ProjectRoutes.EditRouteRoute? = null,
             restore: Boolean? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<dev.octri.showcase.vercel.methods.ProjectRoutes.EditRouteResponse> {
             return dev.octri.showcase.vercel.methods.ProjectRoutes.editRouteWithRawResponse(
                 clientConfig,
@@ -365,25 +383,28 @@ class ProjectRoutesNamespace(private val clientConfig: ClientConfig) {
                 slug,
                 route,
                 restore,
-                options
+                options,
             )
         }
 
         /**
-         * Generates a suggested routing-rule configuration from a natural-language description. Provide the request in
-         * `prompt`, which can be up to 2000 characters, and optionally include `currentRoute` as context. Review the
-         * suggested route before saving it with a routing-rule operation.
+         * Generates a suggested routing-rule configuration from a natural-language description.
+         * Provide the request in `prompt`, which can be up to 2000 characters, and optionally
+         * include `currentRoute` as context. Review the suggested route before saving it with a
+         * routing-rule operation.
          *
-         * Generate a routing rule configuration from a natural language description. Returns a suggested route
-         * configuration that can be reviewed and saved.
+         * Generate a routing rule configuration from a natural language description. Returns a
+         * suggested route configuration that can be reviewed and saved.
          */
         suspend fun generateRoute(
             projectId: String,
             prompt: String,
             teamId: String? = null,
             slug: String? = null,
-            currentRoute: dev.octri.showcase.vercel.methods.ProjectRoutes.GenerateRouteCurrentRoute? = null,
-            options: RequestOptions? = null
+            currentRoute:
+                dev.octri.showcase.vercel.methods.ProjectRoutes.GenerateRouteCurrentRoute? =
+                null,
+            options: RequestOptions? = null,
         ): SdkResponse<dev.octri.showcase.vercel.methods.ProjectRoutes.GenerateRouteResponse> {
             return dev.octri.showcase.vercel.methods.ProjectRoutes.generateRouteWithRawResponse(
                 clientConfig,
@@ -392,42 +413,44 @@ class ProjectRoutesNamespace(private val clientConfig: ClientConfig) {
                 teamId,
                 slug,
                 currentRoute,
-                options
+                options,
             )
         }
 
         /**
-         * Lists the version history for a project's routing rules. The results include the staging version, when one
-         * exists, followed by production versions in descending recency. Use `isStaging` to identify the staged version
-         * and `isLive` to identify the current production version.
+         * Lists the version history for a project's routing rules. The results include the staging
+         * version, when one exists, followed by production versions in descending recency. Use
+         * `isStaging` to identify the staged version and `isLive` to identify the current
+         * production version.
          *
-         * Get the version history for a project's routing rules. Returns the staging version (if one exists) followed
-         * by production versions, most recent first. The staging version has `isStaging: true` and the current
-         * production version has `isLive: true`.
+         * Get the version history for a project's routing rules. Returns the staging version (if
+         * one exists) followed by production versions, most recent first. The staging version has
+         * `isStaging: true` and the current production version has `isLive: true`.
          */
         suspend fun getRouteVersions(
             projectId: String,
             teamId: String? = null,
             slug: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<dev.octri.showcase.vercel.methods.ProjectRoutes.GetRouteVersionsResponse> {
             return dev.octri.showcase.vercel.methods.ProjectRoutes.getRouteVersionsWithRawResponse(
                 clientConfig,
                 projectId,
                 teamId,
                 slug,
-                options
+                options,
             )
         }
 
         /**
-         * Promotes staged routing rules to production, restores an earlier production version, or discards staged
-         * changes. Supply the version `id` and choose an `action` of `promote`, `restore`, or `discard`. The response
-         * returns the resulting routing-rule version.
+         * Promotes staged routing rules to production, restores an earlier production version, or
+         * discards staged changes. Supply the version `id` and choose an `action` of `promote`,
+         * `restore`, or `discard`. The response returns the resulting routing-rule version.
          *
-         * Promote staged routing rules to production, restore a previous production version, or discard staged changes. -
-         * `promote`: Publishes the staging version to production. - `restore`: Rolls back to a previous production
-         * version. - `discard`: Removes the staging version without publishing.
+         * Promote staged routing rules to production, restore a previous production version, or
+         * discard staged changes. - `promote`: Publishes the staging version to production. -
+         * `restore`: Rolls back to a previous production version. - `discard`: Removes the staging
+         * version without publishing.
          */
         suspend fun updateRouteVersions(
             projectId: String,
@@ -435,18 +458,20 @@ class ProjectRoutesNamespace(private val clientConfig: ClientConfig) {
             action: UpdateRouteVersionsActionEnum,
             teamId: String? = null,
             slug: String? = null,
-            options: RequestOptions? = null
-        ): SdkResponse<dev.octri.showcase.vercel.methods.ProjectRoutes.UpdateRouteVersionsResponse> {
-            return dev.octri.showcase.vercel.methods.ProjectRoutes.updateRouteVersionsWithRawResponse(
-                clientConfig,
-                projectId,
-                id,
-                action,
-                teamId,
-                slug,
-                options
-            )
+            options: RequestOptions? = null,
+        ): SdkResponse<
+            dev.octri.showcase.vercel.methods.ProjectRoutes.UpdateRouteVersionsResponse
+        > {
+            return dev.octri.showcase.vercel.methods.ProjectRoutes
+                .updateRouteVersionsWithRawResponse(
+                    clientConfig,
+                    projectId,
+                    id,
+                    action,
+                    teamId,
+                    slug,
+                    options,
+                )
         }
-
     }
 }

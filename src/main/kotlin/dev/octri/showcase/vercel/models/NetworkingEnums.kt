@@ -6,11 +6,12 @@ package dev.octri.showcase.vercel.models
 import com.fasterxml.jackson.annotation.JsonCreator
 import com.fasterxml.jackson.annotation.JsonValue
 
-class UpdateStaticIpsResponseItemEnvIdEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is UpdateStaticIpsResponseItemEnvIdEnum && value == other.value
+class UpdateStaticIpsResponseItemEnvIdEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is UpdateStaticIpsResponseItemEnvIdEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -19,6 +20,7 @@ class UpdateStaticIpsResponseItemEnvIdEnum private constructor(
         @JvmField val PRODUCTION = UpdateStaticIpsResponseItemEnvIdEnum("production")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = UpdateStaticIpsResponseItemEnvIdEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = UpdateStaticIpsResponseItemEnvIdEnum(value)
     }
 }

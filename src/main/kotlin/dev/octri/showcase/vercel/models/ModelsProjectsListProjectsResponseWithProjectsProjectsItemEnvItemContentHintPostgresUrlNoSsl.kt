@@ -17,13 +17,19 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import com.fasterxml.jackson.databind.exc.MismatchedInputException
 import dev.octri.showcase.vercel.SdkResource
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemEnvItemContentHintPostgresUrlNoSsl(
     val storeId: String,
-    val type: ListProjectsResponseWithProjectsServerlessFunctionRegionProjectsItemEnvItemContentHintPostgresUrlNoSslTypeEnum
-) : SdkResource(), ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemEnvItemContentHint
+    val type:
+        ListProjectsResponseWithProjectsServerlessFunctionRegionProjectsItemEnvItemContentHintPostgresUrlNoSslTypeEnum,
+) :
+    SdkResource(),
+    ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemEnvItemContentHint
 
-enum class ListProjectsResponseWithProjectsServerlessFunctionRegionProjectsItemEnvItemContentHintPostgresUrlNoSslTypeEnum(@JsonValue val value: String) {
+enum class ListProjectsResponseWithProjectsServerlessFunctionRegionProjectsItemEnvItemContentHintPostgresUrlNoSslTypeEnum(
+    @JsonValue val value: String
+) {
     POSTGRES_URL_NO_SSL("postgres-url-no-ssl");
 
     override fun toString() = value
@@ -31,21 +37,28 @@ enum class ListProjectsResponseWithProjectsServerlessFunctionRegionProjectsItemE
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ListProjectsResponseWithProjectsServerlessFunctionRegionProjectsItemEnvItemContentHintIntegrationStoreSecret(
     val integrationConfigurationId: String,
     val integrationId: String,
     val integrationProductId: String,
     val storeId: String,
-    val type: ListProjectsResponseWithProjectsServerlessFunctionRegionProjectsEnvContentHintIntegrationStoreSecretTypeEnum
-) : SdkResource(), ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemEnvItemContentHint
+    val type:
+        ListProjectsResponseWithProjectsServerlessFunctionRegionProjectsEnvContentHintIntegrationStoreSecretTypeEnum,
+) :
+    SdkResource(),
+    ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemEnvItemContentHint
 
-enum class ListProjectsResponseWithProjectsServerlessFunctionRegionProjectsEnvContentHintIntegrationStoreSecretTypeEnum(@JsonValue val value: String) {
+enum class ListProjectsResponseWithProjectsServerlessFunctionRegionProjectsEnvContentHintIntegrationStoreSecretTypeEnum(
+    @JsonValue val value: String
+) {
     INTEGRATION_STORE_SECRET("integration-store-secret");
 
     override fun toString() = value
@@ -53,18 +66,25 @@ enum class ListProjectsResponseWithProjectsServerlessFunctionRegionProjectsEnvCo
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ListProjectsResponseWithProjectsServerlessFunctionRegionProjectsItemEnvItemContentHintFlagsConnectionString(
     val projectId: String,
-    val type: ListProjectsResponseWithProjectsServerlessFunctionRegionProjectsEnvContentHintFlagsConnectionStringTypeEnum
-) : SdkResource(), ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemEnvItemContentHint
+    val type:
+        ListProjectsResponseWithProjectsServerlessFunctionRegionProjectsEnvContentHintFlagsConnectionStringTypeEnum,
+) :
+    SdkResource(),
+    ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemEnvItemContentHint
 
-enum class ListProjectsResponseWithProjectsServerlessFunctionRegionProjectsEnvContentHintFlagsConnectionStringTypeEnum(@JsonValue val value: String) {
+enum class ListProjectsResponseWithProjectsServerlessFunctionRegionProjectsEnvContentHintFlagsConnectionStringTypeEnum(
+    @JsonValue val value: String
+) {
     FLAGS_CONNECTION_STRING("flags-connection-string");
 
     override fun toString() = value
@@ -72,90 +92,113 @@ enum class ListProjectsResponseWithProjectsServerlessFunctionRegionProjectsEnvCo
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 @JsonTypeInfo(use = JsonTypeInfo.Id.NAME, property = "type", visible = true)
 @JsonSubTypes(
     JsonSubTypes.Type(
-        value = ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemEnvItemContentHintRedisUrl::class,
-        name = "redis-url"
+        value =
+            ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemEnvItemContentHintRedisUrl::class,
+        name = "redis-url",
     ),
     JsonSubTypes.Type(
-        value = ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemEnvItemContentHintRedisRestApiUrl::class,
-        name = "redis-rest-api-url"
+        value =
+            ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemEnvItemContentHintRedisRestApiUrl::class,
+        name = "redis-rest-api-url",
     ),
     JsonSubTypes.Type(
-        value = ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemEnvItemContentHintRedisRestApiToken::class,
-        name = "redis-rest-api-token"
+        value =
+            ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemEnvItemContentHintRedisRestApiToken::class,
+        name = "redis-rest-api-token",
     ),
     JsonSubTypes.Type(
-        value = ListProjectsResponseWithProjectsServerlessFunctionRegionProjectsEnvItemContentHintRedisRestApiReadOnlyToken::class,
-        name = "redis-rest-api-read-only-token"
+        value =
+            ListProjectsResponseWithProjectsServerlessFunctionRegionProjectsEnvItemContentHintRedisRestApiReadOnlyToken::class,
+        name = "redis-rest-api-read-only-token",
     ),
     JsonSubTypes.Type(
-        value = ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemEnvItemContentHintBlobReadWriteToken::class,
-        name = "blob-read-write-token"
+        value =
+            ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemEnvItemContentHintBlobReadWriteToken::class,
+        name = "blob-read-write-token",
     ),
     JsonSubTypes.Type(
-        value = ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemEnvItemContentHintBlobStoreId::class,
-        name = "blob-store-id"
+        value =
+            ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemEnvItemContentHintBlobStoreId::class,
+        name = "blob-store-id",
     ),
     JsonSubTypes.Type(
-        value = ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemEnvItemContentHintBlobWebhookPublicKey::class,
-        name = "blob-webhook-public-key"
+        value =
+            ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemEnvItemContentHintBlobWebhookPublicKey::class,
+        name = "blob-webhook-public-key",
     ),
     JsonSubTypes.Type(
-        value = ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemEnvItemContentHintPostgresUrl::class,
-        name = "postgres-url"
+        value =
+            ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemEnvItemContentHintPostgresUrl::class,
+        name = "postgres-url",
     ),
     JsonSubTypes.Type(
-        value = ListProjectsResponseWithProjectsServerlessFunctionRegionProjectsItemEnvItemContentHintPostgresUrlNonPooling::class,
-        name = "postgres-url-non-pooling"
+        value =
+            ListProjectsResponseWithProjectsServerlessFunctionRegionProjectsItemEnvItemContentHintPostgresUrlNonPooling::class,
+        name = "postgres-url-non-pooling",
     ),
     JsonSubTypes.Type(
-        value = ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemEnvItemContentHintPostgresPrismaUrl::class,
-        name = "postgres-prisma-url"
+        value =
+            ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemEnvItemContentHintPostgresPrismaUrl::class,
+        name = "postgres-prisma-url",
     ),
     JsonSubTypes.Type(
-        value = ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemEnvItemContentHintPostgresUser::class,
-        name = "postgres-user"
+        value =
+            ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemEnvItemContentHintPostgresUser::class,
+        name = "postgres-user",
     ),
     JsonSubTypes.Type(
-        value = ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemEnvItemContentHintPostgresHost::class,
-        name = "postgres-host"
+        value =
+            ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemEnvItemContentHintPostgresHost::class,
+        name = "postgres-host",
     ),
     JsonSubTypes.Type(
-        value = ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemEnvItemContentHintPostgresPassword::class,
-        name = "postgres-password"
+        value =
+            ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemEnvItemContentHintPostgresPassword::class,
+        name = "postgres-password",
     ),
     JsonSubTypes.Type(
-        value = ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemEnvItemContentHintPostgresDatabase::class,
-        name = "postgres-database"
+        value =
+            ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemEnvItemContentHintPostgresDatabase::class,
+        name = "postgres-database",
     ),
     JsonSubTypes.Type(
-        value = ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemEnvItemContentHintPostgresUrlNoSsl::class,
-        name = "postgres-url-no-ssl"
+        value =
+            ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemEnvItemContentHintPostgresUrlNoSsl::class,
+        name = "postgres-url-no-ssl",
     ),
     JsonSubTypes.Type(
-        value = ListProjectsResponseWithProjectsServerlessFunctionRegionProjectsItemEnvItemContentHintIntegrationStoreSecret::class,
-        name = "integration-store-secret"
+        value =
+            ListProjectsResponseWithProjectsServerlessFunctionRegionProjectsItemEnvItemContentHintIntegrationStoreSecret::class,
+        name = "integration-store-secret",
     ),
     JsonSubTypes.Type(
-        value = ListProjectsResponseWithProjectsServerlessFunctionRegionProjectsItemEnvItemContentHintFlagsConnectionString::class,
-        name = "flags-connection-string"
-    )
+        value =
+            ListProjectsResponseWithProjectsServerlessFunctionRegionProjectsItemEnvItemContentHintFlagsConnectionString::class,
+        name = "flags-connection-string",
+    ),
 )
 sealed interface ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemEnvItemContentHint
 
 @JsonDeserialize(
-    using = ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemEnvItemTarget.Deserializer::class
+    using =
+        ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemEnvItemTarget
+            .Deserializer::class
 )
 sealed interface ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemEnvItemTarget {
     /** Chooses the branch this payload is shaped like. */
-    class Deserializer : JsonDeserializer<ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemEnvItemTarget>() {
+    class Deserializer :
+        JsonDeserializer<
+            ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemEnvItemTarget
+        >() {
         override fun deserialize(
             parser: JsonParser,
             context: DeserializationContext,
@@ -163,76 +206,111 @@ sealed interface ListProjectsResponseWithProjectsItemServerlessFunctionRegionPro
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isArray -> ListValue(mapper.convertValue(node, object : TypeReference<List<String>>() {}))
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemEnvItemTarget::class.java,
-                    "no ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemEnvItemTarget branch accepts this payload")
+                node.isArray ->
+                    ListValue(mapper.convertValue(node, object : TypeReference<List<String>>() {}))
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemEnvItemTarget::class
+                            .java,
+                        "no ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemEnvItemTarget branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class ListValue(@get:JsonValue val value: List<String>) : ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemEnvItemTarget
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class ListValue(@get:JsonValue val value: List<String>) :
+        ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemEnvItemTarget
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class StringValue(@get:JsonValue val value: String) : ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemEnvItemTarget
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class StringValue(@get:JsonValue val value: String) :
+        ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemEnvItemTarget
 
     companion object {
-        fun of(value: List<String>): ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemEnvItemTarget =
+        fun of(
+            value: List<String>
+        ): ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemEnvItemTarget =
             ListValue(value)
-        fun of(value: String): ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemEnvItemTarget =
+
+        fun of(
+            value: String
+        ): ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemEnvItemTarget =
             StringValue(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemInternalRoutesItemWithStatus(
     val src: String,
     val status: Double,
-    val expiry: Double? = null
-) : SdkResource(), ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemInternalRoutesItem
+    val expiry: Double? = null,
+) :
+    SdkResource(),
+    ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemInternalRoutesItem
 
 data class ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemInternalRoutesItemWithHasMitigate(
-    val action: ListProjectsResponseWithProjectsServerlessFunctionRegionProjectsInternalRoutesItemWithHasMitigateActionEnum
+    val action:
+        ListProjectsResponseWithProjectsServerlessFunctionRegionProjectsInternalRoutesItemWithHasMitigateActionEnum
 ) : SdkResource()
 
-class ListProjectsResponseWithProjectsServerlessFunctionRegionProjectsInternalRoutesItemWithHasMitigateActionEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class ListProjectsResponseWithProjectsServerlessFunctionRegionProjectsInternalRoutesItemWithHasMitigateActionEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is ListProjectsResponseWithProjectsServerlessFunctionRegionProjectsInternalRoutesItemWithHasMitigateActionEnum &&
+        other is
+            ListProjectsResponseWithProjectsServerlessFunctionRegionProjectsInternalRoutesItemWithHasMitigateActionEnum &&
             value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val BLOCK_LEGAL_CWC = ListProjectsResponseWithProjectsServerlessFunctionRegionProjectsInternalRoutesItemWithHasMitigateActionEnum("block_legal_cwc")
+        val BLOCK_LEGAL_CWC =
+            ListProjectsResponseWithProjectsServerlessFunctionRegionProjectsInternalRoutesItemWithHasMitigateActionEnum(
+                "block_legal_cwc"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = ListProjectsResponseWithProjectsServerlessFunctionRegionProjectsInternalRoutesItemWithHasMitigateActionEnum(value)
+        fun fromValue(value: String) =
+            ListProjectsResponseWithProjectsServerlessFunctionRegionProjectsInternalRoutesItemWithHasMitigateActionEnum(
+                value
+            )
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemInternalRoutesItemWithHas(
-    val has: List<ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemInternalRoutesItemWithHasHasItem>,
-    val mitigate: ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemInternalRoutesItemWithHasMitigate,
-    val src: String? = null
-) : SdkResource(), ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemInternalRoutesItem
+    val has:
+        List<
+            ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemInternalRoutesItemWithHasHasItem
+        >,
+    val mitigate:
+        ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemInternalRoutesItemWithHasMitigate,
+    val src: String? = null,
+) :
+    SdkResource(),
+    ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemInternalRoutesItem
 
 @JsonTypeInfo(use = JsonTypeInfo.Id.DEDUCTION)
 @JsonSubTypes(
     JsonSubTypes.Type(
-        value = ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemInternalRoutesItemWithStatus::class
+        value =
+            ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemInternalRoutesItemWithStatus::class
     ),
     JsonSubTypes.Type(
-        value = ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemInternalRoutesItemWithHas::class
-    )
+        value =
+            ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemInternalRoutesItemWithHas::class
+    ),
 )
 sealed interface ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemInternalRoutesItem
 
@@ -240,35 +318,50 @@ data class ListProjectsResponseWithProjectsServerlessFunctionRegionProjectsInter
     val eq: String
 ) : SdkResource()
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemInternalRoutesItemWithHasHasItemHeader(
-    val key: ListProjectsResponseWithProjectsServerlessFunctionRegionProjectsInternalRoutesItemWithHasHasItemHeaderKeyEnum,
-    val type: ListProjectsResponseWithProjectsServerlessFunctionRegionProjectsInternalRoutesItemWithHasHasItemHeaderTypeEnum,
-    val value: ListProjectsResponseWithProjectsServerlessFunctionRegionProjectsInternalRoutesItemWithHasHasItemHeaderValue
-) : SdkResource(),
-ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemInternalRoutesItemWithHasHasItem
+    val key:
+        ListProjectsResponseWithProjectsServerlessFunctionRegionProjectsInternalRoutesItemWithHasHasItemHeaderKeyEnum,
+    val type:
+        ListProjectsResponseWithProjectsServerlessFunctionRegionProjectsInternalRoutesItemWithHasHasItemHeaderTypeEnum,
+    val value:
+        ListProjectsResponseWithProjectsServerlessFunctionRegionProjectsInternalRoutesItemWithHasHasItemHeaderValue,
+) :
+    SdkResource(),
+    ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemInternalRoutesItemWithHasHasItem
 
-class ListProjectsResponseWithProjectsServerlessFunctionRegionProjectsInternalRoutesItemWithHasHasItemHeaderKeyEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class ListProjectsResponseWithProjectsServerlessFunctionRegionProjectsInternalRoutesItemWithHasHasItemHeaderKeyEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is ListProjectsResponseWithProjectsServerlessFunctionRegionProjectsInternalRoutesItemWithHasHasItemHeaderKeyEnum &&
+        other is
+            ListProjectsResponseWithProjectsServerlessFunctionRegionProjectsInternalRoutesItemWithHasHasItemHeaderKeyEnum &&
             value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val X_VERCEL_IP_COUNTRY = ListProjectsResponseWithProjectsServerlessFunctionRegionProjectsInternalRoutesItemWithHasHasItemHeaderKeyEnum("x-vercel-ip-country")
+        val X_VERCEL_IP_COUNTRY =
+            ListProjectsResponseWithProjectsServerlessFunctionRegionProjectsInternalRoutesItemWithHasHasItemHeaderKeyEnum(
+                "x-vercel-ip-country"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = ListProjectsResponseWithProjectsServerlessFunctionRegionProjectsInternalRoutesItemWithHasHasItemHeaderKeyEnum(value)
+        fun fromValue(value: String) =
+            ListProjectsResponseWithProjectsServerlessFunctionRegionProjectsInternalRoutesItemWithHasHasItemHeaderKeyEnum(
+                value
+            )
     }
 }
 
-enum class ListProjectsResponseWithProjectsServerlessFunctionRegionProjectsInternalRoutesItemWithHasHasItemHeaderTypeEnum(@JsonValue val value: String) {
+enum class ListProjectsResponseWithProjectsServerlessFunctionRegionProjectsInternalRoutesItemWithHasHasItemHeaderTypeEnum(
+    @JsonValue val value: String
+) {
     HEADER("header");
 
     override fun toString() = value
@@ -276,8 +369,9 @@ enum class ListProjectsResponseWithProjectsServerlessFunctionRegionProjectsInter
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
@@ -285,14 +379,20 @@ data class ListProjectsResponseWithProjectsServerlessFunctionRegionProjectsItemI
     val eq: String
 ) : SdkResource()
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemInternalRoutesItemWithHasHasItemHost(
-    val type: ListProjectsResponseWithProjectsServerlessFunctionRegionProjectsInternalRoutesItemWithHasHasItemHostTypeEnum,
-    val value: ListProjectsResponseWithProjectsServerlessFunctionRegionProjectsItemInternalRoutesItemWithHasHasItemHostValue
-) : SdkResource(),
-ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemInternalRoutesItemWithHasHasItem
+    val type:
+        ListProjectsResponseWithProjectsServerlessFunctionRegionProjectsInternalRoutesItemWithHasHasItemHostTypeEnum,
+    val value:
+        ListProjectsResponseWithProjectsServerlessFunctionRegionProjectsItemInternalRoutesItemWithHasHasItemHostValue,
+) :
+    SdkResource(),
+    ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemInternalRoutesItemWithHasHasItem
 
-enum class ListProjectsResponseWithProjectsServerlessFunctionRegionProjectsInternalRoutesItemWithHasHasItemHostTypeEnum(@JsonValue val value: String) {
+enum class ListProjectsResponseWithProjectsServerlessFunctionRegionProjectsInternalRoutesItemWithHasHasItemHostTypeEnum(
+    @JsonValue val value: String
+) {
     HOST("host");
 
     override fun toString() = value
@@ -300,30 +400,38 @@ enum class ListProjectsResponseWithProjectsServerlessFunctionRegionProjectsInter
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 @JsonTypeInfo(use = JsonTypeInfo.Id.NAME, property = "type", visible = true)
 @JsonSubTypes(
     JsonSubTypes.Type(
-        value = ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemInternalRoutesItemWithHasHasItemHeader::class,
-        name = "header"
+        value =
+            ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemInternalRoutesItemWithHasHasItemHeader::class,
+        name = "header",
     ),
     JsonSubTypes.Type(
-        value = ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemInternalRoutesItemWithHasHasItemHost::class,
-        name = "host"
-    )
+        value =
+            ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemInternalRoutesItemWithHasHasItemHost::class,
+        name = "host",
+    ),
 )
 sealed interface ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemInternalRoutesItemWithHasHasItem
 
 @JsonDeserialize(
-    using = ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemLatestDeploymentsItemAliasAssigned.Deserializer::class
+    using =
+        ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemLatestDeploymentsItemAliasAssigned
+            .Deserializer::class
 )
 sealed interface ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemLatestDeploymentsItemAliasAssigned {
     /** Chooses the branch this payload is shaped like. */
-    class Deserializer : JsonDeserializer<ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemLatestDeploymentsItemAliasAssigned>() {
+    class Deserializer :
+        JsonDeserializer<
+            ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemLatestDeploymentsItemAliasAssigned
+        >() {
         override fun deserialize(
             parser: JsonParser,
             context: DeserializationContext,
@@ -331,26 +439,40 @@ sealed interface ListProjectsResponseWithProjectsItemServerlessFunctionRegionPro
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isNumber -> DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
-                node.isBoolean -> BooleanValue(mapper.convertValue(node, object : TypeReference<Boolean>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemLatestDeploymentsItemAliasAssigned::class.java,
-                    "no ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemLatestDeploymentsItemAliasAssigned branch accepts this payload")
+                node.isNumber ->
+                    DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
+                node.isBoolean ->
+                    BooleanValue(mapper.convertValue(node, object : TypeReference<Boolean>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemLatestDeploymentsItemAliasAssigned::class
+                            .java,
+                        "no ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemLatestDeploymentsItemAliasAssigned branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class DoubleValue(@get:JsonValue val value: Double) : ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemLatestDeploymentsItemAliasAssigned
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class DoubleValue(@get:JsonValue val value: Double) :
+        ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemLatestDeploymentsItemAliasAssigned
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class BooleanValue(@get:JsonValue val value: Boolean) : ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemLatestDeploymentsItemAliasAssigned
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class BooleanValue(@get:JsonValue val value: Boolean) :
+        ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemLatestDeploymentsItemAliasAssigned
 
     companion object {
-        fun of(value: Double): ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemLatestDeploymentsItemAliasAssigned =
+        fun of(
+            value: Double
+        ): ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemLatestDeploymentsItemAliasAssigned =
             DoubleValue(value)
-        fun of(value: Boolean): ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemLatestDeploymentsItemAliasAssigned =
+
+        fun of(
+            value: Boolean
+        ): ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemLatestDeploymentsItemAliasAssigned =
             BooleanValue(value)
     }
 }
@@ -360,29 +482,36 @@ data class ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsI
     val name: String,
     val ref: String,
     val url: String,
-    val createdAt: Double? = null
+    val createdAt: Double? = null,
 ) : SdkResource()
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemLinkGithub(
-    val deployHooks: List<ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemLinkGithubDeployHooksItem>,
+    val deployHooks:
+        List<
+            ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemLinkGithubDeployHooksItem
+        >,
     val gitCredentialId: String,
     val org: String,
     val productionBranch: String,
-    val type: ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemLinkGithubTypeEnum,
+    val type:
+        ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemLinkGithubTypeEnum,
     val createdAt: Double? = null,
     val repo: String? = null,
     val repoId: Double? = null,
     /**
-     * A new field, should be included in all new project links, is being added just in time when a deployment is
-     * created. This is needed for Protected Git scopes.
+     * A new field, should be included in all new project links, is being added just in time when a
+     * deployment is created. This is needed for Protected Git scopes.
      */
     val repoOwnerId: Double? = null,
     val sourceless: Boolean? = null,
-    val updatedAt: Double? = null
+    val updatedAt: Double? = null,
 ) : SdkResource(), ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemLink
 
-enum class ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemLinkGithubTypeEnum(@JsonValue val value: String) {
+enum class ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemLinkGithubTypeEnum(
+    @JsonValue val value: String
+) {
     GITHUB("github");
 
     override fun toString() = value
@@ -390,8 +519,9 @@ enum class ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsI
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
@@ -400,29 +530,36 @@ data class ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsI
     val name: String,
     val ref: String,
     val url: String,
-    val createdAt: Double? = null
+    val createdAt: Double? = null,
 ) : SdkResource()
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemLinkGithubLimited(
-    val deployHooks: List<ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemLinkGithubLimitedDeployHooksItem>,
+    val deployHooks:
+        List<
+            ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemLinkGithubLimitedDeployHooksItem
+        >,
     val gitCredentialId: String,
     val org: String,
     val productionBranch: String,
-    val type: ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemLinkGithubLimitedTypeEnum,
+    val type:
+        ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemLinkGithubLimitedTypeEnum,
     val createdAt: Double? = null,
     val repo: String? = null,
     val repoId: Double? = null,
     /**
-     * A new field, should be included in all new project links, is being added just in time when a deployment is
-     * created. This is needed for Protected Git scopes.
+     * A new field, should be included in all new project links, is being added just in time when a
+     * deployment is created. This is needed for Protected Git scopes.
      */
     val repoOwnerId: Double? = null,
     val sourceless: Boolean? = null,
-    val updatedAt: Double? = null
+    val updatedAt: Double? = null,
 ) : SdkResource(), ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemLink
 
-enum class ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemLinkGithubLimitedTypeEnum(@JsonValue val value: String) {
+enum class ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemLinkGithubLimitedTypeEnum(
+    @JsonValue val value: String
+) {
     GITHUB_LIMITED("github-limited");
 
     override fun toString() = value
@@ -430,8 +567,9 @@ enum class ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsI
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
@@ -440,30 +578,37 @@ data class ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsI
     val name: String,
     val ref: String,
     val url: String,
-    val createdAt: Double? = null
+    val createdAt: Double? = null,
 ) : SdkResource()
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemLinkGithubCustomHost(
-    val deployHooks: List<ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemLinkGithubCustomHostDeployHooksItem>,
+    val deployHooks:
+        List<
+            ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemLinkGithubCustomHostDeployHooksItem
+        >,
     val gitCredentialId: String,
     val host: String,
     val org: String,
     val productionBranch: String,
-    val type: ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemLinkGithubCustomHostTypeEnum,
+    val type:
+        ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemLinkGithubCustomHostTypeEnum,
     val createdAt: Double? = null,
     val repo: String? = null,
     val repoId: Double? = null,
     /**
-     * A new field, should be included in all new project links, is being added just in time when a deployment is
-     * created. This is needed for Protected Git scopes.
+     * A new field, should be included in all new project links, is being added just in time when a
+     * deployment is created. This is needed for Protected Git scopes.
      */
     val repoOwnerId: Double? = null,
     val sourceless: Boolean? = null,
-    val updatedAt: Double? = null
+    val updatedAt: Double? = null,
 ) : SdkResource(), ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemLink
 
-enum class ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemLinkGithubCustomHostTypeEnum(@JsonValue val value: String) {
+enum class ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemLinkGithubCustomHostTypeEnum(
+    @JsonValue val value: String
+) {
     GITHUB_CUSTOM_HOST("github-custom-host");
 
     override fun toString() = value
@@ -471,8 +616,9 @@ enum class ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsI
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
@@ -481,12 +627,16 @@ data class ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsI
     val name: String,
     val ref: String,
     val url: String,
-    val createdAt: Double? = null
+    val createdAt: Double? = null,
 ) : SdkResource()
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemLinkGitlab(
-    val deployHooks: List<ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemLinkGitlabDeployHooksItem>,
+    val deployHooks:
+        List<
+            ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemLinkGitlabDeployHooksItem
+        >,
     val gitCredentialId: String,
     val productionBranch: String,
     val projectId: String,
@@ -494,19 +644,22 @@ data class ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsI
     val projectNamespace: String,
     val projectNameWithNamespace: String,
     val projectUrl: String,
-    val type: ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemLinkGitlabTypeEnum,
+    val type:
+        ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemLinkGitlabTypeEnum,
     val createdAt: Double? = null,
     /**
-     * A new field, should be included in all new project links, is being added just in time when a deployment is
-     * created. This is needed for Protected Git scopes. This is the id of the top level group that a namespace belongs
-     * to. Gitlab supports group nesting (up to 20 levels).
+     * A new field, should be included in all new project links, is being added just in time when a
+     * deployment is created. This is needed for Protected Git scopes. This is the id of the top
+     * level group that a namespace belongs to. Gitlab supports group nesting (up to 20 levels).
      */
     val projectOwnerId: Double? = null,
     val sourceless: Boolean? = null,
-    val updatedAt: Double? = null
+    val updatedAt: Double? = null,
 ) : SdkResource(), ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemLink
 
-enum class ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemLinkGitlabTypeEnum(@JsonValue val value: String) {
+enum class ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemLinkGitlabTypeEnum(
+    @JsonValue val value: String
+) {
     GITLAB("gitlab");
 
     override fun toString() = value
@@ -514,8 +667,9 @@ enum class ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsI
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
@@ -524,26 +678,33 @@ data class ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsI
     val name: String,
     val ref: String,
     val url: String,
-    val createdAt: Double? = null
+    val createdAt: Double? = null,
 ) : SdkResource()
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemLinkBitbucket(
-    val deployHooks: List<ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemLinkBitbucketDeployHooksItem>,
+    val deployHooks:
+        List<
+            ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemLinkBitbucketDeployHooksItem
+        >,
     val gitCredentialId: String,
     val name: String,
     val owner: String,
     val productionBranch: String,
     val slug: String,
-    val type: ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemLinkBitbucketTypeEnum,
+    val type:
+        ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemLinkBitbucketTypeEnum,
     val uuid: String,
     val workspaceUuid: String,
     val createdAt: Double? = null,
     val sourceless: Boolean? = null,
-    val updatedAt: Double? = null
+    val updatedAt: Double? = null,
 ) : SdkResource(), ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemLink
 
-enum class ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemLinkBitbucketTypeEnum(@JsonValue val value: String) {
+enum class ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemLinkBitbucketTypeEnum(
+    @JsonValue val value: String
+) {
     BITBUCKET("bitbucket");
 
     override fun toString() = value
@@ -551,8 +712,9 @@ enum class ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsI
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
@@ -561,24 +723,31 @@ data class ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsI
     val name: String,
     val ref: String,
     val url: String,
-    val createdAt: Double? = null
+    val createdAt: Double? = null,
 ) : SdkResource()
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemLinkVercel(
-    val deployHooks: List<ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemLinkVercelDeployHooksItem>,
+    val deployHooks:
+        List<
+            ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemLinkVercelDeployHooksItem
+        >,
     val gitCredentialId: String,
     val org: String,
     val productionBranch: String,
     val repo: String,
     val repoId: String,
-    val type: ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemLinkVercelTypeEnum,
+    val type:
+        ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemLinkVercelTypeEnum,
     val createdAt: Double? = null,
     val sourceless: Boolean? = null,
-    val updatedAt: Double? = null
+    val updatedAt: Double? = null,
 ) : SdkResource(), ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemLink
 
-enum class ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemLinkVercelTypeEnum(@JsonValue val value: String) {
+enum class ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemLinkVercelTypeEnum(
+    @JsonValue val value: String
+) {
     VERCEL("vercel");
 
     override fun toString() = value
@@ -586,8 +755,9 @@ enum class ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsI
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
@@ -596,24 +766,31 @@ data class ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsI
     val name: String,
     val ref: String,
     val url: String,
-    val createdAt: Double? = null
+    val createdAt: Double? = null,
 ) : SdkResource()
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemLinkV0(
-    val deployHooks: List<ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemLinkV0DeployHooksItem>,
+    val deployHooks:
+        List<
+            ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemLinkV0DeployHooksItem
+        >,
     val gitCredentialId: String,
     val org: String,
     val productionBranch: String,
     val repo: String,
     val repoId: String,
-    val type: ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemLinkV0TypeEnum,
+    val type:
+        ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemLinkV0TypeEnum,
     val createdAt: Double? = null,
     val sourceless: Boolean? = null,
-    val updatedAt: Double? = null
+    val updatedAt: Double? = null,
 ) : SdkResource(), ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemLink
 
-enum class ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemLinkV0TypeEnum(@JsonValue val value: String) {
+enum class ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemLinkV0TypeEnum(
+    @JsonValue val value: String
+) {
     V0("v0");
 
     override fun toString() = value
@@ -621,8 +798,9 @@ enum class ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsI
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
@@ -631,34 +809,35 @@ data class ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsI
     val name: String,
     val ref: String,
     val url: String,
-    val createdAt: Double? = null
+    val createdAt: Double? = null,
 ) : SdkResource()
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemLinkCursorOrigin(
-    val deployHooks: List<ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemLinkCursorOriginDeployHooksItem>,
+    val deployHooks:
+        List<
+            ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemLinkCursorOriginDeployHooksItem
+        >,
     val gitCredentialId: String,
-    /**
-     * Owner (namespace) slug, e.g. `acme`.
-     */
+    /** Owner (namespace) slug, e.g. `acme`. */
     val owner: String,
-    /**
-     * Origin namespace id (`ns_…`) of the owner.
-     */
+    /** Origin namespace id (`ns_…`) of the owner. */
     val ownerId: String,
     val productionBranch: String,
     val repo: String,
-    /**
-     * Origin repository id.
-     */
+    /** Origin repository id. */
     val repoId: String,
-    val type: ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemLinkCursorOriginTypeEnum,
+    val type:
+        ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemLinkCursorOriginTypeEnum,
     val createdAt: Double? = null,
     val sourceless: Boolean? = null,
-    val updatedAt: Double? = null
+    val updatedAt: Double? = null,
 ) : SdkResource(), ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemLink
 
-enum class ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemLinkCursorOriginTypeEnum(@JsonValue val value: String) {
+enum class ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemLinkCursorOriginTypeEnum(
+    @JsonValue val value: String
+) {
     CURSOR_ORIGIN("cursor-origin");
 
     override fun toString() = value
@@ -666,49 +845,59 @@ enum class ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsI
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 @JsonTypeInfo(use = JsonTypeInfo.Id.NAME, property = "type", visible = true)
 @JsonSubTypes(
     JsonSubTypes.Type(
-        value = ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemLinkGithub::class,
-        name = "github"
+        value =
+            ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemLinkGithub::class,
+        name = "github",
     ),
     JsonSubTypes.Type(
-        value = ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemLinkGithubLimited::class,
-        name = "github-limited"
+        value =
+            ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemLinkGithubLimited::class,
+        name = "github-limited",
     ),
     JsonSubTypes.Type(
-        value = ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemLinkGithubCustomHost::class,
-        name = "github-custom-host"
+        value =
+            ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemLinkGithubCustomHost::class,
+        name = "github-custom-host",
     ),
     JsonSubTypes.Type(
-        value = ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemLinkGitlab::class,
-        name = "gitlab"
+        value =
+            ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemLinkGitlab::class,
+        name = "gitlab",
     ),
     JsonSubTypes.Type(
-        value = ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemLinkBitbucket::class,
-        name = "bitbucket"
+        value =
+            ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemLinkBitbucket::class,
+        name = "bitbucket",
     ),
     JsonSubTypes.Type(
-        value = ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemLinkVercel::class,
-        name = "vercel"
+        value =
+            ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemLinkVercel::class,
+        name = "vercel",
     ),
     JsonSubTypes.Type(
-        value = ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemLinkV0::class,
-        name = "v0"
+        value =
+            ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemLinkV0::class,
+        name = "v0",
     ),
     JsonSubTypes.Type(
-        value = ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemLinkCursorOrigin::class,
-        name = "cursor-origin"
-    )
+        value =
+            ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemLinkCursorOrigin::class,
+        name = "cursor-origin",
+    ),
 )
 sealed interface ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemLink
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ListProjectsResponseWithProjectsServerlessFunctionRegionProjectsSecurityFirewallRoutesItemHasItemValueObject(
     val eq: String? = null,
     val gt: Double? = null,
@@ -721,6 +910,7 @@ data class ListProjectsResponseWithProjectsServerlessFunctionRegionProjectsSecur
     val ninc: List<String>? = null,
     val pre: String? = null,
     val re: String? = null,
-    val suf: String? = null
-) : SdkResource(),
-ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemSecurityFirewallRoutesItemHasItemValue
+    val suf: String? = null,
+) :
+    SdkResource(),
+    ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemSecurityFirewallRoutesItemHasItemValue

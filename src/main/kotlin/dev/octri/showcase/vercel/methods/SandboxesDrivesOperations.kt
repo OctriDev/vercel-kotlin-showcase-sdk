@@ -19,20 +19,20 @@ import kotlinx.coroutines.flow.Flow
 
 internal object SandboxesListDrivesOperation {
     /**
-     * Lists drives associated with a project in a paginated response. Use `projectId` to select the project unless the
-     * request uses a Vercel OIDC token scoped to one, and use `namePrefix` to filter by name when sorting by name.
-     * Continue through the results with the pagination cursor returned in the response.
+     * Lists drives associated with a project in a paginated response. Use `projectId` to select the
+     * project unless the request uses a Vercel OIDC token scoped to one, and use `namePrefix` to
+     * filter by name when sorting by name. Continue through the results with the pagination cursor
+     * returned in the response.
      *
      * Retrieves a paginated list of drives belonging to a specific project.
      *
-     * @param projectId The project ID or name associated with the drives. Required
-     *   unless using a Vercel OIDC token scoped to a project.
-     * @param limit Maximum number of drives to return in the response. Used for
-     *   pagination.
+     * @param projectId The project ID or name associated with the drives. Required unless using a
+     *   Vercel OIDC token scoped to a project.
+     * @param limit Maximum number of drives to return in the response. Used for pagination.
      * @param cursor Opaque pagination cursor from a previous response.
      * @param sortBy Field to sort drives by.
-     * @param namePrefix Filter drives whose name starts with this prefix. Only valid
-     *   when sortBy=name.
+     * @param namePrefix Filter drives whose name starts with this prefix. Only valid when
+     *   sortBy=name.
      * @param sortOrder Sort direction for results.
      * @param teamId The Team identifier to perform the request on behalf of.
      * @param slug The Team slug to perform the request on behalf of.
@@ -47,23 +47,27 @@ internal object SandboxesListDrivesOperation {
         sortOrder: ListDrivesSortOrder? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Sandboxes.ListDrivesResponse {
         return listDrivesWithRawResponse(
-            clientConfig,
-            projectId,
-            limit,
-            cursor,
-            sortBy,
-            namePrefix,
-            sortOrder,
-            teamId,
-            slug,
-            options
-        ).data
+                clientConfig,
+                projectId,
+                limit,
+                cursor,
+                sortBy,
+                namePrefix,
+                sortOrder,
+                teamId,
+                slug,
+                options,
+            )
+            .data
     }
 
-    /** [listDrives], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [listDrives], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun listDrivesWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String? = null,
@@ -74,7 +78,7 @@ internal object SandboxesListDrivesOperation {
         sortOrder: ListDrivesSortOrder? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Sandboxes.ListDrivesResponse> {
         if (limit != null) {
             Validation.validateRange("limit", limit, Validation.RangeOpts(min = 1.0, max = 50.0))
@@ -85,37 +89,38 @@ internal object SandboxesListDrivesOperation {
                 "GET",
                 "/v2/sandboxes/drives",
                 config = clientConfig,
-                query = mapOf(
-                    "projectId" to SdkClient.queryValue(projectId),
-                    "limit" to SdkClient.queryValue(limit),
-                    "cursor" to SdkClient.queryValue(cursor),
-                    "sortBy" to SdkClient.queryValue(sortBy),
-                    "namePrefix" to SdkClient.queryValue(namePrefix),
-                    "sortOrder" to SdkClient.queryValue(sortOrder),
-                    "teamId" to SdkClient.queryValue(teamId),
-                    "slug" to SdkClient.queryValue(slug)
-                ),
+                query =
+                    mapOf(
+                        "projectId" to SdkClient.queryValue(projectId),
+                        "limit" to SdkClient.queryValue(limit),
+                        "cursor" to SdkClient.queryValue(cursor),
+                        "sortBy" to SdkClient.queryValue(sortBy),
+                        "namePrefix" to SdkClient.queryValue(namePrefix),
+                        "sortOrder" to SdkClient.queryValue(sortOrder),
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
                 operationId = "listDrives",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Lists drives associated with a project in a paginated response. Use `projectId` to select the project unless the
-     * request uses a Vercel OIDC token scoped to one, and use `namePrefix` to filter by name when sorting by name.
-     * Continue through the results with the pagination cursor returned in the response.
+     * Lists drives associated with a project in a paginated response. Use `projectId` to select the
+     * project unless the request uses a Vercel OIDC token scoped to one, and use `namePrefix` to
+     * filter by name when sorting by name. Continue through the results with the pagination cursor
+     * returned in the response.
      *
      * Retrieves a paginated list of drives belonging to a specific project.
      *
-     * @param projectId The project ID or name associated with the drives. Required
-     *   unless using a Vercel OIDC token scoped to a project.
-     * @param limit Maximum number of drives to return in the response. Used for
-     *   pagination.
+     * @param projectId The project ID or name associated with the drives. Required unless using a
+     *   Vercel OIDC token scoped to a project.
+     * @param limit Maximum number of drives to return in the response. Used for pagination.
      * @param cursor Opaque pagination cursor from a previous response.
      * @param sortBy Field to sort drives by.
-     * @param namePrefix Filter drives whose name starts with this prefix. Only valid
-     *   when sortBy=name.
+     * @param namePrefix Filter drives whose name starts with this prefix. Only valid when
+     *   sortBy=name.
      * @param sortOrder Sort direction for results.
      * @param teamId The Team identifier to perform the request on behalf of.
      * @param slug The Team slug to perform the request on behalf of.
@@ -130,7 +135,7 @@ internal object SandboxesListDrivesOperation {
         sortOrder: ListDrivesSortOrder? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<Drive> =
         sdkItems(
             listDrivesPages(
@@ -143,7 +148,7 @@ internal object SandboxesListDrivesOperation {
                 sortOrder,
                 teamId,
                 slug,
-                options
+                options,
             )
         )
 
@@ -158,38 +163,40 @@ internal object SandboxesListDrivesOperation {
         sortOrder: ListDrivesSortOrder? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<Sandboxes.ListDrivesResponse, Drive>> = sdkPages(cursor) { position ->
-        val answer = listDrives(
-            clientConfig,
-            projectId,
-            limit,
-            position,
-            sortBy,
-            namePrefix,
-            sortOrder,
-            teamId,
-            slug,
-            options
-        )
-        val found = answer.drives.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next = answer.pagination.next?.takeIf { it.isNotEmpty() }
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<Sandboxes.ListDrivesResponse, Drive>> =
+        sdkPages(cursor) { position ->
+            val answer =
+                listDrives(
+                    clientConfig,
+                    projectId,
+                    limit,
+                    position,
+                    sortBy,
+                    namePrefix,
+                    sortOrder,
+                    teamId,
+                    slug,
+                    options,
+                )
+            val found = answer.drives.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next = answer.pagination.next?.takeIf { it.isNotEmpty() }
+            Triple(answer, found, next)
+        }
 }
 
 internal object SandboxesGetDriveOperation {
     /**
-     * Retrieves a drive by its name or ID within a project. Supply `projectId` unless the request uses a Vercel OIDC
-     * token scoped to a project. The drive name or ID must use only letters, digits, hyphens, or underscores and be no
-     * longer than 64 characters.
+     * Retrieves a drive by its name or ID within a project. Supply `projectId` unless the request
+     * uses a Vercel OIDC token scoped to a project. The drive name or ID must use only letters,
+     * digits, hyphens, or underscores and be no longer than 64 characters.
      *
      * Gets an existing drive by project and name or drive ID. Returns 404 if doesn't exist.
      *
      * @param nameOrId The drive name or ID.
-     * @param projectId The project ID or name associated with the drive. Required
-     *   unless using a Vercel OIDC token scoped to a project.
+     * @param projectId The project ID or name associated with the drive. Required unless using a
+     *   Vercel OIDC token scoped to a project.
      * @param teamId The Team identifier to perform the request on behalf of.
      * @param slug The Team slug to perform the request on behalf of.
      */
@@ -199,19 +206,23 @@ internal object SandboxesGetDriveOperation {
         projectId: String? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Sandboxes.GetDriveResponse {
-        return getDriveWithRawResponse(clientConfig, nameOrId, projectId, teamId, slug, options).data
+        return getDriveWithRawResponse(clientConfig, nameOrId, projectId, teamId, slug, options)
+            .data
     }
 
-    /** [getDrive], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [getDrive], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun getDriveWithRawResponse(
         clientConfig: ClientConfig,
         nameOrId: String,
         projectId: String? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Sandboxes.GetDriveResponse> {
         Validation.validateLength("nameOrId", nameOrId, Validation.LengthOpts(max = 64))
         Validation.validatePattern("nameOrId", nameOrId, "^[a-zA-Z0-9_-]+$")
@@ -221,13 +232,14 @@ internal object SandboxesGetDriveOperation {
                 "GET",
                 "/v2/sandboxes/drives/${SdkClient.encodePathSegment(nameOrId, name = "nameOrId")}",
                 config = clientConfig,
-                query = mapOf(
-                    "projectId" to SdkClient.queryValue(projectId),
-                    "teamId" to SdkClient.queryValue(teamId),
-                    "slug" to SdkClient.queryValue(slug)
-                ),
+                query =
+                    mapOf(
+                        "projectId" to SdkClient.queryValue(projectId),
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
                 operationId = "getDrive",
-                options = options
+                options = options,
             )
         )
     }
@@ -235,22 +247,22 @@ internal object SandboxesGetDriveOperation {
 
 internal object SandboxesGetOrCreateDriveOperation {
     /**
-     * Creates a drive with the specified name or retrieves the existing drive with that name in the project. Use
-     * `projectId` to associate the drive with a project unless your Vercel OIDC token is scoped to one; configure its
-     * size with `maxSizeBytes` and storage location with `region`. The response includes the drive object and its
-     * identifier.
+     * Creates a drive with the specified name or retrieves the existing drive with that name in the
+     * project. Use `projectId` to associate the drive with a project unless your Vercel OIDC token
+     * is scoped to one; configure its size with `maxSizeBytes` and storage location with `region`.
+     * The response includes the drive object and its identifier.
      *
      * Gets an existing drive by project and name, or creates it when it does not exist.
      *
-     * @param name Name for the drive. Must be unique per project and URL-safe
-     *   (alphanumeric, hyphens, underscores).
+     * @param name Name for the drive. Must be unique per project and URL-safe (alphanumeric,
+     *   hyphens, underscores).
      * @param teamId The Team identifier to perform the request on behalf of.
      * @param slug The Team slug to perform the request on behalf of.
-     * @param projectId The project ID or name to associate the drive with. Required
-     *   unless using a Vercel OIDC token scoped to a project.
-     * @param maxSizeBytes Maximum drive size in bytes. Must be a multiple of 4096
-     *   bytes. Defaults to 1 TiB when omitted (1 GiB for Hobby). The maximum quota is
-     *   16 TiB. Request a quota above 16 TiB at vercel.com
+     * @param projectId The project ID or name to associate the drive with. Required unless using a
+     *   Vercel OIDC token scoped to a project.
+     * @param maxSizeBytes Maximum drive size in bytes. Must be a multiple of 4096 bytes. Defaults
+     *   to 1 TiB when omitted (1 GiB for Hobby). The maximum quota is 16 TiB. Request a quota above
+     *   16 TiB at vercel.com
      * @param region Region where the drive is stored. Defaults to iad1.
      */
     suspend fun getOrCreateDrive(
@@ -261,21 +273,25 @@ internal object SandboxesGetOrCreateDriveOperation {
         projectId: String? = null,
         maxSizeBytes: Long? = null,
         region: GetOrCreateDriveRegionEnum? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Sandboxes.GetOrCreateDriveResponse {
         return getOrCreateDriveWithRawResponse(
-            clientConfig,
-            name,
-            teamId,
-            slug,
-            projectId,
-            maxSizeBytes,
-            region,
-            options
-        ).data
+                clientConfig,
+                name,
+                teamId,
+                slug,
+                projectId,
+                maxSizeBytes,
+                region,
+                options,
+            )
+            .data
     }
 
-    /** [getOrCreateDrive], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [getOrCreateDrive], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun getOrCreateDriveWithRawResponse(
         clientConfig: ClientConfig,
         name: String,
@@ -284,7 +300,7 @@ internal object SandboxesGetOrCreateDriveOperation {
         projectId: String? = null,
         maxSizeBytes: Long? = null,
         region: GetOrCreateDriveRegionEnum? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Sandboxes.GetOrCreateDriveResponse> {
         Validation.validateLength("name", name, Validation.LengthOpts(max = 64))
         Validation.validatePattern("name", name, "^[a-zA-Z0-9_-]+$")
@@ -294,14 +310,19 @@ internal object SandboxesGetOrCreateDriveOperation {
                 "POST",
                 "/v2/sandboxes/drives/${SdkClient.encodePathSegment(name, name = "name")}",
                 config = clientConfig,
-                query = mapOf("teamId" to SdkClient.queryValue(teamId), "slug" to SdkClient.queryValue(slug)),
-                body = SdkClient.bodyMap(
-                    "projectId" to SdkClient.omitIfNull(projectId),
-                    "maxSizeBytes" to SdkClient.omitIfNull(maxSizeBytes),
-                    "region" to SdkClient.omitIfNull(region)
-                ),
+                query =
+                    mapOf(
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
+                body =
+                    SdkClient.bodyMap(
+                        "projectId" to SdkClient.omitIfNull(projectId),
+                        "maxSizeBytes" to SdkClient.omitIfNull(maxSizeBytes),
+                        "region" to SdkClient.omitIfNull(region),
+                    ),
                 operationId = "getOrCreateDrive",
-                options = options
+                options = options,
             )
         )
     }
@@ -309,17 +330,17 @@ internal object SandboxesGetOrCreateDriveOperation {
 
 internal object SandboxesDeleteDriveOperation {
     /**
-     * Deletes a drive identified by its name and project. Use this operation to remove a drive that is no longer
-     * needed; a drive attached to a session cannot be deleted, so stop or replace the session using it before retrying.
-     * A successful response includes the deleted drive object.
+     * Deletes a drive identified by its name and project. Use this operation to remove a drive that
+     * is no longer needed; a drive attached to a session cannot be deleted, so stop or replace the
+     * session using it before retrying. A successful response includes the deleted drive object.
      *
-     * Deletes a drive by project and name. Attached drives cannot be deleted. Stop or replace the session currently
-     * using the drive before retrying deletion.
+     * Deletes a drive by project and name. Attached drives cannot be deleted. Stop or replace the
+     * session currently using the drive before retrying deletion.
      *
-     * @param name Name for the drive. Must be unique per project and URL-safe
-     *   (alphanumeric, hyphens, underscores).
-     * @param projectId The project ID or name associated with the drive. Required
-     *   unless using a Vercel OIDC token scoped to a project.
+     * @param name Name for the drive. Must be unique per project and URL-safe (alphanumeric,
+     *   hyphens, underscores).
+     * @param projectId The project ID or name associated with the drive. Required unless using a
+     *   Vercel OIDC token scoped to a project.
      * @param teamId The Team identifier to perform the request on behalf of.
      * @param slug The Team slug to perform the request on behalf of.
      */
@@ -329,19 +350,22 @@ internal object SandboxesDeleteDriveOperation {
         projectId: String? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Sandboxes.DeleteDriveResponse {
         return deleteDriveWithRawResponse(clientConfig, name, projectId, teamId, slug, options).data
     }
 
-    /** [deleteDrive], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [deleteDrive], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun deleteDriveWithRawResponse(
         clientConfig: ClientConfig,
         name: String,
         projectId: String? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Sandboxes.DeleteDriveResponse> {
         Validation.validateLength("name", name, Validation.LengthOpts(max = 64))
         Validation.validatePattern("name", name, "^[a-zA-Z0-9_-]+$")
@@ -351,13 +375,14 @@ internal object SandboxesDeleteDriveOperation {
                 "DELETE",
                 "/v2/sandboxes/drives/${SdkClient.encodePathSegment(name, name = "name")}",
                 config = clientConfig,
-                query = mapOf(
-                    "projectId" to SdkClient.queryValue(projectId),
-                    "teamId" to SdkClient.queryValue(teamId),
-                    "slug" to SdkClient.queryValue(slug)
-                ),
+                query =
+                    mapOf(
+                        "projectId" to SdkClient.queryValue(projectId),
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
                 operationId = "deleteDrive",
-                options = options
+                options = options,
             )
         )
     }
@@ -365,17 +390,18 @@ internal object SandboxesDeleteDriveOperation {
 
 internal object SandboxesForkDriveOperation {
     /**
-     * Forks a source drive into a new drive that inherits the source drive's region and maximum size. Provide the new
-     * drive's name in the request body and identify the project unless your Vercel OIDC token is scoped to one. The
-     * response contains the created drive object.
+     * Forks a source drive into a new drive that inherits the source drive's region and maximum
+     * size. Provide the new drive's name in the request body and identify the project unless your
+     * Vercel OIDC token is scoped to one. The response contains the created drive object.
      *
-     * Fork the provided drive into a new one with the provided name, inheriting the region and max size.
+     * Fork the provided drive into a new one with the provided name, inheriting the region and max
+     * size.
      *
      * @param name Name of the source drive to fork.
-     * @param name2 Name for the forked drive. Must be unique per project and
-     *   URL-safe (alphanumeric, hyphens, underscores).
-     * @param projectId The project ID or name associated with the drive. Required
-     *   unless using a Vercel OIDC token scoped to a project.
+     * @param name2 Name for the forked drive. Must be unique per project and URL-safe
+     *   (alphanumeric, hyphens, underscores).
+     * @param projectId The project ID or name associated with the drive. Required unless using a
+     *   Vercel OIDC token scoped to a project.
      * @param teamId The Team identifier to perform the request on behalf of.
      * @param slug The Team slug to perform the request on behalf of.
      */
@@ -386,12 +412,16 @@ internal object SandboxesForkDriveOperation {
         projectId: String? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Sandboxes.ForkDriveResponse {
-        return forkDriveWithRawResponse(clientConfig, name, name2, projectId, teamId, slug, options).data
+        return forkDriveWithRawResponse(clientConfig, name, name2, projectId, teamId, slug, options)
+            .data
     }
 
-    /** [forkDrive], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [forkDrive], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun forkDriveWithRawResponse(
         clientConfig: ClientConfig,
         name: String,
@@ -399,7 +429,7 @@ internal object SandboxesForkDriveOperation {
         projectId: String? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Sandboxes.ForkDriveResponse> {
         Validation.validateLength("name", name, Validation.LengthOpts(max = 64))
         Validation.validatePattern("name", name, "^[a-zA-Z0-9_-]+$")
@@ -412,14 +442,15 @@ internal object SandboxesForkDriveOperation {
                 "POST",
                 "/v2/sandboxes/drives/${SdkClient.encodePathSegment(name, name = "name")}/fork",
                 config = clientConfig,
-                query = mapOf(
-                    "projectId" to SdkClient.queryValue(projectId),
-                    "teamId" to SdkClient.queryValue(teamId),
-                    "slug" to SdkClient.queryValue(slug)
-                ),
+                query =
+                    mapOf(
+                        "projectId" to SdkClient.queryValue(projectId),
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
                 body = SdkClient.bodyMap("name" to name2),
                 operationId = "forkDrive",
-                options = options
+                options = options,
             )
         )
     }

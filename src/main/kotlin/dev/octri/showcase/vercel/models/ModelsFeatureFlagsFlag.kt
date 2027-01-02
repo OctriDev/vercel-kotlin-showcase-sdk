@@ -17,10 +17,11 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import com.fasterxml.jackson.databind.exc.MismatchedInputException
 import dev.octri.showcase.vercel.SdkResource
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class FlagEnvironmentsValueFallthroughVariant(
     val type: FlagEnvironmentsValueFallthroughVariantTypeEnum,
-    val variantId: String
+    val variantId: String,
 ) : SdkResource(), FlagEnvironmentsValueFallthrough
 
 enum class FlagEnvironmentsValueFallthroughVariantTypeEnum(@JsonValue val value: String) {
@@ -31,23 +32,25 @@ enum class FlagEnvironmentsValueFallthroughVariantTypeEnum(@JsonValue val value:
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 data class FlagEnvironmentsValueFallthroughSplitBase(
     val attribute: String,
     val kind: String,
-    val type: FlagEnvironmentsValueFallthroughSplitBaseTypeEnum
+    val type: FlagEnvironmentsValueFallthroughSplitBaseTypeEnum,
 ) : SdkResource()
 
-class FlagEnvironmentsValueFallthroughSplitBaseTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class FlagEnvironmentsValueFallthroughSplitBaseTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is FlagEnvironmentsValueFallthroughSplitBaseTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -55,16 +58,18 @@ class FlagEnvironmentsValueFallthroughSplitBaseTypeEnum private constructor(
         @JvmField val ENTITY = FlagEnvironmentsValueFallthroughSplitBaseTypeEnum("entity")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = FlagEnvironmentsValueFallthroughSplitBaseTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = FlagEnvironmentsValueFallthroughSplitBaseTypeEnum(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class FlagEnvironmentsValueFallthroughSplit(
     val base: FlagEnvironmentsValueFallthroughSplitBase,
     val defaultVariantId: String,
     val type: FlagEnvironmentsValueFallthroughSplitTypeEnum,
-    val weights: Map<String, Double>
+    val weights: Map<String, Double>,
 ) : SdkResource(), FlagEnvironmentsValueFallthrough
 
 enum class FlagEnvironmentsValueFallthroughSplitTypeEnum(@JsonValue val value: String) {
@@ -75,23 +80,25 @@ enum class FlagEnvironmentsValueFallthroughSplitTypeEnum(@JsonValue val value: S
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 data class FlagEnvironmentsValueFallthroughRolloutBase(
     val attribute: String,
     val kind: String,
-    val type: FlagEnvironmentsValueFallthroughRolloutBaseTypeEnum
+    val type: FlagEnvironmentsValueFallthroughRolloutBaseTypeEnum,
 ) : SdkResource()
 
-class FlagEnvironmentsValueFallthroughRolloutBaseTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class FlagEnvironmentsValueFallthroughRolloutBaseTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is FlagEnvironmentsValueFallthroughRolloutBaseTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -99,16 +106,18 @@ class FlagEnvironmentsValueFallthroughRolloutBaseTypeEnum private constructor(
         @JvmField val ENTITY = FlagEnvironmentsValueFallthroughRolloutBaseTypeEnum("entity")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = FlagEnvironmentsValueFallthroughRolloutBaseTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = FlagEnvironmentsValueFallthroughRolloutBaseTypeEnum(value)
     }
 }
 
 data class FlagEnvironmentsValueFallthroughRolloutSlotsItem(
     val durationMs: Double,
-    val promille: Double
+    val promille: Double,
 ) : SdkResource()
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class FlagEnvironmentsValueFallthroughRollout(
     val base: FlagEnvironmentsValueFallthroughRolloutBase,
     val defaultVariantId: String,
@@ -117,7 +126,7 @@ data class FlagEnvironmentsValueFallthroughRollout(
     val slots: List<FlagEnvironmentsValueFallthroughRolloutSlotsItem>,
     val startTimestamp: Double,
     val type: FlagEnvironmentsValueFallthroughRolloutTypeEnum,
-    val finalPromille: Double? = null
+    val finalPromille: Double? = null,
 ) : SdkResource(), FlagEnvironmentsValueFallthrough
 
 enum class FlagEnvironmentsValueFallthroughRolloutTypeEnum(@JsonValue val value: String) {
@@ -128,12 +137,14 @@ enum class FlagEnvironmentsValueFallthroughRolloutTypeEnum(@JsonValue val value:
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class FlagEnvironmentsValueFallthroughExperiment(
     val type: FlagEnvironmentsValueFallthroughExperimentTypeEnum
 ) : SdkResource(), FlagEnvironmentsValueFallthrough
@@ -146,8 +157,9 @@ enum class FlagEnvironmentsValueFallthroughExperimentTypeEnum(@JsonValue val val
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
@@ -156,16 +168,22 @@ enum class FlagEnvironmentsValueFallthroughExperimentTypeEnum(@JsonValue val val
     JsonSubTypes.Type(value = FlagEnvironmentsValueFallthroughVariant::class, name = "variant"),
     JsonSubTypes.Type(value = FlagEnvironmentsValueFallthroughSplit::class, name = "split"),
     JsonSubTypes.Type(value = FlagEnvironmentsValueFallthroughRollout::class, name = "rollout"),
-    JsonSubTypes.Type(value = FlagEnvironmentsValueFallthroughExperiment::class, name = "experiment")
+    JsonSubTypes.Type(
+        value = FlagEnvironmentsValueFallthroughExperiment::class,
+        name = "experiment",
+    ),
 )
 sealed interface FlagEnvironmentsValueFallthrough
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class FlagEnvironmentsValueRulesItemConditionsItemLhsSegment(
     val type: FlagEnvironmentsValueRulesItemConditionsItemLhsSegmentTypeEnum
 ) : SdkResource(), FlagEnvironmentsValueRulesItemConditionsItemLhs
 
-enum class FlagEnvironmentsValueRulesItemConditionsItemLhsSegmentTypeEnum(@JsonValue val value: String) {
+enum class FlagEnvironmentsValueRulesItemConditionsItemLhsSegmentTypeEnum(
+    @JsonValue val value: String
+) {
     SEGMENT("segment");
 
     override fun toString() = value
@@ -173,19 +191,23 @@ enum class FlagEnvironmentsValueRulesItemConditionsItemLhsSegmentTypeEnum(@JsonV
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class FlagEnvironmentsValueRulesItemConditionsItemLhsEntity(
     val attribute: String,
     val kind: String,
-    val type: FlagEnvironmentsValueRulesItemConditionsItemLhsEntityTypeEnum
+    val type: FlagEnvironmentsValueRulesItemConditionsItemLhsEntityTypeEnum,
 ) : SdkResource(), FlagEnvironmentsValueRulesItemConditionsItemLhs
 
-enum class FlagEnvironmentsValueRulesItemConditionsItemLhsEntityTypeEnum(@JsonValue val value: String) {
+enum class FlagEnvironmentsValueRulesItemConditionsItemLhsEntityTypeEnum(
+    @JsonValue val value: String
+) {
     ENTITY("entity");
 
     override fun toString() = value
@@ -193,56 +215,73 @@ enum class FlagEnvironmentsValueRulesItemConditionsItemLhsEntityTypeEnum(@JsonVa
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 @JsonTypeInfo(use = JsonTypeInfo.Id.NAME, property = "type", visible = true)
 @JsonSubTypes(
-    JsonSubTypes.Type(value = FlagEnvironmentsValueRulesItemConditionsItemLhsSegment::class, name = "segment"),
-    JsonSubTypes.Type(value = FlagEnvironmentsValueRulesItemConditionsItemLhsEntity::class, name = "entity")
+    JsonSubTypes.Type(
+        value = FlagEnvironmentsValueRulesItemConditionsItemLhsSegment::class,
+        name = "segment",
+    ),
+    JsonSubTypes.Type(
+        value = FlagEnvironmentsValueRulesItemConditionsItemLhsEntity::class,
+        name = "entity",
+    ),
 )
 sealed interface FlagEnvironmentsValueRulesItemConditionsItemLhs
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class FlagEnvironmentsValueRulesItemConditionsItemRhsWithItems(
     val items: List<FlagEnvironmentsValueRulesItemConditionsItemRhsWithItemsItemsItem>,
-    val type: FlagEnvironmentsValueRulesItemConditionsItemRhsWithItemsTypeEnum
+    val type: FlagEnvironmentsValueRulesItemConditionsItemRhsWithItemsTypeEnum,
 ) : SdkResource(), FlagEnvironmentsValueRulesItemConditionsItemRhs
 
-class FlagEnvironmentsValueRulesItemConditionsItemRhsWithItemsTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class FlagEnvironmentsValueRulesItemConditionsItemRhsWithItemsTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is FlagEnvironmentsValueRulesItemConditionsItemRhsWithItemsTypeEnum && value == other.value
+        other is FlagEnvironmentsValueRulesItemConditionsItemRhsWithItemsTypeEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val LIST = FlagEnvironmentsValueRulesItemConditionsItemRhsWithItemsTypeEnum("list")
-        @JvmField val LIST_INLINE = FlagEnvironmentsValueRulesItemConditionsItemRhsWithItemsTypeEnum("list/inline")
+        @JvmField
+        val LIST = FlagEnvironmentsValueRulesItemConditionsItemRhsWithItemsTypeEnum("list")
+        @JvmField
+        val LIST_INLINE =
+            FlagEnvironmentsValueRulesItemConditionsItemRhsWithItemsTypeEnum("list/inline")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = FlagEnvironmentsValueRulesItemConditionsItemRhsWithItemsTypeEnum(value)
+        fun fromValue(value: String) =
+            FlagEnvironmentsValueRulesItemConditionsItemRhsWithItemsTypeEnum(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class FlagEnvironmentsValueRulesItemConditionsItemRhsRegex(
     val flags: String,
     val pattern: String,
-    val type: FlagEnvironmentsValueRulesItemConditionsItemRhsRegexTypeEnum
+    val type: FlagEnvironmentsValueRulesItemConditionsItemRhsRegexTypeEnum,
 ) : SdkResource(), FlagEnvironmentsValueRulesItemConditionsItemRhs
 
-class FlagEnvironmentsValueRulesItemConditionsItemRhsRegexTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class FlagEnvironmentsValueRulesItemConditionsItemRhsRegexTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is FlagEnvironmentsValueRulesItemConditionsItemRhsRegexTypeEnum && value == other.value
+        other is FlagEnvironmentsValueRulesItemConditionsItemRhsRegexTypeEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -250,7 +289,9 @@ class FlagEnvironmentsValueRulesItemConditionsItemRhsRegexTypeEnum private const
         @JvmField val REGEX = FlagEnvironmentsValueRulesItemConditionsItemRhsRegexTypeEnum("regex")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = FlagEnvironmentsValueRulesItemConditionsItemRhsRegexTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            FlagEnvironmentsValueRulesItemConditionsItemRhsRegexTypeEnum(value)
     }
 }
 
@@ -264,83 +305,114 @@ sealed interface FlagEnvironmentsValueRulesItemConditionsItemRhs {
         ): FlagEnvironmentsValueRulesItemConditionsItemRhs {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val objectTypes: List<Class<out FlagEnvironmentsValueRulesItemConditionsItemRhs>> = listOf(
-                FlagEnvironmentsValueRulesItemConditionsItemRhsWithItems::class.java,
-                FlagEnvironmentsValueRulesItemConditionsItemRhsRegex::class.java
-            )
-            dev.octri.showcase.vercel.sdkObjectBranch(mapper, node, objectTypes)?.let { return it }
+            val objectTypes: List<Class<out FlagEnvironmentsValueRulesItemConditionsItemRhs>> =
+                listOf(
+                    FlagEnvironmentsValueRulesItemConditionsItemRhsWithItems::class.java,
+                    FlagEnvironmentsValueRulesItemConditionsItemRhsRegex::class.java,
+                )
+            dev.octri.showcase.vercel.sdkObjectBranch(mapper, node, objectTypes)?.let {
+                return it
+            }
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                node.isNumber -> DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
-                node.isBoolean -> BooleanValue(mapper.convertValue(node, object : TypeReference<Boolean>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    FlagEnvironmentsValueRulesItemConditionsItemRhs::class.java,
-                    "no FlagEnvironmentsValueRulesItemConditionsItemRhs branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                node.isNumber ->
+                    DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
+                node.isBoolean ->
+                    BooleanValue(mapper.convertValue(node, object : TypeReference<Boolean>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        FlagEnvironmentsValueRulesItemConditionsItemRhs::class.java,
+                        "no FlagEnvironmentsValueRulesItemConditionsItemRhs branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class StringValue(@get:JsonValue val value: String) : FlagEnvironmentsValueRulesItemConditionsItemRhs
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class StringValue(@get:JsonValue val value: String) :
+        FlagEnvironmentsValueRulesItemConditionsItemRhs
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class DoubleValue(@get:JsonValue val value: Double) : FlagEnvironmentsValueRulesItemConditionsItemRhs
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class DoubleValue(@get:JsonValue val value: Double) :
+        FlagEnvironmentsValueRulesItemConditionsItemRhs
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class BooleanValue(@get:JsonValue val value: Boolean) : FlagEnvironmentsValueRulesItemConditionsItemRhs
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class BooleanValue(@get:JsonValue val value: Boolean) :
+        FlagEnvironmentsValueRulesItemConditionsItemRhs
 
     companion object {
         fun of(value: String): FlagEnvironmentsValueRulesItemConditionsItemRhs = StringValue(value)
+
         fun of(value: Double): FlagEnvironmentsValueRulesItemConditionsItemRhs = DoubleValue(value)
-        fun of(value: Boolean): FlagEnvironmentsValueRulesItemConditionsItemRhs = BooleanValue(value)
+
+        fun of(value: Boolean): FlagEnvironmentsValueRulesItemConditionsItemRhs =
+            BooleanValue(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class FlagEnvironmentsValueRulesItemConditionsItemRhsWithItemsItemsItemWithNumberValue(
     val value: Double,
     val label: String? = null,
-    val note: String? = null
+    val note: String? = null,
 ) : SdkResource(), FlagEnvironmentsValueRulesItemConditionsItemRhsWithItemsItemsItem
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class FlagEnvironmentsValueRulesItemConditionsItemRhsWithItemsItemsItemWithStringValue(
     val value: String,
     val label: String? = null,
-    val note: String? = null
+    val note: String? = null,
 ) : SdkResource(), FlagEnvironmentsValueRulesItemConditionsItemRhsWithItemsItemsItem
 
-@JsonDeserialize(using = FlagEnvironmentsValueRulesItemConditionsItemRhsWithItemsItemsItem.Deserializer::class)
+@JsonDeserialize(
+    using = FlagEnvironmentsValueRulesItemConditionsItemRhsWithItemsItemsItem.Deserializer::class
+)
 sealed interface FlagEnvironmentsValueRulesItemConditionsItemRhsWithItemsItemsItem {
     /** Chooses the branch this payload is shaped like. */
-    class Deserializer : JsonDeserializer<FlagEnvironmentsValueRulesItemConditionsItemRhsWithItemsItemsItem>() {
+    class Deserializer :
+        JsonDeserializer<FlagEnvironmentsValueRulesItemConditionsItemRhsWithItemsItemsItem>() {
         override fun deserialize(
             parser: JsonParser,
             context: DeserializationContext,
         ): FlagEnvironmentsValueRulesItemConditionsItemRhsWithItemsItemsItem {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val objectTypes: List<Class<out FlagEnvironmentsValueRulesItemConditionsItemRhsWithItemsItemsItem>> =
+            val objectTypes:
+                List<Class<out FlagEnvironmentsValueRulesItemConditionsItemRhsWithItemsItemsItem>> =
                 listOf(
-                FlagEnvironmentsValueRulesItemConditionsItemRhsWithItemsItemsItemWithNumberValue::class.java,
-                FlagEnvironmentsValueRulesItemConditionsItemRhsWithItemsItemsItemWithStringValue::class.java
-            )
-            dev.octri.showcase.vercel.sdkObjectBranch(mapper, node, objectTypes)?.let { return it }
+                    FlagEnvironmentsValueRulesItemConditionsItemRhsWithItemsItemsItemWithNumberValue::class
+                        .java,
+                    FlagEnvironmentsValueRulesItemConditionsItemRhsWithItemsItemsItemWithStringValue::class
+                        .java,
+                )
+            dev.octri.showcase.vercel.sdkObjectBranch(mapper, node, objectTypes)?.let {
+                return it
+            }
             return when {
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    FlagEnvironmentsValueRulesItemConditionsItemRhsWithItemsItemsItem::class.java,
-                    "no FlagEnvironmentsValueRulesItemConditionsItemRhsWithItemsItemsItem branch accepts this payload")
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        FlagEnvironmentsValueRulesItemConditionsItemRhsWithItemsItemsItem::class
+                            .java,
+                        "no FlagEnvironmentsValueRulesItemConditionsItemRhsWithItemsItemsItem branch accepts this payload",
+                    )
             }
         }
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class FlagEnvironmentsValueRulesItemOutcomeVariant(
     val type: FlagEnvironmentsValueRulesItemOutcomeVariantTypeEnum,
-    val variantId: String
+    val variantId: String,
 ) : SdkResource(), FlagEnvironmentsValueRulesItemOutcome
 
 enum class FlagEnvironmentsValueRulesItemOutcomeVariantTypeEnum(@JsonValue val value: String) {
@@ -351,23 +423,25 @@ enum class FlagEnvironmentsValueRulesItemOutcomeVariantTypeEnum(@JsonValue val v
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 data class FlagEnvironmentsValueRulesItemOutcomeSplitBase(
     val attribute: String,
     val kind: String,
-    val type: FlagEnvironmentsValueRulesItemOutcomeSplitBaseTypeEnum
+    val type: FlagEnvironmentsValueRulesItemOutcomeSplitBaseTypeEnum,
 ) : SdkResource()
 
-class FlagEnvironmentsValueRulesItemOutcomeSplitBaseTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class FlagEnvironmentsValueRulesItemOutcomeSplitBaseTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is FlagEnvironmentsValueRulesItemOutcomeSplitBaseTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -375,16 +449,18 @@ class FlagEnvironmentsValueRulesItemOutcomeSplitBaseTypeEnum private constructor
         @JvmField val ENTITY = FlagEnvironmentsValueRulesItemOutcomeSplitBaseTypeEnum("entity")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = FlagEnvironmentsValueRulesItemOutcomeSplitBaseTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = FlagEnvironmentsValueRulesItemOutcomeSplitBaseTypeEnum(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class FlagEnvironmentsValueRulesItemOutcomeSplit(
     val base: FlagEnvironmentsValueRulesItemOutcomeSplitBase,
     val defaultVariantId: String,
     val type: FlagEnvironmentsValueRulesItemOutcomeSplitTypeEnum,
-    val weights: Map<String, Double>
+    val weights: Map<String, Double>,
 ) : SdkResource(), FlagEnvironmentsValueRulesItemOutcome
 
 enum class FlagEnvironmentsValueRulesItemOutcomeSplitTypeEnum(@JsonValue val value: String) {
@@ -395,23 +471,25 @@ enum class FlagEnvironmentsValueRulesItemOutcomeSplitTypeEnum(@JsonValue val val
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 data class FlagEnvironmentsValueRulesItemOutcomeRolloutBase(
     val attribute: String,
     val kind: String,
-    val type: FlagEnvironmentsValueRulesItemOutcomeRolloutBaseTypeEnum
+    val type: FlagEnvironmentsValueRulesItemOutcomeRolloutBaseTypeEnum,
 ) : SdkResource()
 
-class FlagEnvironmentsValueRulesItemOutcomeRolloutBaseTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class FlagEnvironmentsValueRulesItemOutcomeRolloutBaseTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is FlagEnvironmentsValueRulesItemOutcomeRolloutBaseTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -419,16 +497,19 @@ class FlagEnvironmentsValueRulesItemOutcomeRolloutBaseTypeEnum private construct
         @JvmField val ENTITY = FlagEnvironmentsValueRulesItemOutcomeRolloutBaseTypeEnum("entity")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = FlagEnvironmentsValueRulesItemOutcomeRolloutBaseTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            FlagEnvironmentsValueRulesItemOutcomeRolloutBaseTypeEnum(value)
     }
 }
 
 data class FlagEnvironmentsValueRulesItemOutcomeRolloutSlotsItem(
     val durationMs: Double,
-    val promille: Double
+    val promille: Double,
 ) : SdkResource()
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class FlagEnvironmentsValueRulesItemOutcomeRollout(
     val base: FlagEnvironmentsValueRulesItemOutcomeRolloutBase,
     val defaultVariantId: String,
@@ -437,7 +518,7 @@ data class FlagEnvironmentsValueRulesItemOutcomeRollout(
     val slots: List<FlagEnvironmentsValueRulesItemOutcomeRolloutSlotsItem>,
     val startTimestamp: Double,
     val type: FlagEnvironmentsValueRulesItemOutcomeRolloutTypeEnum,
-    val finalPromille: Double? = null
+    val finalPromille: Double? = null,
 ) : SdkResource(), FlagEnvironmentsValueRulesItemOutcome
 
 enum class FlagEnvironmentsValueRulesItemOutcomeRolloutTypeEnum(@JsonValue val value: String) {
@@ -448,12 +529,14 @@ enum class FlagEnvironmentsValueRulesItemOutcomeRolloutTypeEnum(@JsonValue val v
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class FlagEnvironmentsValueRulesItemOutcomeExperiment(
     val type: FlagEnvironmentsValueRulesItemOutcomeExperimentTypeEnum
 ) : SdkResource(), FlagEnvironmentsValueRulesItemOutcome
@@ -466,17 +549,27 @@ enum class FlagEnvironmentsValueRulesItemOutcomeExperimentTypeEnum(@JsonValue va
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 @JsonTypeInfo(use = JsonTypeInfo.Id.NAME, property = "type", visible = true)
 @JsonSubTypes(
-    JsonSubTypes.Type(value = FlagEnvironmentsValueRulesItemOutcomeVariant::class, name = "variant"),
+    JsonSubTypes.Type(
+        value = FlagEnvironmentsValueRulesItemOutcomeVariant::class,
+        name = "variant",
+    ),
     JsonSubTypes.Type(value = FlagEnvironmentsValueRulesItemOutcomeSplit::class, name = "split"),
-    JsonSubTypes.Type(value = FlagEnvironmentsValueRulesItemOutcomeRollout::class, name = "rollout"),
-    JsonSubTypes.Type(value = FlagEnvironmentsValueRulesItemOutcomeExperiment::class, name = "experiment")
+    JsonSubTypes.Type(
+        value = FlagEnvironmentsValueRulesItemOutcomeRollout::class,
+        name = "rollout",
+    ),
+    JsonSubTypes.Type(
+        value = FlagEnvironmentsValueRulesItemOutcomeExperiment::class,
+        name = "experiment",
+    ),
 )
 sealed interface FlagEnvironmentsValueRulesItemOutcome
 
@@ -491,37 +584,57 @@ sealed interface FlagVariantsItemValue {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                node.isNumber -> DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
-                node.isObject -> MapValue(mapper.convertValue(node, object : TypeReference<Map<String, Any>>() {}))
-                node.isArray -> ListValue(mapper.convertValue(node, object : TypeReference<List<Any>>() {}))
-                node.isBoolean -> BooleanValue(mapper.convertValue(node, object : TypeReference<Boolean>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser, FlagVariantsItemValue::class.java, "no FlagVariantsItemValue branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                node.isNumber ->
+                    DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
+                node.isObject ->
+                    MapValue(
+                        mapper.convertValue(node, object : TypeReference<Map<String, Any>>() {})
+                    )
+                node.isArray ->
+                    ListValue(mapper.convertValue(node, object : TypeReference<List<Any>>() {}))
+                node.isBoolean ->
+                    BooleanValue(mapper.convertValue(node, object : TypeReference<Boolean>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        FlagVariantsItemValue::class.java,
+                        "no FlagVariantsItemValue branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class StringValue(@get:JsonValue val value: String) : FlagVariantsItemValue
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class DoubleValue(@get:JsonValue val value: Double) : FlagVariantsItemValue
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class MapValue(@get:JsonValue val value: Map<String, Any>) : FlagVariantsItemValue
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class ListValue(@get:JsonValue val value: List<Any>) : FlagVariantsItemValue
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class BooleanValue(@get:JsonValue val value: Boolean) : FlagVariantsItemValue
 
     companion object {
         fun of(value: String): FlagVariantsItemValue = StringValue(value)
+
         fun of(value: Double): FlagVariantsItemValue = DoubleValue(value)
+
         fun of(value: Map<String, Any>): FlagVariantsItemValue = MapValue(value)
+
         fun of(value: List<Any>): FlagVariantsItemValue = ListValue(value)
+
         fun of(value: Boolean): FlagVariantsItemValue = BooleanValue(value)
     }
 }

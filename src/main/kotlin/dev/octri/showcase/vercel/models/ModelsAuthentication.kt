@@ -18,81 +18,50 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import com.fasterxml.jackson.databind.exc.MismatchedInputException
 import dev.octri.showcase.vercel.SdkResource
 
-/**
- * Authentication token metadata.
- */
+/** Authentication token metadata. */
 data class AuthToken(
-    /**
-     * Timestamp (in milliseconds) of when the token was most recently used.
-     */
+    /** Timestamp (in milliseconds) of when the token was most recently used. */
     val activeAt: Double,
-    /**
-     * Timestamp (in milliseconds) of when the token was created.
-     */
+    /** Timestamp (in milliseconds) of when the token was created. */
     val createdAt: Double,
-    /**
-     * The unique identifier of the token.
-     */
+    /** The unique identifier of the token. */
     val id: String,
-    /**
-     * The human-readable name of the token.
-     */
+    /** The human-readable name of the token. */
     val name: String,
-    /**
-     * The type of the token.
-     */
+    /** The type of the token. */
     val type: String,
-    /**
-     * Timestamp (in milliseconds) of when the token expires.
-     */
+    /** Timestamp (in milliseconds) of when the token expires. */
     val expiresAt: Double? = null,
-    /**
-     * Timestamp (in milliseconds) of when the token was marked as leaked.
-     */
+    /** Timestamp (in milliseconds) of when the token was marked as leaked. */
     val leakedAt: Double? = null,
-    /**
-     * URL where the token was discovered as leaked.
-     */
+    /** URL where the token was discovered as leaked. */
     val leakedUrl: String? = null,
-    /**
-     * The origin of how the token was created.
-     */
+    /** The origin of how the token was created. */
     val origin: String? = null,
-    /**
-     * The token's prefix, for identification purposes.
-     */
+    /** The token's prefix, for identification purposes. */
     val prefix: String? = null,
-    /**
-     * Timestamp (in milliseconds) of when the token was revoked.
-     */
+    /** Timestamp (in milliseconds) of when the token was revoked. */
     val revokedAt: Double? = null,
-    /**
-     * The access scopes granted to the token.
-     */
+    /** The access scopes granted to the token. */
     val scopes: List<AuthTokenScopesItem>? = null,
-    /**
-     * The last few characters of the token, for identification purposes.
-     */
-    val suffix: String? = null
+    /** The last few characters of the token, for identification purposes. */
+    val suffix: String? = null,
 ) : SdkResource()
 
 data class AuthTokenScopesItemUserSudo(
     val expiresAt: Double,
-    /**
-     * Possible step-up auth origins
-     */
+    /** Possible step-up auth origins */
     val origin: AuthTokenScopesItemUserSudoOriginEnum,
-    val verifiedAt: Double? = null
+    val verifiedAt: Double? = null,
 ) : SdkResource()
 
-/**
- * Possible step-up auth origins
- */
-class AuthTokenScopesItemUserSudoOriginEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is AuthTokenScopesItemUserSudoOriginEnum && value == other.value
+/** Possible step-up auth origins */
+class AuthTokenScopesItemUserSudoOriginEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is AuthTokenScopesItemUserSudoOriginEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -104,17 +73,19 @@ class AuthTokenScopesItemUserSudoOriginEnum private constructor(
         @JvmField val WEBAUTHN = AuthTokenScopesItemUserSudoOriginEnum("webauthn")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = AuthTokenScopesItemUserSudoOriginEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = AuthTokenScopesItemUserSudoOriginEnum(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class AuthTokenScopesItemUser(
     val createdAt: Double,
     val type: AuthTokenScopesItemUserTypeEnum,
     val expiresAt: Double? = null,
     val origin: AuthTokenScopesItemUserOriginEnum? = null,
-    val sudo: AuthTokenScopesItemUserSudo? = null
+    val sudo: AuthTokenScopesItemUserSudo? = null,
 ) : SdkResource(), AuthTokenScopesItem
 
 enum class AuthTokenScopesItemUserTypeEnum(@JsonValue val value: String) {
@@ -125,16 +96,18 @@ enum class AuthTokenScopesItemUserTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-class AuthTokenScopesItemUserOriginEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is AuthTokenScopesItemUserOriginEnum && value == other.value
+class AuthTokenScopesItemUserOriginEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is AuthTokenScopesItemUserOriginEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -158,17 +131,19 @@ class AuthTokenScopesItemUserOriginEnum private constructor(
         @JvmField val TOKEN_EXCHANGE_OIDC = AuthTokenScopesItemUserOriginEnum("token-exchange-oidc")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = AuthTokenScopesItemUserOriginEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = AuthTokenScopesItemUserOriginEnum(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class AuthTokenScopesItemTeam(
     val createdAt: Double,
     val teamId: String,
     val type: AuthTokenScopesItemTeamTypeEnum,
     val expiresAt: Double? = null,
-    val origin: AuthTokenScopesItemTeamOriginEnum? = null
+    val origin: AuthTokenScopesItemTeamOriginEnum? = null,
 ) : SdkResource(), AuthTokenScopesItem
 
 enum class AuthTokenScopesItemTeamTypeEnum(@JsonValue val value: String) {
@@ -179,16 +154,18 @@ enum class AuthTokenScopesItemTeamTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-class AuthTokenScopesItemTeamOriginEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is AuthTokenScopesItemTeamOriginEnum && value == other.value
+class AuthTokenScopesItemTeamOriginEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is AuthTokenScopesItemTeamOriginEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -212,48 +189,36 @@ class AuthTokenScopesItemTeamOriginEnum private constructor(
         @JvmField val TOKEN_EXCHANGE_OIDC = AuthTokenScopesItemTeamOriginEnum("token-exchange-oidc")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = AuthTokenScopesItemTeamOriginEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = AuthTokenScopesItemTeamOriginEnum(value)
     }
 }
 
 @JsonTypeInfo(use = JsonTypeInfo.Id.NAME, property = "type", visible = true)
 @JsonSubTypes(
     JsonSubTypes.Type(value = AuthTokenScopesItemUser::class, name = "user"),
-    JsonSubTypes.Type(value = AuthTokenScopesItemTeam::class, name = "team")
+    JsonSubTypes.Type(value = AuthTokenScopesItemTeam::class, name = "team"),
 )
 sealed interface AuthTokenScopesItem
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ExchangeSsoTokenBodyAuthorizationCode(
-    /**
-     * The sensitive code received from Vercel
-     */
+    /** The sensitive code received from Vercel */
     val code: String,
-    /**
-     * The integration client id
-     */
+    /** The integration client id */
     @JsonProperty("client_id") val clientId: String,
-    /**
-     * The integration client secret
-     */
+    /** The integration client secret */
     @JsonProperty("client_secret") val clientSecret: String,
-    /**
-     * The grant type, when using x-www-form-urlencoded content type
-     */
+    /** The grant type, when using x-www-form-urlencoded content type */
     @JsonProperty("grant_type") val grantType: ExchangeSsoTokenBodyAuthorizationCodeGrantTypeEnum,
-    /**
-     * The state received from the initialization request
-     */
+    /** The state received from the initialization request */
     val state: String? = null,
-    /**
-     * The integration redirect URI
-     */
-    @JsonProperty("redirect_uri") val redirectUri: String? = null
+    /** The integration redirect URI */
+    @JsonProperty("redirect_uri") val redirectUri: String? = null,
 ) : SdkResource(), ExchangeSsoTokenBody
 
-/**
- * The grant type, when using x-www-form-urlencoded content type
- */
+/** The grant type, when using x-www-form-urlencoded content type */
 enum class ExchangeSsoTokenBodyAuthorizationCodeGrantTypeEnum(@JsonValue val value: String) {
     AUTHORIZATION_CODE("authorization_code");
 
@@ -262,34 +227,26 @@ enum class ExchangeSsoTokenBodyAuthorizationCodeGrantTypeEnum(@JsonValue val val
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ExchangeSsoTokenBodyRefreshToken(
-    /**
-     * The refresh token received from previous token exchange
-     */
+    /** The refresh token received from previous token exchange */
     @JsonProperty("refresh_token") val refreshToken: String,
-    /**
-     * The integration client id
-     */
+    /** The integration client id */
     @JsonProperty("client_id") val clientId: String,
-    /**
-     * The integration client secret
-     */
+    /** The integration client secret */
     @JsonProperty("client_secret") val clientSecret: String,
-    /**
-     * The grant type, when using x-www-form-urlencoded content type
-     */
-    @JsonProperty("grant_type") val grantType: ExchangeSsoTokenBodyRefreshTokenGrantTypeEnum
+    /** The grant type, when using x-www-form-urlencoded content type */
+    @JsonProperty("grant_type") val grantType: ExchangeSsoTokenBodyRefreshTokenGrantTypeEnum,
 ) : SdkResource(), ExchangeSsoTokenBody
 
-/**
- * The grant type, when using x-www-form-urlencoded content type
- */
+/** The grant type, when using x-www-form-urlencoded content type */
 enum class ExchangeSsoTokenBodyRefreshTokenGrantTypeEnum(@JsonValue val value: String) {
     REFRESH_TOKEN("refresh_token");
 
@@ -298,34 +255,40 @@ enum class ExchangeSsoTokenBodyRefreshTokenGrantTypeEnum(@JsonValue val value: S
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 @JsonTypeInfo(use = JsonTypeInfo.Id.NAME, property = "grant_type", visible = true)
 @JsonSubTypes(
-    JsonSubTypes.Type(value = ExchangeSsoTokenBodyAuthorizationCode::class, name = "authorization_code"),
-    JsonSubTypes.Type(value = ExchangeSsoTokenBodyRefreshToken::class, name = "refresh_token")
+    JsonSubTypes.Type(
+        value = ExchangeSsoTokenBodyAuthorizationCode::class,
+        name = "authorization_code",
+    ),
+    JsonSubTypes.Type(value = ExchangeSsoTokenBodyRefreshToken::class, name = "refresh_token"),
 )
 sealed interface ExchangeSsoTokenBody
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ExchangeSsoTokenResponseWithOptionalExpiresIn(
     @get:JsonInclude @JsonProperty("access_token") val accessToken: String?,
     @JsonProperty("id_token") val idToken: String,
     @get:JsonInclude @JsonProperty("token_type") val tokenType: String?,
     @JsonProperty("expires_in") val expiresIn: Double? = null,
-    @JsonProperty("refresh_token") val refreshToken: String? = null
+    @JsonProperty("refresh_token") val refreshToken: String? = null,
 ) : SdkResource(), ExchangeSsoTokenResponse
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ExchangeSsoTokenResponseWithExpiresIn(
     @JsonProperty("access_token") val accessToken: String,
     @JsonProperty("expires_in") val expiresIn: Double,
     @JsonProperty("id_token") val idToken: String,
     @JsonProperty("refresh_token") val refreshToken: String,
-    @JsonProperty("token_type") val tokenType: String
+    @JsonProperty("token_type") val tokenType: String,
 ) : SdkResource(), ExchangeSsoTokenResponse
 
 @JsonDeserialize(using = ExchangeSsoTokenResponse.Deserializer::class)
@@ -338,16 +301,21 @@ sealed interface ExchangeSsoTokenResponse {
         ): ExchangeSsoTokenResponse {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val objectTypes: List<Class<out ExchangeSsoTokenResponse>> = listOf(
-                ExchangeSsoTokenResponseWithOptionalExpiresIn::class.java,
-                ExchangeSsoTokenResponseWithExpiresIn::class.java
-            )
-            dev.octri.showcase.vercel.sdkObjectBranch(mapper, node, objectTypes)?.let { return it }
+            val objectTypes: List<Class<out ExchangeSsoTokenResponse>> =
+                listOf(
+                    ExchangeSsoTokenResponseWithOptionalExpiresIn::class.java,
+                    ExchangeSsoTokenResponseWithExpiresIn::class.java,
+                )
+            dev.octri.showcase.vercel.sdkObjectBranch(mapper, node, objectTypes)?.let {
+                return it
+            }
             return when {
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    ExchangeSsoTokenResponse::class.java,
-                    "no ExchangeSsoTokenResponse branch accepts this payload")
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        ExchangeSsoTokenResponse::class.java,
+                        "no ExchangeSsoTokenResponse branch accepts this payload",
+                    )
             }
         }
     }
@@ -356,23 +324,25 @@ sealed interface ExchangeSsoTokenResponse {
 data class ListAuthTokensResponseWithObjectPaginationPagination(
     val count: Double,
     @get:JsonInclude val next: String?,
-    @get:JsonInclude val prev: String?
+    @get:JsonInclude val prev: String?,
 ) : SdkResource()
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ListAuthTokensResponseWithObjectPagination(
     val pagination: ListAuthTokensResponseWithObjectPaginationPagination,
-    val tokens: List<AuthToken>
+    val tokens: List<AuthToken>,
 ) : SdkResource(), ListAuthTokensResponse
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ListAuthTokensResponseWithPaginationPagination(
     /**
-     * This object contains information related to the pagination of the current request, including the necessary
-     * parameters to get the next or previous page of data.
+     * This object contains information related to the pagination of the current request, including
+     * the necessary parameters to get the next or previous page of data.
      */
     val pagination: Pagination,
-    val tokens: List<AuthToken>
+    val tokens: List<AuthToken>,
 ) : SdkResource(), ListAuthTokensResponse
 
 @JsonDeserialize(using = ListAuthTokensResponse.Deserializer::class)
@@ -385,14 +355,21 @@ sealed interface ListAuthTokensResponse {
         ): ListAuthTokensResponse {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val objectTypes: List<Class<out ListAuthTokensResponse>> = listOf(
-                ListAuthTokensResponseWithObjectPagination::class.java,
-                ListAuthTokensResponseWithPaginationPagination::class.java
-            )
-            dev.octri.showcase.vercel.sdkObjectBranch(mapper, node, objectTypes)?.let { return it }
+            val objectTypes: List<Class<out ListAuthTokensResponse>> =
+                listOf(
+                    ListAuthTokensResponseWithObjectPagination::class.java,
+                    ListAuthTokensResponseWithPaginationPagination::class.java,
+                )
+            dev.octri.showcase.vercel.sdkObjectBranch(mapper, node, objectTypes)?.let {
+                return it
+            }
             return when {
-                else -> throw MismatchedInputException.from(
-                    parser, ListAuthTokensResponse::class.java, "no ListAuthTokensResponse branch accepts this payload")
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        ListAuthTokensResponse::class.java,
+                        "no ListAuthTokensResponse branch accepts this payload",
+                    )
             }
         }
     }

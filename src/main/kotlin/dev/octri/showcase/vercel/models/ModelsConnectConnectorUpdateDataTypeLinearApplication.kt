@@ -20,181 +20,108 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import com.fasterxml.jackson.databind.exc.MismatchedInputException
 import dev.octri.showcase.vercel.SdkResource
 
-/**
- * Linear OAuth application metadata.
- */
+/** Linear OAuth application metadata. */
 data class ConnectConnectorUpdateDataTypeLinearApplication(
-    /**
-     * Linear OAuth application ID.
-     */
+    /** Linear OAuth application ID. */
     val id: String,
-    /**
-     * Linear OAuth client ID.
-     */
+    /** Linear OAuth client ID. */
     val clientId: String,
-    /**
-     * Linear OAuth application name.
-     */
+    /** Linear OAuth application name. */
     val name: String,
-    /**
-     * Linear OAuth application description.
-     */
+    /** Linear OAuth application description. */
     val description: String? = null,
-    /**
-     * Linear OAuth application developer name.
-     */
+    /** Linear OAuth application developer name. */
     val developer: String? = null,
-    /**
-     * Linear OAuth application developer URL.
-     */
+    /** Linear OAuth application developer URL. */
     val developerUrl: String? = null,
-    /**
-     * Linear OAuth application image URL.
-     */
+    /** Linear OAuth application image URL. */
     val imageUrl: String? = null,
-    /**
-     * Registered redirect URIs for the Linear OAuth application.
-     */
+    /** Registered redirect URIs for the Linear OAuth application. */
     val redirectUris: List<String>? = null,
-    /**
-     * Linear OAuth application distribution mode.
-     */
+    /** Linear OAuth application distribution mode. */
     val distribution: String? = null,
-    /**
-     * Linear resource types delivered to the webhook.
-     */
+    /** Linear resource types delivered to the webhook. */
     val webhookResourceTypes: List<String>? = null,
-    /**
-     * Linear webhook URL.
-     */
+    /** Linear webhook URL. */
     val webhookUrl: String? = null,
-    /**
-     * Whether the Linear webhook is enabled.
-     */
+    /** Whether the Linear webhook is enabled. */
     val webhookEnabled: Boolean? = null,
-    /**
-     * Linear OAuth application creation timestamp.
-     */
+    /** Linear OAuth application creation timestamp. */
     val createdAt: String? = null,
-    /**
-     * Linear OAuth application update timestamp.
-     */
-    val updatedAt: String? = null
+    /** Linear OAuth application update timestamp. */
+    val updatedAt: String? = null,
 ) : SdkResource()
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ConnectConnectorUpdateDataTypeLinear(
-    /**
-     * Linear application ID.
-     */
+    /** Linear application ID. */
     val appId: String? = null,
-    /**
-     * Linear application name.
-     */
+    /** Linear application name. */
     val appName: String? = null,
-    /**
-     * Linear OAuth client ID.
-     */
+    /** Linear OAuth client ID. */
     val clientId: String? = null,
-    /**
-     * OAuth scopes requested for Linear application tokens.
-     */
+    /** OAuth scopes requested for Linear application tokens. */
     val appScopes: List<String>? = null,
-    /**
-     * OAuth scopes requested for Linear user tokens.
-     */
+    /** OAuth scopes requested for Linear user tokens. */
     val userScopes: List<String>? = null,
-    /**
-     * Linear organization that owns the OAuth application.
-     */
+    /** Linear organization that owns the OAuth application. */
     val ownerOrganization: ConnectConnectorUpdateDataTypeLinearOwnerOrganization? = null,
-    /**
-     * Linear OAuth application metadata.
-     */
+    /** Linear OAuth application metadata. */
     val application: ConnectConnectorUpdateDataTypeLinearApplication? = null,
-    /**
-     * Additional provider metadata stored with the connector.
-     */
-    val extras: Map<String, Any>? = null
+    /** Additional provider metadata stored with the connector. */
+    val extras: Map<String, Any>? = null,
 ) : SdkResource(), ConnectConnectorUpdateData
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ConnectConnectorUpdateDataTypeSalesforce(
-    /**
-     * Salesforce connected app consumer key.
-     */
+    /** Salesforce connected app consumer key. */
     val consumerKey: String? = null,
-    /**
-     * Salesforce login host, such as login.salesforce.com.
-     */
-    val loginHost: String? = null
+    /** Salesforce login host, such as login.salesforce.com. */
+    val loginHost: String? = null,
 ) : SdkResource(), ConnectConnectorUpdateData
 
-/**
- * Slack workspace metadata.
- */
+/** Slack workspace metadata. */
 data class ConnectConnectorUpdateDataTypeSlackSlackTeam(
-    /**
-     * Slack workspace ID.
-     */
+    /** Slack workspace ID. */
     val id: String,
-    /**
-     * Slack workspace name.
-     */
+    /** Slack workspace name. */
     val name: String? = null,
-    /**
-     * Slack workspace domain.
-     */
-    val domain: String? = null
+    /** Slack workspace domain. */
+    val domain: String? = null,
 ) : SdkResource()
 
 data class ConnectConnectorUpdateDataTypeSlackSlashCommandsItem(
-    /**
-     * Slash command including its leading slash.
-     */
+    /** Slash command including its leading slash. */
     val command: String,
-    /**
-     * Description shown for the slash command in Slack.
-     */
+    /** Description shown for the slash command in Slack. */
     val description: String,
-    /**
-     * Optional usage hint shown for the slash command.
-     */
+    /** Optional usage hint shown for the slash command. */
     val usageHint: String? = null,
-    /**
-     * Whether Slack should escape command arguments.
-     */
-    val shouldEscape: Boolean? = null
+    /** Whether Slack should escape command arguments. */
+    val shouldEscape: Boolean? = null,
 ) : SdkResource()
 
 data class ConnectConnectorUpdateDataTypeSlackShortcutsItem(
-    /**
-     * Where Slack exposes the shortcut.
-     */
+    /** Where Slack exposes the shortcut. */
     val type: ConnectConnectorUpdateDataTypeSlackShortcutsItemTypeEnum,
-    /**
-     * Shortcut display name.
-     */
+    /** Shortcut display name. */
     val name: String,
-    /**
-     * Identifier included in the shortcut callback.
-     */
+    /** Identifier included in the shortcut callback. */
     val callbackId: String,
-    /**
-     * Description shown for the shortcut in Slack.
-     */
-    val description: String
+    /** Description shown for the shortcut in Slack. */
+    val description: String,
 ) : SdkResource()
 
-/**
- * Where Slack exposes the shortcut.
- */
-class ConnectConnectorUpdateDataTypeSlackShortcutsItemTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** Where Slack exposes the shortcut. */
+class ConnectConnectorUpdateDataTypeSlackShortcutsItemTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is ConnectConnectorUpdateDataTypeSlackShortcutsItemTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -203,99 +130,77 @@ class ConnectConnectorUpdateDataTypeSlackShortcutsItemTypeEnum private construct
         @JvmField val MESSAGE = ConnectConnectorUpdateDataTypeSlackShortcutsItemTypeEnum("message")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ConnectConnectorUpdateDataTypeSlackShortcutsItemTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            ConnectConnectorUpdateDataTypeSlackShortcutsItemTypeEnum(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ConnectConnectorUpdateDataTypeSlack(
-    /**
-     * Slack app ID.
-     */
+    /** Slack app ID. */
     val appId: String? = null,
-    /**
-     * Slack app display name.
-     */
+    /** Slack app display name. */
     val appName: String? = null,
-    /**
-     * Slack app OAuth client ID.
-     */
+    /** Slack app OAuth client ID. */
     val clientId: String? = null,
-    /**
-     * Slack workspace metadata.
-     */
+    /** Slack workspace metadata. */
     val slackTeam: ConnectConnectorUpdateDataTypeSlackSlackTeam? = null,
-    /**
-     * OAuth scopes requested for Slack bot tokens.
-     */
+    /** OAuth scopes requested for Slack bot tokens. */
     val botScopes: List<String>? = null,
-    /**
-     * OAuth scopes requested for Slack user tokens.
-     */
+    /** OAuth scopes requested for Slack user tokens. */
     val userScopes: List<String>? = null,
-    /**
-     * Slash commands configured for the managed Slack app.
-     */
+    /** Slash commands configured for the managed Slack app. */
     val slashCommands: List<ConnectConnectorUpdateDataTypeSlackSlashCommandsItem>? = null,
-    /**
-     * Global and message shortcuts configured for the Slack app.
-     */
+    /** Global and message shortcuts configured for the Slack app. */
     val shortcuts: List<ConnectConnectorUpdateDataTypeSlackShortcutsItem>? = null,
-    /**
-     * Additional provider metadata stored with the connector.
-     */
-    val extras: Map<String, Any>? = null
+    /** Additional provider metadata stored with the connector. */
+    val extras: Map<String, Any>? = null,
 ) : SdkResource(), ConnectConnectorUpdateData
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ConnectConnectorUpdateDataTypeSnowflake(
-    /**
-     * Snowflake account identifier.
-     */
+    /** Snowflake account identifier. */
     val accountIdentifier: String? = null,
-    /**
-     * Default Snowflake role for created sessions.
-     */
-    val defaultSessionRole: String? = null
+    /** Default Snowflake role for created sessions. */
+    val defaultSessionRole: String? = null,
 ) : SdkResource(), ConnectConnectorUpdateData
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ConnectConnectorUpdateDataTypeSnowflakeWif(
-    /**
-     * Snowflake account identifier.
-     */
+    /** Snowflake account identifier. */
     val accountIdentifier: String? = null
 ) : SdkResource(), ConnectConnectorUpdateData
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-data class ConnectConnectorUpdateDataTypeLinq(
-    val phoneNumbers: List<String>? = null
-) : SdkResource(), ConnectConnectorUpdateData
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+data class ConnectConnectorUpdateDataTypeLinq(val phoneNumbers: List<String>? = null) :
+    SdkResource(), ConnectConnectorUpdateData
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ConnectConnectorUpdateDataTypeSendblue(
-    /**
-     * Sendblue API key id (`sb-api-key-id`).
-     */
+    /** Sendblue API key id (`sb-api-key-id`). */
     val apiKeyId: String? = null,
     /**
-     * E.164 Sendblue lines this connector sends and receives on. Used as the connector's display name, and the only
-     * lines its webhooks are registered for; an empty array clears them, which also removes the webhook subscription.
+     * E.164 Sendblue lines this connector sends and receives on. Used as the connector's display
+     * name, and the only lines its webhooks are registered for; an empty array clears them, which
+     * also removes the webhook subscription.
      */
-    val phoneNumbers: List<String>? = null
+    val phoneNumbers: List<String>? = null,
 ) : SdkResource(), ConnectConnectorUpdateData
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ConnectConnectorUpdateDataTypePhoton(
-    /**
-     * Whether Connect should recreate the Photon webhook.
-     */
+    /** Whether Connect should recreate the Photon webhook. */
     val repairWebhook: Boolean? = null
 ) : SdkResource(), ConnectConnectorUpdateData
 
-/**
- * Provider configuration fields for the connector type.
- */
+/** Provider configuration fields for the connector type. */
 @JsonDeserialize(using = ConnectConnectorUpdateData.Deserializer::class)
 sealed interface ConnectConnectorUpdateData {
     /** Chooses the branch this payload is shaped like. */
@@ -306,38 +211,51 @@ sealed interface ConnectConnectorUpdateData {
         ): ConnectConnectorUpdateData {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val ownedType = ConnectConnectorUpdateDataOwnedTypes.firstOrNull {
-                (keys, _) -> keys.any(node::has)
-            }?.second
-            val objectTypes: List<Class<out ConnectConnectorUpdateData>> = listOf(
-                ConnectConnectorUpdateDataTypeOauth::class.java,
-                ConnectConnectorUpdateDataTypeApiKey::class.java,
-                ConnectConnectorUpdateDataTypeGithub::class.java,
-                ConnectConnectorUpdateDataTypeLinear::class.java,
-                ConnectConnectorUpdateDataTypeSalesforce::class.java,
-                ConnectConnectorUpdateDataTypeSlack::class.java,
-                ConnectConnectorUpdateDataTypeSnowflake::class.java,
-                ConnectConnectorUpdateDataTypeSnowflakeWif::class.java,
-                ConnectConnectorUpdateDataTypeLinq::class.java,
-                ConnectConnectorUpdateDataTypeSendblue::class.java,
-                ConnectConnectorUpdateDataTypePhoton::class.java
-            )
-            dev.octri.showcase.vercel.sdkObjectBranch(
-                mapper,
-                node,
-                listOfNotNull(ownedType) + objectTypes
-            )?.let { return it }
+            val ownedType =
+                ConnectConnectorUpdateDataOwnedTypes.firstOrNull { (keys, _) ->
+                        keys.any(node::has)
+                    }
+                    ?.second
+            val objectTypes: List<Class<out ConnectConnectorUpdateData>> =
+                listOf(
+                    ConnectConnectorUpdateDataTypeOauth::class.java,
+                    ConnectConnectorUpdateDataTypeApiKey::class.java,
+                    ConnectConnectorUpdateDataTypeGithub::class.java,
+                    ConnectConnectorUpdateDataTypeLinear::class.java,
+                    ConnectConnectorUpdateDataTypeSalesforce::class.java,
+                    ConnectConnectorUpdateDataTypeSlack::class.java,
+                    ConnectConnectorUpdateDataTypeSnowflake::class.java,
+                    ConnectConnectorUpdateDataTypeSnowflakeWif::class.java,
+                    ConnectConnectorUpdateDataTypeLinq::class.java,
+                    ConnectConnectorUpdateDataTypeSendblue::class.java,
+                    ConnectConnectorUpdateDataTypePhoton::class.java,
+                )
+            dev.octri.showcase.vercel
+                .sdkObjectBranch(
+                    mapper,
+                    node,
+                    listOfNotNull(ownedType) + objectTypes,
+                )
+                ?.let {
+                    return it
+                }
             return when {
-                node.isObject -> MapValue(mapper.convertValue(node, object : TypeReference<Map<String, Any>>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    ConnectConnectorUpdateData::class.java,
-                    "no ConnectConnectorUpdateData branch accepts this payload")
+                node.isObject ->
+                    MapValue(
+                        mapper.convertValue(node, object : TypeReference<Map<String, Any>>() {})
+                    )
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        ConnectConnectorUpdateData::class.java,
+                        "no ConnectConnectorUpdateData branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class MapValue(@get:JsonValue val value: Map<String, Any>) : ConnectConnectorUpdateData
 
     companion object {
@@ -345,44 +263,49 @@ sealed interface ConnectConnectorUpdateData {
     }
 }
 
-internal val ConnectConnectorUpdateDataOwnedTypes: List<Pair<List<String>, Class<out ConnectConnectorUpdateData>>> =
+internal val ConnectConnectorUpdateDataOwnedTypes:
+    List<Pair<List<String>, Class<out ConnectConnectorUpdateData>>> =
     listOf(
-    listOf(
-        "serverUrl",
-        "serverConfig",
-        "clientName",
-        "tokenEndpointAuthMethod",
-        "responseType",
-        "pkceRequired",
-        "codeChallengeMethod",
-        "userAuthorization",
-        "refreshTokens",
-        "clientCredentials",
-        "forwardedClaims",
-        "defaultAudience",
-        "defaultResource",
-        "defaultTokenExpiresIn",
-        "authorizationUrlParams",
-        "jwtBearer",
-        "clientAssertion"
-    ) to ConnectConnectorUpdateDataTypeOauth::class.java,
-    listOf("toDelete", "toAdd", "toUpdate", "instructions") to ConnectConnectorUpdateDataTypeApiKey::class.java,
-    listOf("appSlug", "owner") to ConnectConnectorUpdateDataTypeGithub::class.java,
-    listOf("appScopes", "ownerOrganization", "application") to ConnectConnectorUpdateDataTypeLinear::class.java,
-    listOf("consumerKey", "loginHost") to ConnectConnectorUpdateDataTypeSalesforce::class.java,
-    listOf("slackTeam", "botScopes", "slashCommands", "shortcuts") to ConnectConnectorUpdateDataTypeSlack::class.java,
-    listOf("defaultSessionRole") to ConnectConnectorUpdateDataTypeSnowflake::class.java,
-    listOf("apiKeyId") to ConnectConnectorUpdateDataTypeSendblue::class.java,
-    listOf("repairWebhook") to ConnectConnectorUpdateDataTypePhoton::class.java,
-)
+        listOf(
+            "serverUrl",
+            "serverConfig",
+            "clientName",
+            "tokenEndpointAuthMethod",
+            "responseType",
+            "pkceRequired",
+            "codeChallengeMethod",
+            "userAuthorization",
+            "refreshTokens",
+            "clientCredentials",
+            "forwardedClaims",
+            "defaultAudience",
+            "defaultResource",
+            "defaultTokenExpiresIn",
+            "authorizationUrlParams",
+            "jwtBearer",
+            "clientAssertion",
+        ) to ConnectConnectorUpdateDataTypeOauth::class.java,
+        listOf("toDelete", "toAdd", "toUpdate", "instructions") to
+            ConnectConnectorUpdateDataTypeApiKey::class.java,
+        listOf("appSlug", "owner") to ConnectConnectorUpdateDataTypeGithub::class.java,
+        listOf("appScopes", "ownerOrganization", "application") to
+            ConnectConnectorUpdateDataTypeLinear::class.java,
+        listOf("consumerKey", "loginHost") to ConnectConnectorUpdateDataTypeSalesforce::class.java,
+        listOf("slackTeam", "botScopes", "slashCommands", "shortcuts") to
+            ConnectConnectorUpdateDataTypeSlack::class.java,
+        listOf("defaultSessionRole") to ConnectConnectorUpdateDataTypeSnowflake::class.java,
+        listOf("apiKeyId") to ConnectConnectorUpdateDataTypeSendblue::class.java,
+        listOf("repairWebhook") to ConnectConnectorUpdateDataTypePhoton::class.java,
+    )
 
-/**
- * The timestamp when the API key value expires in milliseconds.
- */
-@JsonDeserialize(using = ConnectConnectorUpdateDataTypeApiKeyToUpdateItemExpiresAt.Deserializer::class)
+/** The timestamp when the API key value expires in milliseconds. */
+@JsonDeserialize(
+    using = ConnectConnectorUpdateDataTypeApiKeyToUpdateItemExpiresAt.Deserializer::class
+)
 sealed interface ConnectConnectorUpdateDataTypeApiKeyToUpdateItemExpiresAt {
     /** Chooses the branch this payload is shaped like. */
-    class Deserializer : JsonDeserializer<ConnectConnectorUpdateDataTypeApiKeyToUpdateItemExpiresAt>() {
+    class Deserializer :
+        JsonDeserializer<ConnectConnectorUpdateDataTypeApiKeyToUpdateItemExpiresAt>() {
         override fun deserialize(
             parser: JsonParser,
             context: DeserializationContext,
@@ -390,43 +313,49 @@ sealed interface ConnectConnectorUpdateDataTypeApiKeyToUpdateItemExpiresAt {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isIntegralNumber -> LongValue(mapper.convertValue(node, object : TypeReference<Long>() {}))
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    ConnectConnectorUpdateDataTypeApiKeyToUpdateItemExpiresAt::class.java,
-                    "no ConnectConnectorUpdateDataTypeApiKeyToUpdateItemExpiresAt branch accepts this payload")
+                node.isIntegralNumber ->
+                    LongValue(mapper.convertValue(node, object : TypeReference<Long>() {}))
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        ConnectConnectorUpdateDataTypeApiKeyToUpdateItemExpiresAt::class.java,
+                        "no ConnectConnectorUpdateDataTypeApiKeyToUpdateItemExpiresAt branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class LongValue(@get:JsonValue val value: Long) : ConnectConnectorUpdateDataTypeApiKeyToUpdateItemExpiresAt
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class LongValue(@get:JsonValue val value: Long) :
+        ConnectConnectorUpdateDataTypeApiKeyToUpdateItemExpiresAt
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class StringValue(@get:JsonValue val value: String) : ConnectConnectorUpdateDataTypeApiKeyToUpdateItemExpiresAt
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class StringValue(@get:JsonValue val value: String) :
+        ConnectConnectorUpdateDataTypeApiKeyToUpdateItemExpiresAt
 
     companion object {
-        fun of(value: Long): ConnectConnectorUpdateDataTypeApiKeyToUpdateItemExpiresAt = LongValue(value)
-        fun of(value: String): ConnectConnectorUpdateDataTypeApiKeyToUpdateItemExpiresAt = StringValue(value)
+        fun of(value: Long): ConnectConnectorUpdateDataTypeApiKeyToUpdateItemExpiresAt =
+            LongValue(value)
+
+        fun of(value: String): ConnectConnectorUpdateDataTypeApiKeyToUpdateItemExpiresAt =
+            StringValue(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ConnectConnectorUpdatedByUser(
-    /**
-     * Vercel user ID.
-     */
+    /** Vercel user ID. */
     val id: String,
-    /**
-     * Principal kind.
-     */
-    val type: ConnectConnectorUpdatedByUserTypeEnum
+    /** Principal kind. */
+    val type: ConnectConnectorUpdatedByUserTypeEnum,
 ) : SdkResource(), ConnectConnectorUpdatedBy
 
-/**
- * Principal kind.
- */
+/** Principal kind. */
 enum class ConnectConnectorUpdatedByUserTypeEnum(@JsonValue val value: String) {
     USER("user");
 
@@ -435,36 +364,31 @@ enum class ConnectConnectorUpdatedByUserTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ConnectConnectorUpdatedByProject(
-    /**
-     * Deployment environment of the project principal.
-     */
+    /** Deployment environment of the project principal. */
     val environment: ConnectConnectorUpdatedByProjectEnvironmentEnum,
-    /**
-     * Vercel project ID.
-     */
+    /** Vercel project ID. */
     val id: String,
-    /**
-     * Principal kind.
-     */
-    val type: ConnectConnectorUpdatedByProjectTypeEnum
+    /** Principal kind. */
+    val type: ConnectConnectorUpdatedByProjectTypeEnum,
 ) : SdkResource(), ConnectConnectorUpdatedBy
 
-/**
- * Deployment environment of the project principal.
- */
-class ConnectConnectorUpdatedByProjectEnvironmentEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** Deployment environment of the project principal. */
+class ConnectConnectorUpdatedByProjectEnvironmentEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is ConnectConnectorUpdatedByProjectEnvironmentEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -474,13 +398,12 @@ class ConnectConnectorUpdatedByProjectEnvironmentEnum private constructor(
         @JvmField val PRODUCTION = ConnectConnectorUpdatedByProjectEnvironmentEnum("production")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ConnectConnectorUpdatedByProjectEnvironmentEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = ConnectConnectorUpdatedByProjectEnvironmentEnum(value)
     }
 }
 
-/**
- * Principal kind.
- */
+/** Principal kind. */
 enum class ConnectConnectorUpdatedByProjectTypeEnum(@JsonValue val value: String) {
     PROJECT("project");
 
@@ -489,18 +412,17 @@ enum class ConnectConnectorUpdatedByProjectTypeEnum(@JsonValue val value: String
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Principal that most recently updated the connector.
- */
+/** Principal that most recently updated the connector. */
 @JsonTypeInfo(use = JsonTypeInfo.Id.NAME, property = "type", visible = true)
 @JsonSubTypes(
     JsonSubTypes.Type(value = ConnectConnectorUpdatedByUser::class, name = "user"),
-    JsonSubTypes.Type(value = ConnectConnectorUpdatedByProject::class, name = "project")
+    JsonSubTypes.Type(value = ConnectConnectorUpdatedByProject::class, name = "project"),
 )
 sealed interface ConnectConnectorUpdatedBy
 
@@ -508,103 +430,93 @@ sealed interface ConnectConnectorUpdatedBy
  * Create a connector with full provider configuration or with a known service connection method.
  */
 data class ConnectCreateConnectorRequest(
-    /**
-     * Provider configuration for the selected connector type or connection method.
-     */
+    /** Provider configuration for the selected connector type or connection method. */
     val data: ConnectConnectorCreateData,
     /**
-     * SHA-1 digest of a PNG or JPEG icon that is at least 640 by 640 pixels. This field does not accept a URL or image
-     * bytes. First compute the digest and upload the raw image with POST /v2/files. Send `Content-Length` and the same
-     * 40-character digest in `x-vercel-digest`. Then set `icon` to that digest. ```js import { createHash } from
-     * 'node:crypto'; import { readFile } from 'node:fs/promises'; const VERCEL_TOKEN = process.env.VERCEL_TOKEN; const
-     * connectorId = 'scl_...'; const…
+     * SHA-1 digest of a PNG or JPEG icon that is at least 640 by 640 pixels. This field does not
+     * accept a URL or image bytes. First compute the digest and upload the raw image with POST
+     * /v2/files. Send `Content-Length` and the same 40-character digest in `x-vercel-digest`. Then
+     * set `icon` to that digest. ```js import { createHash } from 'node:crypto'; import { readFile
+     * } from 'node:fs/promises'; const VERCEL_TOKEN = process.env.VERCEL_TOKEN; const connectorId =
+     * 'scl_...'; const…
      */
     val icon: String? = null,
-    /**
-     * Branding background color (6-digit hex, for example
-     */
+    /** Branding background color (6-digit hex, for example */
     val backgroundColor: String? = null,
-    /**
-     * Branding accent color (6-digit hex, for example
-     */
+    /** Branding accent color (6-digit hex, for example */
     val accentColor: String? = null,
     /**
-     * Connector implementation type for full configuration. Known types: api-key, discord, github, linear, linq,
-     * microsoft-entra, oauth, photon, salesforce, sendblue, slack, snowflake, snowflake-wif. Optional when service and
-     * connectionMethod select the type.
+     * Connector implementation type for full configuration. Known types: api-key, discord, github,
+     * linear, linq, microsoft-entra, oauth, photon, salesforce, sendblue, slack, snowflake,
+     * snowflake-wif. Optional when service and connectionMethod select the type.
      */
     val type: String? = null,
     /**
-     * Service slug or URL for which the connector is used. Required when connectionMethod is set. Service alone does
-     * not enable preset configuration.
+     * Service slug or URL for which the connector is used. Required when connectionMethod is set.
+     * Service alone does not enable preset configuration.
      */
     val service: String? = null,
     /**
      * Connection method slug of the service. Use it with service to select preset configuration.
      */
     val connectionMethod: String? = null,
-    /**
-     * Values for the selected connection method's template fields. Requires connectionMethod.
-     */
+    /** Values for the selected connection method's template fields. Requires connectionMethod. */
     val params: Map<String, String>? = null,
     /**
-     * Which of the service's targets this connector is for. Requires \"connectionMethod\" and must be one that method
-     * serves. Optional.
+     * Which of the service's targets this connector is for. Requires \"connectionMethod\" and must
+     * be one that method serves. Optional.
      */
     val target: String? = null,
     /**
-     * Optional team-scoped unique identifier for the connector. If omitted or empty, Connect generates a value.
+     * Optional team-scoped unique identifier for the connector. If omitted or empty, Connect
+     * generates a value.
      */
     val uid: String? = null,
     /**
-     * Connector name. The value is trimmed and cannot contain control characters. If omitted or empty, the project name
-     * is used. A name or projectId is required. API key connectors require name.
+     * Connector name. The value is trimmed and cannot contain control characters. If omitted or
+     * empty, the project name is used. A name or projectId is required. API key connectors require
+     * name.
      */
     val name: String? = null,
     /**
-     * Project to connect during creation. If environments is omitted, the connection uses development, preview, and
-     * production.
+     * Project to connect during creation. If environments is omitted, the connection uses
+     * development, preview, and production.
      */
     val projectId: String? = null,
     /**
-     * Environments for the project connection. Requires projectId. Use one or more built-in environment names or stable
-     * custom environment IDs that belong to the project. Duplicate values are accepted and removed.
+     * Environments for the project connection. Requires projectId. Use one or more built-in
+     * environment names or stable custom environment IDs that belong to the project. Duplicate
+     * values are accepted and removed.
      */
     val environments: List<String>? = null,
-    /**
-     * Whether the triggers are enabled for this connector.
-     */
+    /** Whether the triggers are enabled for this connector. */
     val triggers: Boolean? = null,
     /**
-     * Trigger driver type. Resolved automatically from the known service connection method when not provided. Only set
-     * when using the newly decoupled triggers resolution flow.
+     * Trigger driver type. Resolved automatically from the known service connection method when not
+     * provided. Only set when using the newly decoupled triggers resolution flow.
      */
     val triggerType: String? = null,
     /**
-     * Plaintext verification inputs, validated by the trigger driver and encrypted into stored triggerData. An empty
-     * object makes no changes.
+     * Plaintext verification inputs, validated by the trigger driver and encrypted into stored
+     * triggerData. An empty object makes no changes.
      */
     val triggerVerificationInput: Map<String, Any>? = null,
     /**
-     * Additional registration inputs, validated by the trigger driver. Requires triggers: true. Shared verification
-     * credentials are read from triggerData.
+     * Additional registration inputs, validated by the trigger driver. Requires triggers: true.
+     * Shared verification credentials are read from triggerData.
      */
     val triggerRegistrationInput: Map<String, Any>? = null,
     /**
-     * Initial trigger destination. Requires triggers to be enabled and a projectId here or at the top level. Connector
-     * responses expose the resulting set as triggerDestinations. Replace the complete set with PATCH
-     * /v1/connect/connectors/{connector}/trigger-destinations.
+     * Initial trigger destination. Requires triggers to be enabled and a projectId here or at the
+     * top level. Connector responses expose the resulting set as triggerDestinations. Replace the
+     * complete set with PATCH /v1/connect/connectors/{connector}/trigger-destinations.
      */
     val triggerDestination: ConnectCreateConnectorRequestTriggerDestination? = null,
-    /**
-     * Default trigger events for this connector.
-     */
-    val events: List<String>? = null
+    /** Default trigger events for this connector. */
+    val events: List<String>? = null,
 ) : SdkResource()
 
-/**
- * A built-in Vercel environment or a stable custom environment ID.
- */
+/** A built-in Vercel environment or a stable custom environment ID. */
 @JsonDeserialize(using = ConnectEnvironment.Deserializer::class)
 sealed interface ConnectEnvironment {
     /** Chooses the branch this payload is shaped like. */
@@ -616,14 +528,20 @@ sealed interface ConnectEnvironment {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser, ConnectEnvironment::class.java, "no ConnectEnvironment branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        ConnectEnvironment::class.java,
+                        "no ConnectEnvironment branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class StringValue(@get:JsonValue val value: String) : ConnectEnvironment
 
     companion object {
@@ -631,73 +549,50 @@ sealed interface ConnectEnvironment {
     }
 }
 
-/**
- * Error details.
- */
+/** Error details. */
 data class ConnectErrorError(
-    /**
-     * Stable machine-readable error code.
-     */
+    /** Stable machine-readable error code. */
     val code: String,
-    /**
-     * Human-readable error message.
-     */
-    val message: String
+    /** Human-readable error message. */
+    val message: String,
 ) : SdkResource() {
     @field:JsonAnySetter
     @get:JsonAnyGetter
     val additionalProperties: MutableMap<String, Any?> = linkedMapOf()
 }
 
-/**
- * Error response returned by a Connect API operation.
- */
+/** Error response returned by a Connect API operation. */
 data class ConnectError(
-    /**
-     * Error details.
-     */
+    /** Error details. */
     val error: ConnectErrorError
 ) : SdkResource(), dev.octri.showcase.vercel.ErrorBody
 
-/**
- * Cursor for the next page.
- */
+/** Cursor for the next page. */
 data class ConnectPagination(
-    /**
-     * Opaque value to pass as `cursor` on the next request.
-     */
+    /** Opaque value to pass as `cursor` on the next request. */
     @get:JsonInclude val next: String?
 ) : SdkResource()
 
 /**
- * Custom environments available on the project. This list can include environments where the connector is not enabled.
+ * Custom environments available on the project. This list can include environments where the
+ * connector is not enabled.
  */
 data class ConnectProjectConnectionProjectCustomEnvironmentsItem(
-    /**
-     * Stable custom environment ID.
-     */
+    /** Stable custom environment ID. */
     val id: String,
-    /**
-     * Current human-readable custom environment slug.
-     */
-    val slug: String
+    /** Current human-readable custom environment slug. */
+    val slug: String,
 ) : SdkResource()
 
-/**
- * Vercel project connected to the connector.
- */
+/** Vercel project connected to the connector. */
 data class ConnectProjectConnectionProject(
-    /**
-     * Same Vercel project ID as the connection's top-level `projectId`.
-     */
+    /** Same Vercel project ID as the connection's top-level `projectId`. */
     val id: String,
-    /**
-     * Current Vercel project name.
-     */
+    /** Current Vercel project name. */
     val name: String,
     /**
-     * Custom environments available on the project. This list can include environments where the connector is not
-     * enabled.
+     * Custom environments available on the project. This list can include environments where the
+     * connector is not enabled.
      */
-    val customEnvironments: List<ConnectProjectConnectionProjectCustomEnvironmentsItem>? = null
+    val customEnvironments: List<ConnectProjectConnectionProjectCustomEnvironmentsItem>? = null,
 ) : SdkResource()

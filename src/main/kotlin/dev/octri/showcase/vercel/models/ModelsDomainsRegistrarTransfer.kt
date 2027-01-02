@@ -16,21 +16,21 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import com.fasterxml.jackson.databind.exc.MismatchedInputException
 import dev.octri.showcase.vercel.SdkResource
 
-/**
- * The operation cannot be completed because DNSSEC is enabled for the domain.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** The operation cannot be completed because DNSSEC is enabled for the domain. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class DNSSECEnabled(
     val status: Long,
     val code: DNSSECEnabledCodeEnum,
-    val message: String
+    val message: String,
 ) : SdkResource(), TransferInDomainBadRequestError
 
-class DNSSECEnabledCodeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is DNSSECEnabledCodeEnum && value == other.value
+class DNSSECEnabledCodeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is DNSSECEnabledCodeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -38,25 +38,26 @@ class DNSSECEnabledCodeEnum private constructor(
         @JvmField val DNSSEC_ENABLED = DNSSECEnabledCodeEnum("dnssec_enabled")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = DNSSECEnabledCodeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = DNSSECEnabledCodeEnum(value)
     }
 }
 
-/**
- * The domain is already owned by another team or user.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** The domain is already owned by another team or user. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class DomainAlreadyOwned(
     val status: Long,
     val code: DomainAlreadyOwnedCodeEnum,
-    val message: String
+    val message: String,
 ) : SdkResource(), TransferInDomainBadRequestError
 
-class DomainAlreadyOwnedCodeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is DomainAlreadyOwnedCodeEnum && value == other.value
+class DomainAlreadyOwnedCodeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is DomainAlreadyOwnedCodeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -64,7 +65,8 @@ class DomainAlreadyOwnedCodeEnum private constructor(
         @JvmField val DOMAIN_ALREADY_OWNED = DomainAlreadyOwnedCodeEnum("domain_already_owned")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = DomainAlreadyOwnedCodeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = DomainAlreadyOwnedCodeEnum(value)
     }
 }
 
@@ -78,56 +80,69 @@ sealed interface TransferInDomainBadRequestError : dev.octri.showcase.vercel.Err
         ): TransferInDomainBadRequestError {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val ownedType = TransferInDomainBadRequestErrorOwnedTypes.firstOrNull {
-                (keys, _) -> keys.any(node::has)
-            }?.second
-            val objectTypes: List<Class<out TransferInDomainBadRequestError>> = listOf(
-                BadRequest::class.java,
-                DomainAlreadyOwned::class.java,
-                DomainTooShort::class.java,
-                DNSSECEnabled::class.java,
-                ExpectedPriceMismatch::class.java,
-                DomainNotAvailable::class.java,
-                TldNotSupported::class.java,
-                HttpApiDecodeError::class.java
-            )
-            dev.octri.showcase.vercel.sdkObjectBranch(
-                mapper,
-                node,
-                listOfNotNull(ownedType) + objectTypes
-            )?.let { return it }
+            val ownedType =
+                TransferInDomainBadRequestErrorOwnedTypes.firstOrNull { (keys, _) ->
+                        keys.any(node::has)
+                    }
+                    ?.second
+            val objectTypes: List<Class<out TransferInDomainBadRequestError>> =
+                listOf(
+                    BadRequest::class.java,
+                    DomainAlreadyOwned::class.java,
+                    DomainTooShort::class.java,
+                    DNSSECEnabled::class.java,
+                    ExpectedPriceMismatch::class.java,
+                    DomainNotAvailable::class.java,
+                    TldNotSupported::class.java,
+                    HttpApiDecodeError::class.java,
+                )
+            dev.octri.showcase.vercel
+                .sdkObjectBranch(
+                    mapper,
+                    node,
+                    listOfNotNull(ownedType) + objectTypes,
+                )
+                ?.let {
+                    return it
+                }
             return when {
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    TransferInDomainBadRequestError::class.java,
-                    "no TransferInDomainBadRequestError branch accepts this payload")
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        TransferInDomainBadRequestError::class.java,
+                        "no TransferInDomainBadRequestError branch accepts this payload",
+                    )
             }
         }
     }
 }
 
-internal val TransferInDomainBadRequestErrorOwnedTypes: List<Pair<List<String>, Class<out TransferInDomainBadRequestError>>> =
-    listOf(
-    listOf("issues") to HttpApiDecodeError::class.java,
-)
+internal val TransferInDomainBadRequestErrorOwnedTypes:
+    List<Pair<List<String>, Class<out TransferInDomainBadRequestError>>> =
+    listOf(listOf("issues") to HttpApiDecodeError::class.java)
 
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "code",
     visible = true,
-    defaultImpl = TransferInDomainPermissionDeniedError.Unknown::class
+    defaultImpl = TransferInDomainPermissionDeniedError.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = Forbidden::class, name = "forbidden"),
-    JsonSubTypes.Type(value = NotAuthorizedForScope::class, name = "not_authorized_for_scope")
+    JsonSubTypes.Type(value = NotAuthorizedForScope::class, name = "not_authorized_for_scope"),
 )
 sealed interface TransferInDomainPermissionDeniedError : dev.octri.showcase.vercel.ErrorBody {
-    /** A [TransferInDomainPermissionDeniedError] whose `code` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : TransferInDomainPermissionDeniedError {
+    /**
+     * A [TransferInDomainPermissionDeniedError] whose `code` names no branch this SDK knows, kept
+     * as received.
+     */
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : TransferInDomainPermissionDeniedError {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("code").asText()
+        val tag: String
+            get() = raw.path("code").asText()
     }
 }

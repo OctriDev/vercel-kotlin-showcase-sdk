@@ -11,16 +11,20 @@ import com.fasterxml.jackson.databind.JsonDeserializer
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import dev.octri.showcase.vercel.SdkResource
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class UpdateProjectProtectionBypassResponseProtectionBypassValueIntegrationAutomationBypass(
     val configurationId: String,
     val createdAt: Double,
     val createdBy: String,
     val integrationId: String,
-    val scope: UpdateProjectProtectionBypassResponseProtectionBypassValueIntegrationAutomationBypassScopeEnum
+    val scope:
+        UpdateProjectProtectionBypassResponseProtectionBypassValueIntegrationAutomationBypassScopeEnum,
 ) : SdkResource(), UpdateProjectProtectionBypassResponseProtectionBypassValue
 
-enum class UpdateProjectProtectionBypassResponseProtectionBypassValueIntegrationAutomationBypassScopeEnum(@JsonValue val value: String) {
+enum class UpdateProjectProtectionBypassResponseProtectionBypassValueIntegrationAutomationBypassScopeEnum(
+    @JsonValue val value: String
+) {
     INTEGRATION_AUTOMATION_BYPASS("integration-automation-bypass");
 
     override fun toString() = value
@@ -28,30 +32,32 @@ enum class UpdateProjectProtectionBypassResponseProtectionBypassValueIntegration
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class UpdateProjectProtectionBypassResponseProtectionBypassValueAutomationBypass(
     val createdAt: Double,
     val createdBy: String,
     val scope: UpdateProjectProtectionBypassResponseProtectionBypassValueAutomationBypassScopeEnum,
     /**
-     * When there was only one bypass, it was automatically set as an env var on deployments. With multiple bypasses,
-     * there is always one bypass that is selected as the default, and gets set as an env var on deployments. As this is
-     * a new field, undefined means that the bypass is the env var. If there are any automation bypasses, exactly one
-     * must be the env var.
+     * When there was only one bypass, it was automatically set as an env var on deployments. With
+     * multiple bypasses, there is always one bypass that is selected as the default, and gets set
+     * as an env var on deployments. As this is a new field, undefined means that the bypass is the
+     * env var. If there are any automation bypasses, exactly one must be the env var.
      */
     val isEnvVar: Boolean? = null,
-    /**
-     * Optional note about the bypass to be displayed in the UI
-     */
-    val note: String? = null
+    /** Optional note about the bypass to be displayed in the UI */
+    val note: String? = null,
 ) : SdkResource(), UpdateProjectProtectionBypassResponseProtectionBypassValue
 
-enum class UpdateProjectProtectionBypassResponseProtectionBypassValueAutomationBypassScopeEnum(@JsonValue val value: String) {
+enum class UpdateProjectProtectionBypassResponseProtectionBypassValueAutomationBypassScopeEnum(
+    @JsonValue val value: String
+) {
     AUTOMATION_BYPASS("automation-bypass");
 
     override fun toString() = value
@@ -59,20 +65,22 @@ enum class UpdateProjectProtectionBypassResponseProtectionBypassValueAutomationB
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 @JsonTypeInfo(use = JsonTypeInfo.Id.NAME, property = "scope", visible = true)
 @JsonSubTypes(
     JsonSubTypes.Type(
-        value = UpdateProjectProtectionBypassResponseProtectionBypassValueIntegrationAutomationBypass::class,
-        name = "integration-automation-bypass"
+        value =
+            UpdateProjectProtectionBypassResponseProtectionBypassValueIntegrationAutomationBypass::class,
+        name = "integration-automation-bypass",
     ),
     JsonSubTypes.Type(
         value = UpdateProjectProtectionBypassResponseProtectionBypassValueAutomationBypass::class,
-        name = "automation-bypass"
-    )
+        name = "automation-bypass",
+    ),
 )
 sealed interface UpdateProjectProtectionBypassResponseProtectionBypassValue

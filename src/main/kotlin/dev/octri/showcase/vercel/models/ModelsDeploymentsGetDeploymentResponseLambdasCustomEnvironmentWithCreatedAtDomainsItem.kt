@@ -18,16 +18,14 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import com.fasterxml.jackson.databind.exc.MismatchedInputException
 import dev.octri.showcase.vercel.SdkResource
 
-/**
- * List of domains associated with this environment
- */
+/** List of domains associated with this environment */
 data class GetDeploymentResponseLambdasCustomEnvironmentWithCreatedAtDomainsItem(
     val apexName: String,
     val name: String,
     val projectId: String,
     /**
-     * `true` if the domain is verified for use with the project. If `false` it will not be used as an alias on this
-     * project until the challenge in `verification` is completed.
+     * `true` if the domain is verified for use with the project. If `false` it will not be used as
+     * an alias on this project until the challenge in `verification` is completed.
      */
     val verified: Boolean,
     val createdAt: Double? = null,
@@ -37,82 +35,77 @@ data class GetDeploymentResponseLambdasCustomEnvironmentWithCreatedAtDomainsItem
     val redirectStatusCode: Double? = null,
     val updatedAt: Double? = null,
     /**
-     * A list of verification challenges, one of which must be completed to verify the domain for use on the project.
-     * After the challenge is complete `POST /projects/:idOrName/domains/:domain/verify` to verify the domain. Possible
-     * challenges: - If `verification.type = TXT` the `verification.domain` will be checked for a TXT record matching
+     * A list of verification challenges, one of which must be completed to verify the domain for
+     * use on the project. After the challenge is complete `POST
+     * /projects/:idOrName/domains/:domain/verify` to verify the domain. Possible challenges: - If
+     * `verification.type = TXT` the `verification.domain` will be checked for a TXT record matching
      * `verification.value`.
      */
-    val verification: List<GetDeploymentResponseLambdasCustomEnvironmentWithCreatedAtDomainsItemVerificationItem>? =
-        null
+    val verification:
+        List<
+            GetDeploymentResponseLambdasCustomEnvironmentWithCreatedAtDomainsItemVerificationItem
+        >? =
+        null,
 ) : SdkResource()
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class GetDeploymentResponseLambdasCustomEnvironmentWithCreatedAt(
-    /**
-     * Timestamp when the environment was created
-     */
+    /** Timestamp when the environment was created */
     val createdAt: Double,
-    /**
-     * Unique identifier for the custom environment (format: env_*)
-     */
+    /** Unique identifier for the custom environment (format: env_*) */
     val id: String,
-    /**
-     * URL-friendly name of the environment
-     */
+    /** URL-friendly name of the environment */
     val slug: String,
-    /**
-     * The type of environment (production, preview, or development)
-     */
+    /** The type of environment (production, preview, or development) */
     val type: GetDeploymentResponseLambdasCustomEnvironmentWithCreatedAtTypeEnum,
-    /**
-     * Timestamp when the environment was last updated
-     */
+    /** Timestamp when the environment was last updated */
     val updatedAt: Double,
-    /**
-     * Configuration for matching git branches to this environment
-     */
-    val branchMatcher: GetDeploymentResponseLambdasCustomEnvironmentWithCreatedAtBranchMatcher? = null,
-    /**
-     * List of aliases for the current deployment
-     */
+    /** Configuration for matching git branches to this environment */
+    val branchMatcher: GetDeploymentResponseLambdasCustomEnvironmentWithCreatedAtBranchMatcher? =
+        null,
+    /** List of aliases for the current deployment */
     val currentDeploymentAliases: List<String>? = null,
-    /**
-     * Optional description of the environment's purpose
-     */
+    /** Optional description of the environment's purpose */
     val description: String? = null,
-    /**
-     * List of domains associated with this environment
-     */
-    val domains: List<GetDeploymentResponseLambdasCustomEnvironmentWithCreatedAtDomainsItem>? = null
+    /** List of domains associated with this environment */
+    val domains: List<GetDeploymentResponseLambdasCustomEnvironmentWithCreatedAtDomainsItem>? =
+        null,
 ) : SdkResource(), GetDeploymentResponseLambdasCustomEnvironment
 
-/**
- * The type of environment (production, preview, or development)
- */
-class GetDeploymentResponseLambdasCustomEnvironmentWithCreatedAtTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The type of environment (production, preview, or development) */
+class GetDeploymentResponseLambdasCustomEnvironmentWithCreatedAtTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is GetDeploymentResponseLambdasCustomEnvironmentWithCreatedAtTypeEnum && value == other.value
+        other is GetDeploymentResponseLambdasCustomEnvironmentWithCreatedAtTypeEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val DEVELOPMENT = GetDeploymentResponseLambdasCustomEnvironmentWithCreatedAtTypeEnum("development")
-        @JvmField val PREVIEW = GetDeploymentResponseLambdasCustomEnvironmentWithCreatedAtTypeEnum("preview")
-        @JvmField val PRODUCTION = GetDeploymentResponseLambdasCustomEnvironmentWithCreatedAtTypeEnum("production")
+        @JvmField
+        val DEVELOPMENT =
+            GetDeploymentResponseLambdasCustomEnvironmentWithCreatedAtTypeEnum("development")
+        @JvmField
+        val PREVIEW = GetDeploymentResponseLambdasCustomEnvironmentWithCreatedAtTypeEnum("preview")
+        @JvmField
+        val PRODUCTION =
+            GetDeploymentResponseLambdasCustomEnvironmentWithCreatedAtTypeEnum("production")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = GetDeploymentResponseLambdasCustomEnvironmentWithCreatedAtTypeEnum(value)
+        fun fromValue(value: String) =
+            GetDeploymentResponseLambdasCustomEnvironmentWithCreatedAtTypeEnum(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-data class GetDeploymentResponseLambdasCustomEnvironmentWithOnlyId(
-    val id: String
-) : SdkResource(), GetDeploymentResponseLambdasCustomEnvironment
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+data class GetDeploymentResponseLambdasCustomEnvironmentWithOnlyId(val id: String) :
+    SdkResource(), GetDeploymentResponseLambdasCustomEnvironment
 
 @JsonDeserialize(using = GetDeploymentResponseLambdasCustomEnvironment.Deserializer::class)
 sealed interface GetDeploymentResponseLambdasCustomEnvironment {
@@ -124,54 +117,65 @@ sealed interface GetDeploymentResponseLambdasCustomEnvironment {
         ): GetDeploymentResponseLambdasCustomEnvironment {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val ownedType = GetDeploymentResponseLambdasCustomEnvironmentOwnedTypes.firstOrNull {
-                (keys, _) -> keys.any(node::has)
-            }?.second
-            val objectTypes: List<Class<out GetDeploymentResponseLambdasCustomEnvironment>> = listOf(
-                GetDeploymentResponseLambdasCustomEnvironmentWithCreatedAt::class.java,
-                GetDeploymentResponseLambdasCustomEnvironmentWithOnlyId::class.java
-            )
-            dev.octri.showcase.vercel.sdkObjectBranch(
-                mapper,
-                node,
-                listOfNotNull(ownedType) + objectTypes
-            )?.let { return it }
+            val ownedType =
+                GetDeploymentResponseLambdasCustomEnvironmentOwnedTypes.firstOrNull { (keys, _) ->
+                        keys.any(node::has)
+                    }
+                    ?.second
+            val objectTypes: List<Class<out GetDeploymentResponseLambdasCustomEnvironment>> =
+                listOf(
+                    GetDeploymentResponseLambdasCustomEnvironmentWithCreatedAt::class.java,
+                    GetDeploymentResponseLambdasCustomEnvironmentWithOnlyId::class.java,
+                )
+            dev.octri.showcase.vercel
+                .sdkObjectBranch(
+                    mapper,
+                    node,
+                    listOfNotNull(ownedType) + objectTypes,
+                )
+                ?.let {
+                    return it
+                }
             return when {
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    GetDeploymentResponseLambdasCustomEnvironment::class.java,
-                    "no GetDeploymentResponseLambdasCustomEnvironment branch accepts this payload")
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        GetDeploymentResponseLambdasCustomEnvironment::class.java,
+                        "no GetDeploymentResponseLambdasCustomEnvironment branch accepts this payload",
+                    )
             }
         }
     }
 }
 
-internal val GetDeploymentResponseLambdasCustomEnvironmentOwnedTypes: List<Pair<List<String>, Class<out GetDeploymentResponseLambdasCustomEnvironment>>> =
+internal val GetDeploymentResponseLambdasCustomEnvironmentOwnedTypes:
+    List<Pair<List<String>, Class<out GetDeploymentResponseLambdasCustomEnvironment>>> =
     listOf(
-    listOf(
-        "branchMatcher",
-        "createdAt",
-        "currentDeploymentAliases",
-        "description",
-        "domains",
-        "slug",
-        "type",
-        "updatedAt"
-    ) to GetDeploymentResponseLambdasCustomEnvironmentWithCreatedAt::class.java,
-)
+        listOf(
+            "branchMatcher",
+            "createdAt",
+            "currentDeploymentAliases",
+            "description",
+            "domains",
+            "slug",
+            "type",
+            "updatedAt",
+        ) to GetDeploymentResponseLambdasCustomEnvironmentWithCreatedAt::class.java
+    )
 
 data class GetDeploymentResponseLambdasFlagsObjectDefinitionsValueOptionsItem(
     @get:JsonInclude val value: FlagJSONValue?,
-    val label: String? = null
+    val label: String? = null,
 ) : SdkResource()
 
 data class GetDeploymentResponseLambdasFlagsObjectDefinitionsValue(
     val description: String? = null,
     val options: List<GetDeploymentResponseLambdasFlagsObjectDefinitionsValueOptionsItem>? = null,
-    val url: String? = null
+    val url: String? = null,
 ) : SdkResource()
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class GetDeploymentResponseLambdasFlagsObject(
     val definitions: Map<String, GetDeploymentResponseLambdasFlagsObjectDefinitionsValue>
 ) : SdkResource(), GetDeploymentResponseLambdasFlags
@@ -186,9 +190,8 @@ sealed interface GetDeploymentResponseLambdasFlags {
         ): GetDeploymentResponseLambdasFlags {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val objectTypes: List<Class<out GetDeploymentResponseLambdasFlags>> = listOf(
-                GetDeploymentResponseLambdasFlagsObject::class.java
-            )
+            val objectTypes: List<Class<out GetDeploymentResponseLambdasFlags>> =
+                listOf(GetDeploymentResponseLambdasFlagsObject::class.java)
             for (objectType in objectTypes) {
                 try {
                     return mapper.convertValue(node, objectType)
@@ -197,66 +200,70 @@ sealed interface GetDeploymentResponseLambdasFlags {
                 }
             }
             return when {
-                node.isArray -> ListValue(
-                    mapper.convertValue(node, object : TypeReference<List<Map<String, Any>>>() {})
-                )
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    GetDeploymentResponseLambdasFlags::class.java,
-                    "no GetDeploymentResponseLambdasFlags branch accepts this payload")
+                node.isArray ->
+                    ListValue(
+                        mapper.convertValue(
+                            node,
+                            object : TypeReference<List<Map<String, Any>>>() {},
+                        )
+                    )
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        GetDeploymentResponseLambdasFlags::class.java,
+                        "no GetDeploymentResponseLambdasFlags branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class ListValue(@get:JsonValue val value: List<Map<String, Any>>) : GetDeploymentResponseLambdasFlags
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class ListValue(@get:JsonValue val value: List<Map<String, Any>>) :
+        GetDeploymentResponseLambdasFlags
 
     companion object {
         fun of(value: List<Map<String, Any>>): GetDeploymentResponseLambdasFlags = ListValue(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class GetDeploymentResponseLambdasFunctionsValueExperimentalTriggersItemQueueV1beta(
-    /**
-     * Name of the consumer group for this trigger (REQUIRED)
-     */
+    /** Name of the consumer group for this trigger (REQUIRED) */
     val consumer: String,
-    /**
-     * Name of the queue topic to consume from (REQUIRED)
-     */
+    /** Name of the queue topic to consume from (REQUIRED) */
     val topic: String,
-    /**
-     * Event type - must be "queue/v1beta" (REQUIRED)
-     */
+    /** Event type - must be "queue/v1beta" (REQUIRED) */
     val type: GetDeploymentResponseLambdasFunctionsValueExperimentalTriggersItemQueueV1betaTypeEnum,
     /**
-     * Initial delay in seconds before first execution attempt (OPTIONAL) Must be 0 or greater. Use 0 for no initial
-     * delay. Behavior when not specified depends on the server's default configuration.
+     * Initial delay in seconds before first execution attempt (OPTIONAL) Must be 0 or greater. Use
+     * 0 for no initial delay. Behavior when not specified depends on the server's default
+     * configuration.
      */
     val initialDelaySeconds: Double? = null,
     /**
-     * Maximum number of concurrent executions for this consumer (OPTIONAL) Must be at least 1 if specified. Behavior
-     * when not specified depends on the server's default configuration.
+     * Maximum number of concurrent executions for this consumer (OPTIONAL) Must be at least 1 if
+     * specified. Behavior when not specified depends on the server's default configuration.
      */
     val maxConcurrency: Double? = null,
     /**
-     * Maximum number of delivery attempts for message processing (OPTIONAL) This represents the total number of times a
-     * message can be delivered, not the number of retries. Must be at least 1 if specified. Behavior when not specified
-     * depends on the server's default configuration.
+     * Maximum number of delivery attempts for message processing (OPTIONAL) This represents the
+     * total number of times a message can be delivered, not the number of retries. Must be at least
+     * 1 if specified. Behavior when not specified depends on the server's default configuration.
      */
     val maxDeliveries: Double? = null,
     /**
-     * Delay in seconds before retrying failed executions (OPTIONAL) Behavior when not specified depends on the server's
-     * default configuration.
+     * Delay in seconds before retrying failed executions (OPTIONAL) Behavior when not specified
+     * depends on the server's default configuration.
      */
-    val retryAfterSeconds: Double? = null
+    val retryAfterSeconds: Double? = null,
 ) : SdkResource(), GetDeploymentResponseLambdasFunctionsValueExperimentalTriggersItem
 
-/**
- * Event type - must be "queue/v1beta" (REQUIRED)
- */
-enum class GetDeploymentResponseLambdasFunctionsValueExperimentalTriggersItemQueueV1betaTypeEnum(@JsonValue val value: String) {
+/** Event type - must be "queue/v1beta" (REQUIRED) */
+enum class GetDeploymentResponseLambdasFunctionsValueExperimentalTriggersItemQueueV1betaTypeEnum(
+    @JsonValue val value: String
+) {
     QUEUE_V1BETA("queue/v1beta");
 
     override fun toString() = value
@@ -264,48 +271,47 @@ enum class GetDeploymentResponseLambdasFunctionsValueExperimentalTriggersItemQue
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class GetDeploymentResponseLambdasFunctionsValueExperimentalTriggersItemQueueV2beta(
-    /**
-     * Name of the queue topic to consume from (REQUIRED)
-     */
+    /** Name of the queue topic to consume from (REQUIRED) */
     val topic: String,
-    /**
-     * Event type - must be "queue/v2beta" (REQUIRED)
-     */
+    /** Event type - must be "queue/v2beta" (REQUIRED) */
     val type: GetDeploymentResponseLambdasFunctionsValueExperimentalTriggersItemQueueV2betaTypeEnum,
     /**
-     * Initial delay in seconds before first execution attempt (OPTIONAL) Must be 0 or greater. Use 0 for no initial
-     * delay. Behavior when not specified depends on the server's default configuration.
+     * Initial delay in seconds before first execution attempt (OPTIONAL) Must be 0 or greater. Use
+     * 0 for no initial delay. Behavior when not specified depends on the server's default
+     * configuration.
      */
     val initialDelaySeconds: Double? = null,
     /**
-     * Maximum number of concurrent executions for this consumer (OPTIONAL) Must be at least 1 if specified. Behavior
-     * when not specified depends on the server's default configuration.
+     * Maximum number of concurrent executions for this consumer (OPTIONAL) Must be at least 1 if
+     * specified. Behavior when not specified depends on the server's default configuration.
      */
     val maxConcurrency: Double? = null,
     /**
-     * Maximum number of delivery attempts for message processing (OPTIONAL) This represents the total number of times a
-     * message can be delivered, not the number of retries. Must be at least 1 if specified. Behavior when not specified
-     * depends on the server's default configuration.
+     * Maximum number of delivery attempts for message processing (OPTIONAL) This represents the
+     * total number of times a message can be delivered, not the number of retries. Must be at least
+     * 1 if specified. Behavior when not specified depends on the server's default configuration.
      */
     val maxDeliveries: Double? = null,
     /**
-     * Delay in seconds before retrying failed executions (OPTIONAL) Behavior when not specified depends on the server's
-     * default configuration.
+     * Delay in seconds before retrying failed executions (OPTIONAL) Behavior when not specified
+     * depends on the server's default configuration.
      */
-    val retryAfterSeconds: Double? = null
+    val retryAfterSeconds: Double? = null,
 ) : SdkResource(), GetDeploymentResponseLambdasFunctionsValueExperimentalTriggersItem
 
-/**
- * Event type - must be "queue/v2beta" (REQUIRED)
- */
-enum class GetDeploymentResponseLambdasFunctionsValueExperimentalTriggersItemQueueV2betaTypeEnum(@JsonValue val value: String) {
+/** Event type - must be "queue/v2beta" (REQUIRED) */
+enum class GetDeploymentResponseLambdasFunctionsValueExperimentalTriggersItemQueueV2betaTypeEnum(
+    @JsonValue val value: String
+) {
     QUEUE_V2BETA("queue/v2beta");
 
     override fun toString() = value
@@ -313,23 +319,24 @@ enum class GetDeploymentResponseLambdasFunctionsValueExperimentalTriggersItemQue
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class GetDeploymentResponseLambdasFunctionsValueExperimentalTriggersItemScheduleV1beta(
-    /**
-     * Event type - must be "schedule/v1beta" (REQUIRED)
-     */
-    val type: GetDeploymentResponseLambdasFunctionsValueExperimentalTriggersItemScheduleV1betaTypeEnum
+    /** Event type - must be "schedule/v1beta" (REQUIRED) */
+    val type:
+        GetDeploymentResponseLambdasFunctionsValueExperimentalTriggersItemScheduleV1betaTypeEnum
 ) : SdkResource(), GetDeploymentResponseLambdasFunctionsValueExperimentalTriggersItem
 
-/**
- * Event type - must be "schedule/v1beta" (REQUIRED)
- */
-enum class GetDeploymentResponseLambdasFunctionsValueExperimentalTriggersItemScheduleV1betaTypeEnum(@JsonValue val value: String) {
+/** Event type - must be "schedule/v1beta" (REQUIRED) */
+enum class GetDeploymentResponseLambdasFunctionsValueExperimentalTriggersItemScheduleV1betaTypeEnum(
+    @JsonValue val value: String
+) {
     SCHEDULE_V1BETA("schedule/v1beta");
 
     override fun toString() = value
@@ -337,25 +344,29 @@ enum class GetDeploymentResponseLambdasFunctionsValueExperimentalTriggersItemSch
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 @JsonTypeInfo(use = JsonTypeInfo.Id.NAME, property = "type", visible = true)
 @JsonSubTypes(
     JsonSubTypes.Type(
-        value = GetDeploymentResponseLambdasFunctionsValueExperimentalTriggersItemQueueV1beta::class,
-        name = "queue/v1beta"
+        value =
+            GetDeploymentResponseLambdasFunctionsValueExperimentalTriggersItemQueueV1beta::class,
+        name = "queue/v1beta",
     ),
     JsonSubTypes.Type(
-        value = GetDeploymentResponseLambdasFunctionsValueExperimentalTriggersItemQueueV2beta::class,
-        name = "queue/v2beta"
+        value =
+            GetDeploymentResponseLambdasFunctionsValueExperimentalTriggersItemQueueV2beta::class,
+        name = "queue/v2beta",
     ),
     JsonSubTypes.Type(
-        value = GetDeploymentResponseLambdasFunctionsValueExperimentalTriggersItemScheduleV1beta::class,
-        name = "schedule/v1beta"
-    )
+        value =
+            GetDeploymentResponseLambdasFunctionsValueExperimentalTriggersItemScheduleV1beta::class,
+        name = "schedule/v1beta",
+    ),
 )
 sealed interface GetDeploymentResponseLambdasFunctionsValueExperimentalTriggersItem
 
@@ -370,29 +381,41 @@ sealed interface GetDeploymentResponseLambdasFunctionsValueMaxDuration {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isNumber -> DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    GetDeploymentResponseLambdasFunctionsValueMaxDuration::class.java,
-                    "no GetDeploymentResponseLambdasFunctionsValueMaxDuration branch accepts this payload")
+                node.isNumber ->
+                    DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        GetDeploymentResponseLambdasFunctionsValueMaxDuration::class.java,
+                        "no GetDeploymentResponseLambdasFunctionsValueMaxDuration branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class DoubleValue(@get:JsonValue val value: Double) : GetDeploymentResponseLambdasFunctionsValueMaxDuration
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class DoubleValue(@get:JsonValue val value: Double) :
+        GetDeploymentResponseLambdasFunctionsValueMaxDuration
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class StringValue(@get:JsonValue val value: String) : GetDeploymentResponseLambdasFunctionsValueMaxDuration
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class StringValue(@get:JsonValue val value: String) :
+        GetDeploymentResponseLambdasFunctionsValueMaxDuration
 
     companion object {
-        fun of(value: Double): GetDeploymentResponseLambdasFunctionsValueMaxDuration = DoubleValue(value)
-        fun of(value: String): GetDeploymentResponseLambdasFunctionsValueMaxDuration = StringValue(value)
+        fun of(value: Double): GetDeploymentResponseLambdasFunctionsValueMaxDuration =
+            DoubleValue(value)
+
+        fun of(value: String): GetDeploymentResponseLambdasFunctionsValueMaxDuration =
+            StringValue(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class GetDeploymentResponseLambdasGitRepoGitlab(
     val defaultBranch: String,
     val name: String,
@@ -402,15 +425,16 @@ data class GetDeploymentResponseLambdasGitRepoGitlab(
     val private: Boolean,
     val projectId: Double,
     val type: GetDeploymentResponseLambdasGitRepoGitlabTypeEnum,
-    val url: String
+    val url: String,
 ) : SdkResource(), GetDeploymentResponseLambdasGitRepo
 
-class GetDeploymentResponseLambdasGitRepoGitlabOwnerTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class GetDeploymentResponseLambdasGitRepoGitlabOwnerTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is GetDeploymentResponseLambdasGitRepoGitlabOwnerTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -419,7 +443,8 @@ class GetDeploymentResponseLambdasGitRepoGitlabOwnerTypeEnum private constructor
         @JvmField val USER = GetDeploymentResponseLambdasGitRepoGitlabOwnerTypeEnum("user")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = GetDeploymentResponseLambdasGitRepoGitlabOwnerTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = GetDeploymentResponseLambdasGitRepoGitlabOwnerTypeEnum(value)
     }
 }
 
@@ -431,12 +456,14 @@ enum class GetDeploymentResponseLambdasGitRepoGitlabTypeEnum(@JsonValue val valu
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class GetDeploymentResponseLambdasGitRepoGithub(
     val defaultBranch: String,
     val name: String,
@@ -447,15 +474,16 @@ data class GetDeploymentResponseLambdasGitRepoGithub(
     val repo: String,
     val repoId: Double,
     val repoOwnerId: Double,
-    val type: GetDeploymentResponseLambdasGitRepoGithubTypeEnum
+    val type: GetDeploymentResponseLambdasGitRepoGithubTypeEnum,
 ) : SdkResource(), GetDeploymentResponseLambdasGitRepo
 
-class GetDeploymentResponseLambdasGitRepoGithubOwnerTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class GetDeploymentResponseLambdasGitRepoGithubOwnerTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is GetDeploymentResponseLambdasGitRepoGithubOwnerTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -464,7 +492,8 @@ class GetDeploymentResponseLambdasGitRepoGithubOwnerTypeEnum private constructor
         @JvmField val USER = GetDeploymentResponseLambdasGitRepoGithubOwnerTypeEnum("user")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = GetDeploymentResponseLambdasGitRepoGithubOwnerTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = GetDeploymentResponseLambdasGitRepoGithubOwnerTypeEnum(value)
     }
 }
 
@@ -476,12 +505,14 @@ enum class GetDeploymentResponseLambdasGitRepoGithubTypeEnum(@JsonValue val valu
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class GetDeploymentResponseLambdasGitRepoBitbucket(
     val defaultBranch: String,
     val name: String,
@@ -492,15 +523,16 @@ data class GetDeploymentResponseLambdasGitRepoBitbucket(
     val repoUuid: String,
     val slug: String,
     val type: GetDeploymentResponseLambdasGitRepoBitbucketTypeEnum,
-    val workspaceUuid: String
+    val workspaceUuid: String,
 ) : SdkResource(), GetDeploymentResponseLambdasGitRepo
 
-class GetDeploymentResponseLambdasGitRepoBitbucketOwnerTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class GetDeploymentResponseLambdasGitRepoBitbucketOwnerTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is GetDeploymentResponseLambdasGitRepoBitbucketOwnerTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -509,7 +541,9 @@ class GetDeploymentResponseLambdasGitRepoBitbucketOwnerTypeEnum private construc
         @JvmField val USER = GetDeploymentResponseLambdasGitRepoBitbucketOwnerTypeEnum("user")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = GetDeploymentResponseLambdasGitRepoBitbucketOwnerTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            GetDeploymentResponseLambdasGitRepoBitbucketOwnerTypeEnum(value)
     }
 }
 
@@ -521,12 +555,14 @@ enum class GetDeploymentResponseLambdasGitRepoBitbucketTypeEnum(@JsonValue val v
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class GetDeploymentResponseLambdasGitRepoVercel(
     val defaultBranch: String,
     val name: String,
@@ -535,15 +571,16 @@ data class GetDeploymentResponseLambdasGitRepoVercel(
     val path: String,
     val private: Boolean,
     val repo: String,
-    val type: GetDeploymentResponseLambdasGitRepoVercelTypeEnum
+    val type: GetDeploymentResponseLambdasGitRepoVercelTypeEnum,
 ) : SdkResource(), GetDeploymentResponseLambdasGitRepo
 
-class GetDeploymentResponseLambdasGitRepoVercelOwnerTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class GetDeploymentResponseLambdasGitRepoVercelOwnerTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is GetDeploymentResponseLambdasGitRepoVercelOwnerTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -552,7 +589,8 @@ class GetDeploymentResponseLambdasGitRepoVercelOwnerTypeEnum private constructor
         @JvmField val USER = GetDeploymentResponseLambdasGitRepoVercelOwnerTypeEnum("user")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = GetDeploymentResponseLambdasGitRepoVercelOwnerTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = GetDeploymentResponseLambdasGitRepoVercelOwnerTypeEnum(value)
     }
 }
 
@@ -564,36 +602,36 @@ enum class GetDeploymentResponseLambdasGitRepoVercelTypeEnum(@JsonValue val valu
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class GetDeploymentResponseLambdasGitRepoCursorOrigin(
     val defaultBranch: String,
     val name: String,
-    /**
-     * Owner (namespace) slug.
-     */
+    /** Owner (namespace) slug. */
     val owner: String,
     val ownerType: GetDeploymentResponseLambdasGitRepoCursorOriginOwnerTypeEnum,
     val path: String,
     val private: Boolean,
     val repo: String,
-    /**
-     * Origin repository id.
-     */
+    /** Origin repository id. */
     val repoId: String,
-    val type: GetDeploymentResponseLambdasGitRepoCursorOriginTypeEnum
+    val type: GetDeploymentResponseLambdasGitRepoCursorOriginTypeEnum,
 ) : SdkResource(), GetDeploymentResponseLambdasGitRepo
 
-class GetDeploymentResponseLambdasGitRepoCursorOriginOwnerTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class GetDeploymentResponseLambdasGitRepoCursorOriginOwnerTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is GetDeploymentResponseLambdasGitRepoCursorOriginOwnerTypeEnum && value == other.value
+        other is GetDeploymentResponseLambdasGitRepoCursorOriginOwnerTypeEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -602,7 +640,9 @@ class GetDeploymentResponseLambdasGitRepoCursorOriginOwnerTypeEnum private const
         @JvmField val USER = GetDeploymentResponseLambdasGitRepoCursorOriginOwnerTypeEnum("user")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = GetDeploymentResponseLambdasGitRepoCursorOriginOwnerTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            GetDeploymentResponseLambdasGitRepoCursorOriginOwnerTypeEnum(value)
     }
 }
 
@@ -614,8 +654,9 @@ enum class GetDeploymentResponseLambdasGitRepoCursorOriginTypeEnum(@JsonValue va
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
@@ -623,27 +664,35 @@ enum class GetDeploymentResponseLambdasGitRepoCursorOriginTypeEnum(@JsonValue va
 @JsonSubTypes(
     JsonSubTypes.Type(value = GetDeploymentResponseLambdasGitRepoGitlab::class, name = "gitlab"),
     JsonSubTypes.Type(value = GetDeploymentResponseLambdasGitRepoGithub::class, name = "github"),
-    JsonSubTypes.Type(value = GetDeploymentResponseLambdasGitRepoBitbucket::class, name = "bitbucket"),
+    JsonSubTypes.Type(
+        value = GetDeploymentResponseLambdasGitRepoBitbucket::class,
+        name = "bitbucket",
+    ),
     JsonSubTypes.Type(value = GetDeploymentResponseLambdasGitRepoVercel::class, name = "vercel"),
-    JsonSubTypes.Type(value = GetDeploymentResponseLambdasGitRepoCursorOrigin::class, name = "cursor-origin")
+    JsonSubTypes.Type(
+        value = GetDeploymentResponseLambdasGitRepoCursorOrigin::class,
+        name = "cursor-origin",
+    ),
 )
 sealed interface GetDeploymentResponseLambdasGitRepo
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class GetDeploymentResponseLambdasGitSourceGithub(
     val repoId: GetDeploymentResponseLambdasGitSourceGithubRepoId,
     val type: GetDeploymentResponseLambdasGitSourceGithubTypeEnum,
     val prId: Double? = null,
     val ref: String? = null,
-    val sha: String? = null
+    val sha: String? = null,
 ) : SdkResource(), GetDeploymentResponseLambdasGitSource
 
-class GetDeploymentResponseLambdasGitSourceGithubTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class GetDeploymentResponseLambdasGitSourceGithubTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is GetDeploymentResponseLambdasGitSourceGithubTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -651,26 +700,29 @@ class GetDeploymentResponseLambdasGitSourceGithubTypeEnum private constructor(
         @JvmField val GITHUB = GetDeploymentResponseLambdasGitSourceGithubTypeEnum("github")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = GetDeploymentResponseLambdasGitSourceGithubTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = GetDeploymentResponseLambdasGitSourceGithubTypeEnum(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class GetDeploymentResponseLambdasGitSourceGithubWithOrg(
     val org: String,
     val repo: String,
     val type: GetDeploymentResponseLambdasGitSourceGithubWithOrgTypeEnum,
     val prId: Double? = null,
     val ref: String? = null,
-    val sha: String? = null
+    val sha: String? = null,
 ) : SdkResource(), GetDeploymentResponseLambdasGitSource
 
-class GetDeploymentResponseLambdasGitSourceGithubWithOrgTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class GetDeploymentResponseLambdasGitSourceGithubWithOrgTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is GetDeploymentResponseLambdasGitSourceGithubWithOrgTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -678,6 +730,8 @@ class GetDeploymentResponseLambdasGitSourceGithubWithOrgTypeEnum private constru
         @JvmField val GITHUB = GetDeploymentResponseLambdasGitSourceGithubWithOrgTypeEnum("github")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = GetDeploymentResponseLambdasGitSourceGithubWithOrgTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            GetDeploymentResponseLambdasGitSourceGithubWithOrgTypeEnum(value)
     }
 }

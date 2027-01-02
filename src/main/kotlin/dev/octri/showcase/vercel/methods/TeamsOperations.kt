@@ -26,23 +26,21 @@ import kotlinx.coroutines.flow.Flow
 
 internal object TeamsGetTeamMembersOperation {
     /**
-     * Lists team members and pending email invitations for the specified team. Use the query filters to search members,
-     * select a team role, or restrict results by membership timestamps or project eligibility. The response includes
-     * pagination metadata for navigating the results.
+     * Lists team members and pending email invitations for the specified team. Use the query
+     * filters to search members, select a team role, or restrict results by membership timestamps
+     * or project eligibility. The response includes pagination metadata for navigating the results.
      *
      * Get a paginated list of team members for the provided team.
      *
      * @param teamId The Team identifier to perform the request on behalf of.
      * @param limit Limit how many teams should be returned
-     * @param since Timestamp in milliseconds to only include members added since
-     *   then.
-     * @param until Timestamp in milliseconds to only include members added until
-     *   then.
+     * @param since Timestamp in milliseconds to only include members added since then.
+     * @param until Timestamp in milliseconds to only include members added until then.
      * @param search Search team members by their name, username, and email.
      * @param role Only return members with the specified team role.
      * @param excludeProject Exclude members who belong to the specified project.
-     * @param eligibleMembersForProjectId Include team members who are eligible to be
-     *   members of the specified project.
+     * @param eligibleMembersForProjectId Include team members who are eligible to be members of the
+     *   specified project.
      * @param slug The Team slug to perform the request on behalf of.
      */
     suspend fun getTeamMembers(
@@ -56,24 +54,28 @@ internal object TeamsGetTeamMembersOperation {
         excludeProject: String? = null,
         eligibleMembersForProjectId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Teams.GetTeamMembersResponse {
         return getTeamMembersWithRawResponse(
-            clientConfig,
-            teamId,
-            limit,
-            since,
-            until,
-            search,
-            role,
-            excludeProject,
-            eligibleMembersForProjectId,
-            slug,
-            options
-        ).data
+                clientConfig,
+                teamId,
+                limit,
+                since,
+                until,
+                search,
+                role,
+                excludeProject,
+                eligibleMembersForProjectId,
+                slug,
+                options,
+            )
+            .data
     }
 
-    /** [getTeamMembers], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [getTeamMembers], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun getTeamMembersWithRawResponse(
         clientConfig: ClientConfig,
         teamId: String,
@@ -85,7 +87,7 @@ internal object TeamsGetTeamMembersOperation {
         excludeProject: String? = null,
         eligibleMembersForProjectId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Teams.GetTeamMembersResponse> {
         if (limit != null) {
             Validation.validateRange("limit", limit, Validation.RangeOpts(min = 1.0))
@@ -96,39 +98,40 @@ internal object TeamsGetTeamMembersOperation {
                 "GET",
                 "/v3/teams/${SdkClient.encodePathSegment(teamId, name = "teamId")}/members",
                 config = clientConfig,
-                query = mapOf(
-                    "limit" to SdkClient.queryValue(limit),
-                    "since" to SdkClient.queryValue(since),
-                    "until" to SdkClient.queryValue(until),
-                    "search" to SdkClient.queryValue(search),
-                    "role" to SdkClient.queryValue(role),
-                    "excludeProject" to SdkClient.queryValue(excludeProject),
-                    "eligibleMembersForProjectId" to
-                            SdkClient.queryValue(eligibleMembersForProjectId), "slug" to SdkClient.queryValue(slug)),
+                query =
+                    mapOf(
+                        "limit" to SdkClient.queryValue(limit),
+                        "since" to SdkClient.queryValue(since),
+                        "until" to SdkClient.queryValue(until),
+                        "search" to SdkClient.queryValue(search),
+                        "role" to SdkClient.queryValue(role),
+                        "excludeProject" to SdkClient.queryValue(excludeProject),
+                        "eligibleMembersForProjectId" to
+                            SdkClient.queryValue(eligibleMembersForProjectId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
                 operationId = "getTeamMembers",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Lists team members and pending email invitations for the specified team. Use the query filters to search members,
-     * select a team role, or restrict results by membership timestamps or project eligibility. The response includes
-     * pagination metadata for navigating the results.
+     * Lists team members and pending email invitations for the specified team. Use the query
+     * filters to search members, select a team role, or restrict results by membership timestamps
+     * or project eligibility. The response includes pagination metadata for navigating the results.
      *
      * Get a paginated list of team members for the provided team.
      *
      * @param teamId The Team identifier to perform the request on behalf of.
      * @param limit Limit how many teams should be returned
-     * @param since Timestamp in milliseconds to only include members added since
-     *   then.
-     * @param until Timestamp in milliseconds to only include members added until
-     *   then.
+     * @param since Timestamp in milliseconds to only include members added since then.
+     * @param until Timestamp in milliseconds to only include members added until then.
      * @param search Search team members by their name, username, and email.
      * @param role Only return members with the specified team role.
      * @param excludeProject Exclude members who belong to the specified project.
-     * @param eligibleMembersForProjectId Include team members who are eligible to be
-     *   members of the specified project.
+     * @param eligibleMembersForProjectId Include team members who are eligible to be members of the
+     *   specified project.
      * @param slug The Team slug to perform the request on behalf of.
      */
     fun getTeamMembersPaginated(
@@ -142,7 +145,7 @@ internal object TeamsGetTeamMembersOperation {
         excludeProject: String? = null,
         eligibleMembersForProjectId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<Teams.GetTeamMembersResponseEmailInviteCodesItem> =
         sdkItems(
             getTeamMembersPages(
@@ -156,7 +159,7 @@ internal object TeamsGetTeamMembersOperation {
                 excludeProject,
                 eligibleMembersForProjectId,
                 slug,
-                options
+                options,
             )
         )
 
@@ -172,36 +175,41 @@ internal object TeamsGetTeamMembersOperation {
         excludeProject: String? = null,
         eligibleMembersForProjectId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<Teams.GetTeamMembersResponse, Teams.GetTeamMembersResponseEmailInviteCodesItem>> =
+        options: RequestOptions? = null,
+    ): Flow<
+        SdkPage<Teams.GetTeamMembersResponse, Teams.GetTeamMembersResponseEmailInviteCodesItem>
+    > =
         sdkPages(until) { position ->
-        val answer = getTeamMembers(
-            clientConfig,
-            teamId,
-            limit,
-            since,
-            position,
-            search,
-            role,
-            excludeProject,
-            eligibleMembersForProjectId,
-            slug,
-            options
-        )
-        val found = answer.emailInviteCodes.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next = answer.pagination.next
-        Triple(answer, found, next)
-    }
+            val answer =
+                getTeamMembers(
+                    clientConfig,
+                    teamId,
+                    limit,
+                    since,
+                    position,
+                    search,
+                    role,
+                    excludeProject,
+                    eligibleMembersForProjectId,
+                    slug,
+                    options,
+                )
+            val found = answer.emailInviteCodes.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next = answer.pagination.next
+            Triple(answer, found, next)
+        }
 }
 
 internal object TeamsInviteUserToTeamOperation {
     /**
-     * Invites one or more users to join the specified team by email. Each invitation requires an `email`; you can also
-     * assign a team role and project-specific roles. The authenticated user must be an `OWNER` to invite members.
+     * Invites one or more users to join the specified team by email. Each invitation requires an
+     * `email`; you can also assign a team role and project-specific roles. The authenticated user
+     * must be an `OWNER` to invite members.
      *
-     * Invite a user to join the team specified in the URL. The authenticated user needs to be an `OWNER` in order to
-     * successfully invoke this endpoint. The user to be invited must be specified by email.
+     * Invite a user to join the team specified in the URL. The authenticated user needs to be an
+     * `OWNER` in order to successfully invoke this endpoint. The user to be invited must be
+     * specified by email.
      *
      * @param teamId The Team identifier to perform the request on behalf of.
      * @param slug The Team slug to perform the request on behalf of.
@@ -211,18 +219,21 @@ internal object TeamsInviteUserToTeamOperation {
         teamId: String,
         slug: String? = null,
         body: List<Teams.InviteUserToTeamItem>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): InvitedTeamMember {
         return inviteUserToTeamWithRawResponse(clientConfig, teamId, slug, body, options).data
     }
 
-    /** [inviteUserToTeam], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [inviteUserToTeam], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun inviteUserToTeamWithRawResponse(
         clientConfig: ClientConfig,
         teamId: String,
         slug: String? = null,
         body: List<Teams.InviteUserToTeamItem>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<InvitedTeamMember> {
         return SdkClient.request<InvitedTeamMember>(
             SdkClient.RequestSpec(
@@ -232,7 +243,7 @@ internal object TeamsInviteUserToTeamOperation {
                 query = mapOf("slug" to SdkClient.queryValue(slug)),
                 body = body,
                 operationId = "inviteUserToTeam",
-                options = options
+                options = options,
             )
         )
     }
@@ -240,28 +251,32 @@ internal object TeamsInviteUserToTeamOperation {
 
 internal object TeamsRequestAccessToTeamOperation {
     /**
-     * Submits a request for the authenticated user to join the specified team. Include `joinedFrom.origin` to identify
-     * where the request originated, and provide the relevant repository or Git account details when applicable. A team
-     * owner must approve the request, and no more than 100 users can have pending access requests at the same time.
+     * Submits a request for the authenticated user to join the specified team. Include
+     * `joinedFrom.origin` to identify where the request originated, and provide the relevant
+     * repository or Git account details when applicable. A team owner must approve the request, and
+     * no more than 100 users can have pending access requests at the same time.
      *
-     * Request access to a team as a member. An owner has to approve the request. Only 100 users can request access to a
-     * team at the same time.
+     * Request access to a team as a member. An owner has to approve the request. Only 100 users can
+     * request access to a team at the same time.
      */
     suspend fun requestAccessToTeam(
         clientConfig: ClientConfig,
         teamId: String,
         joinedFrom: Teams.RequestAccessToTeamJoinedFrom,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Teams.RequestAccessToTeamResponse {
         return requestAccessToTeamWithRawResponse(clientConfig, teamId, joinedFrom, options).data
     }
 
-    /** [requestAccessToTeam], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [requestAccessToTeam], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun requestAccessToTeamWithRawResponse(
         clientConfig: ClientConfig,
         teamId: String,
         joinedFrom: Teams.RequestAccessToTeamJoinedFrom,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Teams.RequestAccessToTeamResponse> {
         return SdkClient.request<Teams.RequestAccessToTeamResponse>(
             SdkClient.RequestSpec(
@@ -270,7 +285,7 @@ internal object TeamsRequestAccessToTeamOperation {
                 config = clientConfig,
                 body = SdkClient.bodyMap("joinedFrom" to joinedFrom),
                 operationId = "requestAccessToTeam",
-                options = options
+                options = options,
             )
         )
     }
@@ -278,28 +293,32 @@ internal object TeamsRequestAccessToTeamOperation {
 
 internal object TeamsGetTeamAccessRequestOperation {
     /**
-     * Retrieves the status of a user's request to join a team. Use `userId` to identify whose request to check; the
-     * endpoint returns the authenticated user's status when that path segment is not provided. A declined request is
-     * reported as not found.
+     * Retrieves the status of a user's request to join a team. Use `userId` to identify whose
+     * request to check; the endpoint returns the authenticated user's status when that path segment
+     * is not provided. A declined request is reported as not found.
      *
-     * Check the status of a join request. It'll respond with a 404 if the request has been declined. If no `userId`
-     * path segment was provided, this endpoint will instead return the status of the authenticated user.
+     * Check the status of a join request. It'll respond with a 404 if the request has been
+     * declined. If no `userId` path segment was provided, this endpoint will instead return the
+     * status of the authenticated user.
      */
     suspend fun getTeamAccessRequest(
         clientConfig: ClientConfig,
         userId: String,
         teamId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Teams.GetTeamAccessRequestResponse {
         return getTeamAccessRequestWithRawResponse(clientConfig, userId, teamId, options).data
     }
 
-    /** [getTeamAccessRequest], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [getTeamAccessRequest], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun getTeamAccessRequestWithRawResponse(
         clientConfig: ClientConfig,
         userId: String,
         teamId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Teams.GetTeamAccessRequestResponse> {
         return SdkClient.request<Teams.GetTeamAccessRequestResponse>(
             SdkClient.RequestSpec(
@@ -308,7 +327,7 @@ internal object TeamsGetTeamAccessRequestOperation {
                     "/${SdkClient.encodePathSegment(userId, name = "userId")}",
                 config = clientConfig,
                 operationId = "getTeamAccessRequest",
-                options = options
+                options = options,
             )
         )
     }
@@ -316,9 +335,9 @@ internal object TeamsGetTeamAccessRequestOperation {
 
 internal object TeamsJoinTeamOperation {
     /**
-     * Joins the authenticated user to a team using the team identifier and, when applicable, an invite code. Include
-     * `inviteCode` in the request body when joining with a code. The response identifies the team the user joined and
-     * the source of the join.
+     * Joins the authenticated user to a team using the team identifier and, when applicable, an
+     * invite code. Include `inviteCode` in the request body when joining with a code. The response
+     * identifies the team the user joined and the source of the join.
      *
      * Join a team with a provided invite code or team ID.
      *
@@ -328,17 +347,20 @@ internal object TeamsJoinTeamOperation {
         clientConfig: ClientConfig,
         teamId: String,
         inviteCode: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Teams.JoinTeamResponse {
         return joinTeamWithRawResponse(clientConfig, teamId, inviteCode, options).data
     }
 
-    /** [joinTeam], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [joinTeam], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun joinTeamWithRawResponse(
         clientConfig: ClientConfig,
         teamId: String,
         inviteCode: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Teams.JoinTeamResponse> {
         return SdkClient.request<Teams.JoinTeamResponse>(
             SdkClient.RequestSpec(
@@ -348,7 +370,7 @@ internal object TeamsJoinTeamOperation {
                 config = clientConfig,
                 body = SdkClient.bodyMap("inviteCode" to SdkClient.omitIfNull(inviteCode)),
                 operationId = "joinTeam",
-                options = options
+                options = options,
             )
         )
     }
@@ -356,19 +378,20 @@ internal object TeamsJoinTeamOperation {
 
 internal object TeamsUpdateTeamMemberOperation {
     /**
-     * Updates a member's membership on the specified team, including their team role, permissions, or project roles.
-     * You can also confirm an unconfirmed member by setting `confirmed` to `true`. The authenticated user must be a
-     * team owner, except when disconnecting their own SAML connection.
+     * Updates a member's membership on the specified team, including their team role, permissions,
+     * or project roles. You can also confirm an unconfirmed member by setting `confirmed` to
+     * `true`. The authenticated user must be a team owner, except when disconnecting their own SAML
+     * connection.
      *
-     * Update the membership of a Team Member on the Team specified by `teamId`, such as changing the _role_ of the
-     * member, or confirming a request to join the Team for an unconfirmed member. The authenticated user must be an
-     * `OWNER` of the Team.
+     * Update the membership of a Team Member on the Team specified by `teamId`, such as changing
+     * the _role_ of the member, or confirming a request to join the Team for an unconfirmed member.
+     * The authenticated user must be an `OWNER` of the Team.
      *
      * @param uid The ID of the member.
      * @param confirmed Accept a user who requested access to the team.
      * @param role The role in the team of the member.
-     * @param teamPermissions The team permissions to set for the member. Permissions
-     *   must be compatible with the team roles assigned to the member.
+     * @param teamPermissions The team permissions to set for the member. Permissions must be
+     *   compatible with the team roles assigned to the member.
      */
     suspend fun updateTeamMember(
         clientConfig: ClientConfig,
@@ -379,22 +402,26 @@ internal object TeamsUpdateTeamMemberOperation {
         teamPermissions: List<UpdateTeamMemberTeamPermissionsItemEnum>? = null,
         projects: List<Teams.UpdateTeamMemberProjectsItem>? = null,
         joinedFrom: Teams.UpdateTeamMemberJoinedFrom? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Teams.UpdateTeamMemberResponse {
         return updateTeamMemberWithRawResponse(
-            clientConfig,
-            uid,
-            teamId,
-            confirmed,
-            role,
-            teamPermissions,
-            projects,
-            joinedFrom,
-            options
-        ).data
+                clientConfig,
+                uid,
+                teamId,
+                confirmed,
+                role,
+                teamPermissions,
+                projects,
+                joinedFrom,
+                options,
+            )
+            .data
     }
 
-    /** [updateTeamMember], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [updateTeamMember], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun updateTeamMemberWithRawResponse(
         clientConfig: ClientConfig,
         uid: String,
@@ -404,7 +431,7 @@ internal object TeamsUpdateTeamMemberOperation {
         teamPermissions: List<UpdateTeamMemberTeamPermissionsItemEnum>? = null,
         projects: List<Teams.UpdateTeamMemberProjectsItem>? = null,
         joinedFrom: Teams.UpdateTeamMemberJoinedFrom? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Teams.UpdateTeamMemberResponse> {
         return SdkClient.request<Teams.UpdateTeamMemberResponse>(
             SdkClient.RequestSpec(
@@ -412,15 +439,16 @@ internal object TeamsUpdateTeamMemberOperation {
                 "/v1/teams/${SdkClient.encodePathSegment(teamId, name = "teamId")}/members" +
                     "/${SdkClient.encodePathSegment(uid, name = "uid")}",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "confirmed" to SdkClient.omitIfNull(confirmed),
-                    "role" to SdkClient.omitIfNull(role),
-                    "teamPermissions" to SdkClient.omitIfNull(teamPermissions),
-                    "projects" to SdkClient.omitIfNull(projects),
-                    "joinedFrom" to SdkClient.omitIfNull(joinedFrom)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "confirmed" to SdkClient.omitIfNull(confirmed),
+                        "role" to SdkClient.omitIfNull(role),
+                        "teamPermissions" to SdkClient.omitIfNull(teamPermissions),
+                        "projects" to SdkClient.omitIfNull(projects),
+                        "joinedFrom" to SdkClient.omitIfNull(joinedFrom),
+                    ),
                 operationId = "updateTeamMember",
-                options = options
+                options = options,
             )
         )
     }
@@ -428,35 +456,40 @@ internal object TeamsUpdateTeamMemberOperation {
 
 internal object TeamsRemoveTeamMemberOperation {
     /**
-     * Removes a member from a team, dismisses a user's access request, or lets a member leave the team. Use
-     * `newDefaultTeamId` to set a replacement default team for the user. Directory Sync members can be removed when
-     * their directory email is absent or does not match a primary or verified secondary email.
+     * Removes a member from a team, dismisses a user's access request, or lets a member leave the
+     * team. Use `newDefaultTeamId` to set a replacement default team for the user. Directory Sync
+     * members can be removed when their directory email is absent or does not match a primary or
+     * verified secondary email.
      *
-     * Remove a Team Member from the Team, or dismiss a user that requested access, or leave a team. Directory Sync
-     * members can be removed when their directory email is absent or does not match the user's primary or verified
-     * secondary emails.
+     * Remove a Team Member from the Team, or dismiss a user that requested access, or leave a team.
+     * Directory Sync members can be removed when their directory email is absent or does not match
+     * the user's primary or verified secondary emails.
      *
      * @param uid The user ID of the member.
-     * @param newDefaultTeamId The ID of the team to set as the new default team for
-     *   the Northstar user.
+     * @param newDefaultTeamId The ID of the team to set as the new default team for the Northstar
+     *   user.
      */
     suspend fun removeTeamMember(
         clientConfig: ClientConfig,
         uid: String,
         teamId: String,
         newDefaultTeamId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Teams.RemoveTeamMemberResponse {
-        return removeTeamMemberWithRawResponse(clientConfig, uid, teamId, newDefaultTeamId, options).data
+        return removeTeamMemberWithRawResponse(clientConfig, uid, teamId, newDefaultTeamId, options)
+            .data
     }
 
-    /** [removeTeamMember], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [removeTeamMember], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun removeTeamMemberWithRawResponse(
         clientConfig: ClientConfig,
         uid: String,
         teamId: String,
         newDefaultTeamId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Teams.RemoveTeamMemberResponse> {
         return SdkClient.request<Teams.RemoveTeamMemberResponse>(
             SdkClient.RequestSpec(
@@ -466,7 +499,7 @@ internal object TeamsRemoveTeamMemberOperation {
                 config = clientConfig,
                 query = mapOf("newDefaultTeamId" to SdkClient.queryValue(newDefaultTeamId)),
                 operationId = "removeTeamMember",
-                options = options
+                options = options,
             )
         )
     }
@@ -474,8 +507,9 @@ internal object TeamsRemoveTeamMemberOperation {
 
 internal object TeamsGetTeamsOperation {
     /**
-     * Retrieves information about the specified team, including its billing plan, creation details, and team
-     * configuration. Use the team identifier to select the team; you can also supply its slug as request context.
+     * Retrieves information about the specified team, including its billing plan, creation details,
+     * and team configuration. Use the team identifier to select the team; you can also supply its
+     * slug as request context.
      *
      * Get information for the Team specified by the `teamId` parameter.
      *
@@ -485,17 +519,20 @@ internal object TeamsGetTeamsOperation {
         clientConfig: ClientConfig,
         teamId: String,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Team {
         return getTeamsWithRawResponse(clientConfig, teamId, slug, options).data
     }
 
-    /** [getTeams], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [getTeams], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun getTeamsWithRawResponse(
         clientConfig: ClientConfig,
         teamId: String,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Team> {
         return SdkClient.request<Team>(
             SdkClient.RequestSpec(
@@ -504,7 +541,7 @@ internal object TeamsGetTeamsOperation {
                 config = clientConfig,
                 query = mapOf("slug" to SdkClient.queryValue(slug)),
                 operationId = "getTeams",
-                options = options
+                options = options,
             )
         )
     }
@@ -512,54 +549,44 @@ internal object TeamsGetTeamsOperation {
 
 internal object TeamsUpdateTeamOperation {
     /**
-     * Updates the specified team's information using the fields supplied in the request body. Include only the team
-     * properties you want to change, such as its name, slug, avatar, or feedback settings. The authenticated user must
-     * be a team owner to update the team.
+     * Updates the specified team's information using the fields supplied in the request body.
+     * Include only the team properties you want to change, such as its name, slug, avatar, or
+     * feedback settings. The authenticated user must be a team owner to update the team.
      *
-     * Update the information of a Team specified by the `teamId` parameter. The request body should contain the
-     * information that will be updated on the Team.
+     * Update the information of a Team specified by the `teamId` parameter. The request body should
+     * contain the information that will be updated on the Team.
      *
      * @param teamId The Team identifier to perform the request on behalf of.
      * @param slug The Team slug to perform the request on behalf of.
-     * @param avatar The hash value of an uploaded image, or `null` to clear the
-     *   avatar.
+     * @param avatar The hash value of an uploaded image, or `null` to clear the avatar.
      * @param description A short text that describes the team.
      * @param name The name of the team.
-     * @param previewDeploymentSuffix Suffix that will be used for all preview
-     *   deployments.
-     * @param regenerateInviteCode Create a new invite code and replace the current
-     *   one.
+     * @param previewDeploymentSuffix Suffix that will be used for all preview deployments.
+     * @param regenerateInviteCode Create a new invite code and replace the current one.
      * @param slug2 A new slug for the team.
-     * @param enablePreviewFeedback Enable preview toolbar: one of on, off or
-     *   default.
-     * @param enableProductionFeedback Enable production toolbar: one of on, off or
-     *   default.
-     * @param sensitiveEnvironmentVariablePolicy Sensitive environment variable
-     *   policy: one of on, off or default.
-     * @param disjunctiveProductionSecretPolicy Require production secrets to be in
-     *   their own environment group: one of on, off or default.
+     * @param enablePreviewFeedback Enable preview toolbar: one of on, off or default.
+     * @param enableProductionFeedback Enable production toolbar: one of on, off or default.
+     * @param sensitiveEnvironmentVariablePolicy Sensitive environment variable policy: one of on,
+     *   off or default.
+     * @param disjunctiveProductionSecretPolicy Require production secrets to be in their own
+     *   environment group: one of on, off or default.
      * @param remoteCaching Whether or not remote caching is enabled for the team
      * @param hideIpAddresses Display or hide IP addresses in Monitoring queries.
      * @param hideIpAddressesInLogDrains Display or hide IP addresses in Log Drains.
-     * @param dpAccessRequestsMode Controls who can request access to protected
-     *   deployments.
-     * @param requireVerifiedCommits When enabled, all projects in the team require
-     *   commits to be signed and verified by the git provider before deployments will
-     *   be created.
-     * @param disableRepositoryDispatchEvents Default for projects in the team. When
-     *   `true`, projects in this team will not emit GitHub repository-dispatch events
-     *   on deployment events unless the project explicitly overrides this setting.
-     * @param defaultDeploymentProtection Default deployment protection settings for
-     *   new projects.
+     * @param dpAccessRequestsMode Controls who can request access to protected deployments.
+     * @param requireVerifiedCommits When enabled, all projects in the team require commits to be
+     *   signed and verified by the git provider before deployments will be created.
+     * @param disableRepositoryDispatchEvents Default for projects in the team. When `true`,
+     *   projects in this team will not emit GitHub repository-dispatch events on deployment events
+     *   unless the project explicitly overrides this setting.
+     * @param defaultDeploymentProtection Default deployment protection settings for new projects.
      * @param defaultPassport Default Passport configuration for new projects.
-     * @param strictDeploymentProtectionSettings When enabled, deployment protection
-     *   settings require stricter permissions (owner-only).
-     * @param strictShareableLinks When enabled, creating shareable links requires
-     *   Owner role.
-     * @param strictPasswordProtectionSettings When enabled, adding, changing, or
-     *   removing project password protection requires Owner role.
-     * @param strictConnectors When enabled, creating and managing connectors
-     *   requires Owner role.
+     * @param strictDeploymentProtectionSettings When enabled, deployment protection settings
+     *   require stricter permissions (owner-only).
+     * @param strictShareableLinks When enabled, creating shareable links requires Owner role.
+     * @param strictPasswordProtectionSettings When enabled, adding, changing, or removing project
+     *   password protection requires Owner role.
+     * @param strictConnectors When enabled, creating and managing connectors requires Owner role.
      * @param resourceConfig Resource configuration for the team.
      */
     suspend fun updateTeam(
@@ -588,53 +615,58 @@ internal object TeamsUpdateTeamOperation {
         defaultPassport: Teams.UpdateTeamDefaultPassport? = null,
         defaultExpirationSettings: Teams.UpdateTeamDefaultExpirationSettings? = null,
         deploymentPolicy: UpdateTeamRequestDeploymentPolicy? = null,
-        strictDeploymentProtectionSettings: Teams.UpdateTeamStrictDeploymentProtectionSettings? = null,
+        strictDeploymentProtectionSettings: Teams.UpdateTeamStrictDeploymentProtectionSettings? =
+            null,
         strictShareableLinks: Teams.UpdateTeamStrictShareableLinks? = null,
         strictPasswordProtectionSettings: Teams.UpdateTeamStrictPasswordProtectionSettings? = null,
         strictConnectors: Teams.UpdateTeamStrictConnectors? = null,
         nsnbConfig: UpdateTeamRequestNsnbConfig? = null,
         defaultProjectJobs: UpdateTeamRequestDefaultProjectJobs? = null,
         resourceConfig: Teams.UpdateTeamResourceConfig? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Team {
         return updateTeamWithRawResponse(
-            clientConfig,
-            teamId,
-            slug,
-            avatar,
-            description,
-            emailDomain,
-            name,
-            previewDeploymentSuffix,
-            regenerateInviteCode,
-            saml,
-            slug2,
-            enablePreviewFeedback,
-            enableProductionFeedback,
-            sensitiveEnvironmentVariablePolicy,
-            disjunctiveProductionSecretPolicy,
-            remoteCaching,
-            hideIpAddresses,
-            hideIpAddressesInLogDrains,
-            dpAccessRequestsMode,
-            requireVerifiedCommits,
-            disableRepositoryDispatchEvents,
-            defaultDeploymentProtection,
-            defaultPassport,
-            defaultExpirationSettings,
-            deploymentPolicy,
-            strictDeploymentProtectionSettings,
-            strictShareableLinks,
-            strictPasswordProtectionSettings,
-            strictConnectors,
-            nsnbConfig,
-            defaultProjectJobs,
-            resourceConfig,
-            options
-        ).data
+                clientConfig,
+                teamId,
+                slug,
+                avatar,
+                description,
+                emailDomain,
+                name,
+                previewDeploymentSuffix,
+                regenerateInviteCode,
+                saml,
+                slug2,
+                enablePreviewFeedback,
+                enableProductionFeedback,
+                sensitiveEnvironmentVariablePolicy,
+                disjunctiveProductionSecretPolicy,
+                remoteCaching,
+                hideIpAddresses,
+                hideIpAddressesInLogDrains,
+                dpAccessRequestsMode,
+                requireVerifiedCommits,
+                disableRepositoryDispatchEvents,
+                defaultDeploymentProtection,
+                defaultPassport,
+                defaultExpirationSettings,
+                deploymentPolicy,
+                strictDeploymentProtectionSettings,
+                strictShareableLinks,
+                strictPasswordProtectionSettings,
+                strictConnectors,
+                nsnbConfig,
+                defaultProjectJobs,
+                resourceConfig,
+                options,
+            )
+            .data
     }
 
-    /** [updateTeam], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [updateTeam], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun updateTeamWithRawResponse(
         clientConfig: ClientConfig,
         teamId: String,
@@ -661,14 +693,15 @@ internal object TeamsUpdateTeamOperation {
         defaultPassport: Teams.UpdateTeamDefaultPassport? = null,
         defaultExpirationSettings: Teams.UpdateTeamDefaultExpirationSettings? = null,
         deploymentPolicy: UpdateTeamRequestDeploymentPolicy? = null,
-        strictDeploymentProtectionSettings: Teams.UpdateTeamStrictDeploymentProtectionSettings? = null,
+        strictDeploymentProtectionSettings: Teams.UpdateTeamStrictDeploymentProtectionSettings? =
+            null,
         strictShareableLinks: Teams.UpdateTeamStrictShareableLinks? = null,
         strictPasswordProtectionSettings: Teams.UpdateTeamStrictPasswordProtectionSettings? = null,
         strictConnectors: Teams.UpdateTeamStrictConnectors? = null,
         nsnbConfig: UpdateTeamRequestNsnbConfig? = null,
         defaultProjectJobs: UpdateTeamRequestDefaultProjectJobs? = null,
         resourceConfig: Teams.UpdateTeamResourceConfig? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Team> {
         if (avatar != null) {
             Validation.validateLength("avatar", avatar, Validation.LengthOpts(max = 40))
@@ -689,45 +722,49 @@ internal object TeamsUpdateTeamOperation {
                 "/v2/teams/${SdkClient.encodePathSegment(teamId, name = "teamId")}",
                 config = clientConfig,
                 query = mapOf("slug" to SdkClient.queryValue(slug)),
-                body = SdkClient.bodyMap(
-                    "avatar" to SdkClient.omitIfNull(avatar),
-                    "description" to SdkClient.omitIfNull(description),
-                    "emailDomain" to SdkClient.omitIfNull(emailDomain),
-                    "name" to SdkClient.omitIfNull(name),
-                    "previewDeploymentSuffix" to
-                            SdkClient.omitIfNull(previewDeploymentSuffix), "regenerateInviteCode" to
-                            SdkClient.omitIfNull(regenerateInviteCode),
-                            "saml" to SdkClient.omitIfNull(saml),
-                            "slug" to SdkClient.omitIfNull(slug2),
-                            "enablePreviewFeedback" to
-                            SdkClient.omitIfNull(enablePreviewFeedback), "enableProductionFeedback" to
-                            SdkClient.omitIfNull(enableProductionFeedback), "sensitiveEnvironmentVariablePolicy" to
+                body =
+                    SdkClient.bodyMap(
+                        "avatar" to SdkClient.omitIfNull(avatar),
+                        "description" to SdkClient.omitIfNull(description),
+                        "emailDomain" to SdkClient.omitIfNull(emailDomain),
+                        "name" to SdkClient.omitIfNull(name),
+                        "previewDeploymentSuffix" to SdkClient.omitIfNull(previewDeploymentSuffix),
+                        "regenerateInviteCode" to SdkClient.omitIfNull(regenerateInviteCode),
+                        "saml" to SdkClient.omitIfNull(saml),
+                        "slug" to SdkClient.omitIfNull(slug2),
+                        "enablePreviewFeedback" to SdkClient.omitIfNull(enablePreviewFeedback),
+                        "enableProductionFeedback" to
+                            SdkClient.omitIfNull(enableProductionFeedback),
+                        "sensitiveEnvironmentVariablePolicy" to
                             SdkClient.omitIfNull(sensitiveEnvironmentVariablePolicy),
-                            "disjunctiveProductionSecretPolicy" to
+                        "disjunctiveProductionSecretPolicy" to
                             SdkClient.omitIfNull(disjunctiveProductionSecretPolicy),
-                            "remoteCaching" to SdkClient.omitIfNull(remoteCaching),
-                            "hideIpAddresses" to SdkClient.omitIfNull(hideIpAddresses),
-                            "hideIpAddressesInLogDrains" to
-                            SdkClient.omitIfNull(hideIpAddressesInLogDrains), "dpAccessRequestsMode" to
-                            SdkClient.omitIfNull(dpAccessRequestsMode), "requireVerifiedCommits" to
-                            SdkClient.omitIfNull(requireVerifiedCommits), "disableRepositoryDispatchEvents" to
-                            SdkClient.omitIfNull(disableRepositoryDispatchEvents), "defaultDeploymentProtection" to
+                        "remoteCaching" to SdkClient.omitIfNull(remoteCaching),
+                        "hideIpAddresses" to SdkClient.omitIfNull(hideIpAddresses),
+                        "hideIpAddressesInLogDrains" to
+                            SdkClient.omitIfNull(hideIpAddressesInLogDrains),
+                        "dpAccessRequestsMode" to SdkClient.omitIfNull(dpAccessRequestsMode),
+                        "requireVerifiedCommits" to SdkClient.omitIfNull(requireVerifiedCommits),
+                        "disableRepositoryDispatchEvents" to
+                            SdkClient.omitIfNull(disableRepositoryDispatchEvents),
+                        "defaultDeploymentProtection" to
                             SdkClient.omitIfNull(defaultDeploymentProtection),
-                            "defaultPassport" to SdkClient.omitIfNull(defaultPassport),
-                            "defaultExpirationSettings" to
+                        "defaultPassport" to SdkClient.omitIfNull(defaultPassport),
+                        "defaultExpirationSettings" to
                             SdkClient.omitIfNull(defaultExpirationSettings),
-                            "deploymentPolicy" to SdkClient.omitIfNull(deploymentPolicy),
-                            "strictDeploymentProtectionSettings" to
-                            SdkClient.omitIfNull(strictDeploymentProtectionSettings), "strictShareableLinks" to
-                            SdkClient.omitIfNull(strictShareableLinks), "strictPasswordProtectionSettings" to
+                        "deploymentPolicy" to SdkClient.omitIfNull(deploymentPolicy),
+                        "strictDeploymentProtectionSettings" to
+                            SdkClient.omitIfNull(strictDeploymentProtectionSettings),
+                        "strictShareableLinks" to SdkClient.omitIfNull(strictShareableLinks),
+                        "strictPasswordProtectionSettings" to
                             SdkClient.omitIfNull(strictPasswordProtectionSettings),
-                            "strictConnectors" to SdkClient.omitIfNull(strictConnectors),
-                            "nsnbConfig" to SdkClient.omitIfNull(nsnbConfig),
-                            "defaultProjectJobs" to
-                            SdkClient.omitIfNull(defaultProjectJobs),
-                            "resourceConfig" to SdkClient.omitIfNull(resourceConfig)),
+                        "strictConnectors" to SdkClient.omitIfNull(strictConnectors),
+                        "nsnbConfig" to SdkClient.omitIfNull(nsnbConfig),
+                        "defaultProjectJobs" to SdkClient.omitIfNull(defaultProjectJobs),
+                        "resourceConfig" to SdkClient.omitIfNull(resourceConfig),
+                    ),
                 operationId = "updateTeam",
-                options = options
+                options = options,
             )
         )
     }
@@ -735,69 +772,69 @@ internal object TeamsUpdateTeamOperation {
 
 internal object TeamsListTeamsOperation {
     /**
-     * Lists teams that the authenticated user belongs to, with pagination metadata. Use `limit` to cap the number of
-     * teams and `since` or `until` to filter by creation time in milliseconds.
+     * Lists teams that the authenticated user belongs to, with pagination metadata. Use `limit` to
+     * cap the number of teams and `since` or `until` to filter by creation time in milliseconds.
      *
      * Get a paginated list of all the Teams the authenticated User is a member of.
      *
      * @param limit Maximum number of Teams which may be returned.
-     * @param since Timestamp (in milliseconds) to only include Teams created since
-     *   then.
-     * @param until Timestamp (in milliseconds) to only include Teams created until
-     *   then.
+     * @param since Timestamp (in milliseconds) to only include Teams created since then.
+     * @param until Timestamp (in milliseconds) to only include Teams created until then.
      */
     suspend fun listTeams(
         clientConfig: ClientConfig,
         limit: Double? = null,
         since: Double? = null,
         until: Double? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Teams.ListTeamsResponse {
         return listTeamsWithRawResponse(clientConfig, limit, since, until, options).data
     }
 
-    /** [listTeams], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [listTeams], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun listTeamsWithRawResponse(
         clientConfig: ClientConfig,
         limit: Double? = null,
         since: Double? = null,
         until: Double? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Teams.ListTeamsResponse> {
         return SdkClient.request<Teams.ListTeamsResponse>(
             SdkClient.RequestSpec(
                 "GET",
                 "/v2/teams",
                 config = clientConfig,
-                query = mapOf(
-                    "limit" to SdkClient.queryValue(limit),
-                    "since" to SdkClient.queryValue(since),
-                    "until" to SdkClient.queryValue(until)
-                ),
+                query =
+                    mapOf(
+                        "limit" to SdkClient.queryValue(limit),
+                        "since" to SdkClient.queryValue(since),
+                        "until" to SdkClient.queryValue(until),
+                    ),
                 operationId = "listTeams",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Lists teams that the authenticated user belongs to, with pagination metadata. Use `limit` to cap the number of
-     * teams and `since` or `until` to filter by creation time in milliseconds.
+     * Lists teams that the authenticated user belongs to, with pagination metadata. Use `limit` to
+     * cap the number of teams and `since` or `until` to filter by creation time in milliseconds.
      *
      * Get a paginated list of all the Teams the authenticated User is a member of.
      *
      * @param limit Maximum number of Teams which may be returned.
-     * @param since Timestamp (in milliseconds) to only include Teams created since
-     *   then.
-     * @param until Timestamp (in milliseconds) to only include Teams created until
-     *   then.
+     * @param since Timestamp (in milliseconds) to only include Teams created since then.
+     * @param until Timestamp (in milliseconds) to only include Teams created until then.
      */
     fun listTeamsPaginated(
         clientConfig: ClientConfig,
         limit: Double? = null,
         since: Double? = null,
         until: Double? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<ListTeamsResponseTeamsItem> =
         sdkItems(listTeamsPages(clientConfig, limit, since, until, options))
 
@@ -807,28 +844,29 @@ internal object TeamsListTeamsOperation {
         limit: Double? = null,
         since: Double? = null,
         until: Double? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<Teams.ListTeamsResponse, ListTeamsResponseTeamsItem>> = sdkPages(until) { position ->
-        val answer = listTeams(clientConfig, limit, since, position, options)
-        val found = answer.teams.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next = answer.pagination.next
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<Teams.ListTeamsResponse, ListTeamsResponseTeamsItem>> =
+        sdkPages(until) { position ->
+            val answer = listTeams(clientConfig, limit, since, position, options)
+            val found = answer.teams.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next = answer.pagination.next
+            Triple(answer, found, next)
+        }
 }
 
 internal object TeamsCreateTeamOperation {
     /**
-     * Creates a new team under the authenticated user's account. Supply `slug` and optionally `name`; the team name is
-     * generated from the slug when you omit `name`. A successful response includes the created team's identifier and
-     * slug.
+     * Creates a new team under the authenticated user's account. Supply `slug` and optionally
+     * `name`; the team name is generated from the slug when you omit `name`. A successful response
+     * includes the created team's identifier and slug.
      *
-     * Create a new Team under your account. You need to send a POST request with the desired Team slug, and optionally
-     * the Team name.
+     * Create a new Team under your account. You need to send a POST request with the desired Team
+     * slug, and optionally the Team name.
      *
      * @param slug The desired slug for the Team
-     * @param name The desired name for the Team. It will be generated from the
-     *   provided slug if nothing is provided
+     * @param name The desired name for the Team. It will be generated from the provided slug if
+     *   nothing is provided
      * @param attribution Attribution information for the session or current page
      */
     suspend fun createTeam(
@@ -836,18 +874,21 @@ internal object TeamsCreateTeamOperation {
         slug: String,
         name: String? = null,
         attribution: Teams.CreateTeamAttribution? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Teams.CreateTeamResponse {
         return createTeamWithRawResponse(clientConfig, slug, name, attribution, options).data
     }
 
-    /** [createTeam], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [createTeam], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun createTeamWithRawResponse(
         clientConfig: ClientConfig,
         slug: String,
         name: String? = null,
         attribution: Teams.CreateTeamAttribution? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Teams.CreateTeamResponse> {
         Validation.validateLength("slug", slug, Validation.LengthOpts(max = 48))
 
@@ -860,13 +901,14 @@ internal object TeamsCreateTeamOperation {
                 "POST",
                 "/v1/teams",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "slug" to slug,
-                    "name" to SdkClient.omitIfNull(name),
-                    "attribution" to SdkClient.omitIfNull(attribution)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "slug" to slug,
+                        "name" to SdkClient.omitIfNull(name),
+                        "attribution" to SdkClient.omitIfNull(attribution),
+                    ),
                 operationId = "createTeam",
-                options = options
+                options = options,
             )
         )
     }
@@ -874,11 +916,12 @@ internal object TeamsCreateTeamOperation {
 
 internal object TeamsPostTeamDsyncRolesOperation {
     /**
-     * Updates Directory Sync role mappings for a team, associating directory groups with team roles or access groups.
-     * Identify the team with `teamId` or `slug` and provide the mappings in `roles`.
+     * Updates Directory Sync role mappings for a team, associating directory groups with team roles
+     * or access groups. Identify the team with `teamId` or `slug` and provide the mappings in
+     * `roles`.
      *
-     * Update the Directory Sync role mappings for a Team. This endpoint allows updating the mapping between directory
-     * groups and team roles or access groups.
+     * Update the Directory Sync role mappings for a Team. This endpoint allows updating the mapping
+     * between directory groups and team roles or access groups.
      *
      * @param teamId The Team identifier to perform the request on behalf of.
      * @param roles Directory groups to role or access group mappings.
@@ -889,18 +932,21 @@ internal object TeamsPostTeamDsyncRolesOperation {
         teamId: String,
         roles: Map<String, PostTeamDsyncRolesBodyRolesValue>,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Teams.PostTeamDsyncRolesResponse {
         return postTeamDsyncRolesWithRawResponse(clientConfig, teamId, roles, slug, options).data
     }
 
-    /** [postTeamDsyncRoles], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [postTeamDsyncRoles], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun postTeamDsyncRolesWithRawResponse(
         clientConfig: ClientConfig,
         teamId: String,
         roles: Map<String, PostTeamDsyncRolesBodyRolesValue>,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Teams.PostTeamDsyncRolesResponse> {
         return SdkClient.request<Teams.PostTeamDsyncRolesResponse>(
             SdkClient.RequestSpec(
@@ -910,7 +956,7 @@ internal object TeamsPostTeamDsyncRolesOperation {
                 query = mapOf("slug" to SdkClient.queryValue(slug)),
                 body = SdkClient.bodyMap("roles" to roles),
                 operationId = "postTeamDsyncRoles",
-                options = options
+                options = options,
             )
         )
     }
@@ -918,19 +964,19 @@ internal object TeamsPostTeamDsyncRolesOperation {
 
 internal object TeamsDeleteTeamOperation {
     /**
-     * Deletes a team under the authenticated user's account. Identify the team with `teamId` and optionally provide
-     * `newDefaultTeamId` to select a replacement default team. Enterprise teams can be deleted only in test billing
-     * mode and when they are not linked to an organization.
+     * Deletes a team under the authenticated user's account. Identify the team with `teamId` and
+     * optionally provide `newDefaultTeamId` to select a replacement default team. Enterprise teams
+     * can be deleted only in test billing mode and when they are not linked to an organization.
      *
-     * Delete a team under your account. You need to send a `DELETE` request with the desired team `id`. An optional
-     * array of reasons for deletion may also be sent. Enterprise teams can only be deleted in test billing mode and
-     * when not linked to an organization.
+     * Delete a team under your account. You need to send a `DELETE` request with the desired team
+     * `id`. An optional array of reasons for deletion may also be sent. Enterprise teams can only
+     * be deleted in test billing mode and when not linked to an organization.
      *
      * @param teamId The Team identifier to perform the request on behalf of.
      * @param newDefaultTeamId Id of the team to be set as the new default team
      * @param slug The Team slug to perform the request on behalf of.
-     * @param reasons Optional array of objects that describe the reason why the team
-     *   is being deleted.
+     * @param reasons Optional array of objects that describe the reason why the team is being
+     *   deleted.
      */
     suspend fun deleteTeam(
         clientConfig: ClientConfig,
@@ -938,32 +984,44 @@ internal object TeamsDeleteTeamOperation {
         newDefaultTeamId: String? = null,
         slug: String? = null,
         reasons: List<Teams.DeleteTeamReasonsItem>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Teams.DeleteTeamResponse {
-        return deleteTeamWithRawResponse(clientConfig, teamId, newDefaultTeamId, slug, reasons, options).data
+        return deleteTeamWithRawResponse(
+                clientConfig,
+                teamId,
+                newDefaultTeamId,
+                slug,
+                reasons,
+                options,
+            )
+            .data
     }
 
-    /** [deleteTeam], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [deleteTeam], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun deleteTeamWithRawResponse(
         clientConfig: ClientConfig,
         teamId: String,
         newDefaultTeamId: String? = null,
         slug: String? = null,
         reasons: List<Teams.DeleteTeamReasonsItem>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Teams.DeleteTeamResponse> {
         return SdkClient.request<Teams.DeleteTeamResponse>(
             SdkClient.RequestSpec(
                 "DELETE",
                 "/v1/teams/${SdkClient.encodePathSegment(teamId, name = "teamId")}",
                 config = clientConfig,
-                query = mapOf(
-                    "newDefaultTeamId" to SdkClient.queryValue(newDefaultTeamId),
-                    "slug" to SdkClient.queryValue(slug)
-                ),
+                query =
+                    mapOf(
+                        "newDefaultTeamId" to SdkClient.queryValue(newDefaultTeamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
                 body = SdkClient.bodyMap("reasons" to SdkClient.omitIfNull(reasons)),
                 operationId = "deleteTeam",
-                options = options
+                options = options,
             )
         )
     }
@@ -971,7 +1029,8 @@ internal object TeamsDeleteTeamOperation {
 
 internal object TeamsDeleteTeamInviteCodeOperation {
     /**
-     * Deletes an active team invite code. Use `teamId` and `inviteId` to identify the team and invite code to remove.
+     * Deletes an active team invite code. Use `teamId` and `inviteId` to identify the team and
+     * invite code to remove.
      *
      * Delete an active Team invite code.
      *
@@ -982,17 +1041,20 @@ internal object TeamsDeleteTeamInviteCodeOperation {
         clientConfig: ClientConfig,
         inviteId: String,
         teamId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Teams.DeleteTeamInviteCodeResponse {
         return deleteTeamInviteCodeWithRawResponse(clientConfig, inviteId, teamId, options).data
     }
 
-    /** [deleteTeamInviteCode], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [deleteTeamInviteCode], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun deleteTeamInviteCodeWithRawResponse(
         clientConfig: ClientConfig,
         inviteId: String,
         teamId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Teams.DeleteTeamInviteCodeResponse> {
         return SdkClient.request<Teams.DeleteTeamInviteCodeResponse>(
             SdkClient.RequestSpec(
@@ -1001,7 +1063,7 @@ internal object TeamsDeleteTeamInviteCodeOperation {
                     "/${SdkClient.encodePathSegment(inviteId, name = "inviteId")}",
                 config = clientConfig,
                 operationId = "deleteTeamInviteCode",
-                options = options
+                options = options,
             )
         )
     }
@@ -1009,19 +1071,19 @@ internal object TeamsDeleteTeamInviteCodeOperation {
 
 internal object TeamsUpdateMicrofrontendsGroupOperation {
     /**
-     * Updates the settings of a microfrontends group in a team. Supply any of `name`, `fallbackEnvironment`, or
-     * `enablePolyrepoBranchRouting` to change that setting; fields you omit are not specified for update.
+     * Updates the settings of a microfrontends group in a team. Supply any of `name`,
+     * `fallbackEnvironment`, or `enablePolyrepoBranchRouting` to change that setting; fields you
+     * omit are not specified for update.
      *
      * Updates a microfrontends group's settings.
      *
      * @param teamId The Team identifier to perform the request on behalf of.
      * @param slug The Team slug to perform the request on behalf of.
      * @param name The new name for the existing microfrontends group.
-     * @param fallbackEnvironment The new fallback environment for the microfrontends
-     *   group. Must be "SAME_ENV", "PRODUCTION", or a valid custom environment slug
-     *   from the default app.
-     * @param enablePolyrepoBranchRouting Whether Preview Deployments can link to
-     *   branches with the same name in other Git repositories.
+     * @param fallbackEnvironment The new fallback environment for the microfrontends group. Must be
+     *   "SAME_ENV", "PRODUCTION", or a valid custom environment slug from the default app.
+     * @param enablePolyrepoBranchRouting Whether Preview Deployments can link to branches with the
+     *   same name in other Git repositories.
      */
     suspend fun updateMicrofrontendsGroup(
         clientConfig: ClientConfig,
@@ -1031,22 +1093,24 @@ internal object TeamsUpdateMicrofrontendsGroupOperation {
         name: String? = null,
         fallbackEnvironment: String? = null,
         enablePolyrepoBranchRouting: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Teams.UpdateMicrofrontendsGroupResponse {
         return updateMicrofrontendsGroupWithRawResponse(
-            clientConfig,
-            groupId,
-            teamId,
-            slug,
-            name,
-            fallbackEnvironment,
-            enablePolyrepoBranchRouting,
-            options
-        ).data
+                clientConfig,
+                groupId,
+                teamId,
+                slug,
+                name,
+                fallbackEnvironment,
+                enablePolyrepoBranchRouting,
+                options,
+            )
+            .data
     }
 
     /**
-     * [updateMicrofrontendsGroup], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [updateMicrofrontendsGroup], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun updateMicrofrontendsGroupWithRawResponse(
         clientConfig: ClientConfig,
@@ -1056,7 +1120,7 @@ internal object TeamsUpdateMicrofrontendsGroupOperation {
         name: String? = null,
         fallbackEnvironment: String? = null,
         enablePolyrepoBranchRouting: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Teams.UpdateMicrofrontendsGroupResponse> {
         return SdkClient.request<Teams.UpdateMicrofrontendsGroupResponse>(
             SdkClient.RequestSpec(
@@ -1065,11 +1129,15 @@ internal object TeamsUpdateMicrofrontendsGroupOperation {
                     "/${SdkClient.encodePathSegment(groupId, name = "groupId")}",
                 config = clientConfig,
                 query = mapOf("slug" to SdkClient.queryValue(slug)),
-                body = SdkClient.bodyMap("name" to SdkClient.omitIfNull(name), "fallbackEnvironment" to
-                        SdkClient.omitIfNull(fallbackEnvironment), "enablePolyrepoBranchRouting" to
-                        SdkClient.omitIfNull(enablePolyrepoBranchRouting)),
+                body =
+                    SdkClient.bodyMap(
+                        "name" to SdkClient.omitIfNull(name),
+                        "fallbackEnvironment" to SdkClient.omitIfNull(fallbackEnvironment),
+                        "enablePolyrepoBranchRouting" to
+                            SdkClient.omitIfNull(enablePolyrepoBranchRouting),
+                    ),
                 operationId = "updateMicrofrontendsGroup",
-                options = options
+                options = options,
             )
         )
     }
@@ -1077,8 +1145,8 @@ internal object TeamsUpdateMicrofrontendsGroupOperation {
 
 internal object TeamsDeleteMicrofrontendsGroupOperation {
     /**
-     * Deletes a microfrontends group from the team associated with its group identifier. Use `groupId` and `teamId` to
-     * identify the group and team.
+     * Deletes a microfrontends group from the team associated with its group identifier. Use
+     * `groupId` and `teamId` to identify the group and team.
      *
      * Deletes a microfrontends group from the team associated with the group ID.
      *
@@ -1091,20 +1159,28 @@ internal object TeamsDeleteMicrofrontendsGroupOperation {
         groupId: String,
         teamId: String,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Map<String, Any> {
-        return deleteMicrofrontendsGroupWithRawResponse(clientConfig, groupId, teamId, slug, options).data
+        return deleteMicrofrontendsGroupWithRawResponse(
+                clientConfig,
+                groupId,
+                teamId,
+                slug,
+                options,
+            )
+            .data
     }
 
     /**
-     * [deleteMicrofrontendsGroup], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [deleteMicrofrontendsGroup], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun deleteMicrofrontendsGroupWithRawResponse(
         clientConfig: ClientConfig,
         groupId: String,
         teamId: String,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Map<String, Any>> {
         return SdkClient.request<Map<String, Any>>(
             SdkClient.RequestSpec(
@@ -1114,7 +1190,7 @@ internal object TeamsDeleteMicrofrontendsGroupOperation {
                 config = clientConfig,
                 query = mapOf("slug" to SdkClient.queryValue(slug)),
                 operationId = "deleteMicrofrontendsGroup",
-                options = options
+                options = options,
             )
         )
     }

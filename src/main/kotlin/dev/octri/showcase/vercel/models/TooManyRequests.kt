@@ -9,13 +9,13 @@ import dev.octri.showcase.vercel.SdkResource
 
 data class TooManyRequestsRetryAfter(
     val value: Double,
-    val str: String
+    val str: String,
 ) : SdkResource()
 
 data class TooManyRequestsLimit(
     val total: Double,
     val remaining: Double,
-    val reset: Double
+    val reset: Double,
 ) : SdkResource()
 
 data class TooManyRequests(
@@ -23,14 +23,15 @@ data class TooManyRequests(
     val code: TooManyRequestsCodeEnum,
     val message: String,
     val retryAfter: TooManyRequestsRetryAfter,
-    val limit: TooManyRequestsLimit
+    val limit: TooManyRequestsLimit,
 ) : SdkResource(), dev.octri.showcase.vercel.ErrorBody
 
-class TooManyRequestsCodeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is TooManyRequestsCodeEnum && value == other.value
+class TooManyRequestsCodeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is TooManyRequestsCodeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -38,6 +39,7 @@ class TooManyRequestsCodeEnum private constructor(
         @JvmField val TOO_MANY_REQUESTS = TooManyRequestsCodeEnum("too_many_requests")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = TooManyRequestsCodeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = TooManyRequestsCodeEnum(value)
     }
 }

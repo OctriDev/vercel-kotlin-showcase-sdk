@@ -15,173 +15,252 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import com.fasterxml.jackson.databind.exc.MismatchedInputException
 import dev.octri.showcase.vercel.SdkResource
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class UpdateMicrofrontendsResponseTrustedSourcesProjectsValueCustomAllowItemFromWithSlugs(
     /**
-     * System environment slugs (`production`, `preview`) and/or custom environment slugs defined on the referenced
-     * project.
+     * System environment slugs (`production`, `preview`) and/or custom environment slugs defined on
+     * the referenced project.
      */
     val slugs: List<String>,
-    val preset: UpdateMicrofrontendsResponseTrustedSourcesProjectsValueCustomAllowItemFromWithSlugsPresetEnum? = null
+    val preset:
+        UpdateMicrofrontendsResponseTrustedSourcesProjectsValueCustomAllowItemFromWithSlugsPresetEnum? =
+        null,
 ) : SdkResource(), UpdateMicrofrontendsResponseTrustedSourcesProjectsValueCustomAllowItemFrom
 
-class UpdateMicrofrontendsResponseTrustedSourcesProjectsValueCustomAllowItemFromWithSlugsPresetEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class UpdateMicrofrontendsResponseTrustedSourcesProjectsValueCustomAllowItemFromWithSlugsPresetEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is UpdateMicrofrontendsResponseTrustedSourcesProjectsValueCustomAllowItemFromWithSlugsPresetEnum &&
+        other is
+            UpdateMicrofrontendsResponseTrustedSourcesProjectsValueCustomAllowItemFromWithSlugsPresetEnum &&
             value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val ALL_CUSTOM = UpdateMicrofrontendsResponseTrustedSourcesProjectsValueCustomAllowItemFromWithSlugsPresetEnum("all-custom")
+        val ALL_CUSTOM =
+            UpdateMicrofrontendsResponseTrustedSourcesProjectsValueCustomAllowItemFromWithSlugsPresetEnum(
+                "all-custom"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = UpdateMicrofrontendsResponseTrustedSourcesProjectsValueCustomAllowItemFromWithSlugsPresetEnum(value)
+        fun fromValue(value: String) =
+            UpdateMicrofrontendsResponseTrustedSourcesProjectsValueCustomAllowItemFromWithSlugsPresetEnum(
+                value
+            )
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class UpdateMicrofrontendsResponseTrustedSourcesProjectsValueCustomAllowItemFromWithPreset(
-    val preset: UpdateMicrofrontendsResponseTrustedSourcesProjectsValueCustomAllowItemFromWithPresetPresetEnum,
+    val preset:
+        UpdateMicrofrontendsResponseTrustedSourcesProjectsValueCustomAllowItemFromWithPresetPresetEnum,
     /**
-     * System environment slugs (`production`, `preview`) and/or custom environment slugs defined on the referenced
-     * project.
+     * System environment slugs (`production`, `preview`) and/or custom environment slugs defined on
+     * the referenced project.
      */
-    val slugs: List<String>? = null
+    val slugs: List<String>? = null,
 ) : SdkResource(), UpdateMicrofrontendsResponseTrustedSourcesProjectsValueCustomAllowItemFrom
 
-class UpdateMicrofrontendsResponseTrustedSourcesProjectsValueCustomAllowItemFromWithPresetPresetEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class UpdateMicrofrontendsResponseTrustedSourcesProjectsValueCustomAllowItemFromWithPresetPresetEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is UpdateMicrofrontendsResponseTrustedSourcesProjectsValueCustomAllowItemFromWithPresetPresetEnum &&
+        other is
+            UpdateMicrofrontendsResponseTrustedSourcesProjectsValueCustomAllowItemFromWithPresetPresetEnum &&
             value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val ALL_CUSTOM = UpdateMicrofrontendsResponseTrustedSourcesProjectsValueCustomAllowItemFromWithPresetPresetEnum("all-custom")
+        val ALL_CUSTOM =
+            UpdateMicrofrontendsResponseTrustedSourcesProjectsValueCustomAllowItemFromWithPresetPresetEnum(
+                "all-custom"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = UpdateMicrofrontendsResponseTrustedSourcesProjectsValueCustomAllowItemFromWithPresetPresetEnum(value)
+        fun fromValue(value: String) =
+            UpdateMicrofrontendsResponseTrustedSourcesProjectsValueCustomAllowItemFromWithPresetPresetEnum(
+                value
+            )
     }
 }
 
-@JsonDeserialize(using = UpdateMicrofrontendsResponseTrustedSourcesProjectsValueCustomAllowItemFrom.Deserializer::class)
+@JsonDeserialize(
+    using =
+        UpdateMicrofrontendsResponseTrustedSourcesProjectsValueCustomAllowItemFrom
+            .Deserializer::class
+)
 sealed interface UpdateMicrofrontendsResponseTrustedSourcesProjectsValueCustomAllowItemFrom {
     /** Chooses the branch this payload is shaped like. */
-    class Deserializer : JsonDeserializer<UpdateMicrofrontendsResponseTrustedSourcesProjectsValueCustomAllowItemFrom>() {
+    class Deserializer :
+        JsonDeserializer<
+            UpdateMicrofrontendsResponseTrustedSourcesProjectsValueCustomAllowItemFrom
+        >() {
         override fun deserialize(
             parser: JsonParser,
             context: DeserializationContext,
         ): UpdateMicrofrontendsResponseTrustedSourcesProjectsValueCustomAllowItemFrom {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val objectTypes: List<Class<out UpdateMicrofrontendsResponseTrustedSourcesProjectsValueCustomAllowItemFrom>> =
+            val objectTypes:
+                List<
+                    Class<
+                        out UpdateMicrofrontendsResponseTrustedSourcesProjectsValueCustomAllowItemFrom
+                    >
+                > =
                 listOf(
-                UpdateMicrofrontendsResponseTrustedSourcesProjectsValueCustomAllowItemFromWithSlugs::class.java,
-                UpdateMicrofrontendsResponseTrustedSourcesProjectsValueCustomAllowItemFromWithPreset::class.java
-            )
-            dev.octri.showcase.vercel.sdkObjectBranch(mapper, node, objectTypes)?.let { return it }
+                    UpdateMicrofrontendsResponseTrustedSourcesProjectsValueCustomAllowItemFromWithSlugs::class
+                        .java,
+                    UpdateMicrofrontendsResponseTrustedSourcesProjectsValueCustomAllowItemFromWithPreset::class
+                        .java,
+                )
+            dev.octri.showcase.vercel.sdkObjectBranch(mapper, node, objectTypes)?.let {
+                return it
+            }
             return when {
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    UpdateMicrofrontendsResponseTrustedSourcesProjectsValueCustomAllowItemFrom::class.java,
-                    "no UpdateMicrofrontendsResponseTrustedSourcesProjectsValueCustomAllowItemFrom branch accepts this payload")
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        UpdateMicrofrontendsResponseTrustedSourcesProjectsValueCustomAllowItemFrom::class
+                            .java,
+                        "no UpdateMicrofrontendsResponseTrustedSourcesProjectsValueCustomAllowItemFrom branch accepts this payload",
+                    )
             }
         }
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class UpdateMicrofrontendsResponseTrustedSourcesProjectsValueCustomAllowItemToWithSlugs(
     /**
-     * System environment slugs (`production`, `preview`) and/or custom environment slugs defined on the referenced
-     * project.
+     * System environment slugs (`production`, `preview`) and/or custom environment slugs defined on
+     * the referenced project.
      */
     val slugs: List<String>,
-    val preset: UpdateMicrofrontendsResponseTrustedSourcesProjectsValueCustomAllowItemToWithSlugsPresetEnum? = null
+    val preset:
+        UpdateMicrofrontendsResponseTrustedSourcesProjectsValueCustomAllowItemToWithSlugsPresetEnum? =
+        null,
 ) : SdkResource(), UpdateMicrofrontendsResponseTrustedSourcesProjectsValueCustomAllowItemTo
 
-class UpdateMicrofrontendsResponseTrustedSourcesProjectsValueCustomAllowItemToWithSlugsPresetEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class UpdateMicrofrontendsResponseTrustedSourcesProjectsValueCustomAllowItemToWithSlugsPresetEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is UpdateMicrofrontendsResponseTrustedSourcesProjectsValueCustomAllowItemToWithSlugsPresetEnum &&
+        other is
+            UpdateMicrofrontendsResponseTrustedSourcesProjectsValueCustomAllowItemToWithSlugsPresetEnum &&
             value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val ALL_CUSTOM = UpdateMicrofrontendsResponseTrustedSourcesProjectsValueCustomAllowItemToWithSlugsPresetEnum("all-custom")
+        val ALL_CUSTOM =
+            UpdateMicrofrontendsResponseTrustedSourcesProjectsValueCustomAllowItemToWithSlugsPresetEnum(
+                "all-custom"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = UpdateMicrofrontendsResponseTrustedSourcesProjectsValueCustomAllowItemToWithSlugsPresetEnum(value)
+        fun fromValue(value: String) =
+            UpdateMicrofrontendsResponseTrustedSourcesProjectsValueCustomAllowItemToWithSlugsPresetEnum(
+                value
+            )
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class UpdateMicrofrontendsResponseTrustedSourcesProjectsValueCustomAllowItemToWithPreset(
-    val preset: UpdateMicrofrontendsResponseTrustedSourcesProjectsValueCustomAllowItemToWithPresetPresetEnum,
+    val preset:
+        UpdateMicrofrontendsResponseTrustedSourcesProjectsValueCustomAllowItemToWithPresetPresetEnum,
     /**
-     * System environment slugs (`production`, `preview`) and/or custom environment slugs defined on the referenced
-     * project.
+     * System environment slugs (`production`, `preview`) and/or custom environment slugs defined on
+     * the referenced project.
      */
-    val slugs: List<String>? = null
+    val slugs: List<String>? = null,
 ) : SdkResource(), UpdateMicrofrontendsResponseTrustedSourcesProjectsValueCustomAllowItemTo
 
-class UpdateMicrofrontendsResponseTrustedSourcesProjectsValueCustomAllowItemToWithPresetPresetEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class UpdateMicrofrontendsResponseTrustedSourcesProjectsValueCustomAllowItemToWithPresetPresetEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is UpdateMicrofrontendsResponseTrustedSourcesProjectsValueCustomAllowItemToWithPresetPresetEnum &&
+        other is
+            UpdateMicrofrontendsResponseTrustedSourcesProjectsValueCustomAllowItemToWithPresetPresetEnum &&
             value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val ALL_CUSTOM = UpdateMicrofrontendsResponseTrustedSourcesProjectsValueCustomAllowItemToWithPresetPresetEnum("all-custom")
+        val ALL_CUSTOM =
+            UpdateMicrofrontendsResponseTrustedSourcesProjectsValueCustomAllowItemToWithPresetPresetEnum(
+                "all-custom"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = UpdateMicrofrontendsResponseTrustedSourcesProjectsValueCustomAllowItemToWithPresetPresetEnum(value)
+        fun fromValue(value: String) =
+            UpdateMicrofrontendsResponseTrustedSourcesProjectsValueCustomAllowItemToWithPresetPresetEnum(
+                value
+            )
     }
 }
 
-@JsonDeserialize(using = UpdateMicrofrontendsResponseTrustedSourcesProjectsValueCustomAllowItemTo.Deserializer::class)
+@JsonDeserialize(
+    using =
+        UpdateMicrofrontendsResponseTrustedSourcesProjectsValueCustomAllowItemTo.Deserializer::class
+)
 sealed interface UpdateMicrofrontendsResponseTrustedSourcesProjectsValueCustomAllowItemTo {
     /** Chooses the branch this payload is shaped like. */
-    class Deserializer : JsonDeserializer<UpdateMicrofrontendsResponseTrustedSourcesProjectsValueCustomAllowItemTo>() {
+    class Deserializer :
+        JsonDeserializer<
+            UpdateMicrofrontendsResponseTrustedSourcesProjectsValueCustomAllowItemTo
+        >() {
         override fun deserialize(
             parser: JsonParser,
             context: DeserializationContext,
         ): UpdateMicrofrontendsResponseTrustedSourcesProjectsValueCustomAllowItemTo {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val objectTypes: List<Class<out UpdateMicrofrontendsResponseTrustedSourcesProjectsValueCustomAllowItemTo>> =
+            val objectTypes:
+                List<
+                    Class<
+                        out UpdateMicrofrontendsResponseTrustedSourcesProjectsValueCustomAllowItemTo
+                    >
+                > =
                 listOf(
-                UpdateMicrofrontendsResponseTrustedSourcesProjectsValueCustomAllowItemToWithSlugs::class.java,
-                UpdateMicrofrontendsResponseTrustedSourcesProjectsValueCustomAllowItemToWithPreset::class.java
-            )
-            dev.octri.showcase.vercel.sdkObjectBranch(mapper, node, objectTypes)?.let { return it }
+                    UpdateMicrofrontendsResponseTrustedSourcesProjectsValueCustomAllowItemToWithSlugs::class
+                        .java,
+                    UpdateMicrofrontendsResponseTrustedSourcesProjectsValueCustomAllowItemToWithPreset::class
+                        .java,
+                )
+            dev.octri.showcase.vercel.sdkObjectBranch(mapper, node, objectTypes)?.let {
+                return it
+            }
             return when {
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    UpdateMicrofrontendsResponseTrustedSourcesProjectsValueCustomAllowItemTo::class.java,
-                    "no UpdateMicrofrontendsResponseTrustedSourcesProjectsValueCustomAllowItemTo branch accepts this payload")
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        UpdateMicrofrontendsResponseTrustedSourcesProjectsValueCustomAllowItemTo::class
+                            .java,
+                        "no UpdateMicrofrontendsResponseTrustedSourcesProjectsValueCustomAllowItemTo branch accepts this payload",
+                    )
             }
         }
     }

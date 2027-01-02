@@ -17,77 +17,47 @@ import dev.octri.showcase.vercel.models.GetWebhooksResponse
 object Webhooks {
 
     data class CreateWebhookResponse(
-        /**
-         * A number containing the date when the webhook was created in in milliseconds
-         */
+        /** A number containing the date when the webhook was created in in milliseconds */
         val createdAt: Double,
-        /**
-         * The webhooks events
-         */
+        /** The webhooks events */
         val events: List<CreateWebhookResponseEventsItemEnum>,
-        /**
-         * The webhook id
-         */
+        /** The webhook id */
         val id: String,
-        /**
-         * The unique ID of the team the webhook belongs to
-         */
+        /** The unique ID of the team the webhook belongs to */
         val ownerId: String,
-        /**
-         * The webhook secret used to sign the payload
-         */
+        /** The webhook secret used to sign the payload */
         val secret: String,
-        /**
-         * A number containing the date when the webhook was updated in in milliseconds
-         */
+        /** A number containing the date when the webhook was updated in in milliseconds */
         val updatedAt: Double,
-        /**
-         * A string with the URL of the webhook
-         */
+        /** A string with the URL of the webhook */
         val url: String,
         val alertRuleIds: List<String>? = null,
-        /**
-         * The ID of the projects the webhook is associated with
-         */
-        val projectIds: List<String>? = null
+        /** The ID of the projects the webhook is associated with */
+        val projectIds: List<String>? = null,
     ) : SdkResource()
 
     data class GetWebhookResponse(
-        /**
-         * A number containing the date when the webhook was created in in milliseconds
-         */
+        /** A number containing the date when the webhook was created in in milliseconds */
         val createdAt: Double,
-        /**
-         * The webhooks events
-         */
+        /** The webhooks events */
         val events: List<GetWebhookResponseEventsItemEnum>,
-        /**
-         * The webhook id
-         */
+        /** The webhook id */
         val id: String,
-        /**
-         * The unique ID of the team the webhook belongs to
-         */
+        /** The unique ID of the team the webhook belongs to */
         val ownerId: String,
-        /**
-         * A number containing the date when the webhook was updated in in milliseconds
-         */
+        /** A number containing the date when the webhook was updated in in milliseconds */
         val updatedAt: Double,
-        /**
-         * A string with the URL of the webhook
-         */
+        /** A string with the URL of the webhook */
         val url: String,
         val alertRuleIds: List<String>? = null,
-        /**
-         * The ID of the projects the webhook is associated with
-         */
-        val projectIds: List<String>? = null
+        /** The ID of the projects the webhook is associated with */
+        val projectIds: List<String>? = null,
     ) : SdkResource()
 
     /**
-     * Creates a webhook that sends selected events to a URL. Provide an HTTP or HTTPS `url` and at least one event in
-     * `events`; you can optionally associate the webhook with 1 to 50 `projectIds`. The response includes the webhook
-     * ID and secret used to sign payloads.
+     * Creates a webhook that sends selected events to a URL. Provide an HTTP or HTTPS `url` and at
+     * least one event in `events`; you can optionally associate the webhook with 1 to 50
+     * `projectIds`. The response includes the webhook ID and secret used to sign payloads.
      *
      * Creates a webhook
      *
@@ -101,12 +71,24 @@ object Webhooks {
         teamId: String? = null,
         slug: String? = null,
         projectIds: List<String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CreateWebhookResponse {
-        return createWebhookWithRawResponse(clientConfig, url, events, teamId, slug, projectIds, options).data
+        return createWebhookWithRawResponse(
+                clientConfig,
+                url,
+                events,
+                teamId,
+                slug,
+                projectIds,
+                options,
+            )
+            .data
     }
 
-    /** [createWebhook], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [createWebhook], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun createWebhookWithRawResponse(
         clientConfig: ClientConfig,
         url: String,
@@ -114,7 +96,7 @@ object Webhooks {
         teamId: String? = null,
         slug: String? = null,
         projectIds: List<String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<CreateWebhookResponse> {
         Validation.validatePattern("url", url, "^https?://")
         Validation.validateUri("url", url)
@@ -122,7 +104,11 @@ object Webhooks {
         Validation.validateItems("events", events, Validation.LengthOpts(min = 1))
 
         if (projectIds != null) {
-            Validation.validateItems("projectIds", projectIds, Validation.LengthOpts(min = 1, max = 50))
+            Validation.validateItems(
+                "projectIds",
+                projectIds,
+                Validation.LengthOpts(min = 1, max = 50),
+            )
         }
 
         return SdkClient.request<CreateWebhookResponse>(
@@ -130,22 +116,27 @@ object Webhooks {
                 "POST",
                 "/v1/webhooks",
                 config = clientConfig,
-                query = mapOf("teamId" to SdkClient.queryValue(teamId), "slug" to SdkClient.queryValue(slug)),
-                body = SdkClient.bodyMap(
-                    "url" to url,
-                    "events" to events,
-                    "projectIds" to SdkClient.omitIfNull(projectIds)
-                ),
+                query =
+                    mapOf(
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
+                body =
+                    SdkClient.bodyMap(
+                        "url" to url,
+                        "events" to events,
+                        "projectIds" to SdkClient.omitIfNull(projectIds),
+                    ),
                 operationId = "createWebhook",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Lists webhooks, optionally scoped to a project. Use `projectId` to retrieve webhooks associated with a specific
-     * project; omit it to list webhooks without that project filter. The project identifier must match the documented
-     * character pattern.
+     * Lists webhooks, optionally scoped to a project. Use `projectId` to retrieve webhooks
+     * associated with a specific project; omit it to list webhooks without that project filter. The
+     * project identifier must match the documented character pattern.
      *
      * Get a list of webhooks
      *
@@ -157,18 +148,21 @@ object Webhooks {
         projectId: String? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): GetWebhooksResponse {
         return getWebhooksWithRawResponse(clientConfig, projectId, teamId, slug, options).data
     }
 
-    /** [getWebhooks], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [getWebhooks], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun getWebhooksWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<GetWebhooksResponse> {
         if (projectId != null) {
             Validation.validatePattern("projectId", projectId, "^[a-zA-z0-9_]+$")
@@ -179,20 +173,22 @@ object Webhooks {
                 "GET",
                 "/v1/webhooks",
                 config = clientConfig,
-                query = mapOf(
-                    "projectId" to SdkClient.queryValue(projectId),
-                    "teamId" to SdkClient.queryValue(teamId),
-                    "slug" to SdkClient.queryValue(slug)
-                ),
+                query =
+                    mapOf(
+                        "projectId" to SdkClient.queryValue(projectId),
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
                 operationId = "getWebhooks",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Retrieves a webhook by its identifier. Use `teamId` or `slug` to specify the team context for the request. The
-     * response includes the webhook URL, subscribed events, associated project IDs, and timestamps.
+     * Retrieves a webhook by its identifier. Use `teamId` or `slug` to specify the team context for
+     * the request. The response includes the webhook URL, subscribed events, associated project
+     * IDs, and timestamps.
      *
      * Get a webhook
      *
@@ -204,34 +200,41 @@ object Webhooks {
         id: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): GetWebhookResponse {
         return getWebhookWithRawResponse(clientConfig, id, teamId, slug, options).data
     }
 
-    /** [getWebhook], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [getWebhook], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun getWebhookWithRawResponse(
         clientConfig: ClientConfig,
         id: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<GetWebhookResponse> {
         return SdkClient.request<GetWebhookResponse>(
             SdkClient.RequestSpec(
                 "GET",
                 "/v1/webhooks/${SdkClient.encodePathSegment(id, name = "id")}",
                 config = clientConfig,
-                query = mapOf("teamId" to SdkClient.queryValue(teamId), "slug" to SdkClient.queryValue(slug)),
+                query =
+                    mapOf(
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
                 operationId = "getWebhook",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Deletes a webhook by its identifier. Use `teamId` or `slug` to specify the team context for the request. The
-     * operation returns no response body when the deletion succeeds.
+     * Deletes a webhook by its identifier. Use `teamId` or `slug` to specify the team context for
+     * the request. The operation returns no response body when the deletion succeeds.
      *
      * Deletes a webhook
      *
@@ -243,30 +246,36 @@ object Webhooks {
         id: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return deleteWebhookWithRawResponse(clientConfig, id, teamId, slug, options).data
     }
 
-    /** [deleteWebhook], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [deleteWebhook], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun deleteWebhookWithRawResponse(
         clientConfig: ClientConfig,
         id: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
                 "DELETE",
                 "/v1/webhooks/${SdkClient.encodePathSegment(id, name = "id")}",
                 config = clientConfig,
-                query = mapOf("teamId" to SdkClient.queryValue(teamId), "slug" to SdkClient.queryValue(slug)),
+                query =
+                    mapOf(
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
                 operationId = "deleteWebhook",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
-                options = options
+                options = options,
             )
         )
     }
-
 }

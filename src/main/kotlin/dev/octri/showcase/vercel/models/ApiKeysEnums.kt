@@ -6,15 +6,14 @@ package dev.octri.showcase.vercel.models
 import com.fasterxml.jackson.annotation.JsonCreator
 import com.fasterxml.jackson.annotation.JsonValue
 
-/**
- * How often the quota refreshes.
- */
-class CreateApiKeysAiGatewayQuotaRefreshPeriodEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** How often the quota refreshes. */
+class CreateApiKeysAiGatewayQuotaRefreshPeriodEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is CreateApiKeysAiGatewayQuotaRefreshPeriodEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -25,6 +24,7 @@ class CreateApiKeysAiGatewayQuotaRefreshPeriodEnum private constructor(
         @JvmField val NONE = CreateApiKeysAiGatewayQuotaRefreshPeriodEnum("none")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CreateApiKeysAiGatewayQuotaRefreshPeriodEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CreateApiKeysAiGatewayQuotaRefreshPeriodEnum(value)
     }
 }

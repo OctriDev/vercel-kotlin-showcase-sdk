@@ -15,12 +15,13 @@ import dev.octri.showcase.vercel.models.UpdateRouteVersionsActionEnum
 
 internal object ProjectRoutesGetRoutesOperation {
     /**
-     * Lists routing rules for a project, with options to search, filter by route type, or compare staged changes with
-     * production. Use `q` to search by name, ID, or pattern, and `filter` to select a route type. Set `diff` to compare
-     * changes; the response can include a diff count and version information.
+     * Lists routing rules for a project, with options to search, filter by route type, or compare
+     * staged changes with production. Use `q` to search by name, ID, or pattern, and `filter` to
+     * select a route type. Set `diff` to compare changes; the response can include a diff count and
+     * version information.
      *
-     * Get the routing rules for a project. Supports searching by name/ID/pattern, filtering by route type, and diffing
-     * staged changes against production.
+     * Get the routing rules for a project. Supports searching by name/ID/pattern, filtering by
+     * route type, and diffing staged changes against production.
      *
      * @param teamId The Team identifier to perform the request on behalf of.
      * @param slug The Team slug to perform the request on behalf of.
@@ -34,12 +35,26 @@ internal object ProjectRoutesGetRoutesOperation {
         diff: GetRoutesDiff? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): GetRoutesResponse {
-        return getRoutesWithRawResponse(clientConfig, projectId, versionId, q, filter, diff, teamId, slug, options).data
+        return getRoutesWithRawResponse(
+                clientConfig,
+                projectId,
+                versionId,
+                q,
+                filter,
+                diff,
+                teamId,
+                slug,
+                options,
+            )
+            .data
     }
 
-    /** [getRoutes], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [getRoutes], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun getRoutesWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String,
@@ -49,7 +64,7 @@ internal object ProjectRoutesGetRoutesOperation {
         diff: GetRoutesDiff? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<GetRoutesResponse> {
         return SdkClient.request<GetRoutesResponse>(
             SdkClient.RequestSpec(
@@ -57,16 +72,17 @@ internal object ProjectRoutesGetRoutesOperation {
                 "/v1/projects/${SdkClient.encodePathSegment(projectId, name = "projectId")}" +
                     "/routes",
                 config = clientConfig,
-                query = mapOf(
-                    "versionId" to SdkClient.queryValue(versionId),
-                    "q" to SdkClient.queryValue(q),
-                    "filter" to SdkClient.queryValue(filter),
-                    "diff" to SdkClient.queryValue(diff),
-                    "teamId" to SdkClient.queryValue(teamId),
-                    "slug" to SdkClient.queryValue(slug)
-                ),
+                query =
+                    mapOf(
+                        "versionId" to SdkClient.queryValue(versionId),
+                        "q" to SdkClient.queryValue(q),
+                        "filter" to SdkClient.queryValue(filter),
+                        "diff" to SdkClient.queryValue(diff),
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
                 operationId = "getRoutes",
-                options = options
+                options = options,
             )
         )
     }
@@ -74,12 +90,12 @@ internal object ProjectRoutesGetRoutesOperation {
 
 internal object ProjectRoutesStageRoutesOperation {
     /**
-     * Stages routing rules for a project and returns the new staged version. Set `overwrite` to replace all existing
-     * rules; otherwise, submitted rules are merged with existing rules by ID. Each item in `routes` must include an
-     * `id`, `name`, and route configuration with `src`.
+     * Stages routing rules for a project and returns the new staged version. Set `overwrite` to
+     * replace all existing rules; otherwise, submitted rules are merged with existing rules by ID.
+     * Each item in `routes` must include an `id`, `name`, and route configuration with `src`.
      *
-     * Stage routing rules for a project. Set `overwrite` to true to replace all existing rules, or omit it to merge
-     * with existing rules by ID. Returns the new staged version.
+     * Stage routing rules for a project. Set `overwrite` to true to replace all existing rules, or
+     * omit it to merge with existing rules by ID. Returns the new staged version.
      *
      * @param teamId The Team identifier to perform the request on behalf of.
      * @param slug The Team slug to perform the request on behalf of.
@@ -91,12 +107,24 @@ internal object ProjectRoutesStageRoutesOperation {
         slug: String? = null,
         overwrite: Boolean? = null,
         routes: List<ProjectRoutes.StageRoutesRoutesItem>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ProjectRoutes.StageRoutesResponse {
-        return stageRoutesWithRawResponse(clientConfig, projectId, teamId, slug, overwrite, routes, options).data
+        return stageRoutesWithRawResponse(
+                clientConfig,
+                projectId,
+                teamId,
+                slug,
+                overwrite,
+                routes,
+                options,
+            )
+            .data
     }
 
-    /** [stageRoutes], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [stageRoutes], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun stageRoutesWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String,
@@ -104,7 +132,7 @@ internal object ProjectRoutesStageRoutesOperation {
         slug: String? = null,
         overwrite: Boolean? = null,
         routes: List<ProjectRoutes.StageRoutesRoutesItem>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ProjectRoutes.StageRoutesResponse> {
         return SdkClient.request<ProjectRoutes.StageRoutesResponse>(
             SdkClient.RequestSpec(
@@ -112,13 +140,18 @@ internal object ProjectRoutesStageRoutesOperation {
                 "/v1/projects/${SdkClient.encodePathSegment(projectId, name = "projectId")}" +
                     "/routes",
                 config = clientConfig,
-                query = mapOf("teamId" to SdkClient.queryValue(teamId), "slug" to SdkClient.queryValue(slug)),
-                body = SdkClient.bodyMap(
-                    "overwrite" to SdkClient.omitIfNull(overwrite),
-                    "routes" to SdkClient.omitIfNull(routes)
-                ),
+                query =
+                    mapOf(
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
+                body =
+                    SdkClient.bodyMap(
+                        "overwrite" to SdkClient.omitIfNull(overwrite),
+                        "routes" to SdkClient.omitIfNull(routes),
+                    ),
                 operationId = "stageRoutes",
-                options = options
+                options = options,
             )
         )
     }
@@ -126,17 +159,17 @@ internal object ProjectRoutesStageRoutesOperation {
 
 internal object ProjectRoutesAddRouteOperation {
     /**
-     * Adds a routing rule to a project and stages a new routing-rule version. Supply a `route` with its `name` and
-     * route configuration; the route configuration must include `src`. Use `position` to choose where to insert the
-     * rule, or omit it to add the rule at the end.
+     * Adds a routing rule to a project and stages a new routing-rule version. Supply a `route` with
+     * its `name` and route configuration; the route configuration must include `src`. Use
+     * `position` to choose where to insert the rule, or omit it to add the rule at the end.
      *
-     * Add a single routing rule to a project at a specified position. Defaults to the end of the list if no position is
-     * provided. The route is enabled by default. Stages a new version with the added route.
+     * Add a single routing rule to a project at a specified position. Defaults to the end of the
+     * list if no position is provided. The route is enabled by default. Stages a new version with
+     * the added route.
      *
      * @param teamId The Team identifier to perform the request on behalf of.
      * @param slug The Team slug to perform the request on behalf of.
-     * @param position Controls where the route is inserted. Defaults to "end" if
-     *   omitted.
+     * @param position Controls where the route is inserted. Defaults to "end" if omitted.
      */
     suspend fun addRoute(
         clientConfig: ClientConfig,
@@ -145,12 +178,24 @@ internal object ProjectRoutesAddRouteOperation {
         teamId: String? = null,
         slug: String? = null,
         position: ProjectRoutes.AddRoutePosition? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ProjectRoutes.AddRouteResponse {
-        return addRouteWithRawResponse(clientConfig, projectId, route, teamId, slug, position, options).data
+        return addRouteWithRawResponse(
+                clientConfig,
+                projectId,
+                route,
+                teamId,
+                slug,
+                position,
+                options,
+            )
+            .data
     }
 
-    /** [addRoute], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [addRoute], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun addRouteWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String,
@@ -158,7 +203,7 @@ internal object ProjectRoutesAddRouteOperation {
         teamId: String? = null,
         slug: String? = null,
         position: ProjectRoutes.AddRoutePosition? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ProjectRoutes.AddRouteResponse> {
         return SdkClient.request<ProjectRoutes.AddRouteResponse>(
             SdkClient.RequestSpec(
@@ -166,10 +211,18 @@ internal object ProjectRoutesAddRouteOperation {
                 "/v1/projects/${SdkClient.encodePathSegment(projectId, name = "projectId")}" +
                     "/routes",
                 config = clientConfig,
-                query = mapOf("teamId" to SdkClient.queryValue(teamId), "slug" to SdkClient.queryValue(slug)),
-                body = SdkClient.bodyMap("route" to route, "position" to SdkClient.omitIfNull(position)),
+                query =
+                    mapOf(
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
+                body =
+                    SdkClient.bodyMap(
+                        "route" to route,
+                        "position" to SdkClient.omitIfNull(position),
+                    ),
                 operationId = "addRoute",
-                options = options
+                options = options,
             )
         )
     }
@@ -177,11 +230,12 @@ internal object ProjectRoutesAddRouteOperation {
 
 internal object ProjectRoutesDeleteRoutesOperation {
     /**
-     * Deletes one or more routing rules from a project by ID and stages a new version with those rules removed. Supply
-     * the IDs in `routeIds`; the array must contain at least one route ID. The response includes the number of deleted
-     * rules and the staged version.
+     * Deletes one or more routing rules from a project by ID and stages a new version with those
+     * rules removed. Supply the IDs in `routeIds`; the array must contain at least one route ID.
+     * The response includes the number of deleted rules and the staged version.
      *
-     * Delete one or more routing rules from a project by ID. Stages a new version with the routes removed.
+     * Delete one or more routing rules from a project by ID. Stages a new version with the routes
+     * removed.
      *
      * @param routeIds The IDs of the routes to delete
      * @param teamId The Team identifier to perform the request on behalf of.
@@ -193,19 +247,23 @@ internal object ProjectRoutesDeleteRoutesOperation {
         routeIds: List<String>,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ProjectRoutes.DeleteRoutesResponse {
-        return deleteRoutesWithRawResponse(clientConfig, projectId, routeIds, teamId, slug, options).data
+        return deleteRoutesWithRawResponse(clientConfig, projectId, routeIds, teamId, slug, options)
+            .data
     }
 
-    /** [deleteRoutes], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [deleteRoutes], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun deleteRoutesWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String,
         routeIds: List<String>,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ProjectRoutes.DeleteRoutesResponse> {
         Validation.validateItems("routeIds", routeIds, Validation.LengthOpts(min = 1))
 
@@ -215,10 +273,14 @@ internal object ProjectRoutesDeleteRoutesOperation {
                 "/v1/projects/${SdkClient.encodePathSegment(projectId, name = "projectId")}" +
                     "/routes",
                 config = clientConfig,
-                query = mapOf("teamId" to SdkClient.queryValue(teamId), "slug" to SdkClient.queryValue(slug)),
+                query =
+                    mapOf(
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
                 body = SdkClient.bodyMap("routeIds" to routeIds),
                 operationId = "deleteRoutes",
-                options = options
+                options = options,
             )
         )
     }
@@ -226,18 +288,17 @@ internal object ProjectRoutesDeleteRoutesOperation {
 
 internal object ProjectRoutesEditRouteOperation {
     /**
-     * Updates a routing rule in a project by replacing it or restoring its value from the current production version.
-     * Supply `route` with the complete replacement rule, or set `restore` to restore the production value. The update
-     * stages a new routing-rule version.
+     * Updates a routing rule in a project by replacing it or restoring its value from the current
+     * production version. Supply `route` with the complete replacement rule, or set `restore` to
+     * restore the production value. The update stages a new routing-rule version.
      *
-     * Replace a routing rule identified by its ID, or restore it from the current production version. Stages a new
-     * version with the modified route.
+     * Replace a routing rule identified by its ID, or restore it from the current production
+     * version. Stages a new version with the modified route.
      *
      * @param teamId The Team identifier to perform the request on behalf of.
      * @param slug The Team slug to perform the request on behalf of.
      * @param route The full route object to replace the existing route with
-     * @param restore If true, restores the staged route to the value in the
-     *   production version.
+     * @param restore If true, restores the staged route to the value in the production version.
      */
     suspend fun editRoute(
         clientConfig: ClientConfig,
@@ -247,12 +308,25 @@ internal object ProjectRoutesEditRouteOperation {
         slug: String? = null,
         route: ProjectRoutes.EditRouteRoute? = null,
         restore: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ProjectRoutes.EditRouteResponse {
-        return editRouteWithRawResponse(clientConfig, projectId, routeId, teamId, slug, route, restore, options).data
+        return editRouteWithRawResponse(
+                clientConfig,
+                projectId,
+                routeId,
+                teamId,
+                slug,
+                route,
+                restore,
+                options,
+            )
+            .data
     }
 
-    /** [editRoute], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [editRoute], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun editRouteWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String,
@@ -261,7 +335,7 @@ internal object ProjectRoutesEditRouteOperation {
         slug: String? = null,
         route: ProjectRoutes.EditRouteRoute? = null,
         restore: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ProjectRoutes.EditRouteResponse> {
         return SdkClient.request<ProjectRoutes.EditRouteResponse>(
             SdkClient.RequestSpec(
@@ -269,13 +343,18 @@ internal object ProjectRoutesEditRouteOperation {
                 "/v1/projects/${SdkClient.encodePathSegment(projectId, name = "projectId")}" +
                     "/routes/${SdkClient.encodePathSegment(routeId, name = "routeId")}",
                 config = clientConfig,
-                query = mapOf("teamId" to SdkClient.queryValue(teamId), "slug" to SdkClient.queryValue(slug)),
-                body = SdkClient.bodyMap(
-                    "route" to SdkClient.omitIfNull(route),
-                    "restore" to SdkClient.omitIfNull(restore)
-                ),
+                query =
+                    mapOf(
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
+                body =
+                    SdkClient.bodyMap(
+                        "route" to SdkClient.omitIfNull(route),
+                        "restore" to SdkClient.omitIfNull(restore),
+                    ),
                 operationId = "editRoute",
-                options = options
+                options = options,
             )
         )
     }
@@ -283,12 +362,13 @@ internal object ProjectRoutesEditRouteOperation {
 
 internal object ProjectRoutesGenerateRouteOperation {
     /**
-     * Generates a suggested routing-rule configuration from a natural-language description. Provide the request in
-     * `prompt`, which can be up to 2000 characters, and optionally include `currentRoute` as context. Review the
-     * suggested route before saving it with a routing-rule operation.
+     * Generates a suggested routing-rule configuration from a natural-language description. Provide
+     * the request in `prompt`, which can be up to 2000 characters, and optionally include
+     * `currentRoute` as context. Review the suggested route before saving it with a routing-rule
+     * operation.
      *
-     * Generate a routing rule configuration from a natural language description. Returns a suggested route
-     * configuration that can be reviewed and saved.
+     * Generate a routing rule configuration from a natural language description. Returns a
+     * suggested route configuration that can be reviewed and saved.
      *
      * @param teamId The Team identifier to perform the request on behalf of.
      * @param slug The Team slug to perform the request on behalf of.
@@ -300,12 +380,24 @@ internal object ProjectRoutesGenerateRouteOperation {
         teamId: String? = null,
         slug: String? = null,
         currentRoute: ProjectRoutes.GenerateRouteCurrentRoute? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ProjectRoutes.GenerateRouteResponse {
-        return generateRouteWithRawResponse(clientConfig, projectId, prompt, teamId, slug, currentRoute, options).data
+        return generateRouteWithRawResponse(
+                clientConfig,
+                projectId,
+                prompt,
+                teamId,
+                slug,
+                currentRoute,
+                options,
+            )
+            .data
     }
 
-    /** [generateRoute], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [generateRoute], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun generateRouteWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String,
@@ -313,7 +405,7 @@ internal object ProjectRoutesGenerateRouteOperation {
         teamId: String? = null,
         slug: String? = null,
         currentRoute: ProjectRoutes.GenerateRouteCurrentRoute? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ProjectRoutes.GenerateRouteResponse> {
         Validation.validateLength("prompt", prompt, Validation.LengthOpts(max = 2000))
 
@@ -323,10 +415,18 @@ internal object ProjectRoutesGenerateRouteOperation {
                 "/v1/projects/${SdkClient.encodePathSegment(projectId, name = "projectId")}" +
                     "/routes/generate",
                 config = clientConfig,
-                query = mapOf("teamId" to SdkClient.queryValue(teamId), "slug" to SdkClient.queryValue(slug)),
-                body = SdkClient.bodyMap("prompt" to prompt, "currentRoute" to SdkClient.omitIfNull(currentRoute)),
+                query =
+                    mapOf(
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
+                body =
+                    SdkClient.bodyMap(
+                        "prompt" to prompt,
+                        "currentRoute" to SdkClient.omitIfNull(currentRoute),
+                    ),
                 operationId = "generateRoute",
-                options = options
+                options = options,
             )
         )
     }
@@ -334,13 +434,14 @@ internal object ProjectRoutesGenerateRouteOperation {
 
 internal object ProjectRoutesGetRouteVersionsOperation {
     /**
-     * Lists the version history for a project's routing rules. The results include the staging version, when one
-     * exists, followed by production versions in descending recency. Use `isStaging` to identify the staged version and
-     * `isLive` to identify the current production version.
+     * Lists the version history for a project's routing rules. The results include the staging
+     * version, when one exists, followed by production versions in descending recency. Use
+     * `isStaging` to identify the staged version and `isLive` to identify the current production
+     * version.
      *
-     * Get the version history for a project's routing rules. Returns the staging version (if one exists) followed by
-     * production versions, most recent first. The staging version has `isStaging: true` and the current production
-     * version has `isLive: true`.
+     * Get the version history for a project's routing rules. Returns the staging version (if one
+     * exists) followed by production versions, most recent first. The staging version has
+     * `isStaging: true` and the current production version has `isLive: true`.
      *
      * @param teamId The Team identifier to perform the request on behalf of.
      * @param slug The Team slug to perform the request on behalf of.
@@ -350,18 +451,21 @@ internal object ProjectRoutesGetRouteVersionsOperation {
         projectId: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ProjectRoutes.GetRouteVersionsResponse {
         return getRouteVersionsWithRawResponse(clientConfig, projectId, teamId, slug, options).data
     }
 
-    /** [getRouteVersions], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [getRouteVersions], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun getRouteVersionsWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ProjectRoutes.GetRouteVersionsResponse> {
         return SdkClient.request<ProjectRoutes.GetRouteVersionsResponse>(
             SdkClient.RequestSpec(
@@ -369,9 +473,13 @@ internal object ProjectRoutesGetRouteVersionsOperation {
                 "/v1/projects/${SdkClient.encodePathSegment(projectId, name = "projectId")}" +
                     "/routes/versions",
                 config = clientConfig,
-                query = mapOf("teamId" to SdkClient.queryValue(teamId), "slug" to SdkClient.queryValue(slug)),
+                query =
+                    mapOf(
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
                 operationId = "getRouteVersions",
-                options = options
+                options = options,
             )
         )
     }
@@ -379,13 +487,14 @@ internal object ProjectRoutesGetRouteVersionsOperation {
 
 internal object ProjectRoutesUpdateRouteVersionsOperation {
     /**
-     * Promotes staged routing rules to production, restores an earlier production version, or discards staged changes.
-     * Supply the version `id` and choose an `action` of `promote`, `restore`, or `discard`. The response returns the
-     * resulting routing-rule version.
+     * Promotes staged routing rules to production, restores an earlier production version, or
+     * discards staged changes. Supply the version `id` and choose an `action` of `promote`,
+     * `restore`, or `discard`. The response returns the resulting routing-rule version.
      *
-     * Promote staged routing rules to production, restore a previous production version, or discard staged changes. -
-     * `promote`: Publishes the staging version to production. - `restore`: Rolls back to a previous production version. -
-     * `discard`: Removes the staging version without publishing.
+     * Promote staged routing rules to production, restore a previous production version, or discard
+     * staged changes. - `promote`: Publishes the staging version to production. - `restore`: Rolls
+     * back to a previous production version. - `discard`: Removes the staging version without
+     * publishing.
      *
      * @param teamId The Team identifier to perform the request on behalf of.
      * @param slug The Team slug to perform the request on behalf of.
@@ -397,12 +506,24 @@ internal object ProjectRoutesUpdateRouteVersionsOperation {
         action: UpdateRouteVersionsActionEnum,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ProjectRoutes.UpdateRouteVersionsResponse {
-        return updateRouteVersionsWithRawResponse(clientConfig, projectId, id, action, teamId, slug, options).data
+        return updateRouteVersionsWithRawResponse(
+                clientConfig,
+                projectId,
+                id,
+                action,
+                teamId,
+                slug,
+                options,
+            )
+            .data
     }
 
-    /** [updateRouteVersions], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [updateRouteVersions], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun updateRouteVersionsWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String,
@@ -410,7 +531,7 @@ internal object ProjectRoutesUpdateRouteVersionsOperation {
         action: UpdateRouteVersionsActionEnum,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ProjectRoutes.UpdateRouteVersionsResponse> {
         return SdkClient.request<ProjectRoutes.UpdateRouteVersionsResponse>(
             SdkClient.RequestSpec(
@@ -418,10 +539,14 @@ internal object ProjectRoutesUpdateRouteVersionsOperation {
                 "/v1/projects/${SdkClient.encodePathSegment(projectId, name = "projectId")}" +
                     "/routes/versions",
                 config = clientConfig,
-                query = mapOf("teamId" to SdkClient.queryValue(teamId), "slug" to SdkClient.queryValue(slug)),
+                query =
+                    mapOf(
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
                 body = SdkClient.bodyMap("id" to id, "action" to action),
                 operationId = "updateRouteVersions",
-                options = options
+                options = options,
             )
         )
     }

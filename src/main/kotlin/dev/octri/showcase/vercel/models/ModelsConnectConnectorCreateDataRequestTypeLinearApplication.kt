@@ -20,347 +20,229 @@ import dev.octri.showcase.vercel.SdkResource
 import dev.octri.showcase.vercel.sdkNulls
 import kotlin.reflect.KProperty1
 
-/**
- * Linear OAuth application metadata.
- */
+/** Linear OAuth application metadata. */
 data class ConnectConnectorCreateDataRequestTypeLinearApplication(
-    /**
-     * Linear OAuth application ID.
-     */
+    /** Linear OAuth application ID. */
     val id: String,
-    /**
-     * Linear OAuth client ID.
-     */
+    /** Linear OAuth client ID. */
     val clientId: String,
-    /**
-     * Linear OAuth application name.
-     */
+    /** Linear OAuth application name. */
     val name: String,
-    /**
-     * Linear OAuth application description.
-     */
+    /** Linear OAuth application description. */
     val description: String? = null,
-    /**
-     * Linear OAuth application developer name.
-     */
+    /** Linear OAuth application developer name. */
     val developer: String? = null,
-    /**
-     * Linear OAuth application developer URL.
-     */
+    /** Linear OAuth application developer URL. */
     val developerUrl: String? = null,
-    /**
-     * Linear OAuth application image URL.
-     */
+    /** Linear OAuth application image URL. */
     val imageUrl: String? = null,
-    /**
-     * Registered redirect URIs for the Linear OAuth application.
-     */
+    /** Registered redirect URIs for the Linear OAuth application. */
     val redirectUris: List<String>? = null,
-    /**
-     * Linear OAuth application distribution mode.
-     */
+    /** Linear OAuth application distribution mode. */
     val distribution: String? = null,
-    /**
-     * Linear resource types delivered to the webhook.
-     */
+    /** Linear resource types delivered to the webhook. */
     val webhookResourceTypes: List<String>? = null,
-    /**
-     * Linear webhook URL.
-     */
+    /** Linear webhook URL. */
     val webhookUrl: String? = null,
-    /**
-     * Whether the Linear webhook is enabled.
-     */
+    /** Whether the Linear webhook is enabled. */
     val webhookEnabled: Boolean? = null,
-    /**
-     * Linear OAuth application creation timestamp.
-     */
+    /** Linear OAuth application creation timestamp. */
     val createdAt: String? = null,
-    /**
-     * Linear OAuth application update timestamp.
-     */
+    /** Linear OAuth application update timestamp. */
     val updatedAt: String? = null,
     /**
-     * The fields to send as null, such as `ConnectConnectorCreateDataRequestTypeLinearApplication::description`. Any
-     * other null is left out.
+     * The fields to send as null, such as
+     * `ConnectConnectorCreateDataRequestTypeLinearApplication::description`. Any other null is left
+     * out.
      */
     @get:JsonIgnore
-    val clear: Set<KProperty1<ConnectConnectorCreateDataRequestTypeLinearApplication, Any?>> = emptySet()
+    val clear: Set<KProperty1<ConnectConnectorCreateDataRequestTypeLinearApplication, Any?>> =
+        emptySet(),
 ) : SdkResource() {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ConnectConnectorCreateDataRequestTypeLinear(
-    /**
-     * OAuth client ID assigned by Linear.
-     */
+    /** OAuth client ID assigned by Linear. */
     val clientId: String,
-    /**
-     * Linear OAuth client secret.
-     */
+    /** Linear OAuth client secret. */
     val clientSecret: String,
-    /**
-     * Linear application ID.
-     */
+    /** Linear application ID. */
     val appId: String? = null,
-    /**
-     * Linear application name.
-     */
+    /** Linear application name. */
     val appName: String? = null,
-    /**
-     * Linear webhook verification secret.
-     */
+    /** Linear webhook verification secret. */
     val webhookSecret: String? = null,
-    /**
-     * OAuth scopes requested for Linear application tokens.
-     */
+    /** OAuth scopes requested for Linear application tokens. */
     val appScopes: List<String>? = null,
-    /**
-     * OAuth scopes requested for Linear user tokens.
-     */
+    /** OAuth scopes requested for Linear user tokens. */
     val userScopes: List<String>? = null,
-    /**
-     * Linear organization that owns the OAuth application.
-     */
+    /** Linear organization that owns the OAuth application. */
     val ownerOrganization: ConnectConnectorCreateDataRequestTypeLinearOwnerOrganization? = null,
-    /**
-     * Linear OAuth application metadata.
-     */
+    /** Linear OAuth application metadata. */
     val application: ConnectConnectorCreateDataRequestTypeLinearApplication? = null,
-    /**
-     * Additional provider metadata stored with the connector.
-     */
-    val extras: Map<String, Any>? = null
+    /** Additional provider metadata stored with the connector. */
+    val extras: Map<String, Any>? = null,
 ) : SdkResource(), ConnectConnectorCreateDataRequest
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ConnectConnectorCreateDataRequestTypeLinq(
-    /**
-     * Linq partner API token for the shared line.
-     */
+    /** Linq partner API token for the shared line. */
     val apiToken: String,
-    val phoneNumbers: List<String>? = null
+    val phoneNumbers: List<String>? = null,
 ) : SdkResource(), ConnectConnectorCreateDataRequest
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ConnectConnectorCreateDataRequestTypeSalesforce(
-    /**
-     * Salesforce connected app consumer key.
-     */
+    /** Salesforce connected app consumer key. */
     val consumerKey: String,
-    /**
-     * Salesforce connected app consumer secret.
-     */
+    /** Salesforce connected app consumer secret. */
     val consumerSecret: String,
-    /**
-     * Salesforce login host, such as login.salesforce.com.
-     */
-    val loginHost: String
+    /** Salesforce login host, such as login.salesforce.com. */
+    val loginHost: String,
 ) : SdkResource(), ConnectConnectorCreateDataRequest
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ConnectConnectorCreateDataRequestTypeSendblue(
-    /**
-     * Sendblue API key id (`sb-api-key-id`).
-     */
+    /** Sendblue API key id (`sb-api-key-id`). */
     val apiKeyId: String,
-    /**
-     * Sendblue API secret key (`sb-api-secret-key`).
-     */
+    /** Sendblue API secret key (`sb-api-secret-key`). */
     val apiSecretKey: String,
     /**
-     * E.164 Sendblue lines this connector sends and receives on. Used as the connector's display name, and the only
-     * lines its webhooks are registered for; an empty array clears them, which also removes the webhook subscription.
+     * E.164 Sendblue lines this connector sends and receives on. Used as the connector's display
+     * name, and the only lines its webhooks are registered for; an empty array clears them, which
+     * also removes the webhook subscription.
      */
-    val phoneNumbers: List<String>? = null
+    val phoneNumbers: List<String>? = null,
 ) : SdkResource(), ConnectConnectorCreateDataRequest
 
-/**
- * Slack workspace metadata.
- */
+/** Slack workspace metadata. */
 data class ConnectConnectorCreateDataRequestTypeSlackSlackTeam(
-    /**
-     * Slack workspace ID.
-     */
+    /** Slack workspace ID. */
     val id: String,
-    /**
-     * Slack workspace name.
-     */
+    /** Slack workspace name. */
     val name: String? = null,
-    /**
-     * Slack workspace domain.
-     */
-    val domain: String? = null
+    /** Slack workspace domain. */
+    val domain: String? = null,
 ) : SdkResource()
 
 data class ConnectConnectorCreateDataRequestTypeSlackSlashCommandsItem(
-    /**
-     * Slash command including its leading slash.
-     */
+    /** Slash command including its leading slash. */
     val command: String,
-    /**
-     * Description shown for the slash command in Slack.
-     */
+    /** Description shown for the slash command in Slack. */
     val description: String,
-    /**
-     * Optional usage hint shown for the slash command.
-     */
+    /** Optional usage hint shown for the slash command. */
     val usageHint: String? = null,
-    /**
-     * Whether Slack should escape command arguments.
-     */
-    val shouldEscape: Boolean? = null
+    /** Whether Slack should escape command arguments. */
+    val shouldEscape: Boolean? = null,
 ) : SdkResource()
 
 data class ConnectConnectorCreateDataRequestTypeSlackShortcutsItem(
-    /**
-     * Where Slack exposes the shortcut.
-     */
+    /** Where Slack exposes the shortcut. */
     val type: ConnectConnectorCreateDataRequestTypeSlackShortcutsItemTypeEnum,
-    /**
-     * Shortcut display name.
-     */
+    /** Shortcut display name. */
     val name: String,
-    /**
-     * Identifier included in the shortcut callback.
-     */
+    /** Identifier included in the shortcut callback. */
     val callbackId: String,
-    /**
-     * Description shown for the shortcut in Slack.
-     */
-    val description: String
+    /** Description shown for the shortcut in Slack. */
+    val description: String,
 ) : SdkResource()
 
-/**
- * Where Slack exposes the shortcut.
- */
-class ConnectConnectorCreateDataRequestTypeSlackShortcutsItemTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** Where Slack exposes the shortcut. */
+class ConnectConnectorCreateDataRequestTypeSlackShortcutsItemTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is ConnectConnectorCreateDataRequestTypeSlackShortcutsItemTypeEnum && value == other.value
+        other is ConnectConnectorCreateDataRequestTypeSlackShortcutsItemTypeEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val GLOBAL = ConnectConnectorCreateDataRequestTypeSlackShortcutsItemTypeEnum("global")
-        @JvmField val MESSAGE = ConnectConnectorCreateDataRequestTypeSlackShortcutsItemTypeEnum("message")
+        @JvmField
+        val GLOBAL = ConnectConnectorCreateDataRequestTypeSlackShortcutsItemTypeEnum("global")
+        @JvmField
+        val MESSAGE = ConnectConnectorCreateDataRequestTypeSlackShortcutsItemTypeEnum("message")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ConnectConnectorCreateDataRequestTypeSlackShortcutsItemTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            ConnectConnectorCreateDataRequestTypeSlackShortcutsItemTypeEnum(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ConnectConnectorCreateDataRequestTypeSlack(
-    /**
-     * Slack app ID.
-     */
+    /** Slack app ID. */
     val appId: String,
-    /**
-     * Slack app display name.
-     */
+    /** Slack app display name. */
     val appName: String,
-    /**
-     * OAuth client ID assigned by Slack.
-     */
+    /** OAuth client ID assigned by Slack. */
     val clientId: String,
-    /**
-     * Slack app OAuth client secret.
-     */
+    /** Slack app OAuth client secret. */
     val clientSecret: String,
-    /**
-     * Slack workspace metadata.
-     */
+    /** Slack workspace metadata. */
     val slackTeam: ConnectConnectorCreateDataRequestTypeSlackSlackTeam? = null,
-    /**
-     * Slack request signing secret.
-     */
+    /** Slack request signing secret. */
     val signingSecret: String? = null,
-    /**
-     * Legacy Slack webhook verification token.
-     */
+    /** Legacy Slack webhook verification token. */
     val verificationToken: String? = null,
-    /**
-     * OAuth scopes requested for Slack bot tokens.
-     */
+    /** OAuth scopes requested for Slack bot tokens. */
     val botScopes: List<String>? = null,
-    /**
-     * OAuth scopes requested for Slack user tokens.
-     */
+    /** OAuth scopes requested for Slack user tokens. */
     val userScopes: List<String>? = null,
-    /**
-     * Slash commands configured for the managed Slack app.
-     */
+    /** Slash commands configured for the managed Slack app. */
     val slashCommands: List<ConnectConnectorCreateDataRequestTypeSlackSlashCommandsItem>? = null,
-    /**
-     * Global and message shortcuts configured for the Slack app.
-     */
+    /** Global and message shortcuts configured for the Slack app. */
     val shortcuts: List<ConnectConnectorCreateDataRequestTypeSlackShortcutsItem>? = null,
-    /**
-     * Additional provider metadata stored with the connector.
-     */
-    val extras: Map<String, Any>? = null
+    /** Additional provider metadata stored with the connector. */
+    val extras: Map<String, Any>? = null,
 ) : SdkResource(), ConnectConnectorCreateDataRequest
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ConnectConnectorCreateDataRequestTypeSnowflake(
-    /**
-     * Snowflake account identifier.
-     */
+    /** Snowflake account identifier. */
     val accountIdentifier: String,
-    /**
-     * Snowflake OAuth client name.
-     */
+    /** Snowflake OAuth client name. */
     val clientName: String? = null,
-    /**
-     * Default Snowflake role for created sessions.
-     */
+    /** Default Snowflake role for created sessions. */
     val defaultSessionRole: String? = null,
-    /**
-     * Additional provider metadata stored with the connector.
-     */
-    val extras: Map<String, Any>? = null
+    /** Additional provider metadata stored with the connector. */
+    val extras: Map<String, Any>? = null,
 ) : SdkResource(), ConnectConnectorCreateDataRequest
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ConnectConnectorCreateDataRequestTypeSnowflakeWif(
-    /**
-     * Snowflake client name.
-     */
+    /** Snowflake client name. */
     val clientName: String? = null,
-    /**
-     * Snowflake account identifier.
-     */
+    /** Snowflake account identifier. */
     val accountIdentifier: String? = null,
-    /**
-     * Additional provider metadata stored with the connector.
-     */
-    val extras: Map<String, Any>? = null
+    /** Additional provider metadata stored with the connector. */
+    val extras: Map<String, Any>? = null,
 ) : SdkResource(), ConnectConnectorCreateDataRequest
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ConnectConnectorCreateDataRequestTypePhoton(
-    /**
-     * Photon project ID.
-     */
+    /** Photon project ID. */
     val projectId: String,
-    /**
-     * Photon project secret.
-     */
+    /** Photon project secret. */
     val projectSecret: String,
-    /**
-     * Photon webhook verification secret.
-     */
-    val webhookSecret: String? = null
+    /** Photon webhook verification secret. */
+    val webhookSecret: String? = null,
 ) : SdkResource(), ConnectConnectorCreateDataRequest
 
-/**
- * Provider configuration for the selected connector type or connection method.
- */
+/** Provider configuration for the selected connector type or connection method. */
 @JsonDeserialize(using = ConnectConnectorCreateDataRequest.Deserializer::class)
 sealed interface ConnectConnectorCreateDataRequest {
     /** Chooses the branch this payload is shaped like. */
@@ -371,341 +253,291 @@ sealed interface ConnectConnectorCreateDataRequest {
         ): ConnectConnectorCreateDataRequest {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val ownedType = ConnectConnectorCreateDataRequestOwnedTypes.firstOrNull {
-                (keys, _) -> keys.any(node::has)
-            }?.second
-            val objectTypes: List<Class<out ConnectConnectorCreateDataRequest>> = listOf(
-                ConnectConnectorCreateDataRequestTypeOauth::class.java,
-                ConnectConnectorCreateDataRequestTypeApiKey::class.java,
-                ConnectConnectorCreateDataRequestTypeGithub::class.java,
-                ConnectConnectorCreateDataRequestTypeLinear::class.java,
-                ConnectConnectorCreateDataRequestTypeLinq::class.java,
-                ConnectConnectorCreateDataRequestTypeSalesforce::class.java,
-                ConnectConnectorCreateDataRequestTypeSendblue::class.java,
-                ConnectConnectorCreateDataRequestTypeSlack::class.java,
-                ConnectConnectorCreateDataRequestTypeSnowflake::class.java,
-                ConnectConnectorCreateDataRequestTypeSnowflakeWif::class.java,
-                ConnectConnectorCreateDataRequestTypePhoton::class.java
-            )
-            dev.octri.showcase.vercel.sdkObjectBranch(
-                mapper,
-                node,
-                listOfNotNull(ownedType) + objectTypes
-            )?.let { return it }
+            val ownedType =
+                ConnectConnectorCreateDataRequestOwnedTypes.firstOrNull { (keys, _) ->
+                        keys.any(node::has)
+                    }
+                    ?.second
+            val objectTypes: List<Class<out ConnectConnectorCreateDataRequest>> =
+                listOf(
+                    ConnectConnectorCreateDataRequestTypeOauth::class.java,
+                    ConnectConnectorCreateDataRequestTypeApiKey::class.java,
+                    ConnectConnectorCreateDataRequestTypeGithub::class.java,
+                    ConnectConnectorCreateDataRequestTypeLinear::class.java,
+                    ConnectConnectorCreateDataRequestTypeLinq::class.java,
+                    ConnectConnectorCreateDataRequestTypeSalesforce::class.java,
+                    ConnectConnectorCreateDataRequestTypeSendblue::class.java,
+                    ConnectConnectorCreateDataRequestTypeSlack::class.java,
+                    ConnectConnectorCreateDataRequestTypeSnowflake::class.java,
+                    ConnectConnectorCreateDataRequestTypeSnowflakeWif::class.java,
+                    ConnectConnectorCreateDataRequestTypePhoton::class.java,
+                )
+            dev.octri.showcase.vercel
+                .sdkObjectBranch(
+                    mapper,
+                    node,
+                    listOfNotNull(ownedType) + objectTypes,
+                )
+                ?.let {
+                    return it
+                }
             return when {
-                node.isObject -> MapValue(mapper.convertValue(node, object : TypeReference<Map<String, Any>>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    ConnectConnectorCreateDataRequest::class.java,
-                    "no ConnectConnectorCreateDataRequest branch accepts this payload")
+                node.isObject ->
+                    MapValue(
+                        mapper.convertValue(node, object : TypeReference<Map<String, Any>>() {})
+                    )
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        ConnectConnectorCreateDataRequest::class.java,
+                        "no ConnectConnectorCreateDataRequest branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class MapValue(@get:JsonValue val value: Map<String, Any>) : ConnectConnectorCreateDataRequest
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class MapValue(@get:JsonValue val value: Map<String, Any>) :
+        ConnectConnectorCreateDataRequest
 
     companion object {
         fun of(value: Map<String, Any>): ConnectConnectorCreateDataRequest = MapValue(value)
     }
 }
 
-internal val ConnectConnectorCreateDataRequestOwnedTypes: List<Pair<List<String>, Class<out ConnectConnectorCreateDataRequest>>> =
+internal val ConnectConnectorCreateDataRequestOwnedTypes:
+    List<Pair<List<String>, Class<out ConnectConnectorCreateDataRequest>>> =
     listOf(
-    listOf(
-        "serverUrl",
-        "serverConfig",
-        "tokenEndpointAuthMethod",
-        "responseType",
-        "pkceRequired",
-        "codeChallengeMethod",
-        "userAuthorization",
-        "refreshTokens",
-        "clientCredentials",
-        "forwardedClaims",
-        "defaultAudience",
-        "defaultResource",
-        "defaultTokenExpiresIn",
-        "authorizationUrlParams",
-        "jwtBearer",
-        "clientAssertion"
-    ) to ConnectConnectorCreateDataRequestTypeOauth::class.java,
-    listOf(
-        "subjectType",
-        "values",
-        "serviceUrls",
-        "instructions"
-    ) to ConnectConnectorCreateDataRequestTypeApiKey::class.java,
-    listOf("appSlug", "owner", "privateKeyPem") to ConnectConnectorCreateDataRequestTypeGithub::class.java,
-    listOf("appScopes", "ownerOrganization", "application") to ConnectConnectorCreateDataRequestTypeLinear::class.java,
-    listOf("apiToken") to ConnectConnectorCreateDataRequestTypeLinq::class.java,
-    listOf("consumerKey", "consumerSecret", "loginHost") to ConnectConnectorCreateDataRequestTypeSalesforce::class.java,
-    listOf("apiKeyId", "apiSecretKey") to ConnectConnectorCreateDataRequestTypeSendblue::class.java,
-    listOf(
-        "slackTeam",
-        "signingSecret",
-        "verificationToken",
-        "botScopes",
-        "slashCommands",
-        "shortcuts"
-    ) to ConnectConnectorCreateDataRequestTypeSlack::class.java,
-    listOf("defaultSessionRole") to ConnectConnectorCreateDataRequestTypeSnowflake::class.java,
-    listOf("projectId", "projectSecret") to ConnectConnectorCreateDataRequestTypePhoton::class.java,
-)
+        listOf(
+            "serverUrl",
+            "serverConfig",
+            "tokenEndpointAuthMethod",
+            "responseType",
+            "pkceRequired",
+            "codeChallengeMethod",
+            "userAuthorization",
+            "refreshTokens",
+            "clientCredentials",
+            "forwardedClaims",
+            "defaultAudience",
+            "defaultResource",
+            "defaultTokenExpiresIn",
+            "authorizationUrlParams",
+            "jwtBearer",
+            "clientAssertion",
+        ) to ConnectConnectorCreateDataRequestTypeOauth::class.java,
+        listOf(
+            "subjectType",
+            "values",
+            "serviceUrls",
+            "instructions",
+        ) to ConnectConnectorCreateDataRequestTypeApiKey::class.java,
+        listOf("appSlug", "owner", "privateKeyPem") to
+            ConnectConnectorCreateDataRequestTypeGithub::class.java,
+        listOf("appScopes", "ownerOrganization", "application") to
+            ConnectConnectorCreateDataRequestTypeLinear::class.java,
+        listOf("apiToken") to ConnectConnectorCreateDataRequestTypeLinq::class.java,
+        listOf("consumerKey", "consumerSecret", "loginHost") to
+            ConnectConnectorCreateDataRequestTypeSalesforce::class.java,
+        listOf("apiKeyId", "apiSecretKey") to
+            ConnectConnectorCreateDataRequestTypeSendblue::class.java,
+        listOf(
+            "slackTeam",
+            "signingSecret",
+            "verificationToken",
+            "botScopes",
+            "slashCommands",
+            "shortcuts",
+        ) to ConnectConnectorCreateDataRequestTypeSlack::class.java,
+        listOf("defaultSessionRole") to ConnectConnectorCreateDataRequestTypeSnowflake::class.java,
+        listOf("projectId", "projectSecret") to
+            ConnectConnectorCreateDataRequestTypePhoton::class.java,
+    )
 
-/**
- * App-token capabilities and known grants for the connector.
- */
+/** App-token capabilities and known grants for the connector. */
 data class ConnectConnectorCreateResultAppTokens(
-    /**
-     * Whether one app token can be used across installations.
-     */
+    /** Whether one app token can be used across installations. */
     val crossInstallation: Boolean,
     val isStaticCredential: Boolean,
-    /**
-     * Whether callers can narrow app-token grants per request.
-     */
+    /** Whether callers can narrow app-token grants per request. */
     val supportsRefinement: Boolean,
     /**
-     * Link to the page on the service where this connector's app-level permissions are declared and granted, when the
-     * service has one and it differs from `clientUrl`.
+     * Link to the page on the service where this connector's app-level permissions are declared and
+     * granted, when the service has one and it differs from `clientUrl`.
      */
     val permissionsUrl: String? = null,
     /**
-     * True when changing app token grants requires reinstalling the app, so tokens cannot be partitioned independently
-     * by requester environment.
+     * True when changing app token grants requires reinstalling the app, so tokens cannot be
+     * partitioned independently by requester environment.
      */
     val requiresReinstallation: Boolean? = null,
     /**
-     * Known allowed app-level scopes. For Slack this is the bot scope set configured on the app; for OAuth it is the
-     * connector's enabled `clientCredentials.scopes` configuration.
+     * Known allowed app-level scopes. For Slack this is the bot scope set configured on the app;
+     * for OAuth it is the connector's enabled `clientCredentials.scopes` configuration.
      */
     val scopes: List<String>? = null,
-    /**
-     * Supported OAuth authorization-detail type names.
-     */
+    /** Supported OAuth authorization-detail type names. */
     val supportedAuthorizationDetails: List<String>? = null,
-    /**
-     * Whether callers can request resource-specific app tokens.
-     */
-    val supportsResources: Boolean? = null
+    /** Whether callers can request resource-specific app tokens. */
+    val supportsResources: Boolean? = null,
 ) : SdkResource()
 
 /**
- * Managed connector metadata exposed without leaking the manager connector or installation identifiers.
+ * Managed connector metadata exposed without leaking the manager connector or installation
+ * identifiers.
  */
 data class ConnectConnectorCreateResultManaged(
-    /**
-     * Whether Vercel synchronizes provider-side configuration.
-     */
+    /** Whether Vercel synchronizes provider-side configuration. */
     val sync: Boolean? = null
 ) : SdkResource()
 
-/**
- * User-token capabilities and known grants for the connector.
- */
+/** User-token capabilities and known grants for the connector. */
 data class ConnectConnectorCreateResultUserTokens(
-    /**
-     * Whether one user token can be used across installations.
-     */
+    /** Whether one user token can be used across installations. */
     val crossInstallation: Boolean,
     val isStaticCredential: Boolean,
-    /**
-     * Whether callers can narrow user-token grants per request.
-     */
+    /** Whether callers can narrow user-token grants per request. */
     val supportsRefinement: Boolean,
     /**
-     * User authorization is completed by the Connect consent screen submitting a credential instead of an OAuth
-     * redirect.
+     * User authorization is completed by the Connect consent screen submitting a credential instead
+     * of an OAuth redirect.
      */
     val manualCredentialInput: Boolean? = null,
     /**
-     * Known allowed user-level scopes. For Slack this is the user scope set configured on the app; for OAuth it is the
-     * connector's enabled `userAuthorization.scopes` configuration.
+     * Known allowed user-level scopes. For Slack this is the user scope set configured on the app;
+     * for OAuth it is the connector's enabled `userAuthorization.scopes` configuration.
      */
     val scopes: List<String>? = null,
-    /**
-     * Supported OAuth authorization-detail type names.
-     */
+    /** Supported OAuth authorization-detail type names. */
     val supportedAuthorizationDetails: List<String>? = null,
-    /**
-     * Whether callers can request resource-specific user tokens.
-     */
-    val supportsResources: Boolean? = null
+    /** Whether callers can request resource-specific user tokens. */
+    val supportsResources: Boolean? = null,
 ) : SdkResource()
 
-/**
- * Connector created by the request.
- */
+/** Connector created by the request. */
 class ConnectConnectorCreateResult(
-    /**
-     * Creation time in epoch milliseconds.
-     */
+    /** Creation time in epoch milliseconds. */
     val createdAt: Double,
-    /**
-     * Human-readable connector name.
-     */
+    /** Human-readable connector name. */
     val displayName: String,
-    /**
-     * Stable `scl_` connector ID. Use this value directly in `{connector}`.
-     */
+    /** Stable `scl_` connector ID. Use this value directly in `{connector}`. */
     val id: String,
-    /**
-     * Connector name within the owning team.
-     */
+    /** Connector name within the owning team. */
     val name: String,
     /**
-     * Best-effort identifier of the third-party service this connector represents, independent of `type`. Examples:
-     * `'slack'`, `'mcp.linear.app'`, and `'auth.example.com'`. Always present in API responses.
+     * Best-effort identifier of the third-party service this connector represents, independent of
+     * `type`. Examples: `'slack'`, `'mcp.linear.app'`, and `'auth.example.com'`. Always present in
+     * API responses.
      */
     val service: String,
-    /**
-     * Token subject types supported by the connector.
-     */
+    /** Token subject types supported by the connector. */
     val supportedSubjectTypes: List<String>,
-    /**
-     * Whether the connector icon can propagate to the provider.
-     */
+    /** Whether the connector icon can propagate to the provider. */
     val supportsIcon: ConnectConnectorCreateResultSupportsIcon,
-    /**
-     * Whether the connector supports an installation flow.
-     */
+    /** Whether the connector supports an installation flow. */
     val supportsInstallation: Boolean,
-    /**
-     * Whether Connect can revoke tokens for this connector.
-     */
+    /** Whether Connect can revoke tokens for this connector. */
     val supportsRevocation: Boolean,
     /**
-     * Whether this connector type supports trigger webhooks. Derived from the type definition; indicates that
-     * `triggers` and `triggerDestinations` may be meaningful for this connector.
+     * Whether this connector type supports trigger webhooks. Derived from the type definition;
+     * indicates that `triggers` and `triggerDestinations` may be meaningful for this connector.
      */
     val supportsTriggers: Boolean,
-    /**
-     * Connector implementation type.
-     */
+    /** Connector implementation type. */
     val type: ConnectConnectorCreateResultTypeEnum,
-    /**
-     * Human-readable name of the connector type.
-     */
+    /** Human-readable name of the connector type. */
     val typeName: String,
-    /**
-     * Team-scoped UID. URL-encode this value before using it in `{connector}`.
-     */
+    /** Team-scoped UID. URL-encode this value before using it in `{connector}`. */
     val uid: String,
-    /**
-     * Last update time in epoch milliseconds.
-     */
+    /** Last update time in epoch milliseconds. */
     val updatedAt: Double,
-    /**
-     * Hex accent color (e.g., `#000000`) for branding.
-     */
+    /** Hex accent color (e.g., `#000000`) for branding. */
     val accentColor: String? = null,
-    /**
-     * App-token capabilities and known grants for the connector.
-     */
+    /** App-token capabilities and known grants for the connector. */
     val appTokens: ConnectConnectorCreateResultAppTokens? = null,
-    /**
-     * Hex background color (e.g., `#000000`) for branding.
-     */
+    /** Hex background color (e.g., `#000000`) for branding. */
     val backgroundColor: String? = null,
     /**
-     * Provider-side URL for viewing or managing the resource represented by the connector. The destination can be an
-     * app, account, phone line, or service instance, depending on the connector type.
+     * Provider-side URL for viewing or managing the resource represented by the connector. The
+     * destination can be an app, account, phone line, or service instance, depending on the
+     * connector type.
      */
     val clientUrl: String? = null,
-    /**
-     * The connection method this connector was created from, when the create request named one.
-     */
+    /** The connection method this connector was created from, when the create request named one. */
     val connectionMethod: String? = null,
-    /**
-     * Principal that created the connector.
-     */
+    /** Principal that created the connector. */
     val createdBy: ConnectConnectorCreateResultCreatedBy? = null,
     /**
-     * How the connector row was originally created. New create paths stamp this explicitly; older rows may omit it.
+     * How the connector row was originally created. New create paths stamp this explicitly; older
+     * rows may omit it.
      */
     val creationMode: ConnectConnectorCreateResultCreationModeEnum? = null,
-    /**
-     * Installation used when a token request does not specify an installation.
-     */
+    /** Installation used when a token request does not specify an installation. */
     val defaultInstallationId: String? = null,
-    /**
-     * Developer website for the connected service.
-     */
+    /** Developer website for the connected service. */
     val devsite: String? = null,
-    /**
-     * Developer documentation for the connected service.
-     */
+    /** Developer documentation for the connected service. */
     val docsite: String? = null,
     /**
-     * Known events this connector subscribes to (e.g. Slack bot events, GitHub webhook events). Names are type-specific
-     * and validated by the managed-create flow when forwarded to the third-party service.
+     * Known events this connector subscribes to (e.g. Slack bot events, GitHub webhook events).
+     * Names are type-specific and validated by the managed-create flow when forwarded to the
+     * third-party service.
      */
     val events: List<String>? = null,
     /**
-     * Connector branding icon. SHA-1 hash that resolves to the uploaded icon through the Vercel avatar service.
-     * Consumers render this with `vercel.com
+     * Connector branding icon. SHA-1 hash that resolves to the uploaded icon through the Vercel
+     * avatar service. Consumers render this with `vercel.com
      */
     val icon: String? = null,
     /**
-     * Whether the connector is known to have been edited since the app package it publishes to the provider was last
-     * built, so that package no longer matches it. Absent when it was not computed, or when the connector type
-     * publishes no such package. Derived on every read rather than marked at edit time, so reverting an edit clears it.
-     * Only reported by connector types that publish a package a user has to re-publish by hand — Microsoft Teams today.
+     * Whether the connector is known to have been edited since the app package it publishes to the
+     * provider was last built, so that package no longer matches it. Absent when it was not
+     * computed, or when the connector type publishes no such package. Derived on every read rather
+     * than marked at edit time, so reverting an edit clears it. Only reported by connector types
+     * that publish a package a user has to re-publish by hand — Microsoft Teams today.
      */
     val knownStale: Boolean? = null,
     /**
-     * Managed connector metadata exposed without leaking the manager connector or installation identifiers.
+     * Managed connector metadata exposed without leaking the manager connector or installation
+     * identifiers.
      */
     val managed: ConnectConnectorCreateResultManaged? = null,
     /**
      * Redirect URI registered with the third-party service for this connector, if any. Used by
-     * `startAuthorization`/`startInstallation` to replay the exact URI back to the provider's token endpoint. Absent on
-     * connectors created before this field was introduced; those callers fall back to the `connect.vercel.com default.
+     * `startAuthorization`/`startInstallation` to replay the exact URI back to the provider's token
+     * endpoint. Absent on connectors created before this field was introduced; those callers fall
+     * back to the `connect.vercel.com default.
      */
     val redirectUri: String? = null,
     /**
-     * Time when this connector started requiring reinstallation because an installation-affecting app-token grant
-     * changed.
+     * Time when this connector started requiring reinstallation because an installation-affecting
+     * app-token grant changed.
      */
     val reinstallAt: Double? = null,
     /**
-     * Provider logo from the known-service registry, matched by `service`. Often an SVG data URL. Absent when the
-     * service is not in the registry.
+     * Provider logo from the known-service registry, matched by `service`. Often an SVG data URL.
+     * Absent when the service is not in the registry.
      */
     val serviceIcon: String? = null,
-    /**
-     * Whether this managed connector can disconnect from its manager.
-     */
+    /** Whether this managed connector can disconnect from its manager. */
     val supportsManagedEjection: Boolean? = null,
-    /**
-     * Which of the service's products/surfaces this connector points at.
-     */
+    /** Which of the service's products/surfaces this connector points at. */
     val target: String? = null,
     /**
-     * Destinations that incoming triggers should be forwarded to. Limited to 3 entries. Set the initial destination
-     * with `triggerDestination` during creation. Replace the complete set with `PATCH
-     * /v1/connect/connectors/{connector}/trigger-destinations`.
+     * Destinations that incoming triggers should be forwarded to. Limited to 3 entries. Set the
+     * initial destination with `triggerDestination` during creation. Replace the complete set with
+     * `PATCH /v1/connect/connectors/{connector}/trigger-destinations`.
      */
     val triggerDestinations: List<ConnectTriggerDestination>? = null,
-    /**
-     * Incoming trigger configuration for the connector.
-     */
+    /** Incoming trigger configuration for the connector. */
     val triggers: ConnectTriggerConfiguration? = null,
-    /**
-     * Icon identifier supplied by the connector type.
-     */
+    /** Icon identifier supplied by the connector type. */
     val typeIcon: String? = null,
-    /**
-     * Principal that most recently updated the connector.
-     */
+    /** Principal that most recently updated the connector. */
     val updatedBy: ConnectConnectorCreateResultUpdatedBy? = null,
-    /**
-     * User-token capabilities and known grants for the connector.
-     */
+    /** User-token capabilities and known grants for the connector. */
     val userTokens: ConnectConnectorCreateResultUserTokens? = null,
-    /**
-     * Public website for the connected service.
-     */
-    val website: String? = null
+    /** Public website for the connected service. */
+    val website: String? = null,
 ) : SdkResource()

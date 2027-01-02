@@ -18,304 +18,395 @@ import com.fasterxml.jackson.databind.exc.MismatchedInputException
 import dev.octri.showcase.vercel.SdkResource
 
 /**
- * An object containing infomation related to the amount of platform resources may be allocated to the User account.
+ * An object containing infomation related to the amount of platform resources may be allocated to
+ * the User account.
  */
 data class AuthUserResourceConfigBuildEntitlements(
     /**
-     * An object containing infomation related to the amount of platform resources may be allocated to the User account.
+     * An object containing infomation related to the amount of platform resources may be allocated
+     * to the User account.
      */
     val enhancedBuilds: Boolean? = null
 ) : SdkResource()
 
 /**
- * An object containing infomation related to the amount of platform resources may be allocated to the User account.
+ * An object containing infomation related to the amount of platform resources may be allocated to
+ * the User account.
  */
 data class AuthUserResourceConfigBuildQueue(
     /**
-     * An object containing infomation related to the amount of platform resources may be allocated to the User account.
+     * An object containing infomation related to the amount of platform resources may be allocated
+     * to the User account.
      */
     val configuration: AuthUserResourceConfigBuildQueueConfigurationEnum? = null
 ) : SdkResource()
 
 /**
- * An object containing infomation related to the amount of platform resources may be allocated to the User account.
+ * An object containing infomation related to the amount of platform resources may be allocated to
+ * the User account.
  */
-class AuthUserResourceConfigBuildQueueConfigurationEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class AuthUserResourceConfigBuildQueueConfigurationEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is AuthUserResourceConfigBuildQueueConfigurationEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val SKIP_NAMESPACE_QUEUE = AuthUserResourceConfigBuildQueueConfigurationEnum("SKIP_NAMESPACE_QUEUE")
         @JvmField
-        val WAIT_FOR_NAMESPACE_QUEUE = AuthUserResourceConfigBuildQueueConfigurationEnum("WAIT_FOR_NAMESPACE_QUEUE")
+        val SKIP_NAMESPACE_QUEUE =
+            AuthUserResourceConfigBuildQueueConfigurationEnum("SKIP_NAMESPACE_QUEUE")
+        @JvmField
+        val WAIT_FOR_NAMESPACE_QUEUE =
+            AuthUserResourceConfigBuildQueueConfigurationEnum("WAIT_FOR_NAMESPACE_QUEUE")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = AuthUserResourceConfigBuildQueueConfigurationEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = AuthUserResourceConfigBuildQueueConfigurationEnum(value)
     }
 }
 
 /**
- * An object containing infomation related to the amount of platform resources may be allocated to the User account.
+ * An object containing infomation related to the amount of platform resources may be allocated to
+ * the User account.
  */
 data class AuthUserResourceConfigSecurity(
     /**
-     * An object containing infomation related to the amount of platform resources may be allocated to the User account.
+     * An object containing infomation related to the amount of platform resources may be allocated
+     * to the User account.
      */
     val customRules: Double? = null,
     /**
-     * An object containing infomation related to the amount of platform resources may be allocated to the User account.
+     * An object containing infomation related to the amount of platform resources may be allocated
+     * to the User account.
      */
     val ipBlocks: Double? = null,
     /**
-     * An object containing infomation related to the amount of platform resources may be allocated to the User account.
+     * An object containing infomation related to the amount of platform resources may be allocated
+     * to the User account.
      */
     val ipBypass: Double? = null,
     /**
-     * An object containing infomation related to the amount of platform resources may be allocated to the User account.
+     * An object containing infomation related to the amount of platform resources may be allocated
+     * to the User account.
      */
     val rateLimit: Double? = null,
     /**
-     * An object containing infomation related to the amount of platform resources may be allocated to the User account.
+     * An object containing infomation related to the amount of platform resources may be allocated
+     * to the User account.
      */
     val securityLists: Double? = null,
     /**
-     * An object containing infomation related to the amount of platform resources may be allocated to the User account.
+     * An object containing infomation related to the amount of platform resources may be allocated
+     * to the User account.
      */
     val teamLevelConditions: Double? = null,
     /**
-     * An object containing infomation related to the amount of platform resources may be allocated to the User account.
+     * An object containing infomation related to the amount of platform resources may be allocated
+     * to the User account.
      */
     val teamLevelRules: Double? = null,
     /**
-     * An object containing infomation related to the amount of platform resources may be allocated to the User account.
+     * An object containing infomation related to the amount of platform resources may be allocated
+     * to the User account.
      */
-    val teamLevelRulesets: Double? = null
+    val teamLevelRulesets: Double? = null,
 ) : SdkResource()
 
 /**
- * An object containing infomation related to the amount of platform resources may be allocated to the User account.
+ * An object containing infomation related to the amount of platform resources may be allocated to
+ * the User account.
  */
 data class AuthUserResourceConfig(
     /**
-     * An object containing infomation related to the amount of platform resources may be allocated to the User account.
+     * An object containing infomation related to the amount of platform resources may be allocated
+     * to the User account.
      */
     val awsAccountIds: List<String>? = null,
     /**
-     * An object containing infomation related to the amount of platform resources may be allocated to the User account.
+     * An object containing infomation related to the amount of platform resources may be allocated
+     * to the User account.
      */
     val awsAccountType: String? = null,
     /**
-     * An object containing infomation related to the amount of platform resources may be allocated to the User account.
+     * An object containing infomation related to the amount of platform resources may be allocated
+     * to the User account.
      */
     val blobStores: Double? = null,
     /**
-     * An object containing infomation related to the amount of platform resources may be allocated to the User account.
+     * An object containing infomation related to the amount of platform resources may be allocated
+     * to the User account.
      */
     val buildEntitlements: AuthUserResourceConfigBuildEntitlements? = null,
     /**
-     * An object containing infomation related to the amount of platform resources may be allocated to the User account.
+     * An object containing infomation related to the amount of platform resources may be allocated
+     * to the User account.
      */
     val buildQueue: AuthUserResourceConfigBuildQueue? = null,
     /**
-     * An object containing infomation related to the amount of platform resources may be allocated to the User account.
+     * An object containing infomation related to the amount of platform resources may be allocated
+     * to the User account.
      */
     val bulkRedirectsFreeLimitOverride: Double? = null,
     /**
-     * An object containing infomation related to the amount of platform resources may be allocated to the User account.
+     * An object containing infomation related to the amount of platform resources may be allocated
+     * to the User account.
      */
     val cfZoneName: String? = null,
     /**
-     * An object containing infomation related to the amount of platform resources may be allocated to the User account.
+     * An object containing infomation related to the amount of platform resources may be allocated
+     * to the User account.
      */
     val concurrentBuilds: Double? = null,
     /**
-     * An object containing infomation related to the amount of platform resources may be allocated to the User account.
+     * An object containing infomation related to the amount of platform resources may be allocated
+     * to the User account.
      */
     val cronJobsPerProject: Double? = null,
     /**
-     * An object containing infomation related to the amount of platform resources may be allocated to the User account.
+     * An object containing infomation related to the amount of platform resources may be allocated
+     * to the User account.
      */
     val customEnvironmentsPerProject: Double? = null,
     /**
-     * An object containing infomation related to the amount of platform resources may be allocated to the User account.
+     * An object containing infomation related to the amount of platform resources may be allocated
+     * to the User account.
      */
     val edgeConfigs: Double? = null,
     /**
-     * An object containing infomation related to the amount of platform resources may be allocated to the User account.
+     * An object containing infomation related to the amount of platform resources may be allocated
+     * to the User account.
      */
     val edgeConfigSize: Double? = null,
     /**
-     * An object containing infomation related to the amount of platform resources may be allocated to the User account.
+     * An object containing infomation related to the amount of platform resources may be allocated
+     * to the User account.
      */
     val edgeFunctionExecutionTimeoutMs: Double? = null,
     /**
-     * An object containing infomation related to the amount of platform resources may be allocated to the User account.
+     * An object containing infomation related to the amount of platform resources may be allocated
+     * to the User account.
      */
     val edgeFunctionMaxSizeBytes: Double? = null,
     /**
-     * An object containing infomation related to the amount of platform resources may be allocated to the User account.
+     * An object containing infomation related to the amount of platform resources may be allocated
+     * to the User account.
      */
     val elasticConcurrencyEnabled: Boolean? = null,
     /**
-     * An object containing infomation related to the amount of platform resources may be allocated to the User account.
+     * An object containing infomation related to the amount of platform resources may be allocated
+     * to the User account.
      */
     val flagsExplorerOverridesThreshold: Double? = null,
     /**
-     * An object containing infomation related to the amount of platform resources may be allocated to the User account.
+     * An object containing infomation related to the amount of platform resources may be allocated
+     * to the User account.
      */
     val flagsExplorerUnlimitedOverrides: Boolean? = null,
     /**
-     * An object containing infomation related to the amount of platform resources may be allocated to the User account.
+     * An object containing infomation related to the amount of platform resources may be allocated
+     * to the User account.
      */
     val imageOptimizationType: String? = null,
     /**
-     * An object containing infomation related to the amount of platform resources may be allocated to the User account.
+     * An object containing infomation related to the amount of platform resources may be allocated
+     * to the User account.
      */
     val integrationStores: Double? = null,
     /**
-     * An object containing infomation related to the amount of platform resources may be allocated to the User account.
+     * An object containing infomation related to the amount of platform resources may be allocated
+     * to the User account.
      */
     val kvDatabases: Double? = null,
     /**
-     * An object containing infomation related to the amount of platform resources may be allocated to the User account.
+     * An object containing infomation related to the amount of platform resources may be allocated
+     * to the User account.
      */
     val microfrontendGroupsPerTeam: Double? = null,
     /**
-     * An object containing infomation related to the amount of platform resources may be allocated to the User account.
+     * An object containing infomation related to the amount of platform resources may be allocated
+     * to the User account.
      */
     val microfrontendProjectsPerGroup: Double? = null,
     /**
-     * An object containing infomation related to the amount of platform resources may be allocated to the User account.
+     * An object containing infomation related to the amount of platform resources may be allocated
+     * to the User account.
      */
     val nodeType: String? = null,
     /**
-     * An object containing infomation related to the amount of platform resources may be allocated to the User account.
+     * An object containing infomation related to the amount of platform resources may be allocated
+     * to the User account.
      */
     val postgresDatabases: Double? = null,
     /**
-     * An object containing infomation related to the amount of platform resources may be allocated to the User account.
+     * An object containing infomation related to the amount of platform resources may be allocated
+     * to the User account.
      */
     val security: AuthUserResourceConfigSecurity? = null,
     /**
-     * An object containing infomation related to the amount of platform resources may be allocated to the User account.
+     * An object containing infomation related to the amount of platform resources may be allocated
+     * to the User account.
      */
     val serverlessFunctionMaxDuration: Double? = null,
     /**
-     * An object containing infomation related to the amount of platform resources may be allocated to the User account.
+     * An object containing infomation related to the amount of platform resources may be allocated
+     * to the User account.
      */
-    val serverlessFunctionMaxMemorySize: Double? = null
+    val serverlessFunctionMaxMemorySize: Double? = null,
 ) : SdkResource()
 
 /**
- * When the User account has been "soft blocked", this property will contain the date when the restriction was enacted,
- * and the identifier for why.
+ * When the User account has been "soft blocked", this property will contain the date when the
+ * restriction was enacted, and the identifier for why.
  */
 data class AuthUserSoftBlock(
     val blockedAt: Double,
     val reason: AuthUserSoftBlockReasonEnum,
     val blockedDueToOverageType: AuthUserSoftBlockBlockedDueToOverageTypeEnum? = null,
     /**
-     * Since September 2026. Set only by `billing-usage-alerts` for usage plans with a `blockDurationMs`; its presence
-     * marks a pause that expires on its own.
+     * Since September 2026. Set only by `billing-usage-alerts` for usage plans with a
+     * `blockDurationMs`; its presence marks a pause that expires on its own.
      */
-    val unpauseAt: Double? = null
+    val unpauseAt: Double? = null,
 ) : SdkResource()
 
-class AuthUserSoftBlockReasonEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is AuthUserSoftBlockReasonEnum && value == other.value
+class AuthUserSoftBlockReasonEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is AuthUserSoftBlockReasonEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val BLOCKED_FOR_PLATFORM_ABUSE = AuthUserSoftBlockReasonEnum("BLOCKED_FOR_PLATFORM_ABUSE")
-        @JvmField val DOMAIN_OWNER_DELETION_REQUEST = AuthUserSoftBlockReasonEnum("DOMAIN_OWNER_DELETION_REQUEST")
+        @JvmField
+        val BLOCKED_FOR_PLATFORM_ABUSE = AuthUserSoftBlockReasonEnum("BLOCKED_FOR_PLATFORM_ABUSE")
+        @JvmField
+        val DOMAIN_OWNER_DELETION_REQUEST =
+            AuthUserSoftBlockReasonEnum("DOMAIN_OWNER_DELETION_REQUEST")
         @JvmField val ENTERPRISE_TRIAL_ENDED = AuthUserSoftBlockReasonEnum("ENTERPRISE_TRIAL_ENDED")
-        @JvmField val ENTERPRISE_UNPAID_INVOICE = AuthUserSoftBlockReasonEnum("ENTERPRISE_UNPAID_INVOICE")
+        @JvmField
+        val ENTERPRISE_UNPAID_INVOICE = AuthUserSoftBlockReasonEnum("ENTERPRISE_UNPAID_INVOICE")
         @JvmField val EXPOSURE_CAP_EXCEEDED = AuthUserSoftBlockReasonEnum("EXPOSURE_CAP_EXCEEDED")
-        @JvmField val FAIR_USE_LIMITS_EXCEEDED = AuthUserSoftBlockReasonEnum("FAIR_USE_LIMITS_EXCEEDED")
+        @JvmField
+        val FAIR_USE_LIMITS_EXCEEDED = AuthUserSoftBlockReasonEnum("FAIR_USE_LIMITS_EXCEEDED")
         @JvmField val SUBSCRIPTION_CANCELED = AuthUserSoftBlockReasonEnum("SUBSCRIPTION_CANCELED")
         @JvmField val SUBSCRIPTION_EXPIRED = AuthUserSoftBlockReasonEnum("SUBSCRIPTION_EXPIRED")
         @JvmField val UNPAID_INVOICE = AuthUserSoftBlockReasonEnum("UNPAID_INVOICE")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = AuthUserSoftBlockReasonEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = AuthUserSoftBlockReasonEnum(value)
     }
 }
 
-class AuthUserSoftBlockBlockedDueToOverageTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class AuthUserSoftBlockBlockedDueToOverageTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is AuthUserSoftBlockBlockedDueToOverageTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val ANALYTICSUSAGE = AuthUserSoftBlockBlockedDueToOverageTypeEnum("analyticsUsage")
+        @JvmField
+        val ANALYTICSUSAGE = AuthUserSoftBlockBlockedDueToOverageTypeEnum("analyticsUsage")
         @JvmField val ARTIFACTS = AuthUserSoftBlockBlockedDueToOverageTypeEnum("artifacts")
         @JvmField val BANDWIDTH = AuthUserSoftBlockBlockedDueToOverageTypeEnum("bandwidth")
-        @JvmField val BLOBDATATRANSFER = AuthUserSoftBlockBlockedDueToOverageTypeEnum("blobDataTransfer")
         @JvmField
-        val BLOBTOTALADVANCEDREQUESTS = AuthUserSoftBlockBlockedDueToOverageTypeEnum("blobTotalAdvancedRequests")
-        @JvmField val BLOBTOTALAVGSIZEINBYTES = AuthUserSoftBlockBlockedDueToOverageTypeEnum("blobTotalAvgSizeInBytes")
+        val BLOBDATATRANSFER = AuthUserSoftBlockBlockedDueToOverageTypeEnum("blobDataTransfer")
+        @JvmField
+        val BLOBTOTALADVANCEDREQUESTS =
+            AuthUserSoftBlockBlockedDueToOverageTypeEnum("blobTotalAdvancedRequests")
+        @JvmField
+        val BLOBTOTALAVGSIZEINBYTES =
+            AuthUserSoftBlockBlockedDueToOverageTypeEnum("blobTotalAvgSizeInBytes")
         @JvmField
         val BLOBTOTALGETRESPONSEOBJECTSIZEINBYTES =
             AuthUserSoftBlockBlockedDueToOverageTypeEnum("blobTotalGetResponseObjectSizeInBytes")
-        @JvmField val BLOBTOTALSIMPLEREQUESTS = AuthUserSoftBlockBlockedDueToOverageTypeEnum("blobTotalSimpleRequests")
-        @JvmField val CONNECTDATATRANSFER = AuthUserSoftBlockBlockedDueToOverageTypeEnum("connectDataTransfer")
+        @JvmField
+        val BLOBTOTALSIMPLEREQUESTS =
+            AuthUserSoftBlockBlockedDueToOverageTypeEnum("blobTotalSimpleRequests")
+        @JvmField
+        val CONNECTDATATRANSFER =
+            AuthUserSoftBlockBlockedDueToOverageTypeEnum("connectDataTransfer")
         @JvmField val DATACACHEREAD = AuthUserSoftBlockBlockedDueToOverageTypeEnum("dataCacheRead")
-        @JvmField val DATACACHEWRITE = AuthUserSoftBlockBlockedDueToOverageTypeEnum("dataCacheWrite")
-        @JvmField val EDGECONFIGREAD = AuthUserSoftBlockBlockedDueToOverageTypeEnum("edgeConfigRead")
-        @JvmField val EDGECONFIGWRITE = AuthUserSoftBlockBlockedDueToOverageTypeEnum("edgeConfigWrite")
         @JvmField
-        val EDGEFUNCTIONEXECUTIONUNITS = AuthUserSoftBlockBlockedDueToOverageTypeEnum("edgeFunctionExecutionUnits")
+        val DATACACHEWRITE = AuthUserSoftBlockBlockedDueToOverageTypeEnum("dataCacheWrite")
         @JvmField
-        val EDGEMIDDLEWAREINVOCATIONS = AuthUserSoftBlockBlockedDueToOverageTypeEnum("edgeMiddlewareInvocations")
+        val EDGECONFIGREAD = AuthUserSoftBlockBlockedDueToOverageTypeEnum("edgeConfigRead")
+        @JvmField
+        val EDGECONFIGWRITE = AuthUserSoftBlockBlockedDueToOverageTypeEnum("edgeConfigWrite")
+        @JvmField
+        val EDGEFUNCTIONEXECUTIONUNITS =
+            AuthUserSoftBlockBlockedDueToOverageTypeEnum("edgeFunctionExecutionUnits")
+        @JvmField
+        val EDGEMIDDLEWAREINVOCATIONS =
+            AuthUserSoftBlockBlockedDueToOverageTypeEnum("edgeMiddlewareInvocations")
         @JvmField val EDGEREQUEST = AuthUserSoftBlockBlockedDueToOverageTypeEnum("edgeRequest")
         @JvmField
         val EDGEREQUESTADDITIONALCPUDURATION =
             AuthUserSoftBlockBlockedDueToOverageTypeEnum("edgeRequestAdditionalCpuDuration")
         @JvmField
-        val ELASTICCONCURRENCYBUILDSLOTS = AuthUserSoftBlockBlockedDueToOverageTypeEnum("elasticConcurrencyBuildSlots")
-        @JvmField val FASTDATATRANSFER = AuthUserSoftBlockBlockedDueToOverageTypeEnum("fastDataTransfer")
-        @JvmField val FASTORIGINTRANSFER = AuthUserSoftBlockBlockedDueToOverageTypeEnum("fastOriginTransfer")
-        @JvmField val FLUIDCPUDURATION = AuthUserSoftBlockBlockedDueToOverageTypeEnum("fluidCpuDuration")
+        val ELASTICCONCURRENCYBUILDSLOTS =
+            AuthUserSoftBlockBlockedDueToOverageTypeEnum("elasticConcurrencyBuildSlots")
+        @JvmField
+        val FASTDATATRANSFER = AuthUserSoftBlockBlockedDueToOverageTypeEnum("fastDataTransfer")
+        @JvmField
+        val FASTORIGINTRANSFER = AuthUserSoftBlockBlockedDueToOverageTypeEnum("fastOriginTransfer")
+        @JvmField
+        val FLUIDCPUDURATION = AuthUserSoftBlockBlockedDueToOverageTypeEnum("fluidCpuDuration")
         @JvmField val FLUIDDURATION = AuthUserSoftBlockBlockedDueToOverageTypeEnum("fluidDuration")
-        @JvmField val FUNCTIONDURATION = AuthUserSoftBlockBlockedDueToOverageTypeEnum("functionDuration")
-        @JvmField val FUNCTIONINVOCATION = AuthUserSoftBlockBlockedDueToOverageTypeEnum("functionInvocation")
         @JvmField
-        val IMAGEOPTIMIZATIONCACHEREAD = AuthUserSoftBlockBlockedDueToOverageTypeEnum("imageOptimizationCacheRead")
+        val FUNCTIONDURATION = AuthUserSoftBlockBlockedDueToOverageTypeEnum("functionDuration")
         @JvmField
-        val IMAGEOPTIMIZATIONCACHEWRITE = AuthUserSoftBlockBlockedDueToOverageTypeEnum("imageOptimizationCacheWrite")
+        val FUNCTIONINVOCATION = AuthUserSoftBlockBlockedDueToOverageTypeEnum("functionInvocation")
+        @JvmField
+        val IMAGEOPTIMIZATIONCACHEREAD =
+            AuthUserSoftBlockBlockedDueToOverageTypeEnum("imageOptimizationCacheRead")
+        @JvmField
+        val IMAGEOPTIMIZATIONCACHEWRITE =
+            AuthUserSoftBlockBlockedDueToOverageTypeEnum("imageOptimizationCacheWrite")
         @JvmField
         val IMAGEOPTIMIZATIONTRANSFORMATION =
             AuthUserSoftBlockBlockedDueToOverageTypeEnum("imageOptimizationTransformation")
-        @JvmField val LOGDRAINSVOLUME = AuthUserSoftBlockBlockedDueToOverageTypeEnum("logDrainsVolume")
-        @JvmField val MONITORINGMETRIC = AuthUserSoftBlockBlockedDueToOverageTypeEnum("monitoringMetric")
-        @JvmField val OBSERVABILITYEVENT = AuthUserSoftBlockBlockedDueToOverageTypeEnum("observabilityEvent")
         @JvmField
-        val ONDEMANDCONCURRENCYMINUTES = AuthUserSoftBlockBlockedDueToOverageTypeEnum("onDemandConcurrencyMinutes")
-        @JvmField val RUNTIMECACHEREAD = AuthUserSoftBlockBlockedDueToOverageTypeEnum("runtimeCacheRead")
-        @JvmField val RUNTIMECACHEWRITE = AuthUserSoftBlockBlockedDueToOverageTypeEnum("runtimeCacheWrite")
+        val LOGDRAINSVOLUME = AuthUserSoftBlockBlockedDueToOverageTypeEnum("logDrainsVolume")
         @JvmField
-        val SERVERLESSFUNCTIONEXECUTION = AuthUserSoftBlockBlockedDueToOverageTypeEnum("serverlessFunctionExecution")
+        val MONITORINGMETRIC = AuthUserSoftBlockBlockedDueToOverageTypeEnum("monitoringMetric")
+        @JvmField
+        val OBSERVABILITYEVENT = AuthUserSoftBlockBlockedDueToOverageTypeEnum("observabilityEvent")
+        @JvmField
+        val ONDEMANDCONCURRENCYMINUTES =
+            AuthUserSoftBlockBlockedDueToOverageTypeEnum("onDemandConcurrencyMinutes")
+        @JvmField
+        val RUNTIMECACHEREAD = AuthUserSoftBlockBlockedDueToOverageTypeEnum("runtimeCacheRead")
+        @JvmField
+        val RUNTIMECACHEWRITE = AuthUserSoftBlockBlockedDueToOverageTypeEnum("runtimeCacheWrite")
+        @JvmField
+        val SERVERLESSFUNCTIONEXECUTION =
+            AuthUserSoftBlockBlockedDueToOverageTypeEnum("serverlessFunctionExecution")
         @JvmField val SOURCEIMAGES = AuthUserSoftBlockBlockedDueToOverageTypeEnum("sourceImages")
-        @JvmField val WAFOWASPEXCESSBYTES = AuthUserSoftBlockBlockedDueToOverageTypeEnum("wafOwaspExcessBytes")
-        @JvmField val WAFOWASPREQUESTS = AuthUserSoftBlockBlockedDueToOverageTypeEnum("wafOwaspRequests")
-        @JvmField val WAFRATELIMITREQUEST = AuthUserSoftBlockBlockedDueToOverageTypeEnum("wafRateLimitRequest")
-        @JvmField val WEBANALYTICSEVENT = AuthUserSoftBlockBlockedDueToOverageTypeEnum("webAnalyticsEvent")
+        @JvmField
+        val WAFOWASPEXCESSBYTES =
+            AuthUserSoftBlockBlockedDueToOverageTypeEnum("wafOwaspExcessBytes")
+        @JvmField
+        val WAFOWASPREQUESTS = AuthUserSoftBlockBlockedDueToOverageTypeEnum("wafOwaspRequests")
+        @JvmField
+        val WAFRATELIMITREQUEST =
+            AuthUserSoftBlockBlockedDueToOverageTypeEnum("wafRateLimitRequest")
+        @JvmField
+        val WEBANALYTICSEVENT = AuthUserSoftBlockBlockedDueToOverageTypeEnum("webAnalyticsEvent")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = AuthUserSoftBlockBlockedDueToOverageTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = AuthUserSoftBlockBlockedDueToOverageTypeEnum(value)
     }
 }
 
@@ -324,45 +415,43 @@ data class AuthUserAccountUpdateContextManagedTeamsItem(
     val name: String,
     val slug: String,
     val teamId: String,
-    val workEmail: String
+    val workEmail: String,
 ) : SdkResource()
 
 data class AuthUserAccountUpdateContextOrganization(
     val id: String,
     val name: String,
-    val slug: String
+    val slug: String,
 ) : SdkResource()
 
 /**
- * Context for the Update Account screen. Present only when `isAccountUpdateRequired` is true. `managedTeams` is empty
- * for orphan mode (user matches an EMU domain but is not on the team).
+ * Context for the Update Account screen. Present only when `isAccountUpdateRequired` is true.
+ * `managedTeams` is empty for orphan mode (user matches an EMU domain but is not on the team).
  */
 data class AuthUserAccountUpdateContext(
-    /**
-     * Whether this user can cancel their optional Account Update flow.
-     */
+    /** Whether this user can cancel their optional Account Update flow. */
     val canOptOut: Boolean,
     val managedTeams: List<AuthUserAccountUpdateContextManagedTeamsItem>,
     val verifiedEmuDomains: List<String>,
-    val organization: AuthUserAccountUpdateContextOrganization? = null
+    val organization: AuthUserAccountUpdateContextOrganization? = null,
 ) : SdkResource()
 
-/**
- * set of dashboard view preferences (cards or list) per scopeId
- */
+/** set of dashboard view preferences (cards or list) per scopeId */
 data class AuthUserActiveDashboardViewsItem(
     val scopeId: String,
-    val favoritesViewPreference: AuthUserActiveDashboardViewsItemFavoritesViewPreferenceEnum? = null,
+    val favoritesViewPreference: AuthUserActiveDashboardViewsItemFavoritesViewPreferenceEnum? =
+        null,
     val recentsViewPreference: AuthUserActiveDashboardViewsItemRecentsViewPreferenceEnum? = null,
-    val viewPreference: AuthUserActiveDashboardViewsItemViewPreferenceEnum? = null
+    val viewPreference: AuthUserActiveDashboardViewsItemViewPreferenceEnum? = null,
 ) : SdkResource()
 
-class AuthUserActiveDashboardViewsItemFavoritesViewPreferenceEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class AuthUserActiveDashboardViewsItemFavoritesViewPreferenceEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is AuthUserActiveDashboardViewsItemFavoritesViewPreferenceEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -371,16 +460,19 @@ class AuthUserActiveDashboardViewsItemFavoritesViewPreferenceEnum private constr
         @JvmField val OPEN = AuthUserActiveDashboardViewsItemFavoritesViewPreferenceEnum("open")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = AuthUserActiveDashboardViewsItemFavoritesViewPreferenceEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            AuthUserActiveDashboardViewsItemFavoritesViewPreferenceEnum(value)
     }
 }
 
-class AuthUserActiveDashboardViewsItemRecentsViewPreferenceEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class AuthUserActiveDashboardViewsItemRecentsViewPreferenceEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is AuthUserActiveDashboardViewsItemRecentsViewPreferenceEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -389,16 +481,19 @@ class AuthUserActiveDashboardViewsItemRecentsViewPreferenceEnum private construc
         @JvmField val OPEN = AuthUserActiveDashboardViewsItemRecentsViewPreferenceEnum("open")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = AuthUserActiveDashboardViewsItemRecentsViewPreferenceEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            AuthUserActiveDashboardViewsItemRecentsViewPreferenceEnum(value)
     }
 }
 
-class AuthUserActiveDashboardViewsItemViewPreferenceEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class AuthUserActiveDashboardViewsItemViewPreferenceEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is AuthUserActiveDashboardViewsItemViewPreferenceEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -407,206 +502,169 @@ class AuthUserActiveDashboardViewsItemViewPreferenceEnum private constructor(
         @JvmField val LIST = AuthUserActiveDashboardViewsItemViewPreferenceEnum("list")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = AuthUserActiveDashboardViewsItemViewPreferenceEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = AuthUserActiveDashboardViewsItemViewPreferenceEnum(value)
     }
 }
 
-/**
- * data cache settings
- */
-data class AuthUserDataCache(
-    val excessBillingEnabled: Boolean? = null
-) : SdkResource()
+/** data cache settings */
+data class AuthUserDataCache(val excessBillingEnabled: Boolean? = null) : SdkResource()
 
 data class AuthUserDismissedToastsItemDismissalsItem(
     val createdAt: Double,
-    val scopeId: String
+    val scopeId: String,
 ) : SdkResource()
 
-/**
- * A record of when, under a certain scopeId, a toast was dismissed
- */
+/** A record of when, under a certain scopeId, a toast was dismissed */
 data class AuthUserDismissedToastsItem(
     val dismissals: List<AuthUserDismissedToastsItemDismissalsItem>,
-    val name: String
+    val name: String,
 ) : SdkResource()
 
-/**
- * A list of projects and spaces across teams that a user has marked as a favorite.
- */
+/** A list of projects and spaces across teams that a user has marked as a favorite. */
 data class AuthUserFavoriteProjectsAndSpacesItem(
     val projectId: String,
-    val teamId: String
+    val teamId: String,
 ) : SdkResource()
 
 /**
- * Client-facing view of the `speedInsightsFree` ingestion block. The dashboard needs `blockReason` to tell usage pauses
- * apart from admin blocks.
+ * Client-facing view of the `speedInsightsFree` ingestion block. The dashboard needs `blockReason`
+ * to tell usage pauses apart from admin blocks.
  */
 data class AuthUserFeatureBlocksSpeedInsightsFree(
     val blockReason: AuthUserFeatureBlocksSpeedInsightsFreeBlockReasonEnum,
     val isCurrentlyBlocked: Boolean,
     val blockedFrom: Double? = null,
-    val blockedUntil: Double? = null
+    val blockedUntil: Double? = null,
 ) : SdkResource()
 
-class AuthUserFeatureBlocksSpeedInsightsFreeBlockReasonEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class AuthUserFeatureBlocksSpeedInsightsFreeBlockReasonEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is AuthUserFeatureBlocksSpeedInsightsFreeBlockReasonEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val ADMIN_OVERRIDE = AuthUserFeatureBlocksSpeedInsightsFreeBlockReasonEnum("admin_override")
-        @JvmField val HARD_BLOCKED = AuthUserFeatureBlocksSpeedInsightsFreeBlockReasonEnum("hard_blocked")
-        @JvmField val LIMITS_EXCEEDED = AuthUserFeatureBlocksSpeedInsightsFreeBlockReasonEnum("limits_exceeded")
+        @JvmField
+        val ADMIN_OVERRIDE = AuthUserFeatureBlocksSpeedInsightsFreeBlockReasonEnum("admin_override")
+        @JvmField
+        val HARD_BLOCKED = AuthUserFeatureBlocksSpeedInsightsFreeBlockReasonEnum("hard_blocked")
+        @JvmField
+        val LIMITS_EXCEEDED =
+            AuthUserFeatureBlocksSpeedInsightsFreeBlockReasonEnum("limits_exceeded")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = AuthUserFeatureBlocksSpeedInsightsFreeBlockReasonEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = AuthUserFeatureBlocksSpeedInsightsFreeBlockReasonEnum(value)
     }
 }
 
 data class AuthUserFeatureBlocksWebAnalytics(
     val isCurrentlyBlocked: Boolean,
     val blockedFrom: Double? = null,
-    val blockedUntil: Double? = null
+    val blockedUntil: Double? = null,
 ) : SdkResource()
 
-/**
- * Feature blocks for the user
- */
+/** Feature blocks for the user */
 data class AuthUserFeatureBlocks(
     /**
-     * Client-facing view of the `speedInsightsFree` ingestion block. The dashboard needs `blockReason` to tell usage
-     * pauses apart from admin blocks.
+     * Client-facing view of the `speedInsightsFree` ingestion block. The dashboard needs
+     * `blockReason` to tell usage pauses apart from admin blocks.
      */
     val speedInsightsFree: AuthUserFeatureBlocksSpeedInsightsFree? = null,
-    val webAnalytics: AuthUserFeatureBlocksWebAnalytics? = null
+    val webAnalytics: AuthUserFeatureBlocksWebAnalytics? = null,
 ) : SdkResource()
 
 data class AuthUserPreferredScopesAndGitNamespacesItem(
     @get:JsonInclude val gitNamespaceId: AuthUserPreferredScopesAndGitNamespacesItemGitNamespaceId?,
-    val scopeId: String
+    val scopeId: String,
 ) : SdkResource()
 
-/**
- * remote caching settings
- */
-data class AuthUserRemoteCaching(
-    val enabled: Boolean? = null
-) : SdkResource()
+/** remote caching settings */
+data class AuthUserRemoteCaching(val enabled: Boolean? = null) : SdkResource()
 
-/**
- * Data for the currently authenticated User.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Data for the currently authenticated User. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class AuthUser(
     /**
-     * SHA1 hash of the avatar for the User account. Can be used in conjuction with the ... endpoint to retrieve the
-     * avatar image.
+     * SHA1 hash of the avatar for the User account. Can be used in conjuction with the ... endpoint
+     * to retrieve the avatar image.
      */
     @get:JsonInclude val avatar: String?,
-    /**
-     * An object containing billing infomation associated with the User account.
-     */
+    /** An object containing billing infomation associated with the User account. */
     @get:JsonInclude val billing: Map<String, Any>?,
-    /**
-     * UNIX timestamp (in milliseconds) when the User account was created.
-     */
+    /** UNIX timestamp (in milliseconds) when the User account was created. */
     val createdAt: Double,
-    /**
-     * The user's default team.
-     */
+    /** The user's default team. */
     @get:JsonInclude val defaultTeamId: String?,
-    /**
-     * Email address associated with the User account.
-     */
+    /** Email address associated with the User account. */
     val email: String,
-    /**
-     * Whether the user has a trial available for a paid plan subscription.
-     */
+    /** Whether the user has a trial available for a paid plan subscription. */
     val hasTrialAvailable: Boolean,
-    /**
-     * The User's unique identifier.
-     */
+    /** The User's unique identifier. */
     val id: String,
-    /**
-     * Name associated with the User account, or `null` if none has been provided.
-     */
+    /** Name associated with the User account, or `null` if none has been provided. */
     @get:JsonInclude val name: String?,
     /**
-     * An object containing infomation related to the amount of platform resources may be allocated to the User account.
+     * An object containing infomation related to the amount of platform resources may be allocated
+     * to the User account.
      */
     val resourceConfig: AuthUserResourceConfig,
     /**
-     * When the User account has been "soft blocked", this property will contain the date when the restriction was
-     * enacted, and the identifier for why.
+     * When the User account has been "soft blocked", this property will contain the date when the
+     * restriction was enacted, and the identifier for why.
      */
     @get:JsonInclude val softBlock: AuthUserSoftBlock?,
-    /**
-     * Prefix that will be used in the URL of "Preview" deployments created by the User account.
-     */
+    /** Prefix that will be used in the URL of "Preview" deployments created by the User account. */
     val stagingPrefix: String,
-    /**
-     * Unique username associated with the User account.
-     */
+    /** Unique username associated with the User account. */
     val username: String,
     /**
-     * Context for the Update Account screen. Present only when `isAccountUpdateRequired` is true. `managedTeams` is
-     * empty for orphan mode (user matches an EMU domain but is not on the team).
+     * Context for the Update Account screen. Present only when `isAccountUpdateRequired` is true.
+     * `managedTeams` is empty for orphan mode (user matches an EMU domain but is not on the team).
      */
     val accountUpdateContext: AuthUserAccountUpdateContext? = null,
-    /**
-     * set of dashboard view preferences (cards or list) per scopeId
-     */
+    /** set of dashboard view preferences (cards or list) per scopeId */
     val activeDashboardViews: List<AuthUserActiveDashboardViewsItem>? = null,
-    /**
-     * data cache settings
-     */
+    /** data cache settings */
     val dataCache: AuthUserDataCache? = null,
-    /**
-     * A record of when, under a certain scopeId, a toast was dismissed
-     */
+    /** A record of when, under a certain scopeId, a toast was dismissed */
     val dismissedToasts: List<AuthUserDismissedToastsItem>? = null,
-    /**
-     * A list of projects and spaces across teams that a user has marked as a favorite.
-     */
+    /** A list of projects and spaces across teams that a user has marked as a favorite. */
     val favoriteProjectsAndSpaces: List<AuthUserFavoriteProjectsAndSpacesItem>? = null,
-    /**
-     * Feature blocks for the user
-     */
+    /** Feature blocks for the user */
     val featureBlocks: AuthUserFeatureBlocks? = null,
     val importFlowGitNamespace: AuthUserImportFlowGitNamespace? = null,
     val importFlowGitNamespaceId: AuthUserImportFlowGitNamespaceId? = null,
     val importFlowGitProvider: AuthUserImportFlowGitProviderEnum? = null,
     /**
-     * When `true`, the user must complete the EMU Update Account flow before they can use the dashboard.
+     * When `true`, the user must complete the EMU Update Account flow before they can use the
+     * dashboard.
      */
     val isAccountUpdateRequired: Boolean? = null,
-    /**
-     * Indicates whether the user is managed by an enterprise.
-     */
+    /** Indicates whether the user is managed by an enterprise. */
     val isEnterpriseManaged: Boolean? = null,
     val preferredScopesAndGitNamespaces: List<AuthUserPreferredScopesAndGitNamespacesItem>? = null,
-    /**
-     * remote caching settings
-     */
+    /** remote caching settings */
     val remoteCaching: AuthUserRemoteCaching? = null,
     /**
-     * Whether the Enterprise Managed User joined the current team through the Update Account flow and should see its
-     * welcome experience.
+     * Whether the Enterprise Managed User joined the current team through the Update Account flow
+     * and should see its welcome experience.
      */
-    val shouldShowEnterpriseManagedWelcome: Boolean? = null
+    val shouldShowEnterpriseManagedWelcome: Boolean? = null,
 ) : SdkResource(), GetAuthUserResponseUser
 
-class AuthUserImportFlowGitProviderEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is AuthUserImportFlowGitProviderEnum && value == other.value
+class AuthUserImportFlowGitProviderEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is AuthUserImportFlowGitProviderEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -620,7 +678,8 @@ class AuthUserImportFlowGitProviderEnum private constructor(
         @JvmField val VERCEL = AuthUserImportFlowGitProviderEnum("vercel")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = AuthUserImportFlowGitProviderEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = AuthUserImportFlowGitProviderEnum(value)
     }
 }
 
@@ -635,24 +694,31 @@ sealed interface AuthUserImportFlowGitNamespace {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                node.isNumber -> DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    AuthUserImportFlowGitNamespace::class.java,
-                    "no AuthUserImportFlowGitNamespace branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                node.isNumber ->
+                    DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        AuthUserImportFlowGitNamespace::class.java,
+                        "no AuthUserImportFlowGitNamespace branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class StringValue(@get:JsonValue val value: String) : AuthUserImportFlowGitNamespace
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class DoubleValue(@get:JsonValue val value: Double) : AuthUserImportFlowGitNamespace
 
     companion object {
         fun of(value: String): AuthUserImportFlowGitNamespace = StringValue(value)
+
         fun of(value: Double): AuthUserImportFlowGitNamespace = DoubleValue(value)
     }
 }

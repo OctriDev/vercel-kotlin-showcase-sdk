@@ -16,47 +16,49 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import com.fasterxml.jackson.databind.exc.MismatchedInputException
 import dev.octri.showcase.vercel.SdkResource
 
-/**
- * The domain is already renewing.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** The domain is already renewing. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class DomainAlreadyRenewing(
     val status: Long,
     val code: DomainAlreadyRenewingCodeEnum,
-    val message: String
+    val message: String,
 ) : SdkResource(), UpdateDomainAutoRenewBadRequestError
 
-class DomainAlreadyRenewingCodeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is DomainAlreadyRenewingCodeEnum && value == other.value
+class DomainAlreadyRenewingCodeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is DomainAlreadyRenewingCodeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val DOMAIN_ALREADY_RENEWING = DomainAlreadyRenewingCodeEnum("domain_already_renewing")
+        @JvmField
+        val DOMAIN_ALREADY_RENEWING = DomainAlreadyRenewingCodeEnum("domain_already_renewing")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = DomainAlreadyRenewingCodeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = DomainAlreadyRenewingCodeEnum(value)
     }
 }
 
-/**
- * The domain is not renewable.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** The domain is not renewable. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class DomainNotRenewable(
     val status: Long,
     val code: DomainNotRenewableCodeEnum,
-    val message: String
+    val message: String,
 ) : SdkResource(), UpdateDomainAutoRenewBadRequestError
 
-class DomainNotRenewableCodeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is DomainNotRenewableCodeEnum && value == other.value
+class DomainNotRenewableCodeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is DomainNotRenewableCodeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -64,7 +66,8 @@ class DomainNotRenewableCodeEnum private constructor(
         @JvmField val DOMAIN_NOT_RENEWABLE = DomainNotRenewableCodeEnum("domain_not_renewable")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = DomainNotRenewableCodeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = DomainNotRenewableCodeEnum(value)
     }
 }
 
@@ -78,53 +81,66 @@ sealed interface UpdateDomainAutoRenewBadRequestError : dev.octri.showcase.verce
         ): UpdateDomainAutoRenewBadRequestError {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val ownedType = UpdateDomainAutoRenewBadRequestErrorOwnedTypes.firstOrNull {
-                (keys, _) -> keys.any(node::has)
-            }?.second
-            val objectTypes: List<Class<out UpdateDomainAutoRenewBadRequestError>> = listOf(
-                DomainAlreadyRenewing::class.java,
-                DomainNotRenewable::class.java,
-                DomainNotRegistered::class.java,
-                HttpApiDecodeError::class.java
-            )
-            dev.octri.showcase.vercel.sdkObjectBranch(
-                mapper,
-                node,
-                listOfNotNull(ownedType) + objectTypes
-            )?.let { return it }
+            val ownedType =
+                UpdateDomainAutoRenewBadRequestErrorOwnedTypes.firstOrNull { (keys, _) ->
+                        keys.any(node::has)
+                    }
+                    ?.second
+            val objectTypes: List<Class<out UpdateDomainAutoRenewBadRequestError>> =
+                listOf(
+                    DomainAlreadyRenewing::class.java,
+                    DomainNotRenewable::class.java,
+                    DomainNotRegistered::class.java,
+                    HttpApiDecodeError::class.java,
+                )
+            dev.octri.showcase.vercel
+                .sdkObjectBranch(
+                    mapper,
+                    node,
+                    listOfNotNull(ownedType) + objectTypes,
+                )
+                ?.let {
+                    return it
+                }
             return when {
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    UpdateDomainAutoRenewBadRequestError::class.java,
-                    "no UpdateDomainAutoRenewBadRequestError branch accepts this payload")
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        UpdateDomainAutoRenewBadRequestError::class.java,
+                        "no UpdateDomainAutoRenewBadRequestError branch accepts this payload",
+                    )
             }
         }
     }
 }
 
-internal val UpdateDomainAutoRenewBadRequestErrorOwnedTypes: List<Pair<List<String>, Class<out UpdateDomainAutoRenewBadRequestError>>> =
-    listOf(
-    listOf("issues") to HttpApiDecodeError::class.java,
-)
+internal val UpdateDomainAutoRenewBadRequestErrorOwnedTypes:
+    List<Pair<List<String>, Class<out UpdateDomainAutoRenewBadRequestError>>> =
+    listOf(listOf("issues") to HttpApiDecodeError::class.java)
 
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "code",
     visible = true,
-    defaultImpl = UpdateDomainAutoRenewPermissionDeniedError.Unknown::class
+    defaultImpl = UpdateDomainAutoRenewPermissionDeniedError.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = Forbidden::class, name = "forbidden"),
-    JsonSubTypes.Type(value = NotAuthorizedForScope::class, name = "not_authorized_for_scope")
+    JsonSubTypes.Type(value = NotAuthorizedForScope::class, name = "not_authorized_for_scope"),
 )
 sealed interface UpdateDomainAutoRenewPermissionDeniedError : dev.octri.showcase.vercel.ErrorBody {
-    /** A [UpdateDomainAutoRenewPermissionDeniedError] whose `code` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : UpdateDomainAutoRenewPermissionDeniedError {
+    /**
+     * A [UpdateDomainAutoRenewPermissionDeniedError] whose `code` names no branch this SDK knows,
+     * kept as received.
+     */
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : UpdateDomainAutoRenewPermissionDeniedError {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("code").asText()
+        val tag: String
+            get() = raw.path("code").asText()
     }
 }
 
@@ -138,53 +154,67 @@ sealed interface UpdateDomainNameserversBadRequestError : dev.octri.showcase.ver
         ): UpdateDomainNameserversBadRequestError {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val ownedType = UpdateDomainNameserversBadRequestErrorOwnedTypes.firstOrNull {
-                (keys, _) -> keys.any(node::has)
-            }?.second
-            val objectTypes: List<Class<out UpdateDomainNameserversBadRequestError>> = listOf(
-                DomainNotRegistered::class.java,
-                HttpApiDecodeError::class.java
-            )
-            dev.octri.showcase.vercel.sdkObjectBranch(
-                mapper,
-                node,
-                listOfNotNull(ownedType) + objectTypes
-            )?.let { return it }
+            val ownedType =
+                UpdateDomainNameserversBadRequestErrorOwnedTypes.firstOrNull { (keys, _) ->
+                        keys.any(node::has)
+                    }
+                    ?.second
+            val objectTypes: List<Class<out UpdateDomainNameserversBadRequestError>> =
+                listOf(
+                    DomainNotRegistered::class.java,
+                    HttpApiDecodeError::class.java,
+                )
+            dev.octri.showcase.vercel
+                .sdkObjectBranch(
+                    mapper,
+                    node,
+                    listOfNotNull(ownedType) + objectTypes,
+                )
+                ?.let {
+                    return it
+                }
             return when {
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    UpdateDomainNameserversBadRequestError::class.java,
-                    "no UpdateDomainNameserversBadRequestError branch accepts this payload")
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        UpdateDomainNameserversBadRequestError::class.java,
+                        "no UpdateDomainNameserversBadRequestError branch accepts this payload",
+                    )
             }
         }
     }
 }
 
-internal val UpdateDomainNameserversBadRequestErrorOwnedTypes: List<Pair<List<String>, Class<out UpdateDomainNameserversBadRequestError>>> =
+internal val UpdateDomainNameserversBadRequestErrorOwnedTypes:
+    List<Pair<List<String>, Class<out UpdateDomainNameserversBadRequestError>>> =
     listOf(
-    listOf("status", "code") to DomainNotRegistered::class.java,
-    listOf("issues") to HttpApiDecodeError::class.java,
-)
+        listOf("status", "code") to DomainNotRegistered::class.java,
+        listOf("issues") to HttpApiDecodeError::class.java,
+    )
 
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "code",
     visible = true,
-    defaultImpl = UpdateDomainNameserversPermissionDeniedError.Unknown::class
+    defaultImpl = UpdateDomainNameserversPermissionDeniedError.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = Forbidden::class, name = "forbidden"),
-    JsonSubTypes.Type(value = NotAuthorizedForScope::class, name = "not_authorized_for_scope")
+    JsonSubTypes.Type(value = NotAuthorizedForScope::class, name = "not_authorized_for_scope"),
 )
-sealed interface UpdateDomainNameserversPermissionDeniedError : dev.octri.showcase.vercel.ErrorBody {
+sealed interface UpdateDomainNameserversPermissionDeniedError :
+    dev.octri.showcase.vercel.ErrorBody {
     /**
-     * A [UpdateDomainNameserversPermissionDeniedError] whose `code` names no branch this SDK knows, kept as received.
+     * A [UpdateDomainNameserversPermissionDeniedError] whose `code` names no branch this SDK knows,
+     * kept as received.
      */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : UpdateDomainNameserversPermissionDeniedError {
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : UpdateDomainNameserversPermissionDeniedError {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("code").asText()
+        val tag: String
+            get() = raw.path("code").asText()
     }
 }

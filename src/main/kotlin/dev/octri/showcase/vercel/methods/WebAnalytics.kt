@@ -33,13 +33,13 @@ object WebAnalytics {
         val since: String,
         val until: String,
         val filter: String? = null,
-        val groupBy: List<AggregatePageviewsResponseQueryGroupByItemEnum>? = null
+        val groupBy: List<AggregatePageviewsResponseQueryGroupByItemEnum>? = null,
     ) : SdkResource()
 
     data class AggregatePageviewsResponse(
         val data: AggregatePageviewsResponseData,
         val query: AggregatePageviewsResponseQuery,
-        val version: Double
+        val version: Double,
     ) : SdkResource()
 
     data class AggregateEventsResponseQuery(
@@ -47,70 +47,68 @@ object WebAnalytics {
         val since: String,
         val until: String,
         val filter: String? = null,
-        val groupBy: List<AggregateEventsResponseQueryGroupByItemEnum>? = null
+        val groupBy: List<AggregateEventsResponseQueryGroupByItemEnum>? = null,
     ) : SdkResource()
 
     data class AggregateEventsResponse(
         val data: AggregateEventsResponseData,
         val query: AggregateEventsResponseQuery,
-        val version: Double
+        val version: Double,
     ) : SdkResource()
 
     data class CountPageviewsResponseQuery(
         val since: String,
         val until: String,
-        val filter: String? = null
+        val filter: String? = null,
     ) : SdkResource()
 
     data class CountPageviewsResponse(
         val data: CountPageviewsResponseData,
         val query: CountPageviewsResponseQuery,
-        val version: Double
+        val version: Double,
     ) : SdkResource()
 
     data class CountEventsResponseQuery(
         val since: String,
         val until: String,
-        val filter: String? = null
+        val filter: String? = null,
     ) : SdkResource()
 
     data class CountEventsResponse(
         val data: CountEventsResponseData,
         val query: CountEventsResponseQuery,
-        val version: Double
+        val version: Double,
     ) : SdkResource()
 
     /**
-     * Aggregates page views for a project within a requested date range. Use `by` to group results by up to two
-     * dimensions and `filter` to restrict the data; `since` and `until` define the inclusive range. The optional
-     * `limit` controls the number of distinct results, with remaining results grouped as “Others.”
+     * Aggregates page views for a project within a requested date range. Use `by` to group results
+     * by up to two dimensions and `filter` to restrict the data; `since` and `until` define the
+     * inclusive range. The optional `limit` controls the number of distinct results, with remaining
+     * results grouped as “Others.”
      *
-     * Counts pageviews on a project, within the requested date range. Results are either aggregated or broken down over
-     * time. Results can additionally be broken down by one dimension, and filtered by multiple dimensions.
+     * Counts pageviews on a project, within the requested date range. Results are either aggregated
+     * or broken down over time. Results can additionally be broken down by one dimension, and
+     * filtered by multiple dimensions.
      *
      * @param projectId The project identifier or the project name
-     * @param by Up to two dimensions used to break down results. At most one time
-     *   granularity is allowed: hour, day, week, month, year. Other dimensions:
-     *   country, deviceType, environment, requestPath, referrerHostname, osName,
-     *   browserName, route, utmSource, utmMedium, utmCampaign, utmContent, utmTerm.
-     *   JSON dimensions: flags. Used bare, it breaks down results by key, for example
-     *   flags returns one group per flag name. With a key, it breaks down results by
-     *   that key's value, for example…
-     * @param since Timestamp in milliseconds, or a valid Date string. Selects data
-     *   from (including) this date and time. Will be adjusted according to the desired
-     *   time granularity.
-     * @param until Timestamp in milliseconds, or a valid Date string. Selects data
-     *   until (including) this date. Will be adjusted according to the desired time
-     *   granularity.
-     * @param limit Number of distinct results, default to 10. Other results are
-     *   grouped into "Others" group.
-     * @param filter OData-compliant filter. Encode the value when sending it in a
-     *   URL. Allows filtering on one or multiple dimensions. By default, filters for
-     *   production environment only. Supported dimensions: country, deviceType,
-     *   environment, requestPath, referrerHostname, osName, browserName, route,
-     *   utmSource, utmMedium, utmCampaign, utmContent, utmTerm. JSON dimensions
-     *   filtered by key: flags/<name>, for example flags/beta_banner eq 'true'. Wrap
-     *   keys containing characters other than letters,…
+     * @param by Up to two dimensions used to break down results. At most one time granularity is
+     *   allowed: hour, day, week, month, year. Other dimensions: country, deviceType, environment,
+     *   requestPath, referrerHostname, osName, browserName, route, utmSource, utmMedium,
+     *   utmCampaign, utmContent, utmTerm. JSON dimensions: flags. Used bare, it breaks down results
+     *   by key, for example flags returns one group per flag name. With a key, it breaks down
+     *   results by that key's value, for example…
+     * @param since Timestamp in milliseconds, or a valid Date string. Selects data from (including)
+     *   this date and time. Will be adjusted according to the desired time granularity.
+     * @param until Timestamp in milliseconds, or a valid Date string. Selects data until
+     *   (including) this date. Will be adjusted according to the desired time granularity.
+     * @param limit Number of distinct results, default to 10. Other results are grouped into
+     *   "Others" group.
+     * @param filter OData-compliant filter. Encode the value when sending it in a URL. Allows
+     *   filtering on one or multiple dimensions. By default, filters for production environment
+     *   only. Supported dimensions: country, deviceType, environment, requestPath,
+     *   referrerHostname, osName, browserName, route, utmSource, utmMedium, utmCampaign,
+     *   utmContent, utmTerm. JSON dimensions filtered by key: flags/<name>, for example
+     *   flags/beta_banner eq 'true'. Wrap keys containing characters other than letters,…
      * @param teamId The Team identifier to perform the request on behalf of.
      * @param slug The Team slug to perform the request on behalf of.
      */
@@ -124,23 +122,27 @@ object WebAnalytics {
         filter: String? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): AggregatePageviewsResponse {
         return aggregatePageviewsWithRawResponse(
-            clientConfig,
-            projectId,
-            by,
-            since,
-            until,
-            limit,
-            filter,
-            teamId,
-            slug,
-            options
-        ).data
+                clientConfig,
+                projectId,
+                by,
+                since,
+                until,
+                limit,
+                filter,
+                teamId,
+                slug,
+                options,
+            )
+            .data
     }
 
-    /** [aggregatePageviews], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [aggregatePageviews], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun aggregatePageviewsWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String,
@@ -151,7 +153,7 @@ object WebAnalytics {
         filter: String? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<AggregatePageviewsResponse> {
         Validation.validateItems("by", by, Validation.LengthOpts(min = 1, max = 2))
 
@@ -168,53 +170,52 @@ object WebAnalytics {
                 "GET",
                 "/v1/query/web-analytics/visits/aggregate",
                 config = clientConfig,
-                query = mapOf(
-                    "projectId" to SdkClient.queryValue(projectId),
-                    "by" to SdkClient.queryValue(by),
-                    "since" to SdkClient.queryValue(since),
-                    "until" to SdkClient.queryValue(until),
-                    "limit" to SdkClient.queryValue(limit),
-                    "filter" to SdkClient.queryValue(filter),
-                    "teamId" to SdkClient.queryValue(teamId),
-                    "slug" to SdkClient.queryValue(slug)
-                ),
+                query =
+                    mapOf(
+                        "projectId" to SdkClient.queryValue(projectId),
+                        "by" to SdkClient.queryValue(by),
+                        "since" to SdkClient.queryValue(since),
+                        "until" to SdkClient.queryValue(until),
+                        "limit" to SdkClient.queryValue(limit),
+                        "filter" to SdkClient.queryValue(filter),
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
                 operationId = "aggregatePageviews",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Aggregates custom events for a project within a requested date range. Use `by` to group results by up to two
-     * dimensions and `filter` to restrict the data; `since` and `until` define the inclusive range. The optional
-     * `limit` controls the number of distinct results, with remaining results grouped as “Others.”
+     * Aggregates custom events for a project within a requested date range. Use `by` to group
+     * results by up to two dimensions and `filter` to restrict the data; `since` and `until` define
+     * the inclusive range. The optional `limit` controls the number of distinct results, with
+     * remaining results grouped as “Others.”
      *
-     * Counts custom events on a project, within the requested date range. Results are either aggregated or broken down
-     * over time. Results can additionally be broken down by one dimension, and filtered by multiple dimensions.
+     * Counts custom events on a project, within the requested date range. Results are either
+     * aggregated or broken down over time. Results can additionally be broken down by one
+     * dimension, and filtered by multiple dimensions.
      *
      * @param projectId The project identifier or the project name
-     * @param by Up to two dimensions used to break down results. At most one time
-     *   granularity is allowed: hour, day, week, month, year. Other dimensions:
-     *   country, deviceType, environment, requestPath, referrerHostname, osName,
-     *   browserName, route, utmSource, utmMedium, utmCampaign, utmContent, utmTerm,
-     *   eventName. JSON dimensions: flags, eventData. Used bare, they break down
-     *   results by key, for example flags returns one group per flag name. With a key,
-     *   they break down results by that key's…
-     * @param since Timestamp in milliseconds, or a valid Date string. Selects data
-     *   from (including) this date and time. Will be adjusted according to the desired
-     *   time granularity.
-     * @param until Timestamp in milliseconds, or a valid Date string. Selects data
-     *   until (including) this date. Will be adjusted according to the desired time
-     *   granularity.
-     * @param limit Number of distinct results, default to 10. Other results are
-     *   grouped into "Others" group.
-     * @param filter OData-compliant filter. Encode the value when sending it in a
-     *   URL. Allows filtering on one or multiple dimensions. By default, filters for
-     *   production environment only. Supported dimensions: country, deviceType,
-     *   environment, requestPath, referrerHostname, osName, browserName, route,
-     *   utmSource, utmMedium, utmCampaign, utmContent, utmTerm, eventName. JSON
-     *   dimensions filtered by key: flags/<name>, eventData/<property>, for example
-     *   eventData/plan eq 'pro'. Wrap keys containing…
+     * @param by Up to two dimensions used to break down results. At most one time granularity is
+     *   allowed: hour, day, week, month, year. Other dimensions: country, deviceType, environment,
+     *   requestPath, referrerHostname, osName, browserName, route, utmSource, utmMedium,
+     *   utmCampaign, utmContent, utmTerm, eventName. JSON dimensions: flags, eventData. Used bare,
+     *   they break down results by key, for example flags returns one group per flag name. With a
+     *   key, they break down results by that key's…
+     * @param since Timestamp in milliseconds, or a valid Date string. Selects data from (including)
+     *   this date and time. Will be adjusted according to the desired time granularity.
+     * @param until Timestamp in milliseconds, or a valid Date string. Selects data until
+     *   (including) this date. Will be adjusted according to the desired time granularity.
+     * @param limit Number of distinct results, default to 10. Other results are grouped into
+     *   "Others" group.
+     * @param filter OData-compliant filter. Encode the value when sending it in a URL. Allows
+     *   filtering on one or multiple dimensions. By default, filters for production environment
+     *   only. Supported dimensions: country, deviceType, environment, requestPath,
+     *   referrerHostname, osName, browserName, route, utmSource, utmMedium, utmCampaign,
+     *   utmContent, utmTerm, eventName. JSON dimensions filtered by key: flags/<name>,
+     *   eventData/<property>, for example eventData/plan eq 'pro'. Wrap keys containing…
      * @param teamId The Team identifier to perform the request on behalf of.
      * @param slug The Team slug to perform the request on behalf of.
      */
@@ -228,23 +229,27 @@ object WebAnalytics {
         filter: String? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): AggregateEventsResponse {
         return aggregateEventsWithRawResponse(
-            clientConfig,
-            projectId,
-            by,
-            since,
-            until,
-            limit,
-            filter,
-            teamId,
-            slug,
-            options
-        ).data
+                clientConfig,
+                projectId,
+                by,
+                since,
+                until,
+                limit,
+                filter,
+                teamId,
+                slug,
+                options,
+            )
+            .data
     }
 
-    /** [aggregateEvents], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [aggregateEvents], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun aggregateEventsWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String,
@@ -255,7 +260,7 @@ object WebAnalytics {
         filter: String? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<AggregateEventsResponse> {
         Validation.validateItems("by", by, Validation.LengthOpts(min = 1, max = 2))
 
@@ -272,44 +277,43 @@ object WebAnalytics {
                 "GET",
                 "/v1/query/web-analytics/events/aggregate",
                 config = clientConfig,
-                query = mapOf(
-                    "projectId" to SdkClient.queryValue(projectId),
-                    "by" to SdkClient.queryValue(by),
-                    "since" to SdkClient.queryValue(since),
-                    "until" to SdkClient.queryValue(until),
-                    "limit" to SdkClient.queryValue(limit),
-                    "filter" to SdkClient.queryValue(filter),
-                    "teamId" to SdkClient.queryValue(teamId),
-                    "slug" to SdkClient.queryValue(slug)
-                ),
+                query =
+                    mapOf(
+                        "projectId" to SdkClient.queryValue(projectId),
+                        "by" to SdkClient.queryValue(by),
+                        "since" to SdkClient.queryValue(since),
+                        "until" to SdkClient.queryValue(until),
+                        "limit" to SdkClient.queryValue(limit),
+                        "filter" to SdkClient.queryValue(filter),
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
                 operationId = "aggregateEvents",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Counts page views for a project since Web Analytics was enabled; the count covers production data only. Use
-     * `since` and `until` to select a date range, and `filter` to restrict results by supported dimensions. The date
-     * bounds accept timestamps in milliseconds or valid date strings.
+     * Counts page views for a project since Web Analytics was enabled; the count covers production
+     * data only. Use `since` and `until` to select a date range, and `filter` to restrict results
+     * by supported dimensions. The date bounds accept timestamps in milliseconds or valid date
+     * strings.
      *
-     * Counts the number of page views on a project (production only), since Web Analytics was enabled. Results can be
-     * filtered on supported dimensions.
+     * Counts the number of page views on a project (production only), since Web Analytics was
+     * enabled. Results can be filtered on supported dimensions.
      *
      * @param projectId The project identifier or the project name
-     * @param since Timestamp in milliseconds, or a valid Date string. Selects data
-     *   from (including) this date and time. Will be adjusted according to the desired
-     *   time granularity.
-     * @param until Timestamp in milliseconds, or a valid Date string. Selects data
-     *   until (including) this date. Will be adjusted according to the desired time
-     *   granularity.
-     * @param filter OData-compliant filter. Encode the value when sending it in a
-     *   URL. Allows filtering on one or multiple dimensions. Supported dimensions:
-     *   country, deviceType, environment, requestPath, referrerHostname, osName,
-     *   browserName, route, utmSource, utmMedium, utmCampaign, utmContent, utmTerm.
-     *   JSON dimensions filtered by key: flags/<name>, for example flags/beta_banner
-     *   eq 'true'. Wrap keys containing characters other than letters, digits, and
-     *   underscores in single quotes, for example…
+     * @param since Timestamp in milliseconds, or a valid Date string. Selects data from (including)
+     *   this date and time. Will be adjusted according to the desired time granularity.
+     * @param until Timestamp in milliseconds, or a valid Date string. Selects data until
+     *   (including) this date. Will be adjusted according to the desired time granularity.
+     * @param filter OData-compliant filter. Encode the value when sending it in a URL. Allows
+     *   filtering on one or multiple dimensions. Supported dimensions: country, deviceType,
+     *   environment, requestPath, referrerHostname, osName, browserName, route, utmSource,
+     *   utmMedium, utmCampaign, utmContent, utmTerm. JSON dimensions filtered by key: flags/<name>,
+     *   for example flags/beta_banner eq 'true'. Wrap keys containing characters other than
+     *   letters, digits, and underscores in single quotes, for example…
      * @param teamId The Team identifier to perform the request on behalf of.
      * @param slug The Team slug to perform the request on behalf of.
      */
@@ -321,12 +325,25 @@ object WebAnalytics {
         filter: String? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CountPageviewsResponse {
-        return countPageviewsWithRawResponse(clientConfig, projectId, since, until, filter, teamId, slug, options).data
+        return countPageviewsWithRawResponse(
+                clientConfig,
+                projectId,
+                since,
+                until,
+                filter,
+                teamId,
+                slug,
+                options,
+            )
+            .data
     }
 
-    /** [countPageviews], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [countPageviews], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun countPageviewsWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String,
@@ -335,7 +352,7 @@ object WebAnalytics {
         filter: String? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<CountPageviewsResponse> {
         if (filter != null) {
             Validation.validateLength("filter", filter, Validation.LengthOpts(max = 2048))
@@ -346,41 +363,40 @@ object WebAnalytics {
                 "GET",
                 "/v1/query/web-analytics/visits/count",
                 config = clientConfig,
-                query = mapOf(
-                    "projectId" to SdkClient.queryValue(projectId),
-                    "since" to SdkClient.queryValue(since),
-                    "until" to SdkClient.queryValue(until),
-                    "filter" to SdkClient.queryValue(filter),
-                    "teamId" to SdkClient.queryValue(teamId),
-                    "slug" to SdkClient.queryValue(slug)
-                ),
+                query =
+                    mapOf(
+                        "projectId" to SdkClient.queryValue(projectId),
+                        "since" to SdkClient.queryValue(since),
+                        "until" to SdkClient.queryValue(until),
+                        "filter" to SdkClient.queryValue(filter),
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
                 operationId = "countPageviews",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Counts custom events for a project since Web Analytics was enabled; the count covers production data only. Use
-     * `since` and `until` to select a date range, and `filter` to restrict results by supported dimensions, including
-     * `eventName` and event data. The date bounds accept timestamps in milliseconds or valid date strings.
+     * Counts custom events for a project since Web Analytics was enabled; the count covers
+     * production data only. Use `since` and `until` to select a date range, and `filter` to
+     * restrict results by supported dimensions, including `eventName` and event data. The date
+     * bounds accept timestamps in milliseconds or valid date strings.
      *
-     * Counts the number of custom events on a project (production only), since Web Analytics was enabled. Results can
-     * be filtered on supported dimensions.
+     * Counts the number of custom events on a project (production only), since Web Analytics was
+     * enabled. Results can be filtered on supported dimensions.
      *
      * @param projectId The project identifier or the project name
-     * @param since Timestamp in milliseconds, or a valid Date string. Selects data
-     *   from (including) this date and time. Will be adjusted according to the desired
-     *   time granularity.
-     * @param until Timestamp in milliseconds, or a valid Date string. Selects data
-     *   until (including) this date. Will be adjusted according to the desired time
-     *   granularity.
-     * @param filter OData-compliant filter. Encode the value when sending it in a
-     *   URL. Allows filtering on one or multiple dimensions. Supported dimensions:
-     *   country, deviceType, environment, requestPath, referrerHostname, osName,
-     *   browserName, route, utmSource, utmMedium, utmCampaign, utmContent, utmTerm,
-     *   eventName. JSON dimensions filtered by key: flags/<name>,
-     *   eventData/<property>, for example eventData/plan eq 'pro'. Wrap keys
+     * @param since Timestamp in milliseconds, or a valid Date string. Selects data from (including)
+     *   this date and time. Will be adjusted according to the desired time granularity.
+     * @param until Timestamp in milliseconds, or a valid Date string. Selects data until
+     *   (including) this date. Will be adjusted according to the desired time granularity.
+     * @param filter OData-compliant filter. Encode the value when sending it in a URL. Allows
+     *   filtering on one or multiple dimensions. Supported dimensions: country, deviceType,
+     *   environment, requestPath, referrerHostname, osName, browserName, route, utmSource,
+     *   utmMedium, utmCampaign, utmContent, utmTerm, eventName. JSON dimensions filtered by key:
+     *   flags/<name>, eventData/<property>, for example eventData/plan eq 'pro'. Wrap keys
      *   containing characters other than letters, digits, and underscores…
      * @param teamId The Team identifier to perform the request on behalf of.
      * @param slug The Team slug to perform the request on behalf of.
@@ -393,12 +409,25 @@ object WebAnalytics {
         filter: String? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CountEventsResponse {
-        return countEventsWithRawResponse(clientConfig, projectId, since, until, filter, teamId, slug, options).data
+        return countEventsWithRawResponse(
+                clientConfig,
+                projectId,
+                since,
+                until,
+                filter,
+                teamId,
+                slug,
+                options,
+            )
+            .data
     }
 
-    /** [countEvents], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [countEvents], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun countEventsWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String,
@@ -407,7 +436,7 @@ object WebAnalytics {
         filter: String? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<CountEventsResponse> {
         if (filter != null) {
             Validation.validateLength("filter", filter, Validation.LengthOpts(max = 2048))
@@ -418,18 +447,18 @@ object WebAnalytics {
                 "GET",
                 "/v1/query/web-analytics/events/count",
                 config = clientConfig,
-                query = mapOf(
-                    "projectId" to SdkClient.queryValue(projectId),
-                    "since" to SdkClient.queryValue(since),
-                    "until" to SdkClient.queryValue(until),
-                    "filter" to SdkClient.queryValue(filter),
-                    "teamId" to SdkClient.queryValue(teamId),
-                    "slug" to SdkClient.queryValue(slug)
-                ),
+                query =
+                    mapOf(
+                        "projectId" to SdkClient.queryValue(projectId),
+                        "since" to SdkClient.queryValue(since),
+                        "until" to SdkClient.queryValue(until),
+                        "filter" to SdkClient.queryValue(filter),
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
                 operationId = "countEvents",
-                options = options
+                options = options,
             )
         )
     }
-
 }

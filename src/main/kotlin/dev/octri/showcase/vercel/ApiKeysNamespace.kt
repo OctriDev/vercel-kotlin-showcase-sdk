@@ -5,18 +5,20 @@ package dev.octri.showcase.vercel
 
 class ApiKeysNamespace(private val clientConfig: ClientConfig) {
     /**
-     * Creates an API key with a purpose that restricts how the key can be used. Set `purpose` and optionally scope the
-     * key to a project, assign a name or expiration, or configure AI Gateway quota settings. Save the returned
-     * `apiKeyString` securely because it is provided only in this response and cannot be retrieved again.
+     * Creates an API key with a purpose that restricts how the key can be used. Set `purpose` and
+     * optionally scope the key to a project, assign a name or expiration, or configure AI Gateway
+     * quota settings. Save the returned `apiKeyString` securely because it is provided only in this
+     * response and cannot be retrieved again.
      */
     suspend fun create(
         purpose: String,
         projectId: String? = null,
         name: String? = null,
         expiresAt: Double? = null,
-        aiGatewayQuota: dev.octri.showcase.vercel.methods.ApiKeys.CreateApiKeysAiGatewayQuota? = null,
+        aiGatewayQuota: dev.octri.showcase.vercel.methods.ApiKeys.CreateApiKeysAiGatewayQuota? =
+            null,
         metadata: Map<String, Any>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.vercel.methods.ApiKeys.CreateApiKeysResponse {
         return dev.octri.showcase.vercel.methods.ApiKeys.createApiKeys(
             clientConfig,
@@ -26,28 +28,36 @@ class ApiKeysNamespace(private val clientConfig: ClientConfig) {
             expiresAt,
             aiGatewayQuota,
             metadata,
-            options
+            options,
         )
     }
 
-    /** These operations, each returning its [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * These operations, each returning its [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun withRawResponse(): WithRawResponse = WithRawResponse(clientConfig)
 
-    /** The operations of [ApiKeysNamespace], returning the [SdkResponse] envelope around each result. */
+    /**
+     * The operations of [ApiKeysNamespace], returning the [SdkResponse] envelope around each
+     * result.
+     */
     class WithRawResponse internal constructor(private val clientConfig: ClientConfig) {
         /**
-         * Creates an API key with a purpose that restricts how the key can be used. Set `purpose` and optionally scope
-         * the key to a project, assign a name or expiration, or configure AI Gateway quota settings. Save the returned
-         * `apiKeyString` securely because it is provided only in this response and cannot be retrieved again.
+         * Creates an API key with a purpose that restricts how the key can be used. Set `purpose`
+         * and optionally scope the key to a project, assign a name or expiration, or configure AI
+         * Gateway quota settings. Save the returned `apiKeyString` securely because it is provided
+         * only in this response and cannot be retrieved again.
          */
         suspend fun create(
             purpose: String,
             projectId: String? = null,
             name: String? = null,
             expiresAt: Double? = null,
-            aiGatewayQuota: dev.octri.showcase.vercel.methods.ApiKeys.CreateApiKeysAiGatewayQuota? = null,
+            aiGatewayQuota: dev.octri.showcase.vercel.methods.ApiKeys.CreateApiKeysAiGatewayQuota? =
+                null,
             metadata: Map<String, Any>? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<dev.octri.showcase.vercel.methods.ApiKeys.CreateApiKeysResponse> {
             return dev.octri.showcase.vercel.methods.ApiKeys.createApiKeysWithRawResponse(
                 clientConfig,
@@ -57,9 +67,8 @@ class ApiKeysNamespace(private val clientConfig: ClientConfig) {
                 expiresAt,
                 aiGatewayQuota,
                 metadata,
-                options
+                options,
             )
         }
-
     }
 }

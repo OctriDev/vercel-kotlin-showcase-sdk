@@ -7,878 +7,696 @@ import com.fasterxml.jackson.annotation.JsonProperty
 import dev.octri.showcase.vercel.SdkResource
 
 /**
- * Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a
- * broader, non-authoritative permission summary.
+ * Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions`
+ * responses contain a broader, non-authoritative permission summary.
  *
- * @property accessGroup Requested and authorized operations when
- *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
- *   broader, non-authoritative permission summary.
- * @property agent Requested and authorized operations when `checkPermissions` is
- *   used. Legacy `includePermissions` responses contain a broader,
+ * @property accessGroup Requested and authorized operations when `checkPermissions` is used. Legacy
+ *   `includePermissions` responses contain a broader, non-authoritative permission summary.
+ * @property agent Requested and authorized operations when `checkPermissions` is used. Legacy
+ *   `includePermissions` responses contain a broader, non-authoritative permission summary.
+ * @property aiGatewayApiKey Requested and authorized operations when `checkPermissions` is used.
+ *   Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+ * @property aiGatewayApiKeyBypassAll Requested and authorized operations when `checkPermissions` is
+ *   used. Legacy `includePermissions` responses contain a broader, non-authoritative permission
+ *   summary.
+ * @property aiGatewayApiKeyOwnedBySelf Requested and authorized operations when `checkPermissions`
+ *   is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission
+ *   summary.
+ * @property aiGatewayApiKeySpendAttribution Requested and authorized operations when
+ *   `checkPermissions` is used. Legacy `includePermissions` responses contain a broader,
  *   non-authoritative permission summary.
- * @property aiGatewayApiKey Requested and authorized operations when
- *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
- *   broader, non-authoritative permission summary.
- * @property aiGatewayApiKeyBypassAll Requested and authorized operations when
- *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
- *   broader, non-authoritative permission summary.
- * @property aiGatewayApiKeyOwnedBySelf Requested and authorized operations when
- *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
- *   broader, non-authoritative permission summary.
- * @property aiGatewayApiKeySpendAttribution Requested and authorized operations
- *   when `checkPermissions` is used. Legacy `includePermissions` responses contain
- *   a broader, non-authoritative permission summary.
- * @property aiGatewayApiKeyZdrExemption Requested and authorized operations when
- *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
- *   broader, non-authoritative permission summary.
- * @property aiGatewayBudget Requested and authorized operations when
- *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
- *   broader, non-authoritative permission summary.
- * @property aiGatewayCredits Requested and authorized operations when
- *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
- *   broader, non-authoritative permission summary.
- * @property aiGatewayGuardrails Requested and authorized operations when
- *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
- *   broader, non-authoritative permission summary.
- * @property aiGatewayPrivateModels Requested and authorized operations when
- *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
- *   broader, non-authoritative permission summary.
- * @property aiGatewayRules Requested and authorized operations when
- *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
- *   broader, non-authoritative permission summary.
- * @property aiGatewaySettings Requested and authorized operations when
- *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
- *   broader, non-authoritative permission summary.
- * @property aiGatewayTranscripts Requested and authorized operations when
- *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
- *   broader, non-authoritative permission summary.
- * @property aiGatewayTranscriptsSettings Requested and authorized operations
- *   when `checkPermissions` is used. Legacy `includePermissions` responses contain
- *   a broader, non-authoritative permission summary.
- * @property aiGatewayUsage Requested and authorized operations when
- *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
- *   broader, non-authoritative permission summary.
- * @property aiGatewayVirtualModelConfigs Requested and authorized operations
- *   when `checkPermissions` is used. Legacy `includePermissions` responses contain
- *   a broader, non-authoritative permission summary.
- * @property alertRules Requested and authorized operations when
- *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
- *   broader, non-authoritative permission summary.
- * @property alerts Requested and authorized operations when `checkPermissions`
- *   is used. Legacy `includePermissions` responses contain a broader,
+ * @property aiGatewayApiKeyZdrExemption Requested and authorized operations when `checkPermissions`
+ *   is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission
+ *   summary.
+ * @property aiGatewayBudget Requested and authorized operations when `checkPermissions` is used.
+ *   Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+ * @property aiGatewayCredits Requested and authorized operations when `checkPermissions` is used.
+ *   Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+ * @property aiGatewayGuardrails Requested and authorized operations when `checkPermissions` is
+ *   used. Legacy `includePermissions` responses contain a broader, non-authoritative permission
+ *   summary.
+ * @property aiGatewayPrivateModels Requested and authorized operations when `checkPermissions` is
+ *   used. Legacy `includePermissions` responses contain a broader, non-authoritative permission
+ *   summary.
+ * @property aiGatewayRules Requested and authorized operations when `checkPermissions` is used.
+ *   Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+ * @property aiGatewaySettings Requested and authorized operations when `checkPermissions` is used.
+ *   Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+ * @property aiGatewayTranscripts Requested and authorized operations when `checkPermissions` is
+ *   used. Legacy `includePermissions` responses contain a broader, non-authoritative permission
+ *   summary.
+ * @property aiGatewayTranscriptsSettings Requested and authorized operations when
+ *   `checkPermissions` is used. Legacy `includePermissions` responses contain a broader,
  *   non-authoritative permission summary.
- * @property aliasGlobal Requested and authorized operations when
- *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
- *   broader, non-authoritative permission summary.
- * @property aliasProject Requested and authorized operations when
- *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
- *   broader, non-authoritative permission summary.
- * @property aliasProtectionBypass Requested and authorized operations when
- *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
- *   broader, non-authoritative permission summary.
- * @property analytics Requested and authorized operations when
- *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
- *   broader, non-authoritative permission summary.
- * @property analyticsSampling Requested and authorized operations when
- *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
- *   broader, non-authoritative permission summary.
- * @property analyticsUsage Requested and authorized operations when
- *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
- *   broader, non-authoritative permission summary.
- * @property apiKey Requested and authorized operations when `checkPermissions`
- *   is used. Legacy `includePermissions` responses contain a broader,
+ * @property aiGatewayUsage Requested and authorized operations when `checkPermissions` is used.
+ *   Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+ * @property aiGatewayVirtualModelConfigs Requested and authorized operations when
+ *   `checkPermissions` is used. Legacy `includePermissions` responses contain a broader,
  *   non-authoritative permission summary.
- * @property apiKeyAiGateway Requested and authorized operations when
- *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
- *   broader, non-authoritative permission summary.
- * @property apiKeyOwnedBySelf Requested and authorized operations when
- *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
- *   broader, non-authoritative permission summary.
- * @property auditLog Requested and authorized operations when `checkPermissions`
- *   is used. Legacy `includePermissions` responses contain a broader,
+ * @property alertRules Requested and authorized operations when `checkPermissions` is used. Legacy
+ *   `includePermissions` responses contain a broader, non-authoritative permission summary.
+ * @property alerts Requested and authorized operations when `checkPermissions` is used. Legacy
+ *   `includePermissions` responses contain a broader, non-authoritative permission summary.
+ * @property aliasGlobal Requested and authorized operations when `checkPermissions` is used. Legacy
+ *   `includePermissions` responses contain a broader, non-authoritative permission summary.
+ * @property aliasProject Requested and authorized operations when `checkPermissions` is used.
+ *   Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+ * @property aliasProtectionBypass Requested and authorized operations when `checkPermissions` is
+ *   used. Legacy `includePermissions` responses contain a broader, non-authoritative permission
+ *   summary.
+ * @property analytics Requested and authorized operations when `checkPermissions` is used. Legacy
+ *   `includePermissions` responses contain a broader, non-authoritative permission summary.
+ * @property analyticsSampling Requested and authorized operations when `checkPermissions` is used.
+ *   Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+ * @property analyticsUsage Requested and authorized operations when `checkPermissions` is used.
+ *   Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+ * @property apiKey Requested and authorized operations when `checkPermissions` is used. Legacy
+ *   `includePermissions` responses contain a broader, non-authoritative permission summary.
+ * @property apiKeyAiGateway Requested and authorized operations when `checkPermissions` is used.
+ *   Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+ * @property apiKeyOwnedBySelf Requested and authorized operations when `checkPermissions` is used.
+ *   Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+ * @property auditLog Requested and authorized operations when `checkPermissions` is used. Legacy
+ *   `includePermissions` responses contain a broader, non-authoritative permission summary.
+ * @property automation Requested and authorized operations when `checkPermissions` is used. Legacy
+ *   `includePermissions` responses contain a broader, non-authoritative permission summary.
+ * @property billingAddress Requested and authorized operations when `checkPermissions` is used.
+ *   Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+ * @property billingInformation Requested and authorized operations when `checkPermissions` is used.
+ *   Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+ * @property billingInvoice Requested and authorized operations when `checkPermissions` is used.
+ *   Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+ * @property billingInvoiceEmailRecipient Requested and authorized operations when
+ *   `checkPermissions` is used. Legacy `includePermissions` responses contain a broader,
  *   non-authoritative permission summary.
- * @property automation Requested and authorized operations when
- *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
- *   broader, non-authoritative permission summary.
- * @property billingAddress Requested and authorized operations when
- *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
- *   broader, non-authoritative permission summary.
- * @property billingInformation Requested and authorized operations when
- *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
- *   broader, non-authoritative permission summary.
- * @property billingInvoice Requested and authorized operations when
- *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
- *   broader, non-authoritative permission summary.
- * @property billingInvoiceEmailRecipient Requested and authorized operations
- *   when `checkPermissions` is used. Legacy `includePermissions` responses contain
- *   a broader, non-authoritative permission summary.
- * @property billingInvoiceLanguage Requested and authorized operations when
- *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
- *   broader, non-authoritative permission summary.
- * @property billingPlan Requested and authorized operations when
- *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
- *   broader, non-authoritative permission summary.
- * @property billingPurchaseOrder Requested and authorized operations when
- *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
- *   broader, non-authoritative permission summary.
- * @property billingRefund Requested and authorized operations when
- *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
- *   broader, non-authoritative permission summary.
- * @property billingTaxId Requested and authorized operations when
- *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
- *   broader, non-authoritative permission summary.
- * @property blob Requested and authorized operations when `checkPermissions` is
- *   used. Legacy `includePermissions` responses contain a broader,
+ * @property billingInvoiceLanguage Requested and authorized operations when `checkPermissions` is
+ *   used. Legacy `includePermissions` responses contain a broader, non-authoritative permission
+ *   summary.
+ * @property billingPlan Requested and authorized operations when `checkPermissions` is used. Legacy
+ *   `includePermissions` responses contain a broader, non-authoritative permission summary.
+ * @property billingPurchaseOrder Requested and authorized operations when `checkPermissions` is
+ *   used. Legacy `includePermissions` responses contain a broader, non-authoritative permission
+ *   summary.
+ * @property billingRefund Requested and authorized operations when `checkPermissions` is used.
+ *   Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+ * @property billingTaxId Requested and authorized operations when `checkPermissions` is used.
+ *   Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+ * @property blob Requested and authorized operations when `checkPermissions` is used. Legacy
+ *   `includePermissions` responses contain a broader, non-authoritative permission summary.
+ * @property blobStoreTokenSet Requested and authorized operations when `checkPermissions` is used.
+ *   Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+ * @property budget Requested and authorized operations when `checkPermissions` is used. Legacy
+ *   `includePermissions` responses contain a broader, non-authoritative permission summary.
+ * @property buildMachine Requested and authorized operations when `checkPermissions` is used.
+ *   Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+ * @property buildMachineDefault Requested and authorized operations when `checkPermissions` is
+ *   used. Legacy `includePermissions` responses contain a broader, non-authoritative permission
+ *   summary.
+ * @property bulkRedirects Requested and authorized operations when `checkPermissions` is used.
+ *   Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+ * @property cacheArtifact Requested and authorized operations when `checkPermissions` is used.
+ *   Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+ * @property cacheArtifactUsageEvent Requested and authorized operations when `checkPermissions` is
+ *   used. Legacy `includePermissions` responses contain a broader, non-authoritative permission
+ *   summary.
+ * @property ciInvocations Requested and authorized operations when `checkPermissions` is used.
+ *   Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+ * @property ciLogs Requested and authorized operations when `checkPermissions` is used. Legacy
+ *   `includePermissions` responses contain a broader, non-authoritative permission summary.
+ * @property codeChecks Requested and authorized operations when `checkPermissions` is used. Legacy
+ *   `includePermissions` responses contain a broader, non-authoritative permission summary.
+ * @property codeOwners Requested and authorized operations when `checkPermissions` is used. Legacy
+ *   `includePermissions` responses contain a broader, non-authoritative permission summary.
+ * @property concurrentBuilds Requested and authorized operations when `checkPermissions` is used.
+ *   Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+ * @property connect Requested and authorized operations when `checkPermissions` is used. Legacy
+ *   `includePermissions` responses contain a broader, non-authoritative permission summary.
+ * @property connectConfiguration Requested and authorized operations when `checkPermissions` is
+ *   used. Legacy `includePermissions` responses contain a broader, non-authoritative permission
+ *   summary.
+ * @property connectConfigurationLink Requested and authorized operations when `checkPermissions` is
+ *   used. Legacy `includePermissions` responses contain a broader, non-authoritative permission
+ *   summary.
+ * @property connectLogs Requested and authorized operations when `checkPermissions` is used. Legacy
+ *   `includePermissions` responses contain a broader, non-authoritative permission summary.
+ * @property connexClient Requested and authorized operations when `checkPermissions` is used.
+ *   Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+ * @property connexClientProject Requested and authorized operations when `checkPermissions` is
+ *   used. Legacy `includePermissions` responses contain a broader, non-authoritative permission
+ *   summary.
+ * @property connexContact Requested and authorized operations when `checkPermissions` is used.
+ *   Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+ * @property connexInstallation Requested and authorized operations when `checkPermissions` is used.
+ *   Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+ * @property connexToken Requested and authorized operations when `checkPermissions` is used. Legacy
+ *   `includePermissions` responses contain a broader, non-authoritative permission summary.
+ * @property cursorOriginInstallation Requested and authorized operations when `checkPermissions` is
+ *   used. Legacy `includePermissions` responses contain a broader, non-authoritative permission
+ *   summary.
+ * @property dataCacheBillingSettings Requested and authorized operations when `checkPermissions` is
+ *   used. Legacy `includePermissions` responses contain a broader, non-authoritative permission
+ *   summary.
+ * @property dataCacheNamespace Requested and authorized operations when `checkPermissions` is used.
+ *   Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+ * @property defaultDeploymentProtection Requested and authorized operations when `checkPermissions`
+ *   is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission
+ *   summary.
+ * @property deployment Requested and authorized operations when `checkPermissions` is used. Legacy
+ *   `includePermissions` responses contain a broader, non-authoritative permission summary.
+ * @property deploymentBuildLogs Requested and authorized operations when `checkPermissions` is
+ *   used. Legacy `includePermissions` responses contain a broader, non-authoritative permission
+ *   summary.
+ * @property deploymentCheck Requested and authorized operations when `checkPermissions` is used.
+ *   Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+ * @property deploymentCheckPreview Requested and authorized operations when `checkPermissions` is
+ *   used. Legacy `includePermissions` responses contain a broader, non-authoritative permission
+ *   summary.
+ * @property deploymentCheckReRunFromProductionBranch Requested and authorized operations when
+ *   `checkPermissions` is used. Legacy `includePermissions` responses contain a broader,
  *   non-authoritative permission summary.
- * @property blobStoreTokenSet Requested and authorized operations when
- *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
- *   broader, non-authoritative permission summary.
- * @property budget Requested and authorized operations when `checkPermissions`
- *   is used. Legacy `includePermissions` responses contain a broader,
+ * @property deploymentPolicy Requested and authorized operations when `checkPermissions` is used.
+ *   Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+ * @property deploymentPreview Requested and authorized operations when `checkPermissions` is used.
+ *   Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+ * @property deploymentPrivate Requested and authorized operations when `checkPermissions` is used.
+ *   Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+ * @property deploymentProductionGit Requested and authorized operations when `checkPermissions` is
+ *   used. Legacy `includePermissions` responses contain a broader, non-authoritative permission
+ *   summary.
+ * @property deploymentPromote Requested and authorized operations when `checkPermissions` is used.
+ *   Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+ * @property deploymentProtectionException Requested and authorized operations when
+ *   `checkPermissions` is used. Legacy `includePermissions` responses contain a broader,
  *   non-authoritative permission summary.
- * @property buildMachine Requested and authorized operations when
- *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
- *   broader, non-authoritative permission summary.
- * @property buildMachineDefault Requested and authorized operations when
- *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
- *   broader, non-authoritative permission summary.
- * @property bulkRedirects Requested and authorized operations when
- *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
- *   broader, non-authoritative permission summary.
- * @property cacheArtifact Requested and authorized operations when
- *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
- *   broader, non-authoritative permission summary.
- * @property cacheArtifactUsageEvent Requested and authorized operations when
- *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
- *   broader, non-authoritative permission summary.
- * @property ciInvocations Requested and authorized operations when
- *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
- *   broader, non-authoritative permission summary.
- * @property ciLogs Requested and authorized operations when `checkPermissions`
- *   is used. Legacy `includePermissions` responses contain a broader,
+ * @property deploymentRollback Requested and authorized operations when `checkPermissions` is used.
+ *   Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+ * @property deploymentV0 Requested and authorized operations when `checkPermissions` is used.
+ *   Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+ * @property domain Requested and authorized operations when `checkPermissions` is used. Legacy
+ *   `includePermissions` responses contain a broader, non-authoritative permission summary.
+ * @property domainAcceptDelegation Requested and authorized operations when `checkPermissions` is
+ *   used. Legacy `includePermissions` responses contain a broader, non-authoritative permission
+ *   summary.
+ * @property domainAuthCodes Requested and authorized operations when `checkPermissions` is used.
+ *   Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+ * @property domainCertificate Requested and authorized operations when `checkPermissions` is used.
+ *   Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+ * @property domainCheckConfig Requested and authorized operations when `checkPermissions` is used.
+ *   Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+ * @property domainMove Requested and authorized operations when `checkPermissions` is used. Legacy
+ *   `includePermissions` responses contain a broader, non-authoritative permission summary.
+ * @property domainPurchase Requested and authorized operations when `checkPermissions` is used.
+ *   Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+ * @property domainRecord Requested and authorized operations when `checkPermissions` is used.
+ *   Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+ * @property domainTransferIn Requested and authorized operations when `checkPermissions` is used.
+ *   Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+ * @property drain Requested and authorized operations when `checkPermissions` is used. Legacy
+ *   `includePermissions` responses contain a broader, non-authoritative permission summary.
+ * @property edgeCacheNamespace Requested and authorized operations when `checkPermissions` is used.
+ *   Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+ * @property edgeConfig Requested and authorized operations when `checkPermissions` is used. Legacy
+ *   `includePermissions` responses contain a broader, non-authoritative permission summary.
+ * @property edgeConfigItem Requested and authorized operations when `checkPermissions` is used.
+ *   Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+ * @property edgeConfigSchema Requested and authorized operations when `checkPermissions` is used.
+ *   Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+ * @property edgeConfigToken Requested and authorized operations when `checkPermissions` is used.
+ *   Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+ * @property endpointVerification Requested and authorized operations when `checkPermissions` is
+ *   used. Legacy `includePermissions` responses contain a broader, non-authoritative permission
+ *   summary.
+ * @property environments Requested and authorized operations when `checkPermissions` is used.
+ *   Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+ * @property event Requested and authorized operations when `checkPermissions` is used. Legacy
+ *   `includePermissions` responses contain a broader, non-authoritative permission summary.
+ * @property fileUpload Requested and authorized operations when `checkPermissions` is used. Legacy
+ *   `includePermissions` responses contain a broader, non-authoritative permission summary.
+ * @property flagsExplorerSubscription Requested and authorized operations when `checkPermissions`
+ *   is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission
+ *   summary.
+ * @property gitCredentialGrant Requested and authorized operations when `checkPermissions` is used.
+ *   Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+ * @property gitRepository Requested and authorized operations when `checkPermissions` is used.
+ *   Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+ * @property imageOptimizationNewPrice Requested and authorized operations when `checkPermissions`
+ *   is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission
+ *   summary.
+ * @property integration Requested and authorized operations when `checkPermissions` is used. Legacy
+ *   `includePermissions` responses contain a broader, non-authoritative permission summary.
+ * @property integrationAccount Requested and authorized operations when `checkPermissions` is used.
+ *   Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+ * @property integrationConfiguration Requested and authorized operations when `checkPermissions` is
+ *   used. Legacy `includePermissions` responses contain a broader, non-authoritative permission
+ *   summary.
+ * @property integrationConfigurationProjects Requested and authorized operations when
+ *   `checkPermissions` is used. Legacy `includePermissions` responses contain a broader,
  *   non-authoritative permission summary.
- * @property codeChecks Requested and authorized operations when
- *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
- *   broader, non-authoritative permission summary.
- * @property codeOwners Requested and authorized operations when
- *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
- *   broader, non-authoritative permission summary.
- * @property concurrentBuilds Requested and authorized operations when
- *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
- *   broader, non-authoritative permission summary.
- * @property connect Requested and authorized operations when `checkPermissions`
- *   is used. Legacy `includePermissions` responses contain a broader,
+ * @property integrationConfigurationRole Requested and authorized operations when
+ *   `checkPermissions` is used. Legacy `includePermissions` responses contain a broader,
  *   non-authoritative permission summary.
- * @property connectConfiguration Requested and authorized operations when
- *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
- *   broader, non-authoritative permission summary.
- * @property connectConfigurationLink Requested and authorized operations when
- *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
- *   broader, non-authoritative permission summary.
- * @property connectLogs Requested and authorized operations when
- *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
- *   broader, non-authoritative permission summary.
- * @property connexClient Requested and authorized operations when
- *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
- *   broader, non-authoritative permission summary.
- * @property connexClientProject Requested and authorized operations when
- *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
- *   broader, non-authoritative permission summary.
- * @property connexContact Requested and authorized operations when
- *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
- *   broader, non-authoritative permission summary.
- * @property connexInstallation Requested and authorized operations when
- *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
- *   broader, non-authoritative permission summary.
- * @property connexToken Requested and authorized operations when
- *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
- *   broader, non-authoritative permission summary.
- * @property cursorOriginInstallation Requested and authorized operations when
- *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
- *   broader, non-authoritative permission summary.
- * @property dataCacheBillingSettings Requested and authorized operations when
- *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
- *   broader, non-authoritative permission summary.
- * @property dataCacheNamespace Requested and authorized operations when
- *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
- *   broader, non-authoritative permission summary.
- * @property defaultDeploymentProtection Requested and authorized operations when
- *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
- *   broader, non-authoritative permission summary.
- * @property deployment Requested and authorized operations when
- *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
- *   broader, non-authoritative permission summary.
- * @property deploymentBuildLogs Requested and authorized operations when
- *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
- *   broader, non-authoritative permission summary.
- * @property deploymentCheck Requested and authorized operations when
- *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
- *   broader, non-authoritative permission summary.
- * @property deploymentCheckPreview Requested and authorized operations when
- *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
- *   broader, non-authoritative permission summary.
- * @property deploymentCheckReRunFromProductionBranch Requested and authorized
- *   operations when `checkPermissions` is used. Legacy `includePermissions`
- *   responses contain a broader, non-authoritative permission summary.
- * @property deploymentPolicy Requested and authorized operations when
- *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
- *   broader, non-authoritative permission summary.
- * @property deploymentPreview Requested and authorized operations when
- *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
- *   broader, non-authoritative permission summary.
- * @property deploymentPrivate Requested and authorized operations when
- *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
- *   broader, non-authoritative permission summary.
- * @property deploymentProductionGit Requested and authorized operations when
- *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
- *   broader, non-authoritative permission summary.
- * @property deploymentPromote Requested and authorized operations when
- *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
- *   broader, non-authoritative permission summary.
- * @property deploymentProtectionException Requested and authorized operations
- *   when `checkPermissions` is used. Legacy `includePermissions` responses contain
- *   a broader, non-authoritative permission summary.
- * @property deploymentRollback Requested and authorized operations when
- *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
- *   broader, non-authoritative permission summary.
- * @property deploymentV0 Requested and authorized operations when
- *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
- *   broader, non-authoritative permission summary.
- * @property domain Requested and authorized operations when `checkPermissions`
- *   is used. Legacy `includePermissions` responses contain a broader,
+ * @property integrationConfigurationTransfer Requested and authorized operations when
+ *   `checkPermissions` is used. Legacy `includePermissions` responses contain a broader,
  *   non-authoritative permission summary.
- * @property domainAcceptDelegation Requested and authorized operations when
- *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
- *   broader, non-authoritative permission summary.
- * @property domainAuthCodes Requested and authorized operations when
- *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
- *   broader, non-authoritative permission summary.
- * @property domainCertificate Requested and authorized operations when
- *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
- *   broader, non-authoritative permission summary.
- * @property domainCheckConfig Requested and authorized operations when
- *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
- *   broader, non-authoritative permission summary.
- * @property domainMove Requested and authorized operations when
- *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
- *   broader, non-authoritative permission summary.
- * @property domainPurchase Requested and authorized operations when
- *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
- *   broader, non-authoritative permission summary.
- * @property domainRecord Requested and authorized operations when
- *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
- *   broader, non-authoritative permission summary.
- * @property domainTransferIn Requested and authorized operations when
- *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
- *   broader, non-authoritative permission summary.
- * @property drain Requested and authorized operations when `checkPermissions` is
- *   used. Legacy `includePermissions` responses contain a broader,
+ * @property integrationDeploymentAction Requested and authorized operations when `checkPermissions`
+ *   is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission
+ *   summary.
+ * @property integrationEvent Requested and authorized operations when `checkPermissions` is used.
+ *   Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+ * @property integrationLog Requested and authorized operations when `checkPermissions` is used.
+ *   Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+ * @property integrationPullRequest Requested and authorized operations when `checkPermissions` is
+ *   used. Legacy `includePermissions` responses contain a broader, non-authoritative permission
+ *   summary.
+ * @property integrationResource Requested and authorized operations when `checkPermissions` is
+ *   used. Legacy `includePermissions` responses contain a broader, non-authoritative permission
+ *   summary.
+ * @property integrationResourceData Requested and authorized operations when `checkPermissions` is
+ *   used. Legacy `includePermissions` responses contain a broader, non-authoritative permission
+ *   summary.
+ * @property integrationResourceReplCommand Requested and authorized operations when
+ *   `checkPermissions` is used. Legacy `includePermissions` responses contain a broader,
  *   non-authoritative permission summary.
- * @property edgeCacheNamespace Requested and authorized operations when
- *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
- *   broader, non-authoritative permission summary.
- * @property edgeConfig Requested and authorized operations when
- *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
- *   broader, non-authoritative permission summary.
- * @property edgeConfigItem Requested and authorized operations when
- *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
- *   broader, non-authoritative permission summary.
- * @property edgeConfigSchema Requested and authorized operations when
- *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
- *   broader, non-authoritative permission summary.
- * @property edgeConfigToken Requested and authorized operations when
- *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
- *   broader, non-authoritative permission summary.
- * @property endpointVerification Requested and authorized operations when
- *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
- *   broader, non-authoritative permission summary.
- * @property environments Requested and authorized operations when
- *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
- *   broader, non-authoritative permission summary.
- * @property event Requested and authorized operations when `checkPermissions` is
- *   used. Legacy `includePermissions` responses contain a broader,
+ * @property integrationResourceSecrets Requested and authorized operations when `checkPermissions`
+ *   is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission
+ *   summary.
+ * @property integrationSsoSession Requested and authorized operations when `checkPermissions` is
+ *   used. Legacy `includePermissions` responses contain a broader, non-authoritative permission
+ *   summary.
+ * @property integrationStoreTokenSet Requested and authorized operations when `checkPermissions` is
+ *   used. Legacy `includePermissions` responses contain a broader, non-authoritative permission
+ *   summary.
+ * @property integrationStrict Requested and authorized operations when `checkPermissions` is used.
+ *   Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+ * @property integrationVercelConfigurationOverride Requested and authorized operations when
+ *   `checkPermissions` is used. Legacy `includePermissions` responses contain a broader,
  *   non-authoritative permission summary.
- * @property fileUpload Requested and authorized operations when
- *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
- *   broader, non-authoritative permission summary.
- * @property flagsExplorerSubscription Requested and authorized operations when
- *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
- *   broader, non-authoritative permission summary.
- * @property gitCredentialGrant Requested and authorized operations when
- *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
- *   broader, non-authoritative permission summary.
- * @property gitRepository Requested and authorized operations when
- *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
- *   broader, non-authoritative permission summary.
- * @property imageOptimizationNewPrice Requested and authorized operations when
- *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
- *   broader, non-authoritative permission summary.
- * @property integration Requested and authorized operations when
- *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
- *   broader, non-authoritative permission summary.
- * @property integrationAccount Requested and authorized operations when
- *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
- *   broader, non-authoritative permission summary.
- * @property integrationConfiguration Requested and authorized operations when
- *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
- *   broader, non-authoritative permission summary.
- * @property integrationConfigurationProjects Requested and authorized operations
- *   when `checkPermissions` is used. Legacy `includePermissions` responses contain
- *   a broader, non-authoritative permission summary.
- * @property integrationConfigurationRole Requested and authorized operations
- *   when `checkPermissions` is used. Legacy `includePermissions` responses contain
- *   a broader, non-authoritative permission summary.
- * @property integrationConfigurationTransfer Requested and authorized operations
- *   when `checkPermissions` is used. Legacy `includePermissions` responses contain
- *   a broader, non-authoritative permission summary.
- * @property integrationDeploymentAction Requested and authorized operations when
- *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
- *   broader, non-authoritative permission summary.
- * @property integrationEvent Requested and authorized operations when
- *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
- *   broader, non-authoritative permission summary.
- * @property integrationLog Requested and authorized operations when
- *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
- *   broader, non-authoritative permission summary.
- * @property integrationPullRequest Requested and authorized operations when
- *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
- *   broader, non-authoritative permission summary.
- * @property integrationResource Requested and authorized operations when
- *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
- *   broader, non-authoritative permission summary.
- * @property integrationResourceData Requested and authorized operations when
- *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
- *   broader, non-authoritative permission summary.
- * @property integrationResourceReplCommand Requested and authorized operations
- *   when `checkPermissions` is used. Legacy `includePermissions` responses contain
- *   a broader, non-authoritative permission summary.
- * @property integrationResourceSecrets Requested and authorized operations when
- *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
- *   broader, non-authoritative permission summary.
- * @property integrationSsoSession Requested and authorized operations when
- *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
- *   broader, non-authoritative permission summary.
- * @property integrationStoreTokenSet Requested and authorized operations when
- *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
- *   broader, non-authoritative permission summary.
- * @property integrationStrict Requested and authorized operations when
- *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
- *   broader, non-authoritative permission summary.
- * @property integrationVercelConfigurationOverride Requested and authorized
- *   operations when `checkPermissions` is used. Legacy `includePermissions`
- *   responses contain a broader, non-authoritative permission summary.
- * @property ipBlocking Requested and authorized operations when
- *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
- *   broader, non-authoritative permission summary.
- * @property job Requested and authorized operations when `checkPermissions` is
- *   used. Legacy `includePermissions` responses contain a broader,
+ * @property ipBlocking Requested and authorized operations when `checkPermissions` is used. Legacy
+ *   `includePermissions` responses contain a broader, non-authoritative permission summary.
+ * @property job Requested and authorized operations when `checkPermissions` is used. Legacy
+ *   `includePermissions` responses contain a broader, non-authoritative permission summary.
+ * @property jobGlobal Requested and authorized operations when `checkPermissions` is used. Legacy
+ *   `includePermissions` responses contain a broader, non-authoritative permission summary.
+ * @property kmsIssuer Requested and authorized operations when `checkPermissions` is used. Legacy
+ *   `includePermissions` responses contain a broader, non-authoritative permission summary.
+ * @property kmsProjectGrant Requested and authorized operations when `checkPermissions` is used.
+ *   Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+ * @property logDrain Requested and authorized operations when `checkPermissions` is used. Legacy
+ *   `includePermissions` responses contain a broader, non-authoritative permission summary.
+ * @property logs Requested and authorized operations when `checkPermissions` is used. Legacy
+ *   `includePermissions` responses contain a broader, non-authoritative permission summary.
+ * @property logsPreset Requested and authorized operations when `checkPermissions` is used. Legacy
+ *   `includePermissions` responses contain a broader, non-authoritative permission summary.
+ * @property marketplaceBillingData Requested and authorized operations when `checkPermissions` is
+ *   used. Legacy `includePermissions` responses contain a broader, non-authoritative permission
+ *   summary.
+ * @property marketplaceExperimentationEdgeConfigData Requested and authorized operations when
+ *   `checkPermissions` is used. Legacy `includePermissions` responses contain a broader,
  *   non-authoritative permission summary.
- * @property jobGlobal Requested and authorized operations when
- *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
- *   broader, non-authoritative permission summary.
- * @property kmsIssuer Requested and authorized operations when
- *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
- *   broader, non-authoritative permission summary.
- * @property kmsProjectGrant Requested and authorized operations when
- *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
- *   broader, non-authoritative permission summary.
- * @property logDrain Requested and authorized operations when `checkPermissions`
- *   is used. Legacy `includePermissions` responses contain a broader,
+ * @property marketplaceExperimentationItem Requested and authorized operations when
+ *   `checkPermissions` is used. Legacy `includePermissions` responses contain a broader,
  *   non-authoritative permission summary.
- * @property logs Requested and authorized operations when `checkPermissions` is
- *   used. Legacy `includePermissions` responses contain a broader,
+ * @property marketplaceFlexCommit Requested and authorized operations when `checkPermissions` is
+ *   used. Legacy `includePermissions` responses contain a broader, non-authoritative permission
+ *   summary.
+ * @property marketplaceInstallationMember Requested and authorized operations when
+ *   `checkPermissions` is used. Legacy `includePermissions` responses contain a broader,
  *   non-authoritative permission summary.
- * @property logsPreset Requested and authorized operations when
- *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
- *   broader, non-authoritative permission summary.
- * @property marketplaceBillingData Requested and authorized operations when
- *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
- *   broader, non-authoritative permission summary.
- * @property marketplaceExperimentationEdgeConfigData Requested and authorized
- *   operations when `checkPermissions` is used. Legacy `includePermissions`
- *   responses contain a broader, non-authoritative permission summary.
- * @property marketplaceExperimentationItem Requested and authorized operations
- *   when `checkPermissions` is used. Legacy `includePermissions` responses contain
- *   a broader, non-authoritative permission summary.
- * @property marketplaceFlexCommit Requested and authorized operations when
- *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
- *   broader, non-authoritative permission summary.
- * @property marketplaceInstallationMember Requested and authorized operations
- *   when `checkPermissions` is used. Legacy `includePermissions` responses contain
- *   a broader, non-authoritative permission summary.
- * @property marketplaceInvoice Requested and authorized operations when
- *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
- *   broader, non-authoritative permission summary.
- * @property marketplaceSettings Requested and authorized operations when
- *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
- *   broader, non-authoritative permission summary.
- * @property messageboard Requested and authorized operations when
- *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
- *   broader, non-authoritative permission summary.
- * @property messageboardSpace Requested and authorized operations when
- *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
- *   broader, non-authoritative permission summary.
- * @property messageboardTask Requested and authorized operations when
- *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
- *   broader, non-authoritative permission summary.
- * @property monitoring Requested and authorized operations when
- *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
- *   broader, non-authoritative permission summary.
- * @property monitoringAlert Requested and authorized operations when
- *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
- *   broader, non-authoritative permission summary.
- * @property monitoringChart Requested and authorized operations when
- *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
- *   broader, non-authoritative permission summary.
- * @property monitoringQuery Requested and authorized operations when
- *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
- *   broader, non-authoritative permission summary.
- * @property monitoringSettings Requested and authorized operations when
- *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
- *   broader, non-authoritative permission summary.
- * @property notificationCustomerBudget Requested and authorized operations when
- *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
- *   broader, non-authoritative permission summary.
- * @property notificationDeploymentFailed Requested and authorized operations
- *   when `checkPermissions` is used. Legacy `includePermissions` responses contain
- *   a broader, non-authoritative permission summary.
- * @property notificationDomainConfiguration Requested and authorized operations
- *   when `checkPermissions` is used. Legacy `includePermissions` responses contain
- *   a broader, non-authoritative permission summary.
- * @property notificationDomainExpire Requested and authorized operations when
- *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
- *   broader, non-authoritative permission summary.
- * @property notificationDomainMoved Requested and authorized operations when
- *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
- *   broader, non-authoritative permission summary.
- * @property notificationDomainPurchase Requested and authorized operations when
- *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
- *   broader, non-authoritative permission summary.
- * @property notificationDomainRenewal Requested and authorized operations when
- *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
- *   broader, non-authoritative permission summary.
- * @property notificationDomainTransfer Requested and authorized operations when
- *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
- *   broader, non-authoritative permission summary.
- * @property notificationDomainUnverified Requested and authorized operations
- *   when `checkPermissions` is used. Legacy `includePermissions` responses contain
- *   a broader, non-authoritative permission summary.
- * @property notificationMonitoringAlert Requested and authorized operations when
- *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
- *   broader, non-authoritative permission summary.
- * @property notificationPaymentFailed Requested and authorized operations when
- *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
- *   broader, non-authoritative permission summary.
- * @property notificationPreferences Requested and authorized operations when
- *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
- *   broader, non-authoritative permission summary.
- * @property notificationStatementOfReasons Requested and authorized operations
- *   when `checkPermissions` is used. Legacy `includePermissions` responses contain
- *   a broader, non-authoritative permission summary.
- * @property notificationUsageAlert Requested and authorized operations when
- *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
- *   broader, non-authoritative permission summary.
- * @property oauth2Application Requested and authorized operations when
- *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
- *   broader, non-authoritative permission summary.
- * @property oauth2Connection Requested and authorized operations when
- *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
- *   broader, non-authoritative permission summary.
- * @property observabilityConfiguration Requested and authorized operations when
- *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
- *   broader, non-authoritative permission summary.
- * @property observabilityData Requested and authorized operations when
- *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
- *   broader, non-authoritative permission summary.
- * @property observabilityFunnel Requested and authorized operations when
- *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
- *   broader, non-authoritative permission summary.
- * @property observabilityNotebook Requested and authorized operations when
- *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
- *   broader, non-authoritative permission summary.
- * @property oidcFederationPolicy Requested and authorized operations when
- *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
- *   broader, non-authoritative permission summary.
- * @property onDemandBuild Requested and authorized operations when
- *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
- *   broader, non-authoritative permission summary.
- * @property onDemandConcurrency Requested and authorized operations when
- *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
- *   broader, non-authoritative permission summary.
- * @property openTelemetryEndpoint Requested and authorized operations when
- *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
- *   broader, non-authoritative permission summary.
- * @property optionsAllowlist Requested and authorized operations when
- *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
- *   broader, non-authoritative permission summary.
- * @property organization Requested and authorized operations when
- *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
- *   broader, non-authoritative permission summary.
- * @property organizationDomain Requested and authorized operations when
- *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
- *   broader, non-authoritative permission summary.
- * @property organizationTeam Requested and authorized operations when
- *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
- *   broader, non-authoritative permission summary.
- * @property ownEvent Requested and authorized operations when `checkPermissions`
- *   is used. Legacy `includePermissions` responses contain a broader,
+ * @property marketplaceInvoice Requested and authorized operations when `checkPermissions` is used.
+ *   Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+ * @property marketplaceSettings Requested and authorized operations when `checkPermissions` is
+ *   used. Legacy `includePermissions` responses contain a broader, non-authoritative permission
+ *   summary.
+ * @property messageboard Requested and authorized operations when `checkPermissions` is used.
+ *   Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+ * @property messageboardSpace Requested and authorized operations when `checkPermissions` is used.
+ *   Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+ * @property messageboardTask Requested and authorized operations when `checkPermissions` is used.
+ *   Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+ * @property monitoring Requested and authorized operations when `checkPermissions` is used. Legacy
+ *   `includePermissions` responses contain a broader, non-authoritative permission summary.
+ * @property monitoringAlert Requested and authorized operations when `checkPermissions` is used.
+ *   Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+ * @property monitoringChart Requested and authorized operations when `checkPermissions` is used.
+ *   Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+ * @property monitoringQuery Requested and authorized operations when `checkPermissions` is used.
+ *   Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+ * @property monitoringSettings Requested and authorized operations when `checkPermissions` is used.
+ *   Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+ * @property notificationCustomerBudget Requested and authorized operations when `checkPermissions`
+ *   is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission
+ *   summary.
+ * @property notificationDeploymentFailed Requested and authorized operations when
+ *   `checkPermissions` is used. Legacy `includePermissions` responses contain a broader,
  *   non-authoritative permission summary.
- * @property pageIntegrity Requested and authorized operations when
- *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
- *   broader, non-authoritative permission summary.
- * @property passwordProtection Requested and authorized operations when
- *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
- *   broader, non-authoritative permission summary.
- * @property passwordProtectionInvoiceItem Requested and authorized operations
- *   when `checkPermissions` is used. Legacy `includePermissions` responses contain
- *   a broader, non-authoritative permission summary.
- * @property paymentMethod Requested and authorized operations when
- *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
- *   broader, non-authoritative permission summary.
- * @property permissions Requested and authorized operations when
- *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
- *   broader, non-authoritative permission summary.
- * @property postgres Requested and authorized operations when `checkPermissions`
- *   is used. Legacy `includePermissions` responses contain a broader,
+ * @property notificationDomainConfiguration Requested and authorized operations when
+ *   `checkPermissions` is used. Legacy `includePermissions` responses contain a broader,
  *   non-authoritative permission summary.
- * @property postgresStoreTokenSet Requested and authorized operations when
- *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
- *   broader, non-authoritative permission summary.
- * @property previewDeploymentSuffix Requested and authorized operations when
- *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
- *   broader, non-authoritative permission summary.
- * @property privateCloudAccount Requested and authorized operations when
- *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
- *   broader, non-authoritative permission summary.
- * @property privateLinkEndpoint Requested and authorized operations when
- *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
- *   broader, non-authoritative permission summary.
- * @property productionAliasProtectionBypass Requested and authorized operations
- *   when `checkPermissions` is used. Legacy `includePermissions` responses contain
- *   a broader, non-authoritative permission summary.
- * @property productionShareableLink Requested and authorized operations when
- *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
- *   broader, non-authoritative permission summary.
- * @property project Requested and authorized operations when `checkPermissions`
- *   is used. Legacy `includePermissions` responses contain a broader,
+ * @property notificationDomainExpire Requested and authorized operations when `checkPermissions` is
+ *   used. Legacy `includePermissions` responses contain a broader, non-authoritative permission
+ *   summary.
+ * @property notificationDomainMoved Requested and authorized operations when `checkPermissions` is
+ *   used. Legacy `includePermissions` responses contain a broader, non-authoritative permission
+ *   summary.
+ * @property notificationDomainPurchase Requested and authorized operations when `checkPermissions`
+ *   is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission
+ *   summary.
+ * @property notificationDomainRenewal Requested and authorized operations when `checkPermissions`
+ *   is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission
+ *   summary.
+ * @property notificationDomainTransfer Requested and authorized operations when `checkPermissions`
+ *   is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission
+ *   summary.
+ * @property notificationDomainUnverified Requested and authorized operations when
+ *   `checkPermissions` is used. Legacy `includePermissions` responses contain a broader,
  *   non-authoritative permission summary.
- * @property projectAccessGroup Requested and authorized operations when
- *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
- *   broader, non-authoritative permission summary.
- * @property projectAnalyticsSampling Requested and authorized operations when
- *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
- *   broader, non-authoritative permission summary.
- * @property projectAnalyticsUsage Requested and authorized operations when
- *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
- *   broader, non-authoritative permission summary.
- * @property projectCheck Requested and authorized operations when
- *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
- *   broader, non-authoritative permission summary.
- * @property projectCheckRun Requested and authorized operations when
- *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
- *   broader, non-authoritative permission summary.
- * @property projectDeploymentExpiration Requested and authorized operations when
- *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
- *   broader, non-authoritative permission summary.
- * @property projectDeploymentHook Requested and authorized operations when
- *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
- *   broader, non-authoritative permission summary.
- * @property projectDeploymentProtectionStrict Requested and authorized
- *   operations when `checkPermissions` is used. Legacy `includePermissions`
- *   responses contain a broader, non-authoritative permission summary.
- * @property projectDomain Requested and authorized operations when
- *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
- *   broader, non-authoritative permission summary.
- * @property projectDomainCheckConfig Requested and authorized operations when
- *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
- *   broader, non-authoritative permission summary.
- * @property projectDomainMove Requested and authorized operations when
- *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
- *   broader, non-authoritative permission summary.
- * @property projectDomainVerify Requested and authorized operations when
- *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
- *   broader, non-authoritative permission summary.
- * @property projectEnvVars Requested and authorized operations when
- *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
- *   broader, non-authoritative permission summary.
- * @property projectEnvVarsProduction Requested and authorized operations when
- *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
- *   broader, non-authoritative permission summary.
- * @property projectEnvVarsUnownedByIntegration Requested and authorized
- *   operations when `checkPermissions` is used. Legacy `includePermissions`
- *   responses contain a broader, non-authoritative permission summary.
- * @property projectEvent Requested and authorized operations when
- *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
- *   broader, non-authoritative permission summary.
- * @property projectFlags Requested and authorized operations when
- *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
- *   broader, non-authoritative permission summary.
- * @property projectFlagsProduction Requested and authorized operations when
- *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
- *   broader, non-authoritative permission summary.
- * @property projectFlagsSdkKey Requested and authorized operations when
- *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
- *   broader, non-authoritative permission summary.
- * @property projectFromV0 Requested and authorized operations when
- *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
- *   broader, non-authoritative permission summary.
- * @property projectId Requested and authorized operations when
- *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
- *   broader, non-authoritative permission summary.
- * @property projectIntegrationConfiguration Requested and authorized operations
- *   when `checkPermissions` is used. Legacy `includePermissions` responses contain
- *   a broader, non-authoritative permission summary.
- * @property projectLink Requested and authorized operations when
- *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
- *   broader, non-authoritative permission summary.
- * @property projectMember Requested and authorized operations when
- *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
- *   broader, non-authoritative permission summary.
- * @property projectMonitoring Requested and authorized operations when
- *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
- *   broader, non-authoritative permission summary.
- * @property projectOidcToken Requested and authorized operations when
- *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
- *   broader, non-authoritative permission summary.
- * @property projectPermissions Requested and authorized operations when
- *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
- *   broader, non-authoritative permission summary.
- * @property projectProductionBranch Requested and authorized operations when
- *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
- *   broader, non-authoritative permission summary.
- * @property projectProtectionBypass Requested and authorized operations when
- *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
- *   broader, non-authoritative permission summary.
- * @property projectRollingRelease Requested and authorized operations when
- *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
- *   broader, non-authoritative permission summary.
- * @property projectRoutes Requested and authorized operations when
- *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
- *   broader, non-authoritative permission summary.
- * @property projectSetting Requested and authorized operations when
- *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
- *   broader, non-authoritative permission summary.
- * @property projectSupportCase Requested and authorized operations when
- *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
- *   broader, non-authoritative permission summary.
- * @property projectSupportCaseComment Requested and authorized operations when
- *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
- *   broader, non-authoritative permission summary.
- * @property projectTier Requested and authorized operations when
- *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
- *   broader, non-authoritative permission summary.
- * @property projectTransfer Requested and authorized operations when
- *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
- *   broader, non-authoritative permission summary.
- * @property projectTransferIn Requested and authorized operations when
- *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
- *   broader, non-authoritative permission summary.
- * @property projectTransferOut Requested and authorized operations when
- *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
- *   broader, non-authoritative permission summary.
- * @property projectTransferRequest Requested and authorized operations when
- *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
- *   broader, non-authoritative permission summary.
- * @property projectUsage Requested and authorized operations when
- *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
- *   broader, non-authoritative permission summary.
- * @property proTrialOnboarding Requested and authorized operations when
- *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
- *   broader, non-authoritative permission summary.
- * @property rateLimit Requested and authorized operations when
- *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
- *   broader, non-authoritative permission summary.
- * @property redis Requested and authorized operations when `checkPermissions` is
- *   used. Legacy `includePermissions` responses contain a broader,
+ * @property notificationMonitoringAlert Requested and authorized operations when `checkPermissions`
+ *   is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission
+ *   summary.
+ * @property notificationPaymentFailed Requested and authorized operations when `checkPermissions`
+ *   is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission
+ *   summary.
+ * @property notificationPreferences Requested and authorized operations when `checkPermissions` is
+ *   used. Legacy `includePermissions` responses contain a broader, non-authoritative permission
+ *   summary.
+ * @property notificationStatementOfReasons Requested and authorized operations when
+ *   `checkPermissions` is used. Legacy `includePermissions` responses contain a broader,
  *   non-authoritative permission summary.
- * @property redisStoreTokenSet Requested and authorized operations when
- *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
- *   broader, non-authoritative permission summary.
- * @property remoteCaching Requested and authorized operations when
- *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
- *   broader, non-authoritative permission summary.
- * @property repository Requested and authorized operations when
- *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
- *   broader, non-authoritative permission summary.
- * @property samlConfig Requested and authorized operations when
- *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
- *   broader, non-authoritative permission summary.
- * @property schedule Requested and authorized operations when `checkPermissions`
- *   is used. Legacy `includePermissions` responses contain a broader,
+ * @property notificationUsageAlert Requested and authorized operations when `checkPermissions` is
+ *   used. Legacy `includePermissions` responses contain a broader, non-authoritative permission
+ *   summary.
+ * @property oauth2Application Requested and authorized operations when `checkPermissions` is used.
+ *   Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+ * @property oauth2Connection Requested and authorized operations when `checkPermissions` is used.
+ *   Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+ * @property observabilityConfiguration Requested and authorized operations when `checkPermissions`
+ *   is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission
+ *   summary.
+ * @property observabilityData Requested and authorized operations when `checkPermissions` is used.
+ *   Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+ * @property observabilityFunnel Requested and authorized operations when `checkPermissions` is
+ *   used. Legacy `includePermissions` responses contain a broader, non-authoritative permission
+ *   summary.
+ * @property observabilityNotebook Requested and authorized operations when `checkPermissions` is
+ *   used. Legacy `includePermissions` responses contain a broader, non-authoritative permission
+ *   summary.
+ * @property oidcFederationPolicy Requested and authorized operations when `checkPermissions` is
+ *   used. Legacy `includePermissions` responses contain a broader, non-authoritative permission
+ *   summary.
+ * @property onDemandBuild Requested and authorized operations when `checkPermissions` is used.
+ *   Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+ * @property onDemandConcurrency Requested and authorized operations when `checkPermissions` is
+ *   used. Legacy `includePermissions` responses contain a broader, non-authoritative permission
+ *   summary.
+ * @property openTelemetryEndpoint Requested and authorized operations when `checkPermissions` is
+ *   used. Legacy `includePermissions` responses contain a broader, non-authoritative permission
+ *   summary.
+ * @property optionsAllowlist Requested and authorized operations when `checkPermissions` is used.
+ *   Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+ * @property organization Requested and authorized operations when `checkPermissions` is used.
+ *   Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+ * @property organizationDomain Requested and authorized operations when `checkPermissions` is used.
+ *   Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+ * @property organizationTeam Requested and authorized operations when `checkPermissions` is used.
+ *   Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+ * @property ownEvent Requested and authorized operations when `checkPermissions` is used. Legacy
+ *   `includePermissions` responses contain a broader, non-authoritative permission summary.
+ * @property pageIntegrity Requested and authorized operations when `checkPermissions` is used.
+ *   Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+ * @property passwordProtection Requested and authorized operations when `checkPermissions` is used.
+ *   Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+ * @property passwordProtectionInvoiceItem Requested and authorized operations when
+ *   `checkPermissions` is used. Legacy `includePermissions` responses contain a broader,
  *   non-authoritative permission summary.
- * @property seawallConfig Requested and authorized operations when
- *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
- *   broader, non-authoritative permission summary.
- * @property secret Requested and authorized operations when `checkPermissions`
- *   is used. Legacy `includePermissions` responses contain a broader,
+ * @property paymentMethod Requested and authorized operations when `checkPermissions` is used.
+ *   Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+ * @property permissions Requested and authorized operations when `checkPermissions` is used. Legacy
+ *   `includePermissions` responses contain a broader, non-authoritative permission summary.
+ * @property postgres Requested and authorized operations when `checkPermissions` is used. Legacy
+ *   `includePermissions` responses contain a broader, non-authoritative permission summary.
+ * @property postgresStoreTokenSet Requested and authorized operations when `checkPermissions` is
+ *   used. Legacy `includePermissions` responses contain a broader, non-authoritative permission
+ *   summary.
+ * @property previewDeploymentSuffix Requested and authorized operations when `checkPermissions` is
+ *   used. Legacy `includePermissions` responses contain a broader, non-authoritative permission
+ *   summary.
+ * @property privateCloudAccount Requested and authorized operations when `checkPermissions` is
+ *   used. Legacy `includePermissions` responses contain a broader, non-authoritative permission
+ *   summary.
+ * @property privateLinkEndpoint Requested and authorized operations when `checkPermissions` is
+ *   used. Legacy `includePermissions` responses contain a broader, non-authoritative permission
+ *   summary.
+ * @property productionAliasProtectionBypass Requested and authorized operations when
+ *   `checkPermissions` is used. Legacy `includePermissions` responses contain a broader,
  *   non-authoritative permission summary.
- * @property securityConfig Requested and authorized operations when
- *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
- *   broader, non-authoritative permission summary.
- * @property securityPlusConfiguration Requested and authorized operations when
- *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
- *   broader, non-authoritative permission summary.
- * @property sensitiveEnvironmentVariablePolicy Requested and authorized
- *   operations when `checkPermissions` is used. Legacy `includePermissions`
- *   responses contain a broader, non-authoritative permission summary.
- * @property setting Requested and authorized operations when `checkPermissions`
- *   is used. Legacy `includePermissions` responses contain a broader,
+ * @property productionShareableLink Requested and authorized operations when `checkPermissions` is
+ *   used. Legacy `includePermissions` responses contain a broader, non-authoritative permission
+ *   summary.
+ * @property project Requested and authorized operations when `checkPermissions` is used. Legacy
+ *   `includePermissions` responses contain a broader, non-authoritative permission summary.
+ * @property projectAccessGroup Requested and authorized operations when `checkPermissions` is used.
+ *   Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+ * @property projectAnalyticsSampling Requested and authorized operations when `checkPermissions` is
+ *   used. Legacy `includePermissions` responses contain a broader, non-authoritative permission
+ *   summary.
+ * @property projectAnalyticsUsage Requested and authorized operations when `checkPermissions` is
+ *   used. Legacy `includePermissions` responses contain a broader, non-authoritative permission
+ *   summary.
+ * @property projectCheck Requested and authorized operations when `checkPermissions` is used.
+ *   Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+ * @property projectCheckRun Requested and authorized operations when `checkPermissions` is used.
+ *   Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+ * @property projectDeploymentExpiration Requested and authorized operations when `checkPermissions`
+ *   is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission
+ *   summary.
+ * @property projectDeploymentHook Requested and authorized operations when `checkPermissions` is
+ *   used. Legacy `includePermissions` responses contain a broader, non-authoritative permission
+ *   summary.
+ * @property projectDeploymentProtectionStrict Requested and authorized operations when
+ *   `checkPermissions` is used. Legacy `includePermissions` responses contain a broader,
  *   non-authoritative permission summary.
- * @property shareableLink Requested and authorized operations when
- *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
- *   broader, non-authoritative permission summary.
- * @property shareableLinkStrict Requested and authorized operations when
- *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
- *   broader, non-authoritative permission summary.
- * @property sharedEnvVarConnection Requested and authorized operations when
- *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
- *   broader, non-authoritative permission summary.
- * @property sharedEnvVars Requested and authorized operations when
- *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
- *   broader, non-authoritative permission summary.
- * @property sharedEnvVarsProduction Requested and authorized operations when
- *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
- *   broader, non-authoritative permission summary.
- * @property skewProtection Requested and authorized operations when
- *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
- *   broader, non-authoritative permission summary.
- * @property space Requested and authorized operations when `checkPermissions` is
- *   used. Legacy `includePermissions` responses contain a broader,
+ * @property projectDomain Requested and authorized operations when `checkPermissions` is used.
+ *   Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+ * @property projectDomainCheckConfig Requested and authorized operations when `checkPermissions` is
+ *   used. Legacy `includePermissions` responses contain a broader, non-authoritative permission
+ *   summary.
+ * @property projectDomainMove Requested and authorized operations when `checkPermissions` is used.
+ *   Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+ * @property projectDomainVerify Requested and authorized operations when `checkPermissions` is
+ *   used. Legacy `includePermissions` responses contain a broader, non-authoritative permission
+ *   summary.
+ * @property projectEnvVars Requested and authorized operations when `checkPermissions` is used.
+ *   Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+ * @property projectEnvVarsProduction Requested and authorized operations when `checkPermissions` is
+ *   used. Legacy `includePermissions` responses contain a broader, non-authoritative permission
+ *   summary.
+ * @property projectEnvVarsUnownedByIntegration Requested and authorized operations when
+ *   `checkPermissions` is used. Legacy `includePermissions` responses contain a broader,
  *   non-authoritative permission summary.
- * @property spaceRun Requested and authorized operations when `checkPermissions`
- *   is used. Legacy `includePermissions` responses contain a broader,
+ * @property projectEvent Requested and authorized operations when `checkPermissions` is used.
+ *   Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+ * @property projectFlags Requested and authorized operations when `checkPermissions` is used.
+ *   Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+ * @property projectFlagsProduction Requested and authorized operations when `checkPermissions` is
+ *   used. Legacy `includePermissions` responses contain a broader, non-authoritative permission
+ *   summary.
+ * @property projectFlagsSdkKey Requested and authorized operations when `checkPermissions` is used.
+ *   Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+ * @property projectFromV0 Requested and authorized operations when `checkPermissions` is used.
+ *   Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+ * @property projectId Requested and authorized operations when `checkPermissions` is used. Legacy
+ *   `includePermissions` responses contain a broader, non-authoritative permission summary.
+ * @property projectIntegrationConfiguration Requested and authorized operations when
+ *   `checkPermissions` is used. Legacy `includePermissions` responses contain a broader,
  *   non-authoritative permission summary.
- * @property storeIsLocked Requested and authorized operations when
- *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
- *   broader, non-authoritative permission summary.
- * @property storeTokenSetSensitive Requested and authorized operations when
- *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
- *   broader, non-authoritative permission summary.
- * @property storeTransfer Requested and authorized operations when
- *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
- *   broader, non-authoritative permission summary.
- * @property supportCase Requested and authorized operations when
- *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
- *   broader, non-authoritative permission summary.
- * @property supportCaseComment Requested and authorized operations when
- *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
- *   broader, non-authoritative permission summary.
- * @property team Requested and authorized operations when `checkPermissions` is
- *   used. Legacy `includePermissions` responses contain a broader,
+ * @property projectLink Requested and authorized operations when `checkPermissions` is used. Legacy
+ *   `includePermissions` responses contain a broader, non-authoritative permission summary.
+ * @property projectMember Requested and authorized operations when `checkPermissions` is used.
+ *   Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+ * @property projectMonitoring Requested and authorized operations when `checkPermissions` is used.
+ *   Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+ * @property projectOidcToken Requested and authorized operations when `checkPermissions` is used.
+ *   Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+ * @property projectPermissions Requested and authorized operations when `checkPermissions` is used.
+ *   Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+ * @property projectProductionBranch Requested and authorized operations when `checkPermissions` is
+ *   used. Legacy `includePermissions` responses contain a broader, non-authoritative permission
+ *   summary.
+ * @property projectProtectionBypass Requested and authorized operations when `checkPermissions` is
+ *   used. Legacy `includePermissions` responses contain a broader, non-authoritative permission
+ *   summary.
+ * @property projectRollingRelease Requested and authorized operations when `checkPermissions` is
+ *   used. Legacy `includePermissions` responses contain a broader, non-authoritative permission
+ *   summary.
+ * @property projectRoutes Requested and authorized operations when `checkPermissions` is used.
+ *   Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+ * @property projectSetting Requested and authorized operations when `checkPermissions` is used.
+ *   Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+ * @property projectSupportCase Requested and authorized operations when `checkPermissions` is used.
+ *   Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+ * @property projectSupportCaseComment Requested and authorized operations when `checkPermissions`
+ *   is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission
+ *   summary.
+ * @property projectTier Requested and authorized operations when `checkPermissions` is used. Legacy
+ *   `includePermissions` responses contain a broader, non-authoritative permission summary.
+ * @property projectTransfer Requested and authorized operations when `checkPermissions` is used.
+ *   Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+ * @property projectTransferIn Requested and authorized operations when `checkPermissions` is used.
+ *   Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+ * @property projectTransferOut Requested and authorized operations when `checkPermissions` is used.
+ *   Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+ * @property projectTransferRequest Requested and authorized operations when `checkPermissions` is
+ *   used. Legacy `includePermissions` responses contain a broader, non-authoritative permission
+ *   summary.
+ * @property projectUsage Requested and authorized operations when `checkPermissions` is used.
+ *   Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+ * @property proTrialOnboarding Requested and authorized operations when `checkPermissions` is used.
+ *   Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+ * @property rateLimit Requested and authorized operations when `checkPermissions` is used. Legacy
+ *   `includePermissions` responses contain a broader, non-authoritative permission summary.
+ * @property redis Requested and authorized operations when `checkPermissions` is used. Legacy
+ *   `includePermissions` responses contain a broader, non-authoritative permission summary.
+ * @property redisStoreTokenSet Requested and authorized operations when `checkPermissions` is used.
+ *   Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+ * @property remoteCaching Requested and authorized operations when `checkPermissions` is used.
+ *   Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+ * @property repository Requested and authorized operations when `checkPermissions` is used. Legacy
+ *   `includePermissions` responses contain a broader, non-authoritative permission summary.
+ * @property samlConfig Requested and authorized operations when `checkPermissions` is used. Legacy
+ *   `includePermissions` responses contain a broader, non-authoritative permission summary.
+ * @property schedule Requested and authorized operations when `checkPermissions` is used. Legacy
+ *   `includePermissions` responses contain a broader, non-authoritative permission summary.
+ * @property seawallConfig Requested and authorized operations when `checkPermissions` is used.
+ *   Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+ * @property secret Requested and authorized operations when `checkPermissions` is used. Legacy
+ *   `includePermissions` responses contain a broader, non-authoritative permission summary.
+ * @property securityConfig Requested and authorized operations when `checkPermissions` is used.
+ *   Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+ * @property securityPlusConfiguration Requested and authorized operations when `checkPermissions`
+ *   is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission
+ *   summary.
+ * @property sensitiveEnvironmentVariablePolicy Requested and authorized operations when
+ *   `checkPermissions` is used. Legacy `includePermissions` responses contain a broader,
  *   non-authoritative permission summary.
- * @property teamAccessRequest Requested and authorized operations when
- *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
- *   broader, non-authoritative permission summary.
- * @property teamFellowMembership Requested and authorized operations when
- *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
- *   broader, non-authoritative permission summary.
- * @property teamGitExclusivity Requested and authorized operations when
- *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
- *   broader, non-authoritative permission summary.
- * @property teamInvite Requested and authorized operations when
- *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
- *   broader, non-authoritative permission summary.
- * @property teamInviteCode Requested and authorized operations when
- *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
- *   broader, non-authoritative permission summary.
- * @property teamInviteLink Requested and authorized operations when
- *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
- *   broader, non-authoritative permission summary.
- * @property teamJoin Requested and authorized operations when `checkPermissions`
- *   is used. Legacy `includePermissions` responses contain a broader,
+ * @property setting Requested and authorized operations when `checkPermissions` is used. Legacy
+ *   `includePermissions` responses contain a broader, non-authoritative permission summary.
+ * @property shareableLink Requested and authorized operations when `checkPermissions` is used.
+ *   Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+ * @property shareableLinkStrict Requested and authorized operations when `checkPermissions` is
+ *   used. Legacy `includePermissions` responses contain a broader, non-authoritative permission
+ *   summary.
+ * @property sharedEnvVarConnection Requested and authorized operations when `checkPermissions` is
+ *   used. Legacy `includePermissions` responses contain a broader, non-authoritative permission
+ *   summary.
+ * @property sharedEnvVars Requested and authorized operations when `checkPermissions` is used.
+ *   Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+ * @property sharedEnvVarsProduction Requested and authorized operations when `checkPermissions` is
+ *   used. Legacy `includePermissions` responses contain a broader, non-authoritative permission
+ *   summary.
+ * @property skewProtection Requested and authorized operations when `checkPermissions` is used.
+ *   Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+ * @property space Requested and authorized operations when `checkPermissions` is used. Legacy
+ *   `includePermissions` responses contain a broader, non-authoritative permission summary.
+ * @property spaceRun Requested and authorized operations when `checkPermissions` is used. Legacy
+ *   `includePermissions` responses contain a broader, non-authoritative permission summary.
+ * @property storeIsLocked Requested and authorized operations when `checkPermissions` is used.
+ *   Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+ * @property storeTokenSetSensitive Requested and authorized operations when `checkPermissions` is
+ *   used. Legacy `includePermissions` responses contain a broader, non-authoritative permission
+ *   summary.
+ * @property storeTransfer Requested and authorized operations when `checkPermissions` is used.
+ *   Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+ * @property supportCase Requested and authorized operations when `checkPermissions` is used. Legacy
+ *   `includePermissions` responses contain a broader, non-authoritative permission summary.
+ * @property supportCaseComment Requested and authorized operations when `checkPermissions` is used.
+ *   Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+ * @property team Requested and authorized operations when `checkPermissions` is used. Legacy
+ *   `includePermissions` responses contain a broader, non-authoritative permission summary.
+ * @property teamAccessRequest Requested and authorized operations when `checkPermissions` is used.
+ *   Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+ * @property teamFellowMembership Requested and authorized operations when `checkPermissions` is
+ *   used. Legacy `includePermissions` responses contain a broader, non-authoritative permission
+ *   summary.
+ * @property teamGitExclusivity Requested and authorized operations when `checkPermissions` is used.
+ *   Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+ * @property teamInvite Requested and authorized operations when `checkPermissions` is used. Legacy
+ *   `includePermissions` responses contain a broader, non-authoritative permission summary.
+ * @property teamInviteCode Requested and authorized operations when `checkPermissions` is used.
+ *   Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+ * @property teamInviteLink Requested and authorized operations when `checkPermissions` is used.
+ *   Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+ * @property teamJoin Requested and authorized operations when `checkPermissions` is used. Legacy
+ *   `includePermissions` responses contain a broader, non-authoritative permission summary.
+ * @property teamMemberMfaStatus Requested and authorized operations when `checkPermissions` is
+ *   used. Legacy `includePermissions` responses contain a broader, non-authoritative permission
+ *   summary.
+ * @property teamMicrofrontends Requested and authorized operations when `checkPermissions` is used.
+ *   Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+ * @property teamOwnMembership Requested and authorized operations when `checkPermissions` is used.
+ *   Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+ * @property teamOwnMembershipDisconnectSaml Requested and authorized operations when
+ *   `checkPermissions` is used. Legacy `includePermissions` responses contain a broader,
  *   non-authoritative permission summary.
- * @property teamMemberMfaStatus Requested and authorized operations when
- *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
- *   broader, non-authoritative permission summary.
- * @property teamMicrofrontends Requested and authorized operations when
- *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
- *   broader, non-authoritative permission summary.
- * @property teamOwnMembership Requested and authorized operations when
- *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
- *   broader, non-authoritative permission summary.
- * @property teamOwnMembershipDisconnectSaml Requested and authorized operations
- *   when `checkPermissions` is used. Legacy `includePermissions` responses contain
- *   a broader, non-authoritative permission summary.
- * @property teamSudo Requested and authorized operations when `checkPermissions`
- *   is used. Legacy `includePermissions` responses contain a broader,
+ * @property teamSudo Requested and authorized operations when `checkPermissions` is used. Legacy
+ *   `includePermissions` responses contain a broader, non-authoritative permission summary.
+ * @property teamTokenInvalidation Requested and authorized operations when `checkPermissions` is
+ *   used. Legacy `includePermissions` responses contain a broader, non-authoritative permission
+ *   summary.
+ * @property token Requested and authorized operations when `checkPermissions` is used. Legacy
+ *   `includePermissions` responses contain a broader, non-authoritative permission summary.
+ * @property toolbarComment Requested and authorized operations when `checkPermissions` is used.
+ *   Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+ * @property trustedIps Requested and authorized operations when `checkPermissions` is used. Legacy
+ *   `includePermissions` responses contain a broader, non-authoritative permission summary.
+ * @property trustedSources Requested and authorized operations when `checkPermissions` is used.
+ *   Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+ * @property usage Requested and authorized operations when `checkPermissions` is used. Legacy
+ *   `includePermissions` responses contain a broader, non-authoritative permission summary.
+ * @property usageCycle Requested and authorized operations when `checkPermissions` is used. Legacy
+ *   `includePermissions` responses contain a broader, non-authoritative permission summary.
+ * @property user Requested and authorized operations when `checkPermissions` is used. Legacy
+ *   `includePermissions` responses contain a broader, non-authoritative permission summary.
+ * @property userConnection Requested and authorized operations when `checkPermissions` is used.
+ *   Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+ * @property userMfaConfiguration Requested and authorized operations when `checkPermissions` is
+ *   used. Legacy `includePermissions` responses contain a broader, non-authoritative permission
+ *   summary.
+ * @property userPreference Requested and authorized operations when `checkPermissions` is used.
+ *   Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+ * @property userSudo Requested and authorized operations when `checkPermissions` is used. Legacy
+ *   `includePermissions` responses contain a broader, non-authoritative permission summary.
+ * @property v0Chat Requested and authorized operations when `checkPermissions` is used. Legacy
+ *   `includePermissions` responses contain a broader, non-authoritative permission summary.
+ * @property vcrRepository Requested and authorized operations when `checkPermissions` is used.
+ *   Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+ * @property vercelAppInstallation Requested and authorized operations when `checkPermissions` is
+ *   used. Legacy `includePermissions` responses contain a broader, non-authoritative permission
+ *   summary.
+ * @property vercelAppInstallationRequest Requested and authorized operations when
+ *   `checkPermissions` is used. Legacy `includePermissions` responses contain a broader,
  *   non-authoritative permission summary.
- * @property teamTokenInvalidation Requested and authorized operations when
- *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
- *   broader, non-authoritative permission summary.
- * @property token Requested and authorized operations when `checkPermissions` is
- *   used. Legacy `includePermissions` responses contain a broader,
- *   non-authoritative permission summary.
- * @property toolbarComment Requested and authorized operations when
- *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
- *   broader, non-authoritative permission summary.
- * @property trustedIps Requested and authorized operations when
- *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
- *   broader, non-authoritative permission summary.
- * @property trustedSources Requested and authorized operations when
- *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
- *   broader, non-authoritative permission summary.
- * @property usage Requested and authorized operations when `checkPermissions` is
- *   used. Legacy `includePermissions` responses contain a broader,
- *   non-authoritative permission summary.
- * @property usageCycle Requested and authorized operations when
- *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
- *   broader, non-authoritative permission summary.
- * @property user Requested and authorized operations when `checkPermissions` is
- *   used. Legacy `includePermissions` responses contain a broader,
- *   non-authoritative permission summary.
- * @property userConnection Requested and authorized operations when
- *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
- *   broader, non-authoritative permission summary.
- * @property userMfaConfiguration Requested and authorized operations when
- *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
- *   broader, non-authoritative permission summary.
- * @property userPreference Requested and authorized operations when
- *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
- *   broader, non-authoritative permission summary.
- * @property userSudo Requested and authorized operations when `checkPermissions`
- *   is used. Legacy `includePermissions` responses contain a broader,
- *   non-authoritative permission summary.
- * @property v0Chat Requested and authorized operations when `checkPermissions`
- *   is used. Legacy `includePermissions` responses contain a broader,
- *   non-authoritative permission summary.
- * @property vcrRepository Requested and authorized operations when
- *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
- *   broader, non-authoritative permission summary.
- * @property vercelAppInstallation Requested and authorized operations when
- *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
- *   broader, non-authoritative permission summary.
- * @property vercelAppInstallationRequest Requested and authorized operations
- *   when `checkPermissions` is used. Legacy `includePermissions` responses contain
- *   a broader, non-authoritative permission summary.
- * @property vercelAuth Requested and authorized operations when
- *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
- *   broader, non-authoritative permission summary.
- * @property vercelRun Requested and authorized operations when
- *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
- *   broader, non-authoritative permission summary.
- * @property vpcPeeringConnection Requested and authorized operations when
- *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
- *   broader, non-authoritative permission summary.
- * @property webAnalytics Requested and authorized operations when
- *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
- *   broader, non-authoritative permission summary.
- * @property webAnalyticsPlan Requested and authorized operations when
- *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
- *   broader, non-authoritative permission summary.
- * @property webAuthn Requested and authorized operations when `checkPermissions`
- *   is used. Legacy `includePermissions` responses contain a broader,
- *   non-authoritative permission summary.
- * @property webhook Requested and authorized operations when `checkPermissions`
- *   is used. Legacy `includePermissions` responses contain a broader,
- *   non-authoritative permission summary.
- * @property webhookEvent Requested and authorized operations when
- *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
- *   broader, non-authoritative permission summary.
- * @property workflowRunData Requested and authorized operations when
- *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
- *   broader, non-authoritative permission summary.
+ * @property vercelAuth Requested and authorized operations when `checkPermissions` is used. Legacy
+ *   `includePermissions` responses contain a broader, non-authoritative permission summary.
+ * @property vercelRun Requested and authorized operations when `checkPermissions` is used. Legacy
+ *   `includePermissions` responses contain a broader, non-authoritative permission summary.
+ * @property vpcPeeringConnection Requested and authorized operations when `checkPermissions` is
+ *   used. Legacy `includePermissions` responses contain a broader, non-authoritative permission
+ *   summary.
+ * @property webAnalytics Requested and authorized operations when `checkPermissions` is used.
+ *   Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+ * @property webAnalyticsPlan Requested and authorized operations when `checkPermissions` is used.
+ *   Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+ * @property webAuthn Requested and authorized operations when `checkPermissions` is used. Legacy
+ *   `includePermissions` responses contain a broader, non-authoritative permission summary.
+ * @property webhook Requested and authorized operations when `checkPermissions` is used. Legacy
+ *   `includePermissions` responses contain a broader, non-authoritative permission summary.
+ * @property webhookEvent Requested and authorized operations when `checkPermissions` is used.
+ *   Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+ * @property workflowRunData Requested and authorized operations when `checkPermissions` is used.
+ *   Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
  */
-class ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemPermissions : SdkResource() {
+class ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemPermissions :
+    SdkResource() {
     var accessGroup: List<ACLAction>? = null
     var agent: List<ACLAction>? = null
     var aiGatewayApiKey: List<ACLAction>? = null
@@ -1030,7 +848,8 @@ class ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemPermi
     var notificationDomainRenewal: List<ACLAction>? = null
     var notificationDomainTransfer: List<ACLAction>? = null
     var notificationDomainUnverified: List<ACLAction>? = null
-    @JsonProperty("NotificationMonitoringAlert") var notificationMonitoringAlert: List<ACLAction>? = null
+    @JsonProperty("NotificationMonitoringAlert")
+    var notificationMonitoringAlert: List<ACLAction>? = null
     var notificationPaymentFailed: List<ACLAction>? = null
     var notificationPreferences: List<ACLAction>? = null
     var notificationStatementOfReasons: List<ACLAction>? = null
@@ -1141,7 +960,8 @@ class ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemPermi
     var teamMemberMfaStatus: List<ACLAction>? = null
     var teamMicrofrontends: List<ACLAction>? = null
     var teamOwnMembership: List<ACLAction>? = null
-    @JsonProperty("teamOwnMembershipDisconnectSAML") var teamOwnMembershipDisconnectSaml: List<ACLAction>? = null
+    @JsonProperty("teamOwnMembershipDisconnectSAML")
+    var teamOwnMembershipDisconnectSaml: List<ACLAction>? = null
     var teamSudo: List<ACLAction>? = null
     var teamTokenInvalidation: List<ACLAction>? = null
     var token: List<ACLAction>? = null

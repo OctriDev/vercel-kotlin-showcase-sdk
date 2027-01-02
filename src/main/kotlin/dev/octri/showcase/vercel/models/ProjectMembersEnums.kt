@@ -6,14 +6,13 @@ package dev.octri.showcase.vercel.models
 import com.fasterxml.jackson.annotation.JsonCreator
 import com.fasterxml.jackson.annotation.JsonValue
 
-/**
- * The project role of the member that will be added.
- */
-class AddProjectMemberRoleEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is AddProjectMemberRoleEnum && value == other.value
+/** The project role of the member that will be added. */
+class AddProjectMemberRoleEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is AddProjectMemberRoleEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -23,6 +22,7 @@ class AddProjectMemberRoleEnum private constructor(
         @JvmField val PROJECT_DEVELOPER = AddProjectMemberRoleEnum("PROJECT_DEVELOPER")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = AddProjectMemberRoleEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = AddProjectMemberRoleEnum(value)
     }
 }

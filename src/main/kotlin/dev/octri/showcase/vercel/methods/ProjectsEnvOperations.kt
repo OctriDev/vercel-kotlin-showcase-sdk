@@ -18,21 +18,20 @@ import dev.octri.showcase.vercel.models.RemoveProjectEnvResponse
 
 internal object ProjectsFilterProjectEnvsOperation {
     /**
-     * Lists environment variables for a project, identified by its project ID or name. Use `gitBranch` to filter
-     * preview-target variables by branch, or select a custom environment with `customEnvironmentId` or
-     * `customEnvironmentSlug`.
+     * Lists environment variables for a project, identified by its project ID or name. Use
+     * `gitBranch` to filter preview-target variables by branch, or select a custom environment with
+     * `customEnvironmentId` or `customEnvironmentSlug`.
      *
-     * Retrieve the environment variables for a given project by passing either the project `id` or `name` in the URL.
+     * Retrieve the environment variables for a given project by passing either the project `id` or
+     * `name` in the URL.
      *
      * @param idOrName The unique project identifier or the project name
-     * @param gitBranch If defined, the git branch of the environment variable to
-     *   filter the results (must have target=preview)
+     * @param gitBranch If defined, the git branch of the environment variable to filter the results
+     *   (must have target=preview)
      * @param decrypt If true, the environment variable value will be decrypted
      * @param source The source that is calling the endpoint.
-     * @param customEnvironmentId The unique custom environment identifier within the
-     *   project
-     * @param customEnvironmentSlug The custom environment slug (name) within the
-     *   project
+     * @param customEnvironmentId The unique custom environment identifier within the project
+     * @param customEnvironmentSlug The custom environment slug (name) within the project
      * @param teamId The Team identifier to perform the request on behalf of.
      * @param slug The Team slug to perform the request on behalf of.
      */
@@ -46,23 +45,27 @@ internal object ProjectsFilterProjectEnvsOperation {
         customEnvironmentSlug: String? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): FilterProjectEnvsResponse {
         return filterProjectEnvsWithRawResponse(
-            clientConfig,
-            idOrName,
-            gitBranch,
-            decrypt,
-            source,
-            customEnvironmentId,
-            customEnvironmentSlug,
-            teamId,
-            slug,
-            options
-        ).data
+                clientConfig,
+                idOrName,
+                gitBranch,
+                decrypt,
+                source,
+                customEnvironmentId,
+                customEnvironmentSlug,
+                teamId,
+                slug,
+                options,
+            )
+            .data
     }
 
-    /** [filterProjectEnvs], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [filterProjectEnvs], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun filterProjectEnvsWithRawResponse(
         clientConfig: ClientConfig,
         idOrName: String,
@@ -73,7 +76,7 @@ internal object ProjectsFilterProjectEnvsOperation {
         customEnvironmentSlug: String? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<FilterProjectEnvsResponse> {
         if (gitBranch != null) {
             Validation.validateLength("gitBranch", gitBranch, Validation.LengthOpts(max = 250))
@@ -84,17 +87,18 @@ internal object ProjectsFilterProjectEnvsOperation {
                 "GET",
                 "/v10/projects/${SdkClient.encodePathSegment(idOrName, name = "idOrName")}/env",
                 config = clientConfig,
-                query = mapOf(
-                    "gitBranch" to SdkClient.queryValue(gitBranch),
-                    "decrypt" to SdkClient.queryValue(decrypt),
-                    "source" to SdkClient.queryValue(source),
-                    "customEnvironmentId" to
-                            SdkClient.queryValue(customEnvironmentId), "customEnvironmentSlug" to
-                            SdkClient.queryValue(customEnvironmentSlug),
-                            "teamId" to SdkClient.queryValue(teamId),
-                            "slug" to SdkClient.queryValue(slug)),
+                query =
+                    mapOf(
+                        "gitBranch" to SdkClient.queryValue(gitBranch),
+                        "decrypt" to SdkClient.queryValue(decrypt),
+                        "source" to SdkClient.queryValue(source),
+                        "customEnvironmentId" to SdkClient.queryValue(customEnvironmentId),
+                        "customEnvironmentSlug" to SdkClient.queryValue(customEnvironmentSlug),
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
                 operationId = "filterProjectEnvs",
-                options = options
+                options = options,
             )
         )
     }
@@ -102,13 +106,14 @@ internal object ProjectsFilterProjectEnvsOperation {
 
 internal object ProjectsCreateProjectEnvOperation {
     /**
-     * Creates one or more environment variables for a project. Provide `key`, `value`, and `type`, and specify either
-     * `target` or `customEnvironmentIds`; use `upsert` to update an existing variable instead of creating a duplicate.
+     * Creates one or more environment variables for a project. Provide `key`, `value`, and `type`,
+     * and specify either `target` or `customEnvironmentIds`; use `upsert` to update an existing
+     * variable instead of creating a duplicate.
      *
-     * Create one or more environment variables for a project by passing its `key`, `value`, `type` and `target` and by
-     * specifying the project by either passing the project `id` or `name` in the URL. If you include `upsert=true` as a
-     * query parameter, a new environment variable will not be created if it already exists but, the existing variable's
-     * value will be updated.
+     * Create one or more environment variables for a project by passing its `key`, `value`, `type`
+     * and `target` and by specifying the project by either passing the project `id` or `name` in
+     * the URL. If you include `upsert=true` as a query parameter, a new environment variable will
+     * not be created if it already exists but, the existing variable's value will be updated.
      *
      * @param idOrName The unique project identifier or the project name
      * @param upsert Allow override of environment variable if it already exists
@@ -122,12 +127,24 @@ internal object ProjectsCreateProjectEnvOperation {
         upsert: String? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Projects.CreateProjectEnvResponse {
-        return createProjectEnvWithRawResponse(clientConfig, idOrName, body, upsert, teamId, slug, options).data
+        return createProjectEnvWithRawResponse(
+                clientConfig,
+                idOrName,
+                body,
+                upsert,
+                teamId,
+                slug,
+                options,
+            )
+            .data
     }
 
-    /** [createProjectEnv], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [createProjectEnv], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun createProjectEnvWithRawResponse(
         clientConfig: ClientConfig,
         idOrName: String,
@@ -135,21 +152,22 @@ internal object ProjectsCreateProjectEnvOperation {
         upsert: String? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Projects.CreateProjectEnvResponse> {
         return SdkClient.request<Projects.CreateProjectEnvResponse>(
             SdkClient.RequestSpec(
                 "POST",
                 "/v10/projects/${SdkClient.encodePathSegment(idOrName, name = "idOrName")}/env",
                 config = clientConfig,
-                query = mapOf(
-                    "upsert" to SdkClient.queryValue(upsert),
-                    "teamId" to SdkClient.queryValue(teamId),
-                    "slug" to SdkClient.queryValue(slug)
-                ),
+                query =
+                    mapOf(
+                        "upsert" to SdkClient.queryValue(upsert),
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
                 body = body,
                 operationId = "createProjectEnv",
-                options = options
+                options = options,
             )
         )
     }
@@ -157,14 +175,14 @@ internal object ProjectsCreateProjectEnvOperation {
 
 internal object ProjectsGetProjectEnvOperation {
     /**
-     * Retrieves an environment variable for a project, including its decrypted value when available. Use the project
-     * identifier or name together with the environment variable's unique ID to select the variable.
+     * Retrieves an environment variable for a project, including its decrypted value when
+     * available. Use the project identifier or name together with the environment variable's unique
+     * ID to select the variable.
      *
      * Retrieve the environment variable for a given project.
      *
      * @param idOrName The unique project identifier or the project name
-     * @param id The unique ID for the environment variable to get the decrypted
-     *   value.
+     * @param id The unique ID for the environment variable to get the decrypted value.
      * @param teamId The Team identifier to perform the request on behalf of.
      * @param slug The Team slug to perform the request on behalf of.
      */
@@ -174,19 +192,22 @@ internal object ProjectsGetProjectEnvOperation {
         id: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): GetProjectEnvResponse {
         return getProjectEnvWithRawResponse(clientConfig, idOrName, id, teamId, slug, options).data
     }
 
-    /** [getProjectEnv], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [getProjectEnv], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun getProjectEnvWithRawResponse(
         clientConfig: ClientConfig,
         idOrName: String,
         id: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<GetProjectEnvResponse> {
         return SdkClient.request<GetProjectEnvResponse>(
             SdkClient.RequestSpec(
@@ -194,9 +215,13 @@ internal object ProjectsGetProjectEnvOperation {
                 "/v1/projects/${SdkClient.encodePathSegment(idOrName, name = "idOrName")}/env" +
                     "/${SdkClient.encodePathSegment(id, name = "id")}",
                 config = clientConfig,
-                query = mapOf("teamId" to SdkClient.queryValue(teamId), "slug" to SdkClient.queryValue(slug)),
+                query =
+                    mapOf(
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
                 operationId = "getProjectEnv",
-                options = options
+                options = options,
             )
         )
     }
@@ -204,16 +229,16 @@ internal object ProjectsGetProjectEnvOperation {
 
 internal object ProjectsRemoveProjectEnvOperation {
     /**
-     * Deletes a specific environment variable from a project. Identify the project and variable in the path, and use
-     * `customEnvironmentId` when the removal applies to a particular custom environment.
+     * Deletes a specific environment variable from a project. Identify the project and variable in
+     * the path, and use `customEnvironmentId` when the removal applies to a particular custom
+     * environment.
      *
-     * Delete a specific environment variable for a given project by passing the environment variable identifier and
-     * either passing the project `id` or `name` in the URL.
+     * Delete a specific environment variable for a given project by passing the environment
+     * variable identifier and either passing the project `id` or `name` in the URL.
      *
      * @param idOrName The unique project identifier or the project name
      * @param id The unique environment variable identifier
-     * @param customEnvironmentId The unique custom environment identifier within the
-     *   project
+     * @param customEnvironmentId The unique custom environment identifier within the project
      * @param teamId The Team identifier to perform the request on behalf of.
      * @param slug The Team slug to perform the request on behalf of.
      */
@@ -224,20 +249,24 @@ internal object ProjectsRemoveProjectEnvOperation {
         customEnvironmentId: String? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): RemoveProjectEnvResponse {
         return removeProjectEnvWithRawResponse(
-            clientConfig,
-            idOrName,
-            id,
-            customEnvironmentId,
-            teamId,
-            slug,
-            options
-        ).data
+                clientConfig,
+                idOrName,
+                id,
+                customEnvironmentId,
+                teamId,
+                slug,
+                options,
+            )
+            .data
     }
 
-    /** [removeProjectEnv], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [removeProjectEnv], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun removeProjectEnvWithRawResponse(
         clientConfig: ClientConfig,
         idOrName: String,
@@ -245,7 +274,7 @@ internal object ProjectsRemoveProjectEnvOperation {
         customEnvironmentId: String? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<RemoveProjectEnvResponse> {
         return SdkClient.request<RemoveProjectEnvResponse>(
             SdkClient.RequestSpec(
@@ -253,12 +282,14 @@ internal object ProjectsRemoveProjectEnvOperation {
                 "/v9/projects/${SdkClient.encodePathSegment(idOrName, name = "idOrName")}/env" +
                     "/${SdkClient.encodePathSegment(id, name = "id")}",
                 config = clientConfig,
-                query = mapOf("customEnvironmentId" to
-                        SdkClient.queryValue(customEnvironmentId),
+                query =
+                    mapOf(
+                        "customEnvironmentId" to SdkClient.queryValue(customEnvironmentId),
                         "teamId" to SdkClient.queryValue(teamId),
-                        "slug" to SdkClient.queryValue(slug)),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
                 operationId = "removeProjectEnv",
-                options = options
+                options = options,
             )
         )
     }
@@ -266,11 +297,12 @@ internal object ProjectsRemoveProjectEnvOperation {
 
 internal object ProjectsEditProjectEnvOperation {
     /**
-     * Updates an environment variable belonging to a project. Send only the properties you want to change, such as
-     * `value`, `target`, or `comment`; the schema does not require any particular body property.
+     * Updates an environment variable belonging to a project. Send only the properties you want to
+     * change, such as `value`, `target`, or `comment`; the schema does not require any particular
+     * body property.
      *
-     * Edit a specific environment variable for a given project by passing the environment variable identifier and
-     * either passing the project `id` or `name` in the URL.
+     * Edit a specific environment variable for a given project by passing the environment variable
+     * identifier and either passing the project `id` or `name` in the URL.
      *
      * @param idOrName The unique project identifier or the project name
      * @param id The unique environment variable identifier
@@ -278,12 +310,12 @@ internal object ProjectsEditProjectEnvOperation {
      * @param slug The Team slug to perform the request on behalf of.
      * @param key The name of the environment variable
      * @param target The target environment of the environment variable
-     * @param gitBranch If defined, the git branch of the environment variable (must
-     *   have target=preview)
+     * @param gitBranch If defined, the git branch of the environment variable (must have
+     *   target=preview)
      * @param type The type of environment variable
      * @param value The value of the environment variable
-     * @param customEnvironmentIds The custom environments that the environment
-     *   variable should be synced to
+     * @param customEnvironmentIds The custom environments that the environment variable should be
+     *   synced to
      * @param comment A comment to add context on what this env var is for
      */
     suspend fun editProjectEnv(
@@ -299,26 +331,30 @@ internal object ProjectsEditProjectEnvOperation {
         value: String? = null,
         customEnvironmentIds: List<String>? = null,
         comment: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Projects.EditProjectEnvResponse {
         return editProjectEnvWithRawResponse(
-            clientConfig,
-            idOrName,
-            id,
-            teamId,
-            slug,
-            key,
-            target,
-            gitBranch,
-            type,
-            value,
-            customEnvironmentIds,
-            comment,
-            options
-        ).data
+                clientConfig,
+                idOrName,
+                id,
+                teamId,
+                slug,
+                key,
+                target,
+                gitBranch,
+                type,
+                value,
+                customEnvironmentIds,
+                comment,
+                options,
+            )
+            .data
     }
 
-    /** [editProjectEnv], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [editProjectEnv], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun editProjectEnvWithRawResponse(
         clientConfig: ClientConfig,
         idOrName: String,
@@ -332,7 +368,7 @@ internal object ProjectsEditProjectEnvOperation {
         value: String? = null,
         customEnvironmentIds: List<String>? = null,
         comment: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Projects.EditProjectEnvResponse> {
         if (gitBranch != null) {
             Validation.validateLength("gitBranch", gitBranch, Validation.LengthOpts(max = 250))
@@ -348,17 +384,23 @@ internal object ProjectsEditProjectEnvOperation {
                 "/v9/projects/${SdkClient.encodePathSegment(idOrName, name = "idOrName")}/env" +
                     "/${SdkClient.encodePathSegment(id, name = "id")}",
                 config = clientConfig,
-                query = mapOf("teamId" to SdkClient.queryValue(teamId), "slug" to SdkClient.queryValue(slug)),
-                body = SdkClient.bodyMap(
-                    "key" to SdkClient.omitIfNull(key),
-                    "target" to SdkClient.omitIfNull(target),
-                    "gitBranch" to SdkClient.omitIfNull(gitBranch),
-                    "type" to SdkClient.omitIfNull(type),
-                    "value" to SdkClient.omitIfNull(value),
-                    "customEnvironmentIds" to
-                            SdkClient.omitIfNull(customEnvironmentIds), "comment" to SdkClient.omitIfNull(comment)),
+                query =
+                    mapOf(
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
+                body =
+                    SdkClient.bodyMap(
+                        "key" to SdkClient.omitIfNull(key),
+                        "target" to SdkClient.omitIfNull(target),
+                        "gitBranch" to SdkClient.omitIfNull(gitBranch),
+                        "type" to SdkClient.omitIfNull(type),
+                        "value" to SdkClient.omitIfNull(value),
+                        "customEnvironmentIds" to SdkClient.omitIfNull(customEnvironmentIds),
+                        "comment" to SdkClient.omitIfNull(comment),
+                    ),
                 operationId = "editProjectEnv",
-                options = options
+                options = options,
             )
         )
     }
@@ -366,8 +408,8 @@ internal object ProjectsEditProjectEnvOperation {
 
 internal object ProjectsBatchRemoveProjectEnvOperation {
     /**
-     * Deletes multiple environment variables from a project in one request. Provide their IDs in the `ids` array, which
-     * must contain between 1 and 1,000 entries.
+     * Deletes multiple environment variables from a project in one request. Provide their IDs in
+     * the `ids` array, which must contain between 1 and 1,000 entries.
      *
      * Delete multiple environment variables for a given project in a single batch operation.
      *
@@ -382,19 +424,30 @@ internal object ProjectsBatchRemoveProjectEnvOperation {
         ids: List<String>,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Projects.BatchRemoveProjectEnvResponse {
-        return batchRemoveProjectEnvWithRawResponse(clientConfig, idOrName, ids, teamId, slug, options).data
+        return batchRemoveProjectEnvWithRawResponse(
+                clientConfig,
+                idOrName,
+                ids,
+                teamId,
+                slug,
+                options,
+            )
+            .data
     }
 
-    /** [batchRemoveProjectEnv], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [batchRemoveProjectEnv], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun batchRemoveProjectEnvWithRawResponse(
         clientConfig: ClientConfig,
         idOrName: String,
         ids: List<String>,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Projects.BatchRemoveProjectEnvResponse> {
         Validation.validateItems("ids", ids, Validation.LengthOpts(min = 1, max = 1000))
 
@@ -403,10 +456,14 @@ internal object ProjectsBatchRemoveProjectEnvOperation {
                 "DELETE",
                 "/v1/projects/${SdkClient.encodePathSegment(idOrName, name = "idOrName")}/env",
                 config = clientConfig,
-                query = mapOf("teamId" to SdkClient.queryValue(teamId), "slug" to SdkClient.queryValue(slug)),
+                query =
+                    mapOf(
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
                 body = SdkClient.bodyMap("ids" to ids),
                 operationId = "batchRemoveProjectEnv",
-                options = options
+                options = options,
             )
         )
     }

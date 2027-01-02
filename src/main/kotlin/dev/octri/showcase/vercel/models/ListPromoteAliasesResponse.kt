@@ -18,17 +18,18 @@ import dev.octri.showcase.vercel.SdkResource
 data class ListPromoteAliasesResponseObjectAliasesItem(
     val alias: String,
     val id: String,
-    val status: String
+    val status: String,
 ) : SdkResource()
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ListPromoteAliasesResponseObject(
     val aliases: List<ListPromoteAliasesResponseObjectAliasesItem>,
     /**
-     * This object contains information related to the pagination of the current request, including the necessary
-     * parameters to get the next or previous page of data.
+     * This object contains information related to the pagination of the current request, including
+     * the necessary parameters to get the next or previous page of data.
      */
-    val pagination: Pagination
+    val pagination: Pagination,
 ) : SdkResource(), ListPromoteAliasesResponse
 
 @JsonDeserialize(using = ListPromoteAliasesResponse.Deserializer::class)
@@ -41,9 +42,8 @@ sealed interface ListPromoteAliasesResponse {
         ): ListPromoteAliasesResponse {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val objectTypes: List<Class<out ListPromoteAliasesResponse>> = listOf(
-                ListPromoteAliasesResponseObject::class.java
-            )
+            val objectTypes: List<Class<out ListPromoteAliasesResponse>> =
+                listOf(ListPromoteAliasesResponseObject::class.java)
             for (objectType in objectTypes) {
                 try {
                     return mapper.convertValue(node, objectType)
@@ -52,16 +52,22 @@ sealed interface ListPromoteAliasesResponse {
                 }
             }
             return when {
-                node.isObject -> MapValue(mapper.convertValue(node, object : TypeReference<Map<String, Any>>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    ListPromoteAliasesResponse::class.java,
-                    "no ListPromoteAliasesResponse branch accepts this payload")
+                node.isObject ->
+                    MapValue(
+                        mapper.convertValue(node, object : TypeReference<Map<String, Any>>() {})
+                    )
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        ListPromoteAliasesResponse::class.java,
+                        "no ListPromoteAliasesResponse branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class MapValue(@get:JsonValue val value: Map<String, Any>) : ListPromoteAliasesResponse
 
     companion object {

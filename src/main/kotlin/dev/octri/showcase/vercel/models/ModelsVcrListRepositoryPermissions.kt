@@ -5,13 +5,9 @@ package dev.octri.showcase.vercel.models
 
 import dev.octri.showcase.vercel.SdkResource
 
-/**
- * A paginated list of Vercel Container Registry repository permissions.
- */
+/** A paginated list of Vercel Container Registry repository permissions. */
 data class VcrRepositoryPermissionList(
     val permissions: List<VcrRepositoryPermission>,
-    /**
-     * Cursor to fetch the next page of results, when more are available.
-     */
-    val nextCursor: String? = null
+    /** Cursor to fetch the next page of results, when more are available. */
+    val nextCursor: String? = null,
 ) : SdkResource()

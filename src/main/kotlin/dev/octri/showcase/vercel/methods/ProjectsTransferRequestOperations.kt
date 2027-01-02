@@ -11,22 +11,23 @@ import dev.octri.showcase.vercel.Validation
 
 internal object ProjectsCreateProjectTransferRequestOperation {
     /**
-     * Creates a request to transfer a project from one team to another. Use `idOrName` to identify the project, and
-     * optionally provide callback details to receive a signed webhook when the transfer is accepted. The response
-     * includes a transfer code that remains valid for 24 hours and can be used by another team to accept the request.
+     * Creates a request to transfer a project from one team to another. Use `idOrName` to identify
+     * the project, and optionally provide callback details to receive a signed webhook when the
+     * transfer is accepted. The response includes a transfer code that remains valid for 24 hours
+     * and can be used by another team to accept the request.
      *
-     * Initiates a project transfer request from one team to another. Returns a `code` that remains valid for 24 hours
-     * and can be used to accept the transfer request by another team using the `PUT /projects/transfer-request/:code`
-     * endpoint. Users can also accept the project transfer request using the claim URL: `vercel.com
-     * &returnUrl=<returnUrl>`. The `code` parameter specifies the project transfer request code generated using this
-     * endpoint. The `returnUrl` parameter redirects…
+     * Initiates a project transfer request from one team to another. Returns a `code` that remains
+     * valid for 24 hours and can be used to accept the transfer request by another team using the
+     * `PUT /projects/transfer-request/:code` endpoint. Users can also accept the project transfer
+     * request using the claim URL: `vercel.com &returnUrl=<returnUrl>`. The `code` parameter
+     * specifies the project transfer request code generated using this endpoint. The `returnUrl`
+     * parameter redirects…
      *
      * @param idOrName The ID or name of the project to transfer.
      * @param teamId The Team identifier to perform the request on behalf of.
      * @param slug The Team slug to perform the request on behalf of.
      * @param callbackUrl The URL to send a webhook to when the transfer is accepted.
-     * @param callbackSecret The secret to use to sign the webhook payload with
-     *   HMAC-SHA256.
+     * @param callbackSecret The secret to use to sign the webhook payload with HMAC-SHA256.
      */
     suspend fun createProjectTransferRequest(
         clientConfig: ClientConfig,
@@ -35,22 +36,23 @@ internal object ProjectsCreateProjectTransferRequestOperation {
         slug: String? = null,
         callbackUrl: String? = null,
         callbackSecret: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Projects.CreateProjectTransferRequestResponse {
         return createProjectTransferRequestWithRawResponse(
-            clientConfig,
-            idOrName,
-            teamId,
-            slug,
-            callbackUrl,
-            callbackSecret,
-            options
-        ).data
+                clientConfig,
+                idOrName,
+                teamId,
+                slug,
+                callbackUrl,
+                callbackSecret,
+                options,
+            )
+            .data
     }
 
     /**
-     * [createProjectTransferRequest], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [createProjectTransferRequest], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun createProjectTransferRequestWithRawResponse(
         clientConfig: ClientConfig,
@@ -59,7 +61,7 @@ internal object ProjectsCreateProjectTransferRequestOperation {
         slug: String? = null,
         callbackUrl: String? = null,
         callbackSecret: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Projects.CreateProjectTransferRequestResponse> {
         return SdkClient.request<Projects.CreateProjectTransferRequestResponse>(
             SdkClient.RequestSpec(
@@ -67,13 +69,18 @@ internal object ProjectsCreateProjectTransferRequestOperation {
                 "/projects/${SdkClient.encodePathSegment(idOrName, name = "idOrName")}" +
                     "/transfer-request",
                 config = clientConfig,
-                query = mapOf("teamId" to SdkClient.queryValue(teamId), "slug" to SdkClient.queryValue(slug)),
-                body = SdkClient.bodyMap(
-                    "callbackUrl" to SdkClient.omitIfNull(callbackUrl),
-                    "callbackSecret" to SdkClient.omitIfNull(callbackSecret)
-                ),
+                query =
+                    mapOf(
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
+                body =
+                    SdkClient.bodyMap(
+                        "callbackUrl" to SdkClient.omitIfNull(callbackUrl),
+                        "callbackSecret" to SdkClient.omitIfNull(callbackSecret),
+                    ),
                 operationId = "createProjectTransferRequest",
-                options = options
+                options = options,
             )
         )
     }
@@ -81,12 +88,13 @@ internal object ProjectsCreateProjectTransferRequestOperation {
 
 internal object ProjectsAcceptProjectTransferRequestOperation {
     /**
-     * Accepts a project transfer request initiated by another team. Use the `code` from the transfer request and
-     * optionally set the new project name, paid features, or accepted policies. The transfer response includes the
-     * project name and details about partner calls, resource transfer errors, and transferred stores.
+     * Accepts a project transfer request initiated by another team. Use the `code` from the
+     * transfer request and optionally set the new project name, paid features, or accepted
+     * policies. The transfer response includes the project name and details about partner calls,
+     * resource transfer errors, and transferred stores.
      *
-     * Accept a project transfer request initated by another team. The `code` is generated using the `POST
-     * /projects/:idOrName/transfer-request` endpoint.
+     * Accept a project transfer request initated by another team. The `code` is generated using the
+     * `POST /projects/:idOrName/transfer-request` endpoint.
      *
      * @param code The code of the project transfer request.
      * @param teamId The Team identifier to perform the request on behalf of.
@@ -101,23 +109,24 @@ internal object ProjectsAcceptProjectTransferRequestOperation {
         newProjectName: String? = null,
         paidFeatures: Projects.AcceptProjectTransferRequestPaidFeatures? = null,
         acceptedPolicies: Map<String, Map<String, Any>>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Projects.AcceptProjectTransferRequestResponse {
         return acceptProjectTransferRequestWithRawResponse(
-            clientConfig,
-            code,
-            teamId,
-            slug,
-            newProjectName,
-            paidFeatures,
-            acceptedPolicies,
-            options
-        ).data
+                clientConfig,
+                code,
+                teamId,
+                slug,
+                newProjectName,
+                paidFeatures,
+                acceptedPolicies,
+                options,
+            )
+            .data
     }
 
     /**
-     * [acceptProjectTransferRequest], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [acceptProjectTransferRequest], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun acceptProjectTransferRequestWithRawResponse(
         clientConfig: ClientConfig,
@@ -127,10 +136,14 @@ internal object ProjectsAcceptProjectTransferRequestOperation {
         newProjectName: String? = null,
         paidFeatures: Projects.AcceptProjectTransferRequestPaidFeatures? = null,
         acceptedPolicies: Map<String, Map<String, Any>>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Projects.AcceptProjectTransferRequestResponse> {
         if (newProjectName != null) {
-            Validation.validateLength("newProjectName", newProjectName, Validation.LengthOpts(max = 100))
+            Validation.validateLength(
+                "newProjectName",
+                newProjectName,
+                Validation.LengthOpts(max = 100),
+            )
         }
 
         return SdkClient.request<Projects.AcceptProjectTransferRequestResponse>(
@@ -138,14 +151,19 @@ internal object ProjectsAcceptProjectTransferRequestOperation {
                 "PUT",
                 "/projects/transfer-request/${SdkClient.encodePathSegment(code, name = "code")}",
                 config = clientConfig,
-                query = mapOf("teamId" to SdkClient.queryValue(teamId), "slug" to SdkClient.queryValue(slug)),
-                body = SdkClient.bodyMap(
-                    "newProjectName" to SdkClient.omitIfNull(newProjectName),
-                    "paidFeatures" to SdkClient.omitIfNull(paidFeatures),
-                    "acceptedPolicies" to SdkClient.omitIfNull(acceptedPolicies)
-                ),
+                query =
+                    mapOf(
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
+                body =
+                    SdkClient.bodyMap(
+                        "newProjectName" to SdkClient.omitIfNull(newProjectName),
+                        "paidFeatures" to SdkClient.omitIfNull(paidFeatures),
+                        "acceptedPolicies" to SdkClient.omitIfNull(acceptedPolicies),
+                    ),
                 operationId = "acceptProjectTransferRequest",
-                options = options
+                options = options,
             )
         )
     }

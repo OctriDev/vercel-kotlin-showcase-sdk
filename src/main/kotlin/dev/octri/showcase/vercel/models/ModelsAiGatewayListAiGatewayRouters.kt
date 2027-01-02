@@ -6,8 +6,6 @@ package dev.octri.showcase.vercel.models
 import dev.octri.showcase.vercel.SdkResource
 
 data class AiGatewayRouterList(
-    /**
-     * Active and archived router configurations owned by the authenticated team.
-     */
+    /** Active and archived router configurations owned by the authenticated team. */
     val routers: List<AiGatewayVirtualModelConfig>
 ) : SdkResource()

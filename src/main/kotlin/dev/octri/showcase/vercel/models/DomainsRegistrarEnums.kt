@@ -6,12 +6,13 @@ package dev.octri.showcase.vercel.models
 import com.fasterxml.jackson.annotation.JsonCreator
 import com.fasterxml.jackson.annotation.JsonValue
 
-class BuySingleDomainResponseLinksValueMethodEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class BuySingleDomainResponseLinksValueMethodEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is BuySingleDomainResponseLinksValueMethodEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -23,15 +24,18 @@ class BuySingleDomainResponseLinksValueMethodEnum private constructor(
         @JvmField val PATCH = BuySingleDomainResponseLinksValueMethodEnum("PATCH")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = BuySingleDomainResponseLinksValueMethodEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = BuySingleDomainResponseLinksValueMethodEnum(value)
     }
 }
 
-class RenewDomainResponseLinksValueMethodEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is RenewDomainResponseLinksValueMethodEnum && value == other.value
+class RenewDomainResponseLinksValueMethodEnum
+private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is RenewDomainResponseLinksValueMethodEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -43,44 +47,54 @@ class RenewDomainResponseLinksValueMethodEnum private constructor(
         @JvmField val PATCH = RenewDomainResponseLinksValueMethodEnum("PATCH")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = RenewDomainResponseLinksValueMethodEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = RenewDomainResponseLinksValueMethodEnum(value)
     }
 }
 
-class GetDomainTransferInResponseStatusEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is GetDomainTransferInResponseStatusEnum && value == other.value
+class GetDomainTransferInResponseStatusEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is GetDomainTransferInResponseStatusEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField val CANCELED = GetDomainTransferInResponseStatusEnum("canceled")
-        @JvmField val CANCELED_PENDING_REFUND = GetDomainTransferInResponseStatusEnum("canceled_pending_refund")
+        @JvmField
+        val CANCELED_PENDING_REFUND =
+            GetDomainTransferInResponseStatusEnum("canceled_pending_refund")
         @JvmField val COMPLETED = GetDomainTransferInResponseStatusEnum("completed")
         @JvmField val CREATED = GetDomainTransferInResponseStatusEnum("created")
         @JvmField val FAILED = GetDomainTransferInResponseStatusEnum("failed")
         @JvmField val PENDING = GetDomainTransferInResponseStatusEnum("pending")
         @JvmField val PENDING_INSERT = GetDomainTransferInResponseStatusEnum("pending_insert")
-        @JvmField val PENDING_NEW_AUTH_CODE = GetDomainTransferInResponseStatusEnum("pending_new_auth_code")
+        @JvmField
+        val PENDING_NEW_AUTH_CODE = GetDomainTransferInResponseStatusEnum("pending_new_auth_code")
         @JvmField val PENDING_TRANSFER = GetDomainTransferInResponseStatusEnum("pending_transfer")
         @JvmField val PENDING_UNLOCK = GetDomainTransferInResponseStatusEnum("pending_unlock")
-        @JvmField val PENDING_REGISTRY_UNLOCK = GetDomainTransferInResponseStatusEnum("pending_registry_unlock")
+        @JvmField
+        val PENDING_REGISTRY_UNLOCK =
+            GetDomainTransferInResponseStatusEnum("pending_registry_unlock")
         @JvmField val REJECTED = GetDomainTransferInResponseStatusEnum("rejected")
-        @JvmField val SUBMITTING_TRANSFER = GetDomainTransferInResponseStatusEnum("submitting_transfer")
+        @JvmField
+        val SUBMITTING_TRANSFER = GetDomainTransferInResponseStatusEnum("submitting_transfer")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = GetDomainTransferInResponseStatusEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = GetDomainTransferInResponseStatusEnum(value)
     }
 }
 
-class TransferInDomainResponseLinksValueMethodEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class TransferInDomainResponseLinksValueMethodEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is TransferInDomainResponseLinksValueMethodEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -92,15 +106,17 @@ class TransferInDomainResponseLinksValueMethodEnum private constructor(
         @JvmField val PATCH = TransferInDomainResponseLinksValueMethodEnum("PATCH")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = TransferInDomainResponseLinksValueMethodEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = TransferInDomainResponseLinksValueMethodEnum(value)
     }
 }
 
-class BuyDomainsResponseLinksValueMethodEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is BuyDomainsResponseLinksValueMethodEnum && value == other.value
+class BuyDomainsResponseLinksValueMethodEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is BuyDomainsResponseLinksValueMethodEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -112,15 +128,17 @@ class BuyDomainsResponseLinksValueMethodEnum private constructor(
         @JvmField val PATCH = BuyDomainsResponseLinksValueMethodEnum("PATCH")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = BuyDomainsResponseLinksValueMethodEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = BuyDomainsResponseLinksValueMethodEnum(value)
     }
 }
 
-class GetOrderResponseStatusEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is GetOrderResponseStatusEnum && value == other.value
+class GetOrderResponseStatusEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is GetOrderResponseStatusEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -131,6 +149,7 @@ class GetOrderResponseStatusEnum private constructor(
         @JvmField val FAILED = GetOrderResponseStatusEnum("failed")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = GetOrderResponseStatusEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = GetOrderResponseStatusEnum(value)
     }
 }

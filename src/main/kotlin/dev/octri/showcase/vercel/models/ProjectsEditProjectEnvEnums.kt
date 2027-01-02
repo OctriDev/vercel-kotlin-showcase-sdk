@@ -6,11 +6,12 @@ package dev.octri.showcase.vercel.models
 import com.fasterxml.jackson.annotation.JsonCreator
 import com.fasterxml.jackson.annotation.JsonValue
 
-class EditProjectEnvTargetItemEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is EditProjectEnvTargetItemEnum && value == other.value
+class EditProjectEnvTargetItemEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is EditProjectEnvTargetItemEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -20,18 +21,18 @@ class EditProjectEnvTargetItemEnum private constructor(
         @JvmField val DEVELOPMENT = EditProjectEnvTargetItemEnum("development")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = EditProjectEnvTargetItemEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = EditProjectEnvTargetItemEnum(value)
     }
 }
 
-/**
- * The type of environment variable
- */
-class EditProjectEnvTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is EditProjectEnvTypeEnum && value == other.value
+/** The type of environment variable */
+class EditProjectEnvTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is EditProjectEnvTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -42,32 +43,37 @@ class EditProjectEnvTypeEnum private constructor(
         @JvmField val SENSITIVE = EditProjectEnvTypeEnum("sensitive")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = EditProjectEnvTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = EditProjectEnvTypeEnum(value)
     }
 }
 
-class EditProjectEnvResponseInternalContentHintTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class EditProjectEnvResponseInternalContentHintTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is EditProjectEnvResponseInternalContentHintTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val FLAGS_SECRET = EditProjectEnvResponseInternalContentHintTypeEnum("flags-secret")
+        @JvmField
+        val FLAGS_SECRET = EditProjectEnvResponseInternalContentHintTypeEnum("flags-secret")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = EditProjectEnvResponseInternalContentHintTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = EditProjectEnvResponseInternalContentHintTypeEnum(value)
     }
 }
 
-class EditProjectEnvResponseTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is EditProjectEnvResponseTypeEnum && value == other.value
+class EditProjectEnvResponseTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is EditProjectEnvResponseTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -79,19 +85,21 @@ class EditProjectEnvResponseTypeEnum private constructor(
         @JvmField val SYSTEM = EditProjectEnvResponseTypeEnum("system")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = EditProjectEnvResponseTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = EditProjectEnvResponseTypeEnum(value)
     }
 }
 
 /**
- * User-facing config/secret model. When set, authoritative for new code paths. Legacy rows omit this field and callers
- * fall back to existing `type` behavior.
+ * User-facing config/secret model. When set, authoritative for new code paths. Legacy rows omit
+ * this field and callers fall back to existing `type` behavior.
  */
-class EditProjectEnvResponseVisibilityEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is EditProjectEnvResponseVisibilityEnum && value == other.value
+class EditProjectEnvResponseVisibilityEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is EditProjectEnvResponseVisibilityEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -100,6 +108,7 @@ class EditProjectEnvResponseVisibilityEnum private constructor(
         @JvmField val SECRET = EditProjectEnvResponseVisibilityEnum("secret")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = EditProjectEnvResponseVisibilityEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = EditProjectEnvResponseVisibilityEnum(value)
     }
 }

@@ -15,8 +15,9 @@ import dev.octri.showcase.vercel.models.PatchEdgeConfigItemsRequestItemsItem
 
 internal object GlobalConfigGetEdgeConfigsOperation {
     /**
-     * Lists all Global Configs available to the authenticated user. Use `teamId` or `slug` to perform the request on
-     * behalf of a team. Each result includes its identifier, name, digest, item count, size, and timestamps.
+     * Lists all Global Configs available to the authenticated user. Use `teamId` or `slug` to
+     * perform the request on behalf of a team. Each result includes its identifier, name, digest,
+     * item count, size, and timestamps.
      *
      * Returns all Global Configs.
      *
@@ -27,26 +28,33 @@ internal object GlobalConfigGetEdgeConfigsOperation {
         clientConfig: ClientConfig,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<GlobalConfig.GetEdgeConfigsResponseItem> {
         return getEdgeConfigsWithRawResponse(clientConfig, teamId, slug, options).data
     }
 
-    /** [getEdgeConfigs], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [getEdgeConfigs], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun getEdgeConfigsWithRawResponse(
         clientConfig: ClientConfig,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<GlobalConfig.GetEdgeConfigsResponseItem>> {
         return SdkClient.request<List<GlobalConfig.GetEdgeConfigsResponseItem>>(
             SdkClient.RequestSpec(
                 "GET",
                 "/v1/global-config",
                 config = clientConfig,
-                query = mapOf("teamId" to SdkClient.queryValue(teamId), "slug" to SdkClient.queryValue(slug)),
+                query =
+                    mapOf(
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
                 operationId = "getEdgeConfigs",
-                options = options
+                options = options,
             )
         )
     }
@@ -54,8 +62,9 @@ internal object GlobalConfigGetEdgeConfigsOperation {
 
 internal object GlobalConfigCreateEdgeConfigOperation {
     /**
-     * Creates a Global Config for the authenticated user or specified team. Supply a `slug` that is at most 64
-     * characters and contains only letters, numbers, underscores, or hyphens; you can also provide initial `items`.
+     * Creates a Global Config for the authenticated user or specified team. Supply a `slug` that is
+     * at most 64 characters and contains only letters, numbers, underscores, or hyphens; you can
+     * also provide initial `items`.
      *
      * Creates a Global Config.
      *
@@ -68,19 +77,23 @@ internal object GlobalConfigCreateEdgeConfigOperation {
         teamId: String? = null,
         slug2: String? = null,
         items: Map<String, Any>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): GlobalConfig.CreateEdgeConfigResponse {
-        return createEdgeConfigWithRawResponse(clientConfig, slug, teamId, slug2, items, options).data
+        return createEdgeConfigWithRawResponse(clientConfig, slug, teamId, slug2, items, options)
+            .data
     }
 
-    /** [createEdgeConfig], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [createEdgeConfig], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun createEdgeConfigWithRawResponse(
         clientConfig: ClientConfig,
         slug: String,
         teamId: String? = null,
         slug2: String? = null,
         items: Map<String, Any>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<GlobalConfig.CreateEdgeConfigResponse> {
         Validation.validateLength("slug", slug, Validation.LengthOpts(max = 64))
         Validation.validatePattern("slug", slug, "^[\\w-]+$")
@@ -90,10 +103,14 @@ internal object GlobalConfigCreateEdgeConfigOperation {
                 "POST",
                 "/v1/global-config",
                 config = clientConfig,
-                query = mapOf("teamId" to SdkClient.queryValue(teamId), "slug" to SdkClient.queryValue(slug2)),
+                query =
+                    mapOf(
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug2),
+                    ),
                 body = SdkClient.bodyMap("slug" to slug, "items" to SdkClient.omitIfNull(items)),
                 operationId = "createEdgeConfig",
-                options = options
+                options = options,
             )
         )
     }
@@ -101,8 +118,8 @@ internal object GlobalConfigCreateEdgeConfigOperation {
 
 internal object GlobalConfigGetEdgeConfigOperation {
     /**
-     * Retrieves a Global Config by its identifier. Use `teamId` or `slug` to make the request on behalf of a team when
-     * needed.
+     * Retrieves a Global Config by its identifier. Use `teamId` or `slug` to make the request on
+     * behalf of a team when needed.
      *
      * Returns a Global Config.
      *
@@ -114,18 +131,21 @@ internal object GlobalConfigGetEdgeConfigOperation {
         edgeConfigId: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): GlobalConfig.GetEdgeConfigResponse {
         return getEdgeConfigWithRawResponse(clientConfig, edgeConfigId, teamId, slug, options).data
     }
 
-    /** [getEdgeConfig], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [getEdgeConfig], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun getEdgeConfigWithRawResponse(
         clientConfig: ClientConfig,
         edgeConfigId: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<GlobalConfig.GetEdgeConfigResponse> {
         return SdkClient.request<GlobalConfig.GetEdgeConfigResponse>(
             SdkClient.RequestSpec(
@@ -133,9 +153,13 @@ internal object GlobalConfigGetEdgeConfigOperation {
                 "/v1/global-config" +
                     "/${SdkClient.encodePathSegment(edgeConfigId, name = "edgeConfigId")}",
                 config = clientConfig,
-                query = mapOf("teamId" to SdkClient.queryValue(teamId), "slug" to SdkClient.queryValue(slug)),
+                query =
+                    mapOf(
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
                 operationId = "getEdgeConfig",
-                options = options
+                options = options,
             )
         )
     }
@@ -143,8 +167,8 @@ internal object GlobalConfigGetEdgeConfigOperation {
 
 internal object GlobalConfigUpdateEdgeConfigOperation {
     /**
-     * Replaces a Global Config's name. Supply the required `slug` in the request body; use `teamId` or `slug` to make
-     * the request on behalf of a team when needed.
+     * Replaces a Global Config's name. Supply the required `slug` in the request body; use `teamId`
+     * or `slug` to make the request on behalf of a team when needed.
      *
      * Updates a Global Config.
      *
@@ -157,19 +181,30 @@ internal object GlobalConfigUpdateEdgeConfigOperation {
         slug: String,
         teamId: String? = null,
         slug2: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): GlobalConfig.UpdateEdgeConfigResponse {
-        return updateEdgeConfigWithRawResponse(clientConfig, edgeConfigId, slug, teamId, slug2, options).data
+        return updateEdgeConfigWithRawResponse(
+                clientConfig,
+                edgeConfigId,
+                slug,
+                teamId,
+                slug2,
+                options,
+            )
+            .data
     }
 
-    /** [updateEdgeConfig], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [updateEdgeConfig], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun updateEdgeConfigWithRawResponse(
         clientConfig: ClientConfig,
         edgeConfigId: String,
         slug: String,
         teamId: String? = null,
         slug2: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<GlobalConfig.UpdateEdgeConfigResponse> {
         Validation.validateLength("slug", slug, Validation.LengthOpts(max = 64))
         Validation.validatePattern("slug", slug, "^[\\w-]+$")
@@ -180,10 +215,14 @@ internal object GlobalConfigUpdateEdgeConfigOperation {
                 "/v1/global-config" +
                     "/${SdkClient.encodePathSegment(edgeConfigId, name = "edgeConfigId")}",
                 config = clientConfig,
-                query = mapOf("teamId" to SdkClient.queryValue(teamId), "slug" to SdkClient.queryValue(slug2)),
+                query =
+                    mapOf(
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug2),
+                    ),
                 body = SdkClient.bodyMap("slug" to slug),
                 operationId = "updateEdgeConfig",
-                options = options
+                options = options,
             )
         )
     }
@@ -191,8 +230,8 @@ internal object GlobalConfigUpdateEdgeConfigOperation {
 
 internal object GlobalConfigDeleteEdgeConfigOperation {
     /**
-     * Deletes a Global Config by its identifier. Use `teamId` or `slug` to make the request on behalf of a team when
-     * needed; deletion removes the specified Global Config.
+     * Deletes a Global Config by its identifier. Use `teamId` or `slug` to make the request on
+     * behalf of a team when needed; deletion removes the specified Global Config.
      *
      * Delete a Global Config by id.
      *
@@ -204,18 +243,22 @@ internal object GlobalConfigDeleteEdgeConfigOperation {
         edgeConfigId: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
-        return deleteEdgeConfigWithRawResponse(clientConfig, edgeConfigId, teamId, slug, options).data
+        return deleteEdgeConfigWithRawResponse(clientConfig, edgeConfigId, teamId, slug, options)
+            .data
     }
 
-    /** [deleteEdgeConfig], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [deleteEdgeConfig], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun deleteEdgeConfigWithRawResponse(
         clientConfig: ClientConfig,
         edgeConfigId: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -223,10 +266,14 @@ internal object GlobalConfigDeleteEdgeConfigOperation {
                 "/v1/global-config" +
                     "/${SdkClient.encodePathSegment(edgeConfigId, name = "edgeConfigId")}",
                 config = clientConfig,
-                query = mapOf("teamId" to SdkClient.queryValue(teamId), "slug" to SdkClient.queryValue(slug)),
+                query =
+                    mapOf(
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
                 operationId = "deleteEdgeConfig",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
-                options = options
+                options = options,
             )
         )
     }
@@ -234,8 +281,8 @@ internal object GlobalConfigDeleteEdgeConfigOperation {
 
 internal object GlobalConfigGetEdgeConfigItemsOperation {
     /**
-     * Lists all items in a Global Config. Use `edgeConfigId` to select the configuration, and `teamId` or `slug` to
-     * make the request on behalf of a team.
+     * Lists all items in a Global Config. Use `edgeConfigId` to select the configuration, and
+     * `teamId` or `slug` to make the request on behalf of a team.
      *
      * Returns all items of a Global Config.
      *
@@ -247,18 +294,22 @@ internal object GlobalConfigGetEdgeConfigItemsOperation {
         edgeConfigId: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<GlobalConfigItem> {
-        return getEdgeConfigItemsWithRawResponse(clientConfig, edgeConfigId, teamId, slug, options).data
+        return getEdgeConfigItemsWithRawResponse(clientConfig, edgeConfigId, teamId, slug, options)
+            .data
     }
 
-    /** [getEdgeConfigItems], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [getEdgeConfigItems], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun getEdgeConfigItemsWithRawResponse(
         clientConfig: ClientConfig,
         edgeConfigId: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<GlobalConfigItem>> {
         Validation.validatePattern("edgeConfigId", edgeConfigId, "^ecfg_")
 
@@ -268,9 +319,13 @@ internal object GlobalConfigGetEdgeConfigItemsOperation {
                 "/v1/global-config" +
                     "/${SdkClient.encodePathSegment(edgeConfigId, name = "edgeConfigId")}/items",
                 config = clientConfig,
-                query = mapOf("teamId" to SdkClient.queryValue(teamId), "slug" to SdkClient.queryValue(slug)),
+                query =
+                    mapOf(
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
                 operationId = "getEdgeConfigItems",
-                options = options
+                options = options,
             )
         )
     }
@@ -278,8 +333,8 @@ internal object GlobalConfigGetEdgeConfigItemsOperation {
 
 internal object GlobalConfigPatchEdgeConfigItemsOperation {
     /**
-     * Updates multiple items in a Global Config in one request. Supply the required `items` array with the item
-     * operations to apply; the `edgeConfigId` must begin with the `ecfg_` prefix.
+     * Updates multiple items in a Global Config in one request. Supply the required `items` array
+     * with the item operations to apply; the `edgeConfigId` must begin with the `ecfg_` prefix.
      *
      * Update multiple Global Config Items in batch.
      *
@@ -292,19 +347,30 @@ internal object GlobalConfigPatchEdgeConfigItemsOperation {
         items: List<PatchEdgeConfigItemsRequestItemsItem>,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): GlobalConfig.PatchEdgeConfigItemsResponse {
-        return patchEdgeConfigItemsWithRawResponse(clientConfig, edgeConfigId, items, teamId, slug, options).data
+        return patchEdgeConfigItemsWithRawResponse(
+                clientConfig,
+                edgeConfigId,
+                items,
+                teamId,
+                slug,
+                options,
+            )
+            .data
     }
 
-    /** [patchEdgeConfigItems], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [patchEdgeConfigItems], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun patchEdgeConfigItemsWithRawResponse(
         clientConfig: ClientConfig,
         edgeConfigId: String,
         items: List<PatchEdgeConfigItemsRequestItemsItem>,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<GlobalConfig.PatchEdgeConfigItemsResponse> {
         Validation.validatePattern("edgeConfigId", edgeConfigId, "^ecfg_")
 
@@ -314,10 +380,14 @@ internal object GlobalConfigPatchEdgeConfigItemsOperation {
                 "/v1/global-config" +
                     "/${SdkClient.encodePathSegment(edgeConfigId, name = "edgeConfigId")}/items",
                 config = clientConfig,
-                query = mapOf("teamId" to SdkClient.queryValue(teamId), "slug" to SdkClient.queryValue(slug)),
+                query =
+                    mapOf(
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
                 body = SdkClient.bodyMap("items" to items),
                 operationId = "patchEdgeConfigItems",
-                options = options
+                options = options,
             )
         )
     }
@@ -325,8 +395,8 @@ internal object GlobalConfigPatchEdgeConfigItemsOperation {
 
 internal object GlobalConfigGetEdgeConfigSchemaOperation {
     /**
-     * Retrieves the schema associated with a Global Config. Use `edgeConfigId` to select the config and `teamId` or
-     * `slug` to make the request on behalf of a team when needed.
+     * Retrieves the schema associated with a Global Config. Use `edgeConfigId` to select the config
+     * and `teamId` or `slug` to make the request on behalf of a team when needed.
      *
      * Returns the schema of a Global Config.
      *
@@ -338,18 +408,22 @@ internal object GlobalConfigGetEdgeConfigSchemaOperation {
         edgeConfigId: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Map<String, Any> {
-        return getEdgeConfigSchemaWithRawResponse(clientConfig, edgeConfigId, teamId, slug, options).data
+        return getEdgeConfigSchemaWithRawResponse(clientConfig, edgeConfigId, teamId, slug, options)
+            .data
     }
 
-    /** [getEdgeConfigSchema], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [getEdgeConfigSchema], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun getEdgeConfigSchemaWithRawResponse(
         clientConfig: ClientConfig,
         edgeConfigId: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Map<String, Any>> {
         return SdkClient.request<Map<String, Any>>(
             SdkClient.RequestSpec(
@@ -357,9 +431,13 @@ internal object GlobalConfigGetEdgeConfigSchemaOperation {
                 "/v1/global-config" +
                     "/${SdkClient.encodePathSegment(edgeConfigId, name = "edgeConfigId")}/schema",
                 config = clientConfig,
-                query = mapOf("teamId" to SdkClient.queryValue(teamId), "slug" to SdkClient.queryValue(slug)),
+                query =
+                    mapOf(
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
                 operationId = "getEdgeConfigSchema",
-                options = options
+                options = options,
             )
         )
     }
@@ -367,8 +445,8 @@ internal object GlobalConfigGetEdgeConfigSchemaOperation {
 
 internal object GlobalConfigPatchEdgeConfigSchemaOperation {
     /**
-     * Updates the schema for a Global Config. Supply the required `definition` object; use `dryRun` to request a schema
-     * update without applying it, if supported by the API.
+     * Updates the schema for a Global Config. Supply the required `definition` object; use `dryRun`
+     * to request a schema update without applying it, if supported by the API.
      *
      * Update a Global Config's schema.
      *
@@ -382,20 +460,24 @@ internal object GlobalConfigPatchEdgeConfigSchemaOperation {
         dryRun: String? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Map<String, Any> {
         return patchEdgeConfigSchemaWithRawResponse(
-            clientConfig,
-            edgeConfigId,
-            definition,
-            dryRun,
-            teamId,
-            slug,
-            options
-        ).data
+                clientConfig,
+                edgeConfigId,
+                definition,
+                dryRun,
+                teamId,
+                slug,
+                options,
+            )
+            .data
     }
 
-    /** [patchEdgeConfigSchema], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [patchEdgeConfigSchema], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun patchEdgeConfigSchemaWithRawResponse(
         clientConfig: ClientConfig,
         edgeConfigId: String,
@@ -403,7 +485,7 @@ internal object GlobalConfigPatchEdgeConfigSchemaOperation {
         dryRun: String? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Map<String, Any>> {
         return SdkClient.request<Map<String, Any>>(
             SdkClient.RequestSpec(
@@ -411,14 +493,15 @@ internal object GlobalConfigPatchEdgeConfigSchemaOperation {
                 "/v1/global-config" +
                     "/${SdkClient.encodePathSegment(edgeConfigId, name = "edgeConfigId")}/schema",
                 config = clientConfig,
-                query = mapOf(
-                    "dryRun" to SdkClient.queryValue(dryRun),
-                    "teamId" to SdkClient.queryValue(teamId),
-                    "slug" to SdkClient.queryValue(slug)
-                ),
+                query =
+                    mapOf(
+                        "dryRun" to SdkClient.queryValue(dryRun),
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
                 body = SdkClient.bodyMap("definition" to definition),
                 operationId = "patchEdgeConfigSchema",
-                options = options
+                options = options,
             )
         )
     }
@@ -426,8 +509,8 @@ internal object GlobalConfigPatchEdgeConfigSchemaOperation {
 
 internal object GlobalConfigDeleteEdgeConfigSchemaOperation {
     /**
-     * Deletes the schema associated with a Global Config. Use `edgeConfigId` to select the config and `teamId` or
-     * `slug` to make the request on behalf of a team when needed.
+     * Deletes the schema associated with a Global Config. Use `edgeConfigId` to select the config
+     * and `teamId` or `slug` to make the request on behalf of a team when needed.
      *
      * Deletes the schema of existing Global Config.
      *
@@ -439,18 +522,28 @@ internal object GlobalConfigDeleteEdgeConfigSchemaOperation {
         edgeConfigId: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
-        return deleteEdgeConfigSchemaWithRawResponse(clientConfig, edgeConfigId, teamId, slug, options).data
+        return deleteEdgeConfigSchemaWithRawResponse(
+                clientConfig,
+                edgeConfigId,
+                teamId,
+                slug,
+                options,
+            )
+            .data
     }
 
-    /** [deleteEdgeConfigSchema], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [deleteEdgeConfigSchema], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun deleteEdgeConfigSchemaWithRawResponse(
         clientConfig: ClientConfig,
         edgeConfigId: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -458,10 +551,14 @@ internal object GlobalConfigDeleteEdgeConfigSchemaOperation {
                 "/v1/global-config" +
                     "/${SdkClient.encodePathSegment(edgeConfigId, name = "edgeConfigId")}/schema",
                 config = clientConfig,
-                query = mapOf("teamId" to SdkClient.queryValue(teamId), "slug" to SdkClient.queryValue(slug)),
+                query =
+                    mapOf(
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
                 operationId = "deleteEdgeConfigSchema",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
-                options = options
+                options = options,
             )
         )
     }
@@ -469,8 +566,9 @@ internal object GlobalConfigDeleteEdgeConfigSchemaOperation {
 
 internal object GlobalConfigGetEdgeConfigItemOperation {
     /**
-     * Retrieves a specific item from a Global Config. Use `edgeConfigId` to select the configuration and
-     * `edgeConfigItemKey` to identify the item; `edgeConfigId` must begin with `ecfg_`.
+     * Retrieves a specific item from a Global Config. Use `edgeConfigId` to select the
+     * configuration and `edgeConfigItemKey` to identify the item; `edgeConfigId` must begin with
+     * `ecfg_`.
      *
      * Returns a specific Global Config Item.
      *
@@ -483,26 +581,30 @@ internal object GlobalConfigGetEdgeConfigItemOperation {
         edgeConfigItemKey: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): GlobalConfigItem {
         return getEdgeConfigItemWithRawResponse(
-            clientConfig,
-            edgeConfigId,
-            edgeConfigItemKey,
-            teamId,
-            slug,
-            options
-        ).data
+                clientConfig,
+                edgeConfigId,
+                edgeConfigItemKey,
+                teamId,
+                slug,
+                options,
+            )
+            .data
     }
 
-    /** [getEdgeConfigItem], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [getEdgeConfigItem], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun getEdgeConfigItemWithRawResponse(
         clientConfig: ClientConfig,
         edgeConfigId: String,
         edgeConfigItemKey: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<GlobalConfigItem> {
         Validation.validatePattern("edgeConfigId", edgeConfigId, "^ecfg_")
 
@@ -513,9 +615,13 @@ internal object GlobalConfigGetEdgeConfigItemOperation {
                     "/${SdkClient.encodePathSegment(edgeConfigId, name = "edgeConfigId")}/item" +
                     "/${SdkClient.encodePathSegment(edgeConfigItemKey, name = "edgeConfigItemKey")}",
                 config = clientConfig,
-                query = mapOf("teamId" to SdkClient.queryValue(teamId), "slug" to SdkClient.queryValue(slug)),
+                query =
+                    mapOf(
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
                 operationId = "getEdgeConfigItem",
-                options = options
+                options = options,
             )
         )
     }
@@ -523,9 +629,9 @@ internal object GlobalConfigGetEdgeConfigItemOperation {
 
 internal object GlobalConfigGetEdgeConfigTokensOperation {
     /**
-     * Lists the tokens associated with a Global Config. Use `edgeConfigId` to select the Global Config and optionally
-     * `teamId` or `slug` to make the request on behalf of a team. The response includes token metadata and a masked
-     * token representation.
+     * Lists the tokens associated with a Global Config. Use `edgeConfigId` to select the Global
+     * Config and optionally `teamId` or `slug` to make the request on behalf of a team. The
+     * response includes token metadata and a masked token representation.
      *
      * Returns all tokens of a Global Config.
      *
@@ -537,18 +643,22 @@ internal object GlobalConfigGetEdgeConfigTokensOperation {
         edgeConfigId: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<GlobalConfigToken> {
-        return getEdgeConfigTokensWithRawResponse(clientConfig, edgeConfigId, teamId, slug, options).data
+        return getEdgeConfigTokensWithRawResponse(clientConfig, edgeConfigId, teamId, slug, options)
+            .data
     }
 
-    /** [getEdgeConfigTokens], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [getEdgeConfigTokens], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun getEdgeConfigTokensWithRawResponse(
         clientConfig: ClientConfig,
         edgeConfigId: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<GlobalConfigToken>> {
         return SdkClient.request<List<GlobalConfigToken>>(
             SdkClient.RequestSpec(
@@ -556,9 +666,13 @@ internal object GlobalConfigGetEdgeConfigTokensOperation {
                 "/v1/global-config" +
                     "/${SdkClient.encodePathSegment(edgeConfigId, name = "edgeConfigId")}/tokens",
                 config = clientConfig,
-                query = mapOf("teamId" to SdkClient.queryValue(teamId), "slug" to SdkClient.queryValue(slug)),
+                query =
+                    mapOf(
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
                 operationId = "getEdgeConfigTokens",
-                options = options
+                options = options,
             )
         )
     }
@@ -566,8 +680,9 @@ internal object GlobalConfigGetEdgeConfigTokensOperation {
 
 internal object GlobalConfigDeleteEdgeConfigTokensOperation {
     /**
-     * Deletes one or more tokens from an existing Global Config. Provide token values or token IDs in the request body
-     * to choose which tokens to delete. Each supplied list must contain at least one item.
+     * Deletes one or more tokens from an existing Global Config. Provide token values or token IDs
+     * in the request body to choose which tokens to delete. Each supplied list must contain at
+     * least one item.
      *
      * Deletes one or more tokens of an existing Global Config.
      *
@@ -581,20 +696,24 @@ internal object GlobalConfigDeleteEdgeConfigTokensOperation {
         slug: String? = null,
         tokens: List<String>? = null,
         ids: List<String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return deleteEdgeConfigTokensWithRawResponse(
-            clientConfig,
-            edgeConfigId,
-            teamId,
-            slug,
-            tokens,
-            ids,
-            options
-        ).data
+                clientConfig,
+                edgeConfigId,
+                teamId,
+                slug,
+                tokens,
+                ids,
+                options,
+            )
+            .data
     }
 
-    /** [deleteEdgeConfigTokens], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [deleteEdgeConfigTokens], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun deleteEdgeConfigTokensWithRawResponse(
         clientConfig: ClientConfig,
         edgeConfigId: String,
@@ -602,7 +721,7 @@ internal object GlobalConfigDeleteEdgeConfigTokensOperation {
         slug: String? = null,
         tokens: List<String>? = null,
         ids: List<String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         Validation.validatePattern("edgeConfigId", edgeConfigId, "^ecfg_")
 
@@ -620,11 +739,19 @@ internal object GlobalConfigDeleteEdgeConfigTokensOperation {
                 "/v1/global-config" +
                     "/${SdkClient.encodePathSegment(edgeConfigId, name = "edgeConfigId")}/tokens",
                 config = clientConfig,
-                query = mapOf("teamId" to SdkClient.queryValue(teamId), "slug" to SdkClient.queryValue(slug)),
-                body = SdkClient.bodyMap("tokens" to SdkClient.omitIfNull(tokens), "ids" to SdkClient.omitIfNull(ids)),
+                query =
+                    mapOf(
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
+                body =
+                    SdkClient.bodyMap(
+                        "tokens" to SdkClient.omitIfNull(tokens),
+                        "ids" to SdkClient.omitIfNull(ids),
+                    ),
                 operationId = "deleteEdgeConfigTokens",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
-                options = options
+                options = options,
             )
         )
     }
@@ -632,9 +759,9 @@ internal object GlobalConfigDeleteEdgeConfigTokensOperation {
 
 internal object GlobalConfigGetEdgeConfigTokenOperation {
     /**
-     * Retrieves metadata for a specific Global Config token. Use `edgeConfigId` and `token` to identify the token whose
-     * metadata you need. The response includes a partially masked token representation and may include the full token
-     * for backwards compatibility.
+     * Retrieves metadata for a specific Global Config token. Use `edgeConfigId` and `token` to
+     * identify the token whose metadata you need. The response includes a partially masked token
+     * representation and may include the full token for backwards compatibility.
      *
      * Return meta data about a Global Config token.
      *
@@ -647,19 +774,30 @@ internal object GlobalConfigGetEdgeConfigTokenOperation {
         token: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): GlobalConfigToken {
-        return getEdgeConfigTokenWithRawResponse(clientConfig, edgeConfigId, token, teamId, slug, options).data
+        return getEdgeConfigTokenWithRawResponse(
+                clientConfig,
+                edgeConfigId,
+                token,
+                teamId,
+                slug,
+                options,
+            )
+            .data
     }
 
-    /** [getEdgeConfigToken], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [getEdgeConfigToken], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun getEdgeConfigTokenWithRawResponse(
         clientConfig: ClientConfig,
         edgeConfigId: String,
         token: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<GlobalConfigToken> {
         return SdkClient.request<GlobalConfigToken>(
             SdkClient.RequestSpec(
@@ -668,9 +806,13 @@ internal object GlobalConfigGetEdgeConfigTokenOperation {
                     "/${SdkClient.encodePathSegment(edgeConfigId, name = "edgeConfigId")}/token" +
                     "/${SdkClient.encodePathSegment(token, name = "token")}",
                 config = clientConfig,
-                query = mapOf("teamId" to SdkClient.queryValue(teamId), "slug" to SdkClient.queryValue(slug)),
+                query =
+                    mapOf(
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
                 operationId = "getEdgeConfigToken",
-                options = options
+                options = options,
             )
         )
     }
@@ -678,8 +820,8 @@ internal object GlobalConfigGetEdgeConfigTokenOperation {
 
 internal object GlobalConfigCreateEdgeConfigTokenOperation {
     /**
-     * Creates a token for an existing Global Config. Provide a `label` to identify the token, with a maximum length of
-     * 52 characters. The 201 response includes the new token and its ID.
+     * Creates a token for an existing Global Config. Provide a `label` to identify the token, with
+     * a maximum length of 52 characters. The 201 response includes the new token and its ID.
      *
      * Adds a token to an existing Global Config.
      *
@@ -692,19 +834,30 @@ internal object GlobalConfigCreateEdgeConfigTokenOperation {
         label: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): GlobalConfig.CreateEdgeConfigTokenResponse {
-        return createEdgeConfigTokenWithRawResponse(clientConfig, edgeConfigId, label, teamId, slug, options).data
+        return createEdgeConfigTokenWithRawResponse(
+                clientConfig,
+                edgeConfigId,
+                label,
+                teamId,
+                slug,
+                options,
+            )
+            .data
     }
 
-    /** [createEdgeConfigToken], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [createEdgeConfigToken], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun createEdgeConfigTokenWithRawResponse(
         clientConfig: ClientConfig,
         edgeConfigId: String,
         label: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<GlobalConfig.CreateEdgeConfigTokenResponse> {
         Validation.validatePattern("edgeConfigId", edgeConfigId, "^ecfg_")
 
@@ -716,10 +869,14 @@ internal object GlobalConfigCreateEdgeConfigTokenOperation {
                 "/v1/global-config" +
                     "/${SdkClient.encodePathSegment(edgeConfigId, name = "edgeConfigId")}/token",
                 config = clientConfig,
-                query = mapOf("teamId" to SdkClient.queryValue(teamId), "slug" to SdkClient.queryValue(slug)),
+                query =
+                    mapOf(
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
                 body = SdkClient.bodyMap("label" to label),
                 operationId = "createEdgeConfigToken",
-                options = options
+                options = options,
             )
         )
     }
@@ -728,8 +885,8 @@ internal object GlobalConfigCreateEdgeConfigTokenOperation {
 internal object GlobalConfigGetEdgeConfigBackupOperation {
     /**
      * Retrieves a specific version of a Global Config from backup storage. Use `edgeConfigId` and
-     * `edgeConfigBackupVersionId` to identify the configuration and backup version, and `teamId` or `slug` to make the
-     * request in a team context.
+     * `edgeConfigBackupVersionId` to identify the configuration and backup version, and `teamId` or
+     * `slug` to make the request in a team context.
      *
      * Retrieves a specific version of a Global Config from backup storage.
      *
@@ -742,26 +899,30 @@ internal object GlobalConfigGetEdgeConfigBackupOperation {
         edgeConfigBackupVersionId: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): GetEdgeConfigBackupResponse {
         return getEdgeConfigBackupWithRawResponse(
-            clientConfig,
-            edgeConfigId,
-            edgeConfigBackupVersionId,
-            teamId,
-            slug,
-            options
-        ).data
+                clientConfig,
+                edgeConfigId,
+                edgeConfigBackupVersionId,
+                teamId,
+                slug,
+                options,
+            )
+            .data
     }
 
-    /** [getEdgeConfigBackup], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [getEdgeConfigBackup], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun getEdgeConfigBackupWithRawResponse(
         clientConfig: ClientConfig,
         edgeConfigId: String,
         edgeConfigBackupVersionId: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<GetEdgeConfigBackupResponse> {
         return SdkClient.request<GetEdgeConfigBackupResponse>(
             SdkClient.RequestSpec(
@@ -770,9 +931,13 @@ internal object GlobalConfigGetEdgeConfigBackupOperation {
                     "/${SdkClient.encodePathSegment(edgeConfigId, name = "edgeConfigId")}/backups" +
                     "/${SdkClient.encodePathSegment(edgeConfigBackupVersionId, name = "edgeConfigBackupVersionId")}",
                 config = clientConfig,
-                query = mapOf("teamId" to SdkClient.queryValue(teamId), "slug" to SdkClient.queryValue(slug)),
+                query =
+                    mapOf(
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
                 operationId = "getEdgeConfigBackup",
-                options = options
+                options = options,
             )
         )
     }
@@ -780,9 +945,9 @@ internal object GlobalConfigGetEdgeConfigBackupOperation {
 
 internal object GlobalConfigRestoreEdgeConfigBackupOperation {
     /**
-     * Restores a specific backup version of a Global Config. Use `edgeConfigId` and `edgeConfigBackupVersionId` to
-     * select the Global Config and the version to restore. The response reports the resulting digest, previous digest,
-     * restored backup version, and status.
+     * Restores a specific backup version of a Global Config. Use `edgeConfigId` and
+     * `edgeConfigBackupVersionId` to select the Global Config and the version to restore. The
+     * response reports the resulting digest, previous digest, restored backup version, and status.
      *
      * Restores a Global Config backup.
      *
@@ -795,20 +960,22 @@ internal object GlobalConfigRestoreEdgeConfigBackupOperation {
         edgeConfigBackupVersionId: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): GlobalConfig.RestoreEdgeConfigBackupResponse {
         return restoreEdgeConfigBackupWithRawResponse(
-            clientConfig,
-            edgeConfigId,
-            edgeConfigBackupVersionId,
-            teamId,
-            slug,
-            options
-        ).data
+                clientConfig,
+                edgeConfigId,
+                edgeConfigBackupVersionId,
+                teamId,
+                slug,
+                options,
+            )
+            .data
     }
 
     /**
-     * [restoreEdgeConfigBackup], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [restoreEdgeConfigBackup], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun restoreEdgeConfigBackupWithRawResponse(
         clientConfig: ClientConfig,
@@ -816,7 +983,7 @@ internal object GlobalConfigRestoreEdgeConfigBackupOperation {
         edgeConfigBackupVersionId: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<GlobalConfig.RestoreEdgeConfigBackupResponse> {
         Validation.validatePattern("edgeConfigId", edgeConfigId, "^ecfg_")
 
@@ -828,9 +995,13 @@ internal object GlobalConfigRestoreEdgeConfigBackupOperation {
                     "/${SdkClient.encodePathSegment(edgeConfigBackupVersionId, name = "edgeConfigBackupVersionId")}" +
                     "/restore",
                 config = clientConfig,
-                query = mapOf("teamId" to SdkClient.queryValue(teamId), "slug" to SdkClient.queryValue(slug)),
+                query =
+                    mapOf(
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
                 operationId = "restoreEdgeConfigBackup",
-                options = options
+                options = options,
             )
         )
     }
@@ -838,9 +1009,9 @@ internal object GlobalConfigRestoreEdgeConfigBackupOperation {
 
 internal object GlobalConfigGetEdgeConfigBackupsOperation {
     /**
-     * Lists backups of a Global Config. Use `next` to continue from a pagination cursor, `limit` to control the number
-     * of results, and `metadata` to filter the backups. The response includes backup records and pagination
-     * information.
+     * Lists backups of a Global Config. Use `next` to continue from a pagination cursor, `limit` to
+     * control the number of results, and `metadata` to filter the backups. The response includes
+     * backup records and pagination information.
      *
      * Returns backups of a Global Config.
      *
@@ -855,21 +1026,25 @@ internal object GlobalConfigGetEdgeConfigBackupsOperation {
         metadata: String? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): GlobalConfig.GetEdgeConfigBackupsResponse {
         return getEdgeConfigBackupsWithRawResponse(
-            clientConfig,
-            edgeConfigId,
-            next,
-            limit,
-            metadata,
-            teamId,
-            slug,
-            options
-        ).data
+                clientConfig,
+                edgeConfigId,
+                next,
+                limit,
+                metadata,
+                teamId,
+                slug,
+                options,
+            )
+            .data
     }
 
-    /** [getEdgeConfigBackups], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [getEdgeConfigBackups], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun getEdgeConfigBackupsWithRawResponse(
         clientConfig: ClientConfig,
         edgeConfigId: String,
@@ -878,7 +1053,7 @@ internal object GlobalConfigGetEdgeConfigBackupsOperation {
         metadata: String? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<GlobalConfig.GetEdgeConfigBackupsResponse> {
         if (limit != null) {
             Validation.validateRange("limit", limit, Validation.RangeOpts(min = 0.0, max = 50.0))
@@ -890,15 +1065,16 @@ internal object GlobalConfigGetEdgeConfigBackupsOperation {
                 "/v1/global-config" +
                     "/${SdkClient.encodePathSegment(edgeConfigId, name = "edgeConfigId")}/backups",
                 config = clientConfig,
-                query = mapOf(
-                    "next" to SdkClient.queryValue(next),
-                    "limit" to SdkClient.queryValue(limit),
-                    "metadata" to SdkClient.queryValue(metadata),
-                    "teamId" to SdkClient.queryValue(teamId),
-                    "slug" to SdkClient.queryValue(slug)
-                ),
+                query =
+                    mapOf(
+                        "next" to SdkClient.queryValue(next),
+                        "limit" to SdkClient.queryValue(limit),
+                        "metadata" to SdkClient.queryValue(metadata),
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
                 operationId = "getEdgeConfigBackups",
-                options = options
+                options = options,
             )
         )
     }

@@ -28,14 +28,15 @@ typealias EmailAddress = String
 data class InternalServerError(
     val status: Long,
     val code: InternalServerErrorCodeEnum,
-    val message: String
+    val message: String,
 ) : SdkResource(), dev.octri.showcase.vercel.ErrorBody
 
-class InternalServerErrorCodeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is InternalServerErrorCodeEnum && value == other.value
+class InternalServerErrorCodeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is InternalServerErrorCodeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -43,39 +44,36 @@ class InternalServerErrorCodeEnum private constructor(
         @JvmField val INTERNAL_SERVER_ERROR = InternalServerErrorCodeEnum("internal_server_error")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = InternalServerErrorCodeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = InternalServerErrorCodeEnum(value)
     }
 }
 
-/**
- * Represents an error encountered while parsing a value to match the schema
- */
+/** Represents an error encountered while parsing a value to match the schema */
 data class Issue(
-    /**
-     * The path to the property where the issue occurred
-     */
+    /** The path to the property where the issue occurred */
     val path: List<PropertyKey>,
-    /**
-     * A descriptive message explaining the issue
-     */
-    val message: String
+    /** A descriptive message explaining the issue */
+    val message: String,
 ) : SdkResource()
 
 typealias Nameserver = String
 
 typealias NonEmptyTrimmedString = String
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class PropertyKeySymbol(
     @JsonProperty("_tag") val tag: PropertyKeySymbolTagEnum,
-    val key: String
+    val key: String,
 ) : SdkResource(), PropertyKey
 
-class PropertyKeySymbolTagEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is PropertyKeySymbolTagEnum && value == other.value
+class PropertyKeySymbolTagEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is PropertyKeySymbolTagEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -83,7 +81,8 @@ class PropertyKeySymbolTagEnum private constructor(
         @JvmField val SYMBOL = PropertyKeySymbolTagEnum("symbol")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = PropertyKeySymbolTagEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = PropertyKeySymbolTagEnum(value)
     }
 }
 
@@ -106,49 +105,54 @@ sealed interface PropertyKey {
                 }
             }
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                node.isNumber -> DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser, PropertyKey::class.java, "no PropertyKey branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                node.isNumber ->
+                    DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        PropertyKey::class.java,
+                        "no PropertyKey branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class StringValue(@get:JsonValue val value: String) : PropertyKey
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class DoubleValue(@get:JsonValue val value: Double) : PropertyKey
 
     companion object {
         fun of(value: String): PropertyKey = StringValue(value)
+
         fun of(value: Double): PropertyKey = DoubleValue(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class SearchDomainsResponseResultsItemWithAvailableFalse(
-    /**
-     * A valid domain name
-     */
+    /** A valid domain name */
     val domain: DomainName,
-    /**
-     * `false` means the domain is unavailable or its availability could not be confirmed.
-     */
-    val available: Boolean
+    /** `false` means the domain is unavailable or its availability could not be confirmed. */
+    val available: Boolean,
 ) : SdkResource(), SearchDomainsResponseResultsItem
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class SearchDomainsResponseResultsItemWithYears(
-    /**
-     * A valid domain name
-     */
+    /** A valid domain name */
     val domain: DomainName,
     val available: Boolean,
     val years: Double,
     val price: Double,
     val renewalPrice: Double,
-    val premium: Boolean
+    val premium: Boolean,
 ) : SdkResource(), SearchDomainsResponseResultsItem
 
 @JsonDeserialize(using = SearchDomainsResponseResultsItem.Deserializer::class)
@@ -161,45 +165,57 @@ sealed interface SearchDomainsResponseResultsItem {
         ): SearchDomainsResponseResultsItem {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val ownedType = SearchDomainsResponseResultsItemOwnedTypes.firstOrNull {
-                (keys, _) -> keys.any(node::has)
-            }?.second
-            val objectTypes: List<Class<out SearchDomainsResponseResultsItem>> = listOf(
-                SearchDomainsResponseResultsItemWithAvailableFalse::class.java,
-                SearchDomainsResponseResultsItemWithYears::class.java
-            )
-            dev.octri.showcase.vercel.sdkObjectBranch(
-                mapper,
-                node,
-                listOfNotNull(ownedType) + objectTypes
-            )?.let { return it }
+            val ownedType =
+                SearchDomainsResponseResultsItemOwnedTypes.firstOrNull { (keys, _) ->
+                        keys.any(node::has)
+                    }
+                    ?.second
+            val objectTypes: List<Class<out SearchDomainsResponseResultsItem>> =
+                listOf(
+                    SearchDomainsResponseResultsItemWithAvailableFalse::class.java,
+                    SearchDomainsResponseResultsItemWithYears::class.java,
+                )
+            dev.octri.showcase.vercel
+                .sdkObjectBranch(
+                    mapper,
+                    node,
+                    listOfNotNull(ownedType) + objectTypes,
+                )
+                ?.let {
+                    return it
+                }
             return when {
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    SearchDomainsResponseResultsItem::class.java,
-                    "no SearchDomainsResponseResultsItem branch accepts this payload")
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        SearchDomainsResponseResultsItem::class.java,
+                        "no SearchDomainsResponseResultsItem branch accepts this payload",
+                    )
             }
         }
     }
 }
 
-internal val SearchDomainsResponseResultsItemOwnedTypes: List<Pair<List<String>, Class<out SearchDomainsResponseResultsItem>>> =
+internal val SearchDomainsResponseResultsItemOwnedTypes:
+    List<Pair<List<String>, Class<out SearchDomainsResponseResultsItem>>> =
     listOf(
-    listOf("years", "price", "renewalPrice", "premium") to SearchDomainsResponseResultsItemWithYears::class.java,
-)
+        listOf("years", "price", "renewalPrice", "premium") to
+            SearchDomainsResponseResultsItemWithYears::class.java
+    )
 
 data class Unauthorized(
     val status: Long,
     val code: UnauthorizedCodeEnum,
     val message: String,
-    val reason: String? = null
+    val reason: String? = null,
 ) : SdkResource(), dev.octri.showcase.vercel.ErrorBody
 
-class UnauthorizedCodeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is UnauthorizedCodeEnum && value == other.value
+class UnauthorizedCodeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is UnauthorizedCodeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -207,6 +223,7 @@ class UnauthorizedCodeEnum private constructor(
         @JvmField val UNAUTHORIZED = UnauthorizedCodeEnum("unauthorized")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = UnauthorizedCodeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = UnauthorizedCodeEnum(value)
     }
 }

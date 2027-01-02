@@ -68,7 +68,7 @@ import dev.octri.showcase.vercel.models.SearchRepoResponse
 object Integrations {
     data class GitNamespacesResponseItemViewer(
         val canCreateApp: Boolean? = null,
-        val role: GitNamespacesResponseItemViewerRole? = null
+        val role: GitNamespacesResponseItemViewerRole? = null,
     ) : SdkResource()
 
     data class GitNamespacesResponseItem(
@@ -80,22 +80,22 @@ object Integrations {
         val isAccessRestricted: Boolean? = null,
         val name: String? = null,
         val requireReauth: Boolean? = null,
-        val viewer: GitNamespacesResponseItemViewer? = null
+        val viewer: GitNamespacesResponseItemViewer? = null,
     ) : SdkResource()
 
     data class GetBillingPlansResponsePlansItemDetailsItem(
         val label: String,
-        val value: String? = null
+        val value: String? = null,
     ) : SdkResource()
 
     data class GetBillingPlansResponsePlansItemHighlightedDetailsItem(
         val label: String,
-        val value: String? = null
+        val value: String? = null,
     ) : SdkResource()
 
     data class GetBillingPlansResponsePlansItemQuoteItem(
         val amount: String,
-        val line: String
+        val line: String,
     ) : SdkResource()
 
     data class GetBillingPlansResponsePlansItem(
@@ -109,34 +109,33 @@ object Integrations {
         val details: List<GetBillingPlansResponsePlansItemDetailsItem>? = null,
         val disabled: Boolean? = null,
         val effectiveDate: String? = null,
-        val highlightedDetails: List<GetBillingPlansResponsePlansItemHighlightedDetailsItem>? = null,
+        val highlightedDetails: List<GetBillingPlansResponsePlansItemHighlightedDetailsItem>? =
+            null,
         val initialCharge: String? = null,
         val maximumAmount: String? = null,
         val maximumAmountAutoPurchasePerPeriod: String? = null,
         val minimumAmount: String? = null,
         val preauthorizationAmount: Double? = null,
-        val quote: List<GetBillingPlansResponsePlansItemQuoteItem>? = null
+        val quote: List<GetBillingPlansResponsePlansItemQuoteItem>? = null,
     ) : SdkResource()
 
-    data class GetBillingPlansResponse(
-        val plans: List<GetBillingPlansResponsePlansItem>
-    ) : SdkResource()
+    data class GetBillingPlansResponse(val plans: List<GetBillingPlansResponsePlansItem>) :
+        SdkResource()
 
-    data class GetConfigurationProductsResponseConfiguration(
-        val id: String
-    ) : SdkResource()
+    data class GetConfigurationProductsResponseConfiguration(val id: String) : SdkResource()
 
     data class GetConfigurationProductsResponseIntegration(
         val id: String,
         val name: String,
-        val slug: String
+        val slug: String,
     ) : SdkResource()
 
     data class GetConfigurationProductsResponseProductsItemMetadataSchema(
-        val properties: Map<String, GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValue>,
+        val properties:
+            Map<String, GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValue>,
         val type: GetConfigurationProductsResponseProductsItemMetadataSchemaTypeEnum,
         val required: List<String>? = null,
-        @JsonProperty("ui:order") val uiOrder: List<String>? = null
+        @JsonProperty("ui:order") val uiOrder: List<String>? = null,
     ) : SdkResource()
 
     data class GetConfigurationProductsResponseProductsItemProtocolsAi(
@@ -146,11 +145,12 @@ object Integrations {
     data class GetConfigurationProductsResponseProductsItemProtocolsAuthentication(
         val status: GetConfigurationProductsResponseProductsItemProtocolsAuthenticationStatusEnum,
         /**
-         * The partner accepts Vercel-managed app URLs via `protocolSettings.authentication.appUrls` on
-         * provision-resource and update-resource, and reconciles them into its trusted-origin / redirect-URL allowlist.
-         * When absent, consumers surface the URL for a one-time manual registration instead.
+         * The partner accepts Vercel-managed app URLs via `protocolSettings.authentication.appUrls`
+         * on provision-resource and update-resource, and reconciles them into its trusted-origin /
+         * redirect-URL allowlist. When absent, consumers surface the URL for a one-time manual
+         * registration instead.
          */
-        val appUrlRegistrationSupport: Boolean? = null
+        val appUrlRegistrationSupport: Boolean? = null,
     ) : SdkResource()
 
     data class GetConfigurationProductsResponseProductsItemProtocolsChecks(
@@ -159,14 +159,14 @@ object Integrations {
 
     data class GetConfigurationProductsResponseProductsItemProtocolsExperimentation(
         val status: GetConfigurationProductsResponseProductsItemProtocolsExperimentationStatusEnum,
-        val edgeConfigSyncingSupport: Boolean? = null
+        val edgeConfigSyncingSupport: Boolean? = null,
     ) : SdkResource()
 
     data class GetConfigurationProductsResponseProductsItemProtocolsLogDrain(
         val status: GetConfigurationProductsResponseProductsItemProtocolsLogDrainStatusEnum,
         val endpoint: String,
         val format: GetConfigurationProductsResponseProductsItemProtocolsLogDrainFormatEnum,
-        val headers: Map<String, String>? = null
+        val headers: Map<String, String>? = null,
     ) : SdkResource()
 
     data class GetConfigurationProductsResponseProductsItemProtocolsMessaging(
@@ -184,19 +184,19 @@ object Integrations {
     data class GetConfigurationProductsResponseProductsItemProtocolsStorageRepl(
         val enabled: Boolean,
         val supportsReadOnlyMode: Boolean,
-        val welcomeMessage: String? = null
+        val welcomeMessage: String? = null,
     ) : SdkResource()
 
     data class GetConfigurationProductsResponseProductsItemProtocolsStorage(
         val status: GetConfigurationProductsResponseProductsItemProtocolsStorageStatusEnum,
-        val repl: GetConfigurationProductsResponseProductsItemProtocolsStorageRepl? = null
+        val repl: GetConfigurationProductsResponseProductsItemProtocolsStorageRepl? = null,
     ) : SdkResource()
 
     data class GetConfigurationProductsResponseProductsItemProtocolsTraceDrain(
         val status: GetConfigurationProductsResponseProductsItemProtocolsTraceDrainStatusEnum,
         val endpoint: String,
         val format: GetConfigurationProductsResponseProductsItemProtocolsTraceDrainFormatEnum,
-        val headers: Map<String, String>? = null
+        val headers: Map<String, String>? = null,
     ) : SdkResource()
 
     data class GetConfigurationProductsResponseProductsItemProtocolsVideo(
@@ -209,17 +209,20 @@ object Integrations {
 
     data class GetConfigurationProductsResponseProductsItemProtocols(
         val ai: GetConfigurationProductsResponseProductsItemProtocolsAi? = null,
-        val authentication: GetConfigurationProductsResponseProductsItemProtocolsAuthentication? = null,
+        val authentication: GetConfigurationProductsResponseProductsItemProtocolsAuthentication? =
+            null,
         val checks: GetConfigurationProductsResponseProductsItemProtocolsChecks? = null,
-        val experimentation: GetConfigurationProductsResponseProductsItemProtocolsExperimentation? = null,
+        val experimentation: GetConfigurationProductsResponseProductsItemProtocolsExperimentation? =
+            null,
         val logDrain: GetConfigurationProductsResponseProductsItemProtocolsLogDrain? = null,
         val messaging: GetConfigurationProductsResponseProductsItemProtocolsMessaging? = null,
-        val observability: GetConfigurationProductsResponseProductsItemProtocolsObservability? = null,
+        val observability: GetConfigurationProductsResponseProductsItemProtocolsObservability? =
+            null,
         val other: GetConfigurationProductsResponseProductsItemProtocolsOther? = null,
         val storage: GetConfigurationProductsResponseProductsItemProtocolsStorage? = null,
         val traceDrain: GetConfigurationProductsResponseProductsItemProtocolsTraceDrain? = null,
         val video: GetConfigurationProductsResponseProductsItemProtocolsVideo? = null,
-        val workflow: GetConfigurationProductsResponseProductsItemProtocolsWorkflow? = null
+        val workflow: GetConfigurationProductsResponseProductsItemProtocolsWorkflow? = null,
     ) : SdkResource()
 
     data class GetConfigurationProductsResponseProductsItem(
@@ -228,23 +231,27 @@ object Integrations {
         val name: String,
         val protocols: GetConfigurationProductsResponseProductsItemProtocols,
         val slug: String,
-        val primaryProtocol: GetConfigurationProductsResponseProductsItemPrimaryProtocolEnum? = null
+        val primaryProtocol: GetConfigurationProductsResponseProductsItemPrimaryProtocolEnum? =
+            null,
     ) : SdkResource()
 
     data class GetConfigurationProductsResponse(
         val configuration: GetConfigurationProductsResponseConfiguration,
         val integration: GetConfigurationProductsResponseIntegration,
-        val products: List<GetConfigurationProductsResponseProductsItem>
+        val products: List<GetConfigurationProductsResponseProductsItem>,
     ) : SdkResource()
 
     data class CreateIntegrationStoreDirectResponseStoreProjectsMetadataItemDeploymentsActionsItem(
         val environments: List<String>,
-        val slug: String
+        val slug: String,
     ) : SdkResource()
 
     data class CreateIntegrationStoreDirectResponseStoreProjectsMetadataItemDeployments(
-        val actions: List<CreateIntegrationStoreDirectResponseStoreProjectsMetadataItemDeploymentsActionsItem>,
-        val required: Boolean
+        val actions:
+            List<
+                CreateIntegrationStoreDirectResponseStoreProjectsMetadataItemDeploymentsActionsItem
+            >,
+        val required: Boolean,
     ) : SdkResource()
 
     data class CreateIntegrationStoreDirectResponseStoreProjectsMetadataItem(
@@ -254,10 +261,12 @@ object Integrations {
         val id: String,
         val name: String,
         val projectId: String,
-        val deployments: CreateIntegrationStoreDirectResponseStoreProjectsMetadataItemDeployments? = null,
-        val framework: CreateIntegrationStoreDirectResponseStoreProjectsMetadataItemFrameworkEnum? = null,
+        val deployments: CreateIntegrationStoreDirectResponseStoreProjectsMetadataItemDeployments? =
+            null,
+        val framework: CreateIntegrationStoreDirectResponseStoreProjectsMetadataItemFrameworkEnum? =
+            null,
         val latestDeployment: String? = null,
-        val makeEnvVarsSensitive: Boolean? = null
+        val makeEnvVarsSensitive: Boolean? = null,
     ) : SdkResource()
 
     data class CreateIntegrationStoreDirectResponseStoreProductIntegrationCapabilities(
@@ -274,13 +283,14 @@ object Integrations {
         val nativeImportResource: Boolean? = null,
         val provisioning: Boolean? = null,
         val requiresBrowserInstall: Boolean? = null,
-        val secretRotation: CreateIntegrationStoreDirectResponseStoreProductIntegrationCapabilitiesSecretRotation? =
+        val secretRotation:
+            CreateIntegrationStoreDirectResponseStoreProductIntegrationCapabilitiesSecretRotation? =
             null,
         val sso: Boolean? = null,
         val templateCloneOnly: Boolean? = null,
         val transferable: Boolean? = null,
         val updateConfiguration: Boolean? = null,
-        val v0Flavors: Boolean? = null
+        val v0Flavors: Boolean? = null,
     ) : SdkResource()
 
     data class CreateIntegrationStoreDirectResponseStoreProductIntegration(
@@ -288,9 +298,10 @@ object Integrations {
         val id: String,
         val name: String,
         val slug: String,
-        val capabilities: CreateIntegrationStoreDirectResponseStoreProductIntegrationCapabilities? = null,
+        val capabilities: CreateIntegrationStoreDirectResponseStoreProductIntegrationCapabilities? =
+            null,
         val flags: List<String>? = null,
-        val supportsInstallationBillingPlans: Boolean? = null
+        val supportsInstallationBillingPlans: Boolean? = null,
     ) : SdkResource()
 
     data class CreateIntegrationStoreDirectResponseStoreProductCapabilities(
@@ -306,55 +317,65 @@ object Integrations {
         val nativeImportResource: Boolean? = null,
         val projects: Boolean? = null,
         val sandbox: Boolean? = null,
-        val secretRotation: CreateIntegrationStoreDirectResponseStoreProductCapabilitiesSecretRotation? = null,
+        val secretRotation:
+            CreateIntegrationStoreDirectResponseStoreProductCapabilitiesSecretRotation? =
+            null,
         val secretsSync: Boolean? = null,
         val sso: Boolean? = null,
         val transferable: Boolean? = null,
         val v0: Boolean? = null,
-        val v0Flavors: Boolean? = null
+        val v0Flavors: Boolean? = null,
     ) : SdkResource()
 
     data class CreateIntegrationStoreDirectResponseStoreProductMetadataSchema(
-        val properties: Map<String, CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaPropertiesValue>,
+        val properties:
+            Map<
+                String,
+                CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaPropertiesValue,
+            >,
         val type: CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaTypeEnum,
         val required: List<String>? = null,
-        @JsonProperty("ui:order") val uiOrder: List<String>? = null
+        @JsonProperty("ui:order") val uiOrder: List<String>? = null,
     ) : SdkResource()
 
     data class CreateIntegrationStoreDirectResponseStoreProductResourceLinksItem(
         val href: String,
-        val title: String
+        val title: String,
     ) : SdkResource()
 
     data class CreateIntegrationStoreDirectResponseStoreProductRepl(
         val enabled: Boolean,
         val supportsReadOnlyMode: Boolean,
-        val welcomeMessage: String? = null
+        val welcomeMessage: String? = null,
     ) : SdkResource()
 
     data class CreateIntegrationStoreDirectResponseStoreProductGuidesItemStepsItemActionsItem(
-        val type: CreateIntegrationStoreDirectResponseStoreProductGuidesItemStepsItemActionsItemTypeEnum
+        val type:
+            CreateIntegrationStoreDirectResponseStoreProductGuidesItemStepsItemActionsItemTypeEnum
     ) : SdkResource()
 
     data class CreateIntegrationStoreDirectResponseStoreProductGuidesItemStepsItem(
         val content: String,
         val title: String,
-        val actions: List<CreateIntegrationStoreDirectResponseStoreProductGuidesItemStepsItemActionsItem>? = null
+        val actions:
+            List<CreateIntegrationStoreDirectResponseStoreProductGuidesItemStepsItemActionsItem>? =
+            null,
     ) : SdkResource()
 
     data class CreateIntegrationStoreDirectResponseStoreProductGuidesItem(
         val framework: String,
         val steps: List<CreateIntegrationStoreDirectResponseStoreProductGuidesItemStepsItem>,
-        val title: String
+        val title: String,
     ) : SdkResource()
 
     data class CreateIntegrationStoreDirectResponseStoreProduct(
         val integration: CreateIntegrationStoreDirectResponseStoreProductIntegration,
         val integrationConfigurationId: String,
-        val supportedProtocols: List<CreateIntegrationStoreDirectResponseStoreProductSupportedProtocolsItemEnum>,
+        val supportedProtocols:
+            List<CreateIntegrationStoreDirectResponseStoreProductSupportedProtocolsItemEnum>,
         /**
-         * URLs to skills/guides for how AI agents should use this product. Providers can specify these to help agents
-         * understand how to interact with their integration.
+         * URLs to skills/guides for how AI agents should use this product. Providers can specify
+         * these to help agents understand how to interact with their integration.
          */
         val agentSkills: List<String>? = null,
         val capabilities: CreateIntegrationStoreDirectResponseStoreProductCapabilities? = null,
@@ -363,35 +384,41 @@ object Integrations {
         val id: String? = null,
         val metadataSchema: CreateIntegrationStoreDirectResponseStoreProductMetadataSchema? = null,
         val name: String? = null,
-        val projectConnectionScopes: List<CreateIntegrationStoreDirectResponseStoreProductProjectConnectionScopesItemEnum>? =
+        val projectConnectionScopes:
+            List<CreateIntegrationStoreDirectResponseStoreProductProjectConnectionScopesItemEnum>? =
             null,
-        val resourceLinks: List<CreateIntegrationStoreDirectResponseStoreProductResourceLinksItem>? = null,
+        val resourceLinks:
+            List<CreateIntegrationStoreDirectResponseStoreProductResourceLinksItem>? =
+            null,
         /**
-         * Custom resource title to display during installation and configuration. If not provided, defaults to
-         * protocol-based defaults.
+         * Custom resource title to display during installation and configuration. If not provided,
+         * defaults to protocol-based defaults.
          */
         val resourceTitle: String? = null,
         val shortDescription: String? = null,
-        @JsonProperty("showSSOLinkOnProjectConnection") val showSsoLinkOnProjectConnection: Boolean? = null,
+        @JsonProperty("showSSOLinkOnProjectConnection")
+        val showSsoLinkOnProjectConnection: Boolean? = null,
         val slug: String? = null,
         val tags: List<CreateIntegrationStoreDirectResponseStoreProductTagsItemEnum>? = null,
         val repl: CreateIntegrationStoreDirectResponseStoreProductRepl? = null,
         val guides: List<CreateIntegrationStoreDirectResponseStoreProductGuidesItem>? = null,
-        val logDrainStatus: CreateIntegrationStoreDirectResponseStoreProductLogDrainStatusEnum? = null,
-        val primaryProtocol: CreateIntegrationStoreDirectResponseStoreProductPrimaryProtocolEnum? = null
+        val logDrainStatus: CreateIntegrationStoreDirectResponseStoreProductLogDrainStatusEnum? =
+            null,
+        val primaryProtocol: CreateIntegrationStoreDirectResponseStoreProductPrimaryProtocolEnum? =
+            null,
     ) : SdkResource()
 
     data class CreateIntegrationStoreDirectResponseStoreSecretsItem(
         val length: Double,
         val name: String,
         val frameworkPublishable: Boolean? = null,
-        val nonSensitive: Boolean? = null
+        val nonSensitive: Boolean? = null,
     ) : SdkResource()
 
     data class CreateIntegrationStoreDirectResponseStoreProjectFilterGit(
         val providers: CreateIntegrationStoreDirectResponseStoreProjectFilterGitProviders,
         val owners: List<String>? = null,
-        val repos: List<String>? = null
+        val repos: List<String>? = null,
     ) : SdkResource()
 
     data class CreateIntegrationStoreDirectResponseStoreProjectFilter(
@@ -400,17 +427,17 @@ object Integrations {
 
     data class CreateIntegrationStoreDirectResponseStoreBillingPlanDetailsItem(
         val label: String,
-        val value: String? = null
+        val value: String? = null,
     ) : SdkResource()
 
     data class CreateIntegrationStoreDirectResponseStoreBillingPlanHighlightedDetailsItem(
         val label: String,
-        val value: String? = null
+        val value: String? = null,
     ) : SdkResource()
 
     data class CreateIntegrationStoreDirectResponseStoreBillingPlanQuoteItem(
         val amount: String,
-        val line: String
+        val line: String,
     ) : SdkResource()
 
     data class CreateIntegrationStoreDirectResponseStoreBillingPlan(
@@ -424,14 +451,15 @@ object Integrations {
         val details: List<CreateIntegrationStoreDirectResponseStoreBillingPlanDetailsItem>? = null,
         val disabled: Boolean? = null,
         val effectiveDate: String? = null,
-        val highlightedDetails: List<CreateIntegrationStoreDirectResponseStoreBillingPlanHighlightedDetailsItem>? =
+        val highlightedDetails:
+            List<CreateIntegrationStoreDirectResponseStoreBillingPlanHighlightedDetailsItem>? =
             null,
         val initialCharge: String? = null,
         val maximumAmount: String? = null,
         val maximumAmountAutoPurchasePerPeriod: String? = null,
         val minimumAmount: String? = null,
         val preauthorizationAmount: Double? = null,
-        val quote: List<CreateIntegrationStoreDirectResponseStoreBillingPlanQuoteItem>? = null
+        val quote: List<CreateIntegrationStoreDirectResponseStoreBillingPlanQuoteItem>? = null,
     ) : SdkResource()
 
     data class CreateIntegrationStoreDirectResponseStoreCapabilities(
@@ -441,27 +469,33 @@ object Integrations {
         val mcp: Boolean? = null,
         val mcpReadonly: Boolean? = null,
         val projects: Boolean? = null,
-        val secretRotation: CreateIntegrationStoreDirectResponseStoreCapabilitiesSecretRotation? = null,
+        val secretRotation: CreateIntegrationStoreDirectResponseStoreCapabilitiesSecretRotation? =
+            null,
         val secretsSync: Boolean? = null,
         val sso: Boolean? = null,
         val transferable: Boolean? = null,
-        val v0: Boolean? = null
+        val v0: Boolean? = null,
     ) : SdkResource()
 
     data class CreateIntegrationStoreDirectResponseStoreNotification(
         val level: CreateIntegrationStoreDirectResponseStoreNotificationLevelEnum,
         val title: String,
         val href: String? = null,
-        val message: String? = null
+        val message: String? = null,
     ) : SdkResource()
 
     data class CreateIntegrationStoreDirectResponseStoreProtocolSettingsAuthenticationAppUrlsItem(
-        val target: CreateIntegrationStoreDirectResponseStoreProtocolSettingsAuthenticationAppUrlsItemTargetEnum,
-        val url: String
+        val target:
+            CreateIntegrationStoreDirectResponseStoreProtocolSettingsAuthenticationAppUrlsItemTargetEnum,
+        val url: String,
     ) : SdkResource()
 
     data class CreateIntegrationStoreDirectResponseStoreProtocolSettingsAuthentication(
-        val appUrls: List<CreateIntegrationStoreDirectResponseStoreProtocolSettingsAuthenticationAppUrlsItem>? = null
+        val appUrls:
+            List<
+                CreateIntegrationStoreDirectResponseStoreProtocolSettingsAuthenticationAppUrlsItem
+            >? =
+            null
     ) : SdkResource()
 
     data class CreateIntegrationStoreDirectResponseStoreProtocolSettingsExperimentation(
@@ -469,12 +503,16 @@ object Integrations {
         val edgeConfigSyncingEnabled: Boolean? = null,
         val edgeConfigTokenId: String? = null,
         val globalConfigId: String? = null,
-        val globalConfigSyncingEnabled: Boolean? = null
+        val globalConfigSyncingEnabled: Boolean? = null,
     ) : SdkResource()
 
     data class CreateIntegrationStoreDirectResponseStoreProtocolSettings(
-        val authentication: CreateIntegrationStoreDirectResponseStoreProtocolSettingsAuthentication? = null,
-        val experimentation: CreateIntegrationStoreDirectResponseStoreProtocolSettingsExperimentation? = null
+        val authentication:
+            CreateIntegrationStoreDirectResponseStoreProtocolSettingsAuthentication? =
+            null,
+        val experimentation:
+            CreateIntegrationStoreDirectResponseStoreProtocolSettingsExperimentation? =
+            null,
     ) : SdkResource()
 
     data class CreateIntegrationStoreDirectResponseStore(
@@ -489,36 +527,28 @@ object Integrations {
         val billingPlan: CreateIntegrationStoreDirectResponseStoreBillingPlan? = null,
         val capabilities: CreateIntegrationStoreDirectResponseStoreCapabilities? = null,
         val directPartnerConsoleUrl: String? = null,
-        val externalResourceStatus: CreateIntegrationStoreDirectResponseStoreExternalResourceStatusEnum? = null,
+        val externalResourceStatus:
+            CreateIntegrationStoreDirectResponseStoreExternalResourceStatusEnum? =
+            null,
         val metadata: Map<String, CreateIntegrationStoreDirectResponseStoreMetadataValue>? = null,
         val notification: CreateIntegrationStoreDirectResponseStoreNotification? = null,
         val ownership: CreateIntegrationStoreDirectResponseStoreOwnershipEnum? = null,
         /**
-         * The ID of the parent resource. Used to establish a parent-child relationship between resources, such as
-         * sandbox resources linking to their owner account resource.
+         * The ID of the parent resource. Used to establish a parent-child relationship between
+         * resources, such as sandbox resources linking to their owner account resource.
          */
         val parentId: String? = null,
         val protocolSettings: CreateIntegrationStoreDirectResponseStoreProtocolSettings? = null,
-        /**
-         * The timestamp when secret rotation was completed.
-         */
+        /** The timestamp when secret rotation was completed. */
         val secretRotationCompletedAt: Double? = null,
-        /**
-         * The timestamp when secret rotation was requested.
-         */
+        /** The timestamp when secret rotation was requested. */
         val secretRotationRequestedAt: Double? = null,
-        /**
-         * The ID of the user/team who requested the secret rotation.
-         */
+        /** The ID of the user/team who requested the secret rotation. */
         val secretRotationRequestedBy: String? = null,
-        /**
-         * The reason for the secret rotation request.
-         */
+        /** The reason for the secret rotation request. */
         val secretRotationRequestedReason: String? = null,
-        /**
-         * The deployment targets that this resource is available for.
-         */
-        val targets: List<CreateIntegrationStoreDirectResponseStoreTargetsItemEnum>? = null
+        /** The deployment targets that this resource is available for. */
+        val targets: List<CreateIntegrationStoreDirectResponseStoreTargetsItemEnum>? = null,
     ) : SdkResource()
 
     data class CreateIntegrationStoreDirectResponse(
@@ -526,16 +556,16 @@ object Integrations {
     ) : SdkResource()
 
     /**
-     * Lists Git namespaces for a supported provider. Use `provider` to select a provider, or omit it to let the API
-     * infer the provider from the authenticated user; provide `host` when using a custom Git host. Set `viewerMetadata`
-     * to include viewer information for each namespace.
+     * Lists Git namespaces for a supported provider. Use `provider` to select a provider, or omit
+     * it to let the API infer the provider from the authenticated user; provide `host` when using a
+     * custom Git host. Set `viewerMetadata` to include viewer information for each namespace.
      */
     suspend fun gitNamespaces(
         clientConfig: ClientConfig,
         host: String? = null,
         provider: GitNamespacesProvider? = null,
         viewerMetadata: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<GitNamespacesResponseItem> =
         dev.octri.showcase.vercel.methods.IntegrationsGitNamespacesOperation.gitNamespaces(
             clientConfig,
@@ -546,29 +576,31 @@ object Integrations {
         )
 
     /**
-     * Lists Git namespaces for a supported provider. Use `provider` to select a provider, or omit it to let the API
-     * infer the provider from the authenticated user; provide `host` when using a custom Git host. Set `viewerMetadata`
-     * to include viewer information for each namespace.
+     * Lists Git namespaces for a supported provider. Use `provider` to select a provider, or omit
+     * it to let the API infer the provider from the authenticated user; provide `host` when using a
+     * custom Git host. Set `viewerMetadata` to include viewer information for each namespace.
      */
     suspend fun gitNamespacesWithRawResponse(
         clientConfig: ClientConfig,
         host: String? = null,
         provider: GitNamespacesProvider? = null,
         viewerMetadata: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<GitNamespacesResponseItem>> =
-        dev.octri.showcase.vercel.methods.IntegrationsGitNamespacesOperation.gitNamespacesWithRawResponse(
-            clientConfig,
-            host,
-            provider,
-            viewerMetadata,
-            options,
-        )
+        dev.octri.showcase.vercel.methods.IntegrationsGitNamespacesOperation
+            .gitNamespacesWithRawResponse(
+                clientConfig,
+                host,
+                provider,
+                viewerMetadata,
+                options,
+            )
 
     /**
-     * Searches for Git repositories linked to a namespace for a supported provider. Use `namespaceId` and `provider` to
-     * narrow the search, or omit them to let the API infer values from the authenticated user; `query` can filter the
-     * repositories. Supply `host` when using a custom Git host.
+     * Searches for Git repositories linked to a namespace for a supported provider. Use
+     * `namespaceId` and `provider` to narrow the search, or omit them to let the API infer values
+     * from the authenticated user; `query` can filter the repositories. Supply `host` when using a
+     * custom Git host.
      */
     suspend fun searchRepo(
         clientConfig: ClientConfig,
@@ -579,7 +611,7 @@ object Integrations {
         host: String? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SearchRepoResponse =
         dev.octri.showcase.vercel.methods.IntegrationsSearchRepoOperation.searchRepo(
             clientConfig,
@@ -594,9 +626,10 @@ object Integrations {
         )
 
     /**
-     * Searches for Git repositories linked to a namespace for a supported provider. Use `namespaceId` and `provider` to
-     * narrow the search, or omit them to let the API infer values from the authenticated user; `query` can filter the
-     * repositories. Supply `host` when using a custom Git host.
+     * Searches for Git repositories linked to a namespace for a supported provider. Use
+     * `namespaceId` and `provider` to narrow the search, or omit them to let the API infer values
+     * from the authenticated user; `query` can filter the repositories. Supply `host` when using a
+     * custom Git host.
      */
     suspend fun searchRepoWithRawResponse(
         clientConfig: ClientConfig,
@@ -607,7 +640,7 @@ object Integrations {
         host: String? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<SearchRepoResponse> =
         dev.octri.showcase.vercel.methods.IntegrationsSearchRepoOperation.searchRepoWithRawResponse(
             clientConfig,
@@ -622,9 +655,9 @@ object Integrations {
         )
 
     /**
-     * Lists billing plans for an integration and product. Use `integrationIdOrSlug` and `productIdOrSlug` to identify
-     * them, and use `source` to filter by the source of the request. You can also provide `integrationConfigurationId`
-     * or `metadata` to scope the plan lookup.
+     * Lists billing plans for an integration and product. Use `integrationIdOrSlug` and
+     * `productIdOrSlug` to identify them, and use `source` to filter by the source of the request.
+     * You can also provide `integrationConfigurationId` or `metadata` to scope the plan lookup.
      */
     suspend fun getBillingPlans(
         clientConfig: ClientConfig,
@@ -635,7 +668,7 @@ object Integrations {
         source: GetBillingPlansSource? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): GetBillingPlansResponse =
         dev.octri.showcase.vercel.methods.IntegrationsGetBillingPlansOperation.getBillingPlans(
             clientConfig,
@@ -650,9 +683,9 @@ object Integrations {
         )
 
     /**
-     * Lists billing plans for an integration and product. Use `integrationIdOrSlug` and `productIdOrSlug` to identify
-     * them, and use `source` to filter by the source of the request. You can also provide `integrationConfigurationId`
-     * or `metadata` to scope the plan lookup.
+     * Lists billing plans for an integration and product. Use `integrationIdOrSlug` and
+     * `productIdOrSlug` to identify them, and use `source` to filter by the source of the request.
+     * You can also provide `integrationConfigurationId` or `metadata` to scope the plan lookup.
      */
     suspend fun getBillingPlansWithRawResponse(
         clientConfig: ClientConfig,
@@ -663,24 +696,26 @@ object Integrations {
         source: GetBillingPlansSource? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<GetBillingPlansResponse> =
-        dev.octri.showcase.vercel.methods.IntegrationsGetBillingPlansOperation.getBillingPlansWithRawResponse(
-            clientConfig,
-            integrationIdOrSlug,
-            productIdOrSlug,
-            integrationConfigurationId,
-            metadata,
-            source,
-            teamId,
-            slug,
-            options,
-        )
+        dev.octri.showcase.vercel.methods.IntegrationsGetBillingPlansOperation
+            .getBillingPlansWithRawResponse(
+                clientConfig,
+                integrationIdOrSlug,
+                productIdOrSlug,
+                integrationConfigurationId,
+                metadata,
+                source,
+                teamId,
+                slug,
+                options,
+            )
 
     /**
-     * Connects a provisioned integration resource to a project. Supply `projectId` in the request body to establish the
-     * connection, and optionally choose which environments receive environment variables or mark those variables as
-     * sensitive. Use this operation for a resource that has already been provisioned through an integration.
+     * Connects a provisioned integration resource to a project. Supply `projectId` in the request
+     * body to establish the connection, and optionally choose which environments receive
+     * environment variables or mark those variables as sensitive. Use this operation for a resource
+     * that has already been provisioned through an integration.
      */
     suspend fun connectIntegrationResourceToProject(
         clientConfig: ClientConfig,
@@ -689,26 +724,29 @@ object Integrations {
         projectId: String,
         teamId: String? = null,
         slug: String? = null,
-        envVarEnvironments: List<ConnectIntegrationResourceToProjectBodyEnvVarEnvironmentsItem>? = null,
+        envVarEnvironments: List<ConnectIntegrationResourceToProjectBodyEnvVarEnvironmentsItem>? =
+            null,
         makeEnvVarsSensitive: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit =
-        dev.octri.showcase.vercel.methods.IntegrationsConnectIntegrationResourceToProjectOperation.connectIntegrationResourceToProject(
-            clientConfig,
-            integrationConfigurationId,
-            resourceId,
-            projectId,
-            teamId,
-            slug,
-            envVarEnvironments,
-            makeEnvVarsSensitive,
-            options,
-        )
+        dev.octri.showcase.vercel.methods.IntegrationsConnectIntegrationResourceToProjectOperation
+            .connectIntegrationResourceToProject(
+                clientConfig,
+                integrationConfigurationId,
+                resourceId,
+                projectId,
+                teamId,
+                slug,
+                envVarEnvironments,
+                makeEnvVarsSensitive,
+                options,
+            )
 
     /**
-     * Connects a provisioned integration resource to a project. Supply `projectId` in the request body to establish the
-     * connection, and optionally choose which environments receive environment variables or mark those variables as
-     * sensitive. Use this operation for a resource that has already been provisioned through an integration.
+     * Connects a provisioned integration resource to a project. Supply `projectId` in the request
+     * body to establish the connection, and optionally choose which environments receive
+     * environment variables or mark those variables as sensitive. Use this operation for a resource
+     * that has already been provisioned through an integration.
      */
     suspend fun connectIntegrationResourceToProjectWithRawResponse(
         clientConfig: ClientConfig,
@@ -717,26 +755,29 @@ object Integrations {
         projectId: String,
         teamId: String? = null,
         slug: String? = null,
-        envVarEnvironments: List<ConnectIntegrationResourceToProjectBodyEnvVarEnvironmentsItem>? = null,
+        envVarEnvironments: List<ConnectIntegrationResourceToProjectBodyEnvVarEnvironmentsItem>? =
+            null,
         makeEnvVarsSensitive: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> =
-        dev.octri.showcase.vercel.methods.IntegrationsConnectIntegrationResourceToProjectOperation.connectIntegrationResourceToProjectWithRawResponse(
-            clientConfig,
-            integrationConfigurationId,
-            resourceId,
-            projectId,
-            teamId,
-            slug,
-            envVarEnvironments,
-            makeEnvVarsSensitive,
-            options,
-        )
+        dev.octri.showcase.vercel.methods.IntegrationsConnectIntegrationResourceToProjectOperation
+            .connectIntegrationResourceToProjectWithRawResponse(
+                clientConfig,
+                integrationConfigurationId,
+                resourceId,
+                projectId,
+                teamId,
+                slug,
+                envVarEnvironments,
+                makeEnvVarsSensitive,
+                options,
+            )
 
     /**
-     * Lists integration configurations for the authenticated user or team. Set `view` to `account` or `project` to
-     * choose the configuration scope, and use the optional filters to narrow results by installation type, integration,
-     * or team. The `project` view excludes configurations generated for the authorization flow.
+     * Lists integration configurations for the authenticated user or team. Set `view` to `account`
+     * or `project` to choose the configuration scope, and use the optional filters to narrow
+     * results by installation type, integration, or team. The `project` view excludes
+     * configurations generated for the authorization flow.
      */
     suspend fun getConfigurations(
         clientConfig: ClientConfig,
@@ -745,7 +786,7 @@ object Integrations {
         integrationIdOrSlug: String? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): GetConfigurationsResponse =
         dev.octri.showcase.vercel.methods.IntegrationsGetConfigurationsOperation.getConfigurations(
             clientConfig,
@@ -758,9 +799,10 @@ object Integrations {
         )
 
     /**
-     * Lists integration configurations for the authenticated user or team. Set `view` to `account` or `project` to
-     * choose the configuration scope, and use the optional filters to narrow results by installation type, integration,
-     * or team. The `project` view excludes configurations generated for the authorization flow.
+     * Lists integration configurations for the authenticated user or team. Set `view` to `account`
+     * or `project` to choose the configuration scope, and use the optional filters to narrow
+     * results by installation type, integration, or team. The `project` view excludes
+     * configurations generated for the authorization flow.
      */
     suspend fun getConfigurationsWithRawResponse(
         clientConfig: ClientConfig,
@@ -769,28 +811,30 @@ object Integrations {
         integrationIdOrSlug: String? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<GetConfigurationsResponse> =
-        dev.octri.showcase.vercel.methods.IntegrationsGetConfigurationsOperation.getConfigurationsWithRawResponse(
-            clientConfig,
-            view,
-            installationType,
-            integrationIdOrSlug,
-            teamId,
-            slug,
-            options,
-        )
+        dev.octri.showcase.vercel.methods.IntegrationsGetConfigurationsOperation
+            .getConfigurationsWithRawResponse(
+                clientConfig,
+                view,
+                installationType,
+                integrationIdOrSlug,
+                teamId,
+                slug,
+                options,
+            )
 
     /**
-     * Retrieves an integration configuration by its identifier. Use `teamId` or `slug` to make the request on behalf of
-     * a team, and access is limited to the configuration's owner. The response contains the configuration details.
+     * Retrieves an integration configuration by its identifier. Use `teamId` or `slug` to make the
+     * request on behalf of a team, and access is limited to the configuration's owner. The response
+     * contains the configuration details.
      */
     suspend fun getConfiguration(
         clientConfig: ClientConfig,
         id: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): GetConfigurationResponse =
         dev.octri.showcase.vercel.methods.IntegrationsGetConfigurationOperation.getConfiguration(
             clientConfig,
@@ -801,108 +845,115 @@ object Integrations {
         )
 
     /**
-     * Retrieves an integration configuration by its identifier. Use `teamId` or `slug` to make the request on behalf of
-     * a team, and access is limited to the configuration's owner. The response contains the configuration details.
+     * Retrieves an integration configuration by its identifier. Use `teamId` or `slug` to make the
+     * request on behalf of a team, and access is limited to the configuration's owner. The response
+     * contains the configuration details.
      */
     suspend fun getConfigurationWithRawResponse(
         clientConfig: ClientConfig,
         id: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<GetConfigurationResponse> =
-        dev.octri.showcase.vercel.methods.IntegrationsGetConfigurationOperation.getConfigurationWithRawResponse(
-            clientConfig,
-            id,
-            teamId,
-            slug,
-            options,
-        )
+        dev.octri.showcase.vercel.methods.IntegrationsGetConfigurationOperation
+            .getConfigurationWithRawResponse(
+                clientConfig,
+                id,
+                teamId,
+                slug,
+                options,
+            )
 
     /**
-     * Deletes an integration configuration and all resources associated with it. Use `id` to identify the configuration
-     * and `teamId` or `slug` to make the request on behalf of a team. Deletion also removes associated webhooks, log
-     * drains, and project environment variables.
+     * Deletes an integration configuration and all resources associated with it. Use `id` to
+     * identify the configuration and `teamId` or `slug` to make the request on behalf of a team.
+     * Deletion also removes associated webhooks, log drains, and project environment variables.
      */
     suspend fun deleteConfiguration(
         clientConfig: ClientConfig,
         id: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit =
-        dev.octri.showcase.vercel.methods.IntegrationsDeleteConfigurationOperation.deleteConfiguration(
-            clientConfig,
-            id,
-            teamId,
-            slug,
-            options,
-        )
+        dev.octri.showcase.vercel.methods.IntegrationsDeleteConfigurationOperation
+            .deleteConfiguration(
+                clientConfig,
+                id,
+                teamId,
+                slug,
+                options,
+            )
 
     /**
-     * Deletes an integration configuration and all resources associated with it. Use `id` to identify the configuration
-     * and `teamId` or `slug` to make the request on behalf of a team. Deletion also removes associated webhooks, log
-     * drains, and project environment variables.
+     * Deletes an integration configuration and all resources associated with it. Use `id` to
+     * identify the configuration and `teamId` or `slug` to make the request on behalf of a team.
+     * Deletion also removes associated webhooks, log drains, and project environment variables.
      */
     suspend fun deleteConfigurationWithRawResponse(
         clientConfig: ClientConfig,
         id: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> =
-        dev.octri.showcase.vercel.methods.IntegrationsDeleteConfigurationOperation.deleteConfigurationWithRawResponse(
-            clientConfig,
-            id,
-            teamId,
-            slug,
-            options,
-        )
+        dev.octri.showcase.vercel.methods.IntegrationsDeleteConfigurationOperation
+            .deleteConfigurationWithRawResponse(
+                clientConfig,
+                id,
+                teamId,
+                slug,
+                options,
+            )
 
     /**
-     * Lists the products available for an integration configuration. Use `id` to select the configuration, and use
-     * `teamId` or `slug` when making the request on behalf of a team. Each product includes a `metadataSchema`
-     * describing its required and optional metadata fields.
+     * Lists the products available for an integration configuration. Use `id` to select the
+     * configuration, and use `teamId` or `slug` when making the request on behalf of a team. Each
+     * product includes a `metadataSchema` describing its required and optional metadata fields.
      */
     suspend fun getConfigurationProducts(
         clientConfig: ClientConfig,
         id: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): GetConfigurationProductsResponse =
-        dev.octri.showcase.vercel.methods.IntegrationsGetConfigurationProductsOperation.getConfigurationProducts(
-            clientConfig,
-            id,
-            teamId,
-            slug,
-            options,
-        )
+        dev.octri.showcase.vercel.methods.IntegrationsGetConfigurationProductsOperation
+            .getConfigurationProducts(
+                clientConfig,
+                id,
+                teamId,
+                slug,
+                options,
+            )
 
     /**
-     * Lists the products available for an integration configuration. Use `id` to select the configuration, and use
-     * `teamId` or `slug` when making the request on behalf of a team. Each product includes a `metadataSchema`
-     * describing its required and optional metadata fields.
+     * Lists the products available for an integration configuration. Use `id` to select the
+     * configuration, and use `teamId` or `slug` when making the request on behalf of a team. Each
+     * product includes a `metadataSchema` describing its required and optional metadata fields.
      */
     suspend fun getConfigurationProductsWithRawResponse(
         clientConfig: ClientConfig,
         id: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<GetConfigurationProductsResponse> =
-        dev.octri.showcase.vercel.methods.IntegrationsGetConfigurationProductsOperation.getConfigurationProductsWithRawResponse(
-            clientConfig,
-            id,
-            teamId,
-            slug,
-            options,
-        )
+        dev.octri.showcase.vercel.methods.IntegrationsGetConfigurationProductsOperation
+            .getConfigurationProductsWithRawResponse(
+                clientConfig,
+                id,
+                teamId,
+                slug,
+                options,
+            )
 
     /**
-     * Creates an integration store and handles free or paid billing plans. Supply `name`, `integrationConfigurationId`,
-     * and `integrationProductIdOrSlug`; omit `billingPlanId` to discover a free plan or provide one for a paid
-     * resource. Use `paymentMethodId` when you need to select a payment method other than the default.
+     * Creates an integration store and handles free or paid billing plans. Supply `name`,
+     * `integrationConfigurationId`, and `integrationProductIdOrSlug`; omit `billingPlanId` to
+     * discover a free plan or provide one for a paid resource. Use `paymentMethodId` when you need
+     * to select a payment method other than the default.
      */
     suspend fun createIntegrationStoreDirect(
         clientConfig: ClientConfig,
@@ -918,29 +969,31 @@ object Integrations {
         billingPlanId: String? = null,
         paymentMethodId: String? = null,
         prepaymentAmountCents: Double? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CreateIntegrationStoreDirectResponse =
-        dev.octri.showcase.vercel.methods.IntegrationsCreateIntegrationStoreDirectOperation.createIntegrationStoreDirect(
-            clientConfig,
-            name,
-            integrationConfigurationId,
-            integrationProductIdOrSlug,
-            teamId,
-            slug,
-            metadata,
-            externalId,
-            protocolSettings,
-            source,
-            billingPlanId,
-            paymentMethodId,
-            prepaymentAmountCents,
-            options,
-        )
+        dev.octri.showcase.vercel.methods.IntegrationsCreateIntegrationStoreDirectOperation
+            .createIntegrationStoreDirect(
+                clientConfig,
+                name,
+                integrationConfigurationId,
+                integrationProductIdOrSlug,
+                teamId,
+                slug,
+                metadata,
+                externalId,
+                protocolSettings,
+                source,
+                billingPlanId,
+                paymentMethodId,
+                prepaymentAmountCents,
+                options,
+            )
 
     /**
-     * Creates an integration store and handles free or paid billing plans. Supply `name`, `integrationConfigurationId`,
-     * and `integrationProductIdOrSlug`; omit `billingPlanId` to discover a free plan or provide one for a paid
-     * resource. Use `paymentMethodId` when you need to select a payment method other than the default.
+     * Creates an integration store and handles free or paid billing plans. Supply `name`,
+     * `integrationConfigurationId`, and `integrationProductIdOrSlug`; omit `billingPlanId` to
+     * discover a free plan or provide one for a paid resource. Use `paymentMethodId` when you need
+     * to select a payment method other than the default.
      */
     suspend fun createIntegrationStoreDirectWithRawResponse(
         clientConfig: ClientConfig,
@@ -956,22 +1009,23 @@ object Integrations {
         billingPlanId: String? = null,
         paymentMethodId: String? = null,
         prepaymentAmountCents: Double? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<CreateIntegrationStoreDirectResponse> =
-        dev.octri.showcase.vercel.methods.IntegrationsCreateIntegrationStoreDirectOperation.createIntegrationStoreDirectWithRawResponse(
-            clientConfig,
-            name,
-            integrationConfigurationId,
-            integrationProductIdOrSlug,
-            teamId,
-            slug,
-            metadata,
-            externalId,
-            protocolSettings,
-            source,
-            billingPlanId,
-            paymentMethodId,
-            prepaymentAmountCents,
-            options,
-        )
+        dev.octri.showcase.vercel.methods.IntegrationsCreateIntegrationStoreDirectOperation
+            .createIntegrationStoreDirectWithRawResponse(
+                clientConfig,
+                name,
+                integrationConfigurationId,
+                integrationProductIdOrSlug,
+                teamId,
+                slug,
+                metadata,
+                externalId,
+                protocolSettings,
+                source,
+                billingPlanId,
+                paymentMethodId,
+                prepaymentAmountCents,
+                options,
+            )
 }

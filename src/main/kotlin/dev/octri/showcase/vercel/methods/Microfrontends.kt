@@ -118,29 +118,26 @@ object Microfrontends {
         val uid: String,
         val username: String,
         val githubLogin: String? = null,
-        val gitlabLogin: String? = null
+        val gitlabLogin: String? = null,
     ) : SdkResource()
 
     data class GetMicrofrontendsInGroupResponseProjectsItemAliasItemDeploymentAliasError(
         val code: String,
-        val message: String
+        val message: String,
     ) : SdkResource()
 
     data class GetMicrofrontendsInGroupResponseProjectsItemAliasItemDeploymentBranchMatcher(
-        /**
-         * The pattern to match against branch names
-         */
+        /** The pattern to match against branch names */
         val pattern: String,
-        /**
-         * The type of matching to perform
-         */
-        val type: GetMicrofrontendsInGroupResponseProjectsItemAliasItemDeploymentBranchMatcherTypeEnum
+        /** The type of matching to perform */
+        val type:
+            GetMicrofrontendsInGroupResponseProjectsItemAliasItemDeploymentBranchMatcherTypeEnum,
     ) : SdkResource()
 
     data class GetMicrofrontendsInGroupResponseProjectsItemAliasItemDeploymentBuildsItem(
         val use: String,
         val dest: String? = null,
-        val src: String? = null
+        val src: String? = null,
     ) : SdkResource()
 
     data class GetMicrofrontendsInGroupResponseProjectsItemAliasItemDeploymentOidcTokenClaims(
@@ -156,197 +153,233 @@ object Microfrontends {
         @JsonProperty("custom_environment_id") val customEnvironmentId: String? = null,
         @JsonProperty("deployment_id") val deploymentId: String? = null,
         @JsonProperty("mfe_group_ids") val mfeGroupIds: List<String>? = null,
-        val plan: String? = null
+        val plan: String? = null,
     ) : SdkResource()
 
     class GetMicrofrontendsInGroupResponseProjectsItemAliasItemDeployment(
         val createdAt: Double,
         val createdIn: String,
-        @get:JsonInclude val creator: GetMicrofrontendsInGroupResponseProjectsItemAliasItemDeploymentCreator?,
+        @get:JsonInclude
+        val creator: GetMicrofrontendsInGroupResponseProjectsItemAliasItemDeploymentCreator?,
         val deploymentHostname: String,
         val id: String,
         val name: String,
         val plan: GetMicrofrontendsInGroupResponseProjectsItemAliasItemDeploymentPlanEnum,
         val private: Boolean,
-        val readyState: GetMicrofrontendsInGroupResponseProjectsItemAliasItemDeploymentReadyStateEnum,
+        val readyState:
+            GetMicrofrontendsInGroupResponseProjectsItemAliasItemDeploymentReadyStateEnum,
         val type: GetMicrofrontendsInGroupResponseProjectsItemAliasItemDeploymentTypeEnum,
         val url: String,
         val alias: List<String>? = null,
-        val aliasAssigned: GetMicrofrontendsInGroupResponseProjectsItemAliasItemDeploymentAliasAssigned? = null,
-        val aliasError: GetMicrofrontendsInGroupResponseProjectsItemAliasItemDeploymentAliasError? = null,
+        val aliasAssigned:
+            GetMicrofrontendsInGroupResponseProjectsItemAliasItemDeploymentAliasAssigned? =
+            null,
+        val aliasError: GetMicrofrontendsInGroupResponseProjectsItemAliasItemDeploymentAliasError? =
+            null,
         val aliasFinal: String? = null,
         val automaticAliases: List<String>? = null,
-        val branchMatcher: GetMicrofrontendsInGroupResponseProjectsItemAliasItemDeploymentBranchMatcher? = null,
-        val buildingAt: Double? = null,
-        val builds: List<GetMicrofrontendsInGroupResponseProjectsItemAliasItemDeploymentBuildsItem>? = null,
-        val checksConclusion: GetMicrofrontendsInGroupResponseProjectsItemAliasItemDeploymentChecksConclusionEnum? =
+        val branchMatcher:
+            GetMicrofrontendsInGroupResponseProjectsItemAliasItemDeploymentBranchMatcher? =
             null,
-        val checksState: GetMicrofrontendsInGroupResponseProjectsItemAliasItemDeploymentChecksStateEnum? = null,
+        val buildingAt: Double? = null,
+        val builds:
+            List<GetMicrofrontendsInGroupResponseProjectsItemAliasItemDeploymentBuildsItem>? =
+            null,
+        val checksConclusion:
+            GetMicrofrontendsInGroupResponseProjectsItemAliasItemDeploymentChecksConclusionEnum? =
+            null,
+        val checksState:
+            GetMicrofrontendsInGroupResponseProjectsItemAliasItemDeploymentChecksStateEnum? =
+            null,
         val connectBuildsEnabled: Boolean? = null,
         val connectConfigurationId: String? = null,
         val deletedAt: Double? = null,
         val forced: Boolean? = null,
         val meta: Map<String, String>? = null,
         val monorepoManager: String? = null,
-        val oidcTokenClaims: GetMicrofrontendsInGroupResponseProjectsItemAliasItemDeploymentOidcTokenClaims? = null,
-        /**
-         * Whether or not preview comments are enabled for the deployment
-         */
+        val oidcTokenClaims:
+            GetMicrofrontendsInGroupResponseProjectsItemAliasItemDeploymentOidcTokenClaims? =
+            null,
+        /** Whether or not preview comments are enabled for the deployment */
         val previewCommentsEnabled: Boolean? = null,
         val readyAt: Double? = null,
-        val readySubstate: GetMicrofrontendsInGroupResponseProjectsItemAliasItemDeploymentReadySubstateEnum? = null,
+        val readySubstate:
+            GetMicrofrontendsInGroupResponseProjectsItemAliasItemDeploymentReadySubstateEnum? =
+            null,
         val requestedAt: Double? = null,
         val target: String? = null,
         val teamId: String? = null,
-        /**
-         * Present for user creators; omitted for app/integration/system creators.
-         */
+        /** Present for user creators; omitted for app/integration/system creators. */
         val userId: String? = null,
-        val withCache: Boolean? = null
+        val withCache: Boolean? = null,
     ) : SdkResource()
 
     data class GetMicrofrontendsInGroupResponseProjectsItemAliasItem(
-        @get:JsonInclude val deployment: GetMicrofrontendsInGroupResponseProjectsItemAliasItemDeployment?,
+        @get:JsonInclude
+        val deployment: GetMicrofrontendsInGroupResponseProjectsItemAliasItemDeployment?,
         val domain: String,
         val environment: GetMicrofrontendsInGroupResponseProjectsItemAliasItemEnvironmentEnum,
         val target: GetMicrofrontendsInGroupResponseProjectsItemAliasItemTargetEnum,
-        val configuredBy: GetMicrofrontendsInGroupResponseProjectsItemAliasItemConfiguredByEnum? = null,
+        val configuredBy: GetMicrofrontendsInGroupResponseProjectsItemAliasItemConfiguredByEnum? =
+            null,
         val configuredChangedAt: Double? = null,
         val createdAt: Double? = null,
         val gitBranch: String? = null,
         val redirect: String? = null,
-        val redirectStatusCode: Double? = null
+        val redirectStatusCode: Double? = null,
     ) : SdkResource()
 
     data class GetMicrofrontendsInGroupResponseProjectsItemDefaultResourceConfigBuildMachineElasticTransition(
         val algorithmVersion: String,
         val at: Double,
-        val direction: GetMicrofrontendsInGroupResponseProjectsItemDefaultResourceConfigBuildMachineElasticTransitionDirectionEnum
+        val direction:
+            GetMicrofrontendsInGroupResponseProjectsItemDefaultResourceConfigBuildMachineElasticTransitionDirectionEnum,
     ) : SdkResource()
 
     data class GetMicrofrontendsInGroupResponseProjectsItemDefaultResourceConfigBuildQueue(
-        val configuration: GetMicrofrontendsInGroupResponseProjectsItemDefaultResourceConfigBuildQueueConfigurationEnum? =
+        val configuration:
+            GetMicrofrontendsInGroupResponseProjectsItemDefaultResourceConfigBuildQueueConfigurationEnum? =
             null
     ) : SdkResource()
 
     /**
-     * Server-owned Elastic assignment; responses may fall back to the legacy label. Not accepted as input. Memory is
-     * measured in MiB.
+     * Server-owned Elastic assignment; responses may fall back to the legacy label. Not accepted as
+     * input. Memory is measured in MiB.
      */
     data class GetMicrofrontendsInGroupResponseProjectsItemDefaultResourceConfigElasticBuildMachine(
         val cores: Double,
         /**
-         * Machine types an elastic decision can effectively apply or persist. The algorithm may consider Basic, but
-         * Basic is normalized to standard before an elastic decision becomes effective.
+         * Machine types an elastic decision can effectively apply or persist. The algorithm may
+         * consider Basic, but Basic is normalized to standard before an elastic decision becomes
+         * effective.
          */
-        val label: GetMicrofrontendsInGroupResponseProjectsItemDefaultResourceConfigElasticBuildMachineLabelEnum,
-        val memory: Double
+        val label:
+            GetMicrofrontendsInGroupResponseProjectsItemDefaultResourceConfigElasticBuildMachineLabelEnum,
+        val memory: Double,
     ) : SdkResource()
 
     data class GetMicrofrontendsInGroupResponseProjectsItemDefaultResourceConfig(
         val functionDefaultRegions: List<String>,
         val buildMachineElasticLastUpdated: Double? = null,
-        val buildMachineElasticReason: GetMicrofrontendsInGroupResponseProjectsItemDefaultResourceConfigBuildMachineElasticReasonEnum? =
+        val buildMachineElasticReason:
+            GetMicrofrontendsInGroupResponseProjectsItemDefaultResourceConfigBuildMachineElasticReasonEnum? =
             null,
-        val buildMachineElasticTransition: GetMicrofrontendsInGroupResponseProjectsItemDefaultResourceConfigBuildMachineElasticTransition? =
+        val buildMachineElasticTransition:
+            GetMicrofrontendsInGroupResponseProjectsItemDefaultResourceConfigBuildMachineElasticTransition? =
             null,
-        val buildMachineSelection: GetMicrofrontendsInGroupResponseProjectsItemDefaultResourceConfigBuildMachineSelectionEnum? =
+        val buildMachineSelection:
+            GetMicrofrontendsInGroupResponseProjectsItemDefaultResourceConfigBuildMachineSelectionEnum? =
             null,
-        val buildMachineType: GetMicrofrontendsInGroupResponseProjectsItemDefaultResourceConfigBuildMachineTypeEnum? =
+        val buildMachineType:
+            GetMicrofrontendsInGroupResponseProjectsItemDefaultResourceConfigBuildMachineTypeEnum? =
             null,
-        val buildQueue: GetMicrofrontendsInGroupResponseProjectsItemDefaultResourceConfigBuildQueue? = null,
+        val buildQueue:
+            GetMicrofrontendsInGroupResponseProjectsItemDefaultResourceConfigBuildQueue? =
+            null,
         val elasticConcurrencyEnabled: Boolean? = null,
         val enableFunctionsBeta: Boolean? = null,
         val fluid: Boolean? = null,
-        val functionDefaultMemoryType: GetMicrofrontendsInGroupResponseProjectsItemDefaultResourceConfigFunctionDefaultMemoryTypeEnum? =
+        val functionDefaultMemoryType:
+            GetMicrofrontendsInGroupResponseProjectsItemDefaultResourceConfigFunctionDefaultMemoryTypeEnum? =
             null,
         val functionDefaultTimeout: Double? = null,
         val functionZeroConfigFailover: Boolean? = null,
         @JsonProperty("isNSNBDisabled") val isNsnbDisabled: Boolean? = null,
         /**
-         * Server-owned Elastic assignment; responses may fall back to the legacy label. Not accepted as input. Memory
-         * is measured in MiB.
+         * Server-owned Elastic assignment; responses may fall back to the legacy label. Not
+         * accepted as input. Memory is measured in MiB.
          */
-        val elasticBuildMachine: GetMicrofrontendsInGroupResponseProjectsItemDefaultResourceConfigElasticBuildMachine? =
-            null
+        val elasticBuildMachine:
+            GetMicrofrontendsInGroupResponseProjectsItemDefaultResourceConfigElasticBuildMachine? =
+            null,
     ) : SdkResource()
 
     /**
-     * Retention policies for deployments. These are enforced at the project level, but we also maintain an instance of
-     * this at the team level as a default policy that gets applied to new projects.
+     * Retention policies for deployments. These are enforced at the project level, but we also
+     * maintain an instance of this at the team level as a default policy that gets applied to new
+     * projects.
      */
     data class GetMicrofrontendsInGroupResponseProjectsItemDeploymentExpiration(
         /**
-         * Minimum number of production deployments to keep for this project, even if they are over the production
-         * expiration limit.
+         * Minimum number of production deployments to keep for this project, even if they are over
+         * the production expiration limit.
          */
         val deploymentsToKeep: Double? = null,
         /**
-         * Number of days to keep non-production deployments (mostly preview deployments) before soft deletion.
+         * Number of days to keep non-production deployments (mostly preview deployments) before
+         * soft deletion.
          */
         val expirationDays: Double? = null,
-        /**
-         * Number of days to keep canceled deployments before soft deletion.
-         */
+        /** Number of days to keep canceled deployments before soft deletion. */
         val expirationDaysCanceled: Double? = null,
-        /**
-         * Number of days to keep errored deployments before soft deletion.
-         */
+        /** Number of days to keep errored deployments before soft deletion. */
         val expirationDaysErrored: Double? = null,
-        /**
-         * Number of days to keep production deployments before soft deletion.
-         */
-        val expirationDaysProduction: Double? = null
+        /** Number of days to keep production deployments before soft deletion. */
+        val expirationDaysProduction: Double? = null,
     ) : SdkResource()
 
     data class GetMicrofrontendsInGroupResponseProjectsItemResourceConfigBuildMachineElasticTransition(
         val algorithmVersion: String,
         val at: Double,
-        val direction: GetMicrofrontendsInGroupResponseProjectsItemResourceConfigBuildMachineElasticTransitionDirectionEnum
+        val direction:
+            GetMicrofrontendsInGroupResponseProjectsItemResourceConfigBuildMachineElasticTransitionDirectionEnum,
     ) : SdkResource()
 
     data class GetMicrofrontendsInGroupResponseProjectsItemResourceConfigBuildQueue(
-        val configuration: GetMicrofrontendsInGroupResponseProjectsItemResourceConfigBuildQueueConfigurationEnum? = null
+        val configuration:
+            GetMicrofrontendsInGroupResponseProjectsItemResourceConfigBuildQueueConfigurationEnum? =
+            null
     ) : SdkResource()
 
     /**
-     * Server-owned Elastic assignment; responses may fall back to the legacy label. Not accepted as input. Memory is
-     * measured in MiB.
+     * Server-owned Elastic assignment; responses may fall back to the legacy label. Not accepted as
+     * input. Memory is measured in MiB.
      */
     data class GetMicrofrontendsInGroupResponseProjectsItemResourceConfigElasticBuildMachine(
         val cores: Double,
         /**
-         * Machine types an elastic decision can effectively apply or persist. The algorithm may consider Basic, but
-         * Basic is normalized to standard before an elastic decision becomes effective.
+         * Machine types an elastic decision can effectively apply or persist. The algorithm may
+         * consider Basic, but Basic is normalized to standard before an elastic decision becomes
+         * effective.
          */
-        val label: GetMicrofrontendsInGroupResponseProjectsItemResourceConfigElasticBuildMachineLabelEnum,
-        val memory: Double
+        val label:
+            GetMicrofrontendsInGroupResponseProjectsItemResourceConfigElasticBuildMachineLabelEnum,
+        val memory: Double,
     ) : SdkResource()
 
     data class GetMicrofrontendsInGroupResponseProjectsItemResourceConfig(
         val functionDefaultRegions: List<String>,
         val buildMachineElasticLastUpdated: Double? = null,
-        val buildMachineElasticReason: GetMicrofrontendsInGroupResponseProjectsItemResourceConfigBuildMachineElasticReasonEnum? =
+        val buildMachineElasticReason:
+            GetMicrofrontendsInGroupResponseProjectsItemResourceConfigBuildMachineElasticReasonEnum? =
             null,
-        val buildMachineElasticTransition: GetMicrofrontendsInGroupResponseProjectsItemResourceConfigBuildMachineElasticTransition? =
+        val buildMachineElasticTransition:
+            GetMicrofrontendsInGroupResponseProjectsItemResourceConfigBuildMachineElasticTransition? =
             null,
-        val buildMachineSelection: GetMicrofrontendsInGroupResponseProjectsItemResourceConfigBuildMachineSelectionEnum? =
+        val buildMachineSelection:
+            GetMicrofrontendsInGroupResponseProjectsItemResourceConfigBuildMachineSelectionEnum? =
             null,
-        val buildMachineType: GetMicrofrontendsInGroupResponseProjectsItemResourceConfigBuildMachineTypeEnum? = null,
-        val buildQueue: GetMicrofrontendsInGroupResponseProjectsItemResourceConfigBuildQueue? = null,
+        val buildMachineType:
+            GetMicrofrontendsInGroupResponseProjectsItemResourceConfigBuildMachineTypeEnum? =
+            null,
+        val buildQueue: GetMicrofrontendsInGroupResponseProjectsItemResourceConfigBuildQueue? =
+            null,
         val elasticConcurrencyEnabled: Boolean? = null,
         val enableFunctionsBeta: Boolean? = null,
         val fluid: Boolean? = null,
-        val functionDefaultMemoryType: GetMicrofrontendsInGroupResponseProjectsItemResourceConfigFunctionDefaultMemoryTypeEnum? =
+        val functionDefaultMemoryType:
+            GetMicrofrontendsInGroupResponseProjectsItemResourceConfigFunctionDefaultMemoryTypeEnum? =
             null,
         val functionDefaultTimeout: Double? = null,
         val functionZeroConfigFailover: Boolean? = null,
         @JsonProperty("isNSNBDisabled") val isNsnbDisabled: Boolean? = null,
         /**
-         * Server-owned Elastic assignment; responses may fall back to the legacy label. Not accepted as input. Memory
-         * is measured in MiB.
+         * Server-owned Elastic assignment; responses may fall back to the legacy label. Not
+         * accepted as input. Memory is measured in MiB.
          */
-        val elasticBuildMachine: GetMicrofrontendsInGroupResponseProjectsItemResourceConfigElasticBuildMachine? = null
+        val elasticBuildMachine:
+            GetMicrofrontendsInGroupResponseProjectsItemResourceConfigElasticBuildMachine? =
+            null,
     ) : SdkResource()
 
     data class GetMicrofrontendsInGroupResponseProjectsItemAnalytics(
@@ -356,22 +389,22 @@ object Microfrontends {
         val canceledAt: Double? = null,
         val paidAt: Double? = null,
         val sampleRatePercent: Double? = null,
-        val spendLimitInDollars: Double? = null
+        val spendLimitInDollars: Double? = null,
     ) : SdkResource()
 
     data class GetMicrofrontendsInGroupResponseProjectsItemBlobs(
         /**
-         * Marks the team-level, Vercel-managed default blob project (`vercel-blob-default-project`) that orphan blob
-         * stores are scoped to when connected without an explicit project. Set only by internal storage flows and
-         * immutable after creation — guards rely on it to protect the connected stores from being lost when the project
-         * is deleted or transferred.
+         * Marks the team-level, Vercel-managed default blob project (`vercel-blob-default-project`)
+         * that orphan blob stores are scoped to when connected without an explicit project. Set
+         * only by internal storage flows and immutable after creation — guards rely on it to
+         * protect the connected stores from being lost when the project is deleted or transferred.
          */
         val isDefaultApp: Boolean? = null
     ) : SdkResource()
 
     data class GetMicrofrontendsInGroupResponseProjectsItemConnectConfigurationsItemAws(
         val subnetIds: List<String>,
-        val securityGroupId: String? = null
+        val securityGroupId: String? = null,
     ) : SdkResource()
 
     data class GetMicrofrontendsInGroupResponseProjectsItemConnectConfigurationsItem(
@@ -382,92 +415,76 @@ object Microfrontends {
         val passive: Boolean,
         val updatedAt: Double,
         val aws: GetMicrofrontendsInGroupResponseProjectsItemConnectConfigurationsItemAws? = null,
-        val dc: String? = null
+        val dc: String? = null,
     ) : SdkResource()
 
     data class GetMicrofrontendsInGroupResponseProjectsItemCronsDefinitionsItem(
-        /**
-         * The hostname that should be used.
-         */
+        /** The hostname that should be used. */
         val host: String,
-        /**
-         * The path that should be called for the cronjob.
-         */
+        /** The path that should be called for the cronjob. */
         val path: String,
-        /**
-         * The cron expression.
-         */
+        /** The cron expression. */
         val schedule: String,
-        /**
-         * A human-readable description of what this cron job does.
-         */
+        /** A human-readable description of what this cron job does. */
         val description: String? = null,
         /**
-         * Whether the host was inferred from the production deployment URL rather than explicitly provided.
+         * Whether the host was inferred from the production deployment URL rather than explicitly
+         * provided.
          */
         val hostInferred: Boolean? = null,
         /**
-         * The origin of this definition. 'api' means created via the API. Undefined means it originated from a
-         * deployment (vercel.json).
+         * The origin of this definition. 'api' means created via the API. Undefined means it
+         * originated from a deployment (vercel.json).
          */
-        val source: GetMicrofrontendsInGroupResponseProjectsItemCronsDefinitionsItemSourceEnum? = null
+        val source: GetMicrofrontendsInGroupResponseProjectsItemCronsDefinitionsItemSourceEnum? =
+            null,
     ) : SdkResource()
 
     data class GetMicrofrontendsInGroupResponseProjectsItemCrons(
         val definitions: List<GetMicrofrontendsInGroupResponseProjectsItemCronsDefinitionsItem>,
-        /**
-         * The ID of the Deployment from which the definitions originated.
-         */
+        /** The ID of the Deployment from which the definitions originated. */
         @get:JsonInclude val deploymentId: String?,
-        /**
-         * The time the feature was disabled for this project.
-         */
+        /** The time the feature was disabled for this project. */
         @get:JsonInclude val disabledAt: Double?,
         /**
-         * The time the feature was enabled for this project. Note: It enables automatically with the first Deployment
-         * that outputs cronjobs.
+         * The time the feature was enabled for this project. Note: It enables automatically with
+         * the first Deployment that outputs cronjobs.
          */
         val enabledAt: Double,
-        val updatedAt: Double
+        val updatedAt: Double,
     ) : SdkResource()
 
-    /**
-     * Configuration for matching git branches to this environment
-     */
+    /** Configuration for matching git branches to this environment */
     data class GetMicrofrontendsInGroupResponseProjectsItemCustomEnvironmentsItemBranchMatcher(
-        /**
-         * The pattern to match against branch names
-         */
+        /** The pattern to match against branch names */
         val pattern: String,
-        /**
-         * The type of matching to perform
-         */
-        val type: GetMicrofrontendsInGroupResponseProjectsItemCustomEnvironmentsItemBranchMatcherTypeEnum
+        /** The type of matching to perform */
+        val type:
+            GetMicrofrontendsInGroupResponseProjectsItemCustomEnvironmentsItemBranchMatcherTypeEnum,
     ) : SdkResource()
 
     /**
-     * A list of verification challenges, one of which must be completed to verify the domain for use on the project.
-     * After the challenge is complete `POST /projects/:idOrName/domains/:domain/verify` to verify the domain. Possible
-     * challenges: - If `verification.type = TXT` the `verification.domain` will be checked for a TXT record matching
+     * A list of verification challenges, one of which must be completed to verify the domain for
+     * use on the project. After the challenge is complete `POST
+     * /projects/:idOrName/domains/:domain/verify` to verify the domain. Possible challenges: - If
+     * `verification.type = TXT` the `verification.domain` will be checked for a TXT record matching
      * `verification.value`.
      */
     data class GetMicrofrontendsInGroupResponseProjectsItemCustomEnvironmentsItemDomainsItemVerificationItem(
         val domain: String,
         val reason: String,
         val type: String,
-        val value: String
+        val value: String,
     ) : SdkResource()
 
-    /**
-     * List of domains associated with this environment
-     */
+    /** List of domains associated with this environment */
     data class GetMicrofrontendsInGroupResponseProjectsItemCustomEnvironmentsItemDomainsItem(
         val apexName: String,
         val name: String,
         val projectId: String,
         /**
-         * `true` if the domain is verified for use with the project. If `false` it will not be used as an alias on this
-         * project until the challenge in `verification` is completed.
+         * `true` if the domain is verified for use with the project. If `false` it will not be used
+         * as an alias on this project until the challenge in `verification` is completed.
          */
         val verified: Boolean,
         val createdAt: Double? = null,
@@ -477,110 +494,110 @@ object Microfrontends {
         val redirectStatusCode: Double? = null,
         val updatedAt: Double? = null,
         /**
-         * A list of verification challenges, one of which must be completed to verify the domain for use on the
-         * project. After the challenge is complete `POST /projects/:idOrName/domains/:domain/verify` to verify the
-         * domain. Possible challenges: - If `verification.type = TXT` the `verification.domain` will be checked for a
-         * TXT record matching `verification.value`.
+         * A list of verification challenges, one of which must be completed to verify the domain
+         * for use on the project. After the challenge is complete `POST
+         * /projects/:idOrName/domains/:domain/verify` to verify the domain. Possible challenges: -
+         * If `verification.type = TXT` the `verification.domain` will be checked for a TXT record
+         * matching `verification.value`.
          */
-        val verification: List<GetMicrofrontendsInGroupResponseProjectsItemCustomEnvironmentsItemDomainsItemVerificationItem>? =
-            null
+        val verification:
+            List<
+                GetMicrofrontendsInGroupResponseProjectsItemCustomEnvironmentsItemDomainsItemVerificationItem
+            >? =
+            null,
     ) : SdkResource()
 
-    /**
-     * Internal representation of a custom environment with all required properties
-     */
+    /** Internal representation of a custom environment with all required properties */
     data class GetMicrofrontendsInGroupResponseProjectsItemCustomEnvironmentsItem(
-        /**
-         * Timestamp when the environment was created
-         */
+        /** Timestamp when the environment was created */
         val createdAt: Double,
-        /**
-         * Unique identifier for the custom environment (format: env_*)
-         */
+        /** Unique identifier for the custom environment (format: env_*) */
         val id: String,
-        /**
-         * URL-friendly name of the environment
-         */
+        /** URL-friendly name of the environment */
         val slug: String,
-        /**
-         * The type of environment (production, preview, or development)
-         */
+        /** The type of environment (production, preview, or development) */
         val type: GetMicrofrontendsInGroupResponseProjectsItemCustomEnvironmentsItemTypeEnum,
-        /**
-         * Timestamp when the environment was last updated
-         */
+        /** Timestamp when the environment was last updated */
         val updatedAt: Double,
-        /**
-         * Configuration for matching git branches to this environment
-         */
-        val branchMatcher: GetMicrofrontendsInGroupResponseProjectsItemCustomEnvironmentsItemBranchMatcher? = null,
-        /**
-         * List of aliases for the current deployment
-         */
+        /** Configuration for matching git branches to this environment */
+        val branchMatcher:
+            GetMicrofrontendsInGroupResponseProjectsItemCustomEnvironmentsItemBranchMatcher? =
+            null,
+        /** List of aliases for the current deployment */
         val currentDeploymentAliases: List<String>? = null,
-        /**
-         * Optional description of the environment's purpose
-         */
+        /** Optional description of the environment's purpose */
         val description: String? = null,
-        /**
-         * List of domains associated with this environment
-         */
-        val domains: List<GetMicrofrontendsInGroupResponseProjectsItemCustomEnvironmentsItemDomainsItem>? = null
+        /** List of domains associated with this environment */
+        val domains:
+            List<GetMicrofrontendsInGroupResponseProjectsItemCustomEnvironmentsItemDomainsItem>? =
+            null,
     ) : SdkResource()
 
     data class GetMicrofrontendsInGroupResponseProjectsItemDataCache(
         val userDisabled: Boolean,
         val storageSizeBytes: Double? = null,
-        val unlimited: Boolean? = null
+        val unlimited: Boolean? = null,
     ) : SdkResource()
 
-    /**
-     * `enabled: true` with empty `sources` is deny-all.
-     */
+    /** `enabled: true` with empty `sources` is deny-all. */
     data class GetMicrofrontendsInGroupResponseProjectsItemDeploymentPolicyDeploymentSourcesItem(
         val enabled: Boolean,
-        val environments: List<GetMicrofrontendsInGroupResponseProjectsItemDeploymentPolicyDeploymentSourcesItemEnvironmentsItem>,
-        val sources: List<GetMicrofrontendsInGroupResponseProjectsItemDeploymentPolicyDeploymentSourcesItemSourcesItemEnum>
+        val environments:
+            List<
+                GetMicrofrontendsInGroupResponseProjectsItemDeploymentPolicyDeploymentSourcesItemEnvironmentsItem
+            >,
+        val sources:
+            List<
+                GetMicrofrontendsInGroupResponseProjectsItemDeploymentPolicyDeploymentSourcesItemSourcesItemEnum
+            >,
     ) : SdkResource()
 
-    /**
-     * `enabled: true` with empty `sources` is deny-all.
-     */
+    /** `enabled: true` with empty `sources` is deny-all. */
     data class GetMicrofrontendsInGroupResponseProjectsItemDeploymentPolicyGitSourcesItem(
         val enabled: Boolean,
-        val environments: List<GetMicrofrontendsInGroupResponseProjectsItemDeploymentPolicyGitSourcesItemEnvironmentsItem>,
-        val sources: List<GetMicrofrontendsInGroupResponseProjectsItemDeploymentPolicyGitSourcesItemSourcesItem>
+        val environments:
+            List<
+                GetMicrofrontendsInGroupResponseProjectsItemDeploymentPolicyGitSourcesItemEnvironmentsItem
+            >,
+        val sources:
+            List<
+                GetMicrofrontendsInGroupResponseProjectsItemDeploymentPolicyGitSourcesItemSourcesItem
+            >,
     ) : SdkResource()
 
     /**
-     * Project shape. `null` on a rule list clears the project's override for that rule type (fall back to team for
-     * every env); omitting is equivalent. Setting `deploymentPolicy` itself to `null` clears every override at once.
-     * Kept structurally distinct from {@link TeamDeploymentPolicy} so the two storage locations don't share a type by
-     * accident.
+     * Project shape. `null` on a rule list clears the project's override for that rule type (fall
+     * back to team for every env); omitting is equivalent. Setting `deploymentPolicy` itself to
+     * `null` clears every override at once. Kept structurally distinct from {@link
+     * TeamDeploymentPolicy} so the two storage locations don't share a type by accident.
      */
     data class GetMicrofrontendsInGroupResponseProjectsItemDeploymentPolicy(
-        val deploymentSources: List<GetMicrofrontendsInGroupResponseProjectsItemDeploymentPolicyDeploymentSourcesItem>? =
+        val deploymentSources:
+            List<
+                GetMicrofrontendsInGroupResponseProjectsItemDeploymentPolicyDeploymentSourcesItem
+            >? =
             null,
-        val gitSources: List<GetMicrofrontendsInGroupResponseProjectsItemDeploymentPolicyGitSourcesItem>? = null
+        val gitSources:
+            List<GetMicrofrontendsInGroupResponseProjectsItemDeploymentPolicyGitSourcesItem>? =
+            null,
     ) : SdkResource()
 
     data class GetMicrofrontendsInGroupResponseProjectsItemDismissedToastsItem(
         val action: GetMicrofrontendsInGroupResponseProjectsItemDismissedToastsItemActionEnum,
         val dismissedAt: Double,
         val key: String,
-        @get:JsonInclude val value: GetMicrofrontendsInGroupResponseProjectsItemDismissedToastsItemValue?
+        @get:JsonInclude
+        val value: GetMicrofrontendsInGroupResponseProjectsItemDismissedToastsItemValue?,
     ) : SdkResource()
 
-    /**
-     * Similar to `contentHints`, but should not be exposed to the user.
-     */
+    /** Similar to `contentHints`, but should not be exposed to the user. */
     data class GetMicrofrontendsInGroupResponseProjectsItemEnvItemInternalContentHint(
         /**
-         * Contains the `value` of the env variable, encrypted with a special key to make decryption possible in the
-         * subscriber Lambda.
+         * Contains the `value` of the env variable, encrypted with a special key to make decryption
+         * possible in the subscriber Lambda.
          */
         val encryptedValue: String,
-        val type: GetMicrofrontendsInGroupResponseProjectsItemEnvItemInternalContentHintTypeEnum
+        val type: GetMicrofrontendsInGroupResponseProjectsItemEnvItemInternalContentHintTypeEnum,
     ) : SdkResource()
 
     data class GetMicrofrontendsInGroupResponseProjectsItemEnvItem(
@@ -598,13 +615,11 @@ object Microfrontends {
         val edgeConfigTokenId: String? = null,
         val gitBranch: String? = null,
         val id: String? = null,
-        /**
-         * Similar to `contentHints`, but should not be exposed to the user.
-         */
-        val internalContentHint: GetMicrofrontendsInGroupResponseProjectsItemEnvItemInternalContentHint? = null,
-        /**
-         * Legacy now-encryption ciphertext, present after migration swaps value/vsmValue
-         */
+        /** Similar to `contentHints`, but should not be exposed to the user. */
+        val internalContentHint:
+            GetMicrofrontendsInGroupResponseProjectsItemEnvItemInternalContentHint? =
+            null,
+        /** Legacy now-encryption ciphertext, present after migration swaps value/vsmValue */
         val legacyValue: String? = null,
         /**
          * This is used to identify variables that have been migrated from type secret to sensitive.
@@ -614,11 +629,11 @@ object Microfrontends {
         val updatedAt: Double? = null,
         val updatedBy: String? = null,
         /**
-         * User-facing config/secret model. When set, authoritative for new code paths. Legacy rows omit this field and
-         * callers fall back to existing `type` behavior.
+         * User-facing config/secret model. When set, authoritative for new code paths. Legacy rows
+         * omit this field and callers fall back to existing `type` behavior.
          */
         val visibility: GetMicrofrontendsInGroupResponseProjectsItemEnvItemVisibilityEnum? = null,
-        val vsmValue: String? = null
+        val vsmValue: String? = null,
     ) : SdkResource()
 
     data class GetMicrofrontendsInGroupResponseProjectsItemFeatures(
@@ -626,76 +641,72 @@ object Microfrontends {
     ) : SdkResource()
 
     data class GetMicrofrontendsInGroupResponseProjectsItemGitComments(
-        /**
-         * Whether the Vercel bot should comment on commits
-         */
+        /** Whether the Vercel bot should comment on commits */
         val onCommit: Boolean,
-        /**
-         * Whether the Vercel bot should comment on PRs
-         */
-        val onPullRequest: Boolean
+        /** Whether the Vercel bot should comment on PRs */
+        val onPullRequest: Boolean,
     ) : SdkResource()
 
     /**
-     * Configuration for consolidated git commit status reporting. When enabled, Vercel will post a single consolidated
-     * commit status instead of individual statuses for each deployment.
+     * Configuration for consolidated git commit status reporting. When enabled, Vercel will post a
+     * single consolidated commit status instead of individual statuses for each deployment.
      */
     data class GetMicrofrontendsInGroupResponseProjectsItemGitProviderOptionsConsolidatedGitCommitStatus(
-        /**
-         * Whether consolidated commit status is enabled.
-         */
+        /** Whether consolidated commit status is enabled. */
         val enabled: Boolean,
-        /**
-         * Whether to propagate individual deployment failures to the consolidated status.
-         */
-        val propagateFailures: Boolean
+        /** Whether to propagate individual deployment failures to the consolidated status. */
+        val propagateFailures: Boolean,
     ) : SdkResource()
 
     data class GetMicrofrontendsInGroupResponseProjectsItemGitProviderOptions(
         /**
-         * Whether the Vercel bot should automatically create GitHub deployments docs.github.com NOTE:
-         * repository-dispatch events should be used instead
+         * Whether the Vercel bot should automatically create GitHub deployments docs.github.com
+         * NOTE: repository-dispatch events should be used instead
          */
-        val createDeployments: GetMicrofrontendsInGroupResponseProjectsItemGitProviderOptionsCreateDeploymentsEnum,
+        val createDeployments:
+            GetMicrofrontendsInGroupResponseProjectsItemGitProviderOptionsCreateDeploymentsEnum,
         /**
-         * Configuration for consolidated git commit status reporting. When enabled, Vercel will post a single
-         * consolidated commit status instead of individual statuses for each deployment.
+         * Configuration for consolidated git commit status reporting. When enabled, Vercel will
+         * post a single consolidated commit status instead of individual statuses for each
+         * deployment.
          */
-        val consolidatedGitCommitStatus: GetMicrofrontendsInGroupResponseProjectsItemGitProviderOptionsConsolidatedGitCommitStatus? =
+        val consolidatedGitCommitStatus:
+            GetMicrofrontendsInGroupResponseProjectsItemGitProviderOptionsConsolidatedGitCommitStatus? =
             null,
         /**
-         * Whether the Vercel bot should not automatically create GitHub repository-dispatch events on deployment
-         * events. vercel.com - `true`: disable repository-dispatch events for this project (explicit override of the
-         * team setting). - `false`: enable repository-dispatch events for this project (explicit override of the team
-         * setting). - absent: inherit from `team.disableRepositoryDispatchEvents`.
+         * Whether the Vercel bot should not automatically create GitHub repository-dispatch events
+         * on deployment events. vercel.com - `true`: disable repository-dispatch events for this
+         * project (explicit override of the team setting). - `false`: enable repository-dispatch
+         * events for this project (explicit override of the team setting). - absent: inherit from
+         * `team.disableRepositoryDispatchEvents`.
          */
         val disableRepositoryDispatchEvents: Boolean? = null,
         /**
-         * Whether Vercel should post commit statuses for this project. When omitted, commit statuses remain enabled.
+         * Whether Vercel should post commit statuses for this project. When omitted, commit
+         * statuses remain enabled.
          */
         val gitCommitStatus: Boolean? = null,
         /**
-         * Whether the project requires commits to be signed & verified before deployments will be created. - `true`:
-         * require verified commits for this project (explicit override of the team setting). - `false`: do not require
-         * verified commits (explicit override of the team setting). - absent: inherit from
-         * `team.requireVerifiedCommits`.
+         * Whether the project requires commits to be signed & verified before deployments will be
+         * created. - `true`: require verified commits for this project (explicit override of the
+         * team setting). - `false`: do not require verified commits (explicit override of the team
+         * setting). - absent: inherit from `team.requireVerifiedCommits`.
          */
-        val requireVerifiedCommits: Boolean? = null
+        val requireVerifiedCommits: Boolean? = null,
     ) : SdkResource()
 
     data class GetMicrofrontendsInGroupResponseProjectsItemIpBucketsItem(
         val bucket: String,
         val default: Boolean? = null,
-        val supportUntil: Double? = null
+        val supportUntil: Double? = null,
     ) : SdkResource()
 
     data class GetMicrofrontendsInGroupResponseProjectsItemJobsFlagDefinitionsPresent(
         val targets: List<String>
     ) : SdkResource()
 
-    data class GetMicrofrontendsInGroupResponseProjectsItemJobsLint(
-        val targets: List<String>
-    ) : SdkResource()
+    data class GetMicrofrontendsInGroupResponseProjectsItemJobsLint(val targets: List<String>) :
+        SdkResource()
 
     data class GetMicrofrontendsInGroupResponseProjectsItemJobsMfeConfigPresent(
         val targets: List<String>
@@ -707,11 +718,14 @@ object Microfrontends {
 
     data class GetMicrofrontendsInGroupResponseProjectsItemJobs(
         @JsonProperty("flag-definitions-present")
-        val flagDefinitionsPresent: GetMicrofrontendsInGroupResponseProjectsItemJobsFlagDefinitionsPresent? = null,
+        val flagDefinitionsPresent:
+            GetMicrofrontendsInGroupResponseProjectsItemJobsFlagDefinitionsPresent? =
+            null,
         val lint: GetMicrofrontendsInGroupResponseProjectsItemJobsLint? = null,
         @JsonProperty("mfe-config-present")
-        val mfeConfigPresent: GetMicrofrontendsInGroupResponseProjectsItemJobsMfeConfigPresent? = null,
-        val typecheck: GetMicrofrontendsInGroupResponseProjectsItemJobsTypecheck? = null
+        val mfeConfigPresent: GetMicrofrontendsInGroupResponseProjectsItemJobsMfeConfigPresent? =
+            null,
+        val typecheck: GetMicrofrontendsInGroupResponseProjectsItemJobsTypecheck? = null,
     ) : SdkResource()
 
     data class GetMicrofrontendsInGroupResponseProjectsItemLastAliasRequest(
@@ -721,10 +735,10 @@ object Microfrontends {
         val toDeploymentId: String,
         val type: GetMicrofrontendsInGroupResponseProjectsItemLastAliasRequestTypeEnum,
         /**
-         * If rolling back from a rolling release, fromDeploymentId captures the "base" of that rolling release, and
-         * fromRollingReleaseId captures the "target" of that rolling release.
+         * If rolling back from a rolling release, fromDeploymentId captures the "base" of that
+         * rolling release, and fromRollingReleaseId captures the "target" of that rolling release.
          */
-        val fromRollingReleaseId: String? = null
+        val fromRollingReleaseId: String? = null,
     ) : SdkResource()
 
     data class GetMicrofrontendsInGroupResponseProjectsItemLatestDeploymentsItemCreator(
@@ -732,29 +746,26 @@ object Microfrontends {
         val uid: String,
         val username: String,
         val githubLogin: String? = null,
-        val gitlabLogin: String? = null
+        val gitlabLogin: String? = null,
     ) : SdkResource()
 
     data class GetMicrofrontendsInGroupResponseProjectsItemLatestDeploymentsItemAliasError(
         val code: String,
-        val message: String
+        val message: String,
     ) : SdkResource()
 
     data class GetMicrofrontendsInGroupResponseProjectsItemLatestDeploymentsItemBranchMatcher(
-        /**
-         * The pattern to match against branch names
-         */
+        /** The pattern to match against branch names */
         val pattern: String,
-        /**
-         * The type of matching to perform
-         */
-        val type: GetMicrofrontendsInGroupResponseProjectsItemLatestDeploymentsItemBranchMatcherTypeEnum
+        /** The type of matching to perform */
+        val type:
+            GetMicrofrontendsInGroupResponseProjectsItemLatestDeploymentsItemBranchMatcherTypeEnum,
     ) : SdkResource()
 
     data class GetMicrofrontendsInGroupResponseProjectsItemLatestDeploymentsItemBuildsItem(
         val use: String,
         val dest: String? = null,
-        val src: String? = null
+        val src: String? = null,
     ) : SdkResource()
 
     data class GetMicrofrontendsInGroupResponseProjectsItemLatestDeploymentsItemOidcTokenClaims(
@@ -770,64 +781,74 @@ object Microfrontends {
         @JsonProperty("custom_environment_id") val customEnvironmentId: String? = null,
         @JsonProperty("deployment_id") val deploymentId: String? = null,
         @JsonProperty("mfe_group_ids") val mfeGroupIds: List<String>? = null,
-        val plan: String? = null
+        val plan: String? = null,
     ) : SdkResource()
 
     class GetMicrofrontendsInGroupResponseProjectsItemLatestDeploymentsItem(
         val createdAt: Double,
         val createdIn: String,
-        @get:JsonInclude val creator: GetMicrofrontendsInGroupResponseProjectsItemLatestDeploymentsItemCreator?,
+        @get:JsonInclude
+        val creator: GetMicrofrontendsInGroupResponseProjectsItemLatestDeploymentsItemCreator?,
         val deploymentHostname: String,
         val id: String,
         val name: String,
         val plan: GetMicrofrontendsInGroupResponseProjectsItemLatestDeploymentsItemPlanEnum,
         val private: Boolean,
-        val readyState: GetMicrofrontendsInGroupResponseProjectsItemLatestDeploymentsItemReadyStateEnum,
+        val readyState:
+            GetMicrofrontendsInGroupResponseProjectsItemLatestDeploymentsItemReadyStateEnum,
         val type: GetMicrofrontendsInGroupResponseProjectsItemLatestDeploymentsItemTypeEnum,
         val url: String,
         val alias: List<String>? = null,
-        val aliasAssigned: GetMicrofrontendsInGroupResponseProjectsItemLatestDeploymentsItemAliasAssigned? = null,
-        val aliasError: GetMicrofrontendsInGroupResponseProjectsItemLatestDeploymentsItemAliasError? = null,
+        val aliasAssigned:
+            GetMicrofrontendsInGroupResponseProjectsItemLatestDeploymentsItemAliasAssigned? =
+            null,
+        val aliasError:
+            GetMicrofrontendsInGroupResponseProjectsItemLatestDeploymentsItemAliasError? =
+            null,
         val aliasFinal: String? = null,
         val automaticAliases: List<String>? = null,
-        val branchMatcher: GetMicrofrontendsInGroupResponseProjectsItemLatestDeploymentsItemBranchMatcher? = null,
-        val buildingAt: Double? = null,
-        val builds: List<GetMicrofrontendsInGroupResponseProjectsItemLatestDeploymentsItemBuildsItem>? = null,
-        val checksConclusion: GetMicrofrontendsInGroupResponseProjectsItemLatestDeploymentsItemChecksConclusionEnum? =
+        val branchMatcher:
+            GetMicrofrontendsInGroupResponseProjectsItemLatestDeploymentsItemBranchMatcher? =
             null,
-        val checksState: GetMicrofrontendsInGroupResponseProjectsItemLatestDeploymentsItemChecksStateEnum? = null,
+        val buildingAt: Double? = null,
+        val builds:
+            List<GetMicrofrontendsInGroupResponseProjectsItemLatestDeploymentsItemBuildsItem>? =
+            null,
+        val checksConclusion:
+            GetMicrofrontendsInGroupResponseProjectsItemLatestDeploymentsItemChecksConclusionEnum? =
+            null,
+        val checksState:
+            GetMicrofrontendsInGroupResponseProjectsItemLatestDeploymentsItemChecksStateEnum? =
+            null,
         val connectBuildsEnabled: Boolean? = null,
         val connectConfigurationId: String? = null,
         val deletedAt: Double? = null,
         val forced: Boolean? = null,
         val meta: Map<String, String>? = null,
         val monorepoManager: String? = null,
-        val oidcTokenClaims: GetMicrofrontendsInGroupResponseProjectsItemLatestDeploymentsItemOidcTokenClaims? = null,
-        /**
-         * Whether or not preview comments are enabled for the deployment
-         */
+        val oidcTokenClaims:
+            GetMicrofrontendsInGroupResponseProjectsItemLatestDeploymentsItemOidcTokenClaims? =
+            null,
+        /** Whether or not preview comments are enabled for the deployment */
         val previewCommentsEnabled: Boolean? = null,
         val readyAt: Double? = null,
-        val readySubstate: GetMicrofrontendsInGroupResponseProjectsItemLatestDeploymentsItemReadySubstateEnum? = null,
+        val readySubstate:
+            GetMicrofrontendsInGroupResponseProjectsItemLatestDeploymentsItemReadySubstateEnum? =
+            null,
         val requestedAt: Double? = null,
         val target: String? = null,
         val teamId: String? = null,
-        /**
-         * Present for user creators; omitted for app/integration/system creators.
-         */
+        /** Present for user creators; omitted for app/integration/system creators. */
         val userId: String? = null,
-        val withCache: Boolean? = null
+        val withCache: Boolean? = null,
     ) : SdkResource()
 
     data class GetMicrofrontendsInGroupResponseProjectsItemOidcTokenConfig(
-        /**
-         * Whether or not to generate OpenID Connect JSON Web Tokens.
-         */
+        /** Whether or not to generate OpenID Connect JSON Web Tokens. */
         val enabled: Boolean? = null,
-        /**
-         * - team: `oidc.vercel.com - global: `oidc.vercel.com`
-         */
-        val issuerMode: GetMicrofrontendsInGroupResponseProjectsItemOidcTokenConfigIssuerModeEnum? = null
+        /** - team: `oidc.vercel.com - global: `oidc.vercel.com` */
+        val issuerMode: GetMicrofrontendsInGroupResponseProjectsItemOidcTokenConfigIssuerModeEnum? =
+            null,
     ) : SdkResource()
 
     data class GetMicrofrontendsInGroupResponseProjectsItemOptionsAllowlistPathsItem(
@@ -840,887 +861,863 @@ object Microfrontends {
 
     data class GetMicrofrontendsInGroupResponseProjectsItemPassport(
         val connectorId: String,
-        val deploymentType: GetMicrofrontendsInGroupResponseProjectsItemPassportDeploymentTypeEnum
+        val deploymentType: GetMicrofrontendsInGroupResponseProjectsItemPassportDeploymentTypeEnum,
     ) : SdkResource()
 
-    /**
-     * Password protection settings returned without the secret password hash.
-     */
+    /** Password protection settings returned without the secret password hash. */
     data class GetMicrofrontendsInGroupResponseProjectsItemPasswordProtection(
-        val deploymentType: GetMicrofrontendsInGroupResponseProjectsItemPasswordProtectionDeploymentTypeEnum
+        val deploymentType:
+            GetMicrofrontendsInGroupResponseProjectsItemPasswordProtectionDeploymentTypeEnum
     ) : SdkResource()
 
     /**
-     * Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses
-     * contain a broader, non-authoritative permission summary.
+     * Requested and authorized operations when `checkPermissions` is used. Legacy
+     * `includePermissions` responses contain a broader, non-authoritative permission summary.
      *
-     * @property accessGroup Requested and authorized operations when
-     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
-     *   broader, non-authoritative permission summary.
-     * @property agent Requested and authorized operations when `checkPermissions` is
-     *   used. Legacy `includePermissions` responses contain a broader,
-     *   non-authoritative permission summary.
-     * @property aiGatewayApiKey Requested and authorized operations when
-     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
-     *   broader, non-authoritative permission summary.
+     * @property accessGroup Requested and authorized operations when `checkPermissions` is used.
+     *   Legacy `includePermissions` responses contain a broader, non-authoritative permission
+     *   summary.
+     * @property agent Requested and authorized operations when `checkPermissions` is used. Legacy
+     *   `includePermissions` responses contain a broader, non-authoritative permission summary.
+     * @property aiGatewayApiKey Requested and authorized operations when `checkPermissions` is
+     *   used. Legacy `includePermissions` responses contain a broader, non-authoritative permission
+     *   summary.
      * @property aiGatewayApiKeyBypassAll Requested and authorized operations when
-     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
-     *   broader, non-authoritative permission summary.
+     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a broader,
+     *   non-authoritative permission summary.
      * @property aiGatewayApiKeyOwnedBySelf Requested and authorized operations when
-     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
-     *   broader, non-authoritative permission summary.
-     * @property aiGatewayApiKeySpendAttribution Requested and authorized operations
-     *   when `checkPermissions` is used. Legacy `includePermissions` responses contain
-     *   a broader, non-authoritative permission summary.
+     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a broader,
+     *   non-authoritative permission summary.
+     * @property aiGatewayApiKeySpendAttribution Requested and authorized operations when
+     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a broader,
+     *   non-authoritative permission summary.
      * @property aiGatewayApiKeyZdrExemption Requested and authorized operations when
-     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
-     *   broader, non-authoritative permission summary.
-     * @property aiGatewayBudget Requested and authorized operations when
-     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
-     *   broader, non-authoritative permission summary.
-     * @property aiGatewayCredits Requested and authorized operations when
-     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
-     *   broader, non-authoritative permission summary.
-     * @property aiGatewayGuardrails Requested and authorized operations when
-     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
-     *   broader, non-authoritative permission summary.
-     * @property aiGatewayPrivateModels Requested and authorized operations when
-     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
-     *   broader, non-authoritative permission summary.
-     * @property aiGatewayRules Requested and authorized operations when
-     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
-     *   broader, non-authoritative permission summary.
-     * @property aiGatewaySettings Requested and authorized operations when
-     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
-     *   broader, non-authoritative permission summary.
-     * @property aiGatewayTranscripts Requested and authorized operations when
-     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
-     *   broader, non-authoritative permission summary.
-     * @property aiGatewayTranscriptsSettings Requested and authorized operations
-     *   when `checkPermissions` is used. Legacy `includePermissions` responses contain
-     *   a broader, non-authoritative permission summary.
-     * @property aiGatewayUsage Requested and authorized operations when
-     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
-     *   broader, non-authoritative permission summary.
-     * @property aiGatewayVirtualModelConfigs Requested and authorized operations
-     *   when `checkPermissions` is used. Legacy `includePermissions` responses contain
-     *   a broader, non-authoritative permission summary.
-     * @property alertRules Requested and authorized operations when
-     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
-     *   broader, non-authoritative permission summary.
-     * @property alerts Requested and authorized operations when `checkPermissions`
-     *   is used. Legacy `includePermissions` responses contain a broader,
+     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a broader,
      *   non-authoritative permission summary.
-     * @property aliasGlobal Requested and authorized operations when
-     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
-     *   broader, non-authoritative permission summary.
-     * @property aliasProject Requested and authorized operations when
-     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
-     *   broader, non-authoritative permission summary.
-     * @property aliasProtectionBypass Requested and authorized operations when
-     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
-     *   broader, non-authoritative permission summary.
-     * @property analytics Requested and authorized operations when
-     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
-     *   broader, non-authoritative permission summary.
-     * @property analyticsSampling Requested and authorized operations when
-     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
-     *   broader, non-authoritative permission summary.
-     * @property analyticsUsage Requested and authorized operations when
-     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
-     *   broader, non-authoritative permission summary.
-     * @property apiKey Requested and authorized operations when `checkPermissions`
-     *   is used. Legacy `includePermissions` responses contain a broader,
+     * @property aiGatewayBudget Requested and authorized operations when `checkPermissions` is
+     *   used. Legacy `includePermissions` responses contain a broader, non-authoritative permission
+     *   summary.
+     * @property aiGatewayCredits Requested and authorized operations when `checkPermissions` is
+     *   used. Legacy `includePermissions` responses contain a broader, non-authoritative permission
+     *   summary.
+     * @property aiGatewayGuardrails Requested and authorized operations when `checkPermissions` is
+     *   used. Legacy `includePermissions` responses contain a broader, non-authoritative permission
+     *   summary.
+     * @property aiGatewayPrivateModels Requested and authorized operations when `checkPermissions`
+     *   is used. Legacy `includePermissions` responses contain a broader, non-authoritative
+     *   permission summary.
+     * @property aiGatewayRules Requested and authorized operations when `checkPermissions` is used.
+     *   Legacy `includePermissions` responses contain a broader, non-authoritative permission
+     *   summary.
+     * @property aiGatewaySettings Requested and authorized operations when `checkPermissions` is
+     *   used. Legacy `includePermissions` responses contain a broader, non-authoritative permission
+     *   summary.
+     * @property aiGatewayTranscripts Requested and authorized operations when `checkPermissions` is
+     *   used. Legacy `includePermissions` responses contain a broader, non-authoritative permission
+     *   summary.
+     * @property aiGatewayTranscriptsSettings Requested and authorized operations when
+     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a broader,
      *   non-authoritative permission summary.
-     * @property apiKeyAiGateway Requested and authorized operations when
-     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
-     *   broader, non-authoritative permission summary.
-     * @property apiKeyOwnedBySelf Requested and authorized operations when
-     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
-     *   broader, non-authoritative permission summary.
-     * @property auditLog Requested and authorized operations when `checkPermissions`
-     *   is used. Legacy `includePermissions` responses contain a broader,
+     * @property aiGatewayUsage Requested and authorized operations when `checkPermissions` is used.
+     *   Legacy `includePermissions` responses contain a broader, non-authoritative permission
+     *   summary.
+     * @property aiGatewayVirtualModelConfigs Requested and authorized operations when
+     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a broader,
      *   non-authoritative permission summary.
-     * @property automation Requested and authorized operations when
-     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
-     *   broader, non-authoritative permission summary.
-     * @property billingAddress Requested and authorized operations when
-     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
-     *   broader, non-authoritative permission summary.
-     * @property billingInformation Requested and authorized operations when
-     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
-     *   broader, non-authoritative permission summary.
-     * @property billingInvoice Requested and authorized operations when
-     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
-     *   broader, non-authoritative permission summary.
-     * @property billingInvoiceEmailRecipient Requested and authorized operations
-     *   when `checkPermissions` is used. Legacy `includePermissions` responses contain
-     *   a broader, non-authoritative permission summary.
-     * @property billingInvoiceLanguage Requested and authorized operations when
-     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
-     *   broader, non-authoritative permission summary.
-     * @property billingPlan Requested and authorized operations when
-     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
-     *   broader, non-authoritative permission summary.
-     * @property billingPurchaseOrder Requested and authorized operations when
-     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
-     *   broader, non-authoritative permission summary.
-     * @property billingRefund Requested and authorized operations when
-     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
-     *   broader, non-authoritative permission summary.
-     * @property billingTaxId Requested and authorized operations when
-     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
-     *   broader, non-authoritative permission summary.
-     * @property blob Requested and authorized operations when `checkPermissions` is
-     *   used. Legacy `includePermissions` responses contain a broader,
+     * @property alertRules Requested and authorized operations when `checkPermissions` is used.
+     *   Legacy `includePermissions` responses contain a broader, non-authoritative permission
+     *   summary.
+     * @property alerts Requested and authorized operations when `checkPermissions` is used. Legacy
+     *   `includePermissions` responses contain a broader, non-authoritative permission summary.
+     * @property aliasGlobal Requested and authorized operations when `checkPermissions` is used.
+     *   Legacy `includePermissions` responses contain a broader, non-authoritative permission
+     *   summary.
+     * @property aliasProject Requested and authorized operations when `checkPermissions` is used.
+     *   Legacy `includePermissions` responses contain a broader, non-authoritative permission
+     *   summary.
+     * @property aliasProtectionBypass Requested and authorized operations when `checkPermissions`
+     *   is used. Legacy `includePermissions` responses contain a broader, non-authoritative
+     *   permission summary.
+     * @property analytics Requested and authorized operations when `checkPermissions` is used.
+     *   Legacy `includePermissions` responses contain a broader, non-authoritative permission
+     *   summary.
+     * @property analyticsSampling Requested and authorized operations when `checkPermissions` is
+     *   used. Legacy `includePermissions` responses contain a broader, non-authoritative permission
+     *   summary.
+     * @property analyticsUsage Requested and authorized operations when `checkPermissions` is used.
+     *   Legacy `includePermissions` responses contain a broader, non-authoritative permission
+     *   summary.
+     * @property apiKey Requested and authorized operations when `checkPermissions` is used. Legacy
+     *   `includePermissions` responses contain a broader, non-authoritative permission summary.
+     * @property apiKeyAiGateway Requested and authorized operations when `checkPermissions` is
+     *   used. Legacy `includePermissions` responses contain a broader, non-authoritative permission
+     *   summary.
+     * @property apiKeyOwnedBySelf Requested and authorized operations when `checkPermissions` is
+     *   used. Legacy `includePermissions` responses contain a broader, non-authoritative permission
+     *   summary.
+     * @property auditLog Requested and authorized operations when `checkPermissions` is used.
+     *   Legacy `includePermissions` responses contain a broader, non-authoritative permission
+     *   summary.
+     * @property automation Requested and authorized operations when `checkPermissions` is used.
+     *   Legacy `includePermissions` responses contain a broader, non-authoritative permission
+     *   summary.
+     * @property billingAddress Requested and authorized operations when `checkPermissions` is used.
+     *   Legacy `includePermissions` responses contain a broader, non-authoritative permission
+     *   summary.
+     * @property billingInformation Requested and authorized operations when `checkPermissions` is
+     *   used. Legacy `includePermissions` responses contain a broader, non-authoritative permission
+     *   summary.
+     * @property billingInvoice Requested and authorized operations when `checkPermissions` is used.
+     *   Legacy `includePermissions` responses contain a broader, non-authoritative permission
+     *   summary.
+     * @property billingInvoiceEmailRecipient Requested and authorized operations when
+     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a broader,
      *   non-authoritative permission summary.
-     * @property blobStoreTokenSet Requested and authorized operations when
-     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
-     *   broader, non-authoritative permission summary.
-     * @property budget Requested and authorized operations when `checkPermissions`
-     *   is used. Legacy `includePermissions` responses contain a broader,
-     *   non-authoritative permission summary.
-     * @property buildMachine Requested and authorized operations when
-     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
-     *   broader, non-authoritative permission summary.
-     * @property buildMachineDefault Requested and authorized operations when
-     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
-     *   broader, non-authoritative permission summary.
-     * @property bulkRedirects Requested and authorized operations when
-     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
-     *   broader, non-authoritative permission summary.
-     * @property cacheArtifact Requested and authorized operations when
-     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
-     *   broader, non-authoritative permission summary.
-     * @property cacheArtifactUsageEvent Requested and authorized operations when
-     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
-     *   broader, non-authoritative permission summary.
-     * @property ciInvocations Requested and authorized operations when
-     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
-     *   broader, non-authoritative permission summary.
-     * @property ciLogs Requested and authorized operations when `checkPermissions`
-     *   is used. Legacy `includePermissions` responses contain a broader,
-     *   non-authoritative permission summary.
-     * @property codeChecks Requested and authorized operations when
-     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
-     *   broader, non-authoritative permission summary.
-     * @property codeOwners Requested and authorized operations when
-     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
-     *   broader, non-authoritative permission summary.
-     * @property concurrentBuilds Requested and authorized operations when
-     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
-     *   broader, non-authoritative permission summary.
-     * @property connect Requested and authorized operations when `checkPermissions`
-     *   is used. Legacy `includePermissions` responses contain a broader,
-     *   non-authoritative permission summary.
-     * @property connectConfiguration Requested and authorized operations when
-     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
-     *   broader, non-authoritative permission summary.
+     * @property billingInvoiceLanguage Requested and authorized operations when `checkPermissions`
+     *   is used. Legacy `includePermissions` responses contain a broader, non-authoritative
+     *   permission summary.
+     * @property billingPlan Requested and authorized operations when `checkPermissions` is used.
+     *   Legacy `includePermissions` responses contain a broader, non-authoritative permission
+     *   summary.
+     * @property billingPurchaseOrder Requested and authorized operations when `checkPermissions` is
+     *   used. Legacy `includePermissions` responses contain a broader, non-authoritative permission
+     *   summary.
+     * @property billingRefund Requested and authorized operations when `checkPermissions` is used.
+     *   Legacy `includePermissions` responses contain a broader, non-authoritative permission
+     *   summary.
+     * @property billingTaxId Requested and authorized operations when `checkPermissions` is used.
+     *   Legacy `includePermissions` responses contain a broader, non-authoritative permission
+     *   summary.
+     * @property blob Requested and authorized operations when `checkPermissions` is used. Legacy
+     *   `includePermissions` responses contain a broader, non-authoritative permission summary.
+     * @property blobStoreTokenSet Requested and authorized operations when `checkPermissions` is
+     *   used. Legacy `includePermissions` responses contain a broader, non-authoritative permission
+     *   summary.
+     * @property budget Requested and authorized operations when `checkPermissions` is used. Legacy
+     *   `includePermissions` responses contain a broader, non-authoritative permission summary.
+     * @property buildMachine Requested and authorized operations when `checkPermissions` is used.
+     *   Legacy `includePermissions` responses contain a broader, non-authoritative permission
+     *   summary.
+     * @property buildMachineDefault Requested and authorized operations when `checkPermissions` is
+     *   used. Legacy `includePermissions` responses contain a broader, non-authoritative permission
+     *   summary.
+     * @property bulkRedirects Requested and authorized operations when `checkPermissions` is used.
+     *   Legacy `includePermissions` responses contain a broader, non-authoritative permission
+     *   summary.
+     * @property cacheArtifact Requested and authorized operations when `checkPermissions` is used.
+     *   Legacy `includePermissions` responses contain a broader, non-authoritative permission
+     *   summary.
+     * @property cacheArtifactUsageEvent Requested and authorized operations when `checkPermissions`
+     *   is used. Legacy `includePermissions` responses contain a broader, non-authoritative
+     *   permission summary.
+     * @property ciInvocations Requested and authorized operations when `checkPermissions` is used.
+     *   Legacy `includePermissions` responses contain a broader, non-authoritative permission
+     *   summary.
+     * @property ciLogs Requested and authorized operations when `checkPermissions` is used. Legacy
+     *   `includePermissions` responses contain a broader, non-authoritative permission summary.
+     * @property codeChecks Requested and authorized operations when `checkPermissions` is used.
+     *   Legacy `includePermissions` responses contain a broader, non-authoritative permission
+     *   summary.
+     * @property codeOwners Requested and authorized operations when `checkPermissions` is used.
+     *   Legacy `includePermissions` responses contain a broader, non-authoritative permission
+     *   summary.
+     * @property concurrentBuilds Requested and authorized operations when `checkPermissions` is
+     *   used. Legacy `includePermissions` responses contain a broader, non-authoritative permission
+     *   summary.
+     * @property connect Requested and authorized operations when `checkPermissions` is used. Legacy
+     *   `includePermissions` responses contain a broader, non-authoritative permission summary.
+     * @property connectConfiguration Requested and authorized operations when `checkPermissions` is
+     *   used. Legacy `includePermissions` responses contain a broader, non-authoritative permission
+     *   summary.
      * @property connectConfigurationLink Requested and authorized operations when
-     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
-     *   broader, non-authoritative permission summary.
-     * @property connectLogs Requested and authorized operations when
-     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
-     *   broader, non-authoritative permission summary.
-     * @property connexClient Requested and authorized operations when
-     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
-     *   broader, non-authoritative permission summary.
-     * @property connexClientProject Requested and authorized operations when
-     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
-     *   broader, non-authoritative permission summary.
-     * @property connexContact Requested and authorized operations when
-     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
-     *   broader, non-authoritative permission summary.
-     * @property connexInstallation Requested and authorized operations when
-     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
-     *   broader, non-authoritative permission summary.
-     * @property connexToken Requested and authorized operations when
-     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
-     *   broader, non-authoritative permission summary.
+     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a broader,
+     *   non-authoritative permission summary.
+     * @property connectLogs Requested and authorized operations when `checkPermissions` is used.
+     *   Legacy `includePermissions` responses contain a broader, non-authoritative permission
+     *   summary.
+     * @property connexClient Requested and authorized operations when `checkPermissions` is used.
+     *   Legacy `includePermissions` responses contain a broader, non-authoritative permission
+     *   summary.
+     * @property connexClientProject Requested and authorized operations when `checkPermissions` is
+     *   used. Legacy `includePermissions` responses contain a broader, non-authoritative permission
+     *   summary.
+     * @property connexContact Requested and authorized operations when `checkPermissions` is used.
+     *   Legacy `includePermissions` responses contain a broader, non-authoritative permission
+     *   summary.
+     * @property connexInstallation Requested and authorized operations when `checkPermissions` is
+     *   used. Legacy `includePermissions` responses contain a broader, non-authoritative permission
+     *   summary.
+     * @property connexToken Requested and authorized operations when `checkPermissions` is used.
+     *   Legacy `includePermissions` responses contain a broader, non-authoritative permission
+     *   summary.
      * @property cursorOriginInstallation Requested and authorized operations when
-     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
-     *   broader, non-authoritative permission summary.
+     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a broader,
+     *   non-authoritative permission summary.
      * @property dataCacheBillingSettings Requested and authorized operations when
-     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
-     *   broader, non-authoritative permission summary.
-     * @property dataCacheNamespace Requested and authorized operations when
-     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
-     *   broader, non-authoritative permission summary.
+     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a broader,
+     *   non-authoritative permission summary.
+     * @property dataCacheNamespace Requested and authorized operations when `checkPermissions` is
+     *   used. Legacy `includePermissions` responses contain a broader, non-authoritative permission
+     *   summary.
      * @property defaultDeploymentProtection Requested and authorized operations when
-     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
-     *   broader, non-authoritative permission summary.
-     * @property deployment Requested and authorized operations when
-     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
-     *   broader, non-authoritative permission summary.
-     * @property deploymentBuildLogs Requested and authorized operations when
-     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
-     *   broader, non-authoritative permission summary.
-     * @property deploymentCheck Requested and authorized operations when
-     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
-     *   broader, non-authoritative permission summary.
-     * @property deploymentCheckPreview Requested and authorized operations when
-     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
-     *   broader, non-authoritative permission summary.
-     * @property deploymentCheckReRunFromProductionBranch Requested and authorized
-     *   operations when `checkPermissions` is used. Legacy `includePermissions`
-     *   responses contain a broader, non-authoritative permission summary.
-     * @property deploymentPolicy Requested and authorized operations when
-     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
-     *   broader, non-authoritative permission summary.
-     * @property deploymentPreview Requested and authorized operations when
-     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
-     *   broader, non-authoritative permission summary.
-     * @property deploymentPrivate Requested and authorized operations when
-     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
-     *   broader, non-authoritative permission summary.
-     * @property deploymentProductionGit Requested and authorized operations when
-     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
-     *   broader, non-authoritative permission summary.
-     * @property deploymentPromote Requested and authorized operations when
-     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
-     *   broader, non-authoritative permission summary.
-     * @property deploymentProtectionException Requested and authorized operations
-     *   when `checkPermissions` is used. Legacy `includePermissions` responses contain
-     *   a broader, non-authoritative permission summary.
-     * @property deploymentRollback Requested and authorized operations when
-     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
-     *   broader, non-authoritative permission summary.
-     * @property deploymentV0 Requested and authorized operations when
-     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
-     *   broader, non-authoritative permission summary.
-     * @property domain Requested and authorized operations when `checkPermissions`
-     *   is used. Legacy `includePermissions` responses contain a broader,
+     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a broader,
      *   non-authoritative permission summary.
-     * @property domainAcceptDelegation Requested and authorized operations when
-     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
-     *   broader, non-authoritative permission summary.
-     * @property domainAuthCodes Requested and authorized operations when
-     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
-     *   broader, non-authoritative permission summary.
-     * @property domainCertificate Requested and authorized operations when
-     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
-     *   broader, non-authoritative permission summary.
-     * @property domainCheckConfig Requested and authorized operations when
-     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
-     *   broader, non-authoritative permission summary.
-     * @property domainMove Requested and authorized operations when
-     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
-     *   broader, non-authoritative permission summary.
-     * @property domainPurchase Requested and authorized operations when
-     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
-     *   broader, non-authoritative permission summary.
-     * @property domainRecord Requested and authorized operations when
-     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
-     *   broader, non-authoritative permission summary.
-     * @property domainTransferIn Requested and authorized operations when
-     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
-     *   broader, non-authoritative permission summary.
-     * @property drain Requested and authorized operations when `checkPermissions` is
-     *   used. Legacy `includePermissions` responses contain a broader,
+     * @property deployment Requested and authorized operations when `checkPermissions` is used.
+     *   Legacy `includePermissions` responses contain a broader, non-authoritative permission
+     *   summary.
+     * @property deploymentBuildLogs Requested and authorized operations when `checkPermissions` is
+     *   used. Legacy `includePermissions` responses contain a broader, non-authoritative permission
+     *   summary.
+     * @property deploymentCheck Requested and authorized operations when `checkPermissions` is
+     *   used. Legacy `includePermissions` responses contain a broader, non-authoritative permission
+     *   summary.
+     * @property deploymentCheckPreview Requested and authorized operations when `checkPermissions`
+     *   is used. Legacy `includePermissions` responses contain a broader, non-authoritative
+     *   permission summary.
+     * @property deploymentCheckReRunFromProductionBranch Requested and authorized operations when
+     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a broader,
      *   non-authoritative permission summary.
-     * @property edgeCacheNamespace Requested and authorized operations when
-     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
-     *   broader, non-authoritative permission summary.
-     * @property edgeConfig Requested and authorized operations when
-     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
-     *   broader, non-authoritative permission summary.
-     * @property edgeConfigItem Requested and authorized operations when
-     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
-     *   broader, non-authoritative permission summary.
-     * @property edgeConfigSchema Requested and authorized operations when
-     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
-     *   broader, non-authoritative permission summary.
-     * @property edgeConfigToken Requested and authorized operations when
-     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
-     *   broader, non-authoritative permission summary.
-     * @property endpointVerification Requested and authorized operations when
-     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
-     *   broader, non-authoritative permission summary.
-     * @property environments Requested and authorized operations when
-     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
-     *   broader, non-authoritative permission summary.
-     * @property event Requested and authorized operations when `checkPermissions` is
-     *   used. Legacy `includePermissions` responses contain a broader,
+     * @property deploymentPolicy Requested and authorized operations when `checkPermissions` is
+     *   used. Legacy `includePermissions` responses contain a broader, non-authoritative permission
+     *   summary.
+     * @property deploymentPreview Requested and authorized operations when `checkPermissions` is
+     *   used. Legacy `includePermissions` responses contain a broader, non-authoritative permission
+     *   summary.
+     * @property deploymentPrivate Requested and authorized operations when `checkPermissions` is
+     *   used. Legacy `includePermissions` responses contain a broader, non-authoritative permission
+     *   summary.
+     * @property deploymentProductionGit Requested and authorized operations when `checkPermissions`
+     *   is used. Legacy `includePermissions` responses contain a broader, non-authoritative
+     *   permission summary.
+     * @property deploymentPromote Requested and authorized operations when `checkPermissions` is
+     *   used. Legacy `includePermissions` responses contain a broader, non-authoritative permission
+     *   summary.
+     * @property deploymentProtectionException Requested and authorized operations when
+     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a broader,
      *   non-authoritative permission summary.
-     * @property fileUpload Requested and authorized operations when
-     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
-     *   broader, non-authoritative permission summary.
+     * @property deploymentRollback Requested and authorized operations when `checkPermissions` is
+     *   used. Legacy `includePermissions` responses contain a broader, non-authoritative permission
+     *   summary.
+     * @property deploymentV0 Requested and authorized operations when `checkPermissions` is used.
+     *   Legacy `includePermissions` responses contain a broader, non-authoritative permission
+     *   summary.
+     * @property domain Requested and authorized operations when `checkPermissions` is used. Legacy
+     *   `includePermissions` responses contain a broader, non-authoritative permission summary.
+     * @property domainAcceptDelegation Requested and authorized operations when `checkPermissions`
+     *   is used. Legacy `includePermissions` responses contain a broader, non-authoritative
+     *   permission summary.
+     * @property domainAuthCodes Requested and authorized operations when `checkPermissions` is
+     *   used. Legacy `includePermissions` responses contain a broader, non-authoritative permission
+     *   summary.
+     * @property domainCertificate Requested and authorized operations when `checkPermissions` is
+     *   used. Legacy `includePermissions` responses contain a broader, non-authoritative permission
+     *   summary.
+     * @property domainCheckConfig Requested and authorized operations when `checkPermissions` is
+     *   used. Legacy `includePermissions` responses contain a broader, non-authoritative permission
+     *   summary.
+     * @property domainMove Requested and authorized operations when `checkPermissions` is used.
+     *   Legacy `includePermissions` responses contain a broader, non-authoritative permission
+     *   summary.
+     * @property domainPurchase Requested and authorized operations when `checkPermissions` is used.
+     *   Legacy `includePermissions` responses contain a broader, non-authoritative permission
+     *   summary.
+     * @property domainRecord Requested and authorized operations when `checkPermissions` is used.
+     *   Legacy `includePermissions` responses contain a broader, non-authoritative permission
+     *   summary.
+     * @property domainTransferIn Requested and authorized operations when `checkPermissions` is
+     *   used. Legacy `includePermissions` responses contain a broader, non-authoritative permission
+     *   summary.
+     * @property drain Requested and authorized operations when `checkPermissions` is used. Legacy
+     *   `includePermissions` responses contain a broader, non-authoritative permission summary.
+     * @property edgeCacheNamespace Requested and authorized operations when `checkPermissions` is
+     *   used. Legacy `includePermissions` responses contain a broader, non-authoritative permission
+     *   summary.
+     * @property edgeConfig Requested and authorized operations when `checkPermissions` is used.
+     *   Legacy `includePermissions` responses contain a broader, non-authoritative permission
+     *   summary.
+     * @property edgeConfigItem Requested and authorized operations when `checkPermissions` is used.
+     *   Legacy `includePermissions` responses contain a broader, non-authoritative permission
+     *   summary.
+     * @property edgeConfigSchema Requested and authorized operations when `checkPermissions` is
+     *   used. Legacy `includePermissions` responses contain a broader, non-authoritative permission
+     *   summary.
+     * @property edgeConfigToken Requested and authorized operations when `checkPermissions` is
+     *   used. Legacy `includePermissions` responses contain a broader, non-authoritative permission
+     *   summary.
+     * @property endpointVerification Requested and authorized operations when `checkPermissions` is
+     *   used. Legacy `includePermissions` responses contain a broader, non-authoritative permission
+     *   summary.
+     * @property environments Requested and authorized operations when `checkPermissions` is used.
+     *   Legacy `includePermissions` responses contain a broader, non-authoritative permission
+     *   summary.
+     * @property event Requested and authorized operations when `checkPermissions` is used. Legacy
+     *   `includePermissions` responses contain a broader, non-authoritative permission summary.
+     * @property fileUpload Requested and authorized operations when `checkPermissions` is used.
+     *   Legacy `includePermissions` responses contain a broader, non-authoritative permission
+     *   summary.
      * @property flagsExplorerSubscription Requested and authorized operations when
-     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
-     *   broader, non-authoritative permission summary.
-     * @property gitCredentialGrant Requested and authorized operations when
-     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
-     *   broader, non-authoritative permission summary.
-     * @property gitRepository Requested and authorized operations when
-     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
-     *   broader, non-authoritative permission summary.
+     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a broader,
+     *   non-authoritative permission summary.
+     * @property gitCredentialGrant Requested and authorized operations when `checkPermissions` is
+     *   used. Legacy `includePermissions` responses contain a broader, non-authoritative permission
+     *   summary.
+     * @property gitRepository Requested and authorized operations when `checkPermissions` is used.
+     *   Legacy `includePermissions` responses contain a broader, non-authoritative permission
+     *   summary.
      * @property imageOptimizationNewPrice Requested and authorized operations when
-     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
-     *   broader, non-authoritative permission summary.
-     * @property integration Requested and authorized operations when
-     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
-     *   broader, non-authoritative permission summary.
-     * @property integrationAccount Requested and authorized operations when
-     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
-     *   broader, non-authoritative permission summary.
+     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a broader,
+     *   non-authoritative permission summary.
+     * @property integration Requested and authorized operations when `checkPermissions` is used.
+     *   Legacy `includePermissions` responses contain a broader, non-authoritative permission
+     *   summary.
+     * @property integrationAccount Requested and authorized operations when `checkPermissions` is
+     *   used. Legacy `includePermissions` responses contain a broader, non-authoritative permission
+     *   summary.
      * @property integrationConfiguration Requested and authorized operations when
-     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
-     *   broader, non-authoritative permission summary.
-     * @property integrationConfigurationProjects Requested and authorized operations
-     *   when `checkPermissions` is used. Legacy `includePermissions` responses contain
-     *   a broader, non-authoritative permission summary.
-     * @property integrationConfigurationRole Requested and authorized operations
-     *   when `checkPermissions` is used. Legacy `includePermissions` responses contain
-     *   a broader, non-authoritative permission summary.
-     * @property integrationConfigurationTransfer Requested and authorized operations
-     *   when `checkPermissions` is used. Legacy `includePermissions` responses contain
-     *   a broader, non-authoritative permission summary.
+     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a broader,
+     *   non-authoritative permission summary.
+     * @property integrationConfigurationProjects Requested and authorized operations when
+     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a broader,
+     *   non-authoritative permission summary.
+     * @property integrationConfigurationRole Requested and authorized operations when
+     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a broader,
+     *   non-authoritative permission summary.
+     * @property integrationConfigurationTransfer Requested and authorized operations when
+     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a broader,
+     *   non-authoritative permission summary.
      * @property integrationDeploymentAction Requested and authorized operations when
-     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
-     *   broader, non-authoritative permission summary.
-     * @property integrationEvent Requested and authorized operations when
-     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
-     *   broader, non-authoritative permission summary.
-     * @property integrationLog Requested and authorized operations when
-     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
-     *   broader, non-authoritative permission summary.
-     * @property integrationPullRequest Requested and authorized operations when
-     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
-     *   broader, non-authoritative permission summary.
-     * @property integrationResource Requested and authorized operations when
-     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
-     *   broader, non-authoritative permission summary.
-     * @property integrationResourceData Requested and authorized operations when
-     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
-     *   broader, non-authoritative permission summary.
-     * @property integrationResourceReplCommand Requested and authorized operations
-     *   when `checkPermissions` is used. Legacy `includePermissions` responses contain
-     *   a broader, non-authoritative permission summary.
+     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a broader,
+     *   non-authoritative permission summary.
+     * @property integrationEvent Requested and authorized operations when `checkPermissions` is
+     *   used. Legacy `includePermissions` responses contain a broader, non-authoritative permission
+     *   summary.
+     * @property integrationLog Requested and authorized operations when `checkPermissions` is used.
+     *   Legacy `includePermissions` responses contain a broader, non-authoritative permission
+     *   summary.
+     * @property integrationPullRequest Requested and authorized operations when `checkPermissions`
+     *   is used. Legacy `includePermissions` responses contain a broader, non-authoritative
+     *   permission summary.
+     * @property integrationResource Requested and authorized operations when `checkPermissions` is
+     *   used. Legacy `includePermissions` responses contain a broader, non-authoritative permission
+     *   summary.
+     * @property integrationResourceData Requested and authorized operations when `checkPermissions`
+     *   is used. Legacy `includePermissions` responses contain a broader, non-authoritative
+     *   permission summary.
+     * @property integrationResourceReplCommand Requested and authorized operations when
+     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a broader,
+     *   non-authoritative permission summary.
      * @property integrationResourceSecrets Requested and authorized operations when
-     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
-     *   broader, non-authoritative permission summary.
-     * @property integrationSsoSession Requested and authorized operations when
-     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
-     *   broader, non-authoritative permission summary.
+     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a broader,
+     *   non-authoritative permission summary.
+     * @property integrationSsoSession Requested and authorized operations when `checkPermissions`
+     *   is used. Legacy `includePermissions` responses contain a broader, non-authoritative
+     *   permission summary.
      * @property integrationStoreTokenSet Requested and authorized operations when
-     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
-     *   broader, non-authoritative permission summary.
-     * @property integrationStrict Requested and authorized operations when
-     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
-     *   broader, non-authoritative permission summary.
-     * @property integrationVercelConfigurationOverride Requested and authorized
-     *   operations when `checkPermissions` is used. Legacy `includePermissions`
-     *   responses contain a broader, non-authoritative permission summary.
-     * @property ipBlocking Requested and authorized operations when
-     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
-     *   broader, non-authoritative permission summary.
-     * @property job Requested and authorized operations when `checkPermissions` is
-     *   used. Legacy `includePermissions` responses contain a broader,
+     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a broader,
      *   non-authoritative permission summary.
-     * @property jobGlobal Requested and authorized operations when
-     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
-     *   broader, non-authoritative permission summary.
-     * @property kmsIssuer Requested and authorized operations when
-     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
-     *   broader, non-authoritative permission summary.
-     * @property kmsProjectGrant Requested and authorized operations when
-     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
-     *   broader, non-authoritative permission summary.
-     * @property logDrain Requested and authorized operations when `checkPermissions`
-     *   is used. Legacy `includePermissions` responses contain a broader,
+     * @property integrationStrict Requested and authorized operations when `checkPermissions` is
+     *   used. Legacy `includePermissions` responses contain a broader, non-authoritative permission
+     *   summary.
+     * @property integrationVercelConfigurationOverride Requested and authorized operations when
+     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a broader,
      *   non-authoritative permission summary.
-     * @property logs Requested and authorized operations when `checkPermissions` is
-     *   used. Legacy `includePermissions` responses contain a broader,
+     * @property ipBlocking Requested and authorized operations when `checkPermissions` is used.
+     *   Legacy `includePermissions` responses contain a broader, non-authoritative permission
+     *   summary.
+     * @property job Requested and authorized operations when `checkPermissions` is used. Legacy
+     *   `includePermissions` responses contain a broader, non-authoritative permission summary.
+     * @property jobGlobal Requested and authorized operations when `checkPermissions` is used.
+     *   Legacy `includePermissions` responses contain a broader, non-authoritative permission
+     *   summary.
+     * @property kmsIssuer Requested and authorized operations when `checkPermissions` is used.
+     *   Legacy `includePermissions` responses contain a broader, non-authoritative permission
+     *   summary.
+     * @property kmsProjectGrant Requested and authorized operations when `checkPermissions` is
+     *   used. Legacy `includePermissions` responses contain a broader, non-authoritative permission
+     *   summary.
+     * @property logDrain Requested and authorized operations when `checkPermissions` is used.
+     *   Legacy `includePermissions` responses contain a broader, non-authoritative permission
+     *   summary.
+     * @property logs Requested and authorized operations when `checkPermissions` is used. Legacy
+     *   `includePermissions` responses contain a broader, non-authoritative permission summary.
+     * @property logsPreset Requested and authorized operations when `checkPermissions` is used.
+     *   Legacy `includePermissions` responses contain a broader, non-authoritative permission
+     *   summary.
+     * @property marketplaceBillingData Requested and authorized operations when `checkPermissions`
+     *   is used. Legacy `includePermissions` responses contain a broader, non-authoritative
+     *   permission summary.
+     * @property marketplaceExperimentationEdgeConfigData Requested and authorized operations when
+     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a broader,
      *   non-authoritative permission summary.
-     * @property logsPreset Requested and authorized operations when
-     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
-     *   broader, non-authoritative permission summary.
-     * @property marketplaceBillingData Requested and authorized operations when
-     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
-     *   broader, non-authoritative permission summary.
-     * @property marketplaceExperimentationEdgeConfigData Requested and authorized
-     *   operations when `checkPermissions` is used. Legacy `includePermissions`
-     *   responses contain a broader, non-authoritative permission summary.
-     * @property marketplaceExperimentationItem Requested and authorized operations
-     *   when `checkPermissions` is used. Legacy `includePermissions` responses contain
-     *   a broader, non-authoritative permission summary.
-     * @property marketplaceFlexCommit Requested and authorized operations when
-     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
-     *   broader, non-authoritative permission summary.
-     * @property marketplaceInstallationMember Requested and authorized operations
-     *   when `checkPermissions` is used. Legacy `includePermissions` responses contain
-     *   a broader, non-authoritative permission summary.
-     * @property marketplaceInvoice Requested and authorized operations when
-     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
-     *   broader, non-authoritative permission summary.
-     * @property marketplaceSettings Requested and authorized operations when
-     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
-     *   broader, non-authoritative permission summary.
-     * @property messageboard Requested and authorized operations when
-     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
-     *   broader, non-authoritative permission summary.
-     * @property messageboardSpace Requested and authorized operations when
-     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
-     *   broader, non-authoritative permission summary.
-     * @property messageboardTask Requested and authorized operations when
-     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
-     *   broader, non-authoritative permission summary.
-     * @property monitoring Requested and authorized operations when
-     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
-     *   broader, non-authoritative permission summary.
-     * @property monitoringAlert Requested and authorized operations when
-     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
-     *   broader, non-authoritative permission summary.
-     * @property monitoringChart Requested and authorized operations when
-     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
-     *   broader, non-authoritative permission summary.
-     * @property monitoringQuery Requested and authorized operations when
-     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
-     *   broader, non-authoritative permission summary.
-     * @property monitoringSettings Requested and authorized operations when
-     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
-     *   broader, non-authoritative permission summary.
+     * @property marketplaceExperimentationItem Requested and authorized operations when
+     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a broader,
+     *   non-authoritative permission summary.
+     * @property marketplaceFlexCommit Requested and authorized operations when `checkPermissions`
+     *   is used. Legacy `includePermissions` responses contain a broader, non-authoritative
+     *   permission summary.
+     * @property marketplaceInstallationMember Requested and authorized operations when
+     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a broader,
+     *   non-authoritative permission summary.
+     * @property marketplaceInvoice Requested and authorized operations when `checkPermissions` is
+     *   used. Legacy `includePermissions` responses contain a broader, non-authoritative permission
+     *   summary.
+     * @property marketplaceSettings Requested and authorized operations when `checkPermissions` is
+     *   used. Legacy `includePermissions` responses contain a broader, non-authoritative permission
+     *   summary.
+     * @property messageboard Requested and authorized operations when `checkPermissions` is used.
+     *   Legacy `includePermissions` responses contain a broader, non-authoritative permission
+     *   summary.
+     * @property messageboardSpace Requested and authorized operations when `checkPermissions` is
+     *   used. Legacy `includePermissions` responses contain a broader, non-authoritative permission
+     *   summary.
+     * @property messageboardTask Requested and authorized operations when `checkPermissions` is
+     *   used. Legacy `includePermissions` responses contain a broader, non-authoritative permission
+     *   summary.
+     * @property monitoring Requested and authorized operations when `checkPermissions` is used.
+     *   Legacy `includePermissions` responses contain a broader, non-authoritative permission
+     *   summary.
+     * @property monitoringAlert Requested and authorized operations when `checkPermissions` is
+     *   used. Legacy `includePermissions` responses contain a broader, non-authoritative permission
+     *   summary.
+     * @property monitoringChart Requested and authorized operations when `checkPermissions` is
+     *   used. Legacy `includePermissions` responses contain a broader, non-authoritative permission
+     *   summary.
+     * @property monitoringQuery Requested and authorized operations when `checkPermissions` is
+     *   used. Legacy `includePermissions` responses contain a broader, non-authoritative permission
+     *   summary.
+     * @property monitoringSettings Requested and authorized operations when `checkPermissions` is
+     *   used. Legacy `includePermissions` responses contain a broader, non-authoritative permission
+     *   summary.
      * @property notificationCustomerBudget Requested and authorized operations when
-     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
-     *   broader, non-authoritative permission summary.
-     * @property notificationDeploymentFailed Requested and authorized operations
-     *   when `checkPermissions` is used. Legacy `includePermissions` responses contain
-     *   a broader, non-authoritative permission summary.
-     * @property notificationDomainConfiguration Requested and authorized operations
-     *   when `checkPermissions` is used. Legacy `includePermissions` responses contain
-     *   a broader, non-authoritative permission summary.
+     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a broader,
+     *   non-authoritative permission summary.
+     * @property notificationDeploymentFailed Requested and authorized operations when
+     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a broader,
+     *   non-authoritative permission summary.
+     * @property notificationDomainConfiguration Requested and authorized operations when
+     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a broader,
+     *   non-authoritative permission summary.
      * @property notificationDomainExpire Requested and authorized operations when
-     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
-     *   broader, non-authoritative permission summary.
-     * @property notificationDomainMoved Requested and authorized operations when
-     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
-     *   broader, non-authoritative permission summary.
+     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a broader,
+     *   non-authoritative permission summary.
+     * @property notificationDomainMoved Requested and authorized operations when `checkPermissions`
+     *   is used. Legacy `includePermissions` responses contain a broader, non-authoritative
+     *   permission summary.
      * @property notificationDomainPurchase Requested and authorized operations when
-     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
-     *   broader, non-authoritative permission summary.
+     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a broader,
+     *   non-authoritative permission summary.
      * @property notificationDomainRenewal Requested and authorized operations when
-     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
-     *   broader, non-authoritative permission summary.
+     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a broader,
+     *   non-authoritative permission summary.
      * @property notificationDomainTransfer Requested and authorized operations when
-     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
-     *   broader, non-authoritative permission summary.
-     * @property notificationDomainUnverified Requested and authorized operations
-     *   when `checkPermissions` is used. Legacy `includePermissions` responses contain
-     *   a broader, non-authoritative permission summary.
+     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a broader,
+     *   non-authoritative permission summary.
+     * @property notificationDomainUnverified Requested and authorized operations when
+     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a broader,
+     *   non-authoritative permission summary.
      * @property notificationMonitoringAlert Requested and authorized operations when
-     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
-     *   broader, non-authoritative permission summary.
+     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a broader,
+     *   non-authoritative permission summary.
      * @property notificationPaymentFailed Requested and authorized operations when
-     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
-     *   broader, non-authoritative permission summary.
-     * @property notificationPreferences Requested and authorized operations when
-     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
-     *   broader, non-authoritative permission summary.
-     * @property notificationStatementOfReasons Requested and authorized operations
-     *   when `checkPermissions` is used. Legacy `includePermissions` responses contain
-     *   a broader, non-authoritative permission summary.
-     * @property notificationUsageAlert Requested and authorized operations when
-     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
-     *   broader, non-authoritative permission summary.
-     * @property oauth2Application Requested and authorized operations when
-     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
-     *   broader, non-authoritative permission summary.
-     * @property oauth2Connection Requested and authorized operations when
-     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
-     *   broader, non-authoritative permission summary.
+     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a broader,
+     *   non-authoritative permission summary.
+     * @property notificationPreferences Requested and authorized operations when `checkPermissions`
+     *   is used. Legacy `includePermissions` responses contain a broader, non-authoritative
+     *   permission summary.
+     * @property notificationStatementOfReasons Requested and authorized operations when
+     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a broader,
+     *   non-authoritative permission summary.
+     * @property notificationUsageAlert Requested and authorized operations when `checkPermissions`
+     *   is used. Legacy `includePermissions` responses contain a broader, non-authoritative
+     *   permission summary.
+     * @property oauth2Application Requested and authorized operations when `checkPermissions` is
+     *   used. Legacy `includePermissions` responses contain a broader, non-authoritative permission
+     *   summary.
+     * @property oauth2Connection Requested and authorized operations when `checkPermissions` is
+     *   used. Legacy `includePermissions` responses contain a broader, non-authoritative permission
+     *   summary.
      * @property observabilityConfiguration Requested and authorized operations when
-     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
-     *   broader, non-authoritative permission summary.
-     * @property observabilityData Requested and authorized operations when
-     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
-     *   broader, non-authoritative permission summary.
-     * @property observabilityFunnel Requested and authorized operations when
-     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
-     *   broader, non-authoritative permission summary.
-     * @property observabilityNotebook Requested and authorized operations when
-     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
-     *   broader, non-authoritative permission summary.
-     * @property oidcFederationPolicy Requested and authorized operations when
-     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
-     *   broader, non-authoritative permission summary.
-     * @property onDemandBuild Requested and authorized operations when
-     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
-     *   broader, non-authoritative permission summary.
-     * @property onDemandConcurrency Requested and authorized operations when
-     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
-     *   broader, non-authoritative permission summary.
-     * @property openTelemetryEndpoint Requested and authorized operations when
-     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
-     *   broader, non-authoritative permission summary.
-     * @property optionsAllowlist Requested and authorized operations when
-     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
-     *   broader, non-authoritative permission summary.
-     * @property organization Requested and authorized operations when
-     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
-     *   broader, non-authoritative permission summary.
-     * @property organizationDomain Requested and authorized operations when
-     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
-     *   broader, non-authoritative permission summary.
-     * @property organizationTeam Requested and authorized operations when
-     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
-     *   broader, non-authoritative permission summary.
-     * @property ownEvent Requested and authorized operations when `checkPermissions`
-     *   is used. Legacy `includePermissions` responses contain a broader,
+     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a broader,
      *   non-authoritative permission summary.
-     * @property pageIntegrity Requested and authorized operations when
-     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
-     *   broader, non-authoritative permission summary.
-     * @property passwordProtection Requested and authorized operations when
-     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
-     *   broader, non-authoritative permission summary.
-     * @property passwordProtectionInvoiceItem Requested and authorized operations
-     *   when `checkPermissions` is used. Legacy `includePermissions` responses contain
-     *   a broader, non-authoritative permission summary.
-     * @property paymentMethod Requested and authorized operations when
-     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
-     *   broader, non-authoritative permission summary.
-     * @property permissions Requested and authorized operations when
-     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
-     *   broader, non-authoritative permission summary.
-     * @property postgres Requested and authorized operations when `checkPermissions`
-     *   is used. Legacy `includePermissions` responses contain a broader,
+     * @property observabilityData Requested and authorized operations when `checkPermissions` is
+     *   used. Legacy `includePermissions` responses contain a broader, non-authoritative permission
+     *   summary.
+     * @property observabilityFunnel Requested and authorized operations when `checkPermissions` is
+     *   used. Legacy `includePermissions` responses contain a broader, non-authoritative permission
+     *   summary.
+     * @property observabilityNotebook Requested and authorized operations when `checkPermissions`
+     *   is used. Legacy `includePermissions` responses contain a broader, non-authoritative
+     *   permission summary.
+     * @property oidcFederationPolicy Requested and authorized operations when `checkPermissions` is
+     *   used. Legacy `includePermissions` responses contain a broader, non-authoritative permission
+     *   summary.
+     * @property onDemandBuild Requested and authorized operations when `checkPermissions` is used.
+     *   Legacy `includePermissions` responses contain a broader, non-authoritative permission
+     *   summary.
+     * @property onDemandConcurrency Requested and authorized operations when `checkPermissions` is
+     *   used. Legacy `includePermissions` responses contain a broader, non-authoritative permission
+     *   summary.
+     * @property openTelemetryEndpoint Requested and authorized operations when `checkPermissions`
+     *   is used. Legacy `includePermissions` responses contain a broader, non-authoritative
+     *   permission summary.
+     * @property optionsAllowlist Requested and authorized operations when `checkPermissions` is
+     *   used. Legacy `includePermissions` responses contain a broader, non-authoritative permission
+     *   summary.
+     * @property organization Requested and authorized operations when `checkPermissions` is used.
+     *   Legacy `includePermissions` responses contain a broader, non-authoritative permission
+     *   summary.
+     * @property organizationDomain Requested and authorized operations when `checkPermissions` is
+     *   used. Legacy `includePermissions` responses contain a broader, non-authoritative permission
+     *   summary.
+     * @property organizationTeam Requested and authorized operations when `checkPermissions` is
+     *   used. Legacy `includePermissions` responses contain a broader, non-authoritative permission
+     *   summary.
+     * @property ownEvent Requested and authorized operations when `checkPermissions` is used.
+     *   Legacy `includePermissions` responses contain a broader, non-authoritative permission
+     *   summary.
+     * @property pageIntegrity Requested and authorized operations when `checkPermissions` is used.
+     *   Legacy `includePermissions` responses contain a broader, non-authoritative permission
+     *   summary.
+     * @property passwordProtection Requested and authorized operations when `checkPermissions` is
+     *   used. Legacy `includePermissions` responses contain a broader, non-authoritative permission
+     *   summary.
+     * @property passwordProtectionInvoiceItem Requested and authorized operations when
+     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a broader,
      *   non-authoritative permission summary.
-     * @property postgresStoreTokenSet Requested and authorized operations when
-     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
-     *   broader, non-authoritative permission summary.
-     * @property previewDeploymentSuffix Requested and authorized operations when
-     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
-     *   broader, non-authoritative permission summary.
-     * @property privateCloudAccount Requested and authorized operations when
-     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
-     *   broader, non-authoritative permission summary.
-     * @property privateLinkEndpoint Requested and authorized operations when
-     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
-     *   broader, non-authoritative permission summary.
-     * @property productionAliasProtectionBypass Requested and authorized operations
-     *   when `checkPermissions` is used. Legacy `includePermissions` responses contain
-     *   a broader, non-authoritative permission summary.
-     * @property productionShareableLink Requested and authorized operations when
-     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
-     *   broader, non-authoritative permission summary.
-     * @property project Requested and authorized operations when `checkPermissions`
-     *   is used. Legacy `includePermissions` responses contain a broader,
+     * @property paymentMethod Requested and authorized operations when `checkPermissions` is used.
+     *   Legacy `includePermissions` responses contain a broader, non-authoritative permission
+     *   summary.
+     * @property permissions Requested and authorized operations when `checkPermissions` is used.
+     *   Legacy `includePermissions` responses contain a broader, non-authoritative permission
+     *   summary.
+     * @property postgres Requested and authorized operations when `checkPermissions` is used.
+     *   Legacy `includePermissions` responses contain a broader, non-authoritative permission
+     *   summary.
+     * @property postgresStoreTokenSet Requested and authorized operations when `checkPermissions`
+     *   is used. Legacy `includePermissions` responses contain a broader, non-authoritative
+     *   permission summary.
+     * @property previewDeploymentSuffix Requested and authorized operations when `checkPermissions`
+     *   is used. Legacy `includePermissions` responses contain a broader, non-authoritative
+     *   permission summary.
+     * @property privateCloudAccount Requested and authorized operations when `checkPermissions` is
+     *   used. Legacy `includePermissions` responses contain a broader, non-authoritative permission
+     *   summary.
+     * @property privateLinkEndpoint Requested and authorized operations when `checkPermissions` is
+     *   used. Legacy `includePermissions` responses contain a broader, non-authoritative permission
+     *   summary.
+     * @property productionAliasProtectionBypass Requested and authorized operations when
+     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a broader,
      *   non-authoritative permission summary.
-     * @property projectAccessGroup Requested and authorized operations when
-     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
-     *   broader, non-authoritative permission summary.
+     * @property productionShareableLink Requested and authorized operations when `checkPermissions`
+     *   is used. Legacy `includePermissions` responses contain a broader, non-authoritative
+     *   permission summary.
+     * @property project Requested and authorized operations when `checkPermissions` is used. Legacy
+     *   `includePermissions` responses contain a broader, non-authoritative permission summary.
+     * @property projectAccessGroup Requested and authorized operations when `checkPermissions` is
+     *   used. Legacy `includePermissions` responses contain a broader, non-authoritative permission
+     *   summary.
      * @property projectAnalyticsSampling Requested and authorized operations when
-     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
-     *   broader, non-authoritative permission summary.
-     * @property projectAnalyticsUsage Requested and authorized operations when
-     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
-     *   broader, non-authoritative permission summary.
-     * @property projectCheck Requested and authorized operations when
-     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
-     *   broader, non-authoritative permission summary.
-     * @property projectCheckRun Requested and authorized operations when
-     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
-     *   broader, non-authoritative permission summary.
+     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a broader,
+     *   non-authoritative permission summary.
+     * @property projectAnalyticsUsage Requested and authorized operations when `checkPermissions`
+     *   is used. Legacy `includePermissions` responses contain a broader, non-authoritative
+     *   permission summary.
+     * @property projectCheck Requested and authorized operations when `checkPermissions` is used.
+     *   Legacy `includePermissions` responses contain a broader, non-authoritative permission
+     *   summary.
+     * @property projectCheckRun Requested and authorized operations when `checkPermissions` is
+     *   used. Legacy `includePermissions` responses contain a broader, non-authoritative permission
+     *   summary.
      * @property projectDeploymentExpiration Requested and authorized operations when
-     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
-     *   broader, non-authoritative permission summary.
-     * @property projectDeploymentHook Requested and authorized operations when
-     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
-     *   broader, non-authoritative permission summary.
-     * @property projectDeploymentProtectionStrict Requested and authorized
-     *   operations when `checkPermissions` is used. Legacy `includePermissions`
-     *   responses contain a broader, non-authoritative permission summary.
-     * @property projectDomain Requested and authorized operations when
-     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
-     *   broader, non-authoritative permission summary.
+     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a broader,
+     *   non-authoritative permission summary.
+     * @property projectDeploymentHook Requested and authorized operations when `checkPermissions`
+     *   is used. Legacy `includePermissions` responses contain a broader, non-authoritative
+     *   permission summary.
+     * @property projectDeploymentProtectionStrict Requested and authorized operations when
+     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a broader,
+     *   non-authoritative permission summary.
+     * @property projectDomain Requested and authorized operations when `checkPermissions` is used.
+     *   Legacy `includePermissions` responses contain a broader, non-authoritative permission
+     *   summary.
      * @property projectDomainCheckConfig Requested and authorized operations when
-     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
-     *   broader, non-authoritative permission summary.
-     * @property projectDomainMove Requested and authorized operations when
-     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
-     *   broader, non-authoritative permission summary.
-     * @property projectDomainVerify Requested and authorized operations when
-     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
-     *   broader, non-authoritative permission summary.
-     * @property projectEnvVars Requested and authorized operations when
-     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
-     *   broader, non-authoritative permission summary.
+     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a broader,
+     *   non-authoritative permission summary.
+     * @property projectDomainMove Requested and authorized operations when `checkPermissions` is
+     *   used. Legacy `includePermissions` responses contain a broader, non-authoritative permission
+     *   summary.
+     * @property projectDomainVerify Requested and authorized operations when `checkPermissions` is
+     *   used. Legacy `includePermissions` responses contain a broader, non-authoritative permission
+     *   summary.
+     * @property projectEnvVars Requested and authorized operations when `checkPermissions` is used.
+     *   Legacy `includePermissions` responses contain a broader, non-authoritative permission
+     *   summary.
      * @property projectEnvVarsProduction Requested and authorized operations when
-     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
-     *   broader, non-authoritative permission summary.
-     * @property projectEnvVarsUnownedByIntegration Requested and authorized
-     *   operations when `checkPermissions` is used. Legacy `includePermissions`
-     *   responses contain a broader, non-authoritative permission summary.
-     * @property projectEvent Requested and authorized operations when
-     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
-     *   broader, non-authoritative permission summary.
-     * @property projectFlags Requested and authorized operations when
-     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
-     *   broader, non-authoritative permission summary.
-     * @property projectFlagsProduction Requested and authorized operations when
-     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
-     *   broader, non-authoritative permission summary.
-     * @property projectFlagsSdkKey Requested and authorized operations when
-     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
-     *   broader, non-authoritative permission summary.
-     * @property projectFromV0 Requested and authorized operations when
-     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
-     *   broader, non-authoritative permission summary.
-     * @property projectId Requested and authorized operations when
-     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
-     *   broader, non-authoritative permission summary.
-     * @property projectIntegrationConfiguration Requested and authorized operations
-     *   when `checkPermissions` is used. Legacy `includePermissions` responses contain
-     *   a broader, non-authoritative permission summary.
-     * @property projectLink Requested and authorized operations when
-     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
-     *   broader, non-authoritative permission summary.
-     * @property projectMember Requested and authorized operations when
-     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
-     *   broader, non-authoritative permission summary.
-     * @property projectMonitoring Requested and authorized operations when
-     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
-     *   broader, non-authoritative permission summary.
-     * @property projectOidcToken Requested and authorized operations when
-     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
-     *   broader, non-authoritative permission summary.
-     * @property projectPermissions Requested and authorized operations when
-     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
-     *   broader, non-authoritative permission summary.
-     * @property projectProductionBranch Requested and authorized operations when
-     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
-     *   broader, non-authoritative permission summary.
-     * @property projectProtectionBypass Requested and authorized operations when
-     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
-     *   broader, non-authoritative permission summary.
-     * @property projectRollingRelease Requested and authorized operations when
-     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
-     *   broader, non-authoritative permission summary.
-     * @property projectRoutes Requested and authorized operations when
-     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
-     *   broader, non-authoritative permission summary.
-     * @property projectSetting Requested and authorized operations when
-     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
-     *   broader, non-authoritative permission summary.
-     * @property projectSupportCase Requested and authorized operations when
-     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
-     *   broader, non-authoritative permission summary.
+     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a broader,
+     *   non-authoritative permission summary.
+     * @property projectEnvVarsUnownedByIntegration Requested and authorized operations when
+     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a broader,
+     *   non-authoritative permission summary.
+     * @property projectEvent Requested and authorized operations when `checkPermissions` is used.
+     *   Legacy `includePermissions` responses contain a broader, non-authoritative permission
+     *   summary.
+     * @property projectFlags Requested and authorized operations when `checkPermissions` is used.
+     *   Legacy `includePermissions` responses contain a broader, non-authoritative permission
+     *   summary.
+     * @property projectFlagsProduction Requested and authorized operations when `checkPermissions`
+     *   is used. Legacy `includePermissions` responses contain a broader, non-authoritative
+     *   permission summary.
+     * @property projectFlagsSdkKey Requested and authorized operations when `checkPermissions` is
+     *   used. Legacy `includePermissions` responses contain a broader, non-authoritative permission
+     *   summary.
+     * @property projectFromV0 Requested and authorized operations when `checkPermissions` is used.
+     *   Legacy `includePermissions` responses contain a broader, non-authoritative permission
+     *   summary.
+     * @property projectId Requested and authorized operations when `checkPermissions` is used.
+     *   Legacy `includePermissions` responses contain a broader, non-authoritative permission
+     *   summary.
+     * @property projectIntegrationConfiguration Requested and authorized operations when
+     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a broader,
+     *   non-authoritative permission summary.
+     * @property projectLink Requested and authorized operations when `checkPermissions` is used.
+     *   Legacy `includePermissions` responses contain a broader, non-authoritative permission
+     *   summary.
+     * @property projectMember Requested and authorized operations when `checkPermissions` is used.
+     *   Legacy `includePermissions` responses contain a broader, non-authoritative permission
+     *   summary.
+     * @property projectMonitoring Requested and authorized operations when `checkPermissions` is
+     *   used. Legacy `includePermissions` responses contain a broader, non-authoritative permission
+     *   summary.
+     * @property projectOidcToken Requested and authorized operations when `checkPermissions` is
+     *   used. Legacy `includePermissions` responses contain a broader, non-authoritative permission
+     *   summary.
+     * @property projectPermissions Requested and authorized operations when `checkPermissions` is
+     *   used. Legacy `includePermissions` responses contain a broader, non-authoritative permission
+     *   summary.
+     * @property projectProductionBranch Requested and authorized operations when `checkPermissions`
+     *   is used. Legacy `includePermissions` responses contain a broader, non-authoritative
+     *   permission summary.
+     * @property projectProtectionBypass Requested and authorized operations when `checkPermissions`
+     *   is used. Legacy `includePermissions` responses contain a broader, non-authoritative
+     *   permission summary.
+     * @property projectRollingRelease Requested and authorized operations when `checkPermissions`
+     *   is used. Legacy `includePermissions` responses contain a broader, non-authoritative
+     *   permission summary.
+     * @property projectRoutes Requested and authorized operations when `checkPermissions` is used.
+     *   Legacy `includePermissions` responses contain a broader, non-authoritative permission
+     *   summary.
+     * @property projectSetting Requested and authorized operations when `checkPermissions` is used.
+     *   Legacy `includePermissions` responses contain a broader, non-authoritative permission
+     *   summary.
+     * @property projectSupportCase Requested and authorized operations when `checkPermissions` is
+     *   used. Legacy `includePermissions` responses contain a broader, non-authoritative permission
+     *   summary.
      * @property projectSupportCaseComment Requested and authorized operations when
-     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
-     *   broader, non-authoritative permission summary.
-     * @property projectTier Requested and authorized operations when
-     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
-     *   broader, non-authoritative permission summary.
-     * @property projectTransfer Requested and authorized operations when
-     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
-     *   broader, non-authoritative permission summary.
-     * @property projectTransferIn Requested and authorized operations when
-     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
-     *   broader, non-authoritative permission summary.
-     * @property projectTransferOut Requested and authorized operations when
-     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
-     *   broader, non-authoritative permission summary.
-     * @property projectTransferRequest Requested and authorized operations when
-     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
-     *   broader, non-authoritative permission summary.
-     * @property projectUsage Requested and authorized operations when
-     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
-     *   broader, non-authoritative permission summary.
-     * @property proTrialOnboarding Requested and authorized operations when
-     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
-     *   broader, non-authoritative permission summary.
-     * @property rateLimit Requested and authorized operations when
-     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
-     *   broader, non-authoritative permission summary.
-     * @property redis Requested and authorized operations when `checkPermissions` is
-     *   used. Legacy `includePermissions` responses contain a broader,
+     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a broader,
      *   non-authoritative permission summary.
-     * @property redisStoreTokenSet Requested and authorized operations when
-     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
-     *   broader, non-authoritative permission summary.
-     * @property remoteCaching Requested and authorized operations when
-     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
-     *   broader, non-authoritative permission summary.
-     * @property repository Requested and authorized operations when
-     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
-     *   broader, non-authoritative permission summary.
-     * @property samlConfig Requested and authorized operations when
-     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
-     *   broader, non-authoritative permission summary.
-     * @property schedule Requested and authorized operations when `checkPermissions`
-     *   is used. Legacy `includePermissions` responses contain a broader,
-     *   non-authoritative permission summary.
-     * @property seawallConfig Requested and authorized operations when
-     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
-     *   broader, non-authoritative permission summary.
-     * @property secret Requested and authorized operations when `checkPermissions`
-     *   is used. Legacy `includePermissions` responses contain a broader,
-     *   non-authoritative permission summary.
-     * @property securityConfig Requested and authorized operations when
-     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
-     *   broader, non-authoritative permission summary.
+     * @property projectTier Requested and authorized operations when `checkPermissions` is used.
+     *   Legacy `includePermissions` responses contain a broader, non-authoritative permission
+     *   summary.
+     * @property projectTransfer Requested and authorized operations when `checkPermissions` is
+     *   used. Legacy `includePermissions` responses contain a broader, non-authoritative permission
+     *   summary.
+     * @property projectTransferIn Requested and authorized operations when `checkPermissions` is
+     *   used. Legacy `includePermissions` responses contain a broader, non-authoritative permission
+     *   summary.
+     * @property projectTransferOut Requested and authorized operations when `checkPermissions` is
+     *   used. Legacy `includePermissions` responses contain a broader, non-authoritative permission
+     *   summary.
+     * @property projectTransferRequest Requested and authorized operations when `checkPermissions`
+     *   is used. Legacy `includePermissions` responses contain a broader, non-authoritative
+     *   permission summary.
+     * @property projectUsage Requested and authorized operations when `checkPermissions` is used.
+     *   Legacy `includePermissions` responses contain a broader, non-authoritative permission
+     *   summary.
+     * @property proTrialOnboarding Requested and authorized operations when `checkPermissions` is
+     *   used. Legacy `includePermissions` responses contain a broader, non-authoritative permission
+     *   summary.
+     * @property rateLimit Requested and authorized operations when `checkPermissions` is used.
+     *   Legacy `includePermissions` responses contain a broader, non-authoritative permission
+     *   summary.
+     * @property redis Requested and authorized operations when `checkPermissions` is used. Legacy
+     *   `includePermissions` responses contain a broader, non-authoritative permission summary.
+     * @property redisStoreTokenSet Requested and authorized operations when `checkPermissions` is
+     *   used. Legacy `includePermissions` responses contain a broader, non-authoritative permission
+     *   summary.
+     * @property remoteCaching Requested and authorized operations when `checkPermissions` is used.
+     *   Legacy `includePermissions` responses contain a broader, non-authoritative permission
+     *   summary.
+     * @property repository Requested and authorized operations when `checkPermissions` is used.
+     *   Legacy `includePermissions` responses contain a broader, non-authoritative permission
+     *   summary.
+     * @property samlConfig Requested and authorized operations when `checkPermissions` is used.
+     *   Legacy `includePermissions` responses contain a broader, non-authoritative permission
+     *   summary.
+     * @property schedule Requested and authorized operations when `checkPermissions` is used.
+     *   Legacy `includePermissions` responses contain a broader, non-authoritative permission
+     *   summary.
+     * @property seawallConfig Requested and authorized operations when `checkPermissions` is used.
+     *   Legacy `includePermissions` responses contain a broader, non-authoritative permission
+     *   summary.
+     * @property secret Requested and authorized operations when `checkPermissions` is used. Legacy
+     *   `includePermissions` responses contain a broader, non-authoritative permission summary.
+     * @property securityConfig Requested and authorized operations when `checkPermissions` is used.
+     *   Legacy `includePermissions` responses contain a broader, non-authoritative permission
+     *   summary.
      * @property securityPlusConfiguration Requested and authorized operations when
-     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
-     *   broader, non-authoritative permission summary.
-     * @property sensitiveEnvironmentVariablePolicy Requested and authorized
-     *   operations when `checkPermissions` is used. Legacy `includePermissions`
-     *   responses contain a broader, non-authoritative permission summary.
-     * @property setting Requested and authorized operations when `checkPermissions`
-     *   is used. Legacy `includePermissions` responses contain a broader,
+     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a broader,
      *   non-authoritative permission summary.
-     * @property shareableLink Requested and authorized operations when
-     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
-     *   broader, non-authoritative permission summary.
-     * @property shareableLinkStrict Requested and authorized operations when
-     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
-     *   broader, non-authoritative permission summary.
-     * @property sharedEnvVarConnection Requested and authorized operations when
-     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
-     *   broader, non-authoritative permission summary.
-     * @property sharedEnvVars Requested and authorized operations when
-     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
-     *   broader, non-authoritative permission summary.
-     * @property sharedEnvVarsProduction Requested and authorized operations when
-     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
-     *   broader, non-authoritative permission summary.
-     * @property skewProtection Requested and authorized operations when
-     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
-     *   broader, non-authoritative permission summary.
-     * @property space Requested and authorized operations when `checkPermissions` is
-     *   used. Legacy `includePermissions` responses contain a broader,
+     * @property sensitiveEnvironmentVariablePolicy Requested and authorized operations when
+     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a broader,
      *   non-authoritative permission summary.
-     * @property spaceRun Requested and authorized operations when `checkPermissions`
-     *   is used. Legacy `includePermissions` responses contain a broader,
+     * @property setting Requested and authorized operations when `checkPermissions` is used. Legacy
+     *   `includePermissions` responses contain a broader, non-authoritative permission summary.
+     * @property shareableLink Requested and authorized operations when `checkPermissions` is used.
+     *   Legacy `includePermissions` responses contain a broader, non-authoritative permission
+     *   summary.
+     * @property shareableLinkStrict Requested and authorized operations when `checkPermissions` is
+     *   used. Legacy `includePermissions` responses contain a broader, non-authoritative permission
+     *   summary.
+     * @property sharedEnvVarConnection Requested and authorized operations when `checkPermissions`
+     *   is used. Legacy `includePermissions` responses contain a broader, non-authoritative
+     *   permission summary.
+     * @property sharedEnvVars Requested and authorized operations when `checkPermissions` is used.
+     *   Legacy `includePermissions` responses contain a broader, non-authoritative permission
+     *   summary.
+     * @property sharedEnvVarsProduction Requested and authorized operations when `checkPermissions`
+     *   is used. Legacy `includePermissions` responses contain a broader, non-authoritative
+     *   permission summary.
+     * @property skewProtection Requested and authorized operations when `checkPermissions` is used.
+     *   Legacy `includePermissions` responses contain a broader, non-authoritative permission
+     *   summary.
+     * @property space Requested and authorized operations when `checkPermissions` is used. Legacy
+     *   `includePermissions` responses contain a broader, non-authoritative permission summary.
+     * @property spaceRun Requested and authorized operations when `checkPermissions` is used.
+     *   Legacy `includePermissions` responses contain a broader, non-authoritative permission
+     *   summary.
+     * @property storeIsLocked Requested and authorized operations when `checkPermissions` is used.
+     *   Legacy `includePermissions` responses contain a broader, non-authoritative permission
+     *   summary.
+     * @property storeTokenSetSensitive Requested and authorized operations when `checkPermissions`
+     *   is used. Legacy `includePermissions` responses contain a broader, non-authoritative
+     *   permission summary.
+     * @property storeTransfer Requested and authorized operations when `checkPermissions` is used.
+     *   Legacy `includePermissions` responses contain a broader, non-authoritative permission
+     *   summary.
+     * @property supportCase Requested and authorized operations when `checkPermissions` is used.
+     *   Legacy `includePermissions` responses contain a broader, non-authoritative permission
+     *   summary.
+     * @property supportCaseComment Requested and authorized operations when `checkPermissions` is
+     *   used. Legacy `includePermissions` responses contain a broader, non-authoritative permission
+     *   summary.
+     * @property team Requested and authorized operations when `checkPermissions` is used. Legacy
+     *   `includePermissions` responses contain a broader, non-authoritative permission summary.
+     * @property teamAccessRequest Requested and authorized operations when `checkPermissions` is
+     *   used. Legacy `includePermissions` responses contain a broader, non-authoritative permission
+     *   summary.
+     * @property teamFellowMembership Requested and authorized operations when `checkPermissions` is
+     *   used. Legacy `includePermissions` responses contain a broader, non-authoritative permission
+     *   summary.
+     * @property teamGitExclusivity Requested and authorized operations when `checkPermissions` is
+     *   used. Legacy `includePermissions` responses contain a broader, non-authoritative permission
+     *   summary.
+     * @property teamInvite Requested and authorized operations when `checkPermissions` is used.
+     *   Legacy `includePermissions` responses contain a broader, non-authoritative permission
+     *   summary.
+     * @property teamInviteCode Requested and authorized operations when `checkPermissions` is used.
+     *   Legacy `includePermissions` responses contain a broader, non-authoritative permission
+     *   summary.
+     * @property teamInviteLink Requested and authorized operations when `checkPermissions` is used.
+     *   Legacy `includePermissions` responses contain a broader, non-authoritative permission
+     *   summary.
+     * @property teamJoin Requested and authorized operations when `checkPermissions` is used.
+     *   Legacy `includePermissions` responses contain a broader, non-authoritative permission
+     *   summary.
+     * @property teamMemberMfaStatus Requested and authorized operations when `checkPermissions` is
+     *   used. Legacy `includePermissions` responses contain a broader, non-authoritative permission
+     *   summary.
+     * @property teamMicrofrontends Requested and authorized operations when `checkPermissions` is
+     *   used. Legacy `includePermissions` responses contain a broader, non-authoritative permission
+     *   summary.
+     * @property teamOwnMembership Requested and authorized operations when `checkPermissions` is
+     *   used. Legacy `includePermissions` responses contain a broader, non-authoritative permission
+     *   summary.
+     * @property teamOwnMembershipDisconnectSaml Requested and authorized operations when
+     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a broader,
      *   non-authoritative permission summary.
-     * @property storeIsLocked Requested and authorized operations when
-     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
-     *   broader, non-authoritative permission summary.
-     * @property storeTokenSetSensitive Requested and authorized operations when
-     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
-     *   broader, non-authoritative permission summary.
-     * @property storeTransfer Requested and authorized operations when
-     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
-     *   broader, non-authoritative permission summary.
-     * @property supportCase Requested and authorized operations when
-     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
-     *   broader, non-authoritative permission summary.
-     * @property supportCaseComment Requested and authorized operations when
-     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
-     *   broader, non-authoritative permission summary.
-     * @property team Requested and authorized operations when `checkPermissions` is
-     *   used. Legacy `includePermissions` responses contain a broader,
+     * @property teamSudo Requested and authorized operations when `checkPermissions` is used.
+     *   Legacy `includePermissions` responses contain a broader, non-authoritative permission
+     *   summary.
+     * @property teamTokenInvalidation Requested and authorized operations when `checkPermissions`
+     *   is used. Legacy `includePermissions` responses contain a broader, non-authoritative
+     *   permission summary.
+     * @property token Requested and authorized operations when `checkPermissions` is used. Legacy
+     *   `includePermissions` responses contain a broader, non-authoritative permission summary.
+     * @property toolbarComment Requested and authorized operations when `checkPermissions` is used.
+     *   Legacy `includePermissions` responses contain a broader, non-authoritative permission
+     *   summary.
+     * @property trustedIps Requested and authorized operations when `checkPermissions` is used.
+     *   Legacy `includePermissions` responses contain a broader, non-authoritative permission
+     *   summary.
+     * @property trustedSources Requested and authorized operations when `checkPermissions` is used.
+     *   Legacy `includePermissions` responses contain a broader, non-authoritative permission
+     *   summary.
+     * @property usage Requested and authorized operations when `checkPermissions` is used. Legacy
+     *   `includePermissions` responses contain a broader, non-authoritative permission summary.
+     * @property usageCycle Requested and authorized operations when `checkPermissions` is used.
+     *   Legacy `includePermissions` responses contain a broader, non-authoritative permission
+     *   summary.
+     * @property user Requested and authorized operations when `checkPermissions` is used. Legacy
+     *   `includePermissions` responses contain a broader, non-authoritative permission summary.
+     * @property userConnection Requested and authorized operations when `checkPermissions` is used.
+     *   Legacy `includePermissions` responses contain a broader, non-authoritative permission
+     *   summary.
+     * @property userMfaConfiguration Requested and authorized operations when `checkPermissions` is
+     *   used. Legacy `includePermissions` responses contain a broader, non-authoritative permission
+     *   summary.
+     * @property userPreference Requested and authorized operations when `checkPermissions` is used.
+     *   Legacy `includePermissions` responses contain a broader, non-authoritative permission
+     *   summary.
+     * @property userSudo Requested and authorized operations when `checkPermissions` is used.
+     *   Legacy `includePermissions` responses contain a broader, non-authoritative permission
+     *   summary.
+     * @property v0Chat Requested and authorized operations when `checkPermissions` is used. Legacy
+     *   `includePermissions` responses contain a broader, non-authoritative permission summary.
+     * @property vcrRepository Requested and authorized operations when `checkPermissions` is used.
+     *   Legacy `includePermissions` responses contain a broader, non-authoritative permission
+     *   summary.
+     * @property vercelAppInstallation Requested and authorized operations when `checkPermissions`
+     *   is used. Legacy `includePermissions` responses contain a broader, non-authoritative
+     *   permission summary.
+     * @property vercelAppInstallationRequest Requested and authorized operations when
+     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a broader,
      *   non-authoritative permission summary.
-     * @property teamAccessRequest Requested and authorized operations when
-     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
-     *   broader, non-authoritative permission summary.
-     * @property teamFellowMembership Requested and authorized operations when
-     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
-     *   broader, non-authoritative permission summary.
-     * @property teamGitExclusivity Requested and authorized operations when
-     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
-     *   broader, non-authoritative permission summary.
-     * @property teamInvite Requested and authorized operations when
-     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
-     *   broader, non-authoritative permission summary.
-     * @property teamInviteCode Requested and authorized operations when
-     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
-     *   broader, non-authoritative permission summary.
-     * @property teamInviteLink Requested and authorized operations when
-     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
-     *   broader, non-authoritative permission summary.
-     * @property teamJoin Requested and authorized operations when `checkPermissions`
-     *   is used. Legacy `includePermissions` responses contain a broader,
-     *   non-authoritative permission summary.
-     * @property teamMemberMfaStatus Requested and authorized operations when
-     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
-     *   broader, non-authoritative permission summary.
-     * @property teamMicrofrontends Requested and authorized operations when
-     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
-     *   broader, non-authoritative permission summary.
-     * @property teamOwnMembership Requested and authorized operations when
-     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
-     *   broader, non-authoritative permission summary.
-     * @property teamOwnMembershipDisconnectSaml Requested and authorized operations
-     *   when `checkPermissions` is used. Legacy `includePermissions` responses contain
-     *   a broader, non-authoritative permission summary.
-     * @property teamSudo Requested and authorized operations when `checkPermissions`
-     *   is used. Legacy `includePermissions` responses contain a broader,
-     *   non-authoritative permission summary.
-     * @property teamTokenInvalidation Requested and authorized operations when
-     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
-     *   broader, non-authoritative permission summary.
-     * @property token Requested and authorized operations when `checkPermissions` is
-     *   used. Legacy `includePermissions` responses contain a broader,
-     *   non-authoritative permission summary.
-     * @property toolbarComment Requested and authorized operations when
-     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
-     *   broader, non-authoritative permission summary.
-     * @property trustedIps Requested and authorized operations when
-     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
-     *   broader, non-authoritative permission summary.
-     * @property trustedSources Requested and authorized operations when
-     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
-     *   broader, non-authoritative permission summary.
-     * @property usage Requested and authorized operations when `checkPermissions` is
-     *   used. Legacy `includePermissions` responses contain a broader,
-     *   non-authoritative permission summary.
-     * @property usageCycle Requested and authorized operations when
-     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
-     *   broader, non-authoritative permission summary.
-     * @property user Requested and authorized operations when `checkPermissions` is
-     *   used. Legacy `includePermissions` responses contain a broader,
-     *   non-authoritative permission summary.
-     * @property userConnection Requested and authorized operations when
-     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
-     *   broader, non-authoritative permission summary.
-     * @property userMfaConfiguration Requested and authorized operations when
-     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
-     *   broader, non-authoritative permission summary.
-     * @property userPreference Requested and authorized operations when
-     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
-     *   broader, non-authoritative permission summary.
-     * @property userSudo Requested and authorized operations when `checkPermissions`
-     *   is used. Legacy `includePermissions` responses contain a broader,
-     *   non-authoritative permission summary.
-     * @property v0Chat Requested and authorized operations when `checkPermissions`
-     *   is used. Legacy `includePermissions` responses contain a broader,
-     *   non-authoritative permission summary.
-     * @property vcrRepository Requested and authorized operations when
-     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
-     *   broader, non-authoritative permission summary.
-     * @property vercelAppInstallation Requested and authorized operations when
-     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
-     *   broader, non-authoritative permission summary.
-     * @property vercelAppInstallationRequest Requested and authorized operations
-     *   when `checkPermissions` is used. Legacy `includePermissions` responses contain
-     *   a broader, non-authoritative permission summary.
-     * @property vercelAuth Requested and authorized operations when
-     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
-     *   broader, non-authoritative permission summary.
-     * @property vercelRun Requested and authorized operations when
-     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
-     *   broader, non-authoritative permission summary.
-     * @property vpcPeeringConnection Requested and authorized operations when
-     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
-     *   broader, non-authoritative permission summary.
-     * @property webAnalytics Requested and authorized operations when
-     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
-     *   broader, non-authoritative permission summary.
-     * @property webAnalyticsPlan Requested and authorized operations when
-     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
-     *   broader, non-authoritative permission summary.
-     * @property webAuthn Requested and authorized operations when `checkPermissions`
-     *   is used. Legacy `includePermissions` responses contain a broader,
-     *   non-authoritative permission summary.
-     * @property webhook Requested and authorized operations when `checkPermissions`
-     *   is used. Legacy `includePermissions` responses contain a broader,
-     *   non-authoritative permission summary.
-     * @property webhookEvent Requested and authorized operations when
-     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
-     *   broader, non-authoritative permission summary.
-     * @property workflowRunData Requested and authorized operations when
-     *   `checkPermissions` is used. Legacy `includePermissions` responses contain a
-     *   broader, non-authoritative permission summary.
+     * @property vercelAuth Requested and authorized operations when `checkPermissions` is used.
+     *   Legacy `includePermissions` responses contain a broader, non-authoritative permission
+     *   summary.
+     * @property vercelRun Requested and authorized operations when `checkPermissions` is used.
+     *   Legacy `includePermissions` responses contain a broader, non-authoritative permission
+     *   summary.
+     * @property vpcPeeringConnection Requested and authorized operations when `checkPermissions` is
+     *   used. Legacy `includePermissions` responses contain a broader, non-authoritative permission
+     *   summary.
+     * @property webAnalytics Requested and authorized operations when `checkPermissions` is used.
+     *   Legacy `includePermissions` responses contain a broader, non-authoritative permission
+     *   summary.
+     * @property webAnalyticsPlan Requested and authorized operations when `checkPermissions` is
+     *   used. Legacy `includePermissions` responses contain a broader, non-authoritative permission
+     *   summary.
+     * @property webAuthn Requested and authorized operations when `checkPermissions` is used.
+     *   Legacy `includePermissions` responses contain a broader, non-authoritative permission
+     *   summary.
+     * @property webhook Requested and authorized operations when `checkPermissions` is used. Legacy
+     *   `includePermissions` responses contain a broader, non-authoritative permission summary.
+     * @property webhookEvent Requested and authorized operations when `checkPermissions` is used.
+     *   Legacy `includePermissions` responses contain a broader, non-authoritative permission
+     *   summary.
+     * @property workflowRunData Requested and authorized operations when `checkPermissions` is
+     *   used. Legacy `includePermissions` responses contain a broader, non-authoritative permission
+     *   summary.
      */
     class GetMicrofrontendsInGroupResponseProjectsItemPermissions : SdkResource() {
         var accessGroup: List<ACLAction>? = null
@@ -1874,7 +1871,8 @@ object Microfrontends {
         var notificationDomainRenewal: List<ACLAction>? = null
         var notificationDomainTransfer: List<ACLAction>? = null
         var notificationDomainUnverified: List<ACLAction>? = null
-        @JsonProperty("NotificationMonitoringAlert") var notificationMonitoringAlert: List<ACLAction>? = null
+        @JsonProperty("NotificationMonitoringAlert")
+        var notificationMonitoringAlert: List<ACLAction>? = null
         var notificationPaymentFailed: List<ACLAction>? = null
         var notificationPreferences: List<ACLAction>? = null
         var notificationStatementOfReasons: List<ACLAction>? = null
@@ -1985,7 +1983,8 @@ object Microfrontends {
         var teamMemberMfaStatus: List<ACLAction>? = null
         var teamMicrofrontends: List<ACLAction>? = null
         var teamOwnMembership: List<ACLAction>? = null
-        @JsonProperty("teamOwnMembershipDisconnectSAML") var teamOwnMembershipDisconnectSaml: List<ACLAction>? = null
+        @JsonProperty("teamOwnMembershipDisconnectSAML")
+        var teamOwnMembershipDisconnectSaml: List<ACLAction>? = null
         var teamSudo: List<ACLAction>? = null
         var teamTokenInvalidation: List<ACLAction>? = null
         var token: List<ACLAction>? = null
@@ -2019,205 +2018,207 @@ object Microfrontends {
     ) : SdkResource()
 
     data class GetMicrofrontendsInGroupResponseProjectsItemProtectionConfig(
-        val sandboxUrls: GetMicrofrontendsInGroupResponseProjectsItemProtectionConfigSandboxUrls? = null
+        val sandboxUrls: GetMicrofrontendsInGroupResponseProjectsItemProtectionConfigSandboxUrls? =
+            null
     ) : SdkResource()
 
     /**
-     * Description of why a project was rolled back, and by whom. Note that lastAliasRequest contains the from/to
-     * details of the rollback.
+     * Description of why a project was rolled back, and by whom. Note that lastAliasRequest
+     * contains the from/to details of the rollback.
      */
     data class GetMicrofrontendsInGroupResponseProjectsItemRollbackDescription(
-        /**
-         * Timestamp of when the rollback was requested.
-         */
+        /** Timestamp of when the rollback was requested. */
         val createdAt: Double,
         /**
          * User-supplied explanation of why they rolled back the project. Limited to 250 characters.
          */
         val description: String,
-        /**
-         * The user who rolled back the project.
-         */
+        /** The user who rolled back the project. */
         val userId: String,
-        /**
-         * The username of the user who rolled back the project.
-         */
-        val username: String
+        /** The username of the user who rolled back the project. */
+        val username: String,
     ) : SdkResource()
 
-    /**
-     * The checks to evaluate. An empty array means nothing is evaluated.
-     */
+    /** The checks to evaluate. An empty array means nothing is evaluated. */
     data class GetMicrofrontendsInGroupResponseProjectsItemRollingReleaseGateChecksItem(
-        /**
-         * The metric this check evaluates.
-         */
+        /** The metric this check evaluates. */
         val type: GetMicrofrontendsInGroupResponseProjectsItemRollingReleaseGateChecksItemTypeEnum,
         /**
-         * Request paths to ignore entirely — dropped from both the numerator (errors) and the denominator (total
-         * requests). Matched exactly against the request path with any query string removed; no prefix or glob
-         * matching. Defaults to `[]` when omitted.
+         * Request paths to ignore entirely — dropped from both the numerator (errors) and the
+         * denominator (total requests). Matched exactly against the request path with any query
+         * string removed; no prefix or glob matching. Defaults to `[]` when omitted.
          */
         val excludePaths: List<String>? = null,
         /**
-         * Response status codes to ignore entirely — dropped from both the numerator (errors) and the denominator
-         * (total requests). Defaults to `[]` when omitted.
+         * Response status codes to ignore entirely — dropped from both the numerator (errors) and
+         * the denominator (total requests). Defaults to `[]` when omitted.
          */
         val excludeStatusCodes: List<Double>? = null,
         /**
-         * Seconds of ingest lag to allow for: the query's upper bound is `now() - this value`, so the check never reads
-         * a window that is still filling. Defaults to `30` when omitted.
+         * Seconds of ingest lag to allow for: the query's upper bound is `now() - this value`, so
+         * the check never reads a window that is still filling. Defaults to `30` when omitted.
          */
         val ingestWatermarkSeconds: Double? = null,
         /**
-         * A run fails only when the canary's error rate is higher and its one-sided Fisher p-value is below this
-         * significance level. Defaults to `0.05`; lower values require stronger evidence.
+         * A run fails only when the canary's error rate is higher and its one-sided Fisher p-value
+         * is below this significance level. Defaults to `0.05`; lower values require stronger
+         * evidence.
          */
-        val significanceLevel: Double? = null
+        val significanceLevel: Double? = null,
     ) : SdkResource()
 
     /**
-     * Automated gating configuration. Omitted (the default) means no gating is configured, which is equivalent to
-     * `enabled: false`.
+     * Automated gating configuration. Omitted (the default) means no gating is configured, which is
+     * equivalent to `enabled: false`.
      */
     data class GetMicrofrontendsInGroupResponseProjectsItemRollingReleaseGate(
-        /**
-         * What to do when the gate trips: pause the rollout, or roll it back.
-         */
+        /** What to do when the gate trips: pause the rollout, or roll it back. */
         val action: GetMicrofrontendsInGroupResponseProjectsItemRollingReleaseGateActionEnum,
-        /**
-         * The checks to evaluate. An empty array means nothing is evaluated.
-         */
+        /** The checks to evaluate. An empty array means nothing is evaluated. */
         val checks: List<GetMicrofrontendsInGroupResponseProjectsItemRollingReleaseGateChecksItem>,
-        /**
-         * When true, a tripped gate is only reported — {@link action} is not taken.
-         */
+        /** When true, a tripped gate is only reported — {@link action} is not taken. */
         val dryRun: Boolean,
-        /**
-         * Whether automated gating is enabled for this project's rollouts.
-         */
+        /** Whether automated gating is enabled for this project's rollouts. */
         val enabled: Boolean,
         /**
-         * How many failing evaluations within {@link windowSize} trip the gate. Defaults to `3` when omitted.
+         * How many failing evaluations within {@link windowSize} trip the gate. Defaults to `3`
+         * when omitted.
          */
         val failureThreshold: Double? = null,
         /**
-         * How many of the most recent evaluations {@link failureThreshold} is counted against. Defaults to `5` when
-         * omitted.
+         * How many of the most recent evaluations {@link failureThreshold} is counted against.
+         * Defaults to `5` when omitted.
          */
-        val windowSize: Double? = null
+        val windowSize: Double? = null,
     ) : SdkResource()
 
     /**
-     * An array of all the stages required during a deployment release. Each stage defines a target percentage and
-     * advancement rules. The final stage must always have targetPercentage: 100.
+     * An array of all the stages required during a deployment release. Each stage defines a target
+     * percentage and advancement rules. The final stage must always have targetPercentage: 100.
      */
     data class GetMicrofrontendsInGroupResponseProjectsItemRollingReleaseStagesItem(
-        /**
-         * The percentage of traffic to serve to the canary deployment (0-100)
-         */
+        /** The percentage of traffic to serve to the canary deployment (0-100) */
         val targetPercentage: Double,
-        /**
-         * Duration in minutes for automatic advancement to the next stage
-         */
+        /** Duration in minutes for automatic advancement to the next stage */
         val duration: Double? = null,
-        /**
-         * Whether to linearly shift traffic over the duration of this stage
-         */
+        /** Whether to linearly shift traffic over the duration of this stage */
         val linearShift: Boolean? = null,
-        /**
-         * Whether or not this stage requires manual approval to proceed
-         */
-        val requireApproval: Boolean? = null
+        /** Whether or not this stage requires manual approval to proceed */
+        val requireApproval: Boolean? = null,
     ) : SdkResource()
 
     /**
-     * Project-level rolling release configuration that defines how deployments should be gradually rolled out
+     * Project-level rolling release configuration that defines how deployments should be gradually
+     * rolled out
      */
     data class GetMicrofrontendsInGroupResponseProjectsItemRollingRelease(
         /**
-         * The environment that the release targets, currently only supports production. Adding in case we want to
-         * configure with alias groups or custom environments.
+         * The environment that the release targets, currently only supports production. Adding in
+         * case we want to configure with alias groups or custom environments.
          */
         val target: String,
         /**
-         * Whether the request served by a canary deployment should return a header indicating a canary was served.
-         * Defaults to `false` when omitted.
+         * Whether the request served by a canary deployment should return a header indicating a
+         * canary was served. Defaults to `false` when omitted.
          */
         val canaryResponseHeader: Boolean? = null,
         /**
-         * Automated gating configuration. Omitted (the default) means no gating is configured, which is equivalent to
-         * `enabled: false`.
+         * Automated gating configuration. Omitted (the default) means no gating is configured,
+         * which is equivalent to `enabled: false`.
          */
         val gate: GetMicrofrontendsInGroupResponseProjectsItemRollingReleaseGate? = null,
         /**
-         * An array of all the stages required during a deployment release. Each stage defines a target percentage and
-         * advancement rules. The final stage must always have targetPercentage: 100.
+         * An array of all the stages required during a deployment release. Each stage defines a
+         * target percentage and advancement rules. The final stage must always have
+         * targetPercentage: 100.
          */
-        val stages: List<GetMicrofrontendsInGroupResponseProjectsItemRollingReleaseStagesItem>? = null
+        val stages: List<GetMicrofrontendsInGroupResponseProjectsItemRollingReleaseStagesItem>? =
+            null,
     ) : SdkResource()
 
     data class GetMicrofrontendsInGroupResponseProjectsItemSandbox(
-        val failoverRegions: List<GetMicrofrontendsInGroupResponseProjectsItemSandboxFailoverRegionsItemEnum>? = null,
-        val region: GetMicrofrontendsInGroupResponseProjectsItemSandboxRegionEnum? = null
+        val failoverRegions:
+            List<GetMicrofrontendsInGroupResponseProjectsItemSandboxFailoverRegionsItemEnum>? =
+            null,
+        val region: GetMicrofrontendsInGroupResponseProjectsItemSandboxRegionEnum? = null,
     ) : SdkResource()
 
     data class GetMicrofrontendsInGroupResponseProjectsItemSecurityManagedRulesAiBots(
         val active: Boolean,
-        val action: GetMicrofrontendsInGroupResponseProjectsItemSecurityManagedRulesAiBotsActionEnum? = null
+        val action:
+            GetMicrofrontendsInGroupResponseProjectsItemSecurityManagedRulesAiBotsActionEnum? =
+            null,
     ) : SdkResource()
 
     data class GetMicrofrontendsInGroupResponseProjectsItemSecurityManagedRulesBotFilter(
         val active: Boolean,
-        val action: GetMicrofrontendsInGroupResponseProjectsItemSecurityManagedRulesBotFilterActionEnum? = null
+        val action:
+            GetMicrofrontendsInGroupResponseProjectsItemSecurityManagedRulesBotFilterActionEnum? =
+            null,
     ) : SdkResource()
 
     data class GetMicrofrontendsInGroupResponseProjectsItemSecurityManagedRulesOwasp(
         val active: Boolean,
-        val action: GetMicrofrontendsInGroupResponseProjectsItemSecurityManagedRulesOwaspActionEnum? = null
+        val action:
+            GetMicrofrontendsInGroupResponseProjectsItemSecurityManagedRulesOwaspActionEnum? =
+            null,
     ) : SdkResource()
 
     data class GetMicrofrontendsInGroupResponseProjectsItemSecurityManagedRulesTrafficSources(
         val active: Boolean,
-        val action: GetMicrofrontendsInGroupResponseProjectsItemSecurityManagedRulesTrafficSourcesActionEnum? = null
+        val action:
+            GetMicrofrontendsInGroupResponseProjectsItemSecurityManagedRulesTrafficSourcesActionEnum? =
+            null,
     ) : SdkResource()
 
     data class GetMicrofrontendsInGroupResponseProjectsItemSecurityManagedRulesVercelRuleset(
         val active: Boolean,
-        val action: GetMicrofrontendsInGroupResponseProjectsItemSecurityManagedRulesVercelRulesetActionEnum? = null
+        val action:
+            GetMicrofrontendsInGroupResponseProjectsItemSecurityManagedRulesVercelRulesetActionEnum? =
+            null,
     ) : SdkResource()
 
     data class GetMicrofrontendsInGroupResponseProjectsItemSecurityManagedRules(
-        @JsonProperty("ai_bots") val aiBots: GetMicrofrontendsInGroupResponseProjectsItemSecurityManagedRulesAiBots,
+        @JsonProperty("ai_bots")
+        val aiBots: GetMicrofrontendsInGroupResponseProjectsItemSecurityManagedRulesAiBots,
         @JsonProperty("bot_filter")
         val botFilter: GetMicrofrontendsInGroupResponseProjectsItemSecurityManagedRulesBotFilter,
         val owasp: GetMicrofrontendsInGroupResponseProjectsItemSecurityManagedRulesOwasp,
         @JsonProperty("traffic_sources")
-        val trafficSources: GetMicrofrontendsInGroupResponseProjectsItemSecurityManagedRulesTrafficSources,
+        val trafficSources:
+            GetMicrofrontendsInGroupResponseProjectsItemSecurityManagedRulesTrafficSources,
         @JsonProperty("vercel_ruleset")
-        val vercelRuleset: GetMicrofrontendsInGroupResponseProjectsItemSecurityManagedRulesVercelRuleset
+        val vercelRuleset:
+            GetMicrofrontendsInGroupResponseProjectsItemSecurityManagedRulesVercelRuleset,
     ) : SdkResource()
 
     data class GetMicrofrontendsInGroupResponseProjectsItemSecurityRulesetsValueRateLimit(
-        val algo: GetMicrofrontendsInGroupResponseProjectsItemSecurityRulesetsValueRateLimitAlgoEnum,
+        val algo:
+            GetMicrofrontendsInGroupResponseProjectsItemSecurityRulesetsValueRateLimitAlgoEnum,
         val keys: List<String>,
         val limit: Double,
         val window: Double,
-        val action: GetMicrofrontendsInGroupResponseProjectsItemSecurityRulesetsValueRateLimitActionEnum? = null
+        val action:
+            GetMicrofrontendsInGroupResponseProjectsItemSecurityRulesetsValueRateLimitActionEnum? =
+            null,
     ) : SdkResource()
 
     data class GetMicrofrontendsInGroupResponseProjectsItemSecurityRulesetsValueRedirect(
         val location: String,
-        val permanent: Boolean
+        val permanent: Boolean,
     ) : SdkResource()
 
     data class GetMicrofrontendsInGroupResponseProjectsItemSecurityRulesetsValue(
         val action: GetMicrofrontendsInGroupResponseProjectsItemSecurityRulesetsValueActionEnum,
         val actionDuration: String? = null,
         val bypassSystem: Boolean? = null,
-        val logHeaders: GetMicrofrontendsInGroupResponseProjectsItemSecurityRulesetsValueLogHeaders? = null,
-        val rateLimit: GetMicrofrontendsInGroupResponseProjectsItemSecurityRulesetsValueRateLimit? = null,
-        val redirect: GetMicrofrontendsInGroupResponseProjectsItemSecurityRulesetsValueRedirect? = null
+        val logHeaders:
+            GetMicrofrontendsInGroupResponseProjectsItemSecurityRulesetsValueLogHeaders? =
+            null,
+        val rateLimit: GetMicrofrontendsInGroupResponseProjectsItemSecurityRulesetsValueRateLimit? =
+            null,
+        val redirect: GetMicrofrontendsInGroupResponseProjectsItemSecurityRulesetsValueRedirect? =
+            null,
     ) : SdkResource()
 
     data class GetMicrofrontendsInGroupResponseProjectsItemSecurity(
@@ -2236,60 +2237,62 @@ object Microfrontends {
         val logHeaders: GetMicrofrontendsInGroupResponseProjectsItemSecurityLogHeaders? = null,
         val managedRules: GetMicrofrontendsInGroupResponseProjectsItemSecurityManagedRules? = null,
         /**
-         * Whether Page Integrity is enabled for this project. Used by the metadata service to gate DynamoDB lookups
-         * against the page-integrity-inventory table.
+         * Whether Page Integrity is enabled for this project. Used by the metadata service to gate
+         * DynamoDB lookups against the page-integrity-inventory table.
          */
         val pageIntegrityEnabled: Boolean? = null,
-        val rulesets: Map<String, GetMicrofrontendsInGroupResponseProjectsItemSecurityRulesetsValue>? = null
+        val rulesets:
+            Map<String, GetMicrofrontendsInGroupResponseProjectsItemSecurityRulesetsValue>? =
+            null,
     ) : SdkResource()
 
     data class GetMicrofrontendsInGroupResponseProjectsItemServicesItem(
-        /**
-         * Service name from the deployment (Service.name).
-         */
+        /** Service name from the deployment (Service.name). */
         val serviceName: String,
+        /** Framework slug, when the service has one (omitted otherwise). */
+        val framework: GetMicrofrontendsInGroupResponseProjectsItemServicesItemFrameworkEnum? =
+            null,
         /**
-         * Framework slug, when the service has one (omitted otherwise).
-         */
-        val framework: GetMicrofrontendsInGroupResponseProjectsItemServicesItemFrameworkEnum? = null,
-        /**
-         * Generic runtime, e.g. 'node' | 'python' | 'go' | 'ruby' | 'rust' (Service.runtime). Omitted for static
-         * builds.
+         * Generic runtime, e.g. 'node' | 'python' | 'go' | 'ruby' | 'rust' (Service.runtime).
+         * Omitted for static builds.
          */
         val runtime: String? = null,
-        /**
-         * Service kind (Service.type). Omitted for schemas that do not define one.
-         */
-        val serviceType: GetMicrofrontendsInGroupResponseProjectsItemServicesItemServiceTypeEnum? = null
+        /** Service kind (Service.type). Omitted for schemas that do not define one. */
+        val serviceType: GetMicrofrontendsInGroupResponseProjectsItemServicesItemServiceTypeEnum? =
+            null,
     ) : SdkResource()
 
     data class GetMicrofrontendsInGroupResponseProjectsItemSpeedInsights(
         val id: String,
         val canceledAt: Double? = null,
         /**
-         * When the first free (not Speed Insights Plus) production data point was observed, in ms. Set once by
-         * subscriber-analytics-events; projects that already had data before this field shipped get it backfilled on
-         * their next batch, so it reads "first free data point observed", not necessarily "first ever".
+         * When the first free (not Speed Insights Plus) production data point was observed, in ms.
+         * Set once by subscriber-analytics-events; projects that already had data before this field
+         * shipped get it backfilled on their next batch, so it reads "first free data point
+         * observed", not necessarily "first ever".
          */
         val dataReceivedAt: Double? = null,
         val disabledAt: Double? = null,
         val enabledAt: Double? = null,
         val hasData: Boolean? = null,
-        val paidAt: Double? = null
+        val paidAt: Double? = null,
     ) : SdkResource()
 
     data class GetMicrofrontendsInGroupResponseProjectsItemSsoProtection(
-        val deploymentType: GetMicrofrontendsInGroupResponseProjectsItemSsoProtectionDeploymentTypeEnum,
-        val april2026SecurityIncidentMigrationAppliedFrom: GetMicrofrontendsInGroupResponseProjectsItemSsoProtectionApril2026SecurityIncidentMigrationAppliedFromEnum? =
+        val deploymentType:
+            GetMicrofrontendsInGroupResponseProjectsItemSsoProtectionDeploymentTypeEnum,
+        val april2026SecurityIncidentMigrationAppliedFrom:
+            GetMicrofrontendsInGroupResponseProjectsItemSsoProtectionApril2026SecurityIncidentMigrationAppliedFromEnum? =
             null,
-        val cve55182MigrationAppliedFrom: GetMicrofrontendsInGroupResponseProjectsItemSsoProtectionCve55182MigrationAppliedFromEnum? =
-            null
+        val cve55182MigrationAppliedFrom:
+            GetMicrofrontendsInGroupResponseProjectsItemSsoProtectionCve55182MigrationAppliedFromEnum? =
+            null,
     ) : SdkResource()
 
     data class GetMicrofrontendsInGroupResponseProjectsItemStaticIps(
         val builds: Boolean,
         val enabled: Boolean,
-        val regions: List<String>
+        val regions: List<String>,
     ) : SdkResource()
 
     data class GetMicrofrontendsInGroupResponseProjectsItemTargetsValueCreator(
@@ -2297,29 +2300,25 @@ object Microfrontends {
         val uid: String,
         val username: String,
         val githubLogin: String? = null,
-        val gitlabLogin: String? = null
+        val gitlabLogin: String? = null,
     ) : SdkResource()
 
     data class GetMicrofrontendsInGroupResponseProjectsItemTargetsValueAliasError(
         val code: String,
-        val message: String
+        val message: String,
     ) : SdkResource()
 
     data class GetMicrofrontendsInGroupResponseProjectsItemTargetsValueBranchMatcher(
-        /**
-         * The pattern to match against branch names
-         */
+        /** The pattern to match against branch names */
         val pattern: String,
-        /**
-         * The type of matching to perform
-         */
-        val type: GetMicrofrontendsInGroupResponseProjectsItemTargetsValueBranchMatcherTypeEnum
+        /** The type of matching to perform */
+        val type: GetMicrofrontendsInGroupResponseProjectsItemTargetsValueBranchMatcherTypeEnum,
     ) : SdkResource()
 
     data class GetMicrofrontendsInGroupResponseProjectsItemTargetsValueBuildsItem(
         val use: String,
         val dest: String? = null,
-        val src: String? = null
+        val src: String? = null,
     ) : SdkResource()
 
     data class GetMicrofrontendsInGroupResponseProjectsItemTargetsValueOidcTokenClaims(
@@ -2335,13 +2334,14 @@ object Microfrontends {
         @JsonProperty("custom_environment_id") val customEnvironmentId: String? = null,
         @JsonProperty("deployment_id") val deploymentId: String? = null,
         @JsonProperty("mfe_group_ids") val mfeGroupIds: List<String>? = null,
-        val plan: String? = null
+        val plan: String? = null,
     ) : SdkResource()
 
     class GetMicrofrontendsInGroupResponseProjectsItemTargetsValue(
         val createdAt: Double,
         val createdIn: String,
-        @get:JsonInclude val creator: GetMicrofrontendsInGroupResponseProjectsItemTargetsValueCreator?,
+        @get:JsonInclude
+        val creator: GetMicrofrontendsInGroupResponseProjectsItemTargetsValueCreator?,
         val deploymentHostname: String,
         val id: String,
         val name: String,
@@ -2351,115 +2351,139 @@ object Microfrontends {
         val type: GetMicrofrontendsInGroupResponseProjectsItemTargetsValueTypeEnum,
         val url: String,
         val alias: List<String>? = null,
-        val aliasAssigned: GetMicrofrontendsInGroupResponseProjectsItemTargetsValueAliasAssigned? = null,
+        val aliasAssigned: GetMicrofrontendsInGroupResponseProjectsItemTargetsValueAliasAssigned? =
+            null,
         val aliasError: GetMicrofrontendsInGroupResponseProjectsItemTargetsValueAliasError? = null,
         val aliasFinal: String? = null,
         val automaticAliases: List<String>? = null,
-        val branchMatcher: GetMicrofrontendsInGroupResponseProjectsItemTargetsValueBranchMatcher? = null,
+        val branchMatcher: GetMicrofrontendsInGroupResponseProjectsItemTargetsValueBranchMatcher? =
+            null,
         val buildingAt: Double? = null,
-        val builds: List<GetMicrofrontendsInGroupResponseProjectsItemTargetsValueBuildsItem>? = null,
-        val checksConclusion: GetMicrofrontendsInGroupResponseProjectsItemTargetsValueChecksConclusionEnum? = null,
-        val checksState: GetMicrofrontendsInGroupResponseProjectsItemTargetsValueChecksStateEnum? = null,
+        val builds: List<GetMicrofrontendsInGroupResponseProjectsItemTargetsValueBuildsItem>? =
+            null,
+        val checksConclusion:
+            GetMicrofrontendsInGroupResponseProjectsItemTargetsValueChecksConclusionEnum? =
+            null,
+        val checksState: GetMicrofrontendsInGroupResponseProjectsItemTargetsValueChecksStateEnum? =
+            null,
         val connectBuildsEnabled: Boolean? = null,
         val connectConfigurationId: String? = null,
         val deletedAt: Double? = null,
         val forced: Boolean? = null,
         val meta: Map<String, String>? = null,
         val monorepoManager: String? = null,
-        val oidcTokenClaims: GetMicrofrontendsInGroupResponseProjectsItemTargetsValueOidcTokenClaims? = null,
-        /**
-         * Whether or not preview comments are enabled for the deployment
-         */
+        val oidcTokenClaims:
+            GetMicrofrontendsInGroupResponseProjectsItemTargetsValueOidcTokenClaims? =
+            null,
+        /** Whether or not preview comments are enabled for the deployment */
         val previewCommentsEnabled: Boolean? = null,
         val readyAt: Double? = null,
-        val readySubstate: GetMicrofrontendsInGroupResponseProjectsItemTargetsValueReadySubstateEnum? = null,
+        val readySubstate:
+            GetMicrofrontendsInGroupResponseProjectsItemTargetsValueReadySubstateEnum? =
+            null,
         val requestedAt: Double? = null,
         val target: String? = null,
         val teamId: String? = null,
-        /**
-         * Present for user creators; omitted for app/integration/system creators.
-         */
+        /** Present for user creators; omitted for app/integration/system creators. */
         val userId: String? = null,
-        val withCache: Boolean? = null
+        val withCache: Boolean? = null,
     ) : SdkResource()
 
     data class GetMicrofrontendsInGroupResponseProjectsItemTracingSamplingRulesItem(
         val rate: Double,
         /**
-         * Which tracing destination this rule applies to. `internal` is the hidden Vercel production-tracing drain
-         * (internal delivery); `external` is any customer-configured drain. Derived from the owning drain's delivery
-         * type when project tracing is computed; absent on configs persisted before this field existed.
+         * Which tracing destination this rule applies to. `internal` is the hidden Vercel
+         * production-tracing drain (internal delivery); `external` is any customer-configured
+         * drain. Derived from the owning drain's delivery type when project tracing is computed;
+         * absent on configs persisted before this field existed.
          */
-        val destination: GetMicrofrontendsInGroupResponseProjectsItemTracingSamplingRulesItemDestinationEnum? = null,
-        val env: GetMicrofrontendsInGroupResponseProjectsItemTracingSamplingRulesItemEnvEnum? = null,
-        val requestPath: String? = null
+        val destination:
+            GetMicrofrontendsInGroupResponseProjectsItemTracingSamplingRulesItemDestinationEnum? =
+            null,
+        val env: GetMicrofrontendsInGroupResponseProjectsItemTracingSamplingRulesItemEnvEnum? =
+            null,
+        val requestPath: String? = null,
     ) : SdkResource()
 
     data class GetMicrofrontendsInGroupResponseProjectsItemTracing(
         val domains: String? = null,
         val ignorePaths: List<String>? = null,
-        val samplingRules: List<GetMicrofrontendsInGroupResponseProjectsItemTracingSamplingRulesItem>? = null
+        val samplingRules:
+            List<GetMicrofrontendsInGroupResponseProjectsItemTracingSamplingRulesItem>? =
+            null,
     ) : SdkResource()
 
     data class GetMicrofrontendsInGroupResponseProjectsItemTrustedSourcesOidcProvidersValueItem(
         val to: GetMicrofrontendsInGroupResponseProjectsItemTrustedSourcesOidcProvidersValueItemTo,
         val claims: Map<String, List<String>>,
-        val label: String? = null
+        val label: String? = null,
     ) : SdkResource()
 
     /**
-     * Optional overrides for the default same-env-by-slug matching. Provide explicit rules to allow cross-env access or
-     * presets. An empty array denies all access and is only allowed for the current project.
+     * Optional overrides for the default same-env-by-slug matching. Provide explicit rules to allow
+     * cross-env access or presets. An empty array denies all access and is only allowed for the
+     * current project.
      */
     data class GetMicrofrontendsInGroupResponseProjectsItemTrustedSourcesProjectsValueCustomAllowItem(
-        val from: GetMicrofrontendsInGroupResponseProjectsItemTrustedSourcesProjectsValueCustomAllowItemFrom,
-        val to: GetMicrofrontendsInGroupResponseProjectsItemTrustedSourcesProjectsValueCustomAllowItemTo
+        val from:
+            GetMicrofrontendsInGroupResponseProjectsItemTrustedSourcesProjectsValueCustomAllowItemFrom,
+        val to:
+            GetMicrofrontendsInGroupResponseProjectsItemTrustedSourcesProjectsValueCustomAllowItemTo,
     ) : SdkResource()
 
     data class GetMicrofrontendsInGroupResponseProjectsItemTrustedSourcesProjectsValue(
         /**
-         * Optional overrides for the default same-env-by-slug matching. Provide explicit rules to allow cross-env
-         * access or presets. An empty array denies all access and is only allowed for the current project.
+         * Optional overrides for the default same-env-by-slug matching. Provide explicit rules to
+         * allow cross-env access or presets. An empty array denies all access and is only allowed
+         * for the current project.
          */
-        val customAllow: List<GetMicrofrontendsInGroupResponseProjectsItemTrustedSourcesProjectsValueCustomAllowItem>? =
+        val customAllow:
+            List<
+                GetMicrofrontendsInGroupResponseProjectsItemTrustedSourcesProjectsValueCustomAllowItem
+            >? =
             null,
-        val label: String? = null
+        val label: String? = null,
     ) : SdkResource()
 
     data class GetMicrofrontendsInGroupResponseProjectsItemTrustedSources(
         /**
-         * Allow same-team Vercel CI access to preview and production deployments built from the CI run's repository,
-         * using the deployment source rather than the current project repository link. Defaults to enabled when not
-         * stored; omitted or null Trusted Sources updates preserve the stored value.
+         * Allow same-team Vercel CI access to preview and production deployments built from the CI
+         * run's repository, using the deployment source rather than the current project repository
+         * link. Defaults to enabled when not stored; omitted or null Trusted Sources updates
+         * preserve the stored value.
          */
         val enableVercelCiSameRepository: Boolean? = null,
-        val oidcProviders: Map<String, List<GetMicrofrontendsInGroupResponseProjectsItemTrustedSourcesOidcProvidersValueItem>>? =
+        val oidcProviders:
+            Map<
+                String,
+                List<
+                    GetMicrofrontendsInGroupResponseProjectsItemTrustedSourcesOidcProvidersValueItem
+                >,
+            >? =
             null,
-        val projects: Map<String, GetMicrofrontendsInGroupResponseProjectsItemTrustedSourcesProjectsValue>? = null
+        val projects:
+            Map<String, GetMicrofrontendsInGroupResponseProjectsItemTrustedSourcesProjectsValue>? =
+            null,
     ) : SdkResource()
 
     data class GetMicrofrontendsInGroupResponseProjectsItemUsageStatus(
-        /**
-         * Billing mode. Always 'flat' for flat-rate projects.
-         */
+        /** Billing mode. Always 'flat' for flat-rate projects. */
         val kind: GetMicrofrontendsInGroupResponseProjectsItemUsageStatusKindEnum,
-        /**
-         * Timestamp until which throttling is bypassed (project pays list rates for overage).
-         */
+        /** Timestamp until which throttling is bypassed (project pays list rates for overage). */
         val bypassThrottleUntil: Double? = null,
-        /**
-         * Timestamp until which the project has exceeded its CDN allowance.
-         */
+        /** Timestamp until which the project has exceeded its CDN allowance. */
         val exceededAllowanceUntil: Double? = null,
         /**
-         * Synced from `team.billing.usageStatus.throttled`. When `true`, the team has throttled all of its projects
-         * regardless of `throttled`. The effective throttle the CDN enforces is `throttled || teamThrottled`.
+         * Synced from `team.billing.usageStatus.throttled`. When `true`, the team has throttled all
+         * of its projects regardless of `throttled`. The effective throttle the CDN enforces is
+         * `throttled || teamThrottled`.
          */
         val teamThrottled: Boolean? = null,
         /**
-         * Per-project throttle, set explicitly for this project (e.g. via the per-project Flat Rate CDN endpoint).
+         * Per-project throttle, set explicitly for this project (e.g. via the per-project Flat Rate
+         * CDN endpoint).
          */
-        val throttled: Boolean? = null
+        val throttled: Boolean? = null,
     ) : SdkResource()
 
     data class GetMicrofrontendsInGroupResponseProjectsItemWebAnalytics(
@@ -2467,16 +2491,18 @@ object Microfrontends {
         val canceledAt: Double? = null,
         val disabledAt: Double? = null,
         val enabledAt: Double? = null,
-        val hasData: Boolean? = null
+        val hasData: Boolean? = null,
     ) : SdkResource()
 
     class GetMicrofrontendsInGroupResponseProjectsItem(
         val accountId: String,
         val alias: List<GetMicrofrontendsInGroupResponseProjectsItemAliasItem>,
-        val defaultResourceConfig: GetMicrofrontendsInGroupResponseProjectsItemDefaultResourceConfig,
+        val defaultResourceConfig:
+            GetMicrofrontendsInGroupResponseProjectsItemDefaultResourceConfig,
         /**
-         * Retention policies for deployments. These are enforced at the project level, but we also maintain an instance
-         * of this at the team level as a default policy that gets applied to new projects.
+         * Retention policies for deployments. These are enforced at the project level, but we also
+         * maintain an instance of this at the team level as a default policy that gets applied to
+         * new projects.
          */
         val deploymentExpiration: GetMicrofrontendsInGroupResponseProjectsItemDeploymentExpiration,
         val directoryListing: Boolean,
@@ -2497,22 +2523,28 @@ object Microfrontends {
         val concurrencyBucketName: String? = null,
         val connectBuildsEnabled: Boolean? = null,
         val connectConfigurationId: String? = null,
-        val connectConfigurations: List<GetMicrofrontendsInGroupResponseProjectsItemConnectConfigurationsItem>? = null,
+        val connectConfigurations:
+            List<GetMicrofrontendsInGroupResponseProjectsItemConnectConfigurationsItem>? =
+            null,
         val createdAt: Double? = null,
         val creator: GetMicrofrontendsInGroupResponseProjectsItemCreator? = null,
         val crons: GetMicrofrontendsInGroupResponseProjectsItemCrons? = null,
-        val customEnvironments: List<GetMicrofrontendsInGroupResponseProjectsItemCustomEnvironmentsItem>? = null,
+        val customEnvironments:
+            List<GetMicrofrontendsInGroupResponseProjectsItemCustomEnvironmentsItem>? =
+            null,
         val customerSupportCodeVisibility: Boolean? = null,
         val dataCache: GetMicrofrontendsInGroupResponseProjectsItemDataCache? = null,
         /**
-         * Project shape. `null` on a rule list clears the project's override for that rule type (fall back to team for
-         * every env); omitting is equivalent. Setting `deploymentPolicy` itself to `null` clears every override at
-         * once. Kept structurally distinct from {@link TeamDeploymentPolicy} so the two storage locations don't share a
-         * type by accident.
+         * Project shape. `null` on a rule list clears the project's override for that rule type
+         * (fall back to team for every env); omitting is equivalent. Setting `deploymentPolicy`
+         * itself to `null` clears every override at once. Kept structurally distinct from {@link
+         * TeamDeploymentPolicy} so the two storage locations don't share a type by accident.
          */
         val deploymentPolicy: GetMicrofrontendsInGroupResponseProjectsItemDeploymentPolicy? = null,
         val devCommand: String? = null,
-        val dismissedToasts: List<GetMicrofrontendsInGroupResponseProjectsItemDismissedToastsItem>? = null,
+        val dismissedToasts:
+            List<GetMicrofrontendsInGroupResponseProjectsItemDismissedToastsItem>? =
+            null,
         val enableAffectedProjectsDeployments: Boolean? = null,
         val enableExternalRewriteCaching: Boolean? = null,
         val enablePreviewFeedback: Boolean? = null,
@@ -2524,16 +2556,20 @@ object Microfrontends {
         val gitComments: GetMicrofrontendsInGroupResponseProjectsItemGitComments? = null,
         val gitForkProtection: Boolean? = null,
         @JsonProperty("gitLFS") val gitLfs: Boolean? = null,
-        val gitProviderOptions: GetMicrofrontendsInGroupResponseProjectsItemGitProviderOptions? = null,
+        val gitProviderOptions: GetMicrofrontendsInGroupResponseProjectsItemGitProviderOptions? =
+            null,
         val hasActiveBranches: Boolean? = null,
         val hasDeployments: Boolean? = null,
         val installCommand: String? = null,
-        val internalRoutes: List<GetMicrofrontendsInGroupResponseProjectsItemInternalRoutesItem>? = null,
+        val internalRoutes: List<GetMicrofrontendsInGroupResponseProjectsItemInternalRoutesItem>? =
+            null,
         val ipBuckets: List<GetMicrofrontendsInGroupResponseProjectsItemIpBucketsItem>? = null,
         val jobs: GetMicrofrontendsInGroupResponseProjectsItemJobs? = null,
         val lastAliasRequest: GetMicrofrontendsInGroupResponseProjectsItemLastAliasRequest? = null,
         val lastRollbackTarget: Map<String, Any>? = null,
-        val latestDeployments: List<GetMicrofrontendsInGroupResponseProjectsItemLatestDeploymentsItem>? = null,
+        val latestDeployments:
+            List<GetMicrofrontendsInGroupResponseProjectsItemLatestDeploymentsItem>? =
+            null,
         val link: GetMicrofrontendsInGroupResponseProjectsItemLink? = null,
         val live: Boolean? = null,
         val microfrontends: GetMicrofrontendsInGroupResponseProjectsItemMicrofrontends? = null,
@@ -2542,27 +2578,30 @@ object Microfrontends {
         val outputDirectory: String? = null,
         val passiveConnectConfigurationId: String? = null,
         val passport: GetMicrofrontendsInGroupResponseProjectsItemPassport? = null,
-        /**
-         * Password protection settings returned without the secret password hash.
-         */
-        val passwordProtection: GetMicrofrontendsInGroupResponseProjectsItemPasswordProtection? = null,
+        /** Password protection settings returned without the secret password hash. */
+        val passwordProtection: GetMicrofrontendsInGroupResponseProjectsItemPasswordProtection? =
+            null,
         val paused: Boolean? = null,
         /**
-         * Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses
-         * contain a broader, non-authoritative permission summary.
+         * Requested and authorized operations when `checkPermissions` is used. Legacy
+         * `includePermissions` responses contain a broader, non-authoritative permission summary.
          */
         val permissions: GetMicrofrontendsInGroupResponseProjectsItemPermissions? = null,
         val productionDeploymentsFastLane: Boolean? = null,
         val protectedSourcemaps: Boolean? = null,
-        val protectionBypass: Map<String, GetMicrofrontendsInGroupResponseProjectsItemProtectionBypassValue>? = null,
+        val protectionBypass:
+            Map<String, GetMicrofrontendsInGroupResponseProjectsItemProtectionBypassValue>? =
+            null,
         val protectionConfig: GetMicrofrontendsInGroupResponseProjectsItemProtectionConfig? = null,
         /**
-         * Description of why a project was rolled back, and by whom. Note that lastAliasRequest contains the from/to
-         * details of the rollback.
+         * Description of why a project was rolled back, and by whom. Note that lastAliasRequest
+         * contains the from/to details of the rollback.
          */
-        val rollbackDescription: GetMicrofrontendsInGroupResponseProjectsItemRollbackDescription? = null,
+        val rollbackDescription: GetMicrofrontendsInGroupResponseProjectsItemRollbackDescription? =
+            null,
         /**
-         * Project-level rolling release configuration that defines how deployments should be gradually rolled out
+         * Project-level rolling release configuration that defines how deployments should be
+         * gradually rolled out
          */
         val rollingRelease: GetMicrofrontendsInGroupResponseProjectsItemRollingRelease? = null,
         val rootDirectory: String? = null,
@@ -2591,120 +2630,90 @@ object Microfrontends {
         val usageStatus: GetMicrofrontendsInGroupResponseProjectsItemUsageStatus? = null,
         val v0: Boolean? = null,
         val v0Created: Boolean? = null,
-        val webAnalytics: GetMicrofrontendsInGroupResponseProjectsItemWebAnalytics? = null
+        val webAnalytics: GetMicrofrontendsInGroupResponseProjectsItemWebAnalytics? = null,
     ) : SdkResource()
 
     data class GetMicrofrontendsInGroupResponse(
         val projects: List<GetMicrofrontendsInGroupResponseProjectsItem>
     ) : SdkResource()
 
-    /**
-     * Optional configuration options for the microfrontend.
-     */
+    /** Optional configuration options for the microfrontend. */
     data class GetMicrofrontendsConfigResponseConfigOptions(
         /**
-         * If you want to disable the overrides for the site. For example, if you are managing rewrites between
-         * applications externally, you may wish to disable the overrides on the toolbar as they will have no effect.
-         * See vercel.com
+         * If you want to disable the overrides for the site. For example, if you are managing
+         * rewrites between applications externally, you may wish to disable the overrides on the
+         * toolbar as they will have no effect. See vercel.com
          */
         val disableOverrides: Boolean? = null,
         /**
          * The port number used by the local proxy server. The default value is 3024. See vercel.com
          */
-        val localProxyPort: Double? = null
+        val localProxyPort: Double? = null,
     ) : SdkResource()
 
-    /**
-     * projectIds are added when the config is uploaded to s3 deployment assets.
-     */
+    /** projectIds are added when the config is uploaded to s3 deployment assets. */
     data class GetMicrofrontendsConfigResponseConfig(
         val applications: Map<String, GetMicrofrontendsConfigResponseConfigApplicationsValue>,
-        /**
-         * See openapi.vercel.sh
-         */
+        /** See openapi.vercel.sh */
         @JsonProperty("\$schema") val schema: String? = null,
-        /**
-         * Optional configuration options for the microfrontend.
-         */
+        /** Optional configuration options for the microfrontend. */
         val options: GetMicrofrontendsConfigResponseConfigOptions? = null,
-        /**
-         * The version of the microfrontends config schema.
-         */
-        val version: GetMicrofrontendsConfigResponseConfigVersionEnum? = null
+        /** The version of the microfrontends config schema. */
+        val version: GetMicrofrontendsConfigResponseConfigVersionEnum? = null,
     ) : SdkResource()
 
     data class GetMicrofrontendsConfigResponse(
-        /**
-         * projectIds are added when the config is uploaded to s3 deployment assets.
-         */
+        /** projectIds are added when the config is uploaded to s3 deployment assets. */
         @get:JsonInclude val config: GetMicrofrontendsConfigResponseConfig?
     ) : SdkResource()
 
-    /**
-     * Optional configuration options for the microfrontend.
-     */
+    /** Optional configuration options for the microfrontend. */
     data class GetMicrofrontendsConfigForProjectResponseConfigOptions(
         /**
-         * If you want to disable the overrides for the site. For example, if you are managing rewrites between
-         * applications externally, you may wish to disable the overrides on the toolbar as they will have no effect.
-         * See vercel.com
+         * If you want to disable the overrides for the site. For example, if you are managing
+         * rewrites between applications externally, you may wish to disable the overrides on the
+         * toolbar as they will have no effect. See vercel.com
          */
         val disableOverrides: Boolean? = null,
         /**
          * The port number used by the local proxy server. The default value is 3024. See vercel.com
          */
-        val localProxyPort: Double? = null
+        val localProxyPort: Double? = null,
     ) : SdkResource()
 
-    /**
-     * projectIds are added when the config is uploaded to s3 deployment assets.
-     */
+    /** projectIds are added when the config is uploaded to s3 deployment assets. */
     data class GetMicrofrontendsConfigForProjectResponseConfig(
-        val applications: Map<String, GetMicrofrontendsConfigForProjectResponseConfigApplicationsValue>,
-        /**
-         * See openapi.vercel.sh
-         */
+        val applications:
+            Map<String, GetMicrofrontendsConfigForProjectResponseConfigApplicationsValue>,
+        /** See openapi.vercel.sh */
         @JsonProperty("\$schema") val schema: String? = null,
-        /**
-         * Optional configuration options for the microfrontend.
-         */
+        /** Optional configuration options for the microfrontend. */
         val options: GetMicrofrontendsConfigForProjectResponseConfigOptions? = null,
-        /**
-         * The version of the microfrontends config schema.
-         */
-        val version: GetMicrofrontendsConfigForProjectResponseConfigVersionEnum? = null
+        /** The version of the microfrontends config schema. */
+        val version: GetMicrofrontendsConfigForProjectResponseConfigVersionEnum? = null,
     ) : SdkResource()
 
     data class GetMicrofrontendsConfigForProjectResponse(
-        /**
-         * projectIds are added when the config is uploaded to s3 deployment assets.
-         */
+        /** projectIds are added when the config is uploaded to s3 deployment assets. */
         @get:JsonInclude val config: GetMicrofrontendsConfigForProjectResponseConfig?
     ) : SdkResource()
 
-    /**
-     * The default app for the new microfrontend group
-     */
+    /** The default app for the new microfrontend group */
     data class CreateMicrofrontendsGroupWithApplicationsDefaultApp(
         /**
-         * The id of the project that will be used as the default app for the new microfrontend group
+         * The id of the project that will be used as the default app for the new microfrontend
+         * group
          */
         val projectId: String,
-        /**
-         * The default route for the default app of the new microfrontend group
-         */
-        val defaultRoute: String? = null
+        /** The default route for the default app of the new microfrontend group */
+        val defaultRoute: String? = null,
     ) : SdkResource()
 
     data class CreateMicrofrontendsGroupWithApplicationsOtherApplicationsItem(
-        /**
-         * The id of the project that will be used in the new microfrontend group
-         */
+        /** The id of the project that will be used in the new microfrontend group */
         val projectId: String,
-        /**
-         * The default route for the application in the new microfrontend group
-         */
-        val defaultRoute: String? = null
+        /** The default route for the application in the new microfrontend group */
+        val defaultRoute: String? = null,
     ) : SdkResource()
 
     data class CreateMicrofrontendsGroupWithApplicationsResponseNewMicrofrontendsGroup(
@@ -2714,162 +2723,174 @@ object Microfrontends {
         val id: String,
         val name: String,
         val slug: String,
-        val updatedAt: Double
+        val updatedAt: Double,
     ) : SdkResource()
 
     data class CreateMicrofrontendsGroupWithApplicationsResponse(
-        val newMicrofrontendsGroup: CreateMicrofrontendsGroupWithApplicationsResponseNewMicrofrontendsGroup
+        val newMicrofrontendsGroup:
+            CreateMicrofrontendsGroupWithApplicationsResponseNewMicrofrontendsGroup
     ) : SdkResource()
 
     /**
-     * Lists the microfrontends group IDs for a team. Use `teamId` or `slug` to specify which team's groups to retrieve.
+     * Lists the microfrontends group IDs for a team. Use `teamId` or `slug` to specify which team's
+     * groups to retrieve.
      */
     suspend fun getMicrofrontendsGroups(
         clientConfig: ClientConfig,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Map<String, Any> =
-        dev.octri.showcase.vercel.methods.MicrofrontendsGetMicrofrontendsGroupsOperation.getMicrofrontendsGroups(
-            clientConfig,
-            teamId,
-            slug,
-            options,
-        )
+        dev.octri.showcase.vercel.methods.MicrofrontendsGetMicrofrontendsGroupsOperation
+            .getMicrofrontendsGroups(
+                clientConfig,
+                teamId,
+                slug,
+                options,
+            )
 
     /**
-     * Lists the microfrontends group IDs for a team. Use `teamId` or `slug` to specify which team's groups to retrieve.
+     * Lists the microfrontends group IDs for a team. Use `teamId` or `slug` to specify which team's
+     * groups to retrieve.
      */
     suspend fun getMicrofrontendsGroupsWithRawResponse(
         clientConfig: ClientConfig,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Map<String, Any>> =
-        dev.octri.showcase.vercel.methods.MicrofrontendsGetMicrofrontendsGroupsOperation.getMicrofrontendsGroupsWithRawResponse(
-            clientConfig,
-            teamId,
-            slug,
-            options,
-        )
+        dev.octri.showcase.vercel.methods.MicrofrontendsGetMicrofrontendsGroupsOperation
+            .getMicrofrontendsGroupsWithRawResponse(
+                clientConfig,
+                teamId,
+                slug,
+                options,
+            )
 
     /**
-     * Lists the projects in a microfrontends group. Use `groupId` to identify the group, and optionally use `teamId` or
-     * `slug` to specify the team context.
+     * Lists the projects in a microfrontends group. Use `groupId` to identify the group, and
+     * optionally use `teamId` or `slug` to specify the team context.
      */
     suspend fun getMicrofrontendsInGroup(
         clientConfig: ClientConfig,
         groupId: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): GetMicrofrontendsInGroupResponse =
-        dev.octri.showcase.vercel.methods.MicrofrontendsGetMicrofrontendsInGroupOperation.getMicrofrontendsInGroup(
-            clientConfig,
-            groupId,
-            teamId,
-            slug,
-            options,
-        )
+        dev.octri.showcase.vercel.methods.MicrofrontendsGetMicrofrontendsInGroupOperation
+            .getMicrofrontendsInGroup(
+                clientConfig,
+                groupId,
+                teamId,
+                slug,
+                options,
+            )
 
     /**
-     * Lists the projects in a microfrontends group. Use `groupId` to identify the group, and optionally use `teamId` or
-     * `slug` to specify the team context.
+     * Lists the projects in a microfrontends group. Use `groupId` to identify the group, and
+     * optionally use `teamId` or `slug` to specify the team context.
      */
     suspend fun getMicrofrontendsInGroupWithRawResponse(
         clientConfig: ClientConfig,
         groupId: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<GetMicrofrontendsInGroupResponse> =
-        dev.octri.showcase.vercel.methods.MicrofrontendsGetMicrofrontendsInGroupOperation.getMicrofrontendsInGroupWithRawResponse(
-            clientConfig,
-            groupId,
-            teamId,
-            slug,
-            options,
-        )
+        dev.octri.showcase.vercel.methods.MicrofrontendsGetMicrofrontendsInGroupOperation
+            .getMicrofrontendsInGroupWithRawResponse(
+                clientConfig,
+                groupId,
+                teamId,
+                slug,
+                options,
+            )
 
     /**
-     * Retrieves the microfrontends configuration for a specific deployment. Supply the deployment identifier and, when
-     * needed, `teamId` or `slug` to scope the request to a team.
+     * Retrieves the microfrontends configuration for a specific deployment. Supply the deployment
+     * identifier and, when needed, `teamId` or `slug` to scope the request to a team.
      */
     suspend fun getMicrofrontendsConfig(
         clientConfig: ClientConfig,
         deploymentId: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): GetMicrofrontendsConfigResponse =
-        dev.octri.showcase.vercel.methods.MicrofrontendsGetMicrofrontendsConfigOperation.getMicrofrontendsConfig(
-            clientConfig,
-            deploymentId,
-            teamId,
-            slug,
-            options,
-        )
+        dev.octri.showcase.vercel.methods.MicrofrontendsGetMicrofrontendsConfigOperation
+            .getMicrofrontendsConfig(
+                clientConfig,
+                deploymentId,
+                teamId,
+                slug,
+                options,
+            )
 
     /**
-     * Retrieves the microfrontends configuration for a specific deployment. Supply the deployment identifier and, when
-     * needed, `teamId` or `slug` to scope the request to a team.
+     * Retrieves the microfrontends configuration for a specific deployment. Supply the deployment
+     * identifier and, when needed, `teamId` or `slug` to scope the request to a team.
      */
     suspend fun getMicrofrontendsConfigWithRawResponse(
         clientConfig: ClientConfig,
         deploymentId: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<GetMicrofrontendsConfigResponse> =
-        dev.octri.showcase.vercel.methods.MicrofrontendsGetMicrofrontendsConfigOperation.getMicrofrontendsConfigWithRawResponse(
-            clientConfig,
-            deploymentId,
-            teamId,
-            slug,
-            options,
-        )
+        dev.octri.showcase.vercel.methods.MicrofrontendsGetMicrofrontendsConfigOperation
+            .getMicrofrontendsConfigWithRawResponse(
+                clientConfig,
+                deploymentId,
+                teamId,
+                slug,
+                options,
+            )
 
     /**
-     * Retrieves the production microfrontends configuration for a project. Identify the project with `projectIdOrName`
-     * and use `teamId` or `slug` to scope the request to a team when needed.
+     * Retrieves the production microfrontends configuration for a project. Identify the project
+     * with `projectIdOrName` and use `teamId` or `slug` to scope the request to a team when needed.
      */
     suspend fun getMicrofrontendsConfigForProject(
         clientConfig: ClientConfig,
         projectIdOrName: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): GetMicrofrontendsConfigForProjectResponse =
-        dev.octri.showcase.vercel.methods.MicrofrontendsGetMicrofrontendsConfigForProjectOperation.getMicrofrontendsConfigForProject(
-            clientConfig,
-            projectIdOrName,
-            teamId,
-            slug,
-            options,
-        )
+        dev.octri.showcase.vercel.methods.MicrofrontendsGetMicrofrontendsConfigForProjectOperation
+            .getMicrofrontendsConfigForProject(
+                clientConfig,
+                projectIdOrName,
+                teamId,
+                slug,
+                options,
+            )
 
     /**
-     * Retrieves the production microfrontends configuration for a project. Identify the project with `projectIdOrName`
-     * and use `teamId` or `slug` to scope the request to a team when needed.
+     * Retrieves the production microfrontends configuration for a project. Identify the project
+     * with `projectIdOrName` and use `teamId` or `slug` to scope the request to a team when needed.
      */
     suspend fun getMicrofrontendsConfigForProjectWithRawResponse(
         clientConfig: ClientConfig,
         projectIdOrName: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<GetMicrofrontendsConfigForProjectResponse> =
-        dev.octri.showcase.vercel.methods.MicrofrontendsGetMicrofrontendsConfigForProjectOperation.getMicrofrontendsConfigForProjectWithRawResponse(
-            clientConfig,
-            projectIdOrName,
-            teamId,
-            slug,
-            options,
-        )
+        dev.octri.showcase.vercel.methods.MicrofrontendsGetMicrofrontendsConfigForProjectOperation
+            .getMicrofrontendsConfigForProjectWithRawResponse(
+                clientConfig,
+                projectIdOrName,
+                teamId,
+                slug,
+                options,
+            )
 
     /**
-     * Creates a microfrontends group and attaches multiple projects in one request. Provide `groupName`, a `defaultApp`
-     * with a project ID, and `otherApplications` with the additional project IDs and optional routes.
+     * Creates a microfrontends group and attaches multiple projects in one request. Provide
+     * `groupName`, a `defaultApp` with a project ID, and `otherApplications` with the additional
+     * project IDs and optional routes.
      */
     suspend fun createMicrofrontendsGroupWithApplications(
         clientConfig: ClientConfig,
@@ -2878,21 +2899,24 @@ object Microfrontends {
         otherApplications: List<CreateMicrofrontendsGroupWithApplicationsOtherApplicationsItem>,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CreateMicrofrontendsGroupWithApplicationsResponse =
-        dev.octri.showcase.vercel.methods.MicrofrontendsCreateMicrofrontendsGroupWithApplicationsOperation.createMicrofrontendsGroupWithApplications(
-            clientConfig,
-            groupName,
-            defaultApp,
-            otherApplications,
-            teamId,
-            slug,
-            options,
-        )
+        dev.octri.showcase.vercel.methods
+            .MicrofrontendsCreateMicrofrontendsGroupWithApplicationsOperation
+            .createMicrofrontendsGroupWithApplications(
+                clientConfig,
+                groupName,
+                defaultApp,
+                otherApplications,
+                teamId,
+                slug,
+                options,
+            )
 
     /**
-     * Creates a microfrontends group and attaches multiple projects in one request. Provide `groupName`, a `defaultApp`
-     * with a project ID, and `otherApplications` with the additional project IDs and optional routes.
+     * Creates a microfrontends group and attaches multiple projects in one request. Provide
+     * `groupName`, a `defaultApp` with a project ID, and `otherApplications` with the additional
+     * project IDs and optional routes.
      */
     suspend fun createMicrofrontendsGroupWithApplicationsWithRawResponse(
         clientConfig: ClientConfig,
@@ -2901,15 +2925,17 @@ object Microfrontends {
         otherApplications: List<CreateMicrofrontendsGroupWithApplicationsOtherApplicationsItem>,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<CreateMicrofrontendsGroupWithApplicationsResponse> =
-        dev.octri.showcase.vercel.methods.MicrofrontendsCreateMicrofrontendsGroupWithApplicationsOperation.createMicrofrontendsGroupWithApplicationsWithRawResponse(
-            clientConfig,
-            groupName,
-            defaultApp,
-            otherApplications,
-            teamId,
-            slug,
-            options,
-        )
+        dev.octri.showcase.vercel.methods
+            .MicrofrontendsCreateMicrofrontendsGroupWithApplicationsOperation
+            .createMicrofrontendsGroupWithApplicationsWithRawResponse(
+                clientConfig,
+                groupName,
+                defaultApp,
+                otherApplications,
+                teamId,
+                slug,
+                options,
+            )
 }

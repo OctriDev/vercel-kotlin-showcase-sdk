@@ -29,28 +29,28 @@ import kotlinx.coroutines.flow.Flow
 
 class AiGatewayNamespace(private val clientConfig: ClientConfig) {
     /**
-     * Creates a virtual model configuration (VMC) for a team. Use `teamId` or `slug` to select the team on whose behalf
-     * to make the request. A 201 response returns the created VMC.
+     * Creates a virtual model configuration (VMC) for a team. Use `teamId` or `slug` to select the
+     * team on whose behalf to make the request. A 201 response returns the created VMC.
      *
      * Create a virtual model config (VMC)
      */
     suspend fun createVirtualModelConfig(
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): AiGatewayVirtualModelConfig {
         return dev.octri.showcase.vercel.methods.AiGateway.createAiGatewayVirtualModelConfig(
             clientConfig,
             teamId,
             slug,
-            options
+            options,
         )
     }
 
     /**
-     * Retrieves a virtual model configuration or a page of configurations for a team. Use `ownerId` or
-     * `virtualModelSlug` to identify configurations, and `limit` and `cursor` to request a page. The response contains
-     * either a configuration or a paginated result.
+     * Retrieves a virtual model configuration or a page of configurations for a team. Use `ownerId`
+     * or `virtualModelSlug` to identify configurations, and `limit` and `cursor` to request a page.
+     * The response contains either a configuration or a paginated result.
      *
      * Get a virtual model config
      */
@@ -61,7 +61,7 @@ class AiGatewayNamespace(private val clientConfig: ClientConfig) {
         cursor: String? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): GetAiGatewayVirtualModelConfigResponse {
         return dev.octri.showcase.vercel.methods.AiGateway.getAiGatewayVirtualModelConfig(
             clientConfig,
@@ -71,32 +71,33 @@ class AiGatewayNamespace(private val clientConfig: ClientConfig) {
             cursor,
             teamId,
             slug,
-            options
+            options,
         )
     }
 
     /**
-     * Updates a virtual model configuration. Use `teamId` or `slug` to select the team on whose behalf to make the
-     * request. A 200 response returns the configuration after the update.
+     * Updates a virtual model configuration. Use `teamId` or `slug` to select the team on whose
+     * behalf to make the request. A 200 response returns the configuration after the update.
      *
      * Update a virtual model config
      */
     suspend fun updateVirtualModelConfig(
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): AiGatewayVirtualModelConfig {
         return dev.octri.showcase.vercel.methods.AiGateway.updateAiGatewayVirtualModelConfig(
             clientConfig,
             teamId,
             slug,
-            options
+            options,
         )
     }
 
     /**
-     * Deletes a virtual model configuration by its slug using a soft delete. Specify `virtualModelSlug` to identify the
-     * configuration and optionally use `ownerId`, `teamId`, or `slug` to select the owner context.
+     * Deletes a virtual model configuration by its slug using a soft delete. Specify
+     * `virtualModelSlug` to identify the configuration and optionally use `ownerId`, `teamId`, or
+     * `slug` to select the owner context.
      *
      * Delete a virtual model config (soft delete)
      */
@@ -108,7 +109,7 @@ class AiGatewayNamespace(private val clientConfig: ClientConfig) {
         actingUserAgent: String? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return dev.octri.showcase.vercel.methods.AiGateway.deleteAiGatewayVirtualModelConfig(
             clientConfig,
@@ -119,17 +120,18 @@ class AiGatewayNamespace(private val clientConfig: ClientConfig) {
             actingUserAgent,
             teamId,
             slug,
-            options
+            options,
         )
     }
 
     /**
-     * Lists virtual model configurations for a team or across teams. Use `limit` and `cursor` to retrieve a page; team
-     * results are ordered by `virtualModelSlug`, while cross-team results are ordered newest first. Set
-     * `includeArchived` to `false` to omit archived configurations.
+     * Lists virtual model configurations for a team or across teams. Use `limit` and `cursor` to
+     * retrieve a page; team results are ordered by `virtualModelSlug`, while cross-team results are
+     * ordered newest first. Set `includeArchived` to `false` to omit archived configurations.
      *
-     * List virtual model configs. For a team, returns all of its VMCs, or with `limit` or `cursor` one page ordered by
-     * `virtualModelSlug`. Across teams, pages newest-first. `includeArchived=false` omits archived VMCs.
+     * List virtual model configs. For a team, returns all of its VMCs, or with `limit` or `cursor`
+     * one page ordered by `virtualModelSlug`. Across teams, pages newest-first.
+     * `includeArchived=false` omits archived VMCs.
      */
     suspend fun listVirtualModelConfigs(
         ownerId: String? = null,
@@ -138,7 +140,7 @@ class AiGatewayNamespace(private val clientConfig: ClientConfig) {
         includeArchived: ListAiGatewayVirtualModelConfigsIncludeArchived? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): AiGatewayVirtualModelConfigList {
         return dev.octri.showcase.vercel.methods.AiGateway.listAiGatewayVirtualModelConfigs(
             clientConfig,
@@ -148,17 +150,18 @@ class AiGatewayNamespace(private val clientConfig: ClientConfig) {
             includeArchived,
             teamId,
             slug,
-            options
+            options,
         )
     }
 
     /**
-     * Lists virtual model configurations for a team or across teams. Use `limit` and `cursor` to retrieve a page; team
-     * results are ordered by `virtualModelSlug`, while cross-team results are ordered newest first. Set
-     * `includeArchived` to `false` to omit archived configurations.
+     * Lists virtual model configurations for a team or across teams. Use `limit` and `cursor` to
+     * retrieve a page; team results are ordered by `virtualModelSlug`, while cross-team results are
+     * ordered newest first. Set `includeArchived` to `false` to omit archived configurations.
      *
-     * List virtual model configs. For a team, returns all of its VMCs, or with `limit` or `cursor` one page ordered by
-     * `virtualModelSlug`. Across teams, pages newest-first. `includeArchived=false` omits archived VMCs.
+     * List virtual model configs. For a team, returns all of its VMCs, or with `limit` or `cursor`
+     * one page ordered by `virtualModelSlug`. Across teams, pages newest-first.
+     * `includeArchived=false` omits archived VMCs.
      */
     fun listVirtualModelConfigsPaginated(
         ownerId: String? = null,
@@ -167,27 +170,29 @@ class AiGatewayNamespace(private val clientConfig: ClientConfig) {
         includeArchived: ListAiGatewayVirtualModelConfigsIncludeArchived? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<AiGatewayVirtualModelConfig> {
-        return dev.octri.showcase.vercel.methods.AiGateway.listAiGatewayVirtualModelConfigsPaginated(
-            clientConfig,
-            ownerId,
-            limit,
-            cursor,
-            includeArchived,
-            teamId,
-            slug,
-            options
-        )
+        return dev.octri.showcase.vercel.methods.AiGateway
+            .listAiGatewayVirtualModelConfigsPaginated(
+                clientConfig,
+                ownerId,
+                limit,
+                cursor,
+                includeArchived,
+                teamId,
+                slug,
+                options,
+            )
     }
 
     /**
-     * Lists virtual model configurations for a team or across teams. Use `limit` and `cursor` to retrieve a page; team
-     * results are ordered by `virtualModelSlug`, while cross-team results are ordered newest first. Set
-     * `includeArchived` to `false` to omit archived configurations.
+     * Lists virtual model configurations for a team or across teams. Use `limit` and `cursor` to
+     * retrieve a page; team results are ordered by `virtualModelSlug`, while cross-team results are
+     * ordered newest first. Set `includeArchived` to `false` to omit archived configurations.
      *
-     * List virtual model configs. For a team, returns all of its VMCs, or with `limit` or `cursor` one page ordered by
-     * `virtualModelSlug`. Across teams, pages newest-first. `includeArchived=false` omits archived VMCs.
+     * List virtual model configs. For a team, returns all of its VMCs, or with `limit` or `cursor`
+     * one page ordered by `virtualModelSlug`. Across teams, pages newest-first.
+     * `includeArchived=false` omits archived VMCs.
      */
     fun listVirtualModelConfigsPages(
         ownerId: String? = null,
@@ -196,7 +201,7 @@ class AiGatewayNamespace(private val clientConfig: ClientConfig) {
         includeArchived: ListAiGatewayVirtualModelConfigsIncludeArchived? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<AiGatewayVirtualModelConfigList, AiGatewayVirtualModelConfig>> {
         return dev.octri.showcase.vercel.methods.AiGateway.listAiGatewayVirtualModelConfigsPages(
             clientConfig,
@@ -206,14 +211,14 @@ class AiGatewayNamespace(private val clientConfig: ClientConfig) {
             includeArchived,
             teamId,
             slug,
-            options
+            options,
         )
     }
 
     /**
-     * Retrieves a virtual model configuration by its path slug. Use `ownerId` to scope the lookup to an owner, and
-     * `teamId` or `slug` to select the team on whose behalf to make the request. The response contains the matching
-     * VMC.
+     * Retrieves a virtual model configuration by its path slug. Use `ownerId` to scope the lookup
+     * to an owner, and `teamId` or `slug` to select the team on whose behalf to make the request.
+     * The response contains the matching VMC.
      *
      * Get a virtual model config by path slug
      */
@@ -222,7 +227,7 @@ class AiGatewayNamespace(private val clientConfig: ClientConfig) {
         ownerId: String? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): AiGatewayVirtualModelConfig {
         return dev.octri.showcase.vercel.methods.AiGateway.getAiGatewayVirtualModelConfigBySlug(
             clientConfig,
@@ -230,13 +235,13 @@ class AiGatewayNamespace(private val clientConfig: ClientConfig) {
             ownerId,
             teamId,
             slug,
-            options
+            options,
         )
     }
 
     /**
-     * Updates a virtual model configuration identified by its path slug. Use `teamId` or `slug` to select the team on
-     * whose behalf to make the request. A 200 response returns the updated VMC.
+     * Updates a virtual model configuration identified by its path slug. Use `teamId` or `slug` to
+     * select the team on whose behalf to make the request. A 200 response returns the updated VMC.
      *
      * Update a virtual model config by path slug
      */
@@ -244,20 +249,21 @@ class AiGatewayNamespace(private val clientConfig: ClientConfig) {
         vmcSlug: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): AiGatewayVirtualModelConfig {
         return dev.octri.showcase.vercel.methods.AiGateway.updateAiGatewayVirtualModelConfigBySlug(
             clientConfig,
             vmcSlug,
             teamId,
             slug,
-            options
+            options,
         )
     }
 
     /**
-     * Deletes a virtual model configuration identified by its path slug using a soft delete. Specify `vmcSlug` to
-     * select the configuration, and optionally use `ownerId`, `teamId`, or `slug` to scope the operation.
+     * Deletes a virtual model configuration identified by its path slug using a soft delete.
+     * Specify `vmcSlug` to select the configuration, and optionally use `ownerId`, `teamId`, or
+     * `slug` to scope the operation.
      *
      * Delete a virtual model config by path slug (soft delete)
      */
@@ -269,7 +275,7 @@ class AiGatewayNamespace(private val clientConfig: ClientConfig) {
         actingUserAgent: String? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return dev.octri.showcase.vercel.methods.AiGateway.deleteAiGatewayVirtualModelConfigBySlug(
             clientConfig,
@@ -280,14 +286,14 @@ class AiGatewayNamespace(private val clientConfig: ClientConfig) {
             actingUserAgent,
             teamId,
             slug,
-            options
+            options,
         )
     }
 
     /**
-     * Lists the authenticated team's active and archived AI Gateway routers. Use `ownerId` only for trusted-origin
-     * requests; public callers select their team with `teamId` or `slug`. The response contains the team's router
-     * configurations.
+     * Lists the authenticated team's active and archived AI Gateway routers. Use `ownerId` only for
+     * trusted-origin requests; public callers select their team with `teamId` or `slug`. The
+     * response contains the team's router configurations.
      *
      * List the authenticated team's active and archived custom routers.
      */
@@ -295,39 +301,47 @@ class AiGatewayNamespace(private val clientConfig: ClientConfig) {
         ownerId: String? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): AiGatewayRouterList {
         return dev.octri.showcase.vercel.methods.AiGateway.listAiGatewayRouters(
             clientConfig,
             ownerId,
             teamId,
             slug,
-            options
+            options,
         )
     }
 
     /**
-     * Creates a routing rule for the authenticated team. Use `teamId` or `slug` to select the team context when needed.
-     * A 201 response returns the created rule, including its identifier and configuration.
+     * Creates a routing rule for the authenticated team. Use `teamId` or `slug` to select the team
+     * context when needed. A 201 response returns the created rule, including its identifier and
+     * configuration.
      *
      * Create a routing rule
      */
     suspend fun createRule(
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): AiGatewayRule {
-        return dev.octri.showcase.vercel.methods.AiGateway.createAiGatewayRule(clientConfig, teamId, slug, options)
+        return dev.octri.showcase.vercel.methods.AiGateway.createAiGatewayRule(
+            clientConfig,
+            teamId,
+            slug,
+            options,
+        )
     }
 
     /**
-     * Lists the authenticated team's AI Gateway routing rules, ordered from oldest to newest. Use `includeDisabled` to
-     * control whether disabled rules are included, and use `limit` and `cursor` to retrieve a page of results. Paged
-     * responses include `nextCursor` for the next request; it is null on the last page.
+     * Lists the authenticated team's AI Gateway routing rules, ordered from oldest to newest. Use
+     * `includeDisabled` to control whether disabled rules are included, and use `limit` and
+     * `cursor` to retrieve a page of results. Paged responses include `nextCursor` for the next
+     * request; it is null on the last page.
      *
-     * List the authenticated team's routing rules, oldest first. Without `limit` or `cursor`, returns every rule. With
-     * either, returns one page and a `nextCursor` for the next page (null on the last page). Paging reads and sorts the
-     * team's rules server-side, which is fine at current rule counts.
+     * List the authenticated team's routing rules, oldest first. Without `limit` or `cursor`,
+     * returns every rule. With either, returns one page and a `nextCursor` for the next page (null
+     * on the last page). Paging reads and sorts the team's rules server-side, which is fine at
+     * current rule counts.
      */
     suspend fun listRules(
         includeDisabled: ListAiGatewayRulesIncludeDisabled? = null,
@@ -335,7 +349,7 @@ class AiGatewayNamespace(private val clientConfig: ClientConfig) {
         cursor: String? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): AiGatewayRuleList {
         return dev.octri.showcase.vercel.methods.AiGateway.listAiGatewayRules(
             clientConfig,
@@ -344,18 +358,20 @@ class AiGatewayNamespace(private val clientConfig: ClientConfig) {
             cursor,
             teamId,
             slug,
-            options
+            options,
         )
     }
 
     /**
-     * Lists the authenticated team's AI Gateway routing rules, ordered from oldest to newest. Use `includeDisabled` to
-     * control whether disabled rules are included, and use `limit` and `cursor` to retrieve a page of results. Paged
-     * responses include `nextCursor` for the next request; it is null on the last page.
+     * Lists the authenticated team's AI Gateway routing rules, ordered from oldest to newest. Use
+     * `includeDisabled` to control whether disabled rules are included, and use `limit` and
+     * `cursor` to retrieve a page of results. Paged responses include `nextCursor` for the next
+     * request; it is null on the last page.
      *
-     * List the authenticated team's routing rules, oldest first. Without `limit` or `cursor`, returns every rule. With
-     * either, returns one page and a `nextCursor` for the next page (null on the last page). Paging reads and sorts the
-     * team's rules server-side, which is fine at current rule counts.
+     * List the authenticated team's routing rules, oldest first. Without `limit` or `cursor`,
+     * returns every rule. With either, returns one page and a `nextCursor` for the next page (null
+     * on the last page). Paging reads and sorts the team's rules server-side, which is fine at
+     * current rule counts.
      */
     fun listRulesPaginated(
         includeDisabled: ListAiGatewayRulesIncludeDisabled? = null,
@@ -363,7 +379,7 @@ class AiGatewayNamespace(private val clientConfig: ClientConfig) {
         cursor: String? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<AiGatewayRule> {
         return dev.octri.showcase.vercel.methods.AiGateway.listAiGatewayRulesPaginated(
             clientConfig,
@@ -372,18 +388,20 @@ class AiGatewayNamespace(private val clientConfig: ClientConfig) {
             cursor,
             teamId,
             slug,
-            options
+            options,
         )
     }
 
     /**
-     * Lists the authenticated team's AI Gateway routing rules, ordered from oldest to newest. Use `includeDisabled` to
-     * control whether disabled rules are included, and use `limit` and `cursor` to retrieve a page of results. Paged
-     * responses include `nextCursor` for the next request; it is null on the last page.
+     * Lists the authenticated team's AI Gateway routing rules, ordered from oldest to newest. Use
+     * `includeDisabled` to control whether disabled rules are included, and use `limit` and
+     * `cursor` to retrieve a page of results. Paged responses include `nextCursor` for the next
+     * request; it is null on the last page.
      *
-     * List the authenticated team's routing rules, oldest first. Without `limit` or `cursor`, returns every rule. With
-     * either, returns one page and a `nextCursor` for the next page (null on the last page). Paging reads and sorts the
-     * team's rules server-side, which is fine at current rule counts.
+     * List the authenticated team's routing rules, oldest first. Without `limit` or `cursor`,
+     * returns every rule. With either, returns one page and a `nextCursor` for the next page (null
+     * on the last page). Paging reads and sorts the team's rules server-side, which is fine at
+     * current rule counts.
      */
     fun listRulesPages(
         includeDisabled: ListAiGatewayRulesIncludeDisabled? = null,
@@ -391,7 +409,7 @@ class AiGatewayNamespace(private val clientConfig: ClientConfig) {
         cursor: String? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<AiGatewayRuleList, AiGatewayRule>> {
         return dev.octri.showcase.vercel.methods.AiGateway.listAiGatewayRulesPages(
             clientConfig,
@@ -400,28 +418,34 @@ class AiGatewayNamespace(private val clientConfig: ClientConfig) {
             cursor,
             teamId,
             slug,
-            options
+            options,
         )
     }
 
     /**
-     * Updates a routing rule's enabled state, action, or description for the authenticated team. Use `teamId` or `slug`
-     * to select the team context when needed. A 200 response returns the updated rule and its current configuration.
+     * Updates a routing rule's enabled state, action, or description for the authenticated team.
+     * Use `teamId` or `slug` to select the team context when needed. A 200 response returns the
+     * updated rule and its current configuration.
      *
      * Update a routing rule (enabled, action, or description)
      */
     suspend fun updateRule(
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): AiGatewayRule {
-        return dev.octri.showcase.vercel.methods.AiGateway.updateAiGatewayRule(clientConfig, teamId, slug, options)
+        return dev.octri.showcase.vercel.methods.AiGateway.updateAiGatewayRule(
+            clientConfig,
+            teamId,
+            slug,
+            options,
+        )
     }
 
     /**
-     * Deletes a routing rule from the authenticated team's active rules; deletion is soft, so the rule is not
-     * necessarily permanently removed. Supply the rule's `ruleId` and use `teamId` or `slug` to select the team context
-     * when needed.
+     * Deletes a routing rule from the authenticated team's active rules; deletion is soft, so the
+     * rule is not necessarily permanently removed. Supply the rule's `ruleId` and use `teamId` or
+     * `slug` to select the team context when needed.
      *
      * Delete a routing rule (soft delete)
      */
@@ -429,26 +453,28 @@ class AiGatewayNamespace(private val clientConfig: ClientConfig) {
         ruleId: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return dev.octri.showcase.vercel.methods.AiGateway.deleteAiGatewayRule(
             clientConfig,
             ruleId,
             teamId,
             slug,
-            options
+            options,
         )
     }
 
     /**
-     * Lists the authenticated team's AI Gateway budgets as a flat list, with optional filtering by scope. Use
-     * `scopeType` to filter by team, project, user, or API key, and use `limit` and `cursor` to paginate results. Paged
-     * responses include `nextCursor` and `defaultCoveredCounts`.
+     * Lists the authenticated team's AI Gateway budgets as a flat list, with optional filtering by
+     * scope. Use `scopeType` to filter by team, project, user, or API key, and use `limit` and
+     * `cursor` to paginate results. Paged responses include `nextCursor` and
+     * `defaultCoveredCounts`.
      *
-     * List the team's AI Gateway budgets (team/project/user scopes, plus default-covered api-key spend) as a flat list,
-     * optionally filtered by scope. Without `limit` or `cursor`, returns every budget. With either, returns one page
-     * ordered by `quotaEntityId` plus `nextCursor` (null on the last page) and `defaultCoveredCounts`. Paging still
-     * reads the full merge server-side: the gateway meter list it joins has no cursor.
+     * List the team's AI Gateway budgets (team/project/user scopes, plus default-covered api-key
+     * spend) as a flat list, optionally filtered by scope. Without `limit` or `cursor`, returns
+     * every budget. With either, returns one page ordered by `quotaEntityId` plus `nextCursor`
+     * (null on the last page) and `defaultCoveredCounts`. Paging still reads the full merge
+     * server-side: the gateway meter list it joins has no cursor.
      */
     suspend fun listBudgets(
         scopeType: ListAiGatewayBudgetsScopeType? = null,
@@ -457,7 +483,7 @@ class AiGatewayNamespace(private val clientConfig: ClientConfig) {
         cursor: String? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): AiGatewayBudgetList {
         return dev.octri.showcase.vercel.methods.AiGateway.listAiGatewayBudgets(
             clientConfig,
@@ -467,19 +493,21 @@ class AiGatewayNamespace(private val clientConfig: ClientConfig) {
             cursor,
             teamId,
             slug,
-            options
+            options,
         )
     }
 
     /**
-     * Lists the authenticated team's AI Gateway budgets as a flat list, with optional filtering by scope. Use
-     * `scopeType` to filter by team, project, user, or API key, and use `limit` and `cursor` to paginate results. Paged
-     * responses include `nextCursor` and `defaultCoveredCounts`.
+     * Lists the authenticated team's AI Gateway budgets as a flat list, with optional filtering by
+     * scope. Use `scopeType` to filter by team, project, user, or API key, and use `limit` and
+     * `cursor` to paginate results. Paged responses include `nextCursor` and
+     * `defaultCoveredCounts`.
      *
-     * List the team's AI Gateway budgets (team/project/user scopes, plus default-covered api-key spend) as a flat list,
-     * optionally filtered by scope. Without `limit` or `cursor`, returns every budget. With either, returns one page
-     * ordered by `quotaEntityId` plus `nextCursor` (null on the last page) and `defaultCoveredCounts`. Paging still
-     * reads the full merge server-side: the gateway meter list it joins has no cursor.
+     * List the team's AI Gateway budgets (team/project/user scopes, plus default-covered api-key
+     * spend) as a flat list, optionally filtered by scope. Without `limit` or `cursor`, returns
+     * every budget. With either, returns one page ordered by `quotaEntityId` plus `nextCursor`
+     * (null on the last page) and `defaultCoveredCounts`. Paging still reads the full merge
+     * server-side: the gateway meter list it joins has no cursor.
      */
     fun listBudgetsPaginated(
         scopeType: ListAiGatewayBudgetsScopeType? = null,
@@ -488,7 +516,7 @@ class AiGatewayNamespace(private val clientConfig: ClientConfig) {
         cursor: String? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<AiGatewayBudget> {
         return dev.octri.showcase.vercel.methods.AiGateway.listAiGatewayBudgetsPaginated(
             clientConfig,
@@ -498,19 +526,21 @@ class AiGatewayNamespace(private val clientConfig: ClientConfig) {
             cursor,
             teamId,
             slug,
-            options
+            options,
         )
     }
 
     /**
-     * Lists the authenticated team's AI Gateway budgets as a flat list, with optional filtering by scope. Use
-     * `scopeType` to filter by team, project, user, or API key, and use `limit` and `cursor` to paginate results. Paged
-     * responses include `nextCursor` and `defaultCoveredCounts`.
+     * Lists the authenticated team's AI Gateway budgets as a flat list, with optional filtering by
+     * scope. Use `scopeType` to filter by team, project, user, or API key, and use `limit` and
+     * `cursor` to paginate results. Paged responses include `nextCursor` and
+     * `defaultCoveredCounts`.
      *
-     * List the team's AI Gateway budgets (team/project/user scopes, plus default-covered api-key spend) as a flat list,
-     * optionally filtered by scope. Without `limit` or `cursor`, returns every budget. With either, returns one page
-     * ordered by `quotaEntityId` plus `nextCursor` (null on the last page) and `defaultCoveredCounts`. Paging still
-     * reads the full merge server-side: the gateway meter list it joins has no cursor.
+     * List the team's AI Gateway budgets (team/project/user scopes, plus default-covered api-key
+     * spend) as a flat list, optionally filtered by scope. Without `limit` or `cursor`, returns
+     * every budget. With either, returns one page ordered by `quotaEntityId` plus `nextCursor`
+     * (null on the last page) and `defaultCoveredCounts`. Paging still reads the full merge
+     * server-side: the gateway meter list it joins has no cursor.
      */
     fun listBudgetsPages(
         scopeType: ListAiGatewayBudgetsScopeType? = null,
@@ -519,7 +549,7 @@ class AiGatewayNamespace(private val clientConfig: ClientConfig) {
         cursor: String? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<AiGatewayBudgetList, AiGatewayBudget>> {
         return dev.octri.showcase.vercel.methods.AiGateway.listAiGatewayBudgetsPages(
             clientConfig,
@@ -529,14 +559,14 @@ class AiGatewayNamespace(private val clientConfig: ClientConfig) {
             cursor,
             teamId,
             slug,
-            options
+            options,
         )
     }
 
     /**
-     * Creates or updates an AI Gateway budget for a team, project, or user scope. Supply `scopeType` and `limitAmount`,
-     * and include `projectId` or `userId` when the selected scope requires it. The response contains the saved budget
-     * and its current spend and configuration.
+     * Creates or updates an AI Gateway budget for a team, project, or user scope. Supply
+     * `scopeType` and `limitAmount`, and include `projectId` or `userId` when the selected scope
+     * requires it. The response contains the saved budget and its current spend and configuration.
      *
      * Create or update a team-, project-, or user-scope AI Gateway budget.
      */
@@ -550,7 +580,7 @@ class AiGatewayNamespace(private val clientConfig: ClientConfig) {
         refreshPeriod: UpsertAiGatewayBudgetRefreshPeriodEnum? = null,
         includeByokInQuota: Boolean? = null,
         alertThresholds: List<UpsertAiGatewayBudgetAlertThresholdsItemEnum>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): AiGatewayBudget {
         return dev.octri.showcase.vercel.methods.AiGateway.upsertAiGatewayBudget(
             clientConfig,
@@ -563,14 +593,14 @@ class AiGatewayNamespace(private val clientConfig: ClientConfig) {
             refreshPeriod,
             includeByokInQuota,
             alertThresholds,
-            options
+            options,
         )
     }
 
     /**
-     * Archives an AI Gateway budget for a team, project, or user scope. Set `scopeType` and include `projectId` or
-     * `userId` when the selected scope requires it. The response returns the archived budget and its current
-     * configuration.
+     * Archives an AI Gateway budget for a team, project, or user scope. Set `scopeType` and include
+     * `projectId` or `userId` when the selected scope requires it. The response returns the
+     * archived budget and its current configuration.
      *
      * Archive a team-, project-, or user-scope AI Gateway budget.
      */
@@ -580,7 +610,7 @@ class AiGatewayNamespace(private val clientConfig: ClientConfig) {
         userId: String? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): AiGatewayBudget {
         return dev.octri.showcase.vercel.methods.AiGateway.archiveAiGatewayBudget(
             clientConfig,
@@ -589,36 +619,39 @@ class AiGatewayNamespace(private val clientConfig: ClientConfig) {
             userId,
             teamId,
             slug,
-            options
+            options,
         )
     }
 
     /**
-     * Lists the authenticated team's AI Gateway budget defaults as a flat list, with one entry for each scope that has
-     * a default. An empty `defaults` array is a normal result when no defaults are configured. Use `teamId` or `slug`
-     * to select the team context when needed.
+     * Lists the authenticated team's AI Gateway budget defaults as a flat list, with one entry for
+     * each scope that has a default. An empty `defaults` array is a normal result when no defaults
+     * are configured. Use `teamId` or `slug` to select the team context when needed.
      *
-     * List the team's AI Gateway budget defaults as a flat per-scope list (one row per team/project/api-key/user scope
-     * with a default set). An empty list is a normal state for the dashboard.
+     * List the team's AI Gateway budget defaults as a flat per-scope list (one row per
+     * team/project/api-key/user scope with a default set). An empty list is a normal state for the
+     * dashboard.
      */
     suspend fun listBudgetDefaults(
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): AiGatewayBudgetDefaultList {
         return dev.octri.showcase.vercel.methods.AiGateway.listAiGatewayBudgetDefaults(
             clientConfig,
             teamId,
             slug,
-            options
+            options,
         )
     }
 
     /**
-     * Creates or updates an AI Gateway budget default for one scope. Supply `scopeType` and `limitAmount`; only team
-     * owners and admins have authority to manage these defaults. The response returns the saved default configuration.
+     * Creates or updates an AI Gateway budget default for one scope. Supply `scopeType` and
+     * `limitAmount`; only team owners and admins have authority to manage these defaults. The
+     * response returns the saved default configuration.
      *
-     * Create or update an AI Gateway budget default for one scope. Team-level authority only (owners/admins).
+     * Create or update an AI Gateway budget default for one scope. Team-level authority only
+     * (owners/admins).
      */
     suspend fun upsertBudgetDefault(
         scopeType: UpsertAiGatewayBudgetDefaultScopeTypeEnum,
@@ -627,7 +660,7 @@ class AiGatewayNamespace(private val clientConfig: ClientConfig) {
         slug: String? = null,
         refreshPeriod: UpsertAiGatewayBudgetDefaultRefreshPeriodEnum? = null,
         alertThresholds: List<UpsertAiGatewayBudgetDefaultAlertThresholdsItemEnum>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): AiGatewayBudgetDefault {
         return dev.octri.showcase.vercel.methods.AiGateway.upsertAiGatewayBudgetDefault(
             clientConfig,
@@ -637,14 +670,14 @@ class AiGatewayNamespace(private val clientConfig: ClientConfig) {
             slug,
             refreshPeriod,
             alertThresholds,
-            options
+            options,
         )
     }
 
     /**
-     * Deletes an AI Gateway budget default for one scope by archiving it. Set `scopeType` to identify the scope; only
-     * team owners and admins have authority to manage budget defaults. A 204 response confirms the default was
-     * archived.
+     * Deletes an AI Gateway budget default for one scope by archiving it. Set `scopeType` to
+     * identify the scope; only team owners and admins have authority to manage budget defaults. A
+     * 204 response confirms the default was archived.
      *
      * Delete an AI Gateway budget default for one scope. Team-level authority only (owners/admins).
      */
@@ -652,45 +685,52 @@ class AiGatewayNamespace(private val clientConfig: ClientConfig) {
         scopeType: ArchiveAiGatewayBudgetDefaultScopeType,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return dev.octri.showcase.vercel.methods.AiGateway.archiveAiGatewayBudgetDefault(
             clientConfig,
             scopeType,
             teamId,
             slug,
-            options
+            options,
         )
     }
 
-    /** These operations, each returning its [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * These operations, each returning its [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun withRawResponse(): WithRawResponse = WithRawResponse(clientConfig)
 
-    /** The operations of [AiGatewayNamespace], returning the [SdkResponse] envelope around each result. */
+    /**
+     * The operations of [AiGatewayNamespace], returning the [SdkResponse] envelope around each
+     * result.
+     */
     class WithRawResponse internal constructor(private val clientConfig: ClientConfig) {
         /**
-         * Creates a virtual model configuration (VMC) for a team. Use `teamId` or `slug` to select the team on whose
-         * behalf to make the request. A 201 response returns the created VMC.
+         * Creates a virtual model configuration (VMC) for a team. Use `teamId` or `slug` to select
+         * the team on whose behalf to make the request. A 201 response returns the created VMC.
          *
          * Create a virtual model config (VMC)
          */
         suspend fun createVirtualModelConfig(
             teamId: String? = null,
             slug: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<AiGatewayVirtualModelConfig> {
-            return dev.octri.showcase.vercel.methods.AiGateway.createAiGatewayVirtualModelConfigWithRawResponse(
-                clientConfig,
-                teamId,
-                slug,
-                options
-            )
+            return dev.octri.showcase.vercel.methods.AiGateway
+                .createAiGatewayVirtualModelConfigWithRawResponse(
+                    clientConfig,
+                    teamId,
+                    slug,
+                    options,
+                )
         }
 
         /**
-         * Retrieves a virtual model configuration or a page of configurations for a team. Use `ownerId` or
-         * `virtualModelSlug` to identify configurations, and `limit` and `cursor` to request a page. The response
-         * contains either a configuration or a paginated result.
+         * Retrieves a virtual model configuration or a page of configurations for a team. Use
+         * `ownerId` or `virtualModelSlug` to identify configurations, and `limit` and `cursor` to
+         * request a page. The response contains either a configuration or a paginated result.
          *
          * Get a virtual model config
          */
@@ -701,42 +741,45 @@ class AiGatewayNamespace(private val clientConfig: ClientConfig) {
             cursor: String? = null,
             teamId: String? = null,
             slug: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<GetAiGatewayVirtualModelConfigResponse> {
-            return dev.octri.showcase.vercel.methods.AiGateway.getAiGatewayVirtualModelConfigWithRawResponse(
-                clientConfig,
-                ownerId,
-                virtualModelSlug,
-                limit,
-                cursor,
-                teamId,
-                slug,
-                options
-            )
+            return dev.octri.showcase.vercel.methods.AiGateway
+                .getAiGatewayVirtualModelConfigWithRawResponse(
+                    clientConfig,
+                    ownerId,
+                    virtualModelSlug,
+                    limit,
+                    cursor,
+                    teamId,
+                    slug,
+                    options,
+                )
         }
 
         /**
-         * Updates a virtual model configuration. Use `teamId` or `slug` to select the team on whose behalf to make the
-         * request. A 200 response returns the configuration after the update.
+         * Updates a virtual model configuration. Use `teamId` or `slug` to select the team on whose
+         * behalf to make the request. A 200 response returns the configuration after the update.
          *
          * Update a virtual model config
          */
         suspend fun updateVirtualModelConfig(
             teamId: String? = null,
             slug: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<AiGatewayVirtualModelConfig> {
-            return dev.octri.showcase.vercel.methods.AiGateway.updateAiGatewayVirtualModelConfigWithRawResponse(
-                clientConfig,
-                teamId,
-                slug,
-                options
-            )
+            return dev.octri.showcase.vercel.methods.AiGateway
+                .updateAiGatewayVirtualModelConfigWithRawResponse(
+                    clientConfig,
+                    teamId,
+                    slug,
+                    options,
+                )
         }
 
         /**
-         * Deletes a virtual model configuration by its slug using a soft delete. Specify `virtualModelSlug` to identify
-         * the configuration and optionally use `ownerId`, `teamId`, or `slug` to select the owner context.
+         * Deletes a virtual model configuration by its slug using a soft delete. Specify
+         * `virtualModelSlug` to identify the configuration and optionally use `ownerId`, `teamId`,
+         * or `slug` to select the owner context.
          *
          * Delete a virtual model config (soft delete)
          */
@@ -748,28 +791,31 @@ class AiGatewayNamespace(private val clientConfig: ClientConfig) {
             actingUserAgent: String? = null,
             teamId: String? = null,
             slug: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Unit> {
-            return dev.octri.showcase.vercel.methods.AiGateway.deleteAiGatewayVirtualModelConfigWithRawResponse(
-                clientConfig,
-                virtualModelSlug,
-                ownerId,
-                updatedBy,
-                actingIp,
-                actingUserAgent,
-                teamId,
-                slug,
-                options
-            )
+            return dev.octri.showcase.vercel.methods.AiGateway
+                .deleteAiGatewayVirtualModelConfigWithRawResponse(
+                    clientConfig,
+                    virtualModelSlug,
+                    ownerId,
+                    updatedBy,
+                    actingIp,
+                    actingUserAgent,
+                    teamId,
+                    slug,
+                    options,
+                )
         }
 
         /**
-         * Lists virtual model configurations for a team or across teams. Use `limit` and `cursor` to retrieve a page;
-         * team results are ordered by `virtualModelSlug`, while cross-team results are ordered newest first. Set
-         * `includeArchived` to `false` to omit archived configurations.
+         * Lists virtual model configurations for a team or across teams. Use `limit` and `cursor`
+         * to retrieve a page; team results are ordered by `virtualModelSlug`, while cross-team
+         * results are ordered newest first. Set `includeArchived` to `false` to omit archived
+         * configurations.
          *
-         * List virtual model configs. For a team, returns all of its VMCs, or with `limit` or `cursor` one page ordered
-         * by `virtualModelSlug`. Across teams, pages newest-first. `includeArchived=false` omits archived VMCs.
+         * List virtual model configs. For a team, returns all of its VMCs, or with `limit` or
+         * `cursor` one page ordered by `virtualModelSlug`. Across teams, pages newest-first.
+         * `includeArchived=false` omits archived VMCs.
          */
         suspend fun listVirtualModelConfigs(
             ownerId: String? = null,
@@ -778,24 +824,25 @@ class AiGatewayNamespace(private val clientConfig: ClientConfig) {
             includeArchived: ListAiGatewayVirtualModelConfigsIncludeArchived? = null,
             teamId: String? = null,
             slug: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<AiGatewayVirtualModelConfigList> {
-            return dev.octri.showcase.vercel.methods.AiGateway.listAiGatewayVirtualModelConfigsWithRawResponse(
-                clientConfig,
-                ownerId,
-                limit,
-                cursor,
-                includeArchived,
-                teamId,
-                slug,
-                options
-            )
+            return dev.octri.showcase.vercel.methods.AiGateway
+                .listAiGatewayVirtualModelConfigsWithRawResponse(
+                    clientConfig,
+                    ownerId,
+                    limit,
+                    cursor,
+                    includeArchived,
+                    teamId,
+                    slug,
+                    options,
+                )
         }
 
         /**
-         * Retrieves a virtual model configuration by its path slug. Use `ownerId` to scope the lookup to an owner, and
-         * `teamId` or `slug` to select the team on whose behalf to make the request. The response contains the matching
-         * VMC.
+         * Retrieves a virtual model configuration by its path slug. Use `ownerId` to scope the
+         * lookup to an owner, and `teamId` or `slug` to select the team on whose behalf to make the
+         * request. The response contains the matching VMC.
          *
          * Get a virtual model config by path slug
          */
@@ -804,21 +851,23 @@ class AiGatewayNamespace(private val clientConfig: ClientConfig) {
             ownerId: String? = null,
             teamId: String? = null,
             slug: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<AiGatewayVirtualModelConfig> {
-            return dev.octri.showcase.vercel.methods.AiGateway.getAiGatewayVirtualModelConfigBySlugWithRawResponse(
-                clientConfig,
-                vmcSlug,
-                ownerId,
-                teamId,
-                slug,
-                options
-            )
+            return dev.octri.showcase.vercel.methods.AiGateway
+                .getAiGatewayVirtualModelConfigBySlugWithRawResponse(
+                    clientConfig,
+                    vmcSlug,
+                    ownerId,
+                    teamId,
+                    slug,
+                    options,
+                )
         }
 
         /**
-         * Updates a virtual model configuration identified by its path slug. Use `teamId` or `slug` to select the team
-         * on whose behalf to make the request. A 200 response returns the updated VMC.
+         * Updates a virtual model configuration identified by its path slug. Use `teamId` or `slug`
+         * to select the team on whose behalf to make the request. A 200 response returns the
+         * updated VMC.
          *
          * Update a virtual model config by path slug
          */
@@ -826,20 +875,22 @@ class AiGatewayNamespace(private val clientConfig: ClientConfig) {
             vmcSlug: String,
             teamId: String? = null,
             slug: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<AiGatewayVirtualModelConfig> {
-            return dev.octri.showcase.vercel.methods.AiGateway.updateAiGatewayVirtualModelConfigBySlugWithRawResponse(
-                clientConfig,
-                vmcSlug,
-                teamId,
-                slug,
-                options
-            )
+            return dev.octri.showcase.vercel.methods.AiGateway
+                .updateAiGatewayVirtualModelConfigBySlugWithRawResponse(
+                    clientConfig,
+                    vmcSlug,
+                    teamId,
+                    slug,
+                    options,
+                )
         }
 
         /**
-         * Deletes a virtual model configuration identified by its path slug using a soft delete. Specify `vmcSlug` to
-         * select the configuration, and optionally use `ownerId`, `teamId`, or `slug` to scope the operation.
+         * Deletes a virtual model configuration identified by its path slug using a soft delete.
+         * Specify `vmcSlug` to select the configuration, and optionally use `ownerId`, `teamId`, or
+         * `slug` to scope the operation.
          *
          * Delete a virtual model config by path slug (soft delete)
          */
@@ -851,25 +902,26 @@ class AiGatewayNamespace(private val clientConfig: ClientConfig) {
             actingUserAgent: String? = null,
             teamId: String? = null,
             slug: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Unit> {
-            return dev.octri.showcase.vercel.methods.AiGateway.deleteAiGatewayVirtualModelConfigBySlugWithRawResponse(
-                clientConfig,
-                vmcSlug,
-                ownerId,
-                updatedBy,
-                actingIp,
-                actingUserAgent,
-                teamId,
-                slug,
-                options
-            )
+            return dev.octri.showcase.vercel.methods.AiGateway
+                .deleteAiGatewayVirtualModelConfigBySlugWithRawResponse(
+                    clientConfig,
+                    vmcSlug,
+                    ownerId,
+                    updatedBy,
+                    actingIp,
+                    actingUserAgent,
+                    teamId,
+                    slug,
+                    options,
+                )
         }
 
         /**
-         * Lists the authenticated team's active and archived AI Gateway routers. Use `ownerId` only for trusted-origin
-         * requests; public callers select their team with `teamId` or `slug`. The response contains the team's router
-         * configurations.
+         * Lists the authenticated team's active and archived AI Gateway routers. Use `ownerId` only
+         * for trusted-origin requests; public callers select their team with `teamId` or `slug`.
+         * The response contains the team's router configurations.
          *
          * List the authenticated team's active and archived custom routers.
          */
@@ -877,44 +929,47 @@ class AiGatewayNamespace(private val clientConfig: ClientConfig) {
             ownerId: String? = null,
             teamId: String? = null,
             slug: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<AiGatewayRouterList> {
             return dev.octri.showcase.vercel.methods.AiGateway.listAiGatewayRoutersWithRawResponse(
                 clientConfig,
                 ownerId,
                 teamId,
                 slug,
-                options
+                options,
             )
         }
 
         /**
-         * Creates a routing rule for the authenticated team. Use `teamId` or `slug` to select the team context when
-         * needed. A 201 response returns the created rule, including its identifier and configuration.
+         * Creates a routing rule for the authenticated team. Use `teamId` or `slug` to select the
+         * team context when needed. A 201 response returns the created rule, including its
+         * identifier and configuration.
          *
          * Create a routing rule
          */
         suspend fun createRule(
             teamId: String? = null,
             slug: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<AiGatewayRule> {
             return dev.octri.showcase.vercel.methods.AiGateway.createAiGatewayRuleWithRawResponse(
                 clientConfig,
                 teamId,
                 slug,
-                options
+                options,
             )
         }
 
         /**
-         * Lists the authenticated team's AI Gateway routing rules, ordered from oldest to newest. Use `includeDisabled`
-         * to control whether disabled rules are included, and use `limit` and `cursor` to retrieve a page of results.
-         * Paged responses include `nextCursor` for the next request; it is null on the last page.
+         * Lists the authenticated team's AI Gateway routing rules, ordered from oldest to newest.
+         * Use `includeDisabled` to control whether disabled rules are included, and use `limit` and
+         * `cursor` to retrieve a page of results. Paged responses include `nextCursor` for the next
+         * request; it is null on the last page.
          *
-         * List the authenticated team's routing rules, oldest first. Without `limit` or `cursor`, returns every rule.
-         * With either, returns one page and a `nextCursor` for the next page (null on the last page). Paging reads and
-         * sorts the team's rules server-side, which is fine at current rule counts.
+         * List the authenticated team's routing rules, oldest first. Without `limit` or `cursor`,
+         * returns every rule. With either, returns one page and a `nextCursor` for the next page
+         * (null on the last page). Paging reads and sorts the team's rules server-side, which is
+         * fine at current rule counts.
          */
         suspend fun listRules(
             includeDisabled: ListAiGatewayRulesIncludeDisabled? = null,
@@ -922,7 +977,7 @@ class AiGatewayNamespace(private val clientConfig: ClientConfig) {
             cursor: String? = null,
             teamId: String? = null,
             slug: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<AiGatewayRuleList> {
             return dev.octri.showcase.vercel.methods.AiGateway.listAiGatewayRulesWithRawResponse(
                 clientConfig,
@@ -931,34 +986,34 @@ class AiGatewayNamespace(private val clientConfig: ClientConfig) {
                 cursor,
                 teamId,
                 slug,
-                options
+                options,
             )
         }
 
         /**
-         * Updates a routing rule's enabled state, action, or description for the authenticated team. Use `teamId` or
-         * `slug` to select the team context when needed. A 200 response returns the updated rule and its current
-         * configuration.
+         * Updates a routing rule's enabled state, action, or description for the authenticated
+         * team. Use `teamId` or `slug` to select the team context when needed. A 200 response
+         * returns the updated rule and its current configuration.
          *
          * Update a routing rule (enabled, action, or description)
          */
         suspend fun updateRule(
             teamId: String? = null,
             slug: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<AiGatewayRule> {
             return dev.octri.showcase.vercel.methods.AiGateway.updateAiGatewayRuleWithRawResponse(
                 clientConfig,
                 teamId,
                 slug,
-                options
+                options,
             )
         }
 
         /**
-         * Deletes a routing rule from the authenticated team's active rules; deletion is soft, so the rule is not
-         * necessarily permanently removed. Supply the rule's `ruleId` and use `teamId` or `slug` to select the team
-         * context when needed.
+         * Deletes a routing rule from the authenticated team's active rules; deletion is soft, so
+         * the rule is not necessarily permanently removed. Supply the rule's `ruleId` and use
+         * `teamId` or `slug` to select the team context when needed.
          *
          * Delete a routing rule (soft delete)
          */
@@ -966,26 +1021,28 @@ class AiGatewayNamespace(private val clientConfig: ClientConfig) {
             ruleId: String,
             teamId: String? = null,
             slug: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Unit> {
             return dev.octri.showcase.vercel.methods.AiGateway.deleteAiGatewayRuleWithRawResponse(
                 clientConfig,
                 ruleId,
                 teamId,
                 slug,
-                options
+                options,
             )
         }
 
         /**
-         * Lists the authenticated team's AI Gateway budgets as a flat list, with optional filtering by scope. Use
-         * `scopeType` to filter by team, project, user, or API key, and use `limit` and `cursor` to paginate results.
-         * Paged responses include `nextCursor` and `defaultCoveredCounts`.
+         * Lists the authenticated team's AI Gateway budgets as a flat list, with optional filtering
+         * by scope. Use `scopeType` to filter by team, project, user, or API key, and use `limit`
+         * and `cursor` to paginate results. Paged responses include `nextCursor` and
+         * `defaultCoveredCounts`.
          *
-         * List the team's AI Gateway budgets (team/project/user scopes, plus default-covered api-key spend) as a flat
-         * list, optionally filtered by scope. Without `limit` or `cursor`, returns every budget. With either, returns
-         * one page ordered by `quotaEntityId` plus `nextCursor` (null on the last page) and `defaultCoveredCounts`.
-         * Paging still reads the full merge server-side: the gateway meter list it joins has no cursor.
+         * List the team's AI Gateway budgets (team/project/user scopes, plus default-covered
+         * api-key spend) as a flat list, optionally filtered by scope. Without `limit` or `cursor`,
+         * returns every budget. With either, returns one page ordered by `quotaEntityId` plus
+         * `nextCursor` (null on the last page) and `defaultCoveredCounts`. Paging still reads the
+         * full merge server-side: the gateway meter list it joins has no cursor.
          */
         suspend fun listBudgets(
             scopeType: ListAiGatewayBudgetsScopeType? = null,
@@ -994,7 +1051,7 @@ class AiGatewayNamespace(private val clientConfig: ClientConfig) {
             cursor: String? = null,
             teamId: String? = null,
             slug: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<AiGatewayBudgetList> {
             return dev.octri.showcase.vercel.methods.AiGateway.listAiGatewayBudgetsWithRawResponse(
                 clientConfig,
@@ -1004,14 +1061,15 @@ class AiGatewayNamespace(private val clientConfig: ClientConfig) {
                 cursor,
                 teamId,
                 slug,
-                options
+                options,
             )
         }
 
         /**
-         * Creates or updates an AI Gateway budget for a team, project, or user scope. Supply `scopeType` and
-         * `limitAmount`, and include `projectId` or `userId` when the selected scope requires it. The response contains
-         * the saved budget and its current spend and configuration.
+         * Creates or updates an AI Gateway budget for a team, project, or user scope. Supply
+         * `scopeType` and `limitAmount`, and include `projectId` or `userId` when the selected
+         * scope requires it. The response contains the saved budget and its current spend and
+         * configuration.
          *
          * Create or update a team-, project-, or user-scope AI Gateway budget.
          */
@@ -1025,7 +1083,7 @@ class AiGatewayNamespace(private val clientConfig: ClientConfig) {
             refreshPeriod: UpsertAiGatewayBudgetRefreshPeriodEnum? = null,
             includeByokInQuota: Boolean? = null,
             alertThresholds: List<UpsertAiGatewayBudgetAlertThresholdsItemEnum>? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<AiGatewayBudget> {
             return dev.octri.showcase.vercel.methods.AiGateway.upsertAiGatewayBudgetWithRawResponse(
                 clientConfig,
@@ -1038,14 +1096,14 @@ class AiGatewayNamespace(private val clientConfig: ClientConfig) {
                 refreshPeriod,
                 includeByokInQuota,
                 alertThresholds,
-                options
+                options,
             )
         }
 
         /**
-         * Archives an AI Gateway budget for a team, project, or user scope. Set `scopeType` and include `projectId` or
-         * `userId` when the selected scope requires it. The response returns the archived budget and its current
-         * configuration.
+         * Archives an AI Gateway budget for a team, project, or user scope. Set `scopeType` and
+         * include `projectId` or `userId` when the selected scope requires it. The response returns
+         * the archived budget and its current configuration.
          *
          * Archive a team-, project-, or user-scope AI Gateway budget.
          */
@@ -1055,46 +1113,50 @@ class AiGatewayNamespace(private val clientConfig: ClientConfig) {
             userId: String? = null,
             teamId: String? = null,
             slug: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<AiGatewayBudget> {
-            return dev.octri.showcase.vercel.methods.AiGateway.archiveAiGatewayBudgetWithRawResponse(
-                clientConfig,
-                scopeType,
-                projectId,
-                userId,
-                teamId,
-                slug,
-                options
-            )
+            return dev.octri.showcase.vercel.methods.AiGateway
+                .archiveAiGatewayBudgetWithRawResponse(
+                    clientConfig,
+                    scopeType,
+                    projectId,
+                    userId,
+                    teamId,
+                    slug,
+                    options,
+                )
         }
 
         /**
-         * Lists the authenticated team's AI Gateway budget defaults as a flat list, with one entry for each scope that
-         * has a default. An empty `defaults` array is a normal result when no defaults are configured. Use `teamId` or
-         * `slug` to select the team context when needed.
+         * Lists the authenticated team's AI Gateway budget defaults as a flat list, with one entry
+         * for each scope that has a default. An empty `defaults` array is a normal result when no
+         * defaults are configured. Use `teamId` or `slug` to select the team context when needed.
          *
-         * List the team's AI Gateway budget defaults as a flat per-scope list (one row per team/project/api-key/user
-         * scope with a default set). An empty list is a normal state for the dashboard.
+         * List the team's AI Gateway budget defaults as a flat per-scope list (one row per
+         * team/project/api-key/user scope with a default set). An empty list is a normal state for
+         * the dashboard.
          */
         suspend fun listBudgetDefaults(
             teamId: String? = null,
             slug: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<AiGatewayBudgetDefaultList> {
-            return dev.octri.showcase.vercel.methods.AiGateway.listAiGatewayBudgetDefaultsWithRawResponse(
-                clientConfig,
-                teamId,
-                slug,
-                options
-            )
+            return dev.octri.showcase.vercel.methods.AiGateway
+                .listAiGatewayBudgetDefaultsWithRawResponse(
+                    clientConfig,
+                    teamId,
+                    slug,
+                    options,
+                )
         }
 
         /**
-         * Creates or updates an AI Gateway budget default for one scope. Supply `scopeType` and `limitAmount`; only
-         * team owners and admins have authority to manage these defaults. The response returns the saved default
-         * configuration.
+         * Creates or updates an AI Gateway budget default for one scope. Supply `scopeType` and
+         * `limitAmount`; only team owners and admins have authority to manage these defaults. The
+         * response returns the saved default configuration.
          *
-         * Create or update an AI Gateway budget default for one scope. Team-level authority only (owners/admins).
+         * Create or update an AI Gateway budget default for one scope. Team-level authority only
+         * (owners/admins).
          */
         suspend fun upsertBudgetDefault(
             scopeType: UpsertAiGatewayBudgetDefaultScopeTypeEnum,
@@ -1103,41 +1165,43 @@ class AiGatewayNamespace(private val clientConfig: ClientConfig) {
             slug: String? = null,
             refreshPeriod: UpsertAiGatewayBudgetDefaultRefreshPeriodEnum? = null,
             alertThresholds: List<UpsertAiGatewayBudgetDefaultAlertThresholdsItemEnum>? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<AiGatewayBudgetDefault> {
-            return dev.octri.showcase.vercel.methods.AiGateway.upsertAiGatewayBudgetDefaultWithRawResponse(
-                clientConfig,
-                scopeType,
-                limitAmount,
-                teamId,
-                slug,
-                refreshPeriod,
-                alertThresholds,
-                options
-            )
+            return dev.octri.showcase.vercel.methods.AiGateway
+                .upsertAiGatewayBudgetDefaultWithRawResponse(
+                    clientConfig,
+                    scopeType,
+                    limitAmount,
+                    teamId,
+                    slug,
+                    refreshPeriod,
+                    alertThresholds,
+                    options,
+                )
         }
 
         /**
-         * Deletes an AI Gateway budget default for one scope by archiving it. Set `scopeType` to identify the scope;
-         * only team owners and admins have authority to manage budget defaults. A 204 response confirms the default was
-         * archived.
+         * Deletes an AI Gateway budget default for one scope by archiving it. Set `scopeType` to
+         * identify the scope; only team owners and admins have authority to manage budget defaults.
+         * A 204 response confirms the default was archived.
          *
-         * Delete an AI Gateway budget default for one scope. Team-level authority only (owners/admins).
+         * Delete an AI Gateway budget default for one scope. Team-level authority only
+         * (owners/admins).
          */
         suspend fun archiveBudgetDefault(
             scopeType: ArchiveAiGatewayBudgetDefaultScopeType,
             teamId: String? = null,
             slug: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Unit> {
-            return dev.octri.showcase.vercel.methods.AiGateway.archiveAiGatewayBudgetDefaultWithRawResponse(
-                clientConfig,
-                scopeType,
-                teamId,
-                slug,
-                options
-            )
+            return dev.octri.showcase.vercel.methods.AiGateway
+                .archiveAiGatewayBudgetDefaultWithRawResponse(
+                    clientConfig,
+                    scopeType,
+                    teamId,
+                    slug,
+                    options,
+                )
         }
-
     }
 }

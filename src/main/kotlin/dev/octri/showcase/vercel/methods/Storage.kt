@@ -26,12 +26,13 @@ object Storage {
 
     data class GetStorageStoresByIdResponseStoreProjectsMetadataItemDeploymentsActionsItem(
         val environments: List<String>,
-        val slug: String
+        val slug: String,
     ) : SdkResource()
 
     data class GetStorageStoresByIdResponseStoreProjectsMetadataItemDeployments(
-        val actions: List<GetStorageStoresByIdResponseStoreProjectsMetadataItemDeploymentsActionsItem>,
-        val required: Boolean
+        val actions:
+            List<GetStorageStoresByIdResponseStoreProjectsMetadataItemDeploymentsActionsItem>,
+        val required: Boolean,
     ) : SdkResource()
 
     data class GetStorageStoresByIdResponseStoreProjectsMetadataItem(
@@ -44,13 +45,13 @@ object Storage {
         val deployments: GetStorageStoresByIdResponseStoreProjectsMetadataItemDeployments? = null,
         val framework: GetStorageStoresByIdResponseStoreProjectsMetadataItemFrameworkEnum? = null,
         val latestDeployment: String? = null,
-        val makeEnvVarsSensitive: Boolean? = null
+        val makeEnvVarsSensitive: Boolean? = null,
     ) : SdkResource()
 
     data class GetStorageStoresByIdResponseStoreProjectFilterGit(
         val providers: GetStorageStoresByIdResponseStoreProjectFilterGitProviders,
         val owners: List<String>? = null,
-        val repos: List<String>? = null
+        val repos: List<String>? = null,
     ) : SdkResource()
 
     data class GetStorageStoresByIdResponseStoreProjectFilter(
@@ -62,21 +63,21 @@ object Storage {
         @get:JsonInclude val status: GetStorageStoresByIdResponseStoreStatusEnum?,
         val usageQuotaExceeded: Boolean,
         val projectFilter: GetStorageStoresByIdResponseStoreProjectFilter? = null,
-        val totalConnectedProjects: Double? = null
+        val totalConnectedProjects: Double? = null,
     ) : SdkResource()
 
-    data class GetStorageStoresByIdResponse(
-        val store: GetStorageStoresByIdResponseStore
-    ) : SdkResource()
+    data class GetStorageStoresByIdResponse(val store: GetStorageStoresByIdResponseStore) :
+        SdkResource()
 
     data class CreateStorageStoresBlobResponseStoreProjectsMetadataItemDeploymentsActionsItem(
         val environments: List<String>,
-        val slug: String
+        val slug: String,
     ) : SdkResource()
 
     data class CreateStorageStoresBlobResponseStoreProjectsMetadataItemDeployments(
-        val actions: List<CreateStorageStoresBlobResponseStoreProjectsMetadataItemDeploymentsActionsItem>,
-        val required: Boolean
+        val actions:
+            List<CreateStorageStoresBlobResponseStoreProjectsMetadataItemDeploymentsActionsItem>,
+        val required: Boolean,
     ) : SdkResource()
 
     data class CreateStorageStoresBlobResponseStoreProjectsMetadataItem(
@@ -86,16 +87,18 @@ object Storage {
         val id: String,
         val name: String,
         val projectId: String,
-        val deployments: CreateStorageStoresBlobResponseStoreProjectsMetadataItemDeployments? = null,
-        val framework: CreateStorageStoresBlobResponseStoreProjectsMetadataItemFrameworkEnum? = null,
+        val deployments: CreateStorageStoresBlobResponseStoreProjectsMetadataItemDeployments? =
+            null,
+        val framework: CreateStorageStoresBlobResponseStoreProjectsMetadataItemFrameworkEnum? =
+            null,
         val latestDeployment: String? = null,
-        val makeEnvVarsSensitive: Boolean? = null
+        val makeEnvVarsSensitive: Boolean? = null,
     ) : SdkResource()
 
     data class CreateStorageStoresBlobResponseStoreProjectFilterGit(
         val providers: CreateStorageStoresBlobResponseStoreProjectFilterGitProviders,
         val owners: List<String>? = null,
-        val repos: List<String>? = null
+        val repos: List<String>? = null,
     ) : SdkResource()
 
     data class CreateStorageStoresBlobResponseStoreProjectFilter(
@@ -114,66 +117,78 @@ object Storage {
         val totalConnectedProjects: Double? = null,
         val access: CreateStorageStoresBlobResponseStoreAccessEnum? = null,
         /**
-         * A project-default store is a private blob store that is lazily created per-project, uses OIDC auth instead of
-         * read-write tokens, and cannot be modified through standard store mutation APIs. Undefined for legacy stores.
+         * A project-default store is a private blob store that is lazily created per-project, uses
+         * OIDC auth instead of read-write tokens, and cannot be modified through standard store
+         * mutation APIs. Undefined for legacy stores.
          */
         val kind: CreateStorageStoresBlobResponseStoreKindEnum? = null,
         /**
-         * The project this store is scoped to. Set for project-default stores and user-created stores with enforced
-         * project association.
+         * The project this store is scoped to. Set for project-default stores and user-created
+         * stores with enforced project association.
          */
-        val projectId: String? = null
+        val projectId: String? = null,
     ) : SdkResource()
 
     data class CreateStorageStoresBlobResponse(
         @get:JsonInclude val store: CreateStorageStoresBlobResponseStore?
     ) : SdkResource()
 
-    data class DeleteStorageStoresBlobByIdResponse(
-        val id: String
-    ) : SdkResource()
+    data class DeleteStorageStoresBlobByIdResponse(val id: String) : SdkResource()
 
     /**
-     * Retrieves a storage store by its identifier. Use `skip-metadata` to control whether project metadata is included
-     * and `include-guides` to control whether guides are included in the response.
+     * Retrieves a storage store by its identifier. Use `skip-metadata` to control whether project
+     * metadata is included and `include-guides` to control whether guides are included in the
+     * response.
      */
     suspend fun getStorageStoresById(
         clientConfig: ClientConfig,
         id: String,
         skipMetadata: Boolean? = null,
         includeGuides: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): GetStorageStoresByIdResponse {
-        return getStorageStoresByIdWithRawResponse(clientConfig, id, skipMetadata, includeGuides, options).data
+        return getStorageStoresByIdWithRawResponse(
+                clientConfig,
+                id,
+                skipMetadata,
+                includeGuides,
+                options,
+            )
+            .data
     }
 
-    /** [getStorageStoresById], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [getStorageStoresById], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun getStorageStoresByIdWithRawResponse(
         clientConfig: ClientConfig,
         id: String,
         skipMetadata: Boolean? = null,
         includeGuides: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<GetStorageStoresByIdResponse> {
         return SdkClient.request<GetStorageStoresByIdResponse>(
             SdkClient.RequestSpec(
                 "GET",
                 "/storage/stores/${SdkClient.encodePathSegment(id, name = "id")}",
                 config = clientConfig,
-                query = mapOf(
-                    "skip-metadata" to SdkClient.queryValue(skipMetadata),
-                    "include-guides" to SdkClient.queryValue(includeGuides)
-                ),
+                query =
+                    mapOf(
+                        "skip-metadata" to SdkClient.queryValue(skipMetadata),
+                        "include-guides" to SdkClient.queryValue(includeGuides),
+                    ),
                 operationId = "getStorageStoresById",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Creates a Blob store with a name and optional region, access setting, and project association. Choose a supported
-     * region and set `access` to `public` or `private`; access defaults to public when omitted. The response includes
-     * the created store and its configuration.
+     * Creates a Blob store with a name and optional region, access setting, and project
+     * association. Choose a supported region and set `access` to `public` or `private`; access
+     * defaults to public when omitted. The response includes the created store and its
+     * configuration.
      */
     suspend fun createStorageStoresBlob(
         clientConfig: ClientConfig,
@@ -181,13 +196,22 @@ object Storage {
         region: CreateStorageStoresBlobRegionEnum? = null,
         access: CreateStorageStoresBlobAccessEnum? = null,
         projectId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CreateStorageStoresBlobResponse {
-        return createStorageStoresBlobWithRawResponse(clientConfig, name, region, access, projectId, options).data
+        return createStorageStoresBlobWithRawResponse(
+                clientConfig,
+                name,
+                region,
+                access,
+                projectId,
+                options,
+            )
+            .data
     }
 
     /**
-     * [createStorageStoresBlob], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [createStorageStoresBlob], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun createStorageStoresBlobWithRawResponse(
         clientConfig: ClientConfig,
@@ -195,7 +219,7 @@ object Storage {
         region: CreateStorageStoresBlobRegionEnum? = null,
         access: CreateStorageStoresBlobAccessEnum? = null,
         projectId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<CreateStorageStoresBlobResponse> {
         Validation.validateLength("name", name, Validation.LengthOpts(max = 70))
 
@@ -208,38 +232,39 @@ object Storage {
                 "POST",
                 "/storage/stores/blob",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "name" to name,
-                    "region" to SdkClient.omitIfNull(region),
-                    "access" to SdkClient.omitIfNull(access),
-                    "projectId" to SdkClient.omitIfNull(projectId)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "name" to name,
+                        "region" to SdkClient.omitIfNull(region),
+                        "access" to SdkClient.omitIfNull(access),
+                        "projectId" to SdkClient.omitIfNull(projectId),
+                    ),
                 operationId = "createStorageStoresBlob",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Deletes a Blob store by its identifier. Use the returned identifier to confirm which store was deleted. The store
-     * must be accessible to the authenticated user.
+     * Deletes a Blob store by its identifier. Use the returned identifier to confirm which store
+     * was deleted. The store must be accessible to the authenticated user.
      */
     suspend fun deleteStorageStoresBlobById(
         clientConfig: ClientConfig,
         id: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): DeleteStorageStoresBlobByIdResponse {
         return deleteStorageStoresBlobByIdWithRawResponse(clientConfig, id, options).data
     }
 
     /**
-     * [deleteStorageStoresBlobById], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [deleteStorageStoresBlobById], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun deleteStorageStoresBlobByIdWithRawResponse(
         clientConfig: ClientConfig,
         id: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<DeleteStorageStoresBlobByIdResponse> {
         return SdkClient.request<DeleteStorageStoresBlobByIdResponse>(
             SdkClient.RequestSpec(
@@ -247,9 +272,8 @@ object Storage {
                 "/storage/stores/blob/${SdkClient.encodePathSegment(id, name = "id")}",
                 config = clientConfig,
                 operationId = "deleteStorageStoresBlobById",
-                options = options
+                options = options,
             )
         )
     }
-
 }

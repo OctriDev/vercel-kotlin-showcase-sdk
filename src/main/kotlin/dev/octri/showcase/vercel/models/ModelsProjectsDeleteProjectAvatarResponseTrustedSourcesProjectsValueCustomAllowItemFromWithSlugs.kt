@@ -15,173 +15,252 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import com.fasterxml.jackson.databind.exc.MismatchedInputException
 import dev.octri.showcase.vercel.SdkResource
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class DeleteProjectAvatarResponseTrustedSourcesProjectsValueCustomAllowItemFromWithSlugs(
     /**
-     * System environment slugs (`production`, `preview`) and/or custom environment slugs defined on the referenced
-     * project.
+     * System environment slugs (`production`, `preview`) and/or custom environment slugs defined on
+     * the referenced project.
      */
     val slugs: List<String>,
-    val preset: DeleteProjectAvatarResponseTrustedSourcesProjectsValueCustomAllowItemFromWithSlugsPresetEnum? = null
+    val preset:
+        DeleteProjectAvatarResponseTrustedSourcesProjectsValueCustomAllowItemFromWithSlugsPresetEnum? =
+        null,
 ) : SdkResource(), DeleteProjectAvatarResponseTrustedSourcesProjectsValueCustomAllowItemFrom
 
-class DeleteProjectAvatarResponseTrustedSourcesProjectsValueCustomAllowItemFromWithSlugsPresetEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class DeleteProjectAvatarResponseTrustedSourcesProjectsValueCustomAllowItemFromWithSlugsPresetEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is DeleteProjectAvatarResponseTrustedSourcesProjectsValueCustomAllowItemFromWithSlugsPresetEnum &&
+        other is
+            DeleteProjectAvatarResponseTrustedSourcesProjectsValueCustomAllowItemFromWithSlugsPresetEnum &&
             value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val ALL_CUSTOM = DeleteProjectAvatarResponseTrustedSourcesProjectsValueCustomAllowItemFromWithSlugsPresetEnum("all-custom")
+        val ALL_CUSTOM =
+            DeleteProjectAvatarResponseTrustedSourcesProjectsValueCustomAllowItemFromWithSlugsPresetEnum(
+                "all-custom"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = DeleteProjectAvatarResponseTrustedSourcesProjectsValueCustomAllowItemFromWithSlugsPresetEnum(value)
+        fun fromValue(value: String) =
+            DeleteProjectAvatarResponseTrustedSourcesProjectsValueCustomAllowItemFromWithSlugsPresetEnum(
+                value
+            )
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class DeleteProjectAvatarResponseTrustedSourcesProjectsValueCustomAllowItemFromWithPreset(
-    val preset: DeleteProjectAvatarResponseTrustedSourcesProjectsValueCustomAllowItemFromWithPresetPresetEnum,
+    val preset:
+        DeleteProjectAvatarResponseTrustedSourcesProjectsValueCustomAllowItemFromWithPresetPresetEnum,
     /**
-     * System environment slugs (`production`, `preview`) and/or custom environment slugs defined on the referenced
-     * project.
+     * System environment slugs (`production`, `preview`) and/or custom environment slugs defined on
+     * the referenced project.
      */
-    val slugs: List<String>? = null
+    val slugs: List<String>? = null,
 ) : SdkResource(), DeleteProjectAvatarResponseTrustedSourcesProjectsValueCustomAllowItemFrom
 
-class DeleteProjectAvatarResponseTrustedSourcesProjectsValueCustomAllowItemFromWithPresetPresetEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class DeleteProjectAvatarResponseTrustedSourcesProjectsValueCustomAllowItemFromWithPresetPresetEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is DeleteProjectAvatarResponseTrustedSourcesProjectsValueCustomAllowItemFromWithPresetPresetEnum &&
+        other is
+            DeleteProjectAvatarResponseTrustedSourcesProjectsValueCustomAllowItemFromWithPresetPresetEnum &&
             value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val ALL_CUSTOM = DeleteProjectAvatarResponseTrustedSourcesProjectsValueCustomAllowItemFromWithPresetPresetEnum("all-custom")
+        val ALL_CUSTOM =
+            DeleteProjectAvatarResponseTrustedSourcesProjectsValueCustomAllowItemFromWithPresetPresetEnum(
+                "all-custom"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = DeleteProjectAvatarResponseTrustedSourcesProjectsValueCustomAllowItemFromWithPresetPresetEnum(value)
+        fun fromValue(value: String) =
+            DeleteProjectAvatarResponseTrustedSourcesProjectsValueCustomAllowItemFromWithPresetPresetEnum(
+                value
+            )
     }
 }
 
-@JsonDeserialize(using = DeleteProjectAvatarResponseTrustedSourcesProjectsValueCustomAllowItemFrom.Deserializer::class)
+@JsonDeserialize(
+    using =
+        DeleteProjectAvatarResponseTrustedSourcesProjectsValueCustomAllowItemFrom
+            .Deserializer::class
+)
 sealed interface DeleteProjectAvatarResponseTrustedSourcesProjectsValueCustomAllowItemFrom {
     /** Chooses the branch this payload is shaped like. */
-    class Deserializer : JsonDeserializer<DeleteProjectAvatarResponseTrustedSourcesProjectsValueCustomAllowItemFrom>() {
+    class Deserializer :
+        JsonDeserializer<
+            DeleteProjectAvatarResponseTrustedSourcesProjectsValueCustomAllowItemFrom
+        >() {
         override fun deserialize(
             parser: JsonParser,
             context: DeserializationContext,
         ): DeleteProjectAvatarResponseTrustedSourcesProjectsValueCustomAllowItemFrom {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val objectTypes: List<Class<out DeleteProjectAvatarResponseTrustedSourcesProjectsValueCustomAllowItemFrom>> =
+            val objectTypes:
+                List<
+                    Class<
+                        out DeleteProjectAvatarResponseTrustedSourcesProjectsValueCustomAllowItemFrom
+                    >
+                > =
                 listOf(
-                DeleteProjectAvatarResponseTrustedSourcesProjectsValueCustomAllowItemFromWithSlugs::class.java,
-                DeleteProjectAvatarResponseTrustedSourcesProjectsValueCustomAllowItemFromWithPreset::class.java
-            )
-            dev.octri.showcase.vercel.sdkObjectBranch(mapper, node, objectTypes)?.let { return it }
+                    DeleteProjectAvatarResponseTrustedSourcesProjectsValueCustomAllowItemFromWithSlugs::class
+                        .java,
+                    DeleteProjectAvatarResponseTrustedSourcesProjectsValueCustomAllowItemFromWithPreset::class
+                        .java,
+                )
+            dev.octri.showcase.vercel.sdkObjectBranch(mapper, node, objectTypes)?.let {
+                return it
+            }
             return when {
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    DeleteProjectAvatarResponseTrustedSourcesProjectsValueCustomAllowItemFrom::class.java,
-                    "no DeleteProjectAvatarResponseTrustedSourcesProjectsValueCustomAllowItemFrom branch accepts this payload")
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        DeleteProjectAvatarResponseTrustedSourcesProjectsValueCustomAllowItemFrom::class
+                            .java,
+                        "no DeleteProjectAvatarResponseTrustedSourcesProjectsValueCustomAllowItemFrom branch accepts this payload",
+                    )
             }
         }
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class DeleteProjectAvatarResponseTrustedSourcesProjectsValueCustomAllowItemToWithSlugs(
     /**
-     * System environment slugs (`production`, `preview`) and/or custom environment slugs defined on the referenced
-     * project.
+     * System environment slugs (`production`, `preview`) and/or custom environment slugs defined on
+     * the referenced project.
      */
     val slugs: List<String>,
-    val preset: DeleteProjectAvatarResponseTrustedSourcesProjectsValueCustomAllowItemToWithSlugsPresetEnum? = null
+    val preset:
+        DeleteProjectAvatarResponseTrustedSourcesProjectsValueCustomAllowItemToWithSlugsPresetEnum? =
+        null,
 ) : SdkResource(), DeleteProjectAvatarResponseTrustedSourcesProjectsValueCustomAllowItemTo
 
-class DeleteProjectAvatarResponseTrustedSourcesProjectsValueCustomAllowItemToWithSlugsPresetEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class DeleteProjectAvatarResponseTrustedSourcesProjectsValueCustomAllowItemToWithSlugsPresetEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is DeleteProjectAvatarResponseTrustedSourcesProjectsValueCustomAllowItemToWithSlugsPresetEnum &&
+        other is
+            DeleteProjectAvatarResponseTrustedSourcesProjectsValueCustomAllowItemToWithSlugsPresetEnum &&
             value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val ALL_CUSTOM = DeleteProjectAvatarResponseTrustedSourcesProjectsValueCustomAllowItemToWithSlugsPresetEnum("all-custom")
+        val ALL_CUSTOM =
+            DeleteProjectAvatarResponseTrustedSourcesProjectsValueCustomAllowItemToWithSlugsPresetEnum(
+                "all-custom"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = DeleteProjectAvatarResponseTrustedSourcesProjectsValueCustomAllowItemToWithSlugsPresetEnum(value)
+        fun fromValue(value: String) =
+            DeleteProjectAvatarResponseTrustedSourcesProjectsValueCustomAllowItemToWithSlugsPresetEnum(
+                value
+            )
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class DeleteProjectAvatarResponseTrustedSourcesProjectsValueCustomAllowItemToWithPreset(
-    val preset: DeleteProjectAvatarResponseTrustedSourcesProjectsValueCustomAllowItemToWithPresetPresetEnum,
+    val preset:
+        DeleteProjectAvatarResponseTrustedSourcesProjectsValueCustomAllowItemToWithPresetPresetEnum,
     /**
-     * System environment slugs (`production`, `preview`) and/or custom environment slugs defined on the referenced
-     * project.
+     * System environment slugs (`production`, `preview`) and/or custom environment slugs defined on
+     * the referenced project.
      */
-    val slugs: List<String>? = null
+    val slugs: List<String>? = null,
 ) : SdkResource(), DeleteProjectAvatarResponseTrustedSourcesProjectsValueCustomAllowItemTo
 
-class DeleteProjectAvatarResponseTrustedSourcesProjectsValueCustomAllowItemToWithPresetPresetEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class DeleteProjectAvatarResponseTrustedSourcesProjectsValueCustomAllowItemToWithPresetPresetEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is DeleteProjectAvatarResponseTrustedSourcesProjectsValueCustomAllowItemToWithPresetPresetEnum &&
+        other is
+            DeleteProjectAvatarResponseTrustedSourcesProjectsValueCustomAllowItemToWithPresetPresetEnum &&
             value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val ALL_CUSTOM = DeleteProjectAvatarResponseTrustedSourcesProjectsValueCustomAllowItemToWithPresetPresetEnum("all-custom")
+        val ALL_CUSTOM =
+            DeleteProjectAvatarResponseTrustedSourcesProjectsValueCustomAllowItemToWithPresetPresetEnum(
+                "all-custom"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = DeleteProjectAvatarResponseTrustedSourcesProjectsValueCustomAllowItemToWithPresetPresetEnum(value)
+        fun fromValue(value: String) =
+            DeleteProjectAvatarResponseTrustedSourcesProjectsValueCustomAllowItemToWithPresetPresetEnum(
+                value
+            )
     }
 }
 
-@JsonDeserialize(using = DeleteProjectAvatarResponseTrustedSourcesProjectsValueCustomAllowItemTo.Deserializer::class)
+@JsonDeserialize(
+    using =
+        DeleteProjectAvatarResponseTrustedSourcesProjectsValueCustomAllowItemTo.Deserializer::class
+)
 sealed interface DeleteProjectAvatarResponseTrustedSourcesProjectsValueCustomAllowItemTo {
     /** Chooses the branch this payload is shaped like. */
-    class Deserializer : JsonDeserializer<DeleteProjectAvatarResponseTrustedSourcesProjectsValueCustomAllowItemTo>() {
+    class Deserializer :
+        JsonDeserializer<
+            DeleteProjectAvatarResponseTrustedSourcesProjectsValueCustomAllowItemTo
+        >() {
         override fun deserialize(
             parser: JsonParser,
             context: DeserializationContext,
         ): DeleteProjectAvatarResponseTrustedSourcesProjectsValueCustomAllowItemTo {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val objectTypes: List<Class<out DeleteProjectAvatarResponseTrustedSourcesProjectsValueCustomAllowItemTo>> =
+            val objectTypes:
+                List<
+                    Class<
+                        out DeleteProjectAvatarResponseTrustedSourcesProjectsValueCustomAllowItemTo
+                    >
+                > =
                 listOf(
-                DeleteProjectAvatarResponseTrustedSourcesProjectsValueCustomAllowItemToWithSlugs::class.java,
-                DeleteProjectAvatarResponseTrustedSourcesProjectsValueCustomAllowItemToWithPreset::class.java
-            )
-            dev.octri.showcase.vercel.sdkObjectBranch(mapper, node, objectTypes)?.let { return it }
+                    DeleteProjectAvatarResponseTrustedSourcesProjectsValueCustomAllowItemToWithSlugs::class
+                        .java,
+                    DeleteProjectAvatarResponseTrustedSourcesProjectsValueCustomAllowItemToWithPreset::class
+                        .java,
+                )
+            dev.octri.showcase.vercel.sdkObjectBranch(mapper, node, objectTypes)?.let {
+                return it
+            }
             return when {
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    DeleteProjectAvatarResponseTrustedSourcesProjectsValueCustomAllowItemTo::class.java,
-                    "no DeleteProjectAvatarResponseTrustedSourcesProjectsValueCustomAllowItemTo branch accepts this payload")
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        DeleteProjectAvatarResponseTrustedSourcesProjectsValueCustomAllowItemTo::class
+                            .java,
+                        "no DeleteProjectAvatarResponseTrustedSourcesProjectsValueCustomAllowItemTo branch accepts this payload",
+                    )
             }
         }
     }

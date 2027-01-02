@@ -27,51 +27,40 @@ object BulkRedirects {
         val permanent: Boolean? = null,
         val caseSensitive: Boolean? = null,
         val query: Boolean? = null,
-        val preserveQueryParams: Boolean? = null
+        val preserveQueryParams: Boolean? = null,
     ) : SdkResource()
 
     data class StageRedirectsResponseVersion(
         val createdBy: String,
-        /**
-         * The unique identifier for the version.
-         */
+        /** The unique identifier for the version. */
         val id: String,
         /**
-         * The key of the version. The key may be duplicated across versions if the contents are the same as a different
-         * version.
+         * The key of the version. The key may be duplicated across versions if the contents are the
+         * same as a different version.
          */
         val key: String,
         val lastModified: Double,
-        /**
-         * The staging link for previewing redirects in this version.
-         */
+        /** The staging link for previewing redirects in this version. */
         val alias: String? = null,
-        /**
-         * Whether this version is currently live in production.
-         */
+        /** Whether this version is currently live in production. */
         val isLive: Boolean? = null,
         /**
-         * Whether this version has not been promoted to production yet and is not serving end users.
+         * Whether this version has not been promoted to production yet and is not serving end
+         * users.
          */
         val isStaging: Boolean? = null,
-        /**
-         * Optional name for the version. If not provided, defaults to an ISO timestamp string.
-         */
+        /** Optional name for the version. If not provided, defaults to an ISO timestamp string. */
         val name: String? = null,
-        /**
-         * The number of redirects in this version.
-         */
-        val redirectCount: Double? = null
+        /** The number of redirects in this version. */
+        val redirectCount: Double? = null,
     ) : SdkResource()
 
     data class StageRedirectsResponse(
         @get:JsonInclude val alias: String?,
-        val version: StageRedirectsResponseVersion
+        val version: StageRedirectsResponseVersion,
     ) : SdkResource()
 
-    /**
-     * The redirect object to edit. The source field is used to match the redirect to modify.
-     */
+    /** The redirect object to edit. The source field is used to match the redirect to modify. */
     data class EditRedirectRedirect(
         val source: String,
         val destination: String? = null,
@@ -79,168 +68,129 @@ object BulkRedirects {
         val permanent: Boolean? = null,
         val caseSensitive: Boolean? = null,
         val query: Boolean? = null,
-        val preserveQueryParams: Boolean? = null
+        val preserveQueryParams: Boolean? = null,
     ) : SdkResource()
 
     data class EditRedirectResponseVersion(
         val createdBy: String,
-        /**
-         * The unique identifier for the version.
-         */
+        /** The unique identifier for the version. */
         val id: String,
         /**
-         * The key of the version. The key may be duplicated across versions if the contents are the same as a different
-         * version.
+         * The key of the version. The key may be duplicated across versions if the contents are the
+         * same as a different version.
          */
         val key: String,
         val lastModified: Double,
-        /**
-         * The staging link for previewing redirects in this version.
-         */
+        /** The staging link for previewing redirects in this version. */
         val alias: String? = null,
-        /**
-         * Whether this version is currently live in production.
-         */
+        /** Whether this version is currently live in production. */
         val isLive: Boolean? = null,
         /**
-         * Whether this version has not been promoted to production yet and is not serving end users.
+         * Whether this version has not been promoted to production yet and is not serving end
+         * users.
          */
         val isStaging: Boolean? = null,
-        /**
-         * Optional name for the version. If not provided, defaults to an ISO timestamp string.
-         */
+        /** Optional name for the version. If not provided, defaults to an ISO timestamp string. */
         val name: String? = null,
-        /**
-         * The number of redirects in this version.
-         */
-        val redirectCount: Double? = null
+        /** The number of redirects in this version. */
+        val redirectCount: Double? = null,
     ) : SdkResource()
 
     data class EditRedirectResponse(
         @get:JsonInclude val alias: String?,
-        val version: EditRedirectResponseVersion
+        val version: EditRedirectResponseVersion,
     ) : SdkResource()
 
     data class RestoreRedirectsResponseVersion(
         val createdBy: String,
-        /**
-         * The unique identifier for the version.
-         */
+        /** The unique identifier for the version. */
         val id: String,
         /**
-         * The key of the version. The key may be duplicated across versions if the contents are the same as a different
-         * version.
+         * The key of the version. The key may be duplicated across versions if the contents are the
+         * same as a different version.
          */
         val key: String,
         val lastModified: Double,
-        /**
-         * The staging link for previewing redirects in this version.
-         */
+        /** The staging link for previewing redirects in this version. */
         val alias: String? = null,
-        /**
-         * Whether this version is currently live in production.
-         */
+        /** Whether this version is currently live in production. */
         val isLive: Boolean? = null,
         /**
-         * Whether this version has not been promoted to production yet and is not serving end users.
+         * Whether this version has not been promoted to production yet and is not serving end
+         * users.
          */
         val isStaging: Boolean? = null,
-        /**
-         * Optional name for the version. If not provided, defaults to an ISO timestamp string.
-         */
+        /** Optional name for the version. If not provided, defaults to an ISO timestamp string. */
         val name: String? = null,
-        /**
-         * The number of redirects in this version.
-         */
-        val redirectCount: Double? = null
+        /** The number of redirects in this version. */
+        val redirectCount: Double? = null,
     ) : SdkResource()
 
     data class RestoreRedirectsResponse(
         val failedToRestore: List<String>,
         val restored: List<String>,
-        val version: RestoreRedirectsResponseVersion
+        val version: RestoreRedirectsResponseVersion,
     ) : SdkResource()
 
     data class GetVersionsResponseVersionsItem(
         val createdBy: String,
-        /**
-         * The unique identifier for the version.
-         */
+        /** The unique identifier for the version. */
         val id: String,
         /**
-         * The key of the version. The key may be duplicated across versions if the contents are the same as a different
-         * version.
+         * The key of the version. The key may be duplicated across versions if the contents are the
+         * same as a different version.
          */
         val key: String,
         val lastModified: Double,
-        /**
-         * The staging link for previewing redirects in this version.
-         */
+        /** The staging link for previewing redirects in this version. */
         val alias: String? = null,
-        /**
-         * Whether this version is currently live in production.
-         */
+        /** Whether this version is currently live in production. */
         val isLive: Boolean? = null,
         /**
-         * Whether this version has not been promoted to production yet and is not serving end users.
+         * Whether this version has not been promoted to production yet and is not serving end
+         * users.
          */
         val isStaging: Boolean? = null,
-        /**
-         * Optional name for the version. If not provided, defaults to an ISO timestamp string.
-         */
+        /** Optional name for the version. If not provided, defaults to an ISO timestamp string. */
         val name: String? = null,
-        /**
-         * The number of redirects in this version.
-         */
-        val redirectCount: Double? = null
+        /** The number of redirects in this version. */
+        val redirectCount: Double? = null,
     ) : SdkResource()
 
-    data class GetVersionsResponse(
-        val versions: List<GetVersionsResponseVersionsItem>
-    ) : SdkResource()
+    data class GetVersionsResponse(val versions: List<GetVersionsResponseVersionsItem>) :
+        SdkResource()
 
     data class UpdateVersionResponseVersion(
         val createdBy: String,
-        /**
-         * The unique identifier for the version.
-         */
+        /** The unique identifier for the version. */
         val id: String,
         /**
-         * The key of the version. The key may be duplicated across versions if the contents are the same as a different
-         * version.
+         * The key of the version. The key may be duplicated across versions if the contents are the
+         * same as a different version.
          */
         val key: String,
         val lastModified: Double,
-        /**
-         * The staging link for previewing redirects in this version.
-         */
+        /** The staging link for previewing redirects in this version. */
         val alias: String? = null,
-        /**
-         * Whether this version is currently live in production.
-         */
+        /** Whether this version is currently live in production. */
         val isLive: Boolean? = null,
         /**
-         * Whether this version has not been promoted to production yet and is not serving end users.
+         * Whether this version has not been promoted to production yet and is not serving end
+         * users.
          */
         val isStaging: Boolean? = null,
-        /**
-         * Optional name for the version. If not provided, defaults to an ISO timestamp string.
-         */
+        /** Optional name for the version. If not provided, defaults to an ISO timestamp string. */
         val name: String? = null,
-        /**
-         * The number of redirects in this version.
-         */
-        val redirectCount: Double? = null
+        /** The number of redirects in this version. */
+        val redirectCount: Double? = null,
     ) : SdkResource()
 
-    data class UpdateVersionResponse(
-        val version: UpdateVersionResponseVersion
-    ) : SdkResource()
+    data class UpdateVersionResponse(val version: UpdateVersionResponseVersion) : SdkResource()
 
     /**
-     * Stages a new version of bulk redirects for a project. Supply `projectId` and `teamId` in the request body;
-     * `redirects` defaults to an empty array when omitted. A successful response includes the staged version and its
-     * alias.
+     * Stages a new version of bulk redirects for a project. Supply `projectId` and `teamId` in the
+     * request body; `redirects` defaults to an empty array when omitted. A successful response
+     * includes the staged version and its alias.
      *
      * Stages new redirects for a project and returns the new version.
      *
@@ -256,22 +206,26 @@ object BulkRedirects {
         overwrite: Boolean? = null,
         name: String? = null,
         redirects: List<StageRedirectsRedirectsItem>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): StageRedirectsResponse {
         return stageRedirectsWithRawResponse(
-            clientConfig,
-            projectId,
-            teamId,
-            teamId2,
-            slug,
-            overwrite,
-            name,
-            redirects,
-            options
-        ).data
+                clientConfig,
+                projectId,
+                teamId,
+                teamId2,
+                slug,
+                overwrite,
+                name,
+                redirects,
+                options,
+            )
+            .data
     }
 
-    /** [stageRedirects], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [stageRedirects], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun stageRedirectsWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String,
@@ -281,7 +235,7 @@ object BulkRedirects {
         overwrite: Boolean? = null,
         name: String? = null,
         redirects: List<StageRedirectsRedirectsItem>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<StageRedirectsResponse> {
         if (name != null) {
             Validation.validateLength("name", name, Validation.LengthOpts(max = 256))
@@ -292,23 +246,28 @@ object BulkRedirects {
                 "PUT",
                 "/v1/bulk-redirects",
                 config = clientConfig,
-                query = mapOf("teamId" to SdkClient.queryValue(teamId2), "slug" to SdkClient.queryValue(slug)),
-                body = SdkClient.bodyMap(
-                    "projectId" to projectId,
-                    "teamId" to teamId,
-                    "overwrite" to SdkClient.omitIfNull(overwrite),
-                    "name" to SdkClient.omitIfNull(name),
-                    "redirects" to SdkClient.omitIfNull(redirects)
-                ),
+                query =
+                    mapOf(
+                        "teamId" to SdkClient.queryValue(teamId2),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
+                body =
+                    SdkClient.bodyMap(
+                        "projectId" to projectId,
+                        "teamId" to teamId,
+                        "overwrite" to SdkClient.omitIfNull(overwrite),
+                        "name" to SdkClient.omitIfNull(name),
+                        "redirects" to SdkClient.omitIfNull(redirects),
+                    ),
                 operationId = "stageRedirects",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Lists project-level bulk redirects, with optional filtering and sorting. Use `projectId` to identify the project,
-     * and `page` and `per_page` to paginate the results.
+     * Lists project-level bulk redirects, with optional filtering and sorting. Use `projectId` to
+     * identify the project, and `page` and `per_page` to paginate the results.
      *
      * Get the version history for a project's bulk redirects
      *
@@ -327,25 +286,29 @@ object BulkRedirects {
         sortOrder: GetRedirectsSortOrder? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): GetRedirectsResponse {
         return getRedirectsWithRawResponse(
-            clientConfig,
-            projectId,
-            versionId,
-            q,
-            diff,
-            page,
-            perPage,
-            sortBy,
-            sortOrder,
-            teamId,
-            slug,
-            options
-        ).data
+                clientConfig,
+                projectId,
+                versionId,
+                q,
+                diff,
+                page,
+                perPage,
+                sortBy,
+                sortOrder,
+                teamId,
+                slug,
+                options,
+            )
+            .data
     }
 
-    /** [getRedirects], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [getRedirects], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun getRedirectsWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String,
@@ -358,14 +321,18 @@ object BulkRedirects {
         sortOrder: GetRedirectsSortOrder? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<GetRedirectsResponse> {
         if (page != null) {
             Validation.validateRange("page", page, Validation.RangeOpts(min = 1.0))
         }
 
         if (perPage != null) {
-            Validation.validateRange("per_page", perPage, Validation.RangeOpts(min = 10.0, max = 250.0))
+            Validation.validateRange(
+                "per_page",
+                perPage,
+                Validation.RangeOpts(min = 10.0, max = 250.0),
+            )
         }
 
         return SdkClient.request<GetRedirectsResponse>(
@@ -373,33 +340,36 @@ object BulkRedirects {
                 "GET",
                 "/v1/bulk-redirects",
                 config = clientConfig,
-                query = mapOf(
-                    "projectId" to SdkClient.queryValue(projectId),
-                    "versionId" to SdkClient.queryValue(versionId),
-                    "q" to SdkClient.queryValue(q),
-                    "diff" to SdkClient.queryValue(diff),
-                    "page" to SdkClient.queryValue(page),
-                    "per_page" to SdkClient.queryValue(perPage),
-                    "sort_by" to SdkClient.queryValue(sortBy),
-                    "sort_order" to SdkClient.queryValue(sortOrder),
-                    "teamId" to SdkClient.queryValue(teamId),
-                    "slug" to SdkClient.queryValue(slug)
-                ),
+                query =
+                    mapOf(
+                        "projectId" to SdkClient.queryValue(projectId),
+                        "versionId" to SdkClient.queryValue(versionId),
+                        "q" to SdkClient.queryValue(q),
+                        "diff" to SdkClient.queryValue(diff),
+                        "page" to SdkClient.queryValue(page),
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "sort_by" to SdkClient.queryValue(sortBy),
+                        "sort_order" to SdkClient.queryValue(sortOrder),
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
                 operationId = "getRedirects",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Deletes specified redirects from the latest staged version for a project and stages the resulting changes.
-     * Provide the redirect source paths in `redirects`; the response includes the alias for the new version.
+     * Deletes specified redirects from the latest staged version for a project and stages the
+     * resulting changes. Provide the redirect source paths in `redirects`; the response includes
+     * the alias for the new version.
      *
-     * Deletes the provided redirects from the latest version of the projects' bulk redirects. Stages a new change with
-     * the new redirects and returns the alias for the new version in the response.
+     * Deletes the provided redirects from the latest version of the projects' bulk redirects.
+     * Stages a new change with the new redirects and returns the alias for the new version in the
+     * response.
      *
-     * @param redirects The redirects to delete. The source of the redirect is used
-     *   to match the redirect to delete.
+     * @param redirects The redirects to delete. The source of the redirect is used to match the
+     *   redirect to delete.
      * @param teamId The Team identifier to perform the request on behalf of.
      * @param slug The Team slug to perform the request on behalf of.
      */
@@ -410,12 +380,24 @@ object BulkRedirects {
         teamId: String? = null,
         slug: String? = null,
         name: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): DeleteRedirectsResponse {
-        return deleteRedirectsWithRawResponse(clientConfig, projectId, redirects, teamId, slug, name, options).data
+        return deleteRedirectsWithRawResponse(
+                clientConfig,
+                projectId,
+                redirects,
+                teamId,
+                slug,
+                name,
+                options,
+            )
+            .data
     }
 
-    /** [deleteRedirects], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [deleteRedirects], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun deleteRedirectsWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String,
@@ -423,7 +405,7 @@ object BulkRedirects {
         teamId: String? = null,
         slug: String? = null,
         name: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<DeleteRedirectsResponse> {
         Validation.validateItems("redirects", redirects, Validation.LengthOpts(min = 1))
 
@@ -436,32 +418,36 @@ object BulkRedirects {
                 "DELETE",
                 "/v1/bulk-redirects",
                 config = clientConfig,
-                query = mapOf(
-                    "projectId" to SdkClient.queryValue(projectId),
-                    "teamId" to SdkClient.queryValue(teamId),
-                    "slug" to SdkClient.queryValue(slug)
-                ),
-                body = SdkClient.bodyMap("redirects" to redirects, "name" to SdkClient.omitIfNull(name)),
+                query =
+                    mapOf(
+                        "projectId" to SdkClient.queryValue(projectId),
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
+                body =
+                    SdkClient.bodyMap(
+                        "redirects" to redirects,
+                        "name" to SdkClient.omitIfNull(name),
+                    ),
                 operationId = "deleteRedirects",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Updates a single staged project redirect by matching its source path, then stages a new version. Supply the
-     * redirect's `source` in the body; use `restore` to restore that redirect from the latest production version to
-     * staging.
+     * Updates a single staged project redirect by matching its source path, then stages a new
+     * version. Supply the redirect's `source` in the body; use `restore` to restore that redirect
+     * from the latest production version to staging.
      *
-     * Edits a single redirect identified by its source path. Stages a new change with the modified redirect and returns
-     * the alias for the new version in the response.
+     * Edits a single redirect identified by its source path. Stages a new change with the modified
+     * redirect and returns the alias for the new version in the response.
      *
-     * @param redirect The redirect object to edit. The source field is used to match
-     *   the redirect to modify.
+     * @param redirect The redirect object to edit. The source field is used to match the redirect
+     *   to modify.
      * @param teamId The Team identifier to perform the request on behalf of.
      * @param slug The Team slug to perform the request on behalf of.
-     * @param restore If true, restores the redirect from the latest production
-     *   version to staging.
+     * @param restore If true, restores the redirect from the latest production version to staging.
      */
     suspend fun editRedirect(
         clientConfig: ClientConfig,
@@ -471,12 +457,25 @@ object BulkRedirects {
         slug: String? = null,
         name: String? = null,
         restore: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): EditRedirectResponse {
-        return editRedirectWithRawResponse(clientConfig, projectId, redirect, teamId, slug, name, restore, options).data
+        return editRedirectWithRawResponse(
+                clientConfig,
+                projectId,
+                redirect,
+                teamId,
+                slug,
+                name,
+                restore,
+                options,
+            )
+            .data
     }
 
-    /** [editRedirect], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [editRedirect], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun editRedirectWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String,
@@ -485,7 +484,7 @@ object BulkRedirects {
         slug: String? = null,
         name: String? = null,
         restore: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<EditRedirectResponse> {
         if (name != null) {
             Validation.validateLength("name", name, Validation.LengthOpts(max = 256))
@@ -496,32 +495,34 @@ object BulkRedirects {
                 "PATCH",
                 "/v1/bulk-redirects",
                 config = clientConfig,
-                query = mapOf(
-                    "projectId" to SdkClient.queryValue(projectId),
-                    "teamId" to SdkClient.queryValue(teamId),
-                    "slug" to SdkClient.queryValue(slug)
-                ),
-                body = SdkClient.bodyMap(
-                    "redirect" to redirect,
-                    "name" to SdkClient.omitIfNull(name),
-                    "restore" to SdkClient.omitIfNull(restore)
-                ),
+                query =
+                    mapOf(
+                        "projectId" to SdkClient.queryValue(projectId),
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
+                body =
+                    SdkClient.bodyMap(
+                        "redirect" to redirect,
+                        "name" to SdkClient.omitIfNull(name),
+                        "restore" to SdkClient.omitIfNull(restore),
+                    ),
                 operationId = "editRedirect",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Restores specified staged redirects to their values in the production version, or removes them from staging if no
-     * production version exists. Provide the redirect source paths in `redirects`; the response reports which paths
-     * were restored and which could not be restored.
+     * Restores specified staged redirects to their values in the production version, or removes
+     * them from staging if no production version exists. Provide the redirect source paths in
+     * `redirects`; the response reports which paths were restored and which could not be restored.
      *
-     * Restores the provided redirects in the staging version to the value in the production version. If no production
-     * version exists, removes the redirects from staging.
+     * Restores the provided redirects in the staging version to the value in the production
+     * version. If no production version exists, removes the redirects from staging.
      *
-     * @param redirects The redirects to restore. The source of the redirect is used
-     *   to match the redirect to restore.
+     * @param redirects The redirects to restore. The source of the redirect is used to match the
+     *   redirect to restore.
      * @param teamId The Team identifier to perform the request on behalf of.
      * @param slug The Team slug to perform the request on behalf of.
      */
@@ -532,12 +533,24 @@ object BulkRedirects {
         teamId: String? = null,
         slug: String? = null,
         name: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): RestoreRedirectsResponse {
-        return restoreRedirectsWithRawResponse(clientConfig, projectId, redirects, teamId, slug, name, options).data
+        return restoreRedirectsWithRawResponse(
+                clientConfig,
+                projectId,
+                redirects,
+                teamId,
+                slug,
+                name,
+                options,
+            )
+            .data
     }
 
-    /** [restoreRedirects], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [restoreRedirects], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun restoreRedirectsWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String,
@@ -545,7 +558,7 @@ object BulkRedirects {
         teamId: String? = null,
         slug: String? = null,
         name: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<RestoreRedirectsResponse> {
         Validation.validateItems("redirects", redirects, Validation.LengthOpts(min = 1, max = 100))
 
@@ -558,21 +571,26 @@ object BulkRedirects {
                 "POST",
                 "/v1/bulk-redirects/restore",
                 config = clientConfig,
-                query = mapOf(
-                    "projectId" to SdkClient.queryValue(projectId),
-                    "teamId" to SdkClient.queryValue(teamId),
-                    "slug" to SdkClient.queryValue(slug)
-                ),
-                body = SdkClient.bodyMap("redirects" to redirects, "name" to SdkClient.omitIfNull(name)),
+                query =
+                    mapOf(
+                        "projectId" to SdkClient.queryValue(projectId),
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
+                body =
+                    SdkClient.bodyMap(
+                        "redirects" to redirects,
+                        "name" to SdkClient.omitIfNull(name),
+                    ),
                 operationId = "restoreRedirects",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Lists the version history for a project's bulk redirects. Supply `projectId` to identify the project and use the
-     * Team parameters to perform the request on behalf of a Team.
+     * Lists the version history for a project's bulk redirects. Supply `projectId` to identify the
+     * project and use the Team parameters to perform the request on behalf of a Team.
      *
      * Get the version history for a project's bulk redirects
      *
@@ -584,40 +602,46 @@ object BulkRedirects {
         projectId: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): GetVersionsResponse {
         return getVersionsWithRawResponse(clientConfig, projectId, teamId, slug, options).data
     }
 
-    /** [getVersions], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [getVersions], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun getVersionsWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<GetVersionsResponse> {
         return SdkClient.request<GetVersionsResponse>(
             SdkClient.RequestSpec(
                 "GET",
                 "/v1/bulk-redirects/versions",
                 config = clientConfig,
-                query = mapOf(
-                    "projectId" to SdkClient.queryValue(projectId),
-                    "teamId" to SdkClient.queryValue(teamId),
-                    "slug" to SdkClient.queryValue(slug)
-                ),
+                query =
+                    mapOf(
+                        "projectId" to SdkClient.queryValue(projectId),
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
                 operationId = "getVersions",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Changes a bulk redirect version by promoting staging, restoring a previous production version, or discarding a
-     * version. Supply the version `id` and an `action`; the response contains the updated version details.
+     * Changes a bulk redirect version by promoting staging, restoring a previous production
+     * version, or discarding a version. Supply the version `id` and an `action`; the response
+     * contains the updated version details.
      *
-     * Update a version by promoting staging to production or restoring a previous production version
+     * Update a version by promoting staging to production or restoring a previous production
+     * version
      *
      * @param teamId The Team identifier to perform the request on behalf of.
      * @param slug The Team slug to perform the request on behalf of.
@@ -630,12 +654,25 @@ object BulkRedirects {
         teamId: String? = null,
         slug: String? = null,
         name: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): UpdateVersionResponse {
-        return updateVersionWithRawResponse(clientConfig, projectId, id, action, teamId, slug, name, options).data
+        return updateVersionWithRawResponse(
+                clientConfig,
+                projectId,
+                id,
+                action,
+                teamId,
+                slug,
+                name,
+                options,
+            )
+            .data
     }
 
-    /** [updateVersion], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [updateVersion], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun updateVersionWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String,
@@ -644,7 +681,7 @@ object BulkRedirects {
         teamId: String? = null,
         slug: String? = null,
         name: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<UpdateVersionResponse> {
         if (name != null) {
             Validation.validateLength("name", name, Validation.LengthOpts(max = 256))
@@ -655,16 +692,21 @@ object BulkRedirects {
                 "POST",
                 "/v1/bulk-redirects/versions",
                 config = clientConfig,
-                query = mapOf(
-                    "projectId" to SdkClient.queryValue(projectId),
-                    "teamId" to SdkClient.queryValue(teamId),
-                    "slug" to SdkClient.queryValue(slug)
-                ),
-                body = SdkClient.bodyMap("id" to id, "action" to action, "name" to SdkClient.omitIfNull(name)),
+                query =
+                    mapOf(
+                        "projectId" to SdkClient.queryValue(projectId),
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
+                body =
+                    SdkClient.bodyMap(
+                        "id" to id,
+                        "action" to action,
+                        "name" to SdkClient.omitIfNull(name),
+                    ),
                 operationId = "updateVersion",
-                options = options
+                options = options,
             )
         )
     }
-
 }

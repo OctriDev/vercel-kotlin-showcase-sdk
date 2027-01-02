@@ -30,9 +30,9 @@ import kotlinx.coroutines.flow.Flow
 
 internal object ConnectListConnectorsOperation {
     /**
-     * Lists connectors that belong to a team and returns them in cursor-paginated pages. Use filters such as
-     * `projectId`, `type`, and `service` to narrow the results, and pass the returned `pagination.next` cursor to
-     * retrieve another page.
+     * Lists connectors that belong to a team and returns them in cursor-paginated pages. Use
+     * filters such as `projectId`, `type`, and `service` to narrow the results, and pass the
+     * returned `pagination.next` cursor to retrieve another page.
      *
      * List connectors that belong to a team.
      *
@@ -40,20 +40,18 @@ internal object ConnectListConnectorsOperation {
      * @param cursor Cursor from `pagination.next` on the previous response.
      * @param projectId Return only connectors connected to this project.
      * @param search Search connector names, UIDs, and services.
-     * @param type Comma-separated connector types: `slack`, `discord`, `github`,
-     *   `linear`, `linq`, `salesforce`, `sendblue`, `snowflake`, `snowflake-wif`,
-     *   `microsoft-entra`, `api-key`, `photon`, `oauth`, or `custom`.
+     * @param type Comma-separated connector types: `slack`, `discord`, `github`, `linear`, `linq`,
+     *   `salesforce`, `sendblue`, `snowflake`, `snowflake-wif`, `microsoft-entra`, `api-key`,
+     *   `photon`, `oauth`, or `custom`.
      * @param service Comma-separated provider or service identifiers.
-     * @param sort Sort by name in ascending order, or by creation or update time in
-     *   descending order.
-     * @param teamId The team ID that scopes the request. Do not send it with slug.
-     *   If both are omitted, Vercel uses the team associated with the token or the
-     *   authenticated user's default team. The request returns 401 if no team can be
-     *   selected.
-     * @param slug The team slug that scopes the request. Do not send it with teamId.
-     *   If both are omitted, Vercel uses the team associated with the token or the
-     *   authenticated user's default team. The request returns 401 if no team can be
-     *   selected.
+     * @param sort Sort by name in ascending order, or by creation or update time in descending
+     *   order.
+     * @param teamId The team ID that scopes the request. Do not send it with slug. If both are
+     *   omitted, Vercel uses the team associated with the token or the authenticated user's default
+     *   team. The request returns 401 if no team can be selected.
+     * @param slug The team slug that scopes the request. Do not send it with teamId. If both are
+     *   omitted, Vercel uses the team associated with the token or the authenticated user's default
+     *   team. The request returns 401 if no team can be selected.
      */
     suspend fun listConnectors(
         clientConfig: ClientConfig,
@@ -66,24 +64,28 @@ internal object ConnectListConnectorsOperation {
         sort: ListConnectorsSort? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ConnectConnectorList {
         return listConnectorsWithRawResponse(
-            clientConfig,
-            limit,
-            cursor,
-            projectId,
-            search,
-            type,
-            service,
-            sort,
-            teamId,
-            slug,
-            options
-        ).data
+                clientConfig,
+                limit,
+                cursor,
+                projectId,
+                search,
+                type,
+                service,
+                sort,
+                teamId,
+                slug,
+                options,
+            )
+            .data
     }
 
-    /** [listConnectors], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [listConnectors], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun listConnectorsWithRawResponse(
         clientConfig: ClientConfig,
         limit: Long? = null,
@@ -95,7 +97,7 @@ internal object ConnectListConnectorsOperation {
         sort: ListConnectorsSort? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ConnectConnectorList> {
         if (limit != null) {
             Validation.validateRange("limit", limit, Validation.RangeOpts(min = 1.0, max = 100.0))
@@ -110,36 +112,38 @@ internal object ConnectListConnectorsOperation {
                 "GET",
                 "/v2/connect/connectors",
                 config = clientConfig,
-                query = mapOf(
-                    "limit" to SdkClient.queryValue(limit),
-                    "cursor" to SdkClient.queryValue(cursor),
-                    "projectId" to SdkClient.queryValue(projectId),
-                    "search" to SdkClient.queryValue(search),
-                    "type" to SdkClient.queryValue(type),
-                    "service" to SdkClient.queryValue(service),
-                    "sort" to SdkClient.queryValue(sort),
-                    "teamId" to SdkClient.queryValue(teamId),
-                    "slug" to SdkClient.queryValue(slug)
-                ),
+                query =
+                    mapOf(
+                        "limit" to SdkClient.queryValue(limit),
+                        "cursor" to SdkClient.queryValue(cursor),
+                        "projectId" to SdkClient.queryValue(projectId),
+                        "search" to SdkClient.queryValue(search),
+                        "type" to SdkClient.queryValue(type),
+                        "service" to SdkClient.queryValue(service),
+                        "sort" to SdkClient.queryValue(sort),
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
                 operationId = "listConnectors",
                 options = options,
-                errors = mapOf(
-                    "400" to ConnectError::class.java,
-                    "401" to ConnectError::class.java,
-                    "403" to ConnectError::class.java,
-                    "404" to ConnectError::class.java,
-                    "409" to ConnectError::class.java,
-                    "410" to ConnectError::class.java,
-                    "422" to ConnectError::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ConnectError::class.java,
+                        "401" to ConnectError::class.java,
+                        "403" to ConnectError::class.java,
+                        "404" to ConnectError::class.java,
+                        "409" to ConnectError::class.java,
+                        "410" to ConnectError::class.java,
+                        "422" to ConnectError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Lists connectors that belong to a team and returns them in cursor-paginated pages. Use filters such as
-     * `projectId`, `type`, and `service` to narrow the results, and pass the returned `pagination.next` cursor to
-     * retrieve another page.
+     * Lists connectors that belong to a team and returns them in cursor-paginated pages. Use
+     * filters such as `projectId`, `type`, and `service` to narrow the results, and pass the
+     * returned `pagination.next` cursor to retrieve another page.
      *
      * List connectors that belong to a team.
      *
@@ -147,20 +151,18 @@ internal object ConnectListConnectorsOperation {
      * @param cursor Cursor from `pagination.next` on the previous response.
      * @param projectId Return only connectors connected to this project.
      * @param search Search connector names, UIDs, and services.
-     * @param type Comma-separated connector types: `slack`, `discord`, `github`,
-     *   `linear`, `linq`, `salesforce`, `sendblue`, `snowflake`, `snowflake-wif`,
-     *   `microsoft-entra`, `api-key`, `photon`, `oauth`, or `custom`.
+     * @param type Comma-separated connector types: `slack`, `discord`, `github`, `linear`, `linq`,
+     *   `salesforce`, `sendblue`, `snowflake`, `snowflake-wif`, `microsoft-entra`, `api-key`,
+     *   `photon`, `oauth`, or `custom`.
      * @param service Comma-separated provider or service identifiers.
-     * @param sort Sort by name in ascending order, or by creation or update time in
-     *   descending order.
-     * @param teamId The team ID that scopes the request. Do not send it with slug.
-     *   If both are omitted, Vercel uses the team associated with the token or the
-     *   authenticated user's default team. The request returns 401 if no team can be
-     *   selected.
-     * @param slug The team slug that scopes the request. Do not send it with teamId.
-     *   If both are omitted, Vercel uses the team associated with the token or the
-     *   authenticated user's default team. The request returns 401 if no team can be
-     *   selected.
+     * @param sort Sort by name in ascending order, or by creation or update time in descending
+     *   order.
+     * @param teamId The team ID that scopes the request. Do not send it with slug. If both are
+     *   omitted, Vercel uses the team associated with the token or the authenticated user's default
+     *   team. The request returns 401 if no team can be selected.
+     * @param slug The team slug that scopes the request. Do not send it with teamId. If both are
+     *   omitted, Vercel uses the team associated with the token or the authenticated user's default
+     *   team. The request returns 401 if no team can be selected.
      */
     fun listConnectorsPaginated(
         clientConfig: ClientConfig,
@@ -173,7 +175,7 @@ internal object ConnectListConnectorsOperation {
         sort: ListConnectorsSort? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<ConnectConnector> =
         sdkItems(
             listConnectorsPages(
@@ -187,7 +189,7 @@ internal object ConnectListConnectorsOperation {
                 sort,
                 teamId,
                 slug,
-                options
+                options,
             )
         )
 
@@ -203,64 +205,68 @@ internal object ConnectListConnectorsOperation {
         sort: ListConnectorsSort? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<ConnectConnectorList, ConnectConnector>> = sdkPages(cursor) { position ->
-        val answer = listConnectors(
-            clientConfig,
-            limit,
-            position,
-            projectId,
-            search,
-            type,
-            service,
-            sort,
-            teamId,
-            slug,
-            options
-        )
-        val found = answer.connectors.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next = answer.pagination.next?.takeIf { it.isNotEmpty() }
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<ConnectConnectorList, ConnectConnector>> =
+        sdkPages(cursor) { position ->
+            val answer =
+                listConnectors(
+                    clientConfig,
+                    limit,
+                    position,
+                    projectId,
+                    search,
+                    type,
+                    service,
+                    sort,
+                    teamId,
+                    slug,
+                    options,
+                )
+            val found = answer.connectors.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next = answer.pagination.next?.takeIf { it.isNotEmpty() }
+            Triple(answer, found, next)
+        }
 }
 
 internal object ConnectGetConnectorOperation {
     /**
-     * Retrieves a connector by its stable ID or team-scoped UID. Use a dashboard or team requester, or a deployment's
-     * project OIDC token; project requesters can read only connectors linked to their project and environment.
+     * Retrieves a connector by its stable ID or team-scoped UID. Use a dashboard or team requester,
+     * or a deployment's project OIDC token; project requesters can read only connectors linked to
+     * their project and environment.
      *
-     * Get the connector by ID. Accepts a dashboard/team requester or a deployment's project OIDC token; project
-     * requesters may only read connectors linked to their project and environment.
+     * Get the connector by ID. Accepts a dashboard/team requester or a deployment's project OIDC
+     * token; project requesters may only read connectors linked to their project and environment.
      *
-     * @param connector Stable connector ID or URL-encoded team-scoped UID. Examples:
-     *   `scl_abc123` or `slack%2Fmy-bot`.
-     * @param teamId The team ID that scopes the request. Do not send it with slug.
-     *   If both are omitted, Vercel uses the team associated with the token or the
-     *   authenticated user's default team. The request returns 401 if no team can be
-     *   selected.
-     * @param slug The team slug that scopes the request. Do not send it with teamId.
-     *   If both are omitted, Vercel uses the team associated with the token or the
-     *   authenticated user's default team. The request returns 401 if no team can be
-     *   selected.
+     * @param connector Stable connector ID or URL-encoded team-scoped UID. Examples: `scl_abc123`
+     *   or `slack%2Fmy-bot`.
+     * @param teamId The team ID that scopes the request. Do not send it with slug. If both are
+     *   omitted, Vercel uses the team associated with the token or the authenticated user's default
+     *   team. The request returns 401 if no team can be selected.
+     * @param slug The team slug that scopes the request. Do not send it with teamId. If both are
+     *   omitted, Vercel uses the team associated with the token or the authenticated user's default
+     *   team. The request returns 401 if no team can be selected.
      */
     suspend fun getConnector(
         clientConfig: ClientConfig,
         connector: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ConnectConnector {
         return getConnectorWithRawResponse(clientConfig, connector, teamId, slug, options).data
     }
 
-    /** [getConnector], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [getConnector], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun getConnectorWithRawResponse(
         clientConfig: ClientConfig,
         connector: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ConnectConnector> {
         return SdkClient.request<ConnectConnector>(
             SdkClient.RequestSpec(
@@ -268,18 +274,23 @@ internal object ConnectGetConnectorOperation {
                 "/v1/connect/connectors" +
                     "/${SdkClient.encodePathSegment(connector, name = "connector")}",
                 config = clientConfig,
-                query = mapOf("teamId" to SdkClient.queryValue(teamId), "slug" to SdkClient.queryValue(slug)),
+                query =
+                    mapOf(
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
                 operationId = "getConnector",
                 options = options,
-                errors = mapOf(
-                    "400" to ConnectError::class.java,
-                    "401" to ConnectError::class.java,
-                    "403" to ConnectError::class.java,
-                    "404" to ConnectError::class.java,
-                    "409" to ConnectError::class.java,
-                    "410" to ConnectError::class.java,
-                    "422" to ConnectError::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ConnectError::class.java,
+                        "401" to ConnectError::class.java,
+                        "403" to ConnectError::class.java,
+                        "404" to ConnectError::class.java,
+                        "409" to ConnectError::class.java,
+                        "410" to ConnectError::class.java,
+                        "422" to ConnectError::class.java,
+                    ),
             )
         )
     }
@@ -287,39 +298,41 @@ internal object ConnectGetConnectorOperation {
 
 internal object ConnectDeleteConnectorOperation {
     /**
-     * Deletes a connector and its project connections and installation records. Use this operation when you want to
-     * remove the connector and its associated connections and installations from the team.
+     * Deletes a connector and its project connections and installation records. Use this operation
+     * when you want to remove the connector and its associated connections and installations from
+     * the team.
      *
      * Delete a connector, its project connections, and its installation records.
      *
-     * @param connector Stable connector ID or URL-encoded team-scoped UID. Examples:
-     *   `scl_abc123` or `slack%2Fmy-bot`.
-     * @param teamId The team ID that scopes the request. Do not send it with slug.
-     *   If both are omitted, Vercel uses the team associated with the token or the
-     *   authenticated user's default team. The request returns 401 if no team can be
-     *   selected.
-     * @param slug The team slug that scopes the request. Do not send it with teamId.
-     *   If both are omitted, Vercel uses the team associated with the token or the
-     *   authenticated user's default team. The request returns 401 if no team can be
-     *   selected.
+     * @param connector Stable connector ID or URL-encoded team-scoped UID. Examples: `scl_abc123`
+     *   or `slack%2Fmy-bot`.
+     * @param teamId The team ID that scopes the request. Do not send it with slug. If both are
+     *   omitted, Vercel uses the team associated with the token or the authenticated user's default
+     *   team. The request returns 401 if no team can be selected.
+     * @param slug The team slug that scopes the request. Do not send it with teamId. If both are
+     *   omitted, Vercel uses the team associated with the token or the authenticated user's default
+     *   team. The request returns 401 if no team can be selected.
      */
     suspend fun deleteConnector(
         clientConfig: ClientConfig,
         connector: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return deleteConnectorWithRawResponse(clientConfig, connector, teamId, slug, options).data
     }
 
-    /** [deleteConnector], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [deleteConnector], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun deleteConnectorWithRawResponse(
         clientConfig: ClientConfig,
         connector: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -327,20 +340,25 @@ internal object ConnectDeleteConnectorOperation {
                 "/v1/connect/connectors" +
                     "/${SdkClient.encodePathSegment(connector, name = "connector")}",
                 config = clientConfig,
-                query = mapOf("teamId" to SdkClient.queryValue(teamId), "slug" to SdkClient.queryValue(slug)),
+                query =
+                    mapOf(
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
                 operationId = "deleteConnector",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf(
-                    "400" to ConnectError::class.java,
-                    "401" to ConnectError::class.java,
-                    "403" to ConnectError::class.java,
-                    "404" to ConnectError::class.java,
-                    "409" to ConnectError::class.java,
-                    "410" to ConnectError::class.java,
-                    "422" to ConnectError::class.java,
-                    "502" to ConnectError::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ConnectError::class.java,
+                        "401" to ConnectError::class.java,
+                        "403" to ConnectError::class.java,
+                        "404" to ConnectError::class.java,
+                        "409" to ConnectError::class.java,
+                        "410" to ConnectError::class.java,
+                        "422" to ConnectError::class.java,
+                        "502" to ConnectError::class.java,
+                    ),
             )
         )
     }
@@ -348,69 +366,62 @@ internal object ConnectDeleteConnectorOperation {
 
 internal object ConnectCreateConnectorOperation {
     /**
-     * Creates a connector with provider configuration or a service connection method, and can optionally link it to a
-     * project. Choose either full configuration with `type` or preset configuration with `service` and
-     * `connectionMethod`; supply `data` for the provider configuration.
+     * Creates a connector with provider configuration or a service connection method, and can
+     * optionally link it to a project. Choose either full configuration with `type` or preset
+     * configuration with `service` and `connectionMethod`; supply `data` for the provider
+     * configuration.
      *
-     * Create a connector and optionally link it to a project. Use `type` with complete provider data, or use `service`
-     * with `connectionMethod` so Connect can supply the type, endpoints, templates, and defaults.
+     * Create a connector and optionally link it to a project. Use `type` with complete provider
+     * data, or use `service` with `connectionMethod` so Connect can supply the type, endpoints,
+     * templates, and defaults.
      *
-     * @param data Provider configuration for the selected connector type or
-     *   connection method.
-     * @param teamId The team ID that scopes the request. Do not send it with slug.
-     *   If both are omitted, Vercel uses the team associated with the token or the
-     *   authenticated user's default team. The request returns 401 if no team can be
-     *   selected.
-     * @param slug The team slug that scopes the request. Do not send it with teamId.
-     *   If both are omitted, Vercel uses the team associated with the token or the
-     *   authenticated user's default team. The request returns 401 if no team can be
-     *   selected.
-     * @param icon SHA-1 digest of a PNG or JPEG icon that is at least 640 by 640
-     *   pixels. This field does not accept a URL or image bytes. First compute the
-     *   digest and upload the raw image with POST /v2/files. Send `Content-Length` and
-     *   the same 40-character digest in `x-vercel-digest`. Then set `icon` to that
-     *   digest. ```js import { createHash } from 'node:crypto'; import { readFile }
-     *   from 'node:fs/promises'; const VERCEL_TOKEN = process.env.VERCEL_TOKEN; const
-     *   connectorId = 'scl_...'; const…
+     * @param data Provider configuration for the selected connector type or connection method.
+     * @param teamId The team ID that scopes the request. Do not send it with slug. If both are
+     *   omitted, Vercel uses the team associated with the token or the authenticated user's default
+     *   team. The request returns 401 if no team can be selected.
+     * @param slug The team slug that scopes the request. Do not send it with teamId. If both are
+     *   omitted, Vercel uses the team associated with the token or the authenticated user's default
+     *   team. The request returns 401 if no team can be selected.
+     * @param icon SHA-1 digest of a PNG or JPEG icon that is at least 640 by 640 pixels. This field
+     *   does not accept a URL or image bytes. First compute the digest and upload the raw image
+     *   with POST /v2/files. Send `Content-Length` and the same 40-character digest in
+     *   `x-vercel-digest`. Then set `icon` to that digest. ```js import { createHash } from
+     *   'node:crypto'; import { readFile } from 'node:fs/promises'; const VERCEL_TOKEN =
+     *   process.env.VERCEL_TOKEN; const connectorId = 'scl_...'; const…
      * @param backgroundColor Branding background color (6-digit hex, for example
      * @param accentColor Branding accent color (6-digit hex, for example
-     * @param type Connector implementation type for full configuration. Known types:
-     *   api-key, discord, github, linear, linq, microsoft-entra, oauth, photon,
-     *   salesforce, sendblue, slack, snowflake, snowflake-wif. Optional when service
-     *   and connectionMethod select the type.
-     * @param service Service slug or URL for which the connector is used. Required
-     *   when connectionMethod is set. Service alone does not enable preset
-     *   configuration.
-     * @param connectionMethod Connection method slug of the service. Use it with
-     *   service to select preset configuration.
-     * @param params Values for the selected connection method's template fields.
-     *   Requires connectionMethod.
+     * @param type Connector implementation type for full configuration. Known types: api-key,
+     *   discord, github, linear, linq, microsoft-entra, oauth, photon, salesforce, sendblue, slack,
+     *   snowflake, snowflake-wif. Optional when service and connectionMethod select the type.
+     * @param service Service slug or URL for which the connector is used. Required when
+     *   connectionMethod is set. Service alone does not enable preset configuration.
+     * @param connectionMethod Connection method slug of the service. Use it with service to select
+     *   preset configuration.
+     * @param params Values for the selected connection method's template fields. Requires
+     *   connectionMethod.
      * @param target Which of the service's targets this connector is for. Requires
      *   \"connectionMethod\" and must be one that method serves. Optional.
-     * @param uid Optional team-scoped unique identifier for the connector. If
-     *   omitted or empty, Connect generates a value.
-     * @param name Connector name. The value is trimmed and cannot contain control
-     *   characters. If omitted or empty, the project name is used. A name or projectId
-     *   is required. API key connectors require name.
-     * @param projectId Project to connect during creation. If environments is
-     *   omitted, the connection uses development, preview, and production.
-     * @param environments Environments for the project connection. Requires
-     *   projectId. Use one or more built-in environment names or stable custom
-     *   environment IDs that belong to the project. Duplicate values are accepted and
-     *   removed.
+     * @param uid Optional team-scoped unique identifier for the connector. If omitted or empty,
+     *   Connect generates a value.
+     * @param name Connector name. The value is trimmed and cannot contain control characters. If
+     *   omitted or empty, the project name is used. A name or projectId is required. API key
+     *   connectors require name.
+     * @param projectId Project to connect during creation. If environments is omitted, the
+     *   connection uses development, preview, and production.
+     * @param environments Environments for the project connection. Requires projectId. Use one or
+     *   more built-in environment names or stable custom environment IDs that belong to the
+     *   project. Duplicate values are accepted and removed.
      * @param triggers Whether the triggers are enabled for this connector.
-     * @param triggerType Trigger driver type. Resolved automatically from the known
-     *   service connection method when not provided. Only set when using the newly
-     *   decoupled triggers resolution flow.
-     * @param triggerVerificationInput Plaintext verification inputs, validated by
-     *   the trigger driver and encrypted into stored triggerData. An empty object
-     *   makes no changes.
-     * @param triggerRegistrationInput Additional registration inputs, validated by
-     *   the trigger driver. Requires triggers: true. Shared verification credentials
-     *   are read from triggerData.
-     * @param triggerDestination Initial trigger destination. Requires triggers to be
-     *   enabled and a projectId here or at the top level. Connector responses expose
-     *   the resulting set as triggerDestinations. Replace the complete set with PATCH
+     * @param triggerType Trigger driver type. Resolved automatically from the known service
+     *   connection method when not provided. Only set when using the newly decoupled triggers
+     *   resolution flow.
+     * @param triggerVerificationInput Plaintext verification inputs, validated by the trigger
+     *   driver and encrypted into stored triggerData. An empty object makes no changes.
+     * @param triggerRegistrationInput Additional registration inputs, validated by the trigger
+     *   driver. Requires triggers: true. Shared verification credentials are read from triggerData.
+     * @param triggerDestination Initial trigger destination. Requires triggers to be enabled and a
+     *   projectId here or at the top level. Connector responses expose the resulting set as
+     *   triggerDestinations. Replace the complete set with PATCH
      *   /v1/connect/connectors/{connector}/trigger-destinations.
      * @param events Default trigger events for this connector.
      */
@@ -437,36 +448,40 @@ internal object ConnectCreateConnectorOperation {
         triggerRegistrationInput: Map<String, Any>? = null,
         triggerDestination: ConnectCreateConnectorRequestTriggerDestination? = null,
         events: List<String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ConnectConnectorCreateResult {
         return createConnectorWithRawResponse(
-            clientConfig,
-            data,
-            teamId,
-            slug,
-            icon,
-            backgroundColor,
-            accentColor,
-            type,
-            service,
-            connectionMethod,
-            params,
-            target,
-            uid,
-            name,
-            projectId,
-            environments,
-            triggers,
-            triggerType,
-            triggerVerificationInput,
-            triggerRegistrationInput,
-            triggerDestination,
-            events,
-            options
-        ).data
+                clientConfig,
+                data,
+                teamId,
+                slug,
+                icon,
+                backgroundColor,
+                accentColor,
+                type,
+                service,
+                connectionMethod,
+                params,
+                target,
+                uid,
+                name,
+                projectId,
+                environments,
+                triggers,
+                triggerType,
+                triggerVerificationInput,
+                triggerRegistrationInput,
+                triggerDestination,
+                events,
+                options,
+            )
+            .data
     }
 
-    /** [createConnector], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [createConnector], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun createConnectorWithRawResponse(
         clientConfig: ClientConfig,
         data: ConnectConnectorCreateDataRequest,
@@ -490,7 +505,7 @@ internal object ConnectCreateConnectorOperation {
         triggerRegistrationInput: Map<String, Any>? = null,
         triggerDestination: ConnectCreateConnectorRequestTriggerDestination? = null,
         events: List<String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ConnectConnectorCreateResult> {
         if (icon != null) {
             Validation.validatePattern("icon", icon, "^[0-9a-fA-F]{40}$")
@@ -505,7 +520,11 @@ internal object ConnectCreateConnectorOperation {
         }
 
         if (connectionMethod != null) {
-            Validation.validateLength("connectionMethod", connectionMethod, Validation.LengthOpts(max = 64))
+            Validation.validateLength(
+                "connectionMethod",
+                connectionMethod,
+                Validation.LengthOpts(max = 64),
+            )
         }
 
         if (target != null) {
@@ -521,40 +540,49 @@ internal object ConnectCreateConnectorOperation {
                 "POST",
                 "/v1/connect/connectors",
                 config = clientConfig,
-                query = mapOf("teamId" to SdkClient.queryValue(teamId), "slug" to SdkClient.queryValue(slug)),
-                body = SdkClient.bodyMap(
-                    "data" to data,
-                    "icon" to SdkClient.omitIfNull(icon),
-                    "backgroundColor" to SdkClient.omitIfNull(backgroundColor),
-                    "accentColor" to SdkClient.omitIfNull(accentColor),
-                    "type" to SdkClient.omitIfNull(type),
-                    "service" to SdkClient.omitIfNull(service),
-                    "connectionMethod" to SdkClient.omitIfNull(connectionMethod),
-                    "params" to SdkClient.omitIfNull(params),
-                    "target" to SdkClient.omitIfNull(target),
-                    "uid" to SdkClient.omitIfNull(uid),
-                    "name" to SdkClient.omitIfNull(name),
-                    "projectId" to SdkClient.omitIfNull(projectId),
-                    "environments" to SdkClient.omitIfNull(environments),
-                    "triggers" to SdkClient.omitIfNull(triggers),
-                    "triggerType" to SdkClient.omitIfNull(triggerType),
-                    "triggerVerificationInput" to
-                            SdkClient.omitIfNull(triggerVerificationInput), "triggerRegistrationInput" to
-                            SdkClient.omitIfNull(triggerRegistrationInput), "triggerDestination" to
-                            SdkClient.omitIfNull(triggerDestination), "events" to SdkClient.omitIfNull(events)),
+                query =
+                    mapOf(
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
+                body =
+                    SdkClient.bodyMap(
+                        "data" to data,
+                        "icon" to SdkClient.omitIfNull(icon),
+                        "backgroundColor" to SdkClient.omitIfNull(backgroundColor),
+                        "accentColor" to SdkClient.omitIfNull(accentColor),
+                        "type" to SdkClient.omitIfNull(type),
+                        "service" to SdkClient.omitIfNull(service),
+                        "connectionMethod" to SdkClient.omitIfNull(connectionMethod),
+                        "params" to SdkClient.omitIfNull(params),
+                        "target" to SdkClient.omitIfNull(target),
+                        "uid" to SdkClient.omitIfNull(uid),
+                        "name" to SdkClient.omitIfNull(name),
+                        "projectId" to SdkClient.omitIfNull(projectId),
+                        "environments" to SdkClient.omitIfNull(environments),
+                        "triggers" to SdkClient.omitIfNull(triggers),
+                        "triggerType" to SdkClient.omitIfNull(triggerType),
+                        "triggerVerificationInput" to
+                            SdkClient.omitIfNull(triggerVerificationInput),
+                        "triggerRegistrationInput" to
+                            SdkClient.omitIfNull(triggerRegistrationInput),
+                        "triggerDestination" to SdkClient.omitIfNull(triggerDestination),
+                        "events" to SdkClient.omitIfNull(events),
+                    ),
                 operationId = "createConnector",
                 options = options,
-                errors = mapOf(
-                    "400" to ConnectError::class.java,
-                    "401" to ConnectError::class.java,
-                    "403" to ConnectError::class.java,
-                    "404" to ConnectError::class.java,
-                    "409" to ConnectError::class.java,
-                    "410" to ConnectError::class.java,
-                    "422" to ConnectError::class.java,
-                    "500" to ConnectError::class.java,
-                    "502" to ConnectError::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ConnectError::class.java,
+                        "401" to ConnectError::class.java,
+                        "403" to ConnectError::class.java,
+                        "404" to ConnectError::class.java,
+                        "409" to ConnectError::class.java,
+                        "410" to ConnectError::class.java,
+                        "422" to ConnectError::class.java,
+                        "500" to ConnectError::class.java,
+                        "502" to ConnectError::class.java,
+                    ),
             )
         )
     }
@@ -562,44 +590,40 @@ internal object ConnectCreateConnectorOperation {
 
 internal object ConnectUpdateConnectorOperation {
     /**
-     * Updates a connector and returns the connector with any service-side update signals you must handle. Supply at
-     * least one connector field to change; `teamId` and `slug` scope the request and cannot be sent together. Check the
-     * response for reconsent, reinstall, or external-service follow-up requirements.
+     * Updates a connector and returns the connector with any service-side update signals you must
+     * handle. Supply at least one connector field to change; `teamId` and `slug` scope the request
+     * and cannot be sent together. Check the response for reconsent, reinstall, or external-service
+     * follow-up requirements.
      *
-     * Update a connector and return the connector with any service-side update signals that the caller must handle.
+     * Update a connector and return the connector with any service-side update signals that the
+     * caller must handle.
      *
-     * @param connector Stable connector ID or URL-encoded team-scoped UID. Examples:
-     *   `scl_abc123` or `slack%2Fmy-bot`.
-     * @param teamId The team ID that scopes the request. Do not send it with slug.
-     *   If both are omitted, Vercel uses the team associated with the token or the
-     *   authenticated user's default team. The request returns 401 if no team can be
-     *   selected.
-     * @param slug The team slug that scopes the request. Do not send it with teamId.
-     *   If both are omitted, Vercel uses the team associated with the token or the
-     *   authenticated user's default team. The request returns 401 if no team can be
-     *   selected.
+     * @param connector Stable connector ID or URL-encoded team-scoped UID. Examples: `scl_abc123`
+     *   or `slack%2Fmy-bot`.
+     * @param teamId The team ID that scopes the request. Do not send it with slug. If both are
+     *   omitted, Vercel uses the team associated with the token or the authenticated user's default
+     *   team. The request returns 401 if no team can be selected.
+     * @param slug The team slug that scopes the request. Do not send it with teamId. If both are
+     *   omitted, Vercel uses the team associated with the token or the authenticated user's default
+     *   team. The request returns 401 if no team can be selected.
      * @param triggers Whether the triggers are enabled for this connector.
-     * @param triggerVerificationInput Plaintext verification inputs, validated by
-     *   the trigger driver and encrypted into stored triggerData. An empty object
-     *   makes no changes.
-     * @param triggerRegistrationInput Additional registration inputs, validated by
-     *   the trigger driver. Requires triggers: true. Shared verification credentials
-     *   are read from triggerData.
+     * @param triggerVerificationInput Plaintext verification inputs, validated by the trigger
+     *   driver and encrypted into stored triggerData. An empty object makes no changes.
+     * @param triggerRegistrationInput Additional registration inputs, validated by the trigger
+     *   driver. Requires triggers: true. Shared verification credentials are read from triggerData.
      * @param events Default trigger events for this connector.
      * @param data Provider configuration fields to update.
-     * @param icon SHA-1 digest of a PNG or JPEG icon that is at least 640 by 640
-     *   pixels. This field does not accept a URL or image bytes. First compute the
-     *   digest and upload the raw image with POST /v2/files. Send `Content-Length` and
-     *   the same 40-character digest in `x-vercel-digest`. Then set `icon` to that
-     *   digest. ```js import { createHash } from 'node:crypto'; import { readFile }
-     *   from 'node:fs/promises'; const VERCEL_TOKEN = process.env.VERCEL_TOKEN; const
-     *   connectorId = 'scl_...'; const…
-     * @param uid Full team-scoped UID, such as `slack/my-bot`. It cannot contain
-     *   whitespace, `%`, `#`, control characters, or Vercel-owned namespaces. Changing
-     *   it breaks callers that use the old UID. The stable connector ID does not
-     *   change.
-     * @param name Display name for the connector. It is trimmed and cannot be empty
-     *   or contain control characters.
+     * @param icon SHA-1 digest of a PNG or JPEG icon that is at least 640 by 640 pixels. This field
+     *   does not accept a URL or image bytes. First compute the digest and upload the raw image
+     *   with POST /v2/files. Send `Content-Length` and the same 40-character digest in
+     *   `x-vercel-digest`. Then set `icon` to that digest. ```js import { createHash } from
+     *   'node:crypto'; import { readFile } from 'node:fs/promises'; const VERCEL_TOKEN =
+     *   process.env.VERCEL_TOKEN; const connectorId = 'scl_...'; const…
+     * @param uid Full team-scoped UID, such as `slack/my-bot`. It cannot contain whitespace, `%`,
+     *   `#`, control characters, or Vercel-owned namespaces. Changing it breaks callers that use
+     *   the old UID. The stable connector ID does not change.
+     * @param name Display name for the connector. It is trimmed and cannot be empty or contain
+     *   control characters.
      */
     suspend fun updateConnector(
         clientConfig: ClientConfig,
@@ -616,28 +640,32 @@ internal object ConnectUpdateConnectorOperation {
         accentColor: String? = null,
         uid: String? = null,
         name: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ConnectConnectorUpdateResult {
         return updateConnectorWithRawResponse(
-            clientConfig,
-            connector,
-            teamId,
-            slug,
-            triggers,
-            triggerVerificationInput,
-            triggerRegistrationInput,
-            events,
-            data,
-            icon,
-            backgroundColor,
-            accentColor,
-            uid,
-            name,
-            options
-        ).data
+                clientConfig,
+                connector,
+                teamId,
+                slug,
+                triggers,
+                triggerVerificationInput,
+                triggerRegistrationInput,
+                events,
+                data,
+                icon,
+                backgroundColor,
+                accentColor,
+                uid,
+                name,
+                options,
+            )
+            .data
     }
 
-    /** [updateConnector], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [updateConnector], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun updateConnectorWithRawResponse(
         clientConfig: ClientConfig,
         connector: String,
@@ -653,7 +681,7 @@ internal object ConnectUpdateConnectorOperation {
         accentColor: String? = null,
         uid: String? = null,
         name: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ConnectConnectorUpdateResult> {
         if (icon != null) {
             Validation.validatePattern("icon", icon, "^[0-9a-fA-F]{40}$")
@@ -665,30 +693,40 @@ internal object ConnectUpdateConnectorOperation {
                 "/v2/connect/connectors" +
                     "/${SdkClient.encodePathSegment(connector, name = "connector")}",
                 config = clientConfig,
-                query = mapOf("teamId" to SdkClient.queryValue(teamId), "slug" to SdkClient.queryValue(slug)),
-                body = SdkClient.bodyMap("triggers" to SdkClient.omitIfNull(triggers), "triggerVerificationInput" to
-                        SdkClient.omitIfNull(triggerVerificationInput), "triggerRegistrationInput" to
-                        SdkClient.omitIfNull(triggerRegistrationInput),
+                query =
+                    mapOf(
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
+                body =
+                    SdkClient.bodyMap(
+                        "triggers" to SdkClient.omitIfNull(triggers),
+                        "triggerVerificationInput" to
+                            SdkClient.omitIfNull(triggerVerificationInput),
+                        "triggerRegistrationInput" to
+                            SdkClient.omitIfNull(triggerRegistrationInput),
                         "events" to SdkClient.omitIfNull(events),
                         "data" to SdkClient.omitIfNull(data),
                         "icon" to SdkClient.omitIfNull(icon),
                         "backgroundColor" to SdkClient.omitIfNull(backgroundColor),
                         "accentColor" to SdkClient.omitIfNull(accentColor),
                         "uid" to SdkClient.omitIfNull(uid),
-                        "name" to SdkClient.omitIfNull(name)),
+                        "name" to SdkClient.omitIfNull(name),
+                    ),
                 operationId = "updateConnector",
                 options = options,
-                errors = mapOf(
-                    "400" to ConnectError::class.java,
-                    "401" to ConnectError::class.java,
-                    "403" to ConnectError::class.java,
-                    "404" to ConnectError::class.java,
-                    "409" to ConnectError::class.java,
-                    "410" to ConnectError::class.java,
-                    "422" to ConnectError::class.java,
-                    "500" to ConnectError::class.java,
-                    "502" to ConnectError::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ConnectError::class.java,
+                        "401" to ConnectError::class.java,
+                        "403" to ConnectError::class.java,
+                        "404" to ConnectError::class.java,
+                        "409" to ConnectError::class.java,
+                        "410" to ConnectError::class.java,
+                        "422" to ConnectError::class.java,
+                        "500" to ConnectError::class.java,
+                        "502" to ConnectError::class.java,
+                    ),
             )
         )
     }
@@ -696,24 +734,23 @@ internal object ConnectUpdateConnectorOperation {
 
 internal object ConnectReplaceConnectorTriggerDestinationsOperation {
     /**
-     * Replaces the complete set of trigger destinations for a connector. Submit all destinations you want to retain in
-     * `destinations`; an empty array removes every destination, and the replacement can contain at most three entries.
+     * Replaces the complete set of trigger destinations for a connector. Submit all destinations
+     * you want to retain in `destinations`; an empty array removes every destination, and the
+     * replacement can contain at most three entries.
      *
      * Replace the full set of destinations that receive trigger requests for a connector.
      *
-     * @param connector Stable connector ID or URL-encoded team-scoped UID. Examples:
-     *   `scl_abc123` or `slack%2Fmy-bot`.
-     * @param destinations Complete replacement set of trigger destinations. An empty
-     *   array removes all destinations. Connector get and list responses expose the
-     *   saved set as triggerDestinations.
-     * @param teamId The team ID that scopes the request. Do not send it with slug.
-     *   If both are omitted, Vercel uses the team associated with the token or the
-     *   authenticated user's default team. The request returns 401 if no team can be
-     *   selected.
-     * @param slug The team slug that scopes the request. Do not send it with teamId.
-     *   If both are omitted, Vercel uses the team associated with the token or the
-     *   authenticated user's default team. The request returns 401 if no team can be
-     *   selected.
+     * @param connector Stable connector ID or URL-encoded team-scoped UID. Examples: `scl_abc123`
+     *   or `slack%2Fmy-bot`.
+     * @param destinations Complete replacement set of trigger destinations. An empty array removes
+     *   all destinations. Connector get and list responses expose the saved set as
+     *   triggerDestinations.
+     * @param teamId The team ID that scopes the request. Do not send it with slug. If both are
+     *   omitted, Vercel uses the team associated with the token or the authenticated user's default
+     *   team. The request returns 401 if no team can be selected.
+     * @param slug The team slug that scopes the request. Do not send it with teamId. If both are
+     *   omitted, Vercel uses the team associated with the token or the authenticated user's default
+     *   team. The request returns 401 if no team can be selected.
      */
     suspend fun replaceConnectorTriggerDestinations(
         clientConfig: ClientConfig,
@@ -721,21 +758,22 @@ internal object ConnectReplaceConnectorTriggerDestinationsOperation {
         destinations: List<ConnectTriggerDestinationInput>,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ConnectConnector {
         return replaceConnectorTriggerDestinationsWithRawResponse(
-            clientConfig,
-            connector,
-            destinations,
-            teamId,
-            slug,
-            options
-        ).data
+                clientConfig,
+                connector,
+                destinations,
+                teamId,
+                slug,
+                options,
+            )
+            .data
     }
 
     /**
-     * [replaceConnectorTriggerDestinations], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [replaceConnectorTriggerDestinations], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun replaceConnectorTriggerDestinationsWithRawResponse(
         clientConfig: ClientConfig,
@@ -743,7 +781,7 @@ internal object ConnectReplaceConnectorTriggerDestinationsOperation {
         destinations: List<ConnectTriggerDestinationInput>,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ConnectConnector> {
         Validation.validateItems("destinations", destinations, Validation.LengthOpts(max = 3))
 
@@ -754,19 +792,24 @@ internal object ConnectReplaceConnectorTriggerDestinationsOperation {
                     "/${SdkClient.encodePathSegment(connector, name = "connector")}" +
                     "/trigger-destinations",
                 config = clientConfig,
-                query = mapOf("teamId" to SdkClient.queryValue(teamId), "slug" to SdkClient.queryValue(slug)),
+                query =
+                    mapOf(
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
                 body = SdkClient.bodyMap("destinations" to destinations),
                 operationId = "replaceConnectorTriggerDestinations",
                 options = options,
-                errors = mapOf(
-                    "400" to ConnectError::class.java,
-                    "401" to ConnectError::class.java,
-                    "403" to ConnectError::class.java,
-                    "404" to ConnectError::class.java,
-                    "409" to ConnectError::class.java,
-                    "410" to ConnectError::class.java,
-                    "422" to ConnectError::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ConnectError::class.java,
+                        "401" to ConnectError::class.java,
+                        "403" to ConnectError::class.java,
+                        "404" to ConnectError::class.java,
+                        "409" to ConnectError::class.java,
+                        "410" to ConnectError::class.java,
+                        "422" to ConnectError::class.java,
+                    ),
             )
         )
     }
@@ -774,8 +817,8 @@ internal object ConnectReplaceConnectorTriggerDestinationsOperation {
 
 internal object ConnectEjectManagedConnectorOperation {
     /**
-     * Disconnects a managed connector from its provider-side manager. Use this operation when you want the connector to
-     * stop being managed by that provider.
+     * Disconnects a managed connector from its provider-side manager. Use this operation when you
+     * want the connector to stop being managed by that provider.
      *
      * Disconnect a managed connector from its provider-side manager.
      *
@@ -785,17 +828,20 @@ internal object ConnectEjectManagedConnectorOperation {
         clientConfig: ClientConfig,
         connector: String,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ConnectConnector {
         return ejectManagedConnectorWithRawResponse(clientConfig, connector, slug, options).data
     }
 
-    /** [ejectManagedConnector], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [ejectManagedConnector], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun ejectManagedConnectorWithRawResponse(
         clientConfig: ClientConfig,
         connector: String,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ConnectConnector> {
         return SdkClient.request<ConnectConnector>(
             SdkClient.RequestSpec(
@@ -805,7 +851,7 @@ internal object ConnectEjectManagedConnectorOperation {
                 config = clientConfig,
                 query = mapOf("slug" to SdkClient.queryValue(slug)),
                 operationId = "ejectManagedConnector",
-                options = options
+                options = options,
             )
         )
     }
@@ -813,20 +859,19 @@ internal object ConnectEjectManagedConnectorOperation {
 
 internal object ConnectListConnectorProjectConnectionsOperation {
     /**
-     * List the projects connected to a connector and the environments where each connection is available.
+     * List the projects connected to a connector and the environments where each connection is
+     * available.
      *
-     * @param connector Stable connector ID or URL-encoded team-scoped UID. Examples:
-     *   `scl_abc123` or `slack%2Fmy-bot`.
+     * @param connector Stable connector ID or URL-encoded team-scoped UID. Examples: `scl_abc123`
+     *   or `slack%2Fmy-bot`.
      * @param limit Maximum number of project connections to return. Defaults to 50.
      * @param cursor Cursor from `pagination.next` on the previous response.
-     * @param teamId The team ID that scopes the request. Do not send it with slug.
-     *   If both are omitted, Vercel uses the team associated with the token or the
-     *   authenticated user's default team. The request returns 401 if no team can be
-     *   selected.
-     * @param slug The team slug that scopes the request. Do not send it with teamId.
-     *   If both are omitted, Vercel uses the team associated with the token or the
-     *   authenticated user's default team. The request returns 401 if no team can be
-     *   selected.
+     * @param teamId The team ID that scopes the request. Do not send it with slug. If both are
+     *   omitted, Vercel uses the team associated with the token or the authenticated user's default
+     *   team. The request returns 401 if no team can be selected.
+     * @param slug The team slug that scopes the request. Do not send it with teamId. If both are
+     *   omitted, Vercel uses the team associated with the token or the authenticated user's default
+     *   team. The request returns 401 if no team can be selected.
      */
     suspend fun listConnectorProjectConnections(
         clientConfig: ClientConfig,
@@ -835,22 +880,23 @@ internal object ConnectListConnectorProjectConnectionsOperation {
         cursor: String? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ConnectConnectorProjectConnectionList {
         return listConnectorProjectConnectionsWithRawResponse(
-            clientConfig,
-            connector,
-            limit,
-            cursor,
-            teamId,
-            slug,
-            options
-        ).data
+                clientConfig,
+                connector,
+                limit,
+                cursor,
+                teamId,
+                slug,
+                options,
+            )
+            .data
     }
 
     /**
-     * [listConnectorProjectConnections], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [listConnectorProjectConnections], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun listConnectorProjectConnectionsWithRawResponse(
         clientConfig: ClientConfig,
@@ -859,7 +905,7 @@ internal object ConnectListConnectorProjectConnectionsOperation {
         cursor: String? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ConnectConnectorProjectConnectionList> {
         if (limit != null) {
             Validation.validateRange("limit", limit, Validation.RangeOpts(min = 1.0, max = 100.0))
@@ -871,41 +917,42 @@ internal object ConnectListConnectorProjectConnectionsOperation {
                 "/v2/connect/connectors" +
                     "/${SdkClient.encodePathSegment(connector, name = "connector")}/projects",
                 config = clientConfig,
-                query = mapOf(
-                    "limit" to SdkClient.queryValue(limit),
-                    "cursor" to SdkClient.queryValue(cursor),
-                    "teamId" to SdkClient.queryValue(teamId),
-                    "slug" to SdkClient.queryValue(slug)
-                ),
+                query =
+                    mapOf(
+                        "limit" to SdkClient.queryValue(limit),
+                        "cursor" to SdkClient.queryValue(cursor),
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
                 operationId = "listConnectorProjectConnections",
                 options = options,
-                errors = mapOf(
-                    "400" to ConnectError::class.java,
-                    "401" to ConnectError::class.java,
-                    "403" to ConnectError::class.java,
-                    "404" to ConnectError::class.java,
-                    "409" to ConnectError::class.java,
-                    "410" to ConnectError::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ConnectError::class.java,
+                        "401" to ConnectError::class.java,
+                        "403" to ConnectError::class.java,
+                        "404" to ConnectError::class.java,
+                        "409" to ConnectError::class.java,
+                        "410" to ConnectError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * List the projects connected to a connector and the environments where each connection is available.
+     * List the projects connected to a connector and the environments where each connection is
+     * available.
      *
-     * @param connector Stable connector ID or URL-encoded team-scoped UID. Examples:
-     *   `scl_abc123` or `slack%2Fmy-bot`.
+     * @param connector Stable connector ID or URL-encoded team-scoped UID. Examples: `scl_abc123`
+     *   or `slack%2Fmy-bot`.
      * @param limit Maximum number of project connections to return. Defaults to 50.
      * @param cursor Cursor from `pagination.next` on the previous response.
-     * @param teamId The team ID that scopes the request. Do not send it with slug.
-     *   If both are omitted, Vercel uses the team associated with the token or the
-     *   authenticated user's default team. The request returns 401 if no team can be
-     *   selected.
-     * @param slug The team slug that scopes the request. Do not send it with teamId.
-     *   If both are omitted, Vercel uses the team associated with the token or the
-     *   authenticated user's default team. The request returns 401 if no team can be
-     *   selected.
+     * @param teamId The team ID that scopes the request. Do not send it with slug. If both are
+     *   omitted, Vercel uses the team associated with the token or the authenticated user's default
+     *   team. The request returns 401 if no team can be selected.
+     * @param slug The team slug that scopes the request. Do not send it with teamId. If both are
+     *   omitted, Vercel uses the team associated with the token or the authenticated user's default
+     *   team. The request returns 401 if no team can be selected.
      */
     fun listConnectorProjectConnectionsPaginated(
         clientConfig: ClientConfig,
@@ -914,9 +961,19 @@ internal object ConnectListConnectorProjectConnectionsOperation {
         cursor: String? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<ConnectProjectConnection> =
-        sdkItems(listConnectorProjectConnectionsPages(clientConfig, connector, limit, cursor, teamId, slug, options))
+        sdkItems(
+            listConnectorProjectConnectionsPages(
+                clientConfig,
+                connector,
+                limit,
+                cursor,
+                teamId,
+                slug,
+                options,
+            )
+        )
 
     /** The pages of [listConnectorProjectConnectionsPaginated], each with the answer it came in. */
     fun listConnectorProjectConnectionsPages(
@@ -926,31 +983,39 @@ internal object ConnectListConnectorProjectConnectionsOperation {
         cursor: String? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<ConnectConnectorProjectConnectionList, ConnectProjectConnection>> = sdkPages(cursor) { position ->
-        val answer = listConnectorProjectConnections(clientConfig, connector, limit, position, teamId, slug, options)
-        val found = answer.projects.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next = answer.pagination.next?.takeIf { it.isNotEmpty() }
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<ConnectConnectorProjectConnectionList, ConnectProjectConnection>> =
+        sdkPages(cursor) { position ->
+            val answer =
+                listConnectorProjectConnections(
+                    clientConfig,
+                    connector,
+                    limit,
+                    position,
+                    teamId,
+                    slug,
+                    options,
+                )
+            val found = answer.projects.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next = answer.pagination.next?.takeIf { it.isNotEmpty() }
+            Triple(answer, found, next)
+        }
 }
 
 internal object ConnectGetConnectorProjectConnectionOperation {
     /**
      * Get the configuration that connects a connector to a project.
      *
-     * @param connector Stable connector ID or URL-encoded team-scoped UID. Examples:
-     *   `scl_abc123` or `slack%2Fmy-bot`.
+     * @param connector Stable connector ID or URL-encoded team-scoped UID. Examples: `scl_abc123`
+     *   or `slack%2Fmy-bot`.
      * @param projectId Vercel project ID.
-     * @param teamId The team ID that scopes the request. Do not send it with slug.
-     *   If both are omitted, Vercel uses the team associated with the token or the
-     *   authenticated user's default team. The request returns 401 if no team can be
-     *   selected.
-     * @param slug The team slug that scopes the request. Do not send it with teamId.
-     *   If both are omitted, Vercel uses the team associated with the token or the
-     *   authenticated user's default team. The request returns 401 if no team can be
-     *   selected.
+     * @param teamId The team ID that scopes the request. Do not send it with slug. If both are
+     *   omitted, Vercel uses the team associated with the token or the authenticated user's default
+     *   team. The request returns 401 if no team can be selected.
+     * @param slug The team slug that scopes the request. Do not send it with teamId. If both are
+     *   omitted, Vercel uses the team associated with the token or the authenticated user's default
+     *   team. The request returns 401 if no team can be selected.
      */
     suspend fun getConnectorProjectConnection(
         clientConfig: ClientConfig,
@@ -958,21 +1023,22 @@ internal object ConnectGetConnectorProjectConnectionOperation {
         projectId: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ConnectProjectConnection {
         return getConnectorProjectConnectionWithRawResponse(
-            clientConfig,
-            connector,
-            projectId,
-            teamId,
-            slug,
-            options
-        ).data
+                clientConfig,
+                connector,
+                projectId,
+                teamId,
+                slug,
+                options,
+            )
+            .data
     }
 
     /**
-     * [getConnectorProjectConnection], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [getConnectorProjectConnection], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun getConnectorProjectConnectionWithRawResponse(
         clientConfig: ClientConfig,
@@ -980,7 +1046,7 @@ internal object ConnectGetConnectorProjectConnectionOperation {
         projectId: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ConnectProjectConnection> {
         return SdkClient.request<ConnectProjectConnection>(
             SdkClient.RequestSpec(
@@ -989,17 +1055,22 @@ internal object ConnectGetConnectorProjectConnectionOperation {
                     "/${SdkClient.encodePathSegment(connector, name = "connector")}/projects" +
                     "/${SdkClient.encodePathSegment(projectId, name = "projectId")}",
                 config = clientConfig,
-                query = mapOf("teamId" to SdkClient.queryValue(teamId), "slug" to SdkClient.queryValue(slug)),
+                query =
+                    mapOf(
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
                 operationId = "getConnectorProjectConnection",
                 options = options,
-                errors = mapOf(
-                    "400" to ConnectError::class.java,
-                    "401" to ConnectError::class.java,
-                    "403" to ConnectError::class.java,
-                    "404" to ConnectError::class.java,
-                    "409" to ConnectError::class.java,
-                    "410" to ConnectError::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ConnectError::class.java,
+                        "401" to ConnectError::class.java,
+                        "403" to ConnectError::class.java,
+                        "404" to ConnectError::class.java,
+                        "409" to ConnectError::class.java,
+                        "410" to ConnectError::class.java,
+                    ),
             )
         )
     }
@@ -1007,22 +1078,20 @@ internal object ConnectGetConnectorProjectConnectionOperation {
 
 internal object ConnectUpsertConnectorProjectConnectionOperation {
     /**
-     * Connect a connector to a project, or replace the environments on an existing project connection.
+     * Connect a connector to a project, or replace the environments on an existing project
+     * connection.
      *
-     * @param connector Stable connector ID or URL-encoded team-scoped UID. Examples:
-     *   `scl_abc123` or `slack%2Fmy-bot`.
+     * @param connector Stable connector ID or URL-encoded team-scoped UID. Examples: `scl_abc123`
+     *   or `slack%2Fmy-bot`.
      * @param projectId Vercel project ID.
-     * @param environments One or more built-in environment names or stable custom
-     *   environment IDs that belong to the project. Duplicate values are accepted and
-     *   removed.
-     * @param teamId The team ID that scopes the request. Do not send it with slug.
-     *   If both are omitted, Vercel uses the team associated with the token or the
-     *   authenticated user's default team. The request returns 401 if no team can be
-     *   selected.
-     * @param slug The team slug that scopes the request. Do not send it with teamId.
-     *   If both are omitted, Vercel uses the team associated with the token or the
-     *   authenticated user's default team. The request returns 401 if no team can be
-     *   selected.
+     * @param environments One or more built-in environment names or stable custom environment IDs
+     *   that belong to the project. Duplicate values are accepted and removed.
+     * @param teamId The team ID that scopes the request. Do not send it with slug. If both are
+     *   omitted, Vercel uses the team associated with the token or the authenticated user's default
+     *   team. The request returns 401 if no team can be selected.
+     * @param slug The team slug that scopes the request. Do not send it with teamId. If both are
+     *   omitted, Vercel uses the team associated with the token or the authenticated user's default
+     *   team. The request returns 401 if no team can be selected.
      */
     suspend fun upsertConnectorProjectConnection(
         clientConfig: ClientConfig,
@@ -1031,22 +1100,23 @@ internal object ConnectUpsertConnectorProjectConnectionOperation {
         environments: List<String>,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ConnectProjectConnection {
         return upsertConnectorProjectConnectionWithRawResponse(
-            clientConfig,
-            connector,
-            projectId,
-            environments,
-            teamId,
-            slug,
-            options
-        ).data
+                clientConfig,
+                connector,
+                projectId,
+                environments,
+                teamId,
+                slug,
+                options,
+            )
+            .data
     }
 
     /**
-     * [upsertConnectorProjectConnection], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [upsertConnectorProjectConnection], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun upsertConnectorProjectConnectionWithRawResponse(
         clientConfig: ClientConfig,
@@ -1055,7 +1125,7 @@ internal object ConnectUpsertConnectorProjectConnectionOperation {
         environments: List<String>,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ConnectProjectConnection> {
         Validation.validateItems("environments", environments, Validation.LengthOpts(min = 1))
 
@@ -1066,18 +1136,23 @@ internal object ConnectUpsertConnectorProjectConnectionOperation {
                     "/${SdkClient.encodePathSegment(connector, name = "connector")}/projects" +
                     "/${SdkClient.encodePathSegment(projectId, name = "projectId")}",
                 config = clientConfig,
-                query = mapOf("teamId" to SdkClient.queryValue(teamId), "slug" to SdkClient.queryValue(slug)),
+                query =
+                    mapOf(
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
                 body = SdkClient.bodyMap("environments" to environments),
                 operationId = "upsertConnectorProjectConnection",
                 options = options,
-                errors = mapOf(
-                    "400" to ConnectError::class.java,
-                    "401" to ConnectError::class.java,
-                    "403" to ConnectError::class.java,
-                    "404" to ConnectError::class.java,
-                    "409" to ConnectError::class.java,
-                    "410" to ConnectError::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ConnectError::class.java,
+                        "401" to ConnectError::class.java,
+                        "403" to ConnectError::class.java,
+                        "404" to ConnectError::class.java,
+                        "409" to ConnectError::class.java,
+                        "410" to ConnectError::class.java,
+                    ),
             )
         )
     }
@@ -1085,23 +1160,22 @@ internal object ConnectUpsertConnectorProjectConnectionOperation {
 
 internal object ConnectDeleteConnectorProjectConnectionOperation {
     /**
-     * Deletes the connection between a connector and a project. Supply the connector identifier or URL-encoded
-     * team-scoped UID in `connector` and the Vercel project ID in `projectId`. Use `teamId` or `slug` to select a team
-     * when the token or authenticated user's default team should not be used.
+     * Deletes the connection between a connector and a project. Supply the connector identifier or
+     * URL-encoded team-scoped UID in `connector` and the Vercel project ID in `projectId`. Use
+     * `teamId` or `slug` to select a team when the token or authenticated user's default team
+     * should not be used.
      *
      * Disconnect a connector from a project.
      *
-     * @param connector Stable connector ID or URL-encoded team-scoped UID. Examples:
-     *   `scl_abc123` or `slack%2Fmy-bot`.
+     * @param connector Stable connector ID or URL-encoded team-scoped UID. Examples: `scl_abc123`
+     *   or `slack%2Fmy-bot`.
      * @param projectId Vercel project ID.
-     * @param teamId The team ID that scopes the request. Do not send it with slug.
-     *   If both are omitted, Vercel uses the team associated with the token or the
-     *   authenticated user's default team. The request returns 401 if no team can be
-     *   selected.
-     * @param slug The team slug that scopes the request. Do not send it with teamId.
-     *   If both are omitted, Vercel uses the team associated with the token or the
-     *   authenticated user's default team. The request returns 401 if no team can be
-     *   selected.
+     * @param teamId The team ID that scopes the request. Do not send it with slug. If both are
+     *   omitted, Vercel uses the team associated with the token or the authenticated user's default
+     *   team. The request returns 401 if no team can be selected.
+     * @param slug The team slug that scopes the request. Do not send it with teamId. If both are
+     *   omitted, Vercel uses the team associated with the token or the authenticated user's default
+     *   team. The request returns 401 if no team can be selected.
      */
     suspend fun deleteConnectorProjectConnection(
         clientConfig: ClientConfig,
@@ -1109,21 +1183,22 @@ internal object ConnectDeleteConnectorProjectConnectionOperation {
         projectId: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return deleteConnectorProjectConnectionWithRawResponse(
-            clientConfig,
-            connector,
-            projectId,
-            teamId,
-            slug,
-            options
-        ).data
+                clientConfig,
+                connector,
+                projectId,
+                teamId,
+                slug,
+                options,
+            )
+            .data
     }
 
     /**
-     * [deleteConnectorProjectConnection], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [deleteConnectorProjectConnection], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun deleteConnectorProjectConnectionWithRawResponse(
         clientConfig: ClientConfig,
@@ -1131,7 +1206,7 @@ internal object ConnectDeleteConnectorProjectConnectionOperation {
         projectId: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -1140,18 +1215,23 @@ internal object ConnectDeleteConnectorProjectConnectionOperation {
                     "/${SdkClient.encodePathSegment(connector, name = "connector")}/projects" +
                     "/${SdkClient.encodePathSegment(projectId, name = "projectId")}",
                 config = clientConfig,
-                query = mapOf("teamId" to SdkClient.queryValue(teamId), "slug" to SdkClient.queryValue(slug)),
+                query =
+                    mapOf(
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
                 operationId = "deleteConnectorProjectConnection",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf(
-                    "400" to ConnectError::class.java,
-                    "401" to ConnectError::class.java,
-                    "403" to ConnectError::class.java,
-                    "404" to ConnectError::class.java,
-                    "409" to ConnectError::class.java,
-                    "410" to ConnectError::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ConnectError::class.java,
+                        "401" to ConnectError::class.java,
+                        "403" to ConnectError::class.java,
+                        "404" to ConnectError::class.java,
+                        "409" to ConnectError::class.java,
+                        "410" to ConnectError::class.java,
+                    ),
             )
         )
     }
@@ -1159,20 +1239,18 @@ internal object ConnectDeleteConnectorProjectConnectionOperation {
 
 internal object ConnectListProjectConnectorConnectionsOperation {
     /**
-     * List the connectors connected to a project and the environments where each connection is available.
+     * List the connectors connected to a project and the environments where each connection is
+     * available.
      *
      * @param projectId Vercel project ID.
-     * @param limit Maximum number of connector connections to return. Defaults to
-     *   50.
+     * @param limit Maximum number of connector connections to return. Defaults to 50.
      * @param cursor Cursor from `pagination.next` on the previous response.
-     * @param teamId The team ID that scopes the request. Do not send it with slug.
-     *   If both are omitted, Vercel uses the team associated with the token or the
-     *   authenticated user's default team. The request returns 401 if no team can be
-     *   selected.
-     * @param slug The team slug that scopes the request. Do not send it with teamId.
-     *   If both are omitted, Vercel uses the team associated with the token or the
-     *   authenticated user's default team. The request returns 401 if no team can be
-     *   selected.
+     * @param teamId The team ID that scopes the request. Do not send it with slug. If both are
+     *   omitted, Vercel uses the team associated with the token or the authenticated user's default
+     *   team. The request returns 401 if no team can be selected.
+     * @param slug The team slug that scopes the request. Do not send it with teamId. If both are
+     *   omitted, Vercel uses the team associated with the token or the authenticated user's default
+     *   team. The request returns 401 if no team can be selected.
      */
     suspend fun listProjectConnectorConnections(
         clientConfig: ClientConfig,
@@ -1181,22 +1259,23 @@ internal object ConnectListProjectConnectorConnectionsOperation {
         cursor: String? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ConnectProjectConnectorConnectionList {
         return listProjectConnectorConnectionsWithRawResponse(
-            clientConfig,
-            projectId,
-            limit,
-            cursor,
-            teamId,
-            slug,
-            options
-        ).data
+                clientConfig,
+                projectId,
+                limit,
+                cursor,
+                teamId,
+                slug,
+                options,
+            )
+            .data
     }
 
     /**
-     * [listProjectConnectorConnections], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [listProjectConnectorConnections], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun listProjectConnectorConnectionsWithRawResponse(
         clientConfig: ClientConfig,
@@ -1205,7 +1284,7 @@ internal object ConnectListProjectConnectorConnectionsOperation {
         cursor: String? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ConnectProjectConnectorConnectionList> {
         if (limit != null) {
             Validation.validateRange("limit", limit, Validation.RangeOpts(min = 1.0, max = 100.0))
@@ -1217,40 +1296,40 @@ internal object ConnectListProjectConnectorConnectionsOperation {
                 "/v2/connect/projects" +
                     "/${SdkClient.encodePathSegment(projectId, name = "projectId")}/connectors",
                 config = clientConfig,
-                query = mapOf(
-                    "limit" to SdkClient.queryValue(limit),
-                    "cursor" to SdkClient.queryValue(cursor),
-                    "teamId" to SdkClient.queryValue(teamId),
-                    "slug" to SdkClient.queryValue(slug)
-                ),
+                query =
+                    mapOf(
+                        "limit" to SdkClient.queryValue(limit),
+                        "cursor" to SdkClient.queryValue(cursor),
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
                 operationId = "listProjectConnectorConnections",
                 options = options,
-                errors = mapOf(
-                    "400" to ConnectError::class.java,
-                    "401" to ConnectError::class.java,
-                    "403" to ConnectError::class.java,
-                    "404" to ConnectError::class.java,
-                    "410" to ConnectError::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ConnectError::class.java,
+                        "401" to ConnectError::class.java,
+                        "403" to ConnectError::class.java,
+                        "404" to ConnectError::class.java,
+                        "410" to ConnectError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * List the connectors connected to a project and the environments where each connection is available.
+     * List the connectors connected to a project and the environments where each connection is
+     * available.
      *
      * @param projectId Vercel project ID.
-     * @param limit Maximum number of connector connections to return. Defaults to
-     *   50.
+     * @param limit Maximum number of connector connections to return. Defaults to 50.
      * @param cursor Cursor from `pagination.next` on the previous response.
-     * @param teamId The team ID that scopes the request. Do not send it with slug.
-     *   If both are omitted, Vercel uses the team associated with the token or the
-     *   authenticated user's default team. The request returns 401 if no team can be
-     *   selected.
-     * @param slug The team slug that scopes the request. Do not send it with teamId.
-     *   If both are omitted, Vercel uses the team associated with the token or the
-     *   authenticated user's default team. The request returns 401 if no team can be
-     *   selected.
+     * @param teamId The team ID that scopes the request. Do not send it with slug. If both are
+     *   omitted, Vercel uses the team associated with the token or the authenticated user's default
+     *   team. The request returns 401 if no team can be selected.
+     * @param slug The team slug that scopes the request. Do not send it with teamId. If both are
+     *   omitted, Vercel uses the team associated with the token or the authenticated user's default
+     *   team. The request returns 401 if no team can be selected.
      */
     fun listProjectConnectorConnectionsPaginated(
         clientConfig: ClientConfig,
@@ -1259,9 +1338,19 @@ internal object ConnectListProjectConnectorConnectionsOperation {
         cursor: String? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<ConnectProjectConnection> =
-        sdkItems(listProjectConnectorConnectionsPages(clientConfig, projectId, limit, cursor, teamId, slug, options))
+        sdkItems(
+            listProjectConnectorConnectionsPages(
+                clientConfig,
+                projectId,
+                limit,
+                cursor,
+                teamId,
+                slug,
+                options,
+            )
+        )
 
     /** The pages of [listProjectConnectorConnectionsPaginated], each with the answer it came in. */
     fun listProjectConnectorConnectionsPages(
@@ -1271,23 +1360,35 @@ internal object ConnectListProjectConnectorConnectionsOperation {
         cursor: String? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<ConnectProjectConnectorConnectionList, ConnectProjectConnection>> = sdkPages(cursor) { position ->
-        val answer = listProjectConnectorConnections(clientConfig, projectId, limit, position, teamId, slug, options)
-        val found = answer.connectors.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next = answer.pagination.next?.takeIf { it.isNotEmpty() }
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<ConnectProjectConnectorConnectionList, ConnectProjectConnection>> =
+        sdkPages(cursor) { position ->
+            val answer =
+                listProjectConnectorConnections(
+                    clientConfig,
+                    projectId,
+                    limit,
+                    position,
+                    teamId,
+                    slug,
+                    options,
+                )
+            val found = answer.connectors.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next = answer.pagination.next?.takeIf { it.isNotEmpty() }
+            Triple(answer, found, next)
+        }
 }
 
 internal object ConnectGetConnectorTokenOperation {
     /**
-     * Retrieves an access token for a connector, scoped to the authenticated user or another subject specified in the
-     * request body. Supply the connector identifier in the path and optionally provide token settings such as `scopes`,
-     * `resources`, or `audience`. Use the returned token and expiration details to access the connector.
+     * Retrieves an access token for a connector, scoped to the authenticated user or another
+     * subject specified in the request body. Supply the connector identifier in the path and
+     * optionally provide token settings such as `scopes`, `resources`, or `audience`. Use the
+     * returned token and expiration details to access the connector.
      *
-     * Get an access token for a connector identified by the path parameter and scoped to the requester.
+     * Get an access token for a connector identified by the path parameter and scoped to the
+     * requester.
      */
     suspend fun getConnectorToken(
         clientConfig: ClientConfig,
@@ -1299,23 +1400,27 @@ internal object ConnectGetConnectorTokenOperation {
         resources: List<String>? = null,
         authorizationDetails: List<Connect.GetConnectorTokenAuthorizationDetailsItem>? = null,
         validityBufferMs: Double? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Connect.GetConnectorTokenResponse {
         return getConnectorTokenWithRawResponse(
-            clientConfig,
-            connector,
-            subject,
-            installationId,
-            audience,
-            scopes,
-            resources,
-            authorizationDetails,
-            validityBufferMs,
-            options
-        ).data
+                clientConfig,
+                connector,
+                subject,
+                installationId,
+                audience,
+                scopes,
+                resources,
+                authorizationDetails,
+                validityBufferMs,
+                options,
+            )
+            .data
     }
 
-    /** [getConnectorToken], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [getConnectorToken], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun getConnectorTokenWithRawResponse(
         clientConfig: ClientConfig,
         connector: String,
@@ -1326,24 +1431,25 @@ internal object ConnectGetConnectorTokenOperation {
         resources: List<String>? = null,
         authorizationDetails: List<Connect.GetConnectorTokenAuthorizationDetailsItem>? = null,
         validityBufferMs: Double? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Connect.GetConnectorTokenResponse> {
         return SdkClient.request<Connect.GetConnectorTokenResponse>(
             SdkClient.RequestSpec(
                 "POST",
                 "/v1/connect/token/${SdkClient.encodePathSegment(connector, name = "connector")}",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "subject" to SdkClient.omitIfNull(subject),
-                    "installationId" to SdkClient.omitIfNull(installationId),
-                    "audience" to SdkClient.omitIfNull(audience),
-                    "scopes" to SdkClient.omitIfNull(scopes),
-                    "resources" to SdkClient.omitIfNull(resources),
-                    "authorizationDetails" to
-                            SdkClient.omitIfNull(authorizationDetails),
-                            "validityBufferMs" to SdkClient.omitIfNull(validityBufferMs)),
+                body =
+                    SdkClient.bodyMap(
+                        "subject" to SdkClient.omitIfNull(subject),
+                        "installationId" to SdkClient.omitIfNull(installationId),
+                        "audience" to SdkClient.omitIfNull(audience),
+                        "scopes" to SdkClient.omitIfNull(scopes),
+                        "resources" to SdkClient.omitIfNull(resources),
+                        "authorizationDetails" to SdkClient.omitIfNull(authorizationDetails),
+                        "validityBufferMs" to SdkClient.omitIfNull(validityBufferMs),
+                    ),
                 operationId = "getConnectorToken",
-                options = options
+                options = options,
             )
         )
     }
@@ -1351,12 +1457,13 @@ internal object ConnectGetConnectorTokenOperation {
 
 internal object ConnectCreateConnectorAuthorizationRequestOperation {
     /**
-     * Creates an authorization request for a connector and returns the URL and verifier details needed to complete the
-     * authorization flow. Supply the connector identifier and, if needed, settings such as `subject`, `scopes`,
-     * `returnUrl`, or `deviceCode`. Use the returned `url` and `verifier` to continue the connector authorization flow.
+     * Creates an authorization request for a connector and returns the URL and verifier details
+     * needed to complete the authorization flow. Supply the connector identifier and, if needed,
+     * settings such as `subject`, `scopes`, `returnUrl`, or `deviceCode`. Use the returned `url`
+     * and `verifier` to continue the connector authorization flow.
      *
-     * Create an authorization request for a connector and return the URL and verifier details needed to complete the
-     * flow.
+     * Create an authorization request for a connector and return the URL and verifier details
+     * needed to complete the flow.
      */
     suspend fun createConnectorAuthorizationRequest(
         clientConfig: ClientConfig,
@@ -1366,7 +1473,9 @@ internal object ConnectCreateConnectorAuthorizationRequestOperation {
         audience: List<String>? = null,
         scopes: List<String>? = null,
         resources: List<String>? = null,
-        authorizationDetails: List<Connect.CreateConnectorAuthorizationRequestAuthorizationDetailsItem>? = null,
+        authorizationDetails:
+            List<Connect.CreateConnectorAuthorizationRequestAuthorizationDetailsItem>? =
+            null,
         validityBufferMs: Double? = null,
         returnUrl: String? = null,
         webhook: String? = null,
@@ -1374,31 +1483,32 @@ internal object ConnectCreateConnectorAuthorizationRequestOperation {
         deviceCode: Boolean? = null,
         expiresInMs: Double? = null,
         additionalParams: Map<String, String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Connect.CreateConnectorAuthorizationRequestResponse {
         return createConnectorAuthorizationRequestWithRawResponse(
-            clientConfig,
-            connector,
-            subject,
-            installationId,
-            audience,
-            scopes,
-            resources,
-            authorizationDetails,
-            validityBufferMs,
-            returnUrl,
-            webhook,
-            prompt,
-            deviceCode,
-            expiresInMs,
-            additionalParams,
-            options
-        ).data
+                clientConfig,
+                connector,
+                subject,
+                installationId,
+                audience,
+                scopes,
+                resources,
+                authorizationDetails,
+                validityBufferMs,
+                returnUrl,
+                webhook,
+                prompt,
+                deviceCode,
+                expiresInMs,
+                additionalParams,
+                options,
+            )
+            .data
     }
 
     /**
-     * [createConnectorAuthorizationRequest], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [createConnectorAuthorizationRequest], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun createConnectorAuthorizationRequestWithRawResponse(
         clientConfig: ClientConfig,
@@ -1408,7 +1518,9 @@ internal object ConnectCreateConnectorAuthorizationRequestOperation {
         audience: List<String>? = null,
         scopes: List<String>? = null,
         resources: List<String>? = null,
-        authorizationDetails: List<Connect.CreateConnectorAuthorizationRequestAuthorizationDetailsItem>? = null,
+        authorizationDetails:
+            List<Connect.CreateConnectorAuthorizationRequestAuthorizationDetailsItem>? =
+            null,
         validityBufferMs: Double? = null,
         returnUrl: String? = null,
         webhook: String? = null,
@@ -1416,7 +1528,7 @@ internal object ConnectCreateConnectorAuthorizationRequestOperation {
         deviceCode: Boolean? = null,
         expiresInMs: Double? = null,
         additionalParams: Map<String, String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Connect.CreateConnectorAuthorizationRequestResponse> {
         return SdkClient.request<Connect.CreateConnectorAuthorizationRequestResponse>(
             SdkClient.RequestSpec(
@@ -1424,23 +1536,24 @@ internal object ConnectCreateConnectorAuthorizationRequestOperation {
                 "/v1/connect/authorize" +
                     "/${SdkClient.encodePathSegment(connector, name = "connector")}",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "subject" to SdkClient.omitIfNull(subject),
-                    "installationId" to SdkClient.omitIfNull(installationId),
-                    "audience" to SdkClient.omitIfNull(audience),
-                    "scopes" to SdkClient.omitIfNull(scopes),
-                    "resources" to SdkClient.omitIfNull(resources),
-                    "authorizationDetails" to
-                            SdkClient.omitIfNull(authorizationDetails),
-                            "validityBufferMs" to SdkClient.omitIfNull(validityBufferMs),
-                            "returnUrl" to SdkClient.omitIfNull(returnUrl),
-                            "webhook" to SdkClient.omitIfNull(webhook),
-                            "prompt" to SdkClient.omitIfNull(prompt),
-                            "deviceCode" to SdkClient.omitIfNull(deviceCode),
-                            "expiresInMs" to SdkClient.omitIfNull(expiresInMs),
-                            "additionalParams" to SdkClient.omitIfNull(additionalParams)),
+                body =
+                    SdkClient.bodyMap(
+                        "subject" to SdkClient.omitIfNull(subject),
+                        "installationId" to SdkClient.omitIfNull(installationId),
+                        "audience" to SdkClient.omitIfNull(audience),
+                        "scopes" to SdkClient.omitIfNull(scopes),
+                        "resources" to SdkClient.omitIfNull(resources),
+                        "authorizationDetails" to SdkClient.omitIfNull(authorizationDetails),
+                        "validityBufferMs" to SdkClient.omitIfNull(validityBufferMs),
+                        "returnUrl" to SdkClient.omitIfNull(returnUrl),
+                        "webhook" to SdkClient.omitIfNull(webhook),
+                        "prompt" to SdkClient.omitIfNull(prompt),
+                        "deviceCode" to SdkClient.omitIfNull(deviceCode),
+                        "expiresInMs" to SdkClient.omitIfNull(expiresInMs),
+                        "additionalParams" to SdkClient.omitIfNull(additionalParams),
+                    ),
                 operationId = "createConnectorAuthorizationRequest",
-                options = options
+                options = options,
             )
         )
     }

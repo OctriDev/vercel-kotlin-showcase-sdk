@@ -18,7 +18,8 @@ import com.fasterxml.jackson.databind.exc.MismatchedInputException
 import dev.octri.showcase.vercel.SdkOpenBranch
 import dev.octri.showcase.vercel.SdkResource
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class GetConnectorTokenRequestSubjectTypeApp(
     val type: GetConnectorTokenRequestSubjectTypeAppTypeEnum
 ) : SdkResource(), SdkOpenBranch, GetConnectorTokenRequestSubject {
@@ -27,12 +28,13 @@ data class GetConnectorTokenRequestSubjectTypeApp(
     override val additionalProperties: MutableMap<String, Any?> = linkedMapOf()
 }
 
-class GetConnectorTokenRequestSubjectTypeAppTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class GetConnectorTokenRequestSubjectTypeAppTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is GetConnectorTokenRequestSubjectTypeAppTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -40,27 +42,30 @@ class GetConnectorTokenRequestSubjectTypeAppTypeEnum private constructor(
         @JvmField val APP = GetConnectorTokenRequestSubjectTypeAppTypeEnum("app")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = GetConnectorTokenRequestSubjectTypeAppTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = GetConnectorTokenRequestSubjectTypeAppTypeEnum(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class GetConnectorTokenRequestSubjectTypeUser(
     val type: GetConnectorTokenRequestSubjectTypeUserTypeEnum,
     val id: String? = null,
-    val issuer: String? = null
+    val issuer: String? = null,
 ) : SdkResource(), SdkOpenBranch, GetConnectorTokenRequestSubject {
     @field:JsonAnySetter
     @get:JsonAnyGetter
     override val additionalProperties: MutableMap<String, Any?> = linkedMapOf()
 }
 
-class GetConnectorTokenRequestSubjectTypeUserTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class GetConnectorTokenRequestSubjectTypeUserTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is GetConnectorTokenRequestSubjectTypeUserTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -68,52 +73,59 @@ class GetConnectorTokenRequestSubjectTypeUserTypeEnum private constructor(
         @JvmField val USER = GetConnectorTokenRequestSubjectTypeUserTypeEnum("user")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = GetConnectorTokenRequestSubjectTypeUserTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = GetConnectorTokenRequestSubjectTypeUserTypeEnum(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class GetConnectorTokenRequestSubjectTypeJwtBearer(
     val type: GetConnectorTokenRequestSubjectTypeJwtBearerTypeEnum,
     val sub: String? = null,
     val iss: String? = null,
     val aud: String? = null,
-    val additionalClaims: Map<String, Any>? = null
+    val additionalClaims: Map<String, Any>? = null,
 ) : SdkResource(), SdkOpenBranch, GetConnectorTokenRequestSubject {
     @field:JsonAnySetter
     @get:JsonAnyGetter
     override val additionalProperties: MutableMap<String, Any?> = linkedMapOf()
 }
 
-class GetConnectorTokenRequestSubjectTypeJwtBearerTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class GetConnectorTokenRequestSubjectTypeJwtBearerTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is GetConnectorTokenRequestSubjectTypeJwtBearerTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val JWT_BEARER = GetConnectorTokenRequestSubjectTypeJwtBearerTypeEnum("jwt-bearer")
+        @JvmField
+        val JWT_BEARER = GetConnectorTokenRequestSubjectTypeJwtBearerTypeEnum("jwt-bearer")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = GetConnectorTokenRequestSubjectTypeJwtBearerTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = GetConnectorTokenRequestSubjectTypeJwtBearerTypeEnum(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class GetConnectorTokenRequestSubjectTypeToken(
     val type: GetConnectorTokenRequestSubjectTypeTokenTypeEnum,
-    val token: String
+    val token: String,
 ) : SdkResource(), GetConnectorTokenRequestSubject
 
-class GetConnectorTokenRequestSubjectTypeTokenTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class GetConnectorTokenRequestSubjectTypeTokenTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is GetConnectorTokenRequestSubjectTypeTokenTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -121,14 +133,15 @@ class GetConnectorTokenRequestSubjectTypeTokenTypeEnum private constructor(
         @JvmField val TOKEN = GetConnectorTokenRequestSubjectTypeTokenTypeEnum("token")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = GetConnectorTokenRequestSubjectTypeTokenTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = GetConnectorTokenRequestSubjectTypeTokenTypeEnum(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-data class GetConnectorTokenRequestSubjectTypeOther(
-    val type: String
-) : SdkResource(), SdkOpenBranch, GetConnectorTokenRequestSubject {
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+data class GetConnectorTokenRequestSubjectTypeOther(val type: String) :
+    SdkResource(), SdkOpenBranch, GetConnectorTokenRequestSubject {
     @field:JsonAnySetter
     @get:JsonAnyGetter
     override val additionalProperties: MutableMap<String, Any?> = linkedMapOf()
@@ -144,34 +157,45 @@ sealed interface GetConnectorTokenRequestSubject {
         ): GetConnectorTokenRequestSubject {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val ownedType = GetConnectorTokenRequestSubjectOwnedTypes.firstOrNull {
-                (keys, _) -> keys.any(node::has)
-            }?.second
-            val objectTypes: List<Class<out GetConnectorTokenRequestSubject>> = listOf(
-                GetConnectorTokenRequestSubjectTypeApp::class.java,
-                GetConnectorTokenRequestSubjectTypeUser::class.java,
-                GetConnectorTokenRequestSubjectTypeJwtBearer::class.java,
-                GetConnectorTokenRequestSubjectTypeToken::class.java,
-                GetConnectorTokenRequestSubjectTypeOther::class.java
-            )
-            dev.octri.showcase.vercel.sdkObjectBranch(
-                mapper,
-                node,
-                listOfNotNull(ownedType) + objectTypes
-            )?.let { return it }
+            val ownedType =
+                GetConnectorTokenRequestSubjectOwnedTypes.firstOrNull { (keys, _) ->
+                        keys.any(node::has)
+                    }
+                    ?.second
+            val objectTypes: List<Class<out GetConnectorTokenRequestSubject>> =
+                listOf(
+                    GetConnectorTokenRequestSubjectTypeApp::class.java,
+                    GetConnectorTokenRequestSubjectTypeUser::class.java,
+                    GetConnectorTokenRequestSubjectTypeJwtBearer::class.java,
+                    GetConnectorTokenRequestSubjectTypeToken::class.java,
+                    GetConnectorTokenRequestSubjectTypeOther::class.java,
+                )
+            dev.octri.showcase.vercel
+                .sdkObjectBranch(
+                    mapper,
+                    node,
+                    listOfNotNull(ownedType) + objectTypes,
+                )
+                ?.let {
+                    return it
+                }
             return when {
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    GetConnectorTokenRequestSubject::class.java,
-                    "no GetConnectorTokenRequestSubject branch accepts this payload")
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        GetConnectorTokenRequestSubject::class.java,
+                        "no GetConnectorTokenRequestSubject branch accepts this payload",
+                    )
             }
         }
     }
 }
 
-internal val GetConnectorTokenRequestSubjectOwnedTypes: List<Pair<List<String>, Class<out GetConnectorTokenRequestSubject>>> =
+internal val GetConnectorTokenRequestSubjectOwnedTypes:
+    List<Pair<List<String>, Class<out GetConnectorTokenRequestSubject>>> =
     listOf(
-    listOf("id", "issuer") to GetConnectorTokenRequestSubjectTypeUser::class.java,
-    listOf("sub", "iss", "aud", "additionalClaims") to GetConnectorTokenRequestSubjectTypeJwtBearer::class.java,
-    listOf("token") to GetConnectorTokenRequestSubjectTypeToken::class.java,
-)
+        listOf("id", "issuer") to GetConnectorTokenRequestSubjectTypeUser::class.java,
+        listOf("sub", "iss", "aud", "additionalClaims") to
+            GetConnectorTokenRequestSubjectTypeJwtBearer::class.java,
+        listOf("token") to GetConnectorTokenRequestSubjectTypeToken::class.java,
+    )

@@ -17,54 +17,39 @@ import com.fasterxml.jackson.databind.exc.MismatchedInputException
 import dev.octri.showcase.vercel.SdkResource
 
 data class ListAccessGroupsResponseObjectAccessGroupsItem(
-    /**
-     * ID of the access group.
-     */
+    /** ID of the access group. */
     val accessGroupId: String,
-    /**
-     * Timestamp in milliseconds when the access group was created.
-     */
+    /** Timestamp in milliseconds when the access group was created. */
     val createdAt: String,
     val isDsyncManaged: Boolean,
-    /**
-     * Number of members in the access group.
-     */
+    /** Number of members in the access group. */
     val membersCount: Double,
-    /**
-     * The name of this access group.
-     */
+    /** The name of this access group. */
     val name: String,
-    /**
-     * Number of projects in the access group.
-     */
+    /** Number of projects in the access group. */
     val projectsCount: Double,
-    /**
-     * ID of the team that this access group belongs to.
-     */
+    /** ID of the team that this access group belongs to. */
     val teamId: String,
-    /**
-     * Timestamp in milliseconds when the access group was last updated.
-     */
+    /** Timestamp in milliseconds when the access group was last updated. */
     val updatedAt: String,
     val entitlements: List<String>? = null,
     val members: List<String>? = null,
     val projects: List<String>? = null,
     val teamPermissions: List<String>? = null,
-    /**
-     * Roles that the team has in the access group.
-     */
-    val teamRoles: List<String>? = null
+    /** Roles that the team has in the access group. */
+    val teamRoles: List<String>? = null,
 ) : SdkResource()
 
 data class ListAccessGroupsResponseObjectPagination(
     val count: Double,
-    @get:JsonInclude val next: String?
+    @get:JsonInclude val next: String?,
 ) : SdkResource()
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ListAccessGroupsResponseObject(
     val accessGroups: List<ListAccessGroupsResponseObjectAccessGroupsItem>,
-    val pagination: ListAccessGroupsResponseObjectPagination
+    val pagination: ListAccessGroupsResponseObjectPagination,
 ) : SdkResource(), ListAccessGroupsResponse
 
 @JsonDeserialize(using = ListAccessGroupsResponse.Deserializer::class)
@@ -77,9 +62,8 @@ sealed interface ListAccessGroupsResponse {
         ): ListAccessGroupsResponse {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val objectTypes: List<Class<out ListAccessGroupsResponse>> = listOf(
-                ListAccessGroupsResponseObject::class.java
-            )
+            val objectTypes: List<Class<out ListAccessGroupsResponse>> =
+                listOf(ListAccessGroupsResponseObject::class.java)
             for (objectType in objectTypes) {
                 try {
                     return mapper.convertValue(node, objectType)
@@ -88,16 +72,22 @@ sealed interface ListAccessGroupsResponse {
                 }
             }
             return when {
-                node.isObject -> MapValue(mapper.convertValue(node, object : TypeReference<Map<String, Any>>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    ListAccessGroupsResponse::class.java,
-                    "no ListAccessGroupsResponse branch accepts this payload")
+                node.isObject ->
+                    MapValue(
+                        mapper.convertValue(node, object : TypeReference<Map<String, Any>>() {})
+                    )
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        ListAccessGroupsResponse::class.java,
+                        "no ListAccessGroupsResponse branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class MapValue(@get:JsonValue val value: Map<String, Any>) : ListAccessGroupsResponse
 
     companion object {

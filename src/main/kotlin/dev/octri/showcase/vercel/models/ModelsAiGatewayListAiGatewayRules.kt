@@ -8,5 +8,5 @@ import dev.octri.showcase.vercel.SdkResource
 
 data class AiGatewayRuleList(
     @get:JsonInclude val nextCursor: String?,
-    val rules: List<AiGatewayRule>
+    val rules: List<AiGatewayRule>,
 ) : SdkResource()

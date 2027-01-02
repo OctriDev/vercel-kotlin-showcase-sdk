@@ -16,92 +16,57 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import com.fasterxml.jackson.databind.exc.MismatchedInputException
 import dev.octri.showcase.vercel.SdkResource
 
-/**
- * This object contains information related to a Vercel Sandbox Drive.
- */
+/** This object contains information related to a Vercel Sandbox Drive. */
 data class Drive(
-    /**
-     * The time when the drive was created, in milliseconds since the epoch.
-     */
+    /** The time when the drive was created, in milliseconds since the epoch. */
     val createdAt: Double,
-    /**
-     * The unique drive ID.
-     */
+    /** The unique drive ID. */
     val id: String,
-    /**
-     * The maximum drive size in bytes.
-     */
+    /** The maximum drive size in bytes. */
     val maxSizeBytes: Double,
-    /**
-     * The unique drive name within the project.
-     */
+    /** The unique drive name within the project. */
     val name: String,
-    /**
-     * The project that owns the drive.
-     */
+    /** The project that owns the drive. */
     val projectId: String,
-    /**
-     * The region where the drive is stored.
-     */
+    /** The region where the drive is stored. */
     val region: String,
-    /**
-     * The last time the drive was updated, in milliseconds since the epoch.
-     */
+    /** The last time the drive was updated, in milliseconds since the epoch. */
     val updatedAt: Double,
-    /**
-     * Current sandbox name the drive is attached to, if any.
-     */
+    /** Current sandbox name the drive is attached to, if any. */
     val currentSandboxName: String? = null,
-    /**
-     * Current session ID the drive is attached to, if any.
-     */
+    /** Current session ID the drive is attached to, if any. */
     val currentSessionId: String? = null,
-    /**
-     * The ID of the source drive when this drive is a fork.
-     */
+    /** The ID of the source drive when this drive is a fork. */
     val parentDriveId: String? = null,
-    /**
-     * The ID of the original drive at the root of this fork.
-     */
+    /** The ID of the original drive at the root of this fork. */
     val rootDriveId: String? = null,
-    /**
-     * Whether this drive is managed by v0 on the customer's behalf.
-     */
-    val v0: Boolean? = null
+    /** Whether this drive is managed by v0 on the customer's behalf. */
+    val v0: Boolean? = null,
 ) : SdkResource()
 
-/**
- * Keep-last snapshot configuration.
- */
+/** Keep-last snapshot configuration. */
 data class NamedSandboxKeepLastSnapshots(
-    /**
-     * Number of most recent snapshots to keep.
-     */
+    /** Number of most recent snapshots to keep. */
     val count: Double,
-    /**
-     * Whether to immediately delete evicted snapshots.
-     */
+    /** Whether to immediately delete evicted snapshots. */
     val deleteEvicted: Boolean,
-    /**
-     * Expiration time in milliseconds for kept snapshots.
-     */
-    val expiration: Double? = null
+    /** Expiration time in milliseconds for kept snapshots. */
+    val expiration: Double? = null,
 ) : SdkResource()
 
-/**
- * Key-value pairs of mount path and drive.
- */
+/** Key-value pairs of mount path and drive. */
 data class NamedSandboxMountsValue(
     val drive: String,
     val mode: NamedSandboxMountsValueModeEnum? = null,
-    val snapshot: String? = null
+    val snapshot: String? = null,
 ) : SdkResource()
 
-class NamedSandboxMountsValueModeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is NamedSandboxMountsValueModeEnum && value == other.value
+class NamedSandboxMountsValueModeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is NamedSandboxMountsValueModeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -111,26 +76,26 @@ class NamedSandboxMountsValueModeEnum private constructor(
         @JvmField val SNAPSHOT = NamedSandboxMountsValueModeEnum("snapshot")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = NamedSandboxMountsValueModeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = NamedSandboxMountsValueModeEnum(value)
     }
 }
 
-/**
- * Network policy configuration.
- */
+/** Network policy configuration. */
 data class NamedSandboxNetworkPolicy(
     val mode: NamedSandboxNetworkPolicyModeEnum,
     @JsonProperty("allowedCIDRs") val allowedCidrs: List<String>? = null,
     val allowedDomains: List<String>? = null,
     @JsonProperty("deniedCIDRs") val deniedCidrs: List<String>? = null,
-    val s3Key: String? = null
+    val s3Key: String? = null,
 ) : SdkResource()
 
-class NamedSandboxNetworkPolicyModeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is NamedSandboxNetworkPolicyModeEnum && value == other.value
+class NamedSandboxNetworkPolicyModeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is NamedSandboxNetworkPolicyModeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -142,143 +107,89 @@ class NamedSandboxNetworkPolicyModeEnum private constructor(
         @JvmField val DENY_ALL = NamedSandboxNetworkPolicyModeEnum("deny-all")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = NamedSandboxNetworkPolicyModeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = NamedSandboxNetworkPolicyModeEnum(value)
     }
 }
 
-/**
- * This object contains information related to a Vercel NamedSandbox.
- */
+/** This object contains information related to a Vercel NamedSandbox. */
 data class NamedSandbox(
-    /**
-     * The time when the named sandbox was created, in milliseconds since the epoch.
-     */
+    /** The time when the named sandbox was created, in milliseconds since the epoch. */
     val createdAt: Double,
-    /**
-     * Current session ID the sandbox is pointing to.
-     */
+    /** Current session ID the sandbox is pointing to. */
     val currentSessionId: String,
-    /**
-     * The unique identifier of the sandbox.
-     */
+    /** The unique identifier of the sandbox. */
     val name: String,
-    /**
-     * Whether the sandbox persists its state across restarts via automatic snapshots.
-     */
+    /** Whether the sandbox persists its state across restarts via automatic snapshots. */
     val persistent: Boolean,
-    /**
-     * The status of the current sandbox.
-     */
+    /** The status of the current sandbox. */
     val status: NamedSandboxStatusEnum,
-    /**
-     * The time when the sandbox status was last updated, in milliseconds since the epoch.
-     */
+    /** The time when the sandbox status was last updated, in milliseconds since the epoch. */
     val statusUpdatedAt: Double,
-    /**
-     * The time when the named sandbox was last updated, in milliseconds since the epoch.
-     */
+    /** The time when the named sandbox was last updated, in milliseconds since the epoch. */
     val updatedAt: Double,
-    /**
-     * CPU architecture of the sandbox. This value does not change.
-     */
+    /** CPU architecture of the sandbox. This value does not change. */
     val architecture: NamedSandboxArchitectureEnum? = null,
-    /**
-     * Current snapshot ID that the named sandbox is pointing to.
-     */
+    /** Current snapshot ID that the named sandbox is pointing to. */
     val currentSnapshotId: String? = null,
-    /**
-     * The working directory of the sandbox.
-     */
+    /** The working directory of the sandbox. */
     val cwd: String? = null,
     /**
-     * The time at which the currently running sandbox will time out, in milliseconds since the epoch. Only present
-     * while a session is running.
+     * The time at which the currently running sandbox will time out, in milliseconds since the
+     * epoch. Only present while a session is running.
      */
     val expiresAt: Double? = null,
-    /**
-     * The regions the sandbox fails over to. Empty when it does not fail over.
-     */
+    /** The regions the sandbox fails over to. Empty when it does not fail over. */
     val failoverRegions: List<NamedSandboxFailoverRegionsItemEnum>? = null,
     /**
      * Owner-qualified, digest-pinned reference of the container image the sandbox was created from
      * ("{team}/{project}/{repository}@{manifestDigest}").
      */
     val image: String? = null,
-    /**
-     * Keep-last snapshot configuration.
-     */
+    /** Keep-last snapshot configuration. */
     val keepLastSnapshots: NamedSandboxKeepLastSnapshots? = null,
-    /**
-     * Memory allocated in MB.
-     */
+    /** Memory allocated in MB. */
     val memory: Double? = null,
-    /**
-     * Key-value pairs of mount path and drive.
-     */
+    /** Key-value pairs of mount path and drive. */
     val mounts: Map<String, NamedSandboxMountsValue>? = null,
-    /**
-     * The Connect network id for the target Secure Compute private network.
-     */
+    /** The Connect network id for the target Secure Compute private network. */
     val networkId: String? = null,
-    /**
-     * Network policy configuration.
-     */
+    /** Network policy configuration. */
     val networkPolicy: NamedSandboxNetworkPolicy? = null,
     /**
-     * The region the sandbox is pinned to: the region stored on the sandbox, otherwise the platform default. Where a
-     * running session actually landed is reported by `session.region`.
+     * The region the sandbox is pinned to: the region stored on the sandbox, otherwise the platform
+     * default. Where a running session actually landed is reported by `session.region`.
      */
     val region: String? = null,
-    /**
-     * Runtime identifier.
-     */
+    /** Runtime identifier. */
     val runtime: String? = null,
-    /**
-     * Default snapshot expiration time in milliseconds. 0 means no expiration.
-     */
+    /** Default snapshot expiration time in milliseconds. 0 means no expiration. */
     val snapshotExpiration: Double? = null,
-    /**
-     * Key-value tags attached to the named sandbox.
-     */
+    /** Key-value tags attached to the named sandbox. */
     val tags: Map<String, String>? = null,
-    /**
-     * Timeout in milliseconds.
-     */
+    /** Timeout in milliseconds. */
     val timeout: Double? = null,
-    /**
-     * Cumulative active CPU duration in milliseconds across all sandbox runs.
-     */
+    /** Cumulative active CPU duration in milliseconds across all sandbox runs. */
     val totalActiveCpuDurationMs: Double? = null,
-    /**
-     * Cumulative wall-clock duration in milliseconds across all sandbox runs.
-     */
+    /** Cumulative wall-clock duration in milliseconds across all sandbox runs. */
     val totalDurationMs: Double? = null,
-    /**
-     * Cumulative egress bytes across all sandbox runs.
-     */
+    /** Cumulative egress bytes across all sandbox runs. */
     val totalEgressBytes: Double? = null,
-    /**
-     * Cumulative ingress bytes across all sandbox runs.
-     */
+    /** Cumulative ingress bytes across all sandbox runs. */
     val totalIngressBytes: Double? = null,
-    /**
-     * Whether this sandbox is managed by v0 on the customer's behalf.
-     */
+    /** Whether this sandbox is managed by v0 on the customer's behalf. */
     val v0: Boolean? = null,
-    /**
-     * Number of virtual CPUs allocated.
-     */
-    val vcpus: Double? = null
+    /** Number of virtual CPUs allocated. */
+    val vcpus: Double? = null,
 ) : SdkResource()
 
-/**
- * The status of the current sandbox.
- */
-class NamedSandboxStatusEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is NamedSandboxStatusEnum && value == other.value
+/** The status of the current sandbox. */
+class NamedSandboxStatusEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is NamedSandboxStatusEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -288,18 +199,18 @@ class NamedSandboxStatusEnum private constructor(
         @JvmField val STOPPING = NamedSandboxStatusEnum("stopping")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = NamedSandboxStatusEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = NamedSandboxStatusEnum(value)
     }
 }
 
-/**
- * CPU architecture of the sandbox. This value does not change.
- */
-class NamedSandboxArchitectureEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is NamedSandboxArchitectureEnum && value == other.value
+/** CPU architecture of the sandbox. This value does not change. */
+class NamedSandboxArchitectureEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is NamedSandboxArchitectureEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -308,18 +219,18 @@ class NamedSandboxArchitectureEnum private constructor(
         @JvmField val ARM64 = NamedSandboxArchitectureEnum("arm64")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = NamedSandboxArchitectureEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = NamedSandboxArchitectureEnum(value)
     }
 }
 
-/**
- * The regions the sandbox fails over to. Empty when it does not fail over.
- */
-class NamedSandboxFailoverRegionsItemEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is NamedSandboxFailoverRegionsItemEnum && value == other.value
+/** The regions the sandbox fails over to. Empty when it does not fail over. */
+class NamedSandboxFailoverRegionsItemEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is NamedSandboxFailoverRegionsItemEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -345,39 +256,44 @@ class NamedSandboxFailoverRegionsItemEnum private constructor(
         @JvmField val YUL1 = NamedSandboxFailoverRegionsItemEnum("yul1")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = NamedSandboxFailoverRegionsItemEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = NamedSandboxFailoverRegionsItemEnum(value)
     }
 }
 
 data class RunSessionCommandResponseWithObjectDataData(
     val code: RunSessionCommandResponseWithObjectDataDataCodeEnum,
-    val message: RunSessionCommandResponseWithObjectDataDataMessageEnum
+    val message: RunSessionCommandResponseWithObjectDataDataMessageEnum,
 ) : SdkResource()
 
-class RunSessionCommandResponseWithObjectDataDataCodeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class RunSessionCommandResponseWithObjectDataDataCodeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is RunSessionCommandResponseWithObjectDataDataCodeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val SANDBOX_STREAM_CLOSED = RunSessionCommandResponseWithObjectDataDataCodeEnum("sandbox_stream_closed")
+        val SANDBOX_STREAM_CLOSED =
+            RunSessionCommandResponseWithObjectDataDataCodeEnum("sandbox_stream_closed")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = RunSessionCommandResponseWithObjectDataDataCodeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = RunSessionCommandResponseWithObjectDataDataCodeEnum(value)
     }
 }
 
-class RunSessionCommandResponseWithObjectDataDataMessageEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class RunSessionCommandResponseWithObjectDataDataMessageEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is RunSessionCommandResponseWithObjectDataDataMessageEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -385,34 +301,36 @@ class RunSessionCommandResponseWithObjectDataDataMessageEnum private constructor
         @JvmField
         val SANDBOX_STREAM_WAS_CLOSED_AND_IS_NOT_ACCEPTING_COMMANDS =
             RunSessionCommandResponseWithObjectDataDataMessageEnum(
-            "Sandbox stream was closed and is not accepting commands."
-        )
+                "Sandbox stream was closed and is not accepting commands."
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = RunSessionCommandResponseWithObjectDataDataMessageEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = RunSessionCommandResponseWithObjectDataDataMessageEnum(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class RunSessionCommandResponseWithObjectData(
     val data: RunSessionCommandResponseWithObjectDataData,
-    val stream: String
+    val stream: String,
 ) : SdkResource(), RunSessionCommandResponse
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class RunSessionCommandResponseWithCommand(
-    /**
-     * This object represents a command run in a Vercel Sandbox session (v2 API).
-     */
+    /** This object represents a command run in a Vercel Sandbox session (v2 API). */
     val command: SessionCommand,
     val data: String,
-    val stream: String
+    val stream: String,
 ) : SdkResource(), RunSessionCommandResponse
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class RunSessionCommandResponseWithStringDataAndOnlyDataAndStream(
     val data: String,
-    val stream: String
+    val stream: String,
 ) : SdkResource(), RunSessionCommandResponse
 
 @JsonDeserialize(using = RunSessionCommandResponse.Deserializer::class)
@@ -425,104 +343,87 @@ sealed interface RunSessionCommandResponse {
         ): RunSessionCommandResponse {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val ownedType = RunSessionCommandResponseOwnedTypes.firstOrNull { (keys, _) -> keys.any(node::has) }?.second
-            val objectTypes: List<Class<out RunSessionCommandResponse>> = listOf(
-                RunSessionCommandResponseWithObjectData::class.java,
-                RunSessionCommandResponseWithCommand::class.java,
-                RunSessionCommandResponseWithStringDataAndOnlyDataAndStream::class.java
-            )
-            dev.octri.showcase.vercel.sdkObjectBranch(
-                mapper,
-                node,
-                listOfNotNull(ownedType) + objectTypes
-            )?.let { return it }
+            val ownedType =
+                RunSessionCommandResponseOwnedTypes.firstOrNull { (keys, _) -> keys.any(node::has) }
+                    ?.second
+            val objectTypes: List<Class<out RunSessionCommandResponse>> =
+                listOf(
+                    RunSessionCommandResponseWithObjectData::class.java,
+                    RunSessionCommandResponseWithCommand::class.java,
+                    RunSessionCommandResponseWithStringDataAndOnlyDataAndStream::class.java,
+                )
+            dev.octri.showcase.vercel
+                .sdkObjectBranch(
+                    mapper,
+                    node,
+                    listOfNotNull(ownedType) + objectTypes,
+                )
+                ?.let {
+                    return it
+                }
             return when {
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    RunSessionCommandResponse::class.java,
-                    "no RunSessionCommandResponse branch accepts this payload")
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        RunSessionCommandResponse::class.java,
+                        "no RunSessionCommandResponse branch accepts this payload",
+                    )
             }
         }
     }
 }
 
-internal val RunSessionCommandResponseOwnedTypes: List<Pair<List<String>, Class<out RunSessionCommandResponse>>> =
-    listOf(
-    listOf("command") to RunSessionCommandResponseWithCommand::class.java,
-)
+internal val RunSessionCommandResponseOwnedTypes:
+    List<Pair<List<String>, Class<out RunSessionCommandResponse>>> =
+    listOf(listOf("command") to RunSessionCommandResponseWithCommand::class.java)
 
-/**
- * This object contains information related to a Snapshot of a Vercel Sandbox session (v2 API).
- */
+/** This object contains information related to a Snapshot of a Vercel Sandbox session (v2 API). */
 data class Snapshot(
-    /**
-     * The time when the snapshot was created, in milliseconds since the epoch.
-     */
+    /** The time when the snapshot was created, in milliseconds since the epoch. */
     val createdAt: Double,
-    /**
-     * The unique identifier of the snapshot.
-     */
+    /** The unique identifier of the snapshot. */
     val id: String,
     /**
-     * The last time the snapshot was used (e.g. to resume or create a sandbox), in milliseconds since the epoch. Falls
-     * back to `createdAt` for older snapshots that predate this field.
+     * The last time the snapshot was used (e.g. to resume or create a sandbox), in milliseconds
+     * since the epoch. Falls back to `createdAt` for older snapshots that predate this field.
      */
     val lastUsedAt: Double,
-    /**
-     * The size of the snapshot in bytes.
-     */
+    /** The size of the snapshot in bytes. */
     val sizeBytes: Double,
-    /**
-     * The unique identifier of the session from which the snapshot was created.
-     */
+    /** The unique identifier of the session from which the snapshot was created. */
     val sourceSessionId: String,
-    /**
-     * The status of the snapshot.
-     */
+    /** The status of the snapshot. */
     val status: SnapshotStatusEnum,
-    /**
-     * The last time the snapshot was updated, in milliseconds since the epoch.
-     */
+    /** The last time the snapshot was updated, in milliseconds since the epoch. */
     val updatedAt: Double,
-    /**
-     * CPU architecture required to restore the snapshot.
-     */
+    /** CPU architecture required to restore the snapshot. */
     val architecture: SnapshotArchitectureEnum? = null,
-    /**
-     * The method used to create the snapshot.
-     */
+    /** The method used to create the snapshot. */
     val creationMethod: SnapshotCreationMethodEnum? = null,
     /**
-     * The time when the snapshot will expire, in milliseconds since the epoch. If not set, the snapshot does not have
-     * any expiration.
+     * The time when the snapshot will expire, in milliseconds since the epoch. If not set, the
+     * snapshot does not have any expiration.
      */
     val expiresAt: Double? = null,
     /**
-     * The unique identifier of the parent snapshot, if this snapshot was created from another snapshot.
+     * The unique identifier of the parent snapshot, if this snapshot was created from another
+     * snapshot.
      */
     val parentId: String? = null,
-    /**
-     * The region where the snapshot is stored.
-     */
+    /** The region where the snapshot is stored. */
     val region: String? = null,
-    /**
-     * The regions where the snapshot is available.
-     */
+    /** The regions where the snapshot is available. */
     val regions: List<String>? = null,
-    /**
-     * Whether this snapshot is managed by v0 on the customer's behalf.
-     */
-    val v0: Boolean? = null
+    /** Whether this snapshot is managed by v0 on the customer's behalf. */
+    val v0: Boolean? = null,
 ) : SdkResource()
 
-/**
- * The status of the snapshot.
- */
-class SnapshotStatusEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The status of the snapshot. */
+class SnapshotStatusEnum private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean = other is SnapshotStatusEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -532,18 +433,18 @@ class SnapshotStatusEnum private constructor(
         @JvmField val FAILED = SnapshotStatusEnum("failed")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = SnapshotStatusEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = SnapshotStatusEnum(value)
     }
 }
 
-/**
- * CPU architecture required to restore the snapshot.
- */
-class SnapshotArchitectureEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is SnapshotArchitectureEnum && value == other.value
+/** CPU architecture required to restore the snapshot. */
+class SnapshotArchitectureEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is SnapshotArchitectureEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -552,18 +453,18 @@ class SnapshotArchitectureEnum private constructor(
         @JvmField val ARM64 = SnapshotArchitectureEnum("arm64")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = SnapshotArchitectureEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = SnapshotArchitectureEnum(value)
     }
 }
 
-/**
- * The method used to create the snapshot.
- */
-class SnapshotCreationMethodEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is SnapshotCreationMethodEnum && value == other.value
+/** The method used to create the snapshot. */
+class SnapshotCreationMethodEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is SnapshotCreationMethodEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -572,34 +473,35 @@ class SnapshotCreationMethodEnum private constructor(
         @JvmField val MANUAL = SnapshotCreationMethodEnum("manual")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = SnapshotCreationMethodEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = SnapshotCreationMethodEnum(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class StopSessionResponseWithOnlySession(
     /**
-     * This object contains information related to a Vercel Sandbox Session. v2 endpoints return "session" instead of
-     * "sandbox" as the response wrapper key.
+     * This object contains information related to a Vercel Sandbox Session. v2 endpoints return
+     * "session" instead of "sandbox" as the response wrapper key.
      */
     val session: Session
 ) : SdkResource(), StopSessionResponse
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class StopSessionResponseWithSandbox(
-    /**
-     * This object contains information related to a Vercel NamedSandbox.
-     */
+    /** This object contains information related to a Vercel NamedSandbox. */
     val sandbox: NamedSandbox,
     /**
-     * This object contains information related to a Vercel Sandbox Session. v2 endpoints return "session" instead of
-     * "sandbox" as the response wrapper key.
+     * This object contains information related to a Vercel Sandbox Session. v2 endpoints return
+     * "session" instead of "sandbox" as the response wrapper key.
      */
     val session: Session,
     /**
      * This object contains information related to a Snapshot of a Vercel Sandbox session (v2 API).
      */
-    val snapshot: Snapshot
+    val snapshot: Snapshot,
 ) : SdkResource(), StopSessionResponse
 
 @JsonDeserialize(using = StopSessionResponse.Deserializer::class)
@@ -612,24 +514,35 @@ sealed interface StopSessionResponse {
         ): StopSessionResponse {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val ownedType = StopSessionResponseOwnedTypes.firstOrNull { (keys, _) -> keys.any(node::has) }?.second
-            val objectTypes: List<Class<out StopSessionResponse>> = listOf(
-                StopSessionResponseWithOnlySession::class.java,
-                StopSessionResponseWithSandbox::class.java
-            )
-            dev.octri.showcase.vercel.sdkObjectBranch(
-                mapper,
-                node,
-                listOfNotNull(ownedType) + objectTypes
-            )?.let { return it }
+            val ownedType =
+                StopSessionResponseOwnedTypes.firstOrNull { (keys, _) -> keys.any(node::has) }
+                    ?.second
+            val objectTypes: List<Class<out StopSessionResponse>> =
+                listOf(
+                    StopSessionResponseWithOnlySession::class.java,
+                    StopSessionResponseWithSandbox::class.java,
+                )
+            dev.octri.showcase.vercel
+                .sdkObjectBranch(
+                    mapper,
+                    node,
+                    listOfNotNull(ownedType) + objectTypes,
+                )
+                ?.let {
+                    return it
+                }
             return when {
-                else -> throw MismatchedInputException.from(
-                    parser, StopSessionResponse::class.java, "no StopSessionResponse branch accepts this payload")
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        StopSessionResponse::class.java,
+                        "no StopSessionResponse branch accepts this payload",
+                    )
             }
         }
     }
 }
 
-internal val StopSessionResponseOwnedTypes: List<Pair<List<String>, Class<out StopSessionResponse>>> = listOf(
-    listOf("sandbox", "snapshot") to StopSessionResponseWithSandbox::class.java,
-)
+internal val StopSessionResponseOwnedTypes:
+    List<Pair<List<String>, Class<out StopSessionResponse>>> =
+    listOf(listOf("sandbox", "snapshot") to StopSessionResponseWithSandbox::class.java)

@@ -8,12 +8,13 @@ import com.fasterxml.jackson.annotation.JsonProperty
 import com.fasterxml.jackson.annotation.JsonValue
 import dev.octri.showcase.vercel.SdkResource
 
-class GetDeploymentResponseLambdasConfigFunctionTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class GetDeploymentResponseLambdasConfigFunctionTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is GetDeploymentResponseLambdasConfigFunctionTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -22,25 +23,27 @@ class GetDeploymentResponseLambdasConfigFunctionTypeEnum private constructor(
         @JvmField val STANDARD = GetDeploymentResponseLambdasConfigFunctionTypeEnum("standard")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = GetDeploymentResponseLambdasConfigFunctionTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = GetDeploymentResponseLambdasConfigFunctionTypeEnum(value)
     }
 }
 
 data class GetDeploymentResponseLambdasCronsItem(
     val path: String,
-    val schedule: String
+    val schedule: String,
 ) : SdkResource()
 
 data class GetDeploymentResponseLambdasFunctionsValueAffinity(
     val mode: GetDeploymentResponseLambdasFunctionsValueAffinityModeEnum
 ) : SdkResource()
 
-class GetDeploymentResponseLambdasFunctionsValueAffinityModeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class GetDeploymentResponseLambdasFunctionsValueAffinityModeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is GetDeploymentResponseLambdasFunctionsValueAffinityModeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -48,7 +51,9 @@ class GetDeploymentResponseLambdasFunctionsValueAffinityModeEnum private constru
         @JvmField val STRICT = GetDeploymentResponseLambdasFunctionsValueAffinityModeEnum("strict")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = GetDeploymentResponseLambdasFunctionsValueAffinityModeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            GetDeploymentResponseLambdasFunctionsValueAffinityModeEnum(value)
     }
 }
 
@@ -56,7 +61,9 @@ data class GetDeploymentResponseLambdasFunctionsValue(
     val affinity: GetDeploymentResponseLambdasFunctionsValueAffinity? = null,
     val architecture: GetDeploymentResponseLambdasFunctionsValueArchitectureEnum? = null,
     val excludeFiles: String? = null,
-    val experimentalTriggers: List<GetDeploymentResponseLambdasFunctionsValueExperimentalTriggersItem>? = null,
+    val experimentalTriggers:
+        List<GetDeploymentResponseLambdasFunctionsValueExperimentalTriggersItem>? =
+        null,
     val functionFailoverRegions: List<String>? = null,
     val includeFiles: String? = null,
     val maxConcurrency: Double? = null,
@@ -64,15 +71,16 @@ data class GetDeploymentResponseLambdasFunctionsValue(
     val memory: Double? = null,
     val regions: List<String>? = null,
     val runtime: String? = null,
-    val supportsCancellation: Boolean? = null
+    val supportsCancellation: Boolean? = null,
 ) : SdkResource()
 
-class GetDeploymentResponseLambdasFunctionsValueArchitectureEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class GetDeploymentResponseLambdasFunctionsValueArchitectureEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is GetDeploymentResponseLambdasFunctionsValueArchitectureEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -81,70 +89,69 @@ class GetDeploymentResponseLambdasFunctionsValueArchitectureEnum private constru
         @JvmField val X86_64 = GetDeploymentResponseLambdasFunctionsValueArchitectureEnum("x86_64")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = GetDeploymentResponseLambdasFunctionsValueArchitectureEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            GetDeploymentResponseLambdasFunctionsValueArchitectureEnum(value)
     }
 }
 
 data class GetDeploymentResponseLambdasImagesLocalPatternsItem(
     /**
-     * Can be literal or wildcard. Single `*` matches a single path segment. Double `**` matches any number of path
-     * segments.
+     * Can be literal or wildcard. Single `*` matches a single path segment. Double `**` matches any
+     * number of path segments.
      */
     val pathname: String? = null,
-    /**
-     * Can be literal query string such as `?v=1` or empty string meaning no query string.
-     */
-    val search: String? = null
+    /** Can be literal query string such as `?v=1` or empty string meaning no query string. */
+    val search: String? = null,
 ) : SdkResource()
 
 data class GetDeploymentResponseLambdasImagesRemotePatternsItem(
     /**
-     * Can be literal or wildcard. Single `*` matches a single subdomain. Double `**` matches any number of subdomains.
+     * Can be literal or wildcard. Single `*` matches a single subdomain. Double `**` matches any
+     * number of subdomains.
      */
     val hostname: String,
     /**
-     * Can be literal or wildcard. Single `*` matches a single path segment. Double `**` matches any number of path
-     * segments.
+     * Can be literal or wildcard. Single `*` matches a single path segment. Double `**` matches any
+     * number of path segments.
      */
     val pathname: String? = null,
-    /**
-     * Can be literal port such as `8080` or empty string meaning no port.
-     */
+    /** Can be literal port such as `8080` or empty string meaning no port. */
     val port: String? = null,
-    /**
-     * Must be `http` or `https`.
-     */
+    /** Must be `http` or `https`. */
     val protocol: GetDeploymentResponseLambdasImagesRemotePatternsItemProtocolEnum? = null,
-    /**
-     * Can be literal query string such as `?v=1` or empty string meaning no query string.
-     */
-    val search: String? = null
+    /** Can be literal query string such as `?v=1` or empty string meaning no query string. */
+    val search: String? = null,
 ) : SdkResource()
 
-/**
- * Must be `http` or `https`.
- */
-class GetDeploymentResponseLambdasImagesRemotePatternsItemProtocolEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** Must be `http` or `https`. */
+class GetDeploymentResponseLambdasImagesRemotePatternsItemProtocolEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is GetDeploymentResponseLambdasImagesRemotePatternsItemProtocolEnum && value == other.value
+        other is GetDeploymentResponseLambdasImagesRemotePatternsItemProtocolEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val HTTP = GetDeploymentResponseLambdasImagesRemotePatternsItemProtocolEnum("http")
-        @JvmField val HTTPS = GetDeploymentResponseLambdasImagesRemotePatternsItemProtocolEnum("https")
+        @JvmField
+        val HTTP = GetDeploymentResponseLambdasImagesRemotePatternsItemProtocolEnum("http")
+        @JvmField
+        val HTTPS = GetDeploymentResponseLambdasImagesRemotePatternsItemProtocolEnum("https")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = GetDeploymentResponseLambdasImagesRemotePatternsItemProtocolEnum(value)
+        fun fromValue(value: String) =
+            GetDeploymentResponseLambdasImagesRemotePatternsItemProtocolEnum(value)
     }
 }
 
 data class GetDeploymentResponseLambdasImages(
-    val contentDispositionType: GetDeploymentResponseLambdasImagesContentDispositionTypeEnum? = null,
+    val contentDispositionType: GetDeploymentResponseLambdasImagesContentDispositionTypeEnum? =
+        null,
     val contentSecurityPolicy: String? = null,
     @JsonProperty("dangerouslyAllowSVG") val dangerouslyAllowSvg: Boolean? = null,
     val domains: List<String>? = null,
@@ -153,33 +160,40 @@ data class GetDeploymentResponseLambdasImages(
     @JsonProperty("minimumCacheTTL") val minimumCacheTtl: Double? = null,
     val qualities: List<Double>? = null,
     val remotePatterns: List<GetDeploymentResponseLambdasImagesRemotePatternsItem>? = null,
-    val sizes: List<Double>? = null
+    val sizes: List<Double>? = null,
 ) : SdkResource()
 
-class GetDeploymentResponseLambdasImagesContentDispositionTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class GetDeploymentResponseLambdasImagesContentDispositionTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is GetDeploymentResponseLambdasImagesContentDispositionTypeEnum && value == other.value
+        other is GetDeploymentResponseLambdasImagesContentDispositionTypeEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val ATTACHMENT = GetDeploymentResponseLambdasImagesContentDispositionTypeEnum("attachment")
-        @JvmField val INLINE = GetDeploymentResponseLambdasImagesContentDispositionTypeEnum("inline")
+        @JvmField
+        val ATTACHMENT = GetDeploymentResponseLambdasImagesContentDispositionTypeEnum("attachment")
+        @JvmField
+        val INLINE = GetDeploymentResponseLambdasImagesContentDispositionTypeEnum("inline")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = GetDeploymentResponseLambdasImagesContentDispositionTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            GetDeploymentResponseLambdasImagesContentDispositionTypeEnum(value)
     }
 }
 
-class GetDeploymentResponseLambdasImagesFormatsItemEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class GetDeploymentResponseLambdasImagesFormatsItemEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is GetDeploymentResponseLambdasImagesFormatsItemEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -188,7 +202,8 @@ class GetDeploymentResponseLambdasImagesFormatsItemEnum private constructor(
         @JvmField val IMAGE_WEBP = GetDeploymentResponseLambdasImagesFormatsItemEnum("image/webp")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = GetDeploymentResponseLambdasImagesFormatsItemEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = GetDeploymentResponseLambdasImagesFormatsItemEnum(value)
     }
 }
 
@@ -198,15 +213,16 @@ data class GetDeploymentResponseLambdasIntegrations(
     val claimedAt: Double? = null,
     val completedAt: Double? = null,
     val skippedAt: Double? = null,
-    val skippedBy: String? = null
+    val skippedBy: String? = null,
 ) : SdkResource()
 
-class GetDeploymentResponseLambdasIntegrationsStatusEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class GetDeploymentResponseLambdasIntegrationsStatusEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is GetDeploymentResponseLambdasIntegrationsStatusEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -218,71 +234,68 @@ class GetDeploymentResponseLambdasIntegrationsStatusEnum private constructor(
         @JvmField val TIMEOUT = GetDeploymentResponseLambdasIntegrationsStatusEnum("timeout")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = GetDeploymentResponseLambdasIntegrationsStatusEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = GetDeploymentResponseLambdasIntegrationsStatusEnum(value)
     }
 }
 
 data class GetDeploymentResponseLambdasLambdasItemOutputItem(
     val functionName: String,
-    val path: String
+    val path: String,
 ) : SdkResource()
 
-/**
- * A partial representation of a Build used by the deployment endpoint.
- */
+/** A partial representation of a Build used by the deployment endpoint. */
 data class GetDeploymentResponseLambdasLambdasItem(
     val id: String,
     val output: List<GetDeploymentResponseLambdasLambdasItemOutputItem>,
     val createdAt: Double? = null,
     val entrypoint: String? = null,
     val readyState: GetDeploymentResponseLambdasLambdasItemReadyStateEnum? = null,
-    val readyStateAt: Double? = null
+    val readyStateAt: Double? = null,
 ) : SdkResource()
 
-class GetDeploymentResponseLambdasLambdasItemReadyStateEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class GetDeploymentResponseLambdasLambdasItemReadyStateEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is GetDeploymentResponseLambdasLambdasItemReadyStateEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField val BUILDING = GetDeploymentResponseLambdasLambdasItemReadyStateEnum("BUILDING")
         @JvmField val ERROR = GetDeploymentResponseLambdasLambdasItemReadyStateEnum("ERROR")
-        @JvmField val INITIALIZING = GetDeploymentResponseLambdasLambdasItemReadyStateEnum("INITIALIZING")
+        @JvmField
+        val INITIALIZING = GetDeploymentResponseLambdasLambdasItemReadyStateEnum("INITIALIZING")
         @JvmField val READY = GetDeploymentResponseLambdasLambdasItemReadyStateEnum("READY")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = GetDeploymentResponseLambdasLambdasItemReadyStateEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = GetDeploymentResponseLambdasLambdasItemReadyStateEnum(value)
     }
 }
 
 /**
- * Present when deployment was created with manual provisioning enabled, either explicitly or via the experimental BYOC
- * git flow. The deployment stays in INITIALIZING until /continue is called.
+ * Present when deployment was created with manual provisioning enabled, either explicitly or via
+ * the experimental BYOC git flow. The deployment stays in INITIALIZING until /continue is called.
  */
 data class GetDeploymentResponseLambdasManualProvisioning(
-    /**
-     * Current provisioning state
-     */
+    /** Current provisioning state */
     val state: GetDeploymentResponseLambdasManualProvisioningStateEnum,
-    /**
-     * Timestamp when manual provisioning completed
-     */
-    val completedAt: Double? = null
+    /** Timestamp when manual provisioning completed */
+    val completedAt: Double? = null,
 ) : SdkResource()
 
-/**
- * Current provisioning state
- */
-class GetDeploymentResponseLambdasManualProvisioningStateEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** Current provisioning state */
+class GetDeploymentResponseLambdasManualProvisioningStateEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is GetDeploymentResponseLambdasManualProvisioningStateEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -292,7 +305,9 @@ class GetDeploymentResponseLambdasManualProvisioningStateEnum private constructo
         @JvmField val TIMEOUT = GetDeploymentResponseLambdasManualProvisioningStateEnum("TIMEOUT")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = GetDeploymentResponseLambdasManualProvisioningStateEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            GetDeploymentResponseLambdasManualProvisioningStateEnum(value)
     }
 }
 
@@ -309,46 +324,33 @@ data class GetDeploymentResponseLambdasOidcTokenClaims(
     @JsonProperty("custom_environment_id") val customEnvironmentId: String? = null,
     @JsonProperty("deployment_id") val deploymentId: String? = null,
     @JsonProperty("mfe_group_ids") val mfeGroupIds: List<String>? = null,
-    val plan: String? = null
+    val plan: String? = null,
 ) : SdkResource()
 
-/**
- * The user on the external platform who triggered the deployment.
- */
+/** The user on the external platform who triggered the deployment. */
 data class GetDeploymentResponseLambdasPlatformCreator(
-    /**
-     * Display name of the platform user.
-     */
+    /** Display name of the platform user. */
     val name: String,
-    /**
-     * URL of the platform user's avatar image.
-     */
-    val avatar: String? = null
+    /** URL of the platform user's avatar image. */
+    val avatar: String? = null,
 ) : SdkResource()
 
-/**
- * Reference back to the entity on the platform that initiated the deployment.
- */
+/** Reference back to the entity on the platform that initiated the deployment. */
 data class GetDeploymentResponseLambdasPlatformOrigin(
-    /**
-     * Whether the value is an opaque identifier or a URL.
-     */
+    /** Whether the value is an opaque identifier or a URL. */
     val type: GetDeploymentResponseLambdasPlatformOriginTypeEnum,
-    /**
-     * The identifier or URL pointing to the originating entity.
-     */
-    val value: String
+    /** The identifier or URL pointing to the originating entity. */
+    val value: String,
 ) : SdkResource()
 
-/**
- * Whether the value is an opaque identifier or a URL.
- */
-class GetDeploymentResponseLambdasPlatformOriginTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** Whether the value is an opaque identifier or a URL. */
+class GetDeploymentResponseLambdasPlatformOriginTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is GetDeploymentResponseLambdasPlatformOriginTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -357,257 +359,301 @@ class GetDeploymentResponseLambdasPlatformOriginTypeEnum private constructor(
         @JvmField val URL = GetDeploymentResponseLambdasPlatformOriginTypeEnum("url")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = GetDeploymentResponseLambdasPlatformOriginTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = GetDeploymentResponseLambdasPlatformOriginTypeEnum(value)
     }
 }
 
-/**
- * The external platform that created the deployment (e.g. its display name).
- */
+/** The external platform that created the deployment (e.g. its display name). */
 data class GetDeploymentResponseLambdasPlatformSource(
-    /**
-     * Display name of the platform.
-     */
+    /** Display name of the platform. */
     val name: String
 ) : SdkResource()
 
 /**
- * Metadata about the source platform that triggered the deployment. Allows us to map a deployment back to a platform
- * (e.g. the chat that created it)
+ * Metadata about the source platform that triggered the deployment. Allows us to map a deployment
+ * back to a platform (e.g. the chat that created it)
  */
 data class GetDeploymentResponseLambdasPlatform(
-    /**
-     * The user on the external platform who triggered the deployment.
-     */
+    /** The user on the external platform who triggered the deployment. */
     val creator: GetDeploymentResponseLambdasPlatformCreator,
-    /**
-     * Reference back to the entity on the platform that initiated the deployment.
-     */
+    /** Reference back to the entity on the platform that initiated the deployment. */
     val origin: GetDeploymentResponseLambdasPlatformOrigin,
-    /**
-     * The external platform that created the deployment (e.g. its display name).
-     */
+    /** The external platform that created the deployment (e.g. its display name). */
     val source: GetDeploymentResponseLambdasPlatformSource,
-    /**
-     * Arbitrary key-value metadata provided by the platform.
-     */
-    val meta: Map<String, String>? = null
+    /** Arbitrary key-value metadata provided by the platform. */
+    val meta: Map<String, String>? = null,
 ) : SdkResource()
 
-/**
- * The public project information associated with the deployment.
- */
+/** The public project information associated with the deployment. */
 data class GetDeploymentResponseLambdasProject(
     val id: String,
     val name: String,
-    val framework: String? = null
+    val framework: String? = null,
 ) : SdkResource()
 
 /**
- * Build machine configuration recorded for this deployment's build. See {@link DeploymentBuildMachine}. Distinct from
- * the team/user `resourceConfig.buildMachine`, which only carries `default`.
+ * Build machine configuration recorded for this deployment's build. See {@link
+ * DeploymentBuildMachine}. Distinct from the team/user `resourceConfig.buildMachine`, which only
+ * carries `default`.
  */
 data class GetDeploymentResponseLambdasResourceConfigBuildMachine(
     /**
-     * Number of cores the build machine ran with. Set at dispatch time once the build lands on a hive.
+     * Number of cores the build machine ran with. Set at dispatch time once the build lands on a
+     * hive.
      */
     val cores: Double? = null,
     /**
-     * The build machine tier included with the customer's plan. For most customers this is standard; enhanced
-     * entitlements include enhanced, while `none` means every build is billed at its purchase type.
+     * The build machine tier included with the customer's plan. For most customers this is
+     * standard; enhanced entitlements include enhanced, while `none` means every build is billed at
+     * its purchase type.
      */
-    val defaultPurchaseType: GetDeploymentResponseLambdasResourceConfigBuildMachineDefaultPurchaseTypeEnum? = null,
+    val defaultPurchaseType:
+        GetDeploymentResponseLambdasResourceConfigBuildMachineDefaultPurchaseTypeEnum? =
+        null,
+    /** Whether the build ran on a fixed or elastic machine. Used to drive billing for the build. */
+    val machineSelectionType:
+        GetDeploymentResponseLambdasResourceConfigBuildMachineMachineSelectionTypeEnum? =
+        null,
     /**
-     * Whether the build ran on a fixed or elastic machine. Used to drive billing for the build.
-     */
-    val machineSelectionType: GetDeploymentResponseLambdasResourceConfigBuildMachineMachineSelectionTypeEnum? = null,
-    /**
-     * Memory, in MiB, the build machine ran with. Set at dispatch time once the build lands on a hive.
+     * Memory, in MiB, the build machine ran with. Set at dispatch time once the build lands on a
+     * hive.
      */
     val memory: Double? = null,
     /**
-     * Machine type which was purchased/selected for this build. `basic` is the 2vCPU tier, recorded on the deployment
-     * so the build pipeline can detect a basic build without consulting the project.
+     * Machine type which was purchased/selected for this build. `basic` is the 2vCPU tier, recorded
+     * on the deployment so the build pipeline can detect a basic build without consulting the
+     * project.
      */
-    val purchaseType: GetDeploymentResponseLambdasResourceConfigBuildMachinePurchaseTypeEnum? = null,
+    val purchaseType: GetDeploymentResponseLambdasResourceConfigBuildMachinePurchaseTypeEnum? =
+        null,
     /**
-     * The setting which selected the build machine when the deployment was created. Frozen here so later project or
-     * team changes do not rewrite its history.
+     * The setting which selected the build machine when the deployment was created. Frozen here so
+     * later project or team changes do not rewrite its history.
      */
-    val selectionSource: GetDeploymentResponseLambdasResourceConfigBuildMachineSelectionSourceEnum? = null
+    val selectionSource:
+        GetDeploymentResponseLambdasResourceConfigBuildMachineSelectionSourceEnum? =
+        null,
 ) : SdkResource()
 
 /**
- * The build machine tier included with the customer's plan. For most customers this is standard; enhanced entitlements
- * include enhanced, while `none` means every build is billed at its purchase type.
+ * The build machine tier included with the customer's plan. For most customers this is standard;
+ * enhanced entitlements include enhanced, while `none` means every build is billed at its purchase
+ * type.
  */
-class GetDeploymentResponseLambdasResourceConfigBuildMachineDefaultPurchaseTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class GetDeploymentResponseLambdasResourceConfigBuildMachineDefaultPurchaseTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is GetDeploymentResponseLambdasResourceConfigBuildMachineDefaultPurchaseTypeEnum && value == other.value
+        other is GetDeploymentResponseLambdasResourceConfigBuildMachineDefaultPurchaseTypeEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val BASIC = GetDeploymentResponseLambdasResourceConfigBuildMachineDefaultPurchaseTypeEnum("basic")
         @JvmField
-        val ENHANCED = GetDeploymentResponseLambdasResourceConfigBuildMachineDefaultPurchaseTypeEnum("enhanced")
-        @JvmField val NONE = GetDeploymentResponseLambdasResourceConfigBuildMachineDefaultPurchaseTypeEnum("none")
+        val BASIC =
+            GetDeploymentResponseLambdasResourceConfigBuildMachineDefaultPurchaseTypeEnum("basic")
         @JvmField
-        val STANDARD = GetDeploymentResponseLambdasResourceConfigBuildMachineDefaultPurchaseTypeEnum("standard")
+        val ENHANCED =
+            GetDeploymentResponseLambdasResourceConfigBuildMachineDefaultPurchaseTypeEnum(
+                "enhanced"
+            )
+        @JvmField
+        val NONE =
+            GetDeploymentResponseLambdasResourceConfigBuildMachineDefaultPurchaseTypeEnum("none")
+        @JvmField
+        val STANDARD =
+            GetDeploymentResponseLambdasResourceConfigBuildMachineDefaultPurchaseTypeEnum(
+                "standard"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = GetDeploymentResponseLambdasResourceConfigBuildMachineDefaultPurchaseTypeEnum(value)
+        fun fromValue(value: String) =
+            GetDeploymentResponseLambdasResourceConfigBuildMachineDefaultPurchaseTypeEnum(value)
+    }
+}
+
+/** Whether the build ran on a fixed or elastic machine. Used to drive billing for the build. */
+class GetDeploymentResponseLambdasResourceConfigBuildMachineMachineSelectionTypeEnum
+private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is GetDeploymentResponseLambdasResourceConfigBuildMachineMachineSelectionTypeEnum &&
+            value == other.value
+
+    override fun hashCode(): Int = value.hashCode()
+
+    override fun toString(): String = value
+
+    companion object {
+
+        @JvmField
+        val ELASTIC =
+            GetDeploymentResponseLambdasResourceConfigBuildMachineMachineSelectionTypeEnum(
+                "elastic"
+            )
+        @JvmField
+        val FIXED =
+            GetDeploymentResponseLambdasResourceConfigBuildMachineMachineSelectionTypeEnum("fixed")
+
+        @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+        @JvmStatic
+        fun fromValue(value: String) =
+            GetDeploymentResponseLambdasResourceConfigBuildMachineMachineSelectionTypeEnum(value)
     }
 }
 
 /**
- * Whether the build ran on a fixed or elastic machine. Used to drive billing for the build.
+ * Machine type which was purchased/selected for this build. `basic` is the 2vCPU tier, recorded on
+ * the deployment so the build pipeline can detect a basic build without consulting the project.
  */
-class GetDeploymentResponseLambdasResourceConfigBuildMachineMachineSelectionTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class GetDeploymentResponseLambdasResourceConfigBuildMachinePurchaseTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is GetDeploymentResponseLambdasResourceConfigBuildMachineMachineSelectionTypeEnum && value == other.value
+        other is GetDeploymentResponseLambdasResourceConfigBuildMachinePurchaseTypeEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val ELASTIC = GetDeploymentResponseLambdasResourceConfigBuildMachineMachineSelectionTypeEnum("elastic")
-        @JvmField val FIXED = GetDeploymentResponseLambdasResourceConfigBuildMachineMachineSelectionTypeEnum("fixed")
+        val BASIC = GetDeploymentResponseLambdasResourceConfigBuildMachinePurchaseTypeEnum("basic")
+        @JvmField
+        val ENHANCED =
+            GetDeploymentResponseLambdasResourceConfigBuildMachinePurchaseTypeEnum("enhanced")
+        @JvmField
+        val STANDARD =
+            GetDeploymentResponseLambdasResourceConfigBuildMachinePurchaseTypeEnum("standard")
+        @JvmField
+        val TURBO = GetDeploymentResponseLambdasResourceConfigBuildMachinePurchaseTypeEnum("turbo")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = GetDeploymentResponseLambdasResourceConfigBuildMachineMachineSelectionTypeEnum(value)
+        fun fromValue(value: String) =
+            GetDeploymentResponseLambdasResourceConfigBuildMachinePurchaseTypeEnum(value)
     }
 }
 
 /**
- * Machine type which was purchased/selected for this build. `basic` is the 2vCPU tier, recorded on the deployment so
- * the build pipeline can detect a basic build without consulting the project.
+ * The setting which selected the build machine when the deployment was created. Frozen here so
+ * later project or team changes do not rewrite its history.
  */
-class GetDeploymentResponseLambdasResourceConfigBuildMachinePurchaseTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class GetDeploymentResponseLambdasResourceConfigBuildMachineSelectionSourceEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is GetDeploymentResponseLambdasResourceConfigBuildMachinePurchaseTypeEnum && value == other.value
+        other is GetDeploymentResponseLambdasResourceConfigBuildMachineSelectionSourceEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
-    override fun toString(): String = value
 
-    companion object {
-
-        @JvmField val BASIC = GetDeploymentResponseLambdasResourceConfigBuildMachinePurchaseTypeEnum("basic")
-        @JvmField val ENHANCED = GetDeploymentResponseLambdasResourceConfigBuildMachinePurchaseTypeEnum("enhanced")
-        @JvmField val STANDARD = GetDeploymentResponseLambdasResourceConfigBuildMachinePurchaseTypeEnum("standard")
-        @JvmField val TURBO = GetDeploymentResponseLambdasResourceConfigBuildMachinePurchaseTypeEnum("turbo")
-
-        @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic
-        fun fromValue(value: String) = GetDeploymentResponseLambdasResourceConfigBuildMachinePurchaseTypeEnum(value)
-    }
-}
-
-/**
- * The setting which selected the build machine when the deployment was created. Frozen here so later project or team
- * changes do not rewrite its history.
- */
-class GetDeploymentResponseLambdasResourceConfigBuildMachineSelectionSourceEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean =
-        other is GetDeploymentResponseLambdasResourceConfigBuildMachineSelectionSourceEnum && value == other.value
-    override fun hashCode(): Int = value.hashCode()
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val DEPLOYMENT_OVERRIDE = GetDeploymentResponseLambdasResourceConfigBuildMachineSelectionSourceEnum("deployment-override")
+        val DEPLOYMENT_OVERRIDE =
+            GetDeploymentResponseLambdasResourceConfigBuildMachineSelectionSourceEnum(
+                "deployment-override"
+            )
         @JvmField
-        val ELASTIC_ALGORITHM = GetDeploymentResponseLambdasResourceConfigBuildMachineSelectionSourceEnum("elastic-algorithm")
+        val ELASTIC_ALGORITHM =
+            GetDeploymentResponseLambdasResourceConfigBuildMachineSelectionSourceEnum(
+                "elastic-algorithm"
+            )
         @JvmField
-        val PLAN_DEFAULT = GetDeploymentResponseLambdasResourceConfigBuildMachineSelectionSourceEnum("plan-default")
+        val PLAN_DEFAULT =
+            GetDeploymentResponseLambdasResourceConfigBuildMachineSelectionSourceEnum(
+                "plan-default"
+            )
         @JvmField
-        val PROJECT_SETTING = GetDeploymentResponseLambdasResourceConfigBuildMachineSelectionSourceEnum("project-setting")
+        val PROJECT_SETTING =
+            GetDeploymentResponseLambdasResourceConfigBuildMachineSelectionSourceEnum(
+                "project-setting"
+            )
         @JvmField
-        val TEAM_ENTITLEMENT = GetDeploymentResponseLambdasResourceConfigBuildMachineSelectionSourceEnum("team-entitlement")
+        val TEAM_ENTITLEMENT =
+            GetDeploymentResponseLambdasResourceConfigBuildMachineSelectionSourceEnum(
+                "team-entitlement"
+            )
         @JvmField
-        val TEAM_SETTING = GetDeploymentResponseLambdasResourceConfigBuildMachineSelectionSourceEnum("team-setting")
+        val TEAM_SETTING =
+            GetDeploymentResponseLambdasResourceConfigBuildMachineSelectionSourceEnum(
+                "team-setting"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = GetDeploymentResponseLambdasResourceConfigBuildMachineSelectionSourceEnum(value)
+        fun fromValue(value: String) =
+            GetDeploymentResponseLambdasResourceConfigBuildMachineSelectionSourceEnum(value)
     }
 }
 
 data class GetDeploymentResponseLambdasResourceConfig(
     /**
-     * Build machine configuration recorded for this deployment's build. See {@link DeploymentBuildMachine}. Distinct
-     * from the team/user `resourceConfig.buildMachine`, which only carries `default`.
+     * Build machine configuration recorded for this deployment's build. See {@link
+     * DeploymentBuildMachine}. Distinct from the team/user `resourceConfig.buildMachine`, which
+     * only carries `default`.
      */
     val buildMachine: GetDeploymentResponseLambdasResourceConfigBuildMachine? = null
 ) : SdkResource()
 
-/**
- * NSNB Blocked metadata
- */
+/** NSNB Blocked metadata */
 data class GetDeploymentResponseLambdasSeatBlock(
     /**
      * The NSNB decision code for the seat block. Future change: We should consolidate block types.
      */
     val blockCode: GetDeploymentResponseLambdasSeatBlockBlockCodeEnum,
-    /**
-     * The git provider type associated with gitUserId.
-     */
+    /** The git provider type associated with gitUserId. */
     val gitProvider: GetDeploymentResponseLambdasSeatBlockGitProviderEnum? = null,
     val gitUserId: GetDeploymentResponseLambdasSeatBlockGitUserId? = null,
     /**
-     * Determines if the user was verified during the block. In the git integration case, the commit sender was the
-     * author.
+     * Determines if the user was verified during the block. In the git integration case, the commit
+     * sender was the author.
      */
     val isVerified: Boolean? = null,
-    /**
-     * The blocked vercel user ID.
-     */
-    val userId: String? = null
+    /** The blocked vercel user ID. */
+    val userId: String? = null,
 ) : SdkResource()
 
-/**
- * The NSNB decision code for the seat block. Future change: We should consolidate block types.
- */
-class GetDeploymentResponseLambdasSeatBlockBlockCodeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The NSNB decision code for the seat block. Future change: We should consolidate block types. */
+class GetDeploymentResponseLambdasSeatBlockBlockCodeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is GetDeploymentResponseLambdasSeatBlockBlockCodeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val COMMIT_AUTHOR_REQUIRED = GetDeploymentResponseLambdasSeatBlockBlockCodeEnum("COMMIT_AUTHOR_REQUIRED")
-        @JvmField val TEAM_ACCESS_REQUIRED = GetDeploymentResponseLambdasSeatBlockBlockCodeEnum("TEAM_ACCESS_REQUIRED")
+        val COMMIT_AUTHOR_REQUIRED =
+            GetDeploymentResponseLambdasSeatBlockBlockCodeEnum("COMMIT_AUTHOR_REQUIRED")
+        @JvmField
+        val TEAM_ACCESS_REQUIRED =
+            GetDeploymentResponseLambdasSeatBlockBlockCodeEnum("TEAM_ACCESS_REQUIRED")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = GetDeploymentResponseLambdasSeatBlockBlockCodeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = GetDeploymentResponseLambdasSeatBlockBlockCodeEnum(value)
     }
 }
 
-/**
- * The git provider type associated with gitUserId.
- */
-class GetDeploymentResponseLambdasSeatBlockGitProviderEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The git provider type associated with gitUserId. */
+class GetDeploymentResponseLambdasSeatBlockGitProviderEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is GetDeploymentResponseLambdasSeatBlockGitProviderEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -617,16 +663,15 @@ class GetDeploymentResponseLambdasSeatBlockGitProviderEnum private constructor(
         @JvmField val GITLAB = GetDeploymentResponseLambdasSeatBlockGitProviderEnum("gitlab")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = GetDeploymentResponseLambdasSeatBlockGitProviderEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = GetDeploymentResponseLambdasSeatBlockGitProviderEnum(value)
     }
 }
 
-/**
- * The team that owns the deployment if any
- */
+/** The team that owns the deployment if any */
 data class GetDeploymentResponseLambdasTeam(
     val id: String,
     val name: String,
     val slug: String,
-    val avatar: String? = null
+    val avatar: String? = null,
 ) : SdkResource()

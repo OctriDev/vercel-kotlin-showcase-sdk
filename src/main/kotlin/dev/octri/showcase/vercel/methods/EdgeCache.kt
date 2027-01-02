@@ -14,12 +14,13 @@ import dev.octri.showcase.vercel.models.InvalidateByTagsTargetEnum
 object EdgeCache {
 
     /**
-     * Invalidates cache entries associated with the specified tags, marking them stale for background revalidation on
-     * the next request. Supply `projectIdOrName` to scope the operation and `tags` in the body. You can target
-     * `production` or `preview` with the optional `target` field.
+     * Invalidates cache entries associated with the specified tags, marking them stale for
+     * background revalidation on the next request. Supply `projectIdOrName` to scope the operation
+     * and `tags` in the body. You can target `production` or `preview` with the optional `target`
+     * field.
      *
-     * Marks a cache tag as stale, causing cache entries associated with that tag to be revalidated in the background on
-     * the next request.
+     * Marks a cache tag as stale, causing cache entries associated with that tag to be revalidated
+     * in the background on the next request.
      *
      * @param teamId The Team identifier to perform the request on behalf of.
      * @param slug The Team slug to perform the request on behalf of.
@@ -31,12 +32,24 @@ object EdgeCache {
         teamId: String? = null,
         slug: String? = null,
         target: InvalidateByTagsTargetEnum? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
-        return invalidateByTagsWithRawResponse(clientConfig, projectIdOrName, tags, teamId, slug, target, options).data
+        return invalidateByTagsWithRawResponse(
+                clientConfig,
+                projectIdOrName,
+                tags,
+                teamId,
+                slug,
+                target,
+                options,
+            )
+            .data
     }
 
-    /** [invalidateByTags], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [invalidateByTags], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun invalidateByTagsWithRawResponse(
         clientConfig: ClientConfig,
         projectIdOrName: String,
@@ -44,7 +57,7 @@ object EdgeCache {
         teamId: String? = null,
         slug: String? = null,
         target: InvalidateByTagsTargetEnum? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         Validation.validateItems("tags", tags, Validation.LengthOpts(min = 1, max = 16))
 
@@ -53,29 +66,32 @@ object EdgeCache {
                 "POST",
                 "/v1/edge-cache/invalidate-by-tags",
                 config = clientConfig,
-                query = mapOf(
-                    "projectIdOrName" to SdkClient.queryValue(projectIdOrName),
-                    "teamId" to SdkClient.queryValue(teamId),
-                    "slug" to SdkClient.queryValue(slug)
-                ),
+                query =
+                    mapOf(
+                        "projectIdOrName" to SdkClient.queryValue(projectIdOrName),
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
                 body = SdkClient.bodyMap("tags" to tags, "target" to SdkClient.omitIfNull(target)),
                 operationId = "invalidateByTags",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Marks cache entries associated with the specified tags as deleted so they are revalidated in the foreground on
-     * the next request. Supply `projectIdOrName` and `tags`, and optionally set `revalidationDeadlineSeconds` or
-     * `target`. Use this operation cautiously: deleting cached entries can send many concurrent requests to the origin;
-     * prefer tag invalidation for routine use.
+     * Marks cache entries associated with the specified tags as deleted so they are revalidated in
+     * the foreground on the next request. Supply `projectIdOrName` and `tags`, and optionally set
+     * `revalidationDeadlineSeconds` or `target`. Use this operation cautiously: deleting cached
+     * entries can send many concurrent requests to the origin; prefer tag invalidation for routine
+     * use.
      *
-     * Marks a cache tag as deleted, causing cache entries associated with that tag to be revalidated in the foreground
-     * on the next request. Use this method with caution because one tag can be associated with many paths and deleting
-     * the cache can cause many concurrent requests to the origin leading to cache stampede problem. This method is for
-     * advanced use cases and is not recommended; prefer using `invalidateByTag` instead.
+     * Marks a cache tag as deleted, causing cache entries associated with that tag to be
+     * revalidated in the foreground on the next request. Use this method with caution because one
+     * tag can be associated with many paths and deleting the cache can cause many concurrent
+     * requests to the origin leading to cache stampede problem. This method is for advanced use
+     * cases and is not recommended; prefer using `invalidateByTag` instead.
      *
      * @param teamId The Team identifier to perform the request on behalf of.
      * @param slug The Team slug to perform the request on behalf of.
@@ -88,22 +104,24 @@ object EdgeCache {
         slug: String? = null,
         revalidationDeadlineSeconds: Long? = null,
         target: DangerouslyDeleteByTagsTargetEnum? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return dangerouslyDeleteByTagsWithRawResponse(
-            clientConfig,
-            projectIdOrName,
-            tags,
-            teamId,
-            slug,
-            revalidationDeadlineSeconds,
-            target,
-            options
-        ).data
+                clientConfig,
+                projectIdOrName,
+                tags,
+                teamId,
+                slug,
+                revalidationDeadlineSeconds,
+                target,
+                options,
+            )
+            .data
     }
 
     /**
-     * [dangerouslyDeleteByTags], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [dangerouslyDeleteByTags], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun dangerouslyDeleteByTagsWithRawResponse(
         clientConfig: ClientConfig,
@@ -113,7 +131,7 @@ object EdgeCache {
         slug: String? = null,
         revalidationDeadlineSeconds: Long? = null,
         target: DangerouslyDeleteByTagsTargetEnum? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         Validation.validateItems("tags", tags, Validation.LengthOpts(min = 1, max = 16))
 
@@ -121,7 +139,7 @@ object EdgeCache {
             Validation.validateRange(
                 "revalidationDeadlineSeconds",
                 revalidationDeadlineSeconds,
-                Validation.RangeOpts(min = 0.0, max = 31536000.0)
+                Validation.RangeOpts(min = 0.0, max = 31536000.0),
             )
         }
 
@@ -130,27 +148,33 @@ object EdgeCache {
                 "POST",
                 "/v1/edge-cache/dangerously-delete-by-tags",
                 config = clientConfig,
-                query = mapOf(
-                    "projectIdOrName" to SdkClient.queryValue(projectIdOrName),
-                    "teamId" to SdkClient.queryValue(teamId),
-                    "slug" to SdkClient.queryValue(slug)
-                ),
-                body = SdkClient.bodyMap("tags" to tags, "revalidationDeadlineSeconds" to
-                        SdkClient.omitIfNull(revalidationDeadlineSeconds), "target" to SdkClient.omitIfNull(target)),
+                query =
+                    mapOf(
+                        "projectIdOrName" to SdkClient.queryValue(projectIdOrName),
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
+                body =
+                    SdkClient.bodyMap(
+                        "tags" to tags,
+                        "revalidationDeadlineSeconds" to
+                            SdkClient.omitIfNull(revalidationDeadlineSeconds),
+                        "target" to SdkClient.omitIfNull(target),
+                    ),
                 operationId = "dangerouslyDeleteByTags",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Invalidates source images, marking them stale so their transformed images are revalidated in the background on
-     * the next request. Use `projectIdOrName` to scope the operation and supply the image sources in `srcImages`. The
-     * request can include between 1 and 8 source images.
+     * Invalidates source images, marking them stale so their transformed images are revalidated in
+     * the background on the next request. Use `projectIdOrName` to scope the operation and supply
+     * the image sources in `srcImages`. The request can include between 1 and 8 source images.
      *
-     * Marks a source image as stale, causing its corresponding transformed images to be revalidated in the background
-     * on the next request.
+     * Marks a source image as stale, causing its corresponding transformed images to be revalidated
+     * in the background on the next request.
      *
      * @param teamId The Team identifier to perform the request on behalf of.
      * @param slug The Team slug to perform the request on behalf of.
@@ -161,26 +185,30 @@ object EdgeCache {
         srcImages: List<String>,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return invalidateBySrcImagesWithRawResponse(
-            clientConfig,
-            projectIdOrName,
-            srcImages,
-            teamId,
-            slug,
-            options
-        ).data
+                clientConfig,
+                projectIdOrName,
+                srcImages,
+                teamId,
+                slug,
+                options,
+            )
+            .data
     }
 
-    /** [invalidateBySrcImages], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [invalidateBySrcImages], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun invalidateBySrcImagesWithRawResponse(
         clientConfig: ClientConfig,
         projectIdOrName: String,
         srcImages: List<String>,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         Validation.validateItems("srcImages", srcImages, Validation.LengthOpts(min = 1, max = 8))
 
@@ -189,29 +217,32 @@ object EdgeCache {
                 "POST",
                 "/v1/edge-cache/invalidate-by-src-images",
                 config = clientConfig,
-                query = mapOf(
-                    "projectIdOrName" to SdkClient.queryValue(projectIdOrName),
-                    "teamId" to SdkClient.queryValue(teamId),
-                    "slug" to SdkClient.queryValue(slug)
-                ),
+                query =
+                    mapOf(
+                        "projectIdOrName" to SdkClient.queryValue(projectIdOrName),
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
                 body = SdkClient.bodyMap("srcImages" to srcImages),
                 operationId = "invalidateBySrcImages",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Marks cache entries associated with source images as deleted so they are revalidated in the foreground on the
-     * next request. Provide `projectIdOrName` and between 1 and 8 entries in `srcImages`; you can optionally set
-     * `revalidationDeadlineSeconds`. Use this operation cautiously because foreground revalidation can send many
-     * concurrent requests to the origin; prefer source image invalidation for routine use.
+     * Marks cache entries associated with source images as deleted so they are revalidated in the
+     * foreground on the next request. Provide `projectIdOrName` and between 1 and 8 entries in
+     * `srcImages`; you can optionally set `revalidationDeadlineSeconds`. Use this operation
+     * cautiously because foreground revalidation can send many concurrent requests to the origin;
+     * prefer source image invalidation for routine use.
      *
-     * Marks a source image as deleted, causing cache entries associated with that source image to be revalidated in the
-     * foreground on the next request. Use this method with caution because one source image can be associated with many
-     * paths and deleting the cache can cause many concurrent requests to the origin leading to cache stampede problem.
-     * This method is for advanced use cases and is not recommended; prefer using `invalidateBySrcImage` instead.
+     * Marks a source image as deleted, causing cache entries associated with that source image to
+     * be revalidated in the foreground on the next request. Use this method with caution because
+     * one source image can be associated with many paths and deleting the cache can cause many
+     * concurrent requests to the origin leading to cache stampede problem. This method is for
+     * advanced use cases and is not recommended; prefer using `invalidateBySrcImage` instead.
      *
      * @param teamId The Team identifier to perform the request on behalf of.
      * @param slug The Team slug to perform the request on behalf of.
@@ -223,22 +254,23 @@ object EdgeCache {
         teamId: String? = null,
         slug: String? = null,
         revalidationDeadlineSeconds: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return dangerouslyDeleteBySrcImagesWithRawResponse(
-            clientConfig,
-            projectIdOrName,
-            srcImages,
-            teamId,
-            slug,
-            revalidationDeadlineSeconds,
-            options
-        ).data
+                clientConfig,
+                projectIdOrName,
+                srcImages,
+                teamId,
+                slug,
+                revalidationDeadlineSeconds,
+                options,
+            )
+            .data
     }
 
     /**
-     * [dangerouslyDeleteBySrcImages], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [dangerouslyDeleteBySrcImages], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun dangerouslyDeleteBySrcImagesWithRawResponse(
         clientConfig: ClientConfig,
@@ -247,7 +279,7 @@ object EdgeCache {
         teamId: String? = null,
         slug: String? = null,
         revalidationDeadlineSeconds: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         Validation.validateItems("srcImages", srcImages, Validation.LengthOpts(min = 1, max = 8))
 
@@ -255,7 +287,7 @@ object EdgeCache {
             Validation.validateRange(
                 "revalidationDeadlineSeconds",
                 revalidationDeadlineSeconds,
-                Validation.RangeOpts(min = 0.0, max = 31536000.0)
+                Validation.RangeOpts(min = 0.0, max = 31536000.0),
             )
         }
 
@@ -264,18 +296,22 @@ object EdgeCache {
                 "POST",
                 "/v1/edge-cache/dangerously-delete-by-src-images",
                 config = clientConfig,
-                query = mapOf(
-                    "projectIdOrName" to SdkClient.queryValue(projectIdOrName),
-                    "teamId" to SdkClient.queryValue(teamId),
-                    "slug" to SdkClient.queryValue(slug)
-                ),
-                body = SdkClient.bodyMap("srcImages" to srcImages, "revalidationDeadlineSeconds" to
-                        SdkClient.omitIfNull(revalidationDeadlineSeconds)),
+                query =
+                    mapOf(
+                        "projectIdOrName" to SdkClient.queryValue(projectIdOrName),
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
+                body =
+                    SdkClient.bodyMap(
+                        "srcImages" to srcImages,
+                        "revalidationDeadlineSeconds" to
+                            SdkClient.omitIfNull(revalidationDeadlineSeconds),
+                    ),
                 operationId = "dangerouslyDeleteBySrcImages",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
-                options = options
+                options = options,
             )
         )
     }
-
 }

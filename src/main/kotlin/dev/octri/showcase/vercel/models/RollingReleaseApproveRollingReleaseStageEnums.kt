@@ -6,247 +6,366 @@ package dev.octri.showcase.vercel.models
 import com.fasterxml.jackson.annotation.JsonCreator
 import com.fasterxml.jackson.annotation.JsonValue
 
-/**
- * The advancement type of the rolling release
- */
-class ApproveRollingReleaseStageResponseRollingReleaseAdvancementTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The advancement type of the rolling release */
+class ApproveRollingReleaseStageResponseRollingReleaseAdvancementTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is ApproveRollingReleaseStageResponseRollingReleaseAdvancementTypeEnum && value == other.value
+        other is ApproveRollingReleaseStageResponseRollingReleaseAdvancementTypeEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
-    override fun toString(): String = value
 
-    companion object {
-
-        @JvmField val AUTOMATIC = ApproveRollingReleaseStageResponseRollingReleaseAdvancementTypeEnum("automatic")
-        @JvmField
-        val MANUAL_APPROVAL = ApproveRollingReleaseStageResponseRollingReleaseAdvancementTypeEnum("manual-approval")
-
-        @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic
-        fun fromValue(value: String) = ApproveRollingReleaseStageResponseRollingReleaseAdvancementTypeEnum(value)
-    }
-}
-
-/**
- * The state of the deployment depending on the process of deploying, or if it is ready or in an error state
- */
-class ApproveRollingReleaseStageResponseRollingReleaseCanaryDeploymentReadyStateEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean =
-        other is ApproveRollingReleaseStageResponseRollingReleaseCanaryDeploymentReadyStateEnum && value == other.value
-    override fun hashCode(): Int = value.hashCode()
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val BLOCKED = ApproveRollingReleaseStageResponseRollingReleaseCanaryDeploymentReadyStateEnum("BLOCKED")
+        val AUTOMATIC =
+            ApproveRollingReleaseStageResponseRollingReleaseAdvancementTypeEnum("automatic")
         @JvmField
-        val BUILDING = ApproveRollingReleaseStageResponseRollingReleaseCanaryDeploymentReadyStateEnum("BUILDING")
-        @JvmField
-        val CANCELED = ApproveRollingReleaseStageResponseRollingReleaseCanaryDeploymentReadyStateEnum("CANCELED")
-        @JvmField val ERROR = ApproveRollingReleaseStageResponseRollingReleaseCanaryDeploymentReadyStateEnum("ERROR")
-        @JvmField
-        val INITIALIZING = ApproveRollingReleaseStageResponseRollingReleaseCanaryDeploymentReadyStateEnum("INITIALIZING")
-        @JvmField val QUEUED = ApproveRollingReleaseStageResponseRollingReleaseCanaryDeploymentReadyStateEnum("QUEUED")
-        @JvmField val READY = ApproveRollingReleaseStageResponseRollingReleaseCanaryDeploymentReadyStateEnum("READY")
+        val MANUAL_APPROVAL =
+            ApproveRollingReleaseStageResponseRollingReleaseAdvancementTypeEnum("manual-approval")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = ApproveRollingReleaseStageResponseRollingReleaseCanaryDeploymentReadyStateEnum(value)
+        fun fromValue(value: String) =
+            ApproveRollingReleaseStageResponseRollingReleaseAdvancementTypeEnum(value)
     }
 }
 
 /**
- * Where was the deployment created from. Best-effort guess for metrics only — not authoritative; do not gate behavior
- * on it.
+ * The state of the deployment depending on the process of deploying, or if it is ready or in an
+ * error state
  */
-class ApproveRollingReleaseStageResponseRollingReleaseCanaryDeploymentSourceEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class ApproveRollingReleaseStageResponseRollingReleaseCanaryDeploymentReadyStateEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is ApproveRollingReleaseStageResponseRollingReleaseCanaryDeploymentSourceEnum && value == other.value
+        other is ApproveRollingReleaseStageResponseRollingReleaseCanaryDeploymentReadyStateEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val API_TRIGGER_GIT_DEPLOY = ApproveRollingReleaseStageResponseRollingReleaseCanaryDeploymentSourceEnum("api-trigger-git-deploy")
-        @JvmField val CLI = ApproveRollingReleaseStageResponseRollingReleaseCanaryDeploymentSourceEnum("cli")
+        val BLOCKED =
+            ApproveRollingReleaseStageResponseRollingReleaseCanaryDeploymentReadyStateEnum(
+                "BLOCKED"
+            )
         @JvmField
-        val CLONE_REPO = ApproveRollingReleaseStageResponseRollingReleaseCanaryDeploymentSourceEnum("clone/repo")
-        @JvmField val DROP = ApproveRollingReleaseStageResponseRollingReleaseCanaryDeploymentSourceEnum("drop")
-        @JvmField val GIT = ApproveRollingReleaseStageResponseRollingReleaseCanaryDeploymentSourceEnum("git")
+        val BUILDING =
+            ApproveRollingReleaseStageResponseRollingReleaseCanaryDeploymentReadyStateEnum(
+                "BUILDING"
+            )
         @JvmField
-        val GIT_DEPLOY_HOOK = ApproveRollingReleaseStageResponseRollingReleaseCanaryDeploymentSourceEnum("git-deploy-hook")
-        @JvmField val IMPORT = ApproveRollingReleaseStageResponseRollingReleaseCanaryDeploymentSourceEnum("import")
+        val CANCELED =
+            ApproveRollingReleaseStageResponseRollingReleaseCanaryDeploymentReadyStateEnum(
+                "CANCELED"
+            )
         @JvmField
-        val IMPORT_REPO = ApproveRollingReleaseStageResponseRollingReleaseCanaryDeploymentSourceEnum("import/repo")
-        @JvmField val REDEPLOY = ApproveRollingReleaseStageResponseRollingReleaseCanaryDeploymentSourceEnum("redeploy")
-        @JvmField val V0_WEB = ApproveRollingReleaseStageResponseRollingReleaseCanaryDeploymentSourceEnum("v0-web")
+        val ERROR =
+            ApproveRollingReleaseStageResponseRollingReleaseCanaryDeploymentReadyStateEnum("ERROR")
+        @JvmField
+        val INITIALIZING =
+            ApproveRollingReleaseStageResponseRollingReleaseCanaryDeploymentReadyStateEnum(
+                "INITIALIZING"
+            )
+        @JvmField
+        val QUEUED =
+            ApproveRollingReleaseStageResponseRollingReleaseCanaryDeploymentReadyStateEnum("QUEUED")
+        @JvmField
+        val READY =
+            ApproveRollingReleaseStageResponseRollingReleaseCanaryDeploymentReadyStateEnum("READY")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = ApproveRollingReleaseStageResponseRollingReleaseCanaryDeploymentSourceEnum(value)
+        fun fromValue(value: String) =
+            ApproveRollingReleaseStageResponseRollingReleaseCanaryDeploymentReadyStateEnum(value)
     }
 }
 
 /**
- * If defined, either `staging` if a staging alias in the format `<project>.<team>.now.sh` was assigned upon creation,
- * or `production` if the aliases from `alias` were assigned. `null` value indicates the "preview" deployment.
+ * Where was the deployment created from. Best-effort guess for metrics only — not authoritative; do
+ * not gate behavior on it.
  */
-class ApproveRollingReleaseStageResponseRollingReleaseCanaryDeploymentTargetEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class ApproveRollingReleaseStageResponseRollingReleaseCanaryDeploymentSourceEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is ApproveRollingReleaseStageResponseRollingReleaseCanaryDeploymentTargetEnum && value == other.value
+        other is ApproveRollingReleaseStageResponseRollingReleaseCanaryDeploymentSourceEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val PRODUCTION = ApproveRollingReleaseStageResponseRollingReleaseCanaryDeploymentTargetEnum("production")
-        @JvmField val STAGING = ApproveRollingReleaseStageResponseRollingReleaseCanaryDeploymentTargetEnum("staging")
+        val API_TRIGGER_GIT_DEPLOY =
+            ApproveRollingReleaseStageResponseRollingReleaseCanaryDeploymentSourceEnum(
+                "api-trigger-git-deploy"
+            )
+        @JvmField
+        val CLI = ApproveRollingReleaseStageResponseRollingReleaseCanaryDeploymentSourceEnum("cli")
+        @JvmField
+        val CLONE_REPO =
+            ApproveRollingReleaseStageResponseRollingReleaseCanaryDeploymentSourceEnum("clone/repo")
+        @JvmField
+        val DROP =
+            ApproveRollingReleaseStageResponseRollingReleaseCanaryDeploymentSourceEnum("drop")
+        @JvmField
+        val GIT = ApproveRollingReleaseStageResponseRollingReleaseCanaryDeploymentSourceEnum("git")
+        @JvmField
+        val GIT_DEPLOY_HOOK =
+            ApproveRollingReleaseStageResponseRollingReleaseCanaryDeploymentSourceEnum(
+                "git-deploy-hook"
+            )
+        @JvmField
+        val IMPORT =
+            ApproveRollingReleaseStageResponseRollingReleaseCanaryDeploymentSourceEnum("import")
+        @JvmField
+        val IMPORT_REPO =
+            ApproveRollingReleaseStageResponseRollingReleaseCanaryDeploymentSourceEnum(
+                "import/repo"
+            )
+        @JvmField
+        val REDEPLOY =
+            ApproveRollingReleaseStageResponseRollingReleaseCanaryDeploymentSourceEnum("redeploy")
+        @JvmField
+        val V0_WEB =
+            ApproveRollingReleaseStageResponseRollingReleaseCanaryDeploymentSourceEnum("v0-web")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = ApproveRollingReleaseStageResponseRollingReleaseCanaryDeploymentTargetEnum(value)
+        fun fromValue(value: String) =
+            ApproveRollingReleaseStageResponseRollingReleaseCanaryDeploymentSourceEnum(value)
     }
 }
 
 /**
- * The state of the deployment depending on the process of deploying, or if it is ready or in an error state
+ * If defined, either `staging` if a staging alias in the format `<project>.<team>.now.sh` was
+ * assigned upon creation, or `production` if the aliases from `alias` were assigned. `null` value
+ * indicates the "preview" deployment.
  */
-class ApproveRollingReleaseStageResponseRollingReleaseCurrentDeploymentReadyStateEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class ApproveRollingReleaseStageResponseRollingReleaseCanaryDeploymentTargetEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is ApproveRollingReleaseStageResponseRollingReleaseCurrentDeploymentReadyStateEnum && value == other.value
+        other is ApproveRollingReleaseStageResponseRollingReleaseCanaryDeploymentTargetEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val BLOCKED = ApproveRollingReleaseStageResponseRollingReleaseCurrentDeploymentReadyStateEnum("BLOCKED")
+        val PRODUCTION =
+            ApproveRollingReleaseStageResponseRollingReleaseCanaryDeploymentTargetEnum("production")
         @JvmField
-        val BUILDING = ApproveRollingReleaseStageResponseRollingReleaseCurrentDeploymentReadyStateEnum("BUILDING")
-        @JvmField
-        val CANCELED = ApproveRollingReleaseStageResponseRollingReleaseCurrentDeploymentReadyStateEnum("CANCELED")
-        @JvmField val ERROR = ApproveRollingReleaseStageResponseRollingReleaseCurrentDeploymentReadyStateEnum("ERROR")
-        @JvmField
-        val INITIALIZING = ApproveRollingReleaseStageResponseRollingReleaseCurrentDeploymentReadyStateEnum("INITIALIZING")
-        @JvmField val QUEUED = ApproveRollingReleaseStageResponseRollingReleaseCurrentDeploymentReadyStateEnum("QUEUED")
-        @JvmField val READY = ApproveRollingReleaseStageResponseRollingReleaseCurrentDeploymentReadyStateEnum("READY")
+        val STAGING =
+            ApproveRollingReleaseStageResponseRollingReleaseCanaryDeploymentTargetEnum("staging")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = ApproveRollingReleaseStageResponseRollingReleaseCurrentDeploymentReadyStateEnum(value)
+        fun fromValue(value: String) =
+            ApproveRollingReleaseStageResponseRollingReleaseCanaryDeploymentTargetEnum(value)
     }
 }
 
 /**
- * Where was the deployment created from. Best-effort guess for metrics only — not authoritative; do not gate behavior
- * on it.
+ * The state of the deployment depending on the process of deploying, or if it is ready or in an
+ * error state
  */
-class ApproveRollingReleaseStageResponseRollingReleaseCurrentDeploymentSourceEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class ApproveRollingReleaseStageResponseRollingReleaseCurrentDeploymentReadyStateEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is ApproveRollingReleaseStageResponseRollingReleaseCurrentDeploymentSourceEnum && value == other.value
+        other is ApproveRollingReleaseStageResponseRollingReleaseCurrentDeploymentReadyStateEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val API_TRIGGER_GIT_DEPLOY = ApproveRollingReleaseStageResponseRollingReleaseCurrentDeploymentSourceEnum("api-trigger-git-deploy")
-        @JvmField val CLI = ApproveRollingReleaseStageResponseRollingReleaseCurrentDeploymentSourceEnum("cli")
+        val BLOCKED =
+            ApproveRollingReleaseStageResponseRollingReleaseCurrentDeploymentReadyStateEnum(
+                "BLOCKED"
+            )
         @JvmField
-        val CLONE_REPO = ApproveRollingReleaseStageResponseRollingReleaseCurrentDeploymentSourceEnum("clone/repo")
-        @JvmField val DROP = ApproveRollingReleaseStageResponseRollingReleaseCurrentDeploymentSourceEnum("drop")
-        @JvmField val GIT = ApproveRollingReleaseStageResponseRollingReleaseCurrentDeploymentSourceEnum("git")
+        val BUILDING =
+            ApproveRollingReleaseStageResponseRollingReleaseCurrentDeploymentReadyStateEnum(
+                "BUILDING"
+            )
         @JvmField
-        val GIT_DEPLOY_HOOK = ApproveRollingReleaseStageResponseRollingReleaseCurrentDeploymentSourceEnum("git-deploy-hook")
-        @JvmField val IMPORT = ApproveRollingReleaseStageResponseRollingReleaseCurrentDeploymentSourceEnum("import")
+        val CANCELED =
+            ApproveRollingReleaseStageResponseRollingReleaseCurrentDeploymentReadyStateEnum(
+                "CANCELED"
+            )
         @JvmField
-        val IMPORT_REPO = ApproveRollingReleaseStageResponseRollingReleaseCurrentDeploymentSourceEnum("import/repo")
-        @JvmField val REDEPLOY = ApproveRollingReleaseStageResponseRollingReleaseCurrentDeploymentSourceEnum("redeploy")
-        @JvmField val V0_WEB = ApproveRollingReleaseStageResponseRollingReleaseCurrentDeploymentSourceEnum("v0-web")
+        val ERROR =
+            ApproveRollingReleaseStageResponseRollingReleaseCurrentDeploymentReadyStateEnum("ERROR")
+        @JvmField
+        val INITIALIZING =
+            ApproveRollingReleaseStageResponseRollingReleaseCurrentDeploymentReadyStateEnum(
+                "INITIALIZING"
+            )
+        @JvmField
+        val QUEUED =
+            ApproveRollingReleaseStageResponseRollingReleaseCurrentDeploymentReadyStateEnum(
+                "QUEUED"
+            )
+        @JvmField
+        val READY =
+            ApproveRollingReleaseStageResponseRollingReleaseCurrentDeploymentReadyStateEnum("READY")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = ApproveRollingReleaseStageResponseRollingReleaseCurrentDeploymentSourceEnum(value)
+        fun fromValue(value: String) =
+            ApproveRollingReleaseStageResponseRollingReleaseCurrentDeploymentReadyStateEnum(value)
     }
 }
 
 /**
- * If defined, either `staging` if a staging alias in the format `<project>.<team>.now.sh` was assigned upon creation,
- * or `production` if the aliases from `alias` were assigned. `null` value indicates the "preview" deployment.
+ * Where was the deployment created from. Best-effort guess for metrics only — not authoritative; do
+ * not gate behavior on it.
  */
-class ApproveRollingReleaseStageResponseRollingReleaseCurrentDeploymentTargetEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class ApproveRollingReleaseStageResponseRollingReleaseCurrentDeploymentSourceEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is ApproveRollingReleaseStageResponseRollingReleaseCurrentDeploymentTargetEnum && value == other.value
+        other is ApproveRollingReleaseStageResponseRollingReleaseCurrentDeploymentSourceEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val PRODUCTION = ApproveRollingReleaseStageResponseRollingReleaseCurrentDeploymentTargetEnum("production")
-        @JvmField val STAGING = ApproveRollingReleaseStageResponseRollingReleaseCurrentDeploymentTargetEnum("staging")
+        val API_TRIGGER_GIT_DEPLOY =
+            ApproveRollingReleaseStageResponseRollingReleaseCurrentDeploymentSourceEnum(
+                "api-trigger-git-deploy"
+            )
+        @JvmField
+        val CLI = ApproveRollingReleaseStageResponseRollingReleaseCurrentDeploymentSourceEnum("cli")
+        @JvmField
+        val CLONE_REPO =
+            ApproveRollingReleaseStageResponseRollingReleaseCurrentDeploymentSourceEnum(
+                "clone/repo"
+            )
+        @JvmField
+        val DROP =
+            ApproveRollingReleaseStageResponseRollingReleaseCurrentDeploymentSourceEnum("drop")
+        @JvmField
+        val GIT = ApproveRollingReleaseStageResponseRollingReleaseCurrentDeploymentSourceEnum("git")
+        @JvmField
+        val GIT_DEPLOY_HOOK =
+            ApproveRollingReleaseStageResponseRollingReleaseCurrentDeploymentSourceEnum(
+                "git-deploy-hook"
+            )
+        @JvmField
+        val IMPORT =
+            ApproveRollingReleaseStageResponseRollingReleaseCurrentDeploymentSourceEnum("import")
+        @JvmField
+        val IMPORT_REPO =
+            ApproveRollingReleaseStageResponseRollingReleaseCurrentDeploymentSourceEnum(
+                "import/repo"
+            )
+        @JvmField
+        val REDEPLOY =
+            ApproveRollingReleaseStageResponseRollingReleaseCurrentDeploymentSourceEnum("redeploy")
+        @JvmField
+        val V0_WEB =
+            ApproveRollingReleaseStageResponseRollingReleaseCurrentDeploymentSourceEnum("v0-web")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = ApproveRollingReleaseStageResponseRollingReleaseCurrentDeploymentTargetEnum(value)
+        fun fromValue(value: String) =
+            ApproveRollingReleaseStageResponseRollingReleaseCurrentDeploymentSourceEnum(value)
     }
 }
 
 /**
- * The current state of the rolling release
+ * If defined, either `staging` if a staging alias in the format `<project>.<team>.now.sh` was
+ * assigned upon creation, or `production` if the aliases from `alias` were assigned. `null` value
+ * indicates the "preview" deployment.
  */
-class ApproveRollingReleaseStageResponseRollingReleaseStateEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class ApproveRollingReleaseStageResponseRollingReleaseCurrentDeploymentTargetEnum
+private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is ApproveRollingReleaseStageResponseRollingReleaseCurrentDeploymentTargetEnum &&
+            value == other.value
+
+    override fun hashCode(): Int = value.hashCode()
+
+    override fun toString(): String = value
+
+    companion object {
+
+        @JvmField
+        val PRODUCTION =
+            ApproveRollingReleaseStageResponseRollingReleaseCurrentDeploymentTargetEnum(
+                "production"
+            )
+        @JvmField
+        val STAGING =
+            ApproveRollingReleaseStageResponseRollingReleaseCurrentDeploymentTargetEnum("staging")
+
+        @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+        @JvmStatic
+        fun fromValue(value: String) =
+            ApproveRollingReleaseStageResponseRollingReleaseCurrentDeploymentTargetEnum(value)
+    }
+}
+
+/** The current state of the rolling release */
+class ApproveRollingReleaseStageResponseRollingReleaseStateEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is ApproveRollingReleaseStageResponseRollingReleaseStateEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField val ABORTED = ApproveRollingReleaseStageResponseRollingReleaseStateEnum("ABORTED")
         @JvmField val ACTIVE = ApproveRollingReleaseStageResponseRollingReleaseStateEnum("ACTIVE")
-        @JvmField val COMPLETE = ApproveRollingReleaseStageResponseRollingReleaseStateEnum("COMPLETE")
+        @JvmField
+        val COMPLETE = ApproveRollingReleaseStageResponseRollingReleaseStateEnum("COMPLETE")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ApproveRollingReleaseStageResponseRollingReleaseStateEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            ApproveRollingReleaseStageResponseRollingReleaseStateEnum(value)
     }
 }
 
-/**
- * When set to `PAUSED`, the rollout is frozen at the current percentage until continued.
- */
-class ApproveRollingReleaseStageResponseRollingReleaseSubstateEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** When set to `PAUSED`, the rollout is frozen at the current percentage until continued. */
+class ApproveRollingReleaseStageResponseRollingReleaseSubstateEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is ApproveRollingReleaseStageResponseRollingReleaseSubstateEnum && value == other.value
+        other is ApproveRollingReleaseStageResponseRollingReleaseSubstateEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val PAUSED = ApproveRollingReleaseStageResponseRollingReleaseSubstateEnum("PAUSED")
+        @JvmField
+        val PAUSED = ApproveRollingReleaseStageResponseRollingReleaseSubstateEnum("PAUSED")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ApproveRollingReleaseStageResponseRollingReleaseSubstateEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            ApproveRollingReleaseStageResponseRollingReleaseSubstateEnum(value)
     }
 }

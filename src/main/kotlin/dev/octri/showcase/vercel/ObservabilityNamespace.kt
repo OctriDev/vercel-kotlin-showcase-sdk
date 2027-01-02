@@ -7,27 +7,30 @@ import dev.octri.showcase.vercel.models.CreateObservabilityQueryOrderDirectionEn
 
 class ObservabilityNamespace(private val clientConfig: ClientConfig) {
     /**
-     * Lists the projects currently configured as disabled for Observability Plus on a team. Use this request to review
-     * which projects have the disabled setting and when that setting was applied.
+     * Lists the projects currently configured as disabled for Observability Plus on a team. Use
+     * this request to review which projects have the disabled setting and when that setting was
+     * applied.
      *
-     * Lists the projects that are currently configured as disabled for Observability Plus on a team.
+     * Lists the projects that are currently configured as disabled for Observability Plus on a
+     * team.
      */
     suspend fun getConfigurationProjects(
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.vercel.methods.Observability.GetObservabilityConfigurationProjectsResponse {
-        return dev.octri.showcase.vercel.methods.Observability.getObservabilityConfigurationProjects(
-            clientConfig,
-            teamId,
-            slug,
-            options
-        )
+        return dev.octri.showcase.vercel.methods.Observability
+            .getObservabilityConfigurationProjects(
+                clientConfig,
+                teamId,
+                slug,
+                options,
+            )
     }
 
     /**
-     * Updates whether Observability Plus is disabled for a project. Identify the project with `projectIdOrName` and set
-     * `disabled` to the desired boolean value.
+     * Updates whether Observability Plus is disabled for a project. Identify the project with
+     * `projectIdOrName` and set `disabled` to the desired boolean value.
      *
      * Updates whether Observability Plus is disabled for a single project.
      */
@@ -36,21 +39,23 @@ class ObservabilityNamespace(private val clientConfig: ClientConfig) {
         disabled: Boolean,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.vercel.methods.Observability.UpdateObservabilityConfigurationProjectResponse {
-        return dev.octri.showcase.vercel.methods.Observability.updateObservabilityConfigurationProject(
-            clientConfig,
-            projectIdOrName,
-            disabled,
-            teamId,
-            slug,
-            options
-        )
+        return dev.octri.showcase.vercel.methods.Observability
+            .updateObservabilityConfigurationProject(
+                clientConfig,
+                projectIdOrName,
+                disabled,
+                teamId,
+                slug,
+                options,
+            )
     }
 
     /**
-     * Runs an Observability query for a metric and an owner or project scope. Provide `metric` and `scope`, then use
-     * optional aggregation, grouping, filtering, and time settings to shape the results.
+     * Runs an Observability query for a metric and an owner or project scope. Provide `metric` and
+     * `scope`, then use optional aggregation, grouping, filtering, and time settings to shape the
+     * results.
      */
     suspend fun createQuery(
         metric: String,
@@ -65,7 +70,7 @@ class ObservabilityNamespace(private val clientConfig: ClientConfig) {
         startTime: String? = null,
         endTime: String? = null,
         bucketTimezone: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Map<String, Any> {
         return dev.octri.showcase.vercel.methods.Observability.createObservabilityQuery(
             clientConfig,
@@ -81,60 +86,78 @@ class ObservabilityNamespace(private val clientConfig: ClientConfig) {
             startTime,
             endTime,
             bucketTimezone,
-            options
+            options,
         )
     }
 
     /**
-     * Retrieves the available Observability metrics schema. Use the metric IDs and descriptions in the returned list to
-     * identify metrics for querying.
+     * Retrieves the available Observability metrics schema. Use the metric IDs and descriptions in
+     * the returned list to identify metrics for querying.
      */
-    suspend fun getSchema(options: RequestOptions? = null): dev.octri.showcase.vercel.methods.Observability.GetObservabilitySchemaResponse {
-        return dev.octri.showcase.vercel.methods.Observability.getObservabilitySchema(clientConfig, options)
+    suspend fun getSchema(
+        options: RequestOptions? = null
+    ): dev.octri.showcase.vercel.methods.Observability.GetObservabilitySchemaResponse {
+        return dev.octri.showcase.vercel.methods.Observability.getObservabilitySchema(
+            clientConfig,
+            options,
+        )
     }
 
     /**
-     * Retrieves the Observability schema for a specific metric. Supply `metricId` to get the metric's supported
-     * aggregations, dimensions, unit, and default aggregation.
+     * Retrieves the Observability schema for a specific metric. Supply `metricId` to get the
+     * metric's supported aggregations, dimensions, unit, and default aggregation.
      */
     suspend fun getSchemaByMetricId(
         metricId: String,
-        options: RequestOptions? = null
-    ): List<dev.octri.showcase.vercel.methods.Observability.GetObservabilitySchemaByMetricIdResponseItem> {
+        options: RequestOptions? = null,
+    ): List<
+        dev.octri.showcase.vercel.methods.Observability.GetObservabilitySchemaByMetricIdResponseItem
+    > {
         return dev.octri.showcase.vercel.methods.Observability.getObservabilitySchemaByMetricId(
             clientConfig,
             metricId,
-            options
+            options,
         )
     }
 
-    /** These operations, each returning its [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * These operations, each returning its [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun withRawResponse(): WithRawResponse = WithRawResponse(clientConfig)
 
-    /** The operations of [ObservabilityNamespace], returning the [SdkResponse] envelope around each result. */
+    /**
+     * The operations of [ObservabilityNamespace], returning the [SdkResponse] envelope around each
+     * result.
+     */
     class WithRawResponse internal constructor(private val clientConfig: ClientConfig) {
         /**
-         * Lists the projects currently configured as disabled for Observability Plus on a team. Use this request to
-         * review which projects have the disabled setting and when that setting was applied.
+         * Lists the projects currently configured as disabled for Observability Plus on a team. Use
+         * this request to review which projects have the disabled setting and when that setting was
+         * applied.
          *
-         * Lists the projects that are currently configured as disabled for Observability Plus on a team.
+         * Lists the projects that are currently configured as disabled for Observability Plus on a
+         * team.
          */
         suspend fun getConfigurationProjects(
             teamId: String? = null,
             slug: String? = null,
-            options: RequestOptions? = null
-        ): SdkResponse<dev.octri.showcase.vercel.methods.Observability.GetObservabilityConfigurationProjectsResponse> {
-            return dev.octri.showcase.vercel.methods.Observability.getObservabilityConfigurationProjectsWithRawResponse(
-                clientConfig,
-                teamId,
-                slug,
-                options
-            )
+            options: RequestOptions? = null,
+        ): SdkResponse<
+            dev.octri.showcase.vercel.methods.Observability.GetObservabilityConfigurationProjectsResponse
+        > {
+            return dev.octri.showcase.vercel.methods.Observability
+                .getObservabilityConfigurationProjectsWithRawResponse(
+                    clientConfig,
+                    teamId,
+                    slug,
+                    options,
+                )
         }
 
         /**
-         * Updates whether Observability Plus is disabled for a project. Identify the project with `projectIdOrName` and
-         * set `disabled` to the desired boolean value.
+         * Updates whether Observability Plus is disabled for a project. Identify the project with
+         * `projectIdOrName` and set `disabled` to the desired boolean value.
          *
          * Updates whether Observability Plus is disabled for a single project.
          */
@@ -143,21 +166,25 @@ class ObservabilityNamespace(private val clientConfig: ClientConfig) {
             disabled: Boolean,
             teamId: String? = null,
             slug: String? = null,
-            options: RequestOptions? = null
-        ): SdkResponse<dev.octri.showcase.vercel.methods.Observability.UpdateObservabilityConfigurationProjectResponse> {
-            return dev.octri.showcase.vercel.methods.Observability.updateObservabilityConfigurationProjectWithRawResponse(
-                clientConfig,
-                projectIdOrName,
-                disabled,
-                teamId,
-                slug,
-                options
-            )
+            options: RequestOptions? = null,
+        ): SdkResponse<
+            dev.octri.showcase.vercel.methods.Observability.UpdateObservabilityConfigurationProjectResponse
+        > {
+            return dev.octri.showcase.vercel.methods.Observability
+                .updateObservabilityConfigurationProjectWithRawResponse(
+                    clientConfig,
+                    projectIdOrName,
+                    disabled,
+                    teamId,
+                    slug,
+                    options,
+                )
         }
 
         /**
-         * Runs an Observability query for a metric and an owner or project scope. Provide `metric` and `scope`, then
-         * use optional aggregation, grouping, filtering, and time settings to shape the results.
+         * Runs an Observability query for a metric and an owner or project scope. Provide `metric`
+         * and `scope`, then use optional aggregation, grouping, filtering, and time settings to
+         * shape the results.
          */
         suspend fun createQuery(
             metric: String,
@@ -172,51 +199,61 @@ class ObservabilityNamespace(private val clientConfig: ClientConfig) {
             startTime: String? = null,
             endTime: String? = null,
             bucketTimezone: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Map<String, Any>> {
-            return dev.octri.showcase.vercel.methods.Observability.createObservabilityQueryWithRawResponse(
-                clientConfig,
-                metric,
-                scope,
-                aggregation,
-                groupBy,
-                filter,
-                limit,
-                orderBy,
-                orderDirection,
-                granularity,
-                startTime,
-                endTime,
-                bucketTimezone,
-                options
-            )
+            return dev.octri.showcase.vercel.methods.Observability
+                .createObservabilityQueryWithRawResponse(
+                    clientConfig,
+                    metric,
+                    scope,
+                    aggregation,
+                    groupBy,
+                    filter,
+                    limit,
+                    orderBy,
+                    orderDirection,
+                    granularity,
+                    startTime,
+                    endTime,
+                    bucketTimezone,
+                    options,
+                )
         }
 
         /**
-         * Retrieves the available Observability metrics schema. Use the metric IDs and descriptions in the returned
-         * list to identify metrics for querying.
+         * Retrieves the available Observability metrics schema. Use the metric IDs and descriptions
+         * in the returned list to identify metrics for querying.
          */
-        suspend fun getSchema(options: RequestOptions? = null): SdkResponse<dev.octri.showcase.vercel.methods.Observability.GetObservabilitySchemaResponse> {
-            return dev.octri.showcase.vercel.methods.Observability.getObservabilitySchemaWithRawResponse(
-                clientConfig,
-                options
-            )
+        suspend fun getSchema(
+            options: RequestOptions? = null
+        ): SdkResponse<
+            dev.octri.showcase.vercel.methods.Observability.GetObservabilitySchemaResponse
+        > {
+            return dev.octri.showcase.vercel.methods.Observability
+                .getObservabilitySchemaWithRawResponse(
+                    clientConfig,
+                    options,
+                )
         }
 
         /**
-         * Retrieves the Observability schema for a specific metric. Supply `metricId` to get the metric's supported
-         * aggregations, dimensions, unit, and default aggregation.
+         * Retrieves the Observability schema for a specific metric. Supply `metricId` to get the
+         * metric's supported aggregations, dimensions, unit, and default aggregation.
          */
         suspend fun getSchemaByMetricId(
             metricId: String,
-            options: RequestOptions? = null
-        ): SdkResponse<List<dev.octri.showcase.vercel.methods.Observability.GetObservabilitySchemaByMetricIdResponseItem>> {
-            return dev.octri.showcase.vercel.methods.Observability.getObservabilitySchemaByMetricIdWithRawResponse(
-                clientConfig,
-                metricId,
-                options
-            )
+            options: RequestOptions? = null,
+        ): SdkResponse<
+            List<
+                dev.octri.showcase.vercel.methods.Observability.GetObservabilitySchemaByMetricIdResponseItem
+            >
+        > {
+            return dev.octri.showcase.vercel.methods.Observability
+                .getObservabilitySchemaByMetricIdWithRawResponse(
+                    clientConfig,
+                    metricId,
+                    options,
+                )
         }
-
     }
 }

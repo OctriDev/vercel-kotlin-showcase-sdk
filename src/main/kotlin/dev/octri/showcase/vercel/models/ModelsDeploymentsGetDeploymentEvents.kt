@@ -25,7 +25,7 @@ data class GetDeploymentEventsResponseWithPayloadPayloadInfo(
     val path: String? = null,
     val readyState: String? = null,
     val serviceName: String? = null,
-    val step: String? = null
+    val step: String? = null,
 ) : SdkResource()
 
 data class GetDeploymentEventsResponseWithPayloadPayloadProxy(
@@ -47,50 +47,68 @@ data class GetDeploymentEventsResponseWithPayloadPayloadProxy(
     val vercelCache: GetDeploymentEventsResponseWithPayloadPayloadProxyVercelCacheEnum? = null,
     val vercelId: String? = null,
     val wafAction: GetDeploymentEventsResponseWithPayloadPayloadProxyWafActionEnum? = null,
-    val wafRuleId: String? = null
+    val wafRuleId: String? = null,
 ) : SdkResource()
 
-class GetDeploymentEventsResponseWithPayloadPayloadProxyVercelCacheEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class GetDeploymentEventsResponseWithPayloadPayloadProxyVercelCacheEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is GetDeploymentEventsResponseWithPayloadPayloadProxyVercelCacheEnum && value == other.value
+        other is GetDeploymentEventsResponseWithPayloadPayloadProxyVercelCacheEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val BYPASS = GetDeploymentEventsResponseWithPayloadPayloadProxyVercelCacheEnum("BYPASS")
+        @JvmField
+        val BYPASS = GetDeploymentEventsResponseWithPayloadPayloadProxyVercelCacheEnum("BYPASS")
         @JvmField val HIT = GetDeploymentEventsResponseWithPayloadPayloadProxyVercelCacheEnum("HIT")
-        @JvmField val MISS = GetDeploymentEventsResponseWithPayloadPayloadProxyVercelCacheEnum("MISS")
-        @JvmField val PRERENDER = GetDeploymentEventsResponseWithPayloadPayloadProxyVercelCacheEnum("PRERENDER")
-        @JvmField val REVALIDATED = GetDeploymentEventsResponseWithPayloadPayloadProxyVercelCacheEnum("REVALIDATED")
-        @JvmField val STALE = GetDeploymentEventsResponseWithPayloadPayloadProxyVercelCacheEnum("STALE")
+        @JvmField
+        val MISS = GetDeploymentEventsResponseWithPayloadPayloadProxyVercelCacheEnum("MISS")
+        @JvmField
+        val PRERENDER =
+            GetDeploymentEventsResponseWithPayloadPayloadProxyVercelCacheEnum("PRERENDER")
+        @JvmField
+        val REVALIDATED =
+            GetDeploymentEventsResponseWithPayloadPayloadProxyVercelCacheEnum("REVALIDATED")
+        @JvmField
+        val STALE = GetDeploymentEventsResponseWithPayloadPayloadProxyVercelCacheEnum("STALE")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = GetDeploymentEventsResponseWithPayloadPayloadProxyVercelCacheEnum(value)
+        fun fromValue(value: String) =
+            GetDeploymentEventsResponseWithPayloadPayloadProxyVercelCacheEnum(value)
     }
 }
 
-class GetDeploymentEventsResponseWithPayloadPayloadProxyWafActionEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class GetDeploymentEventsResponseWithPayloadPayloadProxyWafActionEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is GetDeploymentEventsResponseWithPayloadPayloadProxyWafActionEnum && value == other.value
+        other is GetDeploymentEventsResponseWithPayloadPayloadProxyWafActionEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val BYPASS = GetDeploymentEventsResponseWithPayloadPayloadProxyWafActionEnum("bypass")
-        @JvmField val CHALLENGE = GetDeploymentEventsResponseWithPayloadPayloadProxyWafActionEnum("challenge")
+        @JvmField
+        val BYPASS = GetDeploymentEventsResponseWithPayloadPayloadProxyWafActionEnum("bypass")
+        @JvmField
+        val CHALLENGE = GetDeploymentEventsResponseWithPayloadPayloadProxyWafActionEnum("challenge")
         @JvmField val DENY = GetDeploymentEventsResponseWithPayloadPayloadProxyWafActionEnum("deny")
         @JvmField val LOG = GetDeploymentEventsResponseWithPayloadPayloadProxyWafActionEnum("log")
-        @JvmField val RATE_LIMIT = GetDeploymentEventsResponseWithPayloadPayloadProxyWafActionEnum("rate_limit")
+        @JvmField
+        val RATE_LIMIT =
+            GetDeploymentEventsResponseWithPayloadPayloadProxyWafActionEnum("rate_limit")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = GetDeploymentEventsResponseWithPayloadPayloadProxyWafActionEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            GetDeploymentEventsResponseWithPayloadPayloadProxyWafActionEnum(value)
     }
 }
 
@@ -104,42 +122,49 @@ data class GetDeploymentEventsResponseWithPayloadPayload(
     val proxy: GetDeploymentEventsResponseWithPayloadPayloadProxy? = null,
     val requestId: String? = null,
     val statusCode: Double? = null,
-    val text: String? = null
+    val text: String? = null,
 ) : SdkResource()
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class GetDeploymentEventsResponseWithPayload(
     val created: Double,
     val payload: GetDeploymentEventsResponseWithPayloadPayload,
-    val type: GetDeploymentEventsResponseWithPayloadTypeEnum
+    val type: GetDeploymentEventsResponseWithPayloadTypeEnum,
 ) : SdkResource(), GetDeploymentEventsResponse
 
-class GetDeploymentEventsResponseWithPayloadTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class GetDeploymentEventsResponseWithPayloadTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is GetDeploymentEventsResponseWithPayloadTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField val COMMAND = GetDeploymentEventsResponseWithPayloadTypeEnum("command")
         @JvmField val DELIMITER = GetDeploymentEventsResponseWithPayloadTypeEnum("delimiter")
-        @JvmField val DEPLOYMENT_STATE = GetDeploymentEventsResponseWithPayloadTypeEnum("deployment-state")
         @JvmField
-        val EDGE_FUNCTION_INVOCATION = GetDeploymentEventsResponseWithPayloadTypeEnum("edge-function-invocation")
+        val DEPLOYMENT_STATE = GetDeploymentEventsResponseWithPayloadTypeEnum("deployment-state")
+        @JvmField
+        val EDGE_FUNCTION_INVOCATION =
+            GetDeploymentEventsResponseWithPayloadTypeEnum("edge-function-invocation")
         @JvmField val EXIT = GetDeploymentEventsResponseWithPayloadTypeEnum("exit")
         @JvmField val FATAL = GetDeploymentEventsResponseWithPayloadTypeEnum("fatal")
         @JvmField val METRIC = GetDeploymentEventsResponseWithPayloadTypeEnum("metric")
         @JvmField val MIDDLEWARE = GetDeploymentEventsResponseWithPayloadTypeEnum("middleware")
-        @JvmField val MIDDLEWARE_INVOCATION = GetDeploymentEventsResponseWithPayloadTypeEnum("middleware-invocation")
+        @JvmField
+        val MIDDLEWARE_INVOCATION =
+            GetDeploymentEventsResponseWithPayloadTypeEnum("middleware-invocation")
         @JvmField val REPORT = GetDeploymentEventsResponseWithPayloadTypeEnum("report")
         @JvmField val STDERR = GetDeploymentEventsResponseWithPayloadTypeEnum("stderr")
         @JvmField val STDOUT = GetDeploymentEventsResponseWithPayloadTypeEnum("stdout")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = GetDeploymentEventsResponseWithPayloadTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = GetDeploymentEventsResponseWithPayloadTypeEnum(value)
     }
 }
 
@@ -150,10 +175,11 @@ data class GetDeploymentEventsResponseWithIdInfo(
     val path: String? = null,
     val readyState: String? = null,
     val serviceName: String? = null,
-    val step: String? = null
+    val step: String? = null,
 ) : SdkResource()
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class GetDeploymentEventsResponseWithId(
     val created: Double,
     val date: Double,
@@ -163,43 +189,51 @@ data class GetDeploymentEventsResponseWithId(
     val serial: String,
     val type: GetDeploymentEventsResponseWithIdTypeEnum,
     val level: GetDeploymentEventsResponseWithIdLevelEnum? = null,
-    val text: String? = null
+    val text: String? = null,
 ) : SdkResource(), GetDeploymentEventsResponse
 
-class GetDeploymentEventsResponseWithIdTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class GetDeploymentEventsResponseWithIdTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is GetDeploymentEventsResponseWithIdTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField val COMMAND = GetDeploymentEventsResponseWithIdTypeEnum("command")
         @JvmField val DELIMITER = GetDeploymentEventsResponseWithIdTypeEnum("delimiter")
-        @JvmField val DEPLOYMENT_STATE = GetDeploymentEventsResponseWithIdTypeEnum("deployment-state")
-        @JvmField val EDGE_FUNCTION_INVOCATION = GetDeploymentEventsResponseWithIdTypeEnum("edge-function-invocation")
+        @JvmField
+        val DEPLOYMENT_STATE = GetDeploymentEventsResponseWithIdTypeEnum("deployment-state")
+        @JvmField
+        val EDGE_FUNCTION_INVOCATION =
+            GetDeploymentEventsResponseWithIdTypeEnum("edge-function-invocation")
         @JvmField val EXIT = GetDeploymentEventsResponseWithIdTypeEnum("exit")
         @JvmField val FATAL = GetDeploymentEventsResponseWithIdTypeEnum("fatal")
         @JvmField val METRIC = GetDeploymentEventsResponseWithIdTypeEnum("metric")
         @JvmField val MIDDLEWARE = GetDeploymentEventsResponseWithIdTypeEnum("middleware")
-        @JvmField val MIDDLEWARE_INVOCATION = GetDeploymentEventsResponseWithIdTypeEnum("middleware-invocation")
+        @JvmField
+        val MIDDLEWARE_INVOCATION =
+            GetDeploymentEventsResponseWithIdTypeEnum("middleware-invocation")
         @JvmField val REPORT = GetDeploymentEventsResponseWithIdTypeEnum("report")
         @JvmField val STDERR = GetDeploymentEventsResponseWithIdTypeEnum("stderr")
         @JvmField val STDOUT = GetDeploymentEventsResponseWithIdTypeEnum("stdout")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = GetDeploymentEventsResponseWithIdTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = GetDeploymentEventsResponseWithIdTypeEnum(value)
     }
 }
 
-class GetDeploymentEventsResponseWithIdLevelEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class GetDeploymentEventsResponseWithIdLevelEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is GetDeploymentEventsResponseWithIdLevelEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -208,46 +242,51 @@ class GetDeploymentEventsResponseWithIdLevelEnum private constructor(
         @JvmField val WARNING = GetDeploymentEventsResponseWithIdLevelEnum("warning")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = GetDeploymentEventsResponseWithIdLevelEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = GetDeploymentEventsResponseWithIdLevelEnum(value)
     }
 }
 
 data class GetDeploymentEventsResponseAliasAssignedAliasError(
     val code: String,
-    val message: String
+    val message: String,
 ) : SdkResource()
 
 data class GetDeploymentEventsResponseAliasAssignedAliasWarning(
     val code: String,
     val message: String,
     val action: String? = null,
-    val link: String? = null
+    val link: String? = null,
 ) : SdkResource()
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class GetDeploymentEventsResponseAliasAssigned(
     val date: Double,
     val deploymentId: String,
     val type: GetDeploymentEventsResponseAliasAssignedTypeEnum,
     val alias: List<String>,
     @get:JsonInclude val aliasError: GetDeploymentEventsResponseAliasAssignedAliasError?,
-    @get:JsonInclude val aliasWarning: GetDeploymentEventsResponseAliasAssignedAliasWarning?
+    @get:JsonInclude val aliasWarning: GetDeploymentEventsResponseAliasAssignedAliasWarning?,
 ) : SdkResource(), GetDeploymentEventsResponse
 
-class GetDeploymentEventsResponseAliasAssignedTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class GetDeploymentEventsResponseAliasAssignedTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is GetDeploymentEventsResponseAliasAssignedTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val ALIAS_ASSIGNED = GetDeploymentEventsResponseAliasAssignedTypeEnum("alias-assigned")
+        @JvmField
+        val ALIAS_ASSIGNED = GetDeploymentEventsResponseAliasAssignedTypeEnum("alias-assigned")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = GetDeploymentEventsResponseAliasAssignedTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = GetDeploymentEventsResponseAliasAssignedTypeEnum(value)
     }
 }
 
@@ -255,7 +294,7 @@ class GetDeploymentEventsResponseAliasAssignedTypeEnum private constructor(
 @JsonSubTypes(
     JsonSubTypes.Type(value = GetDeploymentEventsResponseWithPayload::class),
     JsonSubTypes.Type(value = GetDeploymentEventsResponseWithId::class),
-    JsonSubTypes.Type(value = GetDeploymentEventsResponseAliasAssigned::class)
+    JsonSubTypes.Type(value = GetDeploymentEventsResponseAliasAssigned::class),
 )
 sealed interface GetDeploymentEventsResponse
 
@@ -266,7 +305,7 @@ data class GetDeploymentEventsResponseItemWithPayloadPayloadInfo(
     val path: String? = null,
     val readyState: String? = null,
     val serviceName: String? = null,
-    val step: String? = null
+    val step: String? = null,
 ) : SdkResource()
 
 data class GetDeploymentEventsResponseItemWithPayloadPayloadProxy(
@@ -288,51 +327,72 @@ data class GetDeploymentEventsResponseItemWithPayloadPayloadProxy(
     val vercelCache: GetDeploymentEventsResponseItemWithPayloadPayloadProxyVercelCacheEnum? = null,
     val vercelId: String? = null,
     val wafAction: GetDeploymentEventsResponseItemWithPayloadPayloadProxyWafActionEnum? = null,
-    val wafRuleId: String? = null
+    val wafRuleId: String? = null,
 ) : SdkResource()
 
-class GetDeploymentEventsResponseItemWithPayloadPayloadProxyVercelCacheEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class GetDeploymentEventsResponseItemWithPayloadPayloadProxyVercelCacheEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is GetDeploymentEventsResponseItemWithPayloadPayloadProxyVercelCacheEnum && value == other.value
+        other is GetDeploymentEventsResponseItemWithPayloadPayloadProxyVercelCacheEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val BYPASS = GetDeploymentEventsResponseItemWithPayloadPayloadProxyVercelCacheEnum("BYPASS")
-        @JvmField val HIT = GetDeploymentEventsResponseItemWithPayloadPayloadProxyVercelCacheEnum("HIT")
-        @JvmField val MISS = GetDeploymentEventsResponseItemWithPayloadPayloadProxyVercelCacheEnum("MISS")
-        @JvmField val PRERENDER = GetDeploymentEventsResponseItemWithPayloadPayloadProxyVercelCacheEnum("PRERENDER")
-        @JvmField val REVALIDATED = GetDeploymentEventsResponseItemWithPayloadPayloadProxyVercelCacheEnum("REVALIDATED")
-        @JvmField val STALE = GetDeploymentEventsResponseItemWithPayloadPayloadProxyVercelCacheEnum("STALE")
+        @JvmField
+        val BYPASS = GetDeploymentEventsResponseItemWithPayloadPayloadProxyVercelCacheEnum("BYPASS")
+        @JvmField
+        val HIT = GetDeploymentEventsResponseItemWithPayloadPayloadProxyVercelCacheEnum("HIT")
+        @JvmField
+        val MISS = GetDeploymentEventsResponseItemWithPayloadPayloadProxyVercelCacheEnum("MISS")
+        @JvmField
+        val PRERENDER =
+            GetDeploymentEventsResponseItemWithPayloadPayloadProxyVercelCacheEnum("PRERENDER")
+        @JvmField
+        val REVALIDATED =
+            GetDeploymentEventsResponseItemWithPayloadPayloadProxyVercelCacheEnum("REVALIDATED")
+        @JvmField
+        val STALE = GetDeploymentEventsResponseItemWithPayloadPayloadProxyVercelCacheEnum("STALE")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = GetDeploymentEventsResponseItemWithPayloadPayloadProxyVercelCacheEnum(value)
+        fun fromValue(value: String) =
+            GetDeploymentEventsResponseItemWithPayloadPayloadProxyVercelCacheEnum(value)
     }
 }
 
-class GetDeploymentEventsResponseItemWithPayloadPayloadProxyWafActionEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class GetDeploymentEventsResponseItemWithPayloadPayloadProxyWafActionEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is GetDeploymentEventsResponseItemWithPayloadPayloadProxyWafActionEnum && value == other.value
+        other is GetDeploymentEventsResponseItemWithPayloadPayloadProxyWafActionEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val BYPASS = GetDeploymentEventsResponseItemWithPayloadPayloadProxyWafActionEnum("bypass")
-        @JvmField val CHALLENGE = GetDeploymentEventsResponseItemWithPayloadPayloadProxyWafActionEnum("challenge")
-        @JvmField val DENY = GetDeploymentEventsResponseItemWithPayloadPayloadProxyWafActionEnum("deny")
-        @JvmField val LOG = GetDeploymentEventsResponseItemWithPayloadPayloadProxyWafActionEnum("log")
-        @JvmField val RATE_LIMIT = GetDeploymentEventsResponseItemWithPayloadPayloadProxyWafActionEnum("rate_limit")
+        @JvmField
+        val BYPASS = GetDeploymentEventsResponseItemWithPayloadPayloadProxyWafActionEnum("bypass")
+        @JvmField
+        val CHALLENGE =
+            GetDeploymentEventsResponseItemWithPayloadPayloadProxyWafActionEnum("challenge")
+        @JvmField
+        val DENY = GetDeploymentEventsResponseItemWithPayloadPayloadProxyWafActionEnum("deny")
+        @JvmField
+        val LOG = GetDeploymentEventsResponseItemWithPayloadPayloadProxyWafActionEnum("log")
+        @JvmField
+        val RATE_LIMIT =
+            GetDeploymentEventsResponseItemWithPayloadPayloadProxyWafActionEnum("rate_limit")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = GetDeploymentEventsResponseItemWithPayloadPayloadProxyWafActionEnum(value)
+        fun fromValue(value: String) =
+            GetDeploymentEventsResponseItemWithPayloadPayloadProxyWafActionEnum(value)
     }
 }
 
@@ -346,43 +406,50 @@ data class GetDeploymentEventsResponseItemWithPayloadPayload(
     val proxy: GetDeploymentEventsResponseItemWithPayloadPayloadProxy? = null,
     val requestId: String? = null,
     val statusCode: Double? = null,
-    val text: String? = null
+    val text: String? = null,
 ) : SdkResource()
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class GetDeploymentEventsResponseItemWithPayload(
     val created: Double,
     val payload: GetDeploymentEventsResponseItemWithPayloadPayload,
-    val type: GetDeploymentEventsResponseItemWithPayloadTypeEnum
+    val type: GetDeploymentEventsResponseItemWithPayloadTypeEnum,
 ) : SdkResource(), GetDeploymentEventsResponseItem
 
-class GetDeploymentEventsResponseItemWithPayloadTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class GetDeploymentEventsResponseItemWithPayloadTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is GetDeploymentEventsResponseItemWithPayloadTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField val COMMAND = GetDeploymentEventsResponseItemWithPayloadTypeEnum("command")
         @JvmField val DELIMITER = GetDeploymentEventsResponseItemWithPayloadTypeEnum("delimiter")
-        @JvmField val DEPLOYMENT_STATE = GetDeploymentEventsResponseItemWithPayloadTypeEnum("deployment-state")
         @JvmField
-        val EDGE_FUNCTION_INVOCATION = GetDeploymentEventsResponseItemWithPayloadTypeEnum("edge-function-invocation")
+        val DEPLOYMENT_STATE =
+            GetDeploymentEventsResponseItemWithPayloadTypeEnum("deployment-state")
+        @JvmField
+        val EDGE_FUNCTION_INVOCATION =
+            GetDeploymentEventsResponseItemWithPayloadTypeEnum("edge-function-invocation")
         @JvmField val EXIT = GetDeploymentEventsResponseItemWithPayloadTypeEnum("exit")
         @JvmField val FATAL = GetDeploymentEventsResponseItemWithPayloadTypeEnum("fatal")
         @JvmField val METRIC = GetDeploymentEventsResponseItemWithPayloadTypeEnum("metric")
         @JvmField val MIDDLEWARE = GetDeploymentEventsResponseItemWithPayloadTypeEnum("middleware")
         @JvmField
-        val MIDDLEWARE_INVOCATION = GetDeploymentEventsResponseItemWithPayloadTypeEnum("middleware-invocation")
+        val MIDDLEWARE_INVOCATION =
+            GetDeploymentEventsResponseItemWithPayloadTypeEnum("middleware-invocation")
         @JvmField val REPORT = GetDeploymentEventsResponseItemWithPayloadTypeEnum("report")
         @JvmField val STDERR = GetDeploymentEventsResponseItemWithPayloadTypeEnum("stderr")
         @JvmField val STDOUT = GetDeploymentEventsResponseItemWithPayloadTypeEnum("stdout")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = GetDeploymentEventsResponseItemWithPayloadTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = GetDeploymentEventsResponseItemWithPayloadTypeEnum(value)
     }
 }
 
@@ -393,10 +460,11 @@ data class GetDeploymentEventsResponseItemWithIdInfo(
     val path: String? = null,
     val readyState: String? = null,
     val serviceName: String? = null,
-    val step: String? = null
+    val step: String? = null,
 ) : SdkResource()
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class GetDeploymentEventsResponseItemWithId(
     val created: Double,
     val date: Double,
@@ -406,44 +474,51 @@ data class GetDeploymentEventsResponseItemWithId(
     val serial: String,
     val type: GetDeploymentEventsResponseItemWithIdTypeEnum,
     val level: GetDeploymentEventsResponseItemWithIdLevelEnum? = null,
-    val text: String? = null
+    val text: String? = null,
 ) : SdkResource(), GetDeploymentEventsResponseItem
 
-class GetDeploymentEventsResponseItemWithIdTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class GetDeploymentEventsResponseItemWithIdTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is GetDeploymentEventsResponseItemWithIdTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField val COMMAND = GetDeploymentEventsResponseItemWithIdTypeEnum("command")
         @JvmField val DELIMITER = GetDeploymentEventsResponseItemWithIdTypeEnum("delimiter")
-        @JvmField val DEPLOYMENT_STATE = GetDeploymentEventsResponseItemWithIdTypeEnum("deployment-state")
         @JvmField
-        val EDGE_FUNCTION_INVOCATION = GetDeploymentEventsResponseItemWithIdTypeEnum("edge-function-invocation")
+        val DEPLOYMENT_STATE = GetDeploymentEventsResponseItemWithIdTypeEnum("deployment-state")
+        @JvmField
+        val EDGE_FUNCTION_INVOCATION =
+            GetDeploymentEventsResponseItemWithIdTypeEnum("edge-function-invocation")
         @JvmField val EXIT = GetDeploymentEventsResponseItemWithIdTypeEnum("exit")
         @JvmField val FATAL = GetDeploymentEventsResponseItemWithIdTypeEnum("fatal")
         @JvmField val METRIC = GetDeploymentEventsResponseItemWithIdTypeEnum("metric")
         @JvmField val MIDDLEWARE = GetDeploymentEventsResponseItemWithIdTypeEnum("middleware")
-        @JvmField val MIDDLEWARE_INVOCATION = GetDeploymentEventsResponseItemWithIdTypeEnum("middleware-invocation")
+        @JvmField
+        val MIDDLEWARE_INVOCATION =
+            GetDeploymentEventsResponseItemWithIdTypeEnum("middleware-invocation")
         @JvmField val REPORT = GetDeploymentEventsResponseItemWithIdTypeEnum("report")
         @JvmField val STDERR = GetDeploymentEventsResponseItemWithIdTypeEnum("stderr")
         @JvmField val STDOUT = GetDeploymentEventsResponseItemWithIdTypeEnum("stdout")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = GetDeploymentEventsResponseItemWithIdTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = GetDeploymentEventsResponseItemWithIdTypeEnum(value)
     }
 }
 
-class GetDeploymentEventsResponseItemWithIdLevelEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class GetDeploymentEventsResponseItemWithIdLevelEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is GetDeploymentEventsResponseItemWithIdLevelEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -452,46 +527,51 @@ class GetDeploymentEventsResponseItemWithIdLevelEnum private constructor(
         @JvmField val WARNING = GetDeploymentEventsResponseItemWithIdLevelEnum("warning")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = GetDeploymentEventsResponseItemWithIdLevelEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = GetDeploymentEventsResponseItemWithIdLevelEnum(value)
     }
 }
 
 data class GetDeploymentEventsResponseItemAliasAssignedAliasError(
     val code: String,
-    val message: String
+    val message: String,
 ) : SdkResource()
 
 data class GetDeploymentEventsResponseItemAliasAssignedAliasWarning(
     val code: String,
     val message: String,
     val action: String? = null,
-    val link: String? = null
+    val link: String? = null,
 ) : SdkResource()
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class GetDeploymentEventsResponseItemAliasAssigned(
     val date: Double,
     val deploymentId: String,
     val type: GetDeploymentEventsResponseItemAliasAssignedTypeEnum,
     val alias: List<String>,
     @get:JsonInclude val aliasError: GetDeploymentEventsResponseItemAliasAssignedAliasError?,
-    @get:JsonInclude val aliasWarning: GetDeploymentEventsResponseItemAliasAssignedAliasWarning?
+    @get:JsonInclude val aliasWarning: GetDeploymentEventsResponseItemAliasAssignedAliasWarning?,
 ) : SdkResource(), GetDeploymentEventsResponseItem
 
-class GetDeploymentEventsResponseItemAliasAssignedTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class GetDeploymentEventsResponseItemAliasAssignedTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is GetDeploymentEventsResponseItemAliasAssignedTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val ALIAS_ASSIGNED = GetDeploymentEventsResponseItemAliasAssignedTypeEnum("alias-assigned")
+        @JvmField
+        val ALIAS_ASSIGNED = GetDeploymentEventsResponseItemAliasAssignedTypeEnum("alias-assigned")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = GetDeploymentEventsResponseItemAliasAssignedTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = GetDeploymentEventsResponseItemAliasAssignedTypeEnum(value)
     }
 }
 
@@ -499,13 +579,11 @@ class GetDeploymentEventsResponseItemAliasAssignedTypeEnum private constructor(
 @JsonSubTypes(
     JsonSubTypes.Type(value = GetDeploymentEventsResponseItemWithPayload::class),
     JsonSubTypes.Type(value = GetDeploymentEventsResponseItemWithId::class),
-    JsonSubTypes.Type(value = GetDeploymentEventsResponseItemAliasAssigned::class)
+    JsonSubTypes.Type(value = GetDeploymentEventsResponseItemAliasAssigned::class),
 )
 sealed interface GetDeploymentEventsResponseItem
 
-/**
- * HTTP status code range to filter events by.
- */
+/** HTTP status code range to filter events by. */
 @JsonDeserialize(using = GetDeploymentEventsStatusCode.Deserializer::class)
 sealed interface GetDeploymentEventsStatusCode {
     /** Chooses the branch this payload is shaped like. */
@@ -517,24 +595,31 @@ sealed interface GetDeploymentEventsStatusCode {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isNumber -> DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    GetDeploymentEventsStatusCode::class.java,
-                    "no GetDeploymentEventsStatusCode branch accepts this payload")
+                node.isNumber ->
+                    DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        GetDeploymentEventsStatusCode::class.java,
+                        "no GetDeploymentEventsStatusCode branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class DoubleValue(@get:JsonValue val value: Double) : GetDeploymentEventsStatusCode
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class StringValue(@get:JsonValue val value: String) : GetDeploymentEventsStatusCode
 
     companion object {
         fun of(value: Double): GetDeploymentEventsStatusCode = DoubleValue(value)
+
         fun of(value: String): GetDeploymentEventsStatusCode = StringValue(value)
     }
 }

@@ -16,14 +16,13 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import com.fasterxml.jackson.databind.exc.MismatchedInputException
 import dev.octri.showcase.vercel.SdkResource
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class GetRoutesResponseWithLimit(
     val limit: GetRoutesResponseWithLimitLimit,
     val routes: List<GetRoutesResponseWithLimitRoutesItem>,
-    /**
-     * A version of routing rules stored in S3.
-     */
-    val version: GetRoutesResponseWithLimitVersion
+    /** A version of routing rules stored in S3. */
+    val version: GetRoutesResponseWithLimitVersion,
 ) : SdkResource(), GetRoutesResponse
 
 @JsonDeserialize(using = GetRoutesResponse.Deserializer::class)
@@ -36,26 +35,40 @@ sealed interface GetRoutesResponse {
         ): GetRoutesResponse {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val ownedType = GetRoutesResponseOwnedTypes.firstOrNull { (keys, _) -> keys.any(node::has) }?.second
-            val objectTypes: List<Class<out GetRoutesResponse>> = listOf(
-                GetRoutesResponseWithDiffCount::class.java,
-                GetRoutesResponseWithOnlyRoutesAndVersion::class.java,
-                GetRoutesResponseWithLimit::class.java
-            )
-            dev.octri.showcase.vercel.sdkObjectBranch(
-                mapper,
-                node,
-                listOfNotNull(ownedType) + objectTypes
-            )?.let { return it }
+            val ownedType =
+                GetRoutesResponseOwnedTypes.firstOrNull { (keys, _) -> keys.any(node::has) }?.second
+            val objectTypes: List<Class<out GetRoutesResponse>> =
+                listOf(
+                    GetRoutesResponseWithDiffCount::class.java,
+                    GetRoutesResponseWithOnlyRoutesAndVersion::class.java,
+                    GetRoutesResponseWithLimit::class.java,
+                )
+            dev.octri.showcase.vercel
+                .sdkObjectBranch(
+                    mapper,
+                    node,
+                    listOfNotNull(ownedType) + objectTypes,
+                )
+                ?.let {
+                    return it
+                }
             return when {
-                node.isObject -> MapValue(mapper.convertValue(node, object : TypeReference<Map<String, Any>>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser, GetRoutesResponse::class.java, "no GetRoutesResponse branch accepts this payload")
+                node.isObject ->
+                    MapValue(
+                        mapper.convertValue(node, object : TypeReference<Map<String, Any>>() {})
+                    )
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        GetRoutesResponse::class.java,
+                        "no GetRoutesResponse branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class MapValue(@get:JsonValue val value: Map<String, Any>) : GetRoutesResponse
 
     companion object {
@@ -63,60 +76,68 @@ sealed interface GetRoutesResponse {
     }
 }
 
-internal val GetRoutesResponseOwnedTypes: List<Pair<List<String>, Class<out GetRoutesResponse>>> = listOf(
-    listOf("diffCount") to GetRoutesResponseWithDiffCount::class.java,
-    listOf("limit") to GetRoutesResponseWithLimit::class.java,
-)
+internal val GetRoutesResponseOwnedTypes: List<Pair<List<String>, Class<out GetRoutesResponse>>> =
+    listOf(
+        listOf("diffCount") to GetRoutesResponseWithDiffCount::class.java,
+        listOf("limit") to GetRoutesResponseWithLimit::class.java,
+    )
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class GetRoutesResponseWithDiffCountRoutesItemRouteDestinationService(
     val service: String,
-    /**
-     * Routing-only path used to select a route inside the target service.
-     */
+    /** Routing-only path used to select a route inside the target service. */
     val path: String? = null,
     /**
-     * Optional explicit format marker. The destination is identified by the presence of `service`, so `type` is no
-     * longer required.
+     * Optional explicit format marker. The destination is identified by the presence of `service`,
+     * so `type` is no longer required.
      */
-    val type: GetRoutesResponseWithDiffCountRoutesItemRouteDestinationServiceTypeEnum? = null
+    val type: GetRoutesResponseWithDiffCountRoutesItemRouteDestinationServiceTypeEnum? = null,
 ) : SdkResource(), GetRoutesResponseWithDiffCountRoutesItemRouteDestination
 
 /**
- * Optional explicit format marker. The destination is identified by the presence of `service`, so `type` is no longer
- * required.
+ * Optional explicit format marker. The destination is identified by the presence of `service`, so
+ * `type` is no longer required.
  */
-class GetRoutesResponseWithDiffCountRoutesItemRouteDestinationServiceTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class GetRoutesResponseWithDiffCountRoutesItemRouteDestinationServiceTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is GetRoutesResponseWithDiffCountRoutesItemRouteDestinationServiceTypeEnum && value == other.value
+        other is GetRoutesResponseWithDiffCountRoutesItemRouteDestinationServiceTypeEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val SERVICE = GetRoutesResponseWithDiffCountRoutesItemRouteDestinationServiceTypeEnum("service")
+        @JvmField
+        val SERVICE =
+            GetRoutesResponseWithDiffCountRoutesItemRouteDestinationServiceTypeEnum("service")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = GetRoutesResponseWithDiffCountRoutesItemRouteDestinationServiceTypeEnum(value)
+        fun fromValue(value: String) =
+            GetRoutesResponseWithDiffCountRoutesItemRouteDestinationServiceTypeEnum(value)
     }
 }
 
-@JsonDeserialize(using = GetRoutesResponseWithDiffCountRoutesItemRouteDestination.Deserializer::class)
+@JsonDeserialize(
+    using = GetRoutesResponseWithDiffCountRoutesItemRouteDestination.Deserializer::class
+)
 sealed interface GetRoutesResponseWithDiffCountRoutesItemRouteDestination {
     /** Chooses the branch this payload is shaped like. */
-    class Deserializer : JsonDeserializer<GetRoutesResponseWithDiffCountRoutesItemRouteDestination>() {
+    class Deserializer :
+        JsonDeserializer<GetRoutesResponseWithDiffCountRoutesItemRouteDestination>() {
         override fun deserialize(
             parser: JsonParser,
             context: DeserializationContext,
         ): GetRoutesResponseWithDiffCountRoutesItemRouteDestination {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val objectTypes: List<Class<out GetRoutesResponseWithDiffCountRoutesItemRouteDestination>> = listOf(
-                GetRoutesResponseWithDiffCountRoutesItemRouteDestinationService::class.java
-            )
+            val objectTypes:
+                List<Class<out GetRoutesResponseWithDiffCountRoutesItemRouteDestination>> =
+                listOf(GetRoutesResponseWithDiffCountRoutesItemRouteDestinationService::class.java)
             for (objectType in objectTypes) {
                 try {
                     return mapper.convertValue(node, objectType)
@@ -125,71 +146,89 @@ sealed interface GetRoutesResponseWithDiffCountRoutesItemRouteDestination {
                 }
             }
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    GetRoutesResponseWithDiffCountRoutesItemRouteDestination::class.java,
-                    "no GetRoutesResponseWithDiffCountRoutesItemRouteDestination branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        GetRoutesResponseWithDiffCountRoutesItemRouteDestination::class.java,
+                        "no GetRoutesResponseWithDiffCountRoutesItemRouteDestination branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class StringValue(@get:JsonValue val value: String) : GetRoutesResponseWithDiffCountRoutesItemRouteDestination
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class StringValue(@get:JsonValue val value: String) :
+        GetRoutesResponseWithDiffCountRoutesItemRouteDestination
 
     companion object {
-        fun of(value: String): GetRoutesResponseWithDiffCountRoutesItemRouteDestination = StringValue(value)
+        fun of(value: String): GetRoutesResponseWithDiffCountRoutesItemRouteDestination =
+            StringValue(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class GetRoutesResponseWithDiffCountRoutesItemRouteHasItemHost(
     val type: GetRoutesResponseWithDiffCountRoutesItemRouteHasItemHostTypeEnum,
-    val value: GetRoutesResponseWithDiffCountRoutesItemRouteHasItemHostValue
+    val value: GetRoutesResponseWithDiffCountRoutesItemRouteHasItemHostValue,
 ) : SdkResource(), GetRoutesResponseWithDiffCountRoutesItemRouteHasItem
 
-class GetRoutesResponseWithDiffCountRoutesItemRouteHasItemHostTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class GetRoutesResponseWithDiffCountRoutesItemRouteHasItemHostTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is GetRoutesResponseWithDiffCountRoutesItemRouteHasItemHostTypeEnum && value == other.value
+        other is GetRoutesResponseWithDiffCountRoutesItemRouteHasItemHostTypeEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val HOST = GetRoutesResponseWithDiffCountRoutesItemRouteHasItemHostTypeEnum("host")
+        @JvmField
+        val HOST = GetRoutesResponseWithDiffCountRoutesItemRouteHasItemHostTypeEnum("host")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = GetRoutesResponseWithDiffCountRoutesItemRouteHasItemHostTypeEnum(value)
+        fun fromValue(value: String) =
+            GetRoutesResponseWithDiffCountRoutesItemRouteHasItemHostTypeEnum(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class GetRoutesResponseWithDiffCountRoutesItemRouteHasItemWithKey(
     val key: String,
     val type: GetRoutesResponseWithDiffCountRoutesItemRouteHasItemWithKeyTypeEnum,
-    val value: GetRoutesResponseWithDiffCountRoutesItemRouteHasItemWithKeyValue? = null
+    val value: GetRoutesResponseWithDiffCountRoutesItemRouteHasItemWithKeyValue? = null,
 ) : SdkResource(), GetRoutesResponseWithDiffCountRoutesItemRouteHasItem
 
-class GetRoutesResponseWithDiffCountRoutesItemRouteHasItemWithKeyTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class GetRoutesResponseWithDiffCountRoutesItemRouteHasItemWithKeyTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is GetRoutesResponseWithDiffCountRoutesItemRouteHasItemWithKeyTypeEnum && value == other.value
+        other is GetRoutesResponseWithDiffCountRoutesItemRouteHasItemWithKeyTypeEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val COOKIE = GetRoutesResponseWithDiffCountRoutesItemRouteHasItemWithKeyTypeEnum("cookie")
-        @JvmField val HEADER = GetRoutesResponseWithDiffCountRoutesItemRouteHasItemWithKeyTypeEnum("header")
-        @JvmField val QUERY = GetRoutesResponseWithDiffCountRoutesItemRouteHasItemWithKeyTypeEnum("query")
+        @JvmField
+        val COOKIE = GetRoutesResponseWithDiffCountRoutesItemRouteHasItemWithKeyTypeEnum("cookie")
+        @JvmField
+        val HEADER = GetRoutesResponseWithDiffCountRoutesItemRouteHasItemWithKeyTypeEnum("header")
+        @JvmField
+        val QUERY = GetRoutesResponseWithDiffCountRoutesItemRouteHasItemWithKeyTypeEnum("query")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = GetRoutesResponseWithDiffCountRoutesItemRouteHasItemWithKeyTypeEnum(value)
+        fun fromValue(value: String) =
+            GetRoutesResponseWithDiffCountRoutesItemRouteHasItemWithKeyTypeEnum(value)
     }
 }
 
@@ -203,23 +242,33 @@ sealed interface GetRoutesResponseWithDiffCountRoutesItemRouteHasItem {
         ): GetRoutesResponseWithDiffCountRoutesItemRouteHasItem {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val ownedType = GetRoutesResponseWithDiffCountRoutesItemRouteHasItemOwnedTypes.firstOrNull {
-                (keys, _) -> keys.any(node::has)
-            }?.second
-            val objectTypes: List<Class<out GetRoutesResponseWithDiffCountRoutesItemRouteHasItem>> = listOf(
-                GetRoutesResponseWithDiffCountRoutesItemRouteHasItemHost::class.java,
-                GetRoutesResponseWithDiffCountRoutesItemRouteHasItemWithKey::class.java
-            )
-            dev.octri.showcase.vercel.sdkObjectBranch(
-                mapper,
-                node,
-                listOfNotNull(ownedType) + objectTypes
-            )?.let { return it }
+            val ownedType =
+                GetRoutesResponseWithDiffCountRoutesItemRouteHasItemOwnedTypes.firstOrNull {
+                        (keys, _) ->
+                        keys.any(node::has)
+                    }
+                    ?.second
+            val objectTypes: List<Class<out GetRoutesResponseWithDiffCountRoutesItemRouteHasItem>> =
+                listOf(
+                    GetRoutesResponseWithDiffCountRoutesItemRouteHasItemHost::class.java,
+                    GetRoutesResponseWithDiffCountRoutesItemRouteHasItemWithKey::class.java,
+                )
+            dev.octri.showcase.vercel
+                .sdkObjectBranch(
+                    mapper,
+                    node,
+                    listOfNotNull(ownedType) + objectTypes,
+                )
+                ?.let {
+                    return it
+                }
             return when {
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    GetRoutesResponseWithDiffCountRoutesItemRouteHasItem::class.java,
-                    "no GetRoutesResponseWithDiffCountRoutesItemRouteHasItem branch accepts this payload")
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        GetRoutesResponseWithDiffCountRoutesItemRouteHasItem::class.java,
+                        "no GetRoutesResponseWithDiffCountRoutesItemRouteHasItem branch accepts this payload",
+                    )
             }
         }
     }
@@ -227,11 +276,10 @@ sealed interface GetRoutesResponseWithDiffCountRoutesItemRouteHasItem {
 
 internal val GetRoutesResponseWithDiffCountRoutesItemRouteHasItemOwnedTypes:
     List<Pair<List<String>, Class<out GetRoutesResponseWithDiffCountRoutesItemRouteHasItem>>> =
-    listOf(
-    listOf("key") to GetRoutesResponseWithDiffCountRoutesItemRouteHasItemWithKey::class.java,
-)
+    listOf(listOf("key") to GetRoutesResponseWithDiffCountRoutesItemRouteHasItemWithKey::class.java)
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class GetRoutesResponseWithDiffCountRoutesItemRouteHasItemHostValueObject(
     val eq: GetRoutesResponseWithDiffCountRoutesItemRouteHasItemHostValueObjectEq? = null,
     val gt: Double? = null,
@@ -243,22 +291,27 @@ data class GetRoutesResponseWithDiffCountRoutesItemRouteHasItemHostValueObject(
     val ninc: List<String>? = null,
     val pre: String? = null,
     val re: String? = null,
-    val suf: String? = null
+    val suf: String? = null,
 ) : SdkResource(), GetRoutesResponseWithDiffCountRoutesItemRouteHasItemHostValue
 
-@JsonDeserialize(using = GetRoutesResponseWithDiffCountRoutesItemRouteHasItemHostValue.Deserializer::class)
+@JsonDeserialize(
+    using = GetRoutesResponseWithDiffCountRoutesItemRouteHasItemHostValue.Deserializer::class
+)
 sealed interface GetRoutesResponseWithDiffCountRoutesItemRouteHasItemHostValue {
     /** Chooses the branch this payload is shaped like. */
-    class Deserializer : JsonDeserializer<GetRoutesResponseWithDiffCountRoutesItemRouteHasItemHostValue>() {
+    class Deserializer :
+        JsonDeserializer<GetRoutesResponseWithDiffCountRoutesItemRouteHasItemHostValue>() {
         override fun deserialize(
             parser: JsonParser,
             context: DeserializationContext,
         ): GetRoutesResponseWithDiffCountRoutesItemRouteHasItemHostValue {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val objectTypes: List<Class<out GetRoutesResponseWithDiffCountRoutesItemRouteHasItemHostValue>> = listOf(
-                GetRoutesResponseWithDiffCountRoutesItemRouteHasItemHostValueObject::class.java
-            )
+            val objectTypes:
+                List<Class<out GetRoutesResponseWithDiffCountRoutesItemRouteHasItemHostValue>> =
+                listOf(
+                    GetRoutesResponseWithDiffCountRoutesItemRouteHasItemHostValueObject::class.java
+                )
             for (objectType in objectTypes) {
                 try {
                     return mapper.convertValue(node, objectType)
@@ -267,27 +320,37 @@ sealed interface GetRoutesResponseWithDiffCountRoutesItemRouteHasItemHostValue {
                 }
             }
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    GetRoutesResponseWithDiffCountRoutesItemRouteHasItemHostValue::class.java,
-                    "no GetRoutesResponseWithDiffCountRoutesItemRouteHasItemHostValue branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        GetRoutesResponseWithDiffCountRoutesItemRouteHasItemHostValue::class.java,
+                        "no GetRoutesResponseWithDiffCountRoutesItemRouteHasItemHostValue branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class StringValue(@get:JsonValue val value: String) : GetRoutesResponseWithDiffCountRoutesItemRouteHasItemHostValue
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class StringValue(@get:JsonValue val value: String) :
+        GetRoutesResponseWithDiffCountRoutesItemRouteHasItemHostValue
 
     companion object {
-        fun of(value: String): GetRoutesResponseWithDiffCountRoutesItemRouteHasItemHostValue = StringValue(value)
+        fun of(value: String): GetRoutesResponseWithDiffCountRoutesItemRouteHasItemHostValue =
+            StringValue(value)
     }
 }
 
-@JsonDeserialize(using = GetRoutesResponseWithDiffCountRoutesItemRouteHasItemHostValueObjectEq.Deserializer::class)
+@JsonDeserialize(
+    using =
+        GetRoutesResponseWithDiffCountRoutesItemRouteHasItemHostValueObjectEq.Deserializer::class
+)
 sealed interface GetRoutesResponseWithDiffCountRoutesItemRouteHasItemHostValueObjectEq {
     /** Chooses the branch this payload is shaped like. */
-    class Deserializer : JsonDeserializer<GetRoutesResponseWithDiffCountRoutesItemRouteHasItemHostValueObjectEq>() {
+    class Deserializer :
+        JsonDeserializer<GetRoutesResponseWithDiffCountRoutesItemRouteHasItemHostValueObjectEq>() {
         override fun deserialize(
             parser: JsonParser,
             context: DeserializationContext,
@@ -295,31 +358,46 @@ sealed interface GetRoutesResponseWithDiffCountRoutesItemRouteHasItemHostValueOb
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                node.isNumber -> DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    GetRoutesResponseWithDiffCountRoutesItemRouteHasItemHostValueObjectEq::class.java,
-                    "no GetRoutesResponseWithDiffCountRoutesItemRouteHasItemHostValueObjectEq branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                node.isNumber ->
+                    DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        GetRoutesResponseWithDiffCountRoutesItemRouteHasItemHostValueObjectEq::class
+                            .java,
+                        "no GetRoutesResponseWithDiffCountRoutesItemRouteHasItemHostValueObjectEq branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class StringValue(@get:JsonValue val value: String) : GetRoutesResponseWithDiffCountRoutesItemRouteHasItemHostValueObjectEq
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class StringValue(@get:JsonValue val value: String) :
+        GetRoutesResponseWithDiffCountRoutesItemRouteHasItemHostValueObjectEq
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class DoubleValue(@get:JsonValue val value: Double) : GetRoutesResponseWithDiffCountRoutesItemRouteHasItemHostValueObjectEq
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class DoubleValue(@get:JsonValue val value: Double) :
+        GetRoutesResponseWithDiffCountRoutesItemRouteHasItemHostValueObjectEq
 
     companion object {
-        fun of(value: String): GetRoutesResponseWithDiffCountRoutesItemRouteHasItemHostValueObjectEq =
+        fun of(
+            value: String
+        ): GetRoutesResponseWithDiffCountRoutesItemRouteHasItemHostValueObjectEq =
             StringValue(value)
-        fun of(value: Double): GetRoutesResponseWithDiffCountRoutesItemRouteHasItemHostValueObjectEq =
+
+        fun of(
+            value: Double
+        ): GetRoutesResponseWithDiffCountRoutesItemRouteHasItemHostValueObjectEq =
             DoubleValue(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class GetRoutesResponseWithDiffCountRoutesItemRouteHasItemWithKeyValueObject(
     val eq: GetRoutesResponseWithDiffCountRoutesItemRouteHasItemWithKeyValueObjectEq? = null,
     val gt: Double? = null,
@@ -331,22 +409,28 @@ data class GetRoutesResponseWithDiffCountRoutesItemRouteHasItemWithKeyValueObjec
     val ninc: List<String>? = null,
     val pre: String? = null,
     val re: String? = null,
-    val suf: String? = null
+    val suf: String? = null,
 ) : SdkResource(), GetRoutesResponseWithDiffCountRoutesItemRouteHasItemWithKeyValue
 
-@JsonDeserialize(using = GetRoutesResponseWithDiffCountRoutesItemRouteHasItemWithKeyValue.Deserializer::class)
+@JsonDeserialize(
+    using = GetRoutesResponseWithDiffCountRoutesItemRouteHasItemWithKeyValue.Deserializer::class
+)
 sealed interface GetRoutesResponseWithDiffCountRoutesItemRouteHasItemWithKeyValue {
     /** Chooses the branch this payload is shaped like. */
-    class Deserializer : JsonDeserializer<GetRoutesResponseWithDiffCountRoutesItemRouteHasItemWithKeyValue>() {
+    class Deserializer :
+        JsonDeserializer<GetRoutesResponseWithDiffCountRoutesItemRouteHasItemWithKeyValue>() {
         override fun deserialize(
             parser: JsonParser,
             context: DeserializationContext,
         ): GetRoutesResponseWithDiffCountRoutesItemRouteHasItemWithKeyValue {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val objectTypes: List<Class<out GetRoutesResponseWithDiffCountRoutesItemRouteHasItemWithKeyValue>> = listOf(
-                GetRoutesResponseWithDiffCountRoutesItemRouteHasItemWithKeyValueObject::class.java
-            )
+            val objectTypes:
+                List<Class<out GetRoutesResponseWithDiffCountRoutesItemRouteHasItemWithKeyValue>> =
+                listOf(
+                    GetRoutesResponseWithDiffCountRoutesItemRouteHasItemWithKeyValueObject::class
+                        .java
+                )
             for (objectType in objectTypes) {
                 try {
                     return mapper.convertValue(node, objectType)
@@ -355,27 +439,40 @@ sealed interface GetRoutesResponseWithDiffCountRoutesItemRouteHasItemWithKeyValu
                 }
             }
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    GetRoutesResponseWithDiffCountRoutesItemRouteHasItemWithKeyValue::class.java,
-                    "no GetRoutesResponseWithDiffCountRoutesItemRouteHasItemWithKeyValue branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        GetRoutesResponseWithDiffCountRoutesItemRouteHasItemWithKeyValue::class
+                            .java,
+                        "no GetRoutesResponseWithDiffCountRoutesItemRouteHasItemWithKeyValue branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class StringValue(@get:JsonValue val value: String) : GetRoutesResponseWithDiffCountRoutesItemRouteHasItemWithKeyValue
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class StringValue(@get:JsonValue val value: String) :
+        GetRoutesResponseWithDiffCountRoutesItemRouteHasItemWithKeyValue
 
     companion object {
-        fun of(value: String): GetRoutesResponseWithDiffCountRoutesItemRouteHasItemWithKeyValue = StringValue(value)
+        fun of(value: String): GetRoutesResponseWithDiffCountRoutesItemRouteHasItemWithKeyValue =
+            StringValue(value)
     }
 }
 
-@JsonDeserialize(using = GetRoutesResponseWithDiffCountRoutesItemRouteHasItemWithKeyValueObjectEq.Deserializer::class)
+@JsonDeserialize(
+    using =
+        GetRoutesResponseWithDiffCountRoutesItemRouteHasItemWithKeyValueObjectEq.Deserializer::class
+)
 sealed interface GetRoutesResponseWithDiffCountRoutesItemRouteHasItemWithKeyValueObjectEq {
     /** Chooses the branch this payload is shaped like. */
-    class Deserializer : JsonDeserializer<GetRoutesResponseWithDiffCountRoutesItemRouteHasItemWithKeyValueObjectEq>() {
+    class Deserializer :
+        JsonDeserializer<
+            GetRoutesResponseWithDiffCountRoutesItemRouteHasItemWithKeyValueObjectEq
+        >() {
         override fun deserialize(
             parser: JsonParser,
             context: DeserializationContext,
@@ -383,108 +480,150 @@ sealed interface GetRoutesResponseWithDiffCountRoutesItemRouteHasItemWithKeyValu
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                node.isNumber -> DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    GetRoutesResponseWithDiffCountRoutesItemRouteHasItemWithKeyValueObjectEq::class.java,
-                    "no GetRoutesResponseWithDiffCountRoutesItemRouteHasItemWithKeyValueObjectEq branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                node.isNumber ->
+                    DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        GetRoutesResponseWithDiffCountRoutesItemRouteHasItemWithKeyValueObjectEq::class
+                            .java,
+                        "no GetRoutesResponseWithDiffCountRoutesItemRouteHasItemWithKeyValueObjectEq branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class StringValue(@get:JsonValue val value: String) : GetRoutesResponseWithDiffCountRoutesItemRouteHasItemWithKeyValueObjectEq
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class StringValue(@get:JsonValue val value: String) :
+        GetRoutesResponseWithDiffCountRoutesItemRouteHasItemWithKeyValueObjectEq
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class DoubleValue(@get:JsonValue val value: Double) : GetRoutesResponseWithDiffCountRoutesItemRouteHasItemWithKeyValueObjectEq
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class DoubleValue(@get:JsonValue val value: Double) :
+        GetRoutesResponseWithDiffCountRoutesItemRouteHasItemWithKeyValueObjectEq
 
     companion object {
-        fun of(value: String): GetRoutesResponseWithDiffCountRoutesItemRouteHasItemWithKeyValueObjectEq =
+        fun of(
+            value: String
+        ): GetRoutesResponseWithDiffCountRoutesItemRouteHasItemWithKeyValueObjectEq =
             StringValue(value)
-        fun of(value: Double): GetRoutesResponseWithDiffCountRoutesItemRouteHasItemWithKeyValueObjectEq =
+
+        fun of(
+            value: Double
+        ): GetRoutesResponseWithDiffCountRoutesItemRouteHasItemWithKeyValueObjectEq =
             DoubleValue(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class GetRoutesResponseWithDiffCountRoutesItemRouteMissingItemHost(
     val type: GetRoutesResponseWithDiffCountRoutesItemRouteMissingItemHostTypeEnum,
-    val value: GetRoutesResponseWithDiffCountRoutesItemRouteMissingItemHostValue
+    val value: GetRoutesResponseWithDiffCountRoutesItemRouteMissingItemHostValue,
 ) : SdkResource(), GetRoutesResponseWithDiffCountRoutesItemRouteMissingItem
 
-class GetRoutesResponseWithDiffCountRoutesItemRouteMissingItemHostTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class GetRoutesResponseWithDiffCountRoutesItemRouteMissingItemHostTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is GetRoutesResponseWithDiffCountRoutesItemRouteMissingItemHostTypeEnum && value == other.value
+        other is GetRoutesResponseWithDiffCountRoutesItemRouteMissingItemHostTypeEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val HOST = GetRoutesResponseWithDiffCountRoutesItemRouteMissingItemHostTypeEnum("host")
+        @JvmField
+        val HOST = GetRoutesResponseWithDiffCountRoutesItemRouteMissingItemHostTypeEnum("host")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = GetRoutesResponseWithDiffCountRoutesItemRouteMissingItemHostTypeEnum(value)
+        fun fromValue(value: String) =
+            GetRoutesResponseWithDiffCountRoutesItemRouteMissingItemHostTypeEnum(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class GetRoutesResponseWithDiffCountRoutesItemRouteMissingItemWithKey(
     val key: String,
     val type: GetRoutesResponseWithDiffCountRoutesItemRouteMissingItemWithKeyTypeEnum,
-    val value: GetRoutesResponseWithDiffCountRoutesItemRouteMissingItemWithKeyValue? = null
+    val value: GetRoutesResponseWithDiffCountRoutesItemRouteMissingItemWithKeyValue? = null,
 ) : SdkResource(), GetRoutesResponseWithDiffCountRoutesItemRouteMissingItem
 
-class GetRoutesResponseWithDiffCountRoutesItemRouteMissingItemWithKeyTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class GetRoutesResponseWithDiffCountRoutesItemRouteMissingItemWithKeyTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is GetRoutesResponseWithDiffCountRoutesItemRouteMissingItemWithKeyTypeEnum && value == other.value
+        other is GetRoutesResponseWithDiffCountRoutesItemRouteMissingItemWithKeyTypeEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val COOKIE = GetRoutesResponseWithDiffCountRoutesItemRouteMissingItemWithKeyTypeEnum("cookie")
-        @JvmField val HEADER = GetRoutesResponseWithDiffCountRoutesItemRouteMissingItemWithKeyTypeEnum("header")
-        @JvmField val QUERY = GetRoutesResponseWithDiffCountRoutesItemRouteMissingItemWithKeyTypeEnum("query")
+        @JvmField
+        val COOKIE =
+            GetRoutesResponseWithDiffCountRoutesItemRouteMissingItemWithKeyTypeEnum("cookie")
+        @JvmField
+        val HEADER =
+            GetRoutesResponseWithDiffCountRoutesItemRouteMissingItemWithKeyTypeEnum("header")
+        @JvmField
+        val QUERY = GetRoutesResponseWithDiffCountRoutesItemRouteMissingItemWithKeyTypeEnum("query")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = GetRoutesResponseWithDiffCountRoutesItemRouteMissingItemWithKeyTypeEnum(value)
+        fun fromValue(value: String) =
+            GetRoutesResponseWithDiffCountRoutesItemRouteMissingItemWithKeyTypeEnum(value)
     }
 }
 
-@JsonDeserialize(using = GetRoutesResponseWithDiffCountRoutesItemRouteMissingItem.Deserializer::class)
+@JsonDeserialize(
+    using = GetRoutesResponseWithDiffCountRoutesItemRouteMissingItem.Deserializer::class
+)
 sealed interface GetRoutesResponseWithDiffCountRoutesItemRouteMissingItem {
     /** Chooses the branch this payload is shaped like. */
-    class Deserializer : JsonDeserializer<GetRoutesResponseWithDiffCountRoutesItemRouteMissingItem>() {
+    class Deserializer :
+        JsonDeserializer<GetRoutesResponseWithDiffCountRoutesItemRouteMissingItem>() {
         override fun deserialize(
             parser: JsonParser,
             context: DeserializationContext,
         ): GetRoutesResponseWithDiffCountRoutesItemRouteMissingItem {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val ownedType = GetRoutesResponseWithDiffCountRoutesItemRouteMissingItemOwnedTypes.firstOrNull {
-                (keys, _) -> keys.any(node::has)
-            }?.second
-            val objectTypes: List<Class<out GetRoutesResponseWithDiffCountRoutesItemRouteMissingItem>> = listOf(
-                GetRoutesResponseWithDiffCountRoutesItemRouteMissingItemHost::class.java,
-                GetRoutesResponseWithDiffCountRoutesItemRouteMissingItemWithKey::class.java
-            )
-            dev.octri.showcase.vercel.sdkObjectBranch(
-                mapper,
-                node,
-                listOfNotNull(ownedType) + objectTypes
-            )?.let { return it }
+            val ownedType =
+                GetRoutesResponseWithDiffCountRoutesItemRouteMissingItemOwnedTypes.firstOrNull {
+                        (keys, _) ->
+                        keys.any(node::has)
+                    }
+                    ?.second
+            val objectTypes:
+                List<Class<out GetRoutesResponseWithDiffCountRoutesItemRouteMissingItem>> =
+                listOf(
+                    GetRoutesResponseWithDiffCountRoutesItemRouteMissingItemHost::class.java,
+                    GetRoutesResponseWithDiffCountRoutesItemRouteMissingItemWithKey::class.java,
+                )
+            dev.octri.showcase.vercel
+                .sdkObjectBranch(
+                    mapper,
+                    node,
+                    listOfNotNull(ownedType) + objectTypes,
+                )
+                ?.let {
+                    return it
+                }
             return when {
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    GetRoutesResponseWithDiffCountRoutesItemRouteMissingItem::class.java,
-                    "no GetRoutesResponseWithDiffCountRoutesItemRouteMissingItem branch accepts this payload")
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        GetRoutesResponseWithDiffCountRoutesItemRouteMissingItem::class.java,
+                        "no GetRoutesResponseWithDiffCountRoutesItemRouteMissingItem branch accepts this payload",
+                    )
             }
         }
     }
@@ -493,10 +632,11 @@ sealed interface GetRoutesResponseWithDiffCountRoutesItemRouteMissingItem {
 internal val GetRoutesResponseWithDiffCountRoutesItemRouteMissingItemOwnedTypes:
     List<Pair<List<String>, Class<out GetRoutesResponseWithDiffCountRoutesItemRouteMissingItem>>> =
     listOf(
-    listOf("key") to GetRoutesResponseWithDiffCountRoutesItemRouteMissingItemWithKey::class.java,
-)
+        listOf("key") to GetRoutesResponseWithDiffCountRoutesItemRouteMissingItemWithKey::class.java
+    )
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class GetRoutesResponseWithDiffCountRoutesItemRouteMissingItemHostValueObject(
     val eq: GetRoutesResponseWithDiffCountRoutesItemRouteMissingItemHostValueObjectEq? = null,
     val gt: Double? = null,
@@ -508,23 +648,28 @@ data class GetRoutesResponseWithDiffCountRoutesItemRouteMissingItemHostValueObje
     val ninc: List<String>? = null,
     val pre: String? = null,
     val re: String? = null,
-    val suf: String? = null
+    val suf: String? = null,
 ) : SdkResource(), GetRoutesResponseWithDiffCountRoutesItemRouteMissingItemHostValue
 
-@JsonDeserialize(using = GetRoutesResponseWithDiffCountRoutesItemRouteMissingItemHostValue.Deserializer::class)
+@JsonDeserialize(
+    using = GetRoutesResponseWithDiffCountRoutesItemRouteMissingItemHostValue.Deserializer::class
+)
 sealed interface GetRoutesResponseWithDiffCountRoutesItemRouteMissingItemHostValue {
     /** Chooses the branch this payload is shaped like. */
-    class Deserializer : JsonDeserializer<GetRoutesResponseWithDiffCountRoutesItemRouteMissingItemHostValue>() {
+    class Deserializer :
+        JsonDeserializer<GetRoutesResponseWithDiffCountRoutesItemRouteMissingItemHostValue>() {
         override fun deserialize(
             parser: JsonParser,
             context: DeserializationContext,
         ): GetRoutesResponseWithDiffCountRoutesItemRouteMissingItemHostValue {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val objectTypes: List<Class<out GetRoutesResponseWithDiffCountRoutesItemRouteMissingItemHostValue>> =
+            val objectTypes:
+                List<Class<out GetRoutesResponseWithDiffCountRoutesItemRouteMissingItemHostValue>> =
                 listOf(
-                GetRoutesResponseWithDiffCountRoutesItemRouteMissingItemHostValueObject::class.java
-            )
+                    GetRoutesResponseWithDiffCountRoutesItemRouteMissingItemHostValueObject::class
+                        .java
+                )
             for (objectType in objectTypes) {
                 try {
                     return mapper.convertValue(node, objectType)
@@ -533,27 +678,41 @@ sealed interface GetRoutesResponseWithDiffCountRoutesItemRouteMissingItemHostVal
                 }
             }
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    GetRoutesResponseWithDiffCountRoutesItemRouteMissingItemHostValue::class.java,
-                    "no GetRoutesResponseWithDiffCountRoutesItemRouteMissingItemHostValue branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        GetRoutesResponseWithDiffCountRoutesItemRouteMissingItemHostValue::class
+                            .java,
+                        "no GetRoutesResponseWithDiffCountRoutesItemRouteMissingItemHostValue branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class StringValue(@get:JsonValue val value: String) : GetRoutesResponseWithDiffCountRoutesItemRouteMissingItemHostValue
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class StringValue(@get:JsonValue val value: String) :
+        GetRoutesResponseWithDiffCountRoutesItemRouteMissingItemHostValue
 
     companion object {
-        fun of(value: String): GetRoutesResponseWithDiffCountRoutesItemRouteMissingItemHostValue = StringValue(value)
+        fun of(value: String): GetRoutesResponseWithDiffCountRoutesItemRouteMissingItemHostValue =
+            StringValue(value)
     }
 }
 
-@JsonDeserialize(using = GetRoutesResponseWithDiffCountRoutesItemRouteMissingItemHostValueObjectEq.Deserializer::class)
+@JsonDeserialize(
+    using =
+        GetRoutesResponseWithDiffCountRoutesItemRouteMissingItemHostValueObjectEq
+            .Deserializer::class
+)
 sealed interface GetRoutesResponseWithDiffCountRoutesItemRouteMissingItemHostValueObjectEq {
     /** Chooses the branch this payload is shaped like. */
-    class Deserializer : JsonDeserializer<GetRoutesResponseWithDiffCountRoutesItemRouteMissingItemHostValueObjectEq>() {
+    class Deserializer :
+        JsonDeserializer<
+            GetRoutesResponseWithDiffCountRoutesItemRouteMissingItemHostValueObjectEq
+        >() {
         override fun deserialize(
             parser: JsonParser,
             context: DeserializationContext,
@@ -561,31 +720,46 @@ sealed interface GetRoutesResponseWithDiffCountRoutesItemRouteMissingItemHostVal
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                node.isNumber -> DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    GetRoutesResponseWithDiffCountRoutesItemRouteMissingItemHostValueObjectEq::class.java,
-                    "no GetRoutesResponseWithDiffCountRoutesItemRouteMissingItemHostValueObjectEq branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                node.isNumber ->
+                    DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        GetRoutesResponseWithDiffCountRoutesItemRouteMissingItemHostValueObjectEq::class
+                            .java,
+                        "no GetRoutesResponseWithDiffCountRoutesItemRouteMissingItemHostValueObjectEq branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class StringValue(@get:JsonValue val value: String) : GetRoutesResponseWithDiffCountRoutesItemRouteMissingItemHostValueObjectEq
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class StringValue(@get:JsonValue val value: String) :
+        GetRoutesResponseWithDiffCountRoutesItemRouteMissingItemHostValueObjectEq
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class DoubleValue(@get:JsonValue val value: Double) : GetRoutesResponseWithDiffCountRoutesItemRouteMissingItemHostValueObjectEq
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class DoubleValue(@get:JsonValue val value: Double) :
+        GetRoutesResponseWithDiffCountRoutesItemRouteMissingItemHostValueObjectEq
 
     companion object {
-        fun of(value: String): GetRoutesResponseWithDiffCountRoutesItemRouteMissingItemHostValueObjectEq =
+        fun of(
+            value: String
+        ): GetRoutesResponseWithDiffCountRoutesItemRouteMissingItemHostValueObjectEq =
             StringValue(value)
-        fun of(value: Double): GetRoutesResponseWithDiffCountRoutesItemRouteMissingItemHostValueObjectEq =
+
+        fun of(
+            value: Double
+        ): GetRoutesResponseWithDiffCountRoutesItemRouteMissingItemHostValueObjectEq =
             DoubleValue(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class GetRoutesResponseWithDiffCountRoutesItemRouteMissingItemWithKeyValueObject(
     val eq: GetRoutesResponseWithDiffCountRoutesItemRouteMissingItemWithKeyValueObjectEq? = null,
     val gt: Double? = null,
@@ -597,23 +771,30 @@ data class GetRoutesResponseWithDiffCountRoutesItemRouteMissingItemWithKeyValueO
     val ninc: List<String>? = null,
     val pre: String? = null,
     val re: String? = null,
-    val suf: String? = null
+    val suf: String? = null,
 ) : SdkResource(), GetRoutesResponseWithDiffCountRoutesItemRouteMissingItemWithKeyValue
 
-@JsonDeserialize(using = GetRoutesResponseWithDiffCountRoutesItemRouteMissingItemWithKeyValue.Deserializer::class)
+@JsonDeserialize(
+    using = GetRoutesResponseWithDiffCountRoutesItemRouteMissingItemWithKeyValue.Deserializer::class
+)
 sealed interface GetRoutesResponseWithDiffCountRoutesItemRouteMissingItemWithKeyValue {
     /** Chooses the branch this payload is shaped like. */
-    class Deserializer : JsonDeserializer<GetRoutesResponseWithDiffCountRoutesItemRouteMissingItemWithKeyValue>() {
+    class Deserializer :
+        JsonDeserializer<GetRoutesResponseWithDiffCountRoutesItemRouteMissingItemWithKeyValue>() {
         override fun deserialize(
             parser: JsonParser,
             context: DeserializationContext,
         ): GetRoutesResponseWithDiffCountRoutesItemRouteMissingItemWithKeyValue {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val objectTypes: List<Class<out GetRoutesResponseWithDiffCountRoutesItemRouteMissingItemWithKeyValue>> =
+            val objectTypes:
+                List<
+                    Class<out GetRoutesResponseWithDiffCountRoutesItemRouteMissingItemWithKeyValue>
+                > =
                 listOf(
-                GetRoutesResponseWithDiffCountRoutesItemRouteMissingItemWithKeyValueObject::class.java
-            )
+                    GetRoutesResponseWithDiffCountRoutesItemRouteMissingItemWithKeyValueObject::class
+                        .java
+                )
             for (objectType in objectTypes) {
                 try {
                     return mapper.convertValue(node, objectType)
@@ -622,29 +803,42 @@ sealed interface GetRoutesResponseWithDiffCountRoutesItemRouteMissingItemWithKey
                 }
             }
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    GetRoutesResponseWithDiffCountRoutesItemRouteMissingItemWithKeyValue::class.java,
-                    "no GetRoutesResponseWithDiffCountRoutesItemRouteMissingItemWithKeyValue branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        GetRoutesResponseWithDiffCountRoutesItemRouteMissingItemWithKeyValue::class
+                            .java,
+                        "no GetRoutesResponseWithDiffCountRoutesItemRouteMissingItemWithKeyValue branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class StringValue(@get:JsonValue val value: String) : GetRoutesResponseWithDiffCountRoutesItemRouteMissingItemWithKeyValue
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class StringValue(@get:JsonValue val value: String) :
+        GetRoutesResponseWithDiffCountRoutesItemRouteMissingItemWithKeyValue
 
     companion object {
-        fun of(value: String): GetRoutesResponseWithDiffCountRoutesItemRouteMissingItemWithKeyValue = StringValue(value)
+        fun of(
+            value: String
+        ): GetRoutesResponseWithDiffCountRoutesItemRouteMissingItemWithKeyValue = StringValue(value)
     }
 }
 
 @JsonDeserialize(
-    using = GetRoutesResponseWithDiffCountRoutesItemRouteMissingItemWithKeyValueObjectEq.Deserializer::class
+    using =
+        GetRoutesResponseWithDiffCountRoutesItemRouteMissingItemWithKeyValueObjectEq
+            .Deserializer::class
 )
 sealed interface GetRoutesResponseWithDiffCountRoutesItemRouteMissingItemWithKeyValueObjectEq {
     /** Chooses the branch this payload is shaped like. */
-    class Deserializer : JsonDeserializer<GetRoutesResponseWithDiffCountRoutesItemRouteMissingItemWithKeyValueObjectEq>() {
+    class Deserializer :
+        JsonDeserializer<
+            GetRoutesResponseWithDiffCountRoutesItemRouteMissingItemWithKeyValueObjectEq
+        >() {
         override fun deserialize(
             parser: JsonParser,
             context: DeserializationContext,
@@ -652,26 +846,40 @@ sealed interface GetRoutesResponseWithDiffCountRoutesItemRouteMissingItemWithKey
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                node.isNumber -> DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    GetRoutesResponseWithDiffCountRoutesItemRouteMissingItemWithKeyValueObjectEq::class.java,
-                    "no GetRoutesResponseWithDiffCountRoutesItemRouteMissingItemWithKeyValueObjectEq branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                node.isNumber ->
+                    DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        GetRoutesResponseWithDiffCountRoutesItemRouteMissingItemWithKeyValueObjectEq::class
+                            .java,
+                        "no GetRoutesResponseWithDiffCountRoutesItemRouteMissingItemWithKeyValueObjectEq branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class StringValue(@get:JsonValue val value: String) : GetRoutesResponseWithDiffCountRoutesItemRouteMissingItemWithKeyValueObjectEq
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class StringValue(@get:JsonValue val value: String) :
+        GetRoutesResponseWithDiffCountRoutesItemRouteMissingItemWithKeyValueObjectEq
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class DoubleValue(@get:JsonValue val value: Double) : GetRoutesResponseWithDiffCountRoutesItemRouteMissingItemWithKeyValueObjectEq
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class DoubleValue(@get:JsonValue val value: Double) :
+        GetRoutesResponseWithDiffCountRoutesItemRouteMissingItemWithKeyValueObjectEq
 
     companion object {
-        fun of(value: String): GetRoutesResponseWithDiffCountRoutesItemRouteMissingItemWithKeyValueObjectEq =
+        fun of(
+            value: String
+        ): GetRoutesResponseWithDiffCountRoutesItemRouteMissingItemWithKeyValueObjectEq =
             StringValue(value)
-        fun of(value: Double): GetRoutesResponseWithDiffCountRoutesItemRouteMissingItemWithKeyValueObjectEq =
+
+        fun of(
+            value: Double
+        ): GetRoutesResponseWithDiffCountRoutesItemRouteMissingItemWithKeyValueObjectEq =
             DoubleValue(value)
     }
 }
@@ -680,31 +888,40 @@ data class GetRoutesResponseWithDiffCountRoutesItemRouteTransformsItemWithTarget
     val key: GetRoutesResponseWithDiffCountRoutesItemRouteTransformsItemWithTargetTargetKey
 ) : SdkResource()
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class GetRoutesResponseWithDiffCountRoutesItemRouteTransformsItemWithTarget(
     val op: GetRoutesResponseWithDiffCountRoutesItemRouteTransformsItemWithTargetOpEnum,
     val target: GetRoutesResponseWithDiffCountRoutesItemRouteTransformsItemWithTargetTarget,
     val type: GetRoutesResponseWithDiffCountRoutesItemRouteTransformsItemWithTargetTypeEnum,
     val args: GetRoutesResponseWithDiffCountRoutesItemRouteTransformsItemWithTargetArgs? = null,
-    val env: List<String>? = null
+    val env: List<String>? = null,
 ) : SdkResource(), GetRoutesResponseWithDiffCountRoutesItemRouteTransformsItem
 
-class GetRoutesResponseWithDiffCountRoutesItemRouteTransformsItemWithTargetOpEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class GetRoutesResponseWithDiffCountRoutesItemRouteTransformsItemWithTargetOpEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is GetRoutesResponseWithDiffCountRoutesItemRouteTransformsItemWithTargetOpEnum && value == other.value
+        other is GetRoutesResponseWithDiffCountRoutesItemRouteTransformsItemWithTargetOpEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val APPEND = GetRoutesResponseWithDiffCountRoutesItemRouteTransformsItemWithTargetOpEnum("append")
-        @JvmField val DELETE = GetRoutesResponseWithDiffCountRoutesItemRouteTransformsItemWithTargetOpEnum("delete")
-        @JvmField val SET = GetRoutesResponseWithDiffCountRoutesItemRouteTransformsItemWithTargetOpEnum("set")
+        @JvmField
+        val APPEND =
+            GetRoutesResponseWithDiffCountRoutesItemRouteTransformsItemWithTargetOpEnum("append")
+        @JvmField
+        val DELETE =
+            GetRoutesResponseWithDiffCountRoutesItemRouteTransformsItemWithTargetOpEnum("delete")
+        @JvmField
+        val SET = GetRoutesResponseWithDiffCountRoutesItemRouteTransformsItemWithTargetOpEnum("set")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = GetRoutesResponseWithDiffCountRoutesItemRouteTransformsItemWithTargetOpEnum(value)
+        fun fromValue(value: String) =
+            GetRoutesResponseWithDiffCountRoutesItemRouteTransformsItemWithTargetOpEnum(value)
     }
 }

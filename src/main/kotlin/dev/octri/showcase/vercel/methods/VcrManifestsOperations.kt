@@ -11,12 +11,12 @@ import dev.octri.showcase.vercel.Validation
 
 internal object VcrReplaceByTeamSlugByProjectRepositoryNameManifestsByReferenceOperation {
     /**
-     * Uploads an image manifest to a Docker repository and associates it with the specified tag or digest reference.
-     * Use this operation to push a manifest after uploading its referenced blobs. The server computes the manifest
-     * digest and returns it in the `Docker-Content-Digest` header.
+     * Uploads an image manifest to a Docker repository and associates it with the specified tag or
+     * digest reference. Use this operation to push a manifest after uploading its referenced blobs.
+     * The server computes the manifest digest and returns it in the `Docker-Content-Digest` header.
      *
-     * PUT /v2/:teamSlug/:projectSlug/:repositoryName/manifests/:reference Upload an image manifest. The digest is
-     * computed from the body and returned in the Docker-Content-Digest header.
+     * PUT /v2/:teamSlug/:projectSlug/:repositoryName/manifests/:reference Upload an image manifest.
+     * The digest is computed from the body and returned in the Docker-Content-Digest header.
      *
      * @param teamSlug Single Docker repository team slug component.
      * @param projectSlug Single Docker repository project slug component.
@@ -29,21 +29,22 @@ internal object VcrReplaceByTeamSlugByProjectRepositoryNameManifestsByReferenceO
         projectSlug: String,
         repositoryName: String,
         reference: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Any {
         return replaceByTeamSlugByProjectSlugByRepositoryNameManifestsByReferenceWithRawResponse(
-            clientConfig,
-            teamSlug,
-            projectSlug,
-            repositoryName,
-            reference,
-            options
-        ).data
+                clientConfig,
+                teamSlug,
+                projectSlug,
+                repositoryName,
+                reference,
+                options,
+            )
+            .data
     }
 
     /**
-     * [replaceByTeamSlugByProjectSlugByRepositoryNameManifestsByReference], returning the [SdkResponse] envelope:
-     * status code, headers, request ID and latency.
+     * [replaceByTeamSlugByProjectSlugByRepositoryNameManifestsByReference], returning the
+     * [SdkResponse] envelope: status code, headers, request ID and latency.
      */
     suspend fun replaceByTeamSlugByProjectSlugByRepositoryNameManifestsByReferenceWithRawResponse(
         clientConfig: ClientConfig,
@@ -51,22 +52,34 @@ internal object VcrReplaceByTeamSlugByProjectRepositoryNameManifestsByReferenceO
         projectSlug: String,
         repositoryName: String,
         reference: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Any> {
         Validation.validateLength("teamSlug", teamSlug, Validation.LengthOpts(max = 255))
         Validation.validatePattern("teamSlug", teamSlug, "^[a-z0-9](?:[a-z0-9-]{0,46}[a-z0-9])?$")
 
         Validation.validateLength("projectSlug", projectSlug, Validation.LengthOpts(max = 255))
-        Validation.validatePattern("projectSlug", projectSlug, "^[a-z0-9](?:[a-z0-9-]{0,46}[a-z0-9])?$")
+        Validation.validatePattern(
+            "projectSlug",
+            projectSlug,
+            "^[a-z0-9](?:[a-z0-9-]{0,46}[a-z0-9])?$",
+        )
 
-        Validation.validateLength("repositoryName", repositoryName, Validation.LengthOpts(max = 255))
-        Validation.validatePattern("repositoryName", repositoryName, "^[a-z0-9]+(?:(?:\\\\.|_|__|-+)[a-z0-9]+)*$")
+        Validation.validateLength(
+            "repositoryName",
+            repositoryName,
+            Validation.LengthOpts(max = 255),
+        )
+        Validation.validatePattern(
+            "repositoryName",
+            repositoryName,
+            "^[a-z0-9]+(?:(?:\\\\.|_|__|-+)[a-z0-9]+)*$",
+        )
 
         Validation.validateLength("reference", reference, Validation.LengthOpts(max = 255))
         Validation.validatePattern(
             "reference",
             reference,
-            "^(?:[a-zA-Z0-9_][a-zA-Z0-9._-]{0,127}|[A-Za-z0-9_+.-]+:[A-Fa-f0-9]+)$"
+            "^(?:[a-zA-Z0-9_][a-zA-Z0-9._-]{0,127}|[A-Za-z0-9_+.-]+:[A-Fa-f0-9]+)$",
         )
 
         return SdkClient.request<Any>(
@@ -78,7 +91,7 @@ internal object VcrReplaceByTeamSlugByProjectRepositoryNameManifestsByReferenceO
                     "/manifests/${SdkClient.encodePathSegment(reference, name = "reference")}",
                 config = clientConfig,
                 operationId = "replaceByTeamSlugByProjectSlugByRepositoryNameManifestsByReference",
-                options = options
+                options = options,
             )
         )
     }
@@ -86,12 +99,13 @@ internal object VcrReplaceByTeamSlugByProjectRepositoryNameManifestsByReferenceO
 
 internal object VcrHeadByTeamSlugByProjectByRepositoryNameManifestsByReferenceOperation {
     /**
-     * Checks whether a manifest exists in a Docker repository by its tag or digest reference. Docker clients use this
-     * check during a push to determine whether the manifest or a referenced config blob is already present. Supply the
-     * repository components and a valid `reference`.
+     * Checks whether a manifest exists in a Docker repository by its tag or digest reference.
+     * Docker clients use this check during a push to determine whether the manifest or a referenced
+     * config blob is already present. Supply the repository components and a valid `reference`.
      *
-     * HEAD /v2/:teamSlug/:projectSlug/:repositoryName/manifests/:reference Check whether a manifest exists. Used by
-     * Docker client during push to determine if a manifest (or config blob referenced by digest) is already present.
+     * HEAD /v2/:teamSlug/:projectSlug/:repositoryName/manifests/:reference Check whether a manifest
+     * exists. Used by Docker client during push to determine if a manifest (or config blob
+     * referenced by digest) is already present.
      *
      * @param teamSlug Single Docker repository team slug component.
      * @param projectSlug Single Docker repository project slug component.
@@ -104,21 +118,22 @@ internal object VcrHeadByTeamSlugByProjectByRepositoryNameManifestsByReferenceOp
         projectSlug: String,
         repositoryName: String,
         reference: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return headByTeamSlugByProjectSlugByRepositoryNameManifestsByReferenceWithRawResponse(
-            clientConfig,
-            teamSlug,
-            projectSlug,
-            repositoryName,
-            reference,
-            options
-        ).data
+                clientConfig,
+                teamSlug,
+                projectSlug,
+                repositoryName,
+                reference,
+                options,
+            )
+            .data
     }
 
     /**
-     * [headByTeamSlugByProjectSlugByRepositoryNameManifestsByReference], returning the [SdkResponse] envelope: status
-     * code, headers, request ID and latency.
+     * [headByTeamSlugByProjectSlugByRepositoryNameManifestsByReference], returning the
+     * [SdkResponse] envelope: status code, headers, request ID and latency.
      */
     suspend fun headByTeamSlugByProjectSlugByRepositoryNameManifestsByReferenceWithRawResponse(
         clientConfig: ClientConfig,
@@ -126,22 +141,34 @@ internal object VcrHeadByTeamSlugByProjectByRepositoryNameManifestsByReferenceOp
         projectSlug: String,
         repositoryName: String,
         reference: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         Validation.validateLength("teamSlug", teamSlug, Validation.LengthOpts(max = 255))
         Validation.validatePattern("teamSlug", teamSlug, "^[a-z0-9](?:[a-z0-9-]{0,46}[a-z0-9])?$")
 
         Validation.validateLength("projectSlug", projectSlug, Validation.LengthOpts(max = 255))
-        Validation.validatePattern("projectSlug", projectSlug, "^[a-z0-9](?:[a-z0-9-]{0,46}[a-z0-9])?$")
+        Validation.validatePattern(
+            "projectSlug",
+            projectSlug,
+            "^[a-z0-9](?:[a-z0-9-]{0,46}[a-z0-9])?$",
+        )
 
-        Validation.validateLength("repositoryName", repositoryName, Validation.LengthOpts(max = 255))
-        Validation.validatePattern("repositoryName", repositoryName, "^[a-z0-9]+(?:(?:\\\\.|_|__|-+)[a-z0-9]+)*$")
+        Validation.validateLength(
+            "repositoryName",
+            repositoryName,
+            Validation.LengthOpts(max = 255),
+        )
+        Validation.validatePattern(
+            "repositoryName",
+            repositoryName,
+            "^[a-z0-9]+(?:(?:\\\\.|_|__|-+)[a-z0-9]+)*$",
+        )
 
         Validation.validateLength("reference", reference, Validation.LengthOpts(max = 255))
         Validation.validatePattern(
             "reference",
             reference,
-            "^(?:[a-zA-Z0-9_][a-zA-Z0-9._-]{0,127}|[A-Za-z0-9_+.-]+:[A-Fa-f0-9]+)$"
+            "^(?:[a-zA-Z0-9_][a-zA-Z0-9._-]{0,127}|[A-Za-z0-9_+.-]+:[A-Fa-f0-9]+)$",
         )
 
         return SdkClient.request<Unit>(
@@ -154,7 +181,7 @@ internal object VcrHeadByTeamSlugByProjectByRepositoryNameManifestsByReferenceOp
                 config = clientConfig,
                 operationId = "headByTeamSlugByProjectSlugByRepositoryNameManifestsByReference",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
-                options = options
+                options = options,
             )
         )
     }
@@ -162,11 +189,12 @@ internal object VcrHeadByTeamSlugByProjectByRepositoryNameManifestsByReferenceOp
 
 internal object VcrGetByTeamSlugByProjectByRepositoryNameManifestsByReferenceOperation {
     /**
-     * Retrieves an image manifest from a Docker repository using its tag or digest as the reference. Use this operation
-     * when you need to fetch the manifest associated with a repository reference. Supply a valid `reference` along with
-     * the repository components.
+     * Retrieves an image manifest from a Docker repository using its tag or digest as the
+     * reference. Use this operation when you need to fetch the manifest associated with a
+     * repository reference. Supply a valid `reference` along with the repository components.
      *
-     * GET /v2/:teamSlug/:projectSlug/:repositoryName/manifests/:reference Fetch a manifest by tag or digest.
+     * GET /v2/:teamSlug/:projectSlug/:repositoryName/manifests/:reference Fetch a manifest by tag
+     * or digest.
      *
      * @param teamSlug Single Docker repository team slug component.
      * @param projectSlug Single Docker repository project slug component.
@@ -179,21 +207,22 @@ internal object VcrGetByTeamSlugByProjectByRepositoryNameManifestsByReferenceOpe
         projectSlug: String,
         repositoryName: String,
         reference: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Any {
         return getByTeamSlugByProjectSlugByRepositoryNameManifestsByReferenceWithRawResponse(
-            clientConfig,
-            teamSlug,
-            projectSlug,
-            repositoryName,
-            reference,
-            options
-        ).data
+                clientConfig,
+                teamSlug,
+                projectSlug,
+                repositoryName,
+                reference,
+                options,
+            )
+            .data
     }
 
     /**
-     * [getByTeamSlugByProjectSlugByRepositoryNameManifestsByReference], returning the [SdkResponse] envelope: status
-     * code, headers, request ID and latency.
+     * [getByTeamSlugByProjectSlugByRepositoryNameManifestsByReference], returning the [SdkResponse]
+     * envelope: status code, headers, request ID and latency.
      */
     suspend fun getByTeamSlugByProjectSlugByRepositoryNameManifestsByReferenceWithRawResponse(
         clientConfig: ClientConfig,
@@ -201,22 +230,34 @@ internal object VcrGetByTeamSlugByProjectByRepositoryNameManifestsByReferenceOpe
         projectSlug: String,
         repositoryName: String,
         reference: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Any> {
         Validation.validateLength("teamSlug", teamSlug, Validation.LengthOpts(max = 255))
         Validation.validatePattern("teamSlug", teamSlug, "^[a-z0-9](?:[a-z0-9-]{0,46}[a-z0-9])?$")
 
         Validation.validateLength("projectSlug", projectSlug, Validation.LengthOpts(max = 255))
-        Validation.validatePattern("projectSlug", projectSlug, "^[a-z0-9](?:[a-z0-9-]{0,46}[a-z0-9])?$")
+        Validation.validatePattern(
+            "projectSlug",
+            projectSlug,
+            "^[a-z0-9](?:[a-z0-9-]{0,46}[a-z0-9])?$",
+        )
 
-        Validation.validateLength("repositoryName", repositoryName, Validation.LengthOpts(max = 255))
-        Validation.validatePattern("repositoryName", repositoryName, "^[a-z0-9]+(?:(?:\\\\.|_|__|-+)[a-z0-9]+)*$")
+        Validation.validateLength(
+            "repositoryName",
+            repositoryName,
+            Validation.LengthOpts(max = 255),
+        )
+        Validation.validatePattern(
+            "repositoryName",
+            repositoryName,
+            "^[a-z0-9]+(?:(?:\\\\.|_|__|-+)[a-z0-9]+)*$",
+        )
 
         Validation.validateLength("reference", reference, Validation.LengthOpts(max = 255))
         Validation.validatePattern(
             "reference",
             reference,
-            "^(?:[a-zA-Z0-9_][a-zA-Z0-9._-]{0,127}|[A-Za-z0-9_+.-]+:[A-Fa-f0-9]+)$"
+            "^(?:[a-zA-Z0-9_][a-zA-Z0-9._-]{0,127}|[A-Za-z0-9_+.-]+:[A-Fa-f0-9]+)$",
         )
 
         return SdkClient.request<Any>(
@@ -229,7 +270,7 @@ internal object VcrGetByTeamSlugByProjectByRepositoryNameManifestsByReferenceOpe
                 config = clientConfig,
                 operationId = "getByTeamSlugByProjectSlugByRepositoryNameManifestsByReference",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
-                options = options
+                options = options,
             )
         )
     }
@@ -237,10 +278,12 @@ internal object VcrGetByTeamSlugByProjectByRepositoryNameManifestsByReferenceOpe
 
 internal object VcrDeleteByTeamSlugByProjectRepositoryNameManifestsByReferenceOperation {
     /**
-     * Deletes an image manifest from a Docker repository by its content-addressable digest. Use this operation to
-     * remove a manifest by digest rather than by tag. Supply the repository components and a digest-form `reference`.
+     * Deletes an image manifest from a Docker repository by its content-addressable digest. Use
+     * this operation to remove a manifest by digest rather than by tag. Supply the repository
+     * components and a digest-form `reference`.
      *
-     * DELETE /v2/:teamSlug/:projectSlug/:repositoryName/manifests/:reference Reference must be a digest.
+     * DELETE /v2/:teamSlug/:projectSlug/:repositoryName/manifests/:reference Reference must be a
+     * digest.
      *
      * @param teamSlug Single Docker repository team slug component.
      * @param projectSlug Single Docker repository project slug component.
@@ -253,21 +296,22 @@ internal object VcrDeleteByTeamSlugByProjectRepositoryNameManifestsByReferenceOp
         projectSlug: String,
         repositoryName: String,
         reference: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Any {
         return deleteByTeamSlugByProjectSlugByRepositoryNameManifestsByReferenceWithRawResponse(
-            clientConfig,
-            teamSlug,
-            projectSlug,
-            repositoryName,
-            reference,
-            options
-        ).data
+                clientConfig,
+                teamSlug,
+                projectSlug,
+                repositoryName,
+                reference,
+                options,
+            )
+            .data
     }
 
     /**
-     * [deleteByTeamSlugByProjectSlugByRepositoryNameManifestsByReference], returning the [SdkResponse] envelope: status
-     * code, headers, request ID and latency.
+     * [deleteByTeamSlugByProjectSlugByRepositoryNameManifestsByReference], returning the
+     * [SdkResponse] envelope: status code, headers, request ID and latency.
      */
     suspend fun deleteByTeamSlugByProjectSlugByRepositoryNameManifestsByReferenceWithRawResponse(
         clientConfig: ClientConfig,
@@ -275,16 +319,28 @@ internal object VcrDeleteByTeamSlugByProjectRepositoryNameManifestsByReferenceOp
         projectSlug: String,
         repositoryName: String,
         reference: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Any> {
         Validation.validateLength("teamSlug", teamSlug, Validation.LengthOpts(max = 255))
         Validation.validatePattern("teamSlug", teamSlug, "^[a-z0-9](?:[a-z0-9-]{0,46}[a-z0-9])?$")
 
         Validation.validateLength("projectSlug", projectSlug, Validation.LengthOpts(max = 255))
-        Validation.validatePattern("projectSlug", projectSlug, "^[a-z0-9](?:[a-z0-9-]{0,46}[a-z0-9])?$")
+        Validation.validatePattern(
+            "projectSlug",
+            projectSlug,
+            "^[a-z0-9](?:[a-z0-9-]{0,46}[a-z0-9])?$",
+        )
 
-        Validation.validateLength("repositoryName", repositoryName, Validation.LengthOpts(max = 255))
-        Validation.validatePattern("repositoryName", repositoryName, "^[a-z0-9]+(?:(?:\\\\.|_|__|-+)[a-z0-9]+)*$")
+        Validation.validateLength(
+            "repositoryName",
+            repositoryName,
+            Validation.LengthOpts(max = 255),
+        )
+        Validation.validatePattern(
+            "repositoryName",
+            repositoryName,
+            "^[a-z0-9]+(?:(?:\\\\.|_|__|-+)[a-z0-9]+)*$",
+        )
 
         Validation.validateLength("reference", reference, Validation.LengthOpts(max = 255))
         Validation.validatePattern("reference", reference, "^[A-Za-z0-9_+.-]+:[A-Fa-f0-9]+$")
@@ -298,7 +354,7 @@ internal object VcrDeleteByTeamSlugByProjectRepositoryNameManifestsByReferenceOp
                     "/manifests/${SdkClient.encodePathSegment(reference, name = "reference")}",
                 config = clientConfig,
                 operationId = "deleteByTeamSlugByProjectSlugByRepositoryNameManifestsByReference",
-                options = options
+                options = options,
             )
         )
     }

@@ -10,144 +10,126 @@ import com.fasterxml.jackson.databind.JsonDeserializer
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import dev.octri.showcase.vercel.SdkResource
 
-/**
- * The acive pricing plan the team is billed with
- */
-class UserEventPayloadWithBudgetCreatedAtWithoutWebhookUrlBudgetPricingPlanEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The acive pricing plan the team is billed with */
+class UserEventPayloadWithBudgetCreatedAtWithoutWebhookUrlBudgetPricingPlanEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is UserEventPayloadWithBudgetCreatedAtWithoutWebhookUrlBudgetPricingPlanEnum && value == other.value
+        other is UserEventPayloadWithBudgetCreatedAtWithoutWebhookUrlBudgetPricingPlanEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val FLEX = UserEventPayloadWithBudgetCreatedAtWithoutWebhookUrlBudgetPricingPlanEnum("flex")
-        @JvmField val LEGACY = UserEventPayloadWithBudgetCreatedAtWithoutWebhookUrlBudgetPricingPlanEnum("legacy")
-        @JvmField val PLATFORM = UserEventPayloadWithBudgetCreatedAtWithoutWebhookUrlBudgetPricingPlanEnum("platform")
-        @JvmField val PLUS = UserEventPayloadWithBudgetCreatedAtWithoutWebhookUrlBudgetPricingPlanEnum("plus")
-        @JvmField val UNBUNDLED = UserEventPayloadWithBudgetCreatedAtWithoutWebhookUrlBudgetPricingPlanEnum("unbundled")
+        @JvmField
+        val FLEX = UserEventPayloadWithBudgetCreatedAtWithoutWebhookUrlBudgetPricingPlanEnum("flex")
+        @JvmField
+        val LEGACY =
+            UserEventPayloadWithBudgetCreatedAtWithoutWebhookUrlBudgetPricingPlanEnum("legacy")
+        @JvmField
+        val PLATFORM =
+            UserEventPayloadWithBudgetCreatedAtWithoutWebhookUrlBudgetPricingPlanEnum("platform")
+        @JvmField
+        val PLUS = UserEventPayloadWithBudgetCreatedAtWithoutWebhookUrlBudgetPricingPlanEnum("plus")
+        @JvmField
+        val UNBUNDLED =
+            UserEventPayloadWithBudgetCreatedAtWithoutWebhookUrlBudgetPricingPlanEnum("unbundled")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = UserEventPayloadWithBudgetCreatedAtWithoutWebhookUrlBudgetPricingPlanEnum(value)
+        fun fromValue(value: String) =
+            UserEventPayloadWithBudgetCreatedAtWithoutWebhookUrlBudgetPricingPlanEnum(value)
     }
 }
 
 /**
- * Which budget this is. Matches Copper SDK `BudgetScope`. Omitted on events published before team/org/project scopes
- * existed (treat as team).
+ * Which budget this is. Matches Copper SDK `BudgetScope`. Omitted on events published before
+ * team/org/project scopes existed (treat as team).
  */
-class UserEventPayloadWithBudgetCreatedAtWithoutWebhookUrlBudgetScopeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class UserEventPayloadWithBudgetCreatedAtWithoutWebhookUrlBudgetScopeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is UserEventPayloadWithBudgetCreatedAtWithoutWebhookUrlBudgetScopeEnum && value == other.value
+        other is UserEventPayloadWithBudgetCreatedAtWithoutWebhookUrlBudgetScopeEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val ORGANIZATION = UserEventPayloadWithBudgetCreatedAtWithoutWebhookUrlBudgetScopeEnum("organization")
-        @JvmField val PROJECT = UserEventPayloadWithBudgetCreatedAtWithoutWebhookUrlBudgetScopeEnum("project")
-        @JvmField val TEAM = UserEventPayloadWithBudgetCreatedAtWithoutWebhookUrlBudgetScopeEnum("team")
+        @JvmField
+        val ORGANIZATION =
+            UserEventPayloadWithBudgetCreatedAtWithoutWebhookUrlBudgetScopeEnum("organization")
+        @JvmField
+        val PROJECT = UserEventPayloadWithBudgetCreatedAtWithoutWebhookUrlBudgetScopeEnum("project")
+        @JvmField
+        val TEAM = UserEventPayloadWithBudgetCreatedAtWithoutWebhookUrlBudgetScopeEnum("team")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = UserEventPayloadWithBudgetCreatedAtWithoutWebhookUrlBudgetScopeEnum(value)
+        fun fromValue(value: String) =
+            UserEventPayloadWithBudgetCreatedAtWithoutWebhookUrlBudgetScopeEnum(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class UserEventPayloadWithBudgetCreatedAtWithoutWebhookUrl(
-    /**
-     * Represents a budget for tracking and notifying teams on their spending.
-     */
+    /** Represents a budget for tracking and notifying teams on their spending. */
     val budget: UserEventPayloadWithBudgetCreatedAtWithoutWebhookUrlBudget,
-    /**
-     * Stored for project budgets. Same value as `budget.scopeId`.
-     */
+    /** Stored for project budgets. Same value as `budget.scopeId`. */
     val projectId: String? = null,
-    val projectName: String? = null
+    val projectName: String? = null,
 ) : SdkResource(), UserEventPayload
 
-/**
- * Represents a budget for tracking and notifying teams on their spending.
- */
+/** Represents a budget for tracking and notifying teams on their spending. */
 data class UserEventPayloadWithPrevBudgetBudget(
-    /**
-     * Date time when budget is created
-     */
+    /** Date time when budget is created */
     val createdAt: Double,
-    /**
-     * Budget amount (USD / dollars)
-     */
+    /** Budget amount (USD / dollars) */
     val fixedBudget: Double,
-    /**
-     * Sort key that needs to be unique per teamId
-     */
+    /** Sort key that needs to be unique per teamId */
     val id: String,
-    /**
-     * Is the budget currently active for a customer
-     */
+    /** Is the budget currently active for a customer */
     val isActive: Boolean,
-    /**
-     * Array of 50, 75, 100 to keep track of notifications sent out
-     */
+    /** Array of 50, 75, 100 to keep track of notifications sent out */
     val notifiedAt: List<Double>,
-    /**
-     * Array of the last 3 months of spend data
-     */
+    /** Array of the last 3 months of spend data */
     val previousSpend: List<Double>,
-    /**
-     * Partition key
-     */
+    /** Partition key */
     val teamId: String,
-    /**
-     * The budget type
-     */
+    /** The budget type */
     val type: UserEventPayloadWithPrevBudgetBudgetTypeEnum,
-    /**
-     * Should all projects be paused if budget is exceeded
-     */
+    /** Should all projects be paused if budget is exceeded */
     val pauseProjects: Boolean? = null,
-    /**
-     * The acive pricing plan the team is billed with
-     */
+    /** The acive pricing plan the team is billed with */
     val pricingPlan: UserEventPayloadWithPrevBudgetBudgetPricingPlanEnum? = null,
     /**
-     * Which budget this is. Matches Copper SDK `BudgetScope`. Omitted on events published before team/org/project
-     * scopes existed (treat as team).
+     * Which budget this is. Matches Copper SDK `BudgetScope`. Omitted on events published before
+     * team/org/project scopes existed (treat as team).
      */
     val scope: UserEventPayloadWithPrevBudgetBudgetScopeEnum? = null,
-    /**
-     * Project id when `scope` is `project`.
-     */
+    /** Project id when `scope` is `project`. */
     val scopeId: String? = null,
-    /**
-     * Date time when budget is updated last
-     */
+    /** Date time when budget is updated last */
     val updatedAt: Double? = null,
-    /**
-     * Webhook id that corresponds to a webhook in Cosmos webhook collection
-     */
+    /** Webhook id that corresponds to a webhook in Cosmos webhook collection */
     val webhookId: String? = null,
-    /**
-     * Keep track if the webhook has been called for the month
-     */
-    val webhookNotified: Boolean? = null
+    /** Keep track if the webhook has been called for the month */
+    val webhookNotified: Boolean? = null,
 ) : SdkResource()
 
-/**
- * The budget type
- */
-class UserEventPayloadWithPrevBudgetBudgetTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The budget type */
+class UserEventPayloadWithPrevBudgetBudgetTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is UserEventPayloadWithPrevBudgetBudgetTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -155,19 +137,19 @@ class UserEventPayloadWithPrevBudgetBudgetTypeEnum private constructor(
         @JvmField val FIXED = UserEventPayloadWithPrevBudgetBudgetTypeEnum("fixed")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = UserEventPayloadWithPrevBudgetBudgetTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = UserEventPayloadWithPrevBudgetBudgetTypeEnum(value)
     }
 }
 
-/**
- * The acive pricing plan the team is billed with
- */
-class UserEventPayloadWithPrevBudgetBudgetPricingPlanEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The acive pricing plan the team is billed with */
+class UserEventPayloadWithPrevBudgetBudgetPricingPlanEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is UserEventPayloadWithPrevBudgetBudgetPricingPlanEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -179,20 +161,22 @@ class UserEventPayloadWithPrevBudgetBudgetPricingPlanEnum private constructor(
         @JvmField val UNBUNDLED = UserEventPayloadWithPrevBudgetBudgetPricingPlanEnum("unbundled")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = UserEventPayloadWithPrevBudgetBudgetPricingPlanEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = UserEventPayloadWithPrevBudgetBudgetPricingPlanEnum(value)
     }
 }
 
 /**
- * Which budget this is. Matches Copper SDK `BudgetScope`. Omitted on events published before team/org/project scopes
- * existed (treat as team).
+ * Which budget this is. Matches Copper SDK `BudgetScope`. Omitted on events published before
+ * team/org/project scopes existed (treat as team).
  */
-class UserEventPayloadWithPrevBudgetBudgetScopeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class UserEventPayloadWithPrevBudgetBudgetScopeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is UserEventPayloadWithPrevBudgetBudgetScopeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -202,86 +186,56 @@ class UserEventPayloadWithPrevBudgetBudgetScopeEnum private constructor(
         @JvmField val TEAM = UserEventPayloadWithPrevBudgetBudgetScopeEnum("team")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = UserEventPayloadWithPrevBudgetBudgetScopeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = UserEventPayloadWithPrevBudgetBudgetScopeEnum(value)
     }
 }
 
-/**
- * Represents a budget for tracking and notifying teams on their spending.
- */
+/** Represents a budget for tracking and notifying teams on their spending. */
 data class UserEventPayloadWithPrevBudgetPrevBudget(
-    /**
-     * Date time when budget is created
-     */
+    /** Date time when budget is created */
     val createdAt: Double,
-    /**
-     * Budget amount (USD / dollars)
-     */
+    /** Budget amount (USD / dollars) */
     val fixedBudget: Double,
-    /**
-     * Sort key that needs to be unique per teamId
-     */
+    /** Sort key that needs to be unique per teamId */
     val id: String,
-    /**
-     * Is the budget currently active for a customer
-     */
+    /** Is the budget currently active for a customer */
     val isActive: Boolean,
-    /**
-     * Array of 50, 75, 100 to keep track of notifications sent out
-     */
+    /** Array of 50, 75, 100 to keep track of notifications sent out */
     val notifiedAt: List<Double>,
-    /**
-     * Array of the last 3 months of spend data
-     */
+    /** Array of the last 3 months of spend data */
     val previousSpend: List<Double>,
-    /**
-     * Partition key
-     */
+    /** Partition key */
     val teamId: String,
-    /**
-     * The budget type
-     */
+    /** The budget type */
     val type: UserEventPayloadWithPrevBudgetPrevBudgetTypeEnum,
-    /**
-     * Should all projects be paused if budget is exceeded
-     */
+    /** Should all projects be paused if budget is exceeded */
     val pauseProjects: Boolean? = null,
-    /**
-     * The acive pricing plan the team is billed with
-     */
+    /** The acive pricing plan the team is billed with */
     val pricingPlan: UserEventPayloadWithPrevBudgetPrevBudgetPricingPlanEnum? = null,
     /**
-     * Which budget this is. Matches Copper SDK `BudgetScope`. Omitted on events published before team/org/project
-     * scopes existed (treat as team).
+     * Which budget this is. Matches Copper SDK `BudgetScope`. Omitted on events published before
+     * team/org/project scopes existed (treat as team).
      */
     val scope: UserEventPayloadWithPrevBudgetPrevBudgetScopeEnum? = null,
-    /**
-     * Project id when `scope` is `project`.
-     */
+    /** Project id when `scope` is `project`. */
     val scopeId: String? = null,
-    /**
-     * Date time when budget is updated last
-     */
+    /** Date time when budget is updated last */
     val updatedAt: Double? = null,
-    /**
-     * Webhook id that corresponds to a webhook in Cosmos webhook collection
-     */
+    /** Webhook id that corresponds to a webhook in Cosmos webhook collection */
     val webhookId: String? = null,
-    /**
-     * Keep track if the webhook has been called for the month
-     */
-    val webhookNotified: Boolean? = null
+    /** Keep track if the webhook has been called for the month */
+    val webhookNotified: Boolean? = null,
 ) : SdkResource()
 
-/**
- * The budget type
- */
-class UserEventPayloadWithPrevBudgetPrevBudgetTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The budget type */
+class UserEventPayloadWithPrevBudgetPrevBudgetTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is UserEventPayloadWithPrevBudgetPrevBudgetTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -289,19 +243,19 @@ class UserEventPayloadWithPrevBudgetPrevBudgetTypeEnum private constructor(
         @JvmField val FIXED = UserEventPayloadWithPrevBudgetPrevBudgetTypeEnum("fixed")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = UserEventPayloadWithPrevBudgetPrevBudgetTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = UserEventPayloadWithPrevBudgetPrevBudgetTypeEnum(value)
     }
 }
 
-/**
- * The acive pricing plan the team is billed with
- */
-class UserEventPayloadWithPrevBudgetPrevBudgetPricingPlanEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The acive pricing plan the team is billed with */
+class UserEventPayloadWithPrevBudgetPrevBudgetPricingPlanEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is UserEventPayloadWithPrevBudgetPrevBudgetPricingPlanEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -310,76 +264,78 @@ class UserEventPayloadWithPrevBudgetPrevBudgetPricingPlanEnum private constructo
         @JvmField val LEGACY = UserEventPayloadWithPrevBudgetPrevBudgetPricingPlanEnum("legacy")
         @JvmField val PLATFORM = UserEventPayloadWithPrevBudgetPrevBudgetPricingPlanEnum("platform")
         @JvmField val PLUS = UserEventPayloadWithPrevBudgetPrevBudgetPricingPlanEnum("plus")
-        @JvmField val UNBUNDLED = UserEventPayloadWithPrevBudgetPrevBudgetPricingPlanEnum("unbundled")
+        @JvmField
+        val UNBUNDLED = UserEventPayloadWithPrevBudgetPrevBudgetPricingPlanEnum("unbundled")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = UserEventPayloadWithPrevBudgetPrevBudgetPricingPlanEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            UserEventPayloadWithPrevBudgetPrevBudgetPricingPlanEnum(value)
     }
 }
 
 /**
- * Which budget this is. Matches Copper SDK `BudgetScope`. Omitted on events published before team/org/project scopes
- * existed (treat as team).
+ * Which budget this is. Matches Copper SDK `BudgetScope`. Omitted on events published before
+ * team/org/project scopes existed (treat as team).
  */
-class UserEventPayloadWithPrevBudgetPrevBudgetScopeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class UserEventPayloadWithPrevBudgetPrevBudgetScopeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is UserEventPayloadWithPrevBudgetPrevBudgetScopeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val ORGANIZATION = UserEventPayloadWithPrevBudgetPrevBudgetScopeEnum("organization")
+        @JvmField
+        val ORGANIZATION = UserEventPayloadWithPrevBudgetPrevBudgetScopeEnum("organization")
         @JvmField val PROJECT = UserEventPayloadWithPrevBudgetPrevBudgetScopeEnum("project")
         @JvmField val TEAM = UserEventPayloadWithPrevBudgetPrevBudgetScopeEnum("team")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = UserEventPayloadWithPrevBudgetPrevBudgetScopeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = UserEventPayloadWithPrevBudgetPrevBudgetScopeEnum(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class UserEventPayloadWithPrevBudget(
-    /**
-     * Represents a budget for tracking and notifying teams on their spending.
-     */
+    /** Represents a budget for tracking and notifying teams on their spending. */
     val budget: UserEventPayloadWithPrevBudgetBudget,
-    /**
-     * Represents a budget for tracking and notifying teams on their spending.
-     */
+    /** Represents a budget for tracking and notifying teams on their spending. */
     val prevBudget: UserEventPayloadWithPrevBudgetPrevBudget? = null,
     val prevWebhookUrl: String? = null,
-    /**
-     * Stored for project budgets. Same value as `budget.scopeId`.
-     */
+    /** Stored for project budgets. Same value as `budget.scopeId`. */
     val projectId: String? = null,
-    /**
-     * Injected at read time from `payload.projectId`.
-     */
+    /** Injected at read time from `payload.projectId`. */
     val projectName: String? = null,
-    val webhookUrl: String? = null
+    val webhookUrl: String? = null,
 ) : SdkResource(), UserEventPayload
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class UserEventPayloadWithWebhookUrlWithoutBudget(
     val projectId: String? = null,
     val projectName: String? = null,
-    val webhookUrl: String? = null
+    val webhookUrl: String? = null,
 ) : SdkResource(), UserEventPayload
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class UserEventPayloadWithStoreType(
     val storeType: UserEventPayloadWithStoreTypeStoreTypeEnum
 ) : SdkResource(), UserEventPayload
 
-class UserEventPayloadWithStoreTypeStoreTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class UserEventPayloadWithStoreTypeStoreTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is UserEventPayloadWithStoreTypeStoreTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -388,22 +344,24 @@ class UserEventPayloadWithStoreTypeStoreTypeEnum private constructor(
         @JvmField val REDIS = UserEventPayloadWithStoreTypeStoreTypeEnum("redis")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = UserEventPayloadWithStoreTypeStoreTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = UserEventPayloadWithStoreTypeStoreTypeEnum(value)
     }
 }
 
 data class UserEventPayloadWithOnlyStoreStore(
     val id: String,
     val type: UserEventPayloadWithOnlyStoreStoreTypeEnum,
-    val name: String? = null
+    val name: String? = null,
 ) : SdkResource()
 
-class UserEventPayloadWithOnlyStoreStoreTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class UserEventPayloadWithOnlyStoreStoreTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is UserEventPayloadWithOnlyStoreStoreTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -415,84 +373,98 @@ class UserEventPayloadWithOnlyStoreStoreTypeEnum private constructor(
         @JvmField val REDIS = UserEventPayloadWithOnlyStoreStoreTypeEnum("redis")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = UserEventPayloadWithOnlyStoreStoreTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = UserEventPayloadWithOnlyStoreStoreTypeEnum(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-data class UserEventPayloadWithOnlyStore(
-    val store: UserEventPayloadWithOnlyStoreStore
-) : SdkResource(), UserEventPayload
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+data class UserEventPayloadWithOnlyStore(val store: UserEventPayloadWithOnlyStoreStore) :
+    SdkResource(), UserEventPayload
 
 data class UserEventPayloadWithDestinationTeamIdAndStoreStore(
     val id: String,
     val type: UserEventPayloadWithDestinationTeamIdAndStoreStoreTypeEnum,
-    val name: String? = null
+    val name: String? = null,
 ) : SdkResource()
 
-class UserEventPayloadWithDestinationTeamIdAndStoreStoreTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class UserEventPayloadWithDestinationTeamIdAndStoreStoreTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is UserEventPayloadWithDestinationTeamIdAndStoreStoreTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField val BLOB = UserEventPayloadWithDestinationTeamIdAndStoreStoreTypeEnum("blob")
-        @JvmField val EDGE_CONFIG = UserEventPayloadWithDestinationTeamIdAndStoreStoreTypeEnum("edge-config")
-        @JvmField val INTEGRATION = UserEventPayloadWithDestinationTeamIdAndStoreStoreTypeEnum("integration")
-        @JvmField val POSTGRES = UserEventPayloadWithDestinationTeamIdAndStoreStoreTypeEnum("postgres")
+        @JvmField
+        val EDGE_CONFIG = UserEventPayloadWithDestinationTeamIdAndStoreStoreTypeEnum("edge-config")
+        @JvmField
+        val INTEGRATION = UserEventPayloadWithDestinationTeamIdAndStoreStoreTypeEnum("integration")
+        @JvmField
+        val POSTGRES = UserEventPayloadWithDestinationTeamIdAndStoreStoreTypeEnum("postgres")
         @JvmField val REDIS = UserEventPayloadWithDestinationTeamIdAndStoreStoreTypeEnum("redis")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = UserEventPayloadWithDestinationTeamIdAndStoreStoreTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            UserEventPayloadWithDestinationTeamIdAndStoreStoreTypeEnum(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class UserEventPayloadWithDestinationTeamIdAndStore(
     val store: UserEventPayloadWithDestinationTeamIdAndStoreStore,
     val destinationTeamId: String,
-    val destinationTeamName: String
+    val destinationTeamName: String,
 ) : SdkResource(), UserEventPayload
 
 data class UserEventPayloadWithOriginTeamIdAndStoreStore(
     val id: String,
     val type: UserEventPayloadWithOriginTeamIdAndStoreStoreTypeEnum,
-    val name: String? = null
+    val name: String? = null,
 ) : SdkResource()
 
-class UserEventPayloadWithOriginTeamIdAndStoreStoreTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class UserEventPayloadWithOriginTeamIdAndStoreStoreTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is UserEventPayloadWithOriginTeamIdAndStoreStoreTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField val BLOB = UserEventPayloadWithOriginTeamIdAndStoreStoreTypeEnum("blob")
-        @JvmField val EDGE_CONFIG = UserEventPayloadWithOriginTeamIdAndStoreStoreTypeEnum("edge-config")
-        @JvmField val INTEGRATION = UserEventPayloadWithOriginTeamIdAndStoreStoreTypeEnum("integration")
+        @JvmField
+        val EDGE_CONFIG = UserEventPayloadWithOriginTeamIdAndStoreStoreTypeEnum("edge-config")
+        @JvmField
+        val INTEGRATION = UserEventPayloadWithOriginTeamIdAndStoreStoreTypeEnum("integration")
         @JvmField val POSTGRES = UserEventPayloadWithOriginTeamIdAndStoreStoreTypeEnum("postgres")
         @JvmField val REDIS = UserEventPayloadWithOriginTeamIdAndStoreStoreTypeEnum("redis")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = UserEventPayloadWithOriginTeamIdAndStoreStoreTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = UserEventPayloadWithOriginTeamIdAndStoreStoreTypeEnum(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class UserEventPayloadWithOriginTeamIdAndStore(
     val store: UserEventPayloadWithOriginTeamIdAndStoreStore,
     val originTeamId: String,
-    val originTeamName: String
+    val originTeamName: String,
 ) : SdkResource(), UserEventPayload
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class UserEventPayloadWithAccessWithoutLocked(
     val id: String,
     val type: UserEventPayloadWithAccessWithoutLockedTypeEnum,
@@ -500,15 +472,16 @@ data class UserEventPayloadWithAccessWithoutLocked(
     val computeUnitsMax: Double? = null,
     val computeUnitsMin: Double? = null,
     val name: String? = null,
-    val suspendTimeoutSeconds: Double? = null
+    val suspendTimeoutSeconds: Double? = null,
 ) : SdkResource(), UserEventPayload
 
-class UserEventPayloadWithAccessWithoutLockedTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class UserEventPayloadWithAccessWithoutLockedTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is UserEventPayloadWithAccessWithoutLockedTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -520,16 +493,18 @@ class UserEventPayloadWithAccessWithoutLockedTypeEnum private constructor(
         @JvmField val REDIS = UserEventPayloadWithAccessWithoutLockedTypeEnum("redis")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = UserEventPayloadWithAccessWithoutLockedTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = UserEventPayloadWithAccessWithoutLockedTypeEnum(value)
     }
 }
 
-class UserEventPayloadWithAccessWithoutLockedAccessEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class UserEventPayloadWithAccessWithoutLockedAccessEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is UserEventPayloadWithAccessWithoutLockedAccessEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -538,22 +513,25 @@ class UserEventPayloadWithAccessWithoutLockedAccessEnum private constructor(
         @JvmField val PUBLIC = UserEventPayloadWithAccessWithoutLockedAccessEnum("public")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = UserEventPayloadWithAccessWithoutLockedAccessEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = UserEventPayloadWithAccessWithoutLockedAccessEnum(value)
     }
 }
 
 data class UserEventPayloadWithOnlyStoreAndOwnerIdStore(
     val id: String,
-    val name: String
+    val name: String,
 ) : SdkResource()
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class UserEventPayloadWithOnlyStoreAndOwnerId(
     val store: UserEventPayloadWithOnlyStoreAndOwnerIdStore,
-    val ownerId: String? = null
+    val ownerId: String? = null,
 ) : SdkResource(), UserEventPayload
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class UserEventPayloadWithLocked(
     val id: String,
     val type: UserEventPayloadWithLockedTypeEnum,
@@ -562,14 +540,15 @@ data class UserEventPayloadWithLocked(
     val computeUnitsMax: Double? = null,
     val computeUnitsMin: Double? = null,
     val name: String? = null,
-    val suspendTimeoutSeconds: Double? = null
+    val suspendTimeoutSeconds: Double? = null,
 ) : SdkResource(), UserEventPayload
 
-class UserEventPayloadWithLockedTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is UserEventPayloadWithLockedTypeEnum && value == other.value
+class UserEventPayloadWithLockedTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is UserEventPayloadWithLockedTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -581,15 +560,17 @@ class UserEventPayloadWithLockedTypeEnum private constructor(
         @JvmField val REDIS = UserEventPayloadWithLockedTypeEnum("redis")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = UserEventPayloadWithLockedTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = UserEventPayloadWithLockedTypeEnum(value)
     }
 }
 
-class UserEventPayloadWithLockedAccessEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is UserEventPayloadWithLockedAccessEnum && value == other.value
+class UserEventPayloadWithLockedAccessEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is UserEventPayloadWithLockedAccessEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -598,25 +579,28 @@ class UserEventPayloadWithLockedAccessEnum private constructor(
         @JvmField val PUBLIC = UserEventPayloadWithLockedAccessEnum("public")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = UserEventPayloadWithLockedAccessEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = UserEventPayloadWithLockedAccessEnum(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class UserEventPayloadWithCaseNumber(
     val actorId: String? = null,
     val actorType: UserEventPayloadWithCaseNumberActorTypeEnum? = null,
     val caseNumber: String? = null,
     val client: String? = null,
-    val reason: String? = null
+    val reason: String? = null,
 ) : SdkResource(), UserEventPayload
 
-class UserEventPayloadWithCaseNumberActorTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class UserEventPayloadWithCaseNumberActorTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is UserEventPayloadWithCaseNumberActorTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -625,6 +609,7 @@ class UserEventPayloadWithCaseNumberActorTypeEnum private constructor(
         @JvmField val USER = UserEventPayloadWithCaseNumberActorTypeEnum("user")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = UserEventPayloadWithCaseNumberActorTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = UserEventPayloadWithCaseNumberActorTypeEnum(value)
     }
 }

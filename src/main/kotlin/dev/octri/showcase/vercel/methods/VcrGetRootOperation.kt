@@ -10,24 +10,37 @@ import dev.octri.showcase.vercel.SdkResponse
 
 internal object VcrGetRootOperation {
     /**
-     * Checks whether the Docker Registry API v2 is supported. Send valid credentials in the `Authorization` header to
-     * receive a successful response and proceed with registry requests. Without credentials, the registry returns an
-     * authentication challenge for the Docker client.
+     * Checks whether the Docker Registry API v2 is supported. Send valid credentials in the
+     * `Authorization` header to receive a successful response and proceed with registry requests.
+     * Without credentials, the registry returns an authentication challenge for the Docker client.
      *
-     * GET /v2/ Docker Registry v2 version check. Returns a 401 challenge when no credentials are provided, prompting
-     * the Docker client to send auth. With valid credentials, returns 200 so the client can proceed.
+     * GET /v2/ Docker Registry v2 version check. Returns a 401 challenge when no credentials are
+     * provided, prompting the Docker client to send auth. With valid credentials, returns 200 so
+     * the client can proceed.
      */
-    suspend fun getRoot(clientConfig: ClientConfig, options: RequestOptions? = null): Map<String, Any> {
+    suspend fun getRoot(
+        clientConfig: ClientConfig,
+        options: RequestOptions? = null,
+    ): Map<String, Any> {
         return getRootWithRawResponse(clientConfig, options).data
     }
 
-    /** [getRoot], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [getRoot], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun getRootWithRawResponse(
         clientConfig: ClientConfig,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Map<String, Any>> {
         return SdkClient.request<Map<String, Any>>(
-            SdkClient.RequestSpec("GET", "/v2/", config = clientConfig, operationId = "getRoot", options = options)
+            SdkClient.RequestSpec(
+                "GET",
+                "/v2/",
+                config = clientConfig,
+                operationId = "getRoot",
+                options = options,
+            )
         )
     }
 }

@@ -48,26 +48,25 @@ import kotlinx.coroutines.flow.Flow
 
 internal object SandboxesListNamedSandboxesOperation {
     /**
-     * Lists named sandboxes for a project in a paginated response. Filter by name prefix, status, or tag, and choose a
-     * sort field and direction; `namePrefix` is only valid with `sortBy=name`, while `status` is only valid with
-     * `sortBy=createdAt`. Continue through results using the pagination cursor returned in the response.
+     * Lists named sandboxes for a project in a paginated response. Filter by name prefix, status,
+     * or tag, and choose a sort field and direction; `namePrefix` is only valid with `sortBy=name`,
+     * while `status` is only valid with `sortBy=createdAt`. Continue through results using the
+     * pagination cursor returned in the response.
      *
-     * Retrieves a paginated list of named sandboxes belonging to a specific project. Results can be sorted by creation
-     * time or name, and optionally filtered by name prefix or status.
+     * Retrieves a paginated list of named sandboxes belonging to a specific project. Results can be
+     * sorted by creation time or name, and optionally filtered by name prefix or status.
      *
-     * @param project The unique identifier or name of the project to list named
-     *   sandboxes for.
-     * @param limit Maximum number of named sandboxes to return in the response. Used
-     *   for pagination.
+     * @param project The unique identifier or name of the project to list named sandboxes for.
+     * @param limit Maximum number of named sandboxes to return in the response. Used for
+     *   pagination.
      * @param sortBy Field to sort by.
-     * @param namePrefix Filter named sandboxes whose name starts with this prefix.
-     *   Only valid when sortBy=name.
+     * @param namePrefix Filter named sandboxes whose name starts with this prefix. Only valid when
+     *   sortBy=name.
      * @param cursor Opaque pagination cursor from a previous response.
      * @param sortOrder Sort direction. Defaults to desc.
-     * @param status Filter named sandboxes by status. Only valid when sortBy is
-     *   createdAt.
-     * @param tags Filter sandboxes by tag. Format: \"key:value\". Only one tag
-     *   filter is supported at a time.
+     * @param status Filter named sandboxes by status. Only valid when sortBy is createdAt.
+     * @param tags Filter sandboxes by tag. Format: \"key:value\". Only one tag filter is supported
+     *   at a time.
      * @param teamId The Team identifier to perform the request on behalf of.
      * @param slug The Team slug to perform the request on behalf of.
      */
@@ -83,25 +82,29 @@ internal object SandboxesListNamedSandboxesOperation {
         tags: ListNamedSandboxesTags? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Sandboxes.ListNamedSandboxesResponse {
         return listNamedSandboxesWithRawResponse(
-            clientConfig,
-            project,
-            limit,
-            sortBy,
-            namePrefix,
-            cursor,
-            sortOrder,
-            status,
-            tags,
-            teamId,
-            slug,
-            options
-        ).data
+                clientConfig,
+                project,
+                limit,
+                sortBy,
+                namePrefix,
+                cursor,
+                sortOrder,
+                status,
+                tags,
+                teamId,
+                slug,
+                options,
+            )
+            .data
     }
 
-    /** [listNamedSandboxes], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [listNamedSandboxes], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun listNamedSandboxesWithRawResponse(
         clientConfig: ClientConfig,
         project: String? = null,
@@ -114,7 +117,7 @@ internal object SandboxesListNamedSandboxesOperation {
         tags: ListNamedSandboxesTags? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Sandboxes.ListNamedSandboxesResponse> {
         if (limit != null) {
             Validation.validateRange("limit", limit, Validation.RangeOpts(min = 1.0, max = 50.0))
@@ -125,45 +128,45 @@ internal object SandboxesListNamedSandboxesOperation {
                 "GET",
                 "/v2/sandboxes",
                 config = clientConfig,
-                query = mapOf(
-                    "project" to SdkClient.queryValue(project),
-                    "limit" to SdkClient.queryValue(limit),
-                    "sortBy" to SdkClient.queryValue(sortBy),
-                    "namePrefix" to SdkClient.queryValue(namePrefix),
-                    "cursor" to SdkClient.queryValue(cursor),
-                    "sortOrder" to SdkClient.queryValue(sortOrder),
-                    "status" to SdkClient.queryValue(status),
-                    "tags" to SdkClient.queryValue(tags),
-                    "teamId" to SdkClient.queryValue(teamId),
-                    "slug" to SdkClient.queryValue(slug)
-                ),
+                query =
+                    mapOf(
+                        "project" to SdkClient.queryValue(project),
+                        "limit" to SdkClient.queryValue(limit),
+                        "sortBy" to SdkClient.queryValue(sortBy),
+                        "namePrefix" to SdkClient.queryValue(namePrefix),
+                        "cursor" to SdkClient.queryValue(cursor),
+                        "sortOrder" to SdkClient.queryValue(sortOrder),
+                        "status" to SdkClient.queryValue(status),
+                        "tags" to SdkClient.queryValue(tags),
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
                 operationId = "listNamedSandboxes",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Lists named sandboxes for a project in a paginated response. Filter by name prefix, status, or tag, and choose a
-     * sort field and direction; `namePrefix` is only valid with `sortBy=name`, while `status` is only valid with
-     * `sortBy=createdAt`. Continue through results using the pagination cursor returned in the response.
+     * Lists named sandboxes for a project in a paginated response. Filter by name prefix, status,
+     * or tag, and choose a sort field and direction; `namePrefix` is only valid with `sortBy=name`,
+     * while `status` is only valid with `sortBy=createdAt`. Continue through results using the
+     * pagination cursor returned in the response.
      *
-     * Retrieves a paginated list of named sandboxes belonging to a specific project. Results can be sorted by creation
-     * time or name, and optionally filtered by name prefix or status.
+     * Retrieves a paginated list of named sandboxes belonging to a specific project. Results can be
+     * sorted by creation time or name, and optionally filtered by name prefix or status.
      *
-     * @param project The unique identifier or name of the project to list named
-     *   sandboxes for.
-     * @param limit Maximum number of named sandboxes to return in the response. Used
-     *   for pagination.
+     * @param project The unique identifier or name of the project to list named sandboxes for.
+     * @param limit Maximum number of named sandboxes to return in the response. Used for
+     *   pagination.
      * @param sortBy Field to sort by.
-     * @param namePrefix Filter named sandboxes whose name starts with this prefix.
-     *   Only valid when sortBy=name.
+     * @param namePrefix Filter named sandboxes whose name starts with this prefix. Only valid when
+     *   sortBy=name.
      * @param cursor Opaque pagination cursor from a previous response.
      * @param sortOrder Sort direction. Defaults to desc.
-     * @param status Filter named sandboxes by status. Only valid when sortBy is
-     *   createdAt.
-     * @param tags Filter sandboxes by tag. Format: \"key:value\". Only one tag
-     *   filter is supported at a time.
+     * @param status Filter named sandboxes by status. Only valid when sortBy is createdAt.
+     * @param tags Filter sandboxes by tag. Format: \"key:value\". Only one tag filter is supported
+     *   at a time.
      * @param teamId The Team identifier to perform the request on behalf of.
      * @param slug The Team slug to perform the request on behalf of.
      */
@@ -179,7 +182,7 @@ internal object SandboxesListNamedSandboxesOperation {
         tags: ListNamedSandboxesTags? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<NamedSandbox> =
         sdkItems(
             listNamedSandboxesPages(
@@ -194,7 +197,7 @@ internal object SandboxesListNamedSandboxesOperation {
                 tags,
                 teamId,
                 slug,
-                options
+                options,
             )
         )
 
@@ -211,70 +214,71 @@ internal object SandboxesListNamedSandboxesOperation {
         tags: ListNamedSandboxesTags? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<Sandboxes.ListNamedSandboxesResponse, NamedSandbox>> = sdkPages(cursor) { position ->
-        val answer = listNamedSandboxes(
-            clientConfig,
-            project,
-            limit,
-            sortBy,
-            namePrefix,
-            position,
-            sortOrder,
-            status,
-            tags,
-            teamId,
-            slug,
-            options
-        )
-        val found = answer.sandboxes.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next = answer.pagination.next?.takeIf { it.isNotEmpty() }
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<Sandboxes.ListNamedSandboxesResponse, NamedSandbox>> =
+        sdkPages(cursor) { position ->
+            val answer =
+                listNamedSandboxes(
+                    clientConfig,
+                    project,
+                    limit,
+                    sortBy,
+                    namePrefix,
+                    position,
+                    sortOrder,
+                    status,
+                    tags,
+                    teamId,
+                    slug,
+                    options,
+                )
+            val found = answer.sandboxes.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next = answer.pagination.next?.takeIf { it.isNotEmpty() }
+            Triple(answer, found, next)
+        }
 }
 
 internal object SandboxesCreateSandboxesV2Operation {
     /**
-     * Creates a named sandbox with an initialized filesystem and runtime configuration. Supply `name` and `projectId`
-     * to assign it to a project, and optionally configure its source, resources, network policy, ports, or mounted
-     * drives. A 200 response includes the sandbox, session, and exposed routes.
+     * Creates a named sandbox with an initialized filesystem and runtime configuration. Supply
+     * `name` and `projectId` to assign it to a project, and optionally configure its source,
+     * resources, network policy, ports, or mounted drives. A 200 response includes the sandbox,
+     * session, and exposed routes.
      *
-     * Creates a named sandbox environment. Named sandboxes have a unique name within a project and support automatic
-     * snapshotting on shutdown.
+     * Creates a named sandbox environment. Named sandboxes have a unique name within a project and
+     * support automatic snapshotting on shutdown.
      *
      * @param teamId The Team identifier to perform the request on behalf of.
      * @param slug The Team slug to perform the request on behalf of.
-     * @param runtime The runtime environment for the sandbox. Determines the
-     *   pre-installed language runtimes and tools available.
-     * @param architecture CPU architecture. Inherits a snapshot or single image
-     *   manifest when omitted. Image indexes default to amd64. Must match the source.
-     *   ARM64 creation requires API v3 or v4 without runtime and team access.
+     * @param runtime The runtime environment for the sandbox. Determines the pre-installed language
+     *   runtimes and tools available.
+     * @param architecture CPU architecture. Inherits a snapshot or single image manifest when
+     *   omitted. Image indexes default to amd64. Must match the source. ARM64 creation requires API
+     *   v3 or v4 without runtime and team access.
      * @param resources Resources to define the VM
-     * @param source The source from which to initialize the sandbox filesystem. Can
-     *   be a Git repository, a tarball URL, or an existing snapshot.
-     * @param projectId The target project slug or ID in which the sandbox will be
-     *   assigned to.
-     * @param ports List of ports to expose from the sandbox. Each port will be
-     *   accessible via a unique URL. Maximum of 15 ports can be exposed.
+     * @param source The source from which to initialize the sandbox filesystem. Can be a Git
+     *   repository, a tarball URL, or an existing snapshot.
+     * @param projectId The target project slug or ID in which the sandbox will be assigned to.
+     * @param ports List of ports to expose from the sandbox. Each port will be accessible via a
+     *   unique URL. Maximum of 15 ports can be exposed.
      * @param image Image to use for the sandbox.
-     * @param timeout Maximum duration in milliseconds that the sandbox can run
-     *   before being automatically stopped.
-     * @param env Default environment variables for the sandbox. These are inherited
-     *   by all commands unless overridden.
+     * @param timeout Maximum duration in milliseconds that the sandbox can run before being
+     *   automatically stopped.
+     * @param env Default environment variables for the sandbox. These are inherited by all commands
+     *   unless overridden.
      * @param mounts List of drives to mount to the sandbox at the provided path.
      * @param region The Vercel region in which to create the sandbox.
-     * @param failoverRegions The regions the sandbox falls back to when it cannot be
-     *   created in `region`.
-     * @param networkId The Connect network id for the target Secure Compute private
-     *   network.
-     * @param name Name for the sandbox. Must be unique per project and URL-safe
-     *   (alphanumeric, hyphens, underscores).
-     * @param persistent Whether the sandbox persists its state across restarts via
-     *   automatic snapshots. Defaults to true.
-     * @param snapshotExpiration Default snapshot expiration time in milliseconds.
-     *   Set to 0 to disable expiration. When set, this value is used as the default
-     *   expiration for all snapshots created for this sandbox.
+     * @param failoverRegions The regions the sandbox falls back to when it cannot be created in
+     *   `region`.
+     * @param networkId The Connect network id for the target Secure Compute private network.
+     * @param name Name for the sandbox. Must be unique per project and URL-safe (alphanumeric,
+     *   hyphens, underscores).
+     * @param persistent Whether the sandbox persists its state across restarts via automatic
+     *   snapshots. Defaults to true.
+     * @param snapshotExpiration Default snapshot expiration time in milliseconds. Set to 0 to
+     *   disable expiration. When set, this value is used as the default expiration for all
+     *   snapshots created for this sandbox.
      * @param keepLastSnapshots Protect the N most recent snapshots with different
      *   expiration/deletion behavior.
      * @param tags Key-value tags to associate with the sandbox. Maximum 5 tags.
@@ -302,36 +306,40 @@ internal object SandboxesCreateSandboxesV2Operation {
         snapshotExpiration: CreateSandboxesV2BodySnapshotExpiration? = null,
         keepLastSnapshots: Sandboxes.CreateSandboxesV2KeepLastSnapshots? = null,
         tags: Map<String, String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Sandboxes.CreateSandboxesV2Response {
         return createSandboxesV2WithRawResponse(
-            clientConfig,
-            teamId,
-            slug,
-            networkPolicy,
-            runtime,
-            architecture,
-            resources,
-            source,
-            projectId,
-            ports,
-            image,
-            timeout,
-            env,
-            mounts,
-            region,
-            failoverRegions,
-            networkId,
-            name,
-            persistent,
-            snapshotExpiration,
-            keepLastSnapshots,
-            tags,
-            options
-        ).data
+                clientConfig,
+                teamId,
+                slug,
+                networkPolicy,
+                runtime,
+                architecture,
+                resources,
+                source,
+                projectId,
+                ports,
+                image,
+                timeout,
+                env,
+                mounts,
+                region,
+                failoverRegions,
+                networkId,
+                name,
+                persistent,
+                snapshotExpiration,
+                keepLastSnapshots,
+                tags,
+                options,
+            )
+            .data
     }
 
-    /** [createSandboxesV2], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [createSandboxesV2], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun createSandboxesV2WithRawResponse(
         clientConfig: ClientConfig,
         teamId: String? = null,
@@ -355,7 +363,7 @@ internal object SandboxesCreateSandboxesV2Operation {
         snapshotExpiration: CreateSandboxesV2BodySnapshotExpiration? = null,
         keepLastSnapshots: Sandboxes.CreateSandboxesV2KeepLastSnapshots? = null,
         tags: Map<String, String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Sandboxes.CreateSandboxesV2Response> {
         if (ports != null) {
             Validation.validateItems("ports", ports, Validation.LengthOpts(max = 15))
@@ -370,7 +378,11 @@ internal object SandboxesCreateSandboxesV2Operation {
         }
 
         if (failoverRegions != null) {
-            Validation.validateItems("failoverRegions", failoverRegions, Validation.LengthOpts(max = 19))
+            Validation.validateItems(
+                "failoverRegions",
+                failoverRegions,
+                Validation.LengthOpts(max = 19),
+            )
         }
 
         if (networkId != null) {
@@ -387,29 +399,35 @@ internal object SandboxesCreateSandboxesV2Operation {
                 "POST",
                 "/v2/sandboxes",
                 config = clientConfig,
-                query = mapOf("teamId" to SdkClient.queryValue(teamId), "slug" to SdkClient.queryValue(slug)),
-                body = SdkClient.bodyMap(
-                    "networkPolicy" to SdkClient.omitIfNull(networkPolicy),
-                    "runtime" to SdkClient.omitIfNull(runtime),
-                    "architecture" to SdkClient.omitIfNull(architecture),
-                    "resources" to SdkClient.omitIfNull(resources),
-                    "source" to SdkClient.omitIfNull(source),
-                    "projectId" to SdkClient.omitIfNull(projectId),
-                    "ports" to SdkClient.omitIfNull(ports),
-                    "image" to SdkClient.omitIfNull(image),
-                    "timeout" to SdkClient.omitIfNull(timeout),
-                    "env" to SdkClient.omitIfNull(env),
-                    "mounts" to SdkClient.omitIfNull(mounts),
-                    "region" to SdkClient.omitIfNull(region),
-                    "failoverRegions" to SdkClient.omitIfNull(failoverRegions),
-                    "networkId" to SdkClient.omitIfNull(networkId),
-                    "name" to SdkClient.omitIfNull(name),
-                    "persistent" to SdkClient.omitIfNull(persistent),
-                    "snapshotExpiration" to
-                            SdkClient.omitIfNull(snapshotExpiration), "keepLastSnapshots" to
-                            SdkClient.omitIfNull(keepLastSnapshots), "tags" to SdkClient.omitIfNull(tags)),
+                query =
+                    mapOf(
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
+                body =
+                    SdkClient.bodyMap(
+                        "networkPolicy" to SdkClient.omitIfNull(networkPolicy),
+                        "runtime" to SdkClient.omitIfNull(runtime),
+                        "architecture" to SdkClient.omitIfNull(architecture),
+                        "resources" to SdkClient.omitIfNull(resources),
+                        "source" to SdkClient.omitIfNull(source),
+                        "projectId" to SdkClient.omitIfNull(projectId),
+                        "ports" to SdkClient.omitIfNull(ports),
+                        "image" to SdkClient.omitIfNull(image),
+                        "timeout" to SdkClient.omitIfNull(timeout),
+                        "env" to SdkClient.omitIfNull(env),
+                        "mounts" to SdkClient.omitIfNull(mounts),
+                        "region" to SdkClient.omitIfNull(region),
+                        "failoverRegions" to SdkClient.omitIfNull(failoverRegions),
+                        "networkId" to SdkClient.omitIfNull(networkId),
+                        "name" to SdkClient.omitIfNull(name),
+                        "persistent" to SdkClient.omitIfNull(persistent),
+                        "snapshotExpiration" to SdkClient.omitIfNull(snapshotExpiration),
+                        "keepLastSnapshots" to SdkClient.omitIfNull(keepLastSnapshots),
+                        "tags" to SdkClient.omitIfNull(tags),
+                    ),
                 operationId = "createSandboxesV2",
-                options = options
+                options = options,
             )
         )
     }
@@ -417,19 +435,20 @@ internal object SandboxesCreateSandboxesV2Operation {
 
 internal object SandboxesGetNamedSandboxOperation {
     /**
-     * Retrieves a named sandbox, its current session, and its exposed routes. Set `resume` to true to create a new
-     * sandbox instance from the most recent snapshot when the named sandbox is stopped; it defaults to false. The
-     * response indicates whether the sandbox resumed and includes sandbox and session details.
+     * Retrieves a named sandbox, its current session, and its exposed routes. Set `resume` to true
+     * to create a new sandbox instance from the most recent snapshot when the named sandbox is
+     * stopped; it defaults to false. The response indicates whether the sandbox resumed and
+     * includes sandbox and session details.
      *
-     * Retrieves a named sandbox by name, including its current sandbox and routes. If the sandbox is stopped and resume
-     * is true, a new sandbox will be created from the most recent snapshot. Returns 404 if the named sandbox or its
-     * configuration no longer exists.
+     * Retrieves a named sandbox by name, including its current sandbox and routes. If the sandbox
+     * is stopped and resume is true, a new sandbox will be created from the most recent snapshot.
+     * Returns 404 if the named sandbox or its configuration no longer exists.
      *
-     * @param name Name for the sandbox. Must be unique per project and URL-safe
-     *   (alphanumeric, hyphens, underscores).
+     * @param name Name for the sandbox. Must be unique per project and URL-safe (alphanumeric,
+     *   hyphens, underscores).
      * @param projectId The project ID or name (required when not using OIDC token).
-     * @param resume Whether to automatically resume a stopped named sandbox by
-     *   creating a new instance from its snapshot. Defaults to false.
+     * @param resume Whether to automatically resume a stopped named sandbox by creating a new
+     *   instance from its snapshot. Defaults to false.
      * @param teamId The Team identifier to perform the request on behalf of.
      * @param slug The Team slug to perform the request on behalf of.
      */
@@ -440,12 +459,24 @@ internal object SandboxesGetNamedSandboxOperation {
         resume: Boolean? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Sandboxes.GetNamedSandboxResponse {
-        return getNamedSandboxWithRawResponse(clientConfig, name, projectId, resume, teamId, slug, options).data
+        return getNamedSandboxWithRawResponse(
+                clientConfig,
+                name,
+                projectId,
+                resume,
+                teamId,
+                slug,
+                options,
+            )
+            .data
     }
 
-    /** [getNamedSandbox], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [getNamedSandbox], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun getNamedSandboxWithRawResponse(
         clientConfig: ClientConfig,
         name: String,
@@ -453,7 +484,7 @@ internal object SandboxesGetNamedSandboxOperation {
         resume: Boolean? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Sandboxes.GetNamedSandboxResponse> {
         Validation.validateLength("name", name, Validation.LengthOpts(max = 128))
         Validation.validatePattern("name", name, "^[a-zA-Z0-9_-]+$")
@@ -463,14 +494,15 @@ internal object SandboxesGetNamedSandboxOperation {
                 "GET",
                 "/v2/sandboxes/${SdkClient.encodePathSegment(name, name = "name")}",
                 config = clientConfig,
-                query = mapOf(
-                    "projectId" to SdkClient.queryValue(projectId),
-                    "resume" to SdkClient.queryValue(resume),
-                    "teamId" to SdkClient.queryValue(teamId),
-                    "slug" to SdkClient.queryValue(slug)
-                ),
+                query =
+                    mapOf(
+                        "projectId" to SdkClient.queryValue(projectId),
+                        "resume" to SdkClient.queryValue(resume),
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
                 operationId = "getNamedSandbox",
-                options = options
+                options = options,
             )
         )
     }
@@ -478,48 +510,47 @@ internal object SandboxesGetNamedSandboxOperation {
 
 internal object SandboxesUpdateSandboxOperation {
     /**
-     * Updates the configuration of a named sandbox, changing only the fields you provide. Use the request body to
-     * adjust its resources, runtime, networking, storage mounts, environment, or other settings; omitted fields remain
-     * unchanged. Set `resume` to true to resume a stopped sandbox from its snapshot.
+     * Updates the configuration of a named sandbox, changing only the fields you provide. Use the
+     * request body to adjust its resources, runtime, networking, storage mounts, environment, or
+     * other settings; omitted fields remain unchanged. Set `resume` to true to resume a stopped
+     * sandbox from its snapshot.
      *
-     * Updates the configuration of a sandbox. Only the provided fields will be modified; omitted fields remain
-     * unchanged.
+     * Updates the configuration of a sandbox. Only the provided fields will be modified; omitted
+     * fields remain unchanged.
      *
      * @param name The sandbox to update.
-     * @param projectId The project ID that owns the named sandbox. When provided,
-     *   takes precedence over OIDC project context.
-     * @param resume Whether to automatically resume a stopped named sandbox by
-     *   creating a new instance from its snapshot. Defaults to false.
+     * @param projectId The project ID that owns the named sandbox. When provided, takes precedence
+     *   over OIDC project context.
+     * @param resume Whether to automatically resume a stopped named sandbox by creating a new
+     *   instance from its snapshot. Defaults to false.
      * @param teamId The Team identifier to perform the request on behalf of.
      * @param slug The Team slug to perform the request on behalf of.
      * @param resources Resources to define the VM
-     * @param runtime The runtime environment for the sandbox. Determines the
-     *   pre-installed language runtimes and tools available.
-     * @param timeout Maximum duration in milliseconds that the sandbox can run
-     *   before being automatically stopped.
-     * @param persistent Whether the sandbox persists its state across restarts via
-     *   automatic snapshots.
-     * @param snapshotExpiration Default snapshot expiration time in milliseconds.
-     *   Set to 0 to disable expiration. When set, this value is used as the default
-     *   expiration for all snapshots created for this sandbox.
+     * @param runtime The runtime environment for the sandbox. Determines the pre-installed language
+     *   runtimes and tools available.
+     * @param timeout Maximum duration in milliseconds that the sandbox can run before being
+     *   automatically stopped.
+     * @param persistent Whether the sandbox persists its state across restarts via automatic
+     *   snapshots.
+     * @param snapshotExpiration Default snapshot expiration time in milliseconds. Set to 0 to
+     *   disable expiration. When set, this value is used as the default expiration for all
+     *   snapshots created for this sandbox.
      * @param keepLastSnapshots Protect the N most recent snapshots with different
      *   expiration/deletion behavior. Set to null to clear.
      * @param region The Vercel region in which to create the sandbox.
-     * @param failoverRegions The regions the sandbox falls back to when it cannot be
-     *   created in `region`.
-     * @param mounts Drives to mount to the sandbox at the provided path. Replaces
-     *   the current mounts; an empty object removes them all. Changes take effect when
-     *   the next session starts.
-     * @param networkId The Connect network id for the target Secure Compute private
-     *   network. Set to null to remove the sandbox from Secure Compute.
-     * @param env Default environment variables for the sandbox. Set to empty object
-     *   to clear.
-     * @param ports List of ports to expose from the sandbox. Each port will be
-     *   accessible via a unique URL. Maximum of 15 ports can be exposed.
-     * @param currentSnapshotId The snapshot ID to set as the current snapshot. Must
-     *   be active and belong to the same project.
-     * @param tags Key-value tags to associate with the sandbox. Replaces existing
-     *   tags. Set to empty object to clear. Maximum 5 tags.
+     * @param failoverRegions The regions the sandbox falls back to when it cannot be created in
+     *   `region`.
+     * @param mounts Drives to mount to the sandbox at the provided path. Replaces the current
+     *   mounts; an empty object removes them all. Changes take effect when the next session starts.
+     * @param networkId The Connect network id for the target Secure Compute private network. Set to
+     *   null to remove the sandbox from Secure Compute.
+     * @param env Default environment variables for the sandbox. Set to empty object to clear.
+     * @param ports List of ports to expose from the sandbox. Each port will be accessible via a
+     *   unique URL. Maximum of 15 ports can be exposed.
+     * @param currentSnapshotId The snapshot ID to set as the current snapshot. Must be active and
+     *   belong to the same project.
+     * @param tags Key-value tags to associate with the sandbox. Replaces existing tags. Set to
+     *   empty object to clear. Maximum 5 tags.
      */
     suspend fun updateSandbox(
         clientConfig: ClientConfig,
@@ -543,35 +574,39 @@ internal object SandboxesUpdateSandboxOperation {
         ports: List<Long>? = null,
         currentSnapshotId: String? = null,
         tags: Map<String, String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): UpdateSandboxResponse {
         return updateSandboxWithRawResponse(
-            clientConfig,
-            name,
-            projectId,
-            resume,
-            teamId,
-            slug,
-            resources,
-            runtime,
-            timeout,
-            persistent,
-            snapshotExpiration,
-            keepLastSnapshots,
-            networkPolicy,
-            region,
-            failoverRegions,
-            mounts,
-            networkId,
-            env,
-            ports,
-            currentSnapshotId,
-            tags,
-            options
-        ).data
+                clientConfig,
+                name,
+                projectId,
+                resume,
+                teamId,
+                slug,
+                resources,
+                runtime,
+                timeout,
+                persistent,
+                snapshotExpiration,
+                keepLastSnapshots,
+                networkPolicy,
+                region,
+                failoverRegions,
+                mounts,
+                networkId,
+                env,
+                ports,
+                currentSnapshotId,
+                tags,
+                options,
+            )
+            .data
     }
 
-    /** [updateSandbox], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [updateSandbox], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun updateSandboxWithRawResponse(
         clientConfig: ClientConfig,
         name: String,
@@ -594,7 +629,7 @@ internal object SandboxesUpdateSandboxOperation {
         ports: List<Long>? = null,
         currentSnapshotId: String? = null,
         tags: Map<String, String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<UpdateSandboxResponse> {
         Validation.validateLength("name", name, Validation.LengthOpts(max = 128))
         Validation.validatePattern("name", name, "^[a-zA-Z0-9_-]+$")
@@ -608,7 +643,11 @@ internal object SandboxesUpdateSandboxOperation {
         }
 
         if (failoverRegions != null) {
-            Validation.validateItems("failoverRegions", failoverRegions, Validation.LengthOpts(max = 19))
+            Validation.validateItems(
+                "failoverRegions",
+                failoverRegions,
+                Validation.LengthOpts(max = 19),
+            )
         }
 
         if (ports != null) {
@@ -616,7 +655,11 @@ internal object SandboxesUpdateSandboxOperation {
         }
 
         if (currentSnapshotId != null) {
-            Validation.validateLength("currentSnapshotId", currentSnapshotId, Validation.LengthOpts(max = 128))
+            Validation.validateLength(
+                "currentSnapshotId",
+                currentSnapshotId,
+                Validation.LengthOpts(max = 128),
+            )
         }
 
         return SdkClient.request<UpdateSandboxResponse>(
@@ -624,31 +667,33 @@ internal object SandboxesUpdateSandboxOperation {
                 "PATCH",
                 "/v2/sandboxes/${SdkClient.encodePathSegment(name, name = "name")}",
                 config = clientConfig,
-                query = mapOf(
-                    "projectId" to SdkClient.queryValue(projectId),
-                    "resume" to SdkClient.queryValue(resume),
-                    "teamId" to SdkClient.queryValue(teamId),
-                    "slug" to SdkClient.queryValue(slug)
-                ),
-                body = SdkClient.bodyMap(
-                    "resources" to SdkClient.omitIfNull(resources),
-                    "runtime" to SdkClient.omitIfNull(runtime),
-                    "timeout" to SdkClient.omitIfNull(timeout),
-                    "persistent" to SdkClient.omitIfNull(persistent),
-                    "snapshotExpiration" to
-                            SdkClient.omitIfNull(snapshotExpiration), "keepLastSnapshots" to
-                            SdkClient.omitIfNull(keepLastSnapshots),
-                            "networkPolicy" to SdkClient.omitIfNull(networkPolicy),
-                            "region" to SdkClient.omitIfNull(region),
-                            "failoverRegions" to SdkClient.omitIfNull(failoverRegions),
-                            "mounts" to SdkClient.omitIfNull(mounts),
-                            "networkId" to SdkClient.omitIfNull(networkId),
-                            "env" to SdkClient.omitIfNull(env),
-                            "ports" to SdkClient.omitIfNull(ports),
-                            "currentSnapshotId" to
-                            SdkClient.omitIfNull(currentSnapshotId), "tags" to SdkClient.omitIfNull(tags)),
+                query =
+                    mapOf(
+                        "projectId" to SdkClient.queryValue(projectId),
+                        "resume" to SdkClient.queryValue(resume),
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
+                body =
+                    SdkClient.bodyMap(
+                        "resources" to SdkClient.omitIfNull(resources),
+                        "runtime" to SdkClient.omitIfNull(runtime),
+                        "timeout" to SdkClient.omitIfNull(timeout),
+                        "persistent" to SdkClient.omitIfNull(persistent),
+                        "snapshotExpiration" to SdkClient.omitIfNull(snapshotExpiration),
+                        "keepLastSnapshots" to SdkClient.omitIfNull(keepLastSnapshots),
+                        "networkPolicy" to SdkClient.omitIfNull(networkPolicy),
+                        "region" to SdkClient.omitIfNull(region),
+                        "failoverRegions" to SdkClient.omitIfNull(failoverRegions),
+                        "mounts" to SdkClient.omitIfNull(mounts),
+                        "networkId" to SdkClient.omitIfNull(networkId),
+                        "env" to SdkClient.omitIfNull(env),
+                        "ports" to SdkClient.omitIfNull(ports),
+                        "currentSnapshotId" to SdkClient.omitIfNull(currentSnapshotId),
+                        "tags" to SdkClient.omitIfNull(tags),
+                    ),
                 operationId = "updateSandbox",
-                options = options
+                options = options,
             )
         )
     }
@@ -657,19 +702,19 @@ internal object SandboxesUpdateSandboxOperation {
 internal object SandboxesDeleteSandboxOperation {
     /**
      * Deletes a named sandbox and its metadata, stopping any running sandbox processes first. Use
-     * `deleteOrphanSnapshots` to request asynchronous deletion of snapshots that are not referenced by another sandbox;
-     * when the config item is missing, returned sandbox fields may be stale.
+     * `deleteOrphanSnapshots` to request asynchronous deletion of snapshots that are not referenced
+     * by another sandbox; when the config item is missing, returned sandbox fields may be stale.
      *
-     * Deletes a sandbox by name. If sandboxes are currently running, they will be stopped first. This operation deletes
-     * all sandbox entities with the given name and the named sandbox metadata. When the config item is already missing,
-     * the returned sandbox uses stored metadata and defaults; config fields may be stale.
+     * Deletes a sandbox by name. If sandboxes are currently running, they will be stopped first.
+     * This operation deletes all sandbox entities with the given name and the named sandbox
+     * metadata. When the config item is already missing, the returned sandbox uses stored metadata
+     * and defaults; config fields may be stale.
      *
      * @param name The sandbox name to delete.
-     * @param projectId The project ID that owns the named sandbox. When provided,
-     *   takes precedence over OIDC project context.
-     * @param deleteOrphanSnapshots When true, snapshots of the deleted sandbox that
-     *   are not referenced by any other sandbox are also deleted asynchronously.
-     *   Defaults to false.
+     * @param projectId The project ID that owns the named sandbox. When provided, takes precedence
+     *   over OIDC project context.
+     * @param deleteOrphanSnapshots When true, snapshots of the deleted sandbox that are not
+     *   referenced by any other sandbox are also deleted asynchronously. Defaults to false.
      * @param teamId The Team identifier to perform the request on behalf of.
      * @param slug The Team slug to perform the request on behalf of.
      */
@@ -680,20 +725,24 @@ internal object SandboxesDeleteSandboxOperation {
         deleteOrphanSnapshots: Boolean? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Sandboxes.DeleteSandboxResponse {
         return deleteSandboxWithRawResponse(
-            clientConfig,
-            name,
-            projectId,
-            deleteOrphanSnapshots,
-            teamId,
-            slug,
-            options
-        ).data
+                clientConfig,
+                name,
+                projectId,
+                deleteOrphanSnapshots,
+                teamId,
+                slug,
+                options,
+            )
+            .data
     }
 
-    /** [deleteSandbox], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [deleteSandbox], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun deleteSandboxWithRawResponse(
         clientConfig: ClientConfig,
         name: String,
@@ -701,7 +750,7 @@ internal object SandboxesDeleteSandboxOperation {
         deleteOrphanSnapshots: Boolean? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Sandboxes.DeleteSandboxResponse> {
         Validation.validateLength("name", name, Validation.LengthOpts(max = 128))
         Validation.validatePattern("name", name, "^[a-zA-Z0-9_-]+$")
@@ -715,12 +764,15 @@ internal object SandboxesDeleteSandboxOperation {
                 "DELETE",
                 "/v2/sandboxes/${SdkClient.encodePathSegment(name, name = "name")}",
                 config = clientConfig,
-                query = mapOf("projectId" to SdkClient.queryValue(projectId), "deleteOrphanSnapshots" to
-                        SdkClient.queryValue(deleteOrphanSnapshots),
+                query =
+                    mapOf(
+                        "projectId" to SdkClient.queryValue(projectId),
+                        "deleteOrphanSnapshots" to SdkClient.queryValue(deleteOrphanSnapshots),
                         "teamId" to SdkClient.queryValue(teamId),
-                        "slug" to SdkClient.queryValue(slug)),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
                 operationId = "deleteSandbox",
-                options = options
+                options = options,
             )
         )
     }
@@ -728,44 +780,44 @@ internal object SandboxesDeleteSandboxOperation {
 
 internal object SandboxesCreateSandboxesV3Operation {
     /**
-     * Creates a named sandbox environment with automatic snapshotting on shutdown. Configure its resources, source,
-     * networking, and other settings in the request body; when `image` and a snapshot source are both absent, the
-     * sandbox uses the default universal image. This API version does not accept a `runtime` parameter.
+     * Creates a named sandbox environment with automatic snapshotting on shutdown. Configure its
+     * resources, source, networking, and other settings in the request body; when `image` and a
+     * snapshot source are both absent, the sandbox uses the default universal image. This API
+     * version does not accept a `runtime` parameter.
      *
-     * Creates a named sandbox environment. Named sandboxes have a unique name within a project and support automatic
-     * snapshotting on shutdown. Unlike v2, this version has no `runtime` parameter: when no `image` is provided (and
-     * the sandbox is not restored from a snapshot), the sandbox is created from the default universal image.
+     * Creates a named sandbox environment. Named sandboxes have a unique name within a project and
+     * support automatic snapshotting on shutdown. Unlike v2, this version has no `runtime`
+     * parameter: when no `image` is provided (and the sandbox is not restored from a snapshot), the
+     * sandbox is created from the default universal image.
      *
      * @param teamId The Team identifier to perform the request on behalf of.
      * @param slug The Team slug to perform the request on behalf of.
-     * @param architecture CPU architecture. Inherits a snapshot or single image
-     *   manifest when omitted. Image indexes default to amd64. Must match the source.
-     *   ARM64 creation requires API v3 or v4 without runtime and team access.
+     * @param architecture CPU architecture. Inherits a snapshot or single image manifest when
+     *   omitted. Image indexes default to amd64. Must match the source. ARM64 creation requires API
+     *   v3 or v4 without runtime and team access.
      * @param resources Resources to define the VM
-     * @param source The source from which to initialize the sandbox filesystem. Can
-     *   be a Git repository, a tarball URL, or an existing snapshot.
-     * @param projectId The target project slug or ID in which the sandbox will be
-     *   assigned to.
-     * @param ports List of ports to expose from the sandbox. Each port will be
-     *   accessible via a unique URL. Maximum of 15 ports can be exposed.
+     * @param source The source from which to initialize the sandbox filesystem. Can be a Git
+     *   repository, a tarball URL, or an existing snapshot.
+     * @param projectId The target project slug or ID in which the sandbox will be assigned to.
+     * @param ports List of ports to expose from the sandbox. Each port will be accessible via a
+     *   unique URL. Maximum of 15 ports can be exposed.
      * @param image Image to use for the sandbox.
-     * @param timeout Maximum duration in milliseconds that the sandbox can run
-     *   before being automatically stopped.
-     * @param env Default environment variables for the sandbox. These are inherited
-     *   by all commands unless overridden.
+     * @param timeout Maximum duration in milliseconds that the sandbox can run before being
+     *   automatically stopped.
+     * @param env Default environment variables for the sandbox. These are inherited by all commands
+     *   unless overridden.
      * @param mounts List of drives to mount to the sandbox at the provided path.
      * @param region The Vercel region in which to create the sandbox.
-     * @param failoverRegions The regions the sandbox falls back to when it cannot be
-     *   created in `region`.
-     * @param networkId The Connect network id for the target Secure Compute private
-     *   network.
-     * @param name Name for the sandbox. Must be unique per project and URL-safe
-     *   (alphanumeric, hyphens, underscores).
-     * @param persistent Whether the sandbox persists its state across restarts via
-     *   automatic snapshots. Defaults to true.
-     * @param snapshotExpiration Default snapshot expiration time in milliseconds.
-     *   Set to 0 to disable expiration. When set, this value is used as the default
-     *   expiration for all snapshots created for this sandbox.
+     * @param failoverRegions The regions the sandbox falls back to when it cannot be created in
+     *   `region`.
+     * @param networkId The Connect network id for the target Secure Compute private network.
+     * @param name Name for the sandbox. Must be unique per project and URL-safe (alphanumeric,
+     *   hyphens, underscores).
+     * @param persistent Whether the sandbox persists its state across restarts via automatic
+     *   snapshots. Defaults to true.
+     * @param snapshotExpiration Default snapshot expiration time in milliseconds. Set to 0 to
+     *   disable expiration. When set, this value is used as the default expiration for all
+     *   snapshots created for this sandbox.
      * @param keepLastSnapshots Protect the N most recent snapshots with different
      *   expiration/deletion behavior.
      * @param tags Key-value tags to associate with the sandbox. Maximum 5 tags.
@@ -792,35 +844,39 @@ internal object SandboxesCreateSandboxesV3Operation {
         snapshotExpiration: CreateSandboxesV3BodySnapshotExpiration? = null,
         keepLastSnapshots: Sandboxes.CreateSandboxesV3KeepLastSnapshots? = null,
         tags: Map<String, String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Sandboxes.CreateSandboxesV3Response {
         return createSandboxesV3WithRawResponse(
-            clientConfig,
-            teamId,
-            slug,
-            networkPolicy,
-            architecture,
-            resources,
-            source,
-            projectId,
-            ports,
-            image,
-            timeout,
-            env,
-            mounts,
-            region,
-            failoverRegions,
-            networkId,
-            name,
-            persistent,
-            snapshotExpiration,
-            keepLastSnapshots,
-            tags,
-            options
-        ).data
+                clientConfig,
+                teamId,
+                slug,
+                networkPolicy,
+                architecture,
+                resources,
+                source,
+                projectId,
+                ports,
+                image,
+                timeout,
+                env,
+                mounts,
+                region,
+                failoverRegions,
+                networkId,
+                name,
+                persistent,
+                snapshotExpiration,
+                keepLastSnapshots,
+                tags,
+                options,
+            )
+            .data
     }
 
-    /** [createSandboxesV3], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [createSandboxesV3], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun createSandboxesV3WithRawResponse(
         clientConfig: ClientConfig,
         teamId: String? = null,
@@ -843,7 +899,7 @@ internal object SandboxesCreateSandboxesV3Operation {
         snapshotExpiration: CreateSandboxesV3BodySnapshotExpiration? = null,
         keepLastSnapshots: Sandboxes.CreateSandboxesV3KeepLastSnapshots? = null,
         tags: Map<String, String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Sandboxes.CreateSandboxesV3Response> {
         if (ports != null) {
             Validation.validateItems("ports", ports, Validation.LengthOpts(max = 15))
@@ -858,7 +914,11 @@ internal object SandboxesCreateSandboxesV3Operation {
         }
 
         if (failoverRegions != null) {
-            Validation.validateItems("failoverRegions", failoverRegions, Validation.LengthOpts(max = 19))
+            Validation.validateItems(
+                "failoverRegions",
+                failoverRegions,
+                Validation.LengthOpts(max = 19),
+            )
         }
 
         if (networkId != null) {
@@ -875,28 +935,34 @@ internal object SandboxesCreateSandboxesV3Operation {
                 "POST",
                 "/v3/sandboxes",
                 config = clientConfig,
-                query = mapOf("teamId" to SdkClient.queryValue(teamId), "slug" to SdkClient.queryValue(slug)),
-                body = SdkClient.bodyMap(
-                    "networkPolicy" to SdkClient.omitIfNull(networkPolicy),
-                    "architecture" to SdkClient.omitIfNull(architecture),
-                    "resources" to SdkClient.omitIfNull(resources),
-                    "source" to SdkClient.omitIfNull(source),
-                    "projectId" to SdkClient.omitIfNull(projectId),
-                    "ports" to SdkClient.omitIfNull(ports),
-                    "image" to SdkClient.omitIfNull(image),
-                    "timeout" to SdkClient.omitIfNull(timeout),
-                    "env" to SdkClient.omitIfNull(env),
-                    "mounts" to SdkClient.omitIfNull(mounts),
-                    "region" to SdkClient.omitIfNull(region),
-                    "failoverRegions" to SdkClient.omitIfNull(failoverRegions),
-                    "networkId" to SdkClient.omitIfNull(networkId),
-                    "name" to SdkClient.omitIfNull(name),
-                    "persistent" to SdkClient.omitIfNull(persistent),
-                    "snapshotExpiration" to
-                            SdkClient.omitIfNull(snapshotExpiration), "keepLastSnapshots" to
-                            SdkClient.omitIfNull(keepLastSnapshots), "tags" to SdkClient.omitIfNull(tags)),
+                query =
+                    mapOf(
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
+                body =
+                    SdkClient.bodyMap(
+                        "networkPolicy" to SdkClient.omitIfNull(networkPolicy),
+                        "architecture" to SdkClient.omitIfNull(architecture),
+                        "resources" to SdkClient.omitIfNull(resources),
+                        "source" to SdkClient.omitIfNull(source),
+                        "projectId" to SdkClient.omitIfNull(projectId),
+                        "ports" to SdkClient.omitIfNull(ports),
+                        "image" to SdkClient.omitIfNull(image),
+                        "timeout" to SdkClient.omitIfNull(timeout),
+                        "env" to SdkClient.omitIfNull(env),
+                        "mounts" to SdkClient.omitIfNull(mounts),
+                        "region" to SdkClient.omitIfNull(region),
+                        "failoverRegions" to SdkClient.omitIfNull(failoverRegions),
+                        "networkId" to SdkClient.omitIfNull(networkId),
+                        "name" to SdkClient.omitIfNull(name),
+                        "persistent" to SdkClient.omitIfNull(persistent),
+                        "snapshotExpiration" to SdkClient.omitIfNull(snapshotExpiration),
+                        "keepLastSnapshots" to SdkClient.omitIfNull(keepLastSnapshots),
+                        "tags" to SdkClient.omitIfNull(tags),
+                    ),
                 operationId = "createSandboxesV3",
-                options = options
+                options = options,
             )
         )
     }
@@ -904,51 +970,50 @@ internal object SandboxesCreateSandboxesV3Operation {
 
 internal object SandboxesCreateSandboxesV4Operation {
     /**
-     * Creates a named sandbox environment with automatic snapshotting on shutdown. Configure its resources, source,
-     * networking, and other settings in the request body; when `image` and a snapshot source are both absent, the
-     * sandbox uses the default universal image. Persistent sandboxes keep only their most recent snapshot by default,
-     * and snapshots expire after seven days unless configured otherwise.
+     * Creates a named sandbox environment with automatic snapshotting on shutdown. Configure its
+     * resources, source, networking, and other settings in the request body; when `image` and a
+     * snapshot source are both absent, the sandbox uses the default universal image. Persistent
+     * sandboxes keep only their most recent snapshot by default, and snapshots expire after seven
+     * days unless configured otherwise.
      *
-     * Creates a named sandbox environment. Named sandboxes have a unique name within a project and support automatic
-     * snapshotting on shutdown. When no `image` is provided (and the sandbox is not restored from a snapshot), the
-     * sandbox is created from the default universal image. Unlike v3, snapshots expire after 7 days by default and
-     * persistent sandboxes keep only their most recent snapshot unless `keepLastSnapshots` is configured otherwise (or
-     * set to `null` to disable the limit).
+     * Creates a named sandbox environment. Named sandboxes have a unique name within a project and
+     * support automatic snapshotting on shutdown. When no `image` is provided (and the sandbox is
+     * not restored from a snapshot), the sandbox is created from the default universal image.
+     * Unlike v3, snapshots expire after 7 days by default and persistent sandboxes keep only their
+     * most recent snapshot unless `keepLastSnapshots` is configured otherwise (or set to `null` to
+     * disable the limit).
      *
      * @param teamId The Team identifier to perform the request on behalf of.
      * @param slug The Team slug to perform the request on behalf of.
-     * @param architecture CPU architecture. Inherits a snapshot or single image
-     *   manifest when omitted. Image indexes default to amd64. Must match the source.
-     *   ARM64 creation requires API v3 or v4 without runtime and team access.
+     * @param architecture CPU architecture. Inherits a snapshot or single image manifest when
+     *   omitted. Image indexes default to amd64. Must match the source. ARM64 creation requires API
+     *   v3 or v4 without runtime and team access.
      * @param resources Resources to define the VM
-     * @param source The source from which to initialize the sandbox filesystem. Can
-     *   be a Git repository, a tarball URL, or an existing snapshot.
-     * @param projectId The target project slug or ID in which the sandbox will be
-     *   assigned to.
-     * @param ports List of ports to expose from the sandbox. Each port will be
-     *   accessible via a unique URL. Maximum of 15 ports can be exposed.
+     * @param source The source from which to initialize the sandbox filesystem. Can be a Git
+     *   repository, a tarball URL, or an existing snapshot.
+     * @param projectId The target project slug or ID in which the sandbox will be assigned to.
+     * @param ports List of ports to expose from the sandbox. Each port will be accessible via a
+     *   unique URL. Maximum of 15 ports can be exposed.
      * @param image Image to use for the sandbox.
-     * @param timeout Maximum duration in milliseconds that the sandbox can run
-     *   before being automatically stopped.
-     * @param env Default environment variables for the sandbox. These are inherited
-     *   by all commands unless overridden.
+     * @param timeout Maximum duration in milliseconds that the sandbox can run before being
+     *   automatically stopped.
+     * @param env Default environment variables for the sandbox. These are inherited by all commands
+     *   unless overridden.
      * @param mounts List of drives to mount to the sandbox at the provided path.
      * @param region The Vercel region in which to create the sandbox.
-     * @param failoverRegions The regions the sandbox falls back to when it cannot be
-     *   created in `region`.
-     * @param networkId The Connect network id for the target Secure Compute private
-     *   network.
-     * @param name Name for the sandbox. Must be unique per project and URL-safe
-     *   (alphanumeric, hyphens, underscores).
-     * @param persistent Whether the sandbox persists its state across restarts via
-     *   automatic snapshots. Defaults to true.
-     * @param snapshotExpiration Default snapshot expiration time in milliseconds.
-     *   Defaults to 7 days. Set to 0 to disable expiration. When set, this value is
-     *   used as the default expiration for all snapshots created for this sandbox.
+     * @param failoverRegions The regions the sandbox falls back to when it cannot be created in
+     *   `region`.
+     * @param networkId The Connect network id for the target Secure Compute private network.
+     * @param name Name for the sandbox. Must be unique per project and URL-safe (alphanumeric,
+     *   hyphens, underscores).
+     * @param persistent Whether the sandbox persists its state across restarts via automatic
+     *   snapshots. Defaults to true.
+     * @param snapshotExpiration Default snapshot expiration time in milliseconds. Defaults to 7
+     *   days. Set to 0 to disable expiration. When set, this value is used as the default
+     *   expiration for all snapshots created for this sandbox.
      * @param keepLastSnapshots Protect the N most recent snapshots with different
-     *   expiration/deletion behavior. Persistent sandboxes default to keeping only the
-     *   last snapshot (evicted snapshots are deleted). Set to null to disable the
-     *   limit.
+     *   expiration/deletion behavior. Persistent sandboxes default to keeping only the last
+     *   snapshot (evicted snapshots are deleted). Set to null to disable the limit.
      * @param tags Key-value tags to associate with the sandbox. Maximum 5 tags.
      */
     suspend fun createSandboxesV4(
@@ -973,35 +1038,39 @@ internal object SandboxesCreateSandboxesV4Operation {
         snapshotExpiration: CreateSandboxesV4BodySnapshotExpiration? = null,
         keepLastSnapshots: CreateSandboxesV4RequestKeepLastSnapshots? = null,
         tags: Map<String, String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Sandboxes.CreateSandboxesV4Response {
         return createSandboxesV4WithRawResponse(
-            clientConfig,
-            teamId,
-            slug,
-            networkPolicy,
-            architecture,
-            resources,
-            source,
-            projectId,
-            ports,
-            image,
-            timeout,
-            env,
-            mounts,
-            region,
-            failoverRegions,
-            networkId,
-            name,
-            persistent,
-            snapshotExpiration,
-            keepLastSnapshots,
-            tags,
-            options
-        ).data
+                clientConfig,
+                teamId,
+                slug,
+                networkPolicy,
+                architecture,
+                resources,
+                source,
+                projectId,
+                ports,
+                image,
+                timeout,
+                env,
+                mounts,
+                region,
+                failoverRegions,
+                networkId,
+                name,
+                persistent,
+                snapshotExpiration,
+                keepLastSnapshots,
+                tags,
+                options,
+            )
+            .data
     }
 
-    /** [createSandboxesV4], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [createSandboxesV4], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun createSandboxesV4WithRawResponse(
         clientConfig: ClientConfig,
         teamId: String? = null,
@@ -1024,7 +1093,7 @@ internal object SandboxesCreateSandboxesV4Operation {
         snapshotExpiration: CreateSandboxesV4BodySnapshotExpiration? = null,
         keepLastSnapshots: CreateSandboxesV4RequestKeepLastSnapshots? = null,
         tags: Map<String, String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Sandboxes.CreateSandboxesV4Response> {
         if (ports != null) {
             Validation.validateItems("ports", ports, Validation.LengthOpts(max = 15))
@@ -1039,7 +1108,11 @@ internal object SandboxesCreateSandboxesV4Operation {
         }
 
         if (failoverRegions != null) {
-            Validation.validateItems("failoverRegions", failoverRegions, Validation.LengthOpts(max = 19))
+            Validation.validateItems(
+                "failoverRegions",
+                failoverRegions,
+                Validation.LengthOpts(max = 19),
+            )
         }
 
         if (networkId != null) {
@@ -1056,28 +1129,34 @@ internal object SandboxesCreateSandboxesV4Operation {
                 "POST",
                 "/v4/sandboxes",
                 config = clientConfig,
-                query = mapOf("teamId" to SdkClient.queryValue(teamId), "slug" to SdkClient.queryValue(slug)),
-                body = SdkClient.bodyMap(
-                    "networkPolicy" to SdkClient.omitIfNull(networkPolicy),
-                    "architecture" to SdkClient.omitIfNull(architecture),
-                    "resources" to SdkClient.omitIfNull(resources),
-                    "source" to SdkClient.omitIfNull(source),
-                    "projectId" to SdkClient.omitIfNull(projectId),
-                    "ports" to SdkClient.omitIfNull(ports),
-                    "image" to SdkClient.omitIfNull(image),
-                    "timeout" to SdkClient.omitIfNull(timeout),
-                    "env" to SdkClient.omitIfNull(env),
-                    "mounts" to SdkClient.omitIfNull(mounts),
-                    "region" to SdkClient.omitIfNull(region),
-                    "failoverRegions" to SdkClient.omitIfNull(failoverRegions),
-                    "networkId" to SdkClient.omitIfNull(networkId),
-                    "name" to SdkClient.omitIfNull(name),
-                    "persistent" to SdkClient.omitIfNull(persistent),
-                    "snapshotExpiration" to
-                            SdkClient.omitIfNull(snapshotExpiration), "keepLastSnapshots" to
-                            SdkClient.omitIfNull(keepLastSnapshots), "tags" to SdkClient.omitIfNull(tags)),
+                query =
+                    mapOf(
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
+                body =
+                    SdkClient.bodyMap(
+                        "networkPolicy" to SdkClient.omitIfNull(networkPolicy),
+                        "architecture" to SdkClient.omitIfNull(architecture),
+                        "resources" to SdkClient.omitIfNull(resources),
+                        "source" to SdkClient.omitIfNull(source),
+                        "projectId" to SdkClient.omitIfNull(projectId),
+                        "ports" to SdkClient.omitIfNull(ports),
+                        "image" to SdkClient.omitIfNull(image),
+                        "timeout" to SdkClient.omitIfNull(timeout),
+                        "env" to SdkClient.omitIfNull(env),
+                        "mounts" to SdkClient.omitIfNull(mounts),
+                        "region" to SdkClient.omitIfNull(region),
+                        "failoverRegions" to SdkClient.omitIfNull(failoverRegions),
+                        "networkId" to SdkClient.omitIfNull(networkId),
+                        "name" to SdkClient.omitIfNull(name),
+                        "persistent" to SdkClient.omitIfNull(persistent),
+                        "snapshotExpiration" to SdkClient.omitIfNull(snapshotExpiration),
+                        "keepLastSnapshots" to SdkClient.omitIfNull(keepLastSnapshots),
+                        "tags" to SdkClient.omitIfNull(tags),
+                    ),
                 operationId = "createSandboxesV4",
-                options = options
+                options = options,
             )
         )
     }

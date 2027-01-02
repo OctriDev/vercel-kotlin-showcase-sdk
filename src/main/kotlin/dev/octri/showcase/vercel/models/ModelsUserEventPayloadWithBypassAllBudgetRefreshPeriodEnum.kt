@@ -11,12 +11,13 @@ import com.fasterxml.jackson.databind.JsonDeserializer
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import dev.octri.showcase.vercel.SdkResource
 
-class UserEventPayloadWithBypassAllBudgetRefreshPeriodEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class UserEventPayloadWithBypassAllBudgetRefreshPeriodEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is UserEventPayloadWithBypassAllBudgetRefreshPeriodEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -27,100 +28,104 @@ class UserEventPayloadWithBypassAllBudgetRefreshPeriodEnum private constructor(
         @JvmField val WEEKLY = UserEventPayloadWithBypassAllBudgetRefreshPeriodEnum("weekly")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = UserEventPayloadWithBypassAllBudgetRefreshPeriodEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = UserEventPayloadWithBypassAllBudgetRefreshPeriodEnum(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class UserEventPayloadWithBypassAll(
     val apiKey: UserEventPayloadWithBypassAllApiKey,
     /**
-     * Spend budget on an AI Gateway API key, as surfaced in activity messages. Defined locally (rather than imported
-     * from `@api/pubsub-types`) because `@api/pubsub-types` already depends on `@api/events`; importing it here would
-     * create a circular dependency. Must stay structurally aligned with `APIKeyBudget` in
-     * `@api/pubsub-types/event-payloads/api-keys`.
+     * Spend budget on an AI Gateway API key, as surfaced in activity messages. Defined locally
+     * (rather than imported from `@api/pubsub-types`) because `@api/pubsub-types` already depends
+     * on `@api/events`; importing it here would create a circular dependency. Must stay
+     * structurally aligned with `APIKeyBudget` in `@api/pubsub-types/event-payloads/api-keys`.
      */
     val budget: UserEventPayloadWithBypassAllBudget? = null,
     /**
-     * True when the key was created to bypass all of the team's restrictions (the ZDR-only model restriction and the
-     * provider/model allowlist).
+     * True when the key was created to bypass all of the team's restrictions (the ZDR-only model
+     * restriction and the provider/model allowlist).
      */
     val bypassAll: Boolean? = null,
-    /**
-     * True when the key was created with a ZDR exemption.
-     */
-    val zdrExemption: Boolean? = null
+    /** True when the key was created with a ZDR exemption. */
+    val zdrExemption: Boolean? = null,
 ) : SdkResource(), UserEventPayload
 
 data class UserEventPayloadWithOnlyApiKeyApiKey(
     val id: String,
-    val name: String
+    val name: String,
 ) : SdkResource()
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-data class UserEventPayloadWithOnlyApiKey(
-    val apiKey: UserEventPayloadWithOnlyApiKeyApiKey
-) : SdkResource(), UserEventPayload
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+data class UserEventPayloadWithOnlyApiKey(val apiKey: UserEventPayloadWithOnlyApiKeyApiKey) :
+    SdkResource(), UserEventPayload
 
 data class UserEventPayloadWithApiKeyAndChangeApiKey(
     val id: String,
-    val name: String
+    val name: String,
 ) : SdkResource()
 
 /**
- * Spend budget on an AI Gateway API key, as surfaced in activity messages. Defined locally (rather than imported from
- * `@api/pubsub-types`) because `@api/pubsub-types` already depends on `@api/events`; importing it here would create a
- * circular dependency. Must stay structurally aligned with `APIKeyBudget` in
- * `@api/pubsub-types/event-payloads/api-keys`.
+ * Spend budget on an AI Gateway API key, as surfaced in activity messages. Defined locally (rather
+ * than imported from `@api/pubsub-types`) because `@api/pubsub-types` already depends on
+ * `@api/events`; importing it here would create a circular dependency. Must stay structurally
+ * aligned with `APIKeyBudget` in `@api/pubsub-types/event-payloads/api-keys`.
  */
 data class UserEventPayloadWithApiKeyAndChangeBudget(
-    /**
-     * Spend cap, in dollars.
-     */
+    /** Spend cap, in dollars. */
     val limitAmount: Double,
     val refreshPeriod: UserEventPayloadWithApiKeyAndChangeBudgetRefreshPeriodEnum,
-    val alertThresholds: List<Double>? = null
+    val alertThresholds: List<Double>? = null,
 ) : SdkResource()
 
-class UserEventPayloadWithApiKeyAndChangeBudgetRefreshPeriodEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class UserEventPayloadWithApiKeyAndChangeBudgetRefreshPeriodEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is UserEventPayloadWithApiKeyAndChangeBudgetRefreshPeriodEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField val DAILY = UserEventPayloadWithApiKeyAndChangeBudgetRefreshPeriodEnum("daily")
-        @JvmField val MONTHLY = UserEventPayloadWithApiKeyAndChangeBudgetRefreshPeriodEnum("monthly")
+        @JvmField
+        val MONTHLY = UserEventPayloadWithApiKeyAndChangeBudgetRefreshPeriodEnum("monthly")
         @JvmField val NONE = UserEventPayloadWithApiKeyAndChangeBudgetRefreshPeriodEnum("none")
         @JvmField val WEEKLY = UserEventPayloadWithApiKeyAndChangeBudgetRefreshPeriodEnum("weekly")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = UserEventPayloadWithApiKeyAndChangeBudgetRefreshPeriodEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            UserEventPayloadWithApiKeyAndChangeBudgetRefreshPeriodEnum(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class UserEventPayloadWithApiKeyAndChange(
     val apiKey: UserEventPayloadWithApiKeyAndChangeApiKey,
     val change: UserEventPayloadWithApiKeyAndChangeChangeEnum,
     /**
-     * Spend budget on an AI Gateway API key, as surfaced in activity messages. Defined locally (rather than imported
-     * from `@api/pubsub-types`) because `@api/pubsub-types` already depends on `@api/events`; importing it here would
-     * create a circular dependency. Must stay structurally aligned with `APIKeyBudget` in
-     * `@api/pubsub-types/event-payloads/api-keys`.
+     * Spend budget on an AI Gateway API key, as surfaced in activity messages. Defined locally
+     * (rather than imported from `@api/pubsub-types`) because `@api/pubsub-types` already depends
+     * on `@api/events`; importing it here would create a circular dependency. Must stay
+     * structurally aligned with `APIKeyBudget` in `@api/pubsub-types/event-payloads/api-keys`.
      */
-    val budget: UserEventPayloadWithApiKeyAndChangeBudget? = null
+    val budget: UserEventPayloadWithApiKeyAndChangeBudget? = null,
 ) : SdkResource(), UserEventPayload
 
-class UserEventPayloadWithApiKeyAndChangeChangeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class UserEventPayloadWithApiKeyAndChangeChangeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is UserEventPayloadWithApiKeyAndChangeChangeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -131,110 +136,120 @@ class UserEventPayloadWithApiKeyAndChangeChangeEnum private constructor(
         @JvmField val SET = UserEventPayloadWithApiKeyAndChangeChangeEnum("set")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = UserEventPayloadWithApiKeyAndChangeChangeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = UserEventPayloadWithApiKeyAndChangeChangeEnum(value)
     }
 }
 
 data class UserEventPayloadWithCommitmentCommitment(
     val deferredInvoiceTargetBalance: String,
-    @get:JsonInclude val maximumMonthlySpend: String?
+    @get:JsonInclude val maximumMonthlySpend: String?,
 ) : SdkResource()
 
 data class UserEventPayloadWithCommitmentPrevious(
     @get:JsonInclude val maximumMonthlySpend: String?,
     val minimumBalance: String,
-    val targetBalance: String
+    val targetBalance: String,
 ) : SdkResource()
 
 data class UserEventPayloadWithCommitmentSettings(
     @get:JsonInclude val maximumMonthlySpend: String?,
     val minimumBalance: String,
-    val targetBalance: String
+    val targetBalance: String,
 ) : SdkResource()
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class UserEventPayloadWithCommitment(
     val change: UserEventPayloadWithCommitmentChangeEnum,
     val commitment: UserEventPayloadWithCommitmentCommitment? = null,
     val previous: UserEventPayloadWithCommitmentPrevious? = null,
-    val settings: UserEventPayloadWithCommitmentSettings? = null
+    val settings: UserEventPayloadWithCommitmentSettings? = null,
 ) : SdkResource(), UserEventPayload
 
-class UserEventPayloadWithCommitmentChangeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class UserEventPayloadWithCommitmentChangeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is UserEventPayloadWithCommitmentChangeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField val DISABLE = UserEventPayloadWithCommitmentChangeEnum("disable")
-        @JvmField val DISABLE_COMMITMENT = UserEventPayloadWithCommitmentChangeEnum("disable-commitment")
+        @JvmField
+        val DISABLE_COMMITMENT = UserEventPayloadWithCommitmentChangeEnum("disable-commitment")
         @JvmField val ENABLE = UserEventPayloadWithCommitmentChangeEnum("enable")
-        @JvmField val ENABLE_COMMITMENT = UserEventPayloadWithCommitmentChangeEnum("enable-commitment")
+        @JvmField
+        val ENABLE_COMMITMENT = UserEventPayloadWithCommitmentChangeEnum("enable-commitment")
         @JvmField val UPDATE = UserEventPayloadWithCommitmentChangeEnum("update")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = UserEventPayloadWithCommitmentChangeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = UserEventPayloadWithCommitmentChangeEnum(value)
     }
 }
 
 /**
- * Spend budget on an AI Gateway API key, as surfaced in activity messages. Defined locally (rather than imported from
- * `@api/pubsub-types`) because `@api/pubsub-types` already depends on `@api/events`; importing it here would create a
- * circular dependency. Must stay structurally aligned with `APIKeyBudget` in
- * `@api/pubsub-types/event-payloads/api-keys`.
+ * Spend budget on an AI Gateway API key, as surfaced in activity messages. Defined locally (rather
+ * than imported from `@api/pubsub-types`) because `@api/pubsub-types` already depends on
+ * `@api/events`; importing it here would create a circular dependency. Must stay structurally
+ * aligned with `APIKeyBudget` in `@api/pubsub-types/event-payloads/api-keys`.
  */
 data class UserEventPayloadWithScopeTypeApiKeyBudget(
-    /**
-     * Spend cap, in dollars.
-     */
+    /** Spend cap, in dollars. */
     val limitAmount: Double,
     val refreshPeriod: UserEventPayloadWithScopeTypeApiKeyBudgetRefreshPeriodEnum,
-    val alertThresholds: List<Double>? = null
+    val alertThresholds: List<Double>? = null,
 ) : SdkResource()
 
-class UserEventPayloadWithScopeTypeApiKeyBudgetRefreshPeriodEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class UserEventPayloadWithScopeTypeApiKeyBudgetRefreshPeriodEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is UserEventPayloadWithScopeTypeApiKeyBudgetRefreshPeriodEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField val DAILY = UserEventPayloadWithScopeTypeApiKeyBudgetRefreshPeriodEnum("daily")
-        @JvmField val MONTHLY = UserEventPayloadWithScopeTypeApiKeyBudgetRefreshPeriodEnum("monthly")
+        @JvmField
+        val MONTHLY = UserEventPayloadWithScopeTypeApiKeyBudgetRefreshPeriodEnum("monthly")
         @JvmField val NONE = UserEventPayloadWithScopeTypeApiKeyBudgetRefreshPeriodEnum("none")
         @JvmField val WEEKLY = UserEventPayloadWithScopeTypeApiKeyBudgetRefreshPeriodEnum("weekly")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = UserEventPayloadWithScopeTypeApiKeyBudgetRefreshPeriodEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            UserEventPayloadWithScopeTypeApiKeyBudgetRefreshPeriodEnum(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class UserEventPayloadWithScopeTypeApiKey(
     val change: UserEventPayloadWithScopeTypeApiKeyChangeEnum,
     val scopeType: UserEventPayloadWithScopeTypeApiKeyScopeTypeEnum,
     /**
-     * Spend budget on an AI Gateway API key, as surfaced in activity messages. Defined locally (rather than imported
-     * from `@api/pubsub-types`) because `@api/pubsub-types` already depends on `@api/events`; importing it here would
-     * create a circular dependency. Must stay structurally aligned with `APIKeyBudget` in
-     * `@api/pubsub-types/event-payloads/api-keys`.
+     * Spend budget on an AI Gateway API key, as surfaced in activity messages. Defined locally
+     * (rather than imported from `@api/pubsub-types`) because `@api/pubsub-types` already depends
+     * on `@api/events`; importing it here would create a circular dependency. Must stay
+     * structurally aligned with `APIKeyBudget` in `@api/pubsub-types/event-payloads/api-keys`.
      */
-    val budget: UserEventPayloadWithScopeTypeApiKeyBudget? = null
+    val budget: UserEventPayloadWithScopeTypeApiKeyBudget? = null,
 ) : SdkResource(), UserEventPayload
 
-class UserEventPayloadWithScopeTypeApiKeyChangeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class UserEventPayloadWithScopeTypeApiKeyChangeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is UserEventPayloadWithScopeTypeApiKeyChangeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -245,16 +260,18 @@ class UserEventPayloadWithScopeTypeApiKeyChangeEnum private constructor(
         @JvmField val SET = UserEventPayloadWithScopeTypeApiKeyChangeEnum("set")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = UserEventPayloadWithScopeTypeApiKeyChangeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = UserEventPayloadWithScopeTypeApiKeyChangeEnum(value)
     }
 }
 
-class UserEventPayloadWithScopeTypeApiKeyScopeTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class UserEventPayloadWithScopeTypeApiKeyScopeTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is UserEventPayloadWithScopeTypeApiKeyScopeTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -265,31 +282,31 @@ class UserEventPayloadWithScopeTypeApiKeyScopeTypeEnum private constructor(
         @JvmField val USER = UserEventPayloadWithScopeTypeApiKeyScopeTypeEnum("user")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = UserEventPayloadWithScopeTypeApiKeyScopeTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = UserEventPayloadWithScopeTypeApiKeyScopeTypeEnum(value)
     }
 }
 
 /**
- * Spend budget on an AI Gateway API key, as surfaced in activity messages. Defined locally (rather than imported from
- * `@api/pubsub-types`) because `@api/pubsub-types` already depends on `@api/events`; importing it here would create a
- * circular dependency. Must stay structurally aligned with `APIKeyBudget` in
- * `@api/pubsub-types/event-payloads/api-keys`.
+ * Spend budget on an AI Gateway API key, as surfaced in activity messages. Defined locally (rather
+ * than imported from `@api/pubsub-types`) because `@api/pubsub-types` already depends on
+ * `@api/events`; importing it here would create a circular dependency. Must stay structurally
+ * aligned with `APIKeyBudget` in `@api/pubsub-types/event-payloads/api-keys`.
  */
 data class UserEventPayloadWithUserNameBudget(
-    /**
-     * Spend cap, in dollars.
-     */
+    /** Spend cap, in dollars. */
     val limitAmount: Double,
     val refreshPeriod: UserEventPayloadWithUserNameBudgetRefreshPeriodEnum,
-    val alertThresholds: List<Double>? = null
+    val alertThresholds: List<Double>? = null,
 ) : SdkResource()
 
-class UserEventPayloadWithUserNameBudgetRefreshPeriodEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class UserEventPayloadWithUserNameBudgetRefreshPeriodEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is UserEventPayloadWithUserNameBudgetRefreshPeriodEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -300,38 +317,37 @@ class UserEventPayloadWithUserNameBudgetRefreshPeriodEnum private constructor(
         @JvmField val WEEKLY = UserEventPayloadWithUserNameBudgetRefreshPeriodEnum("weekly")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = UserEventPayloadWithUserNameBudgetRefreshPeriodEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = UserEventPayloadWithUserNameBudgetRefreshPeriodEnum(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class UserEventPayloadWithUserName(
     val change: UserEventPayloadWithUserNameChangeEnum,
     val scopeType: UserEventPayloadWithUserNameScopeTypeEnum,
     /**
-     * Spend budget on an AI Gateway API key, as surfaced in activity messages. Defined locally (rather than imported
-     * from `@api/pubsub-types`) because `@api/pubsub-types` already depends on `@api/events`; importing it here would
-     * create a circular dependency. Must stay structurally aligned with `APIKeyBudget` in
-     * `@api/pubsub-types/event-payloads/api-keys`.
+     * Spend budget on an AI Gateway API key, as surfaced in activity messages. Defined locally
+     * (rather than imported from `@api/pubsub-types`) because `@api/pubsub-types` already depends
+     * on `@api/events`; importing it here would create a circular dependency. Must stay
+     * structurally aligned with `APIKeyBudget` in `@api/pubsub-types/event-payloads/api-keys`.
      */
     val budget: UserEventPayloadWithUserNameBudget? = null,
-    /**
-     * Associates the event with a project for filtering; not rendered.
-     */
+    /** Associates the event with a project for filtering; not rendered. */
     val projectId: String? = null,
     val projectName: String? = null,
-    /**
-     * Associates the event with a member for filtering; not rendered.
-     */
+    /** Associates the event with a member for filtering; not rendered. */
     val userId: String? = null,
-    val userName: String? = null
+    val userName: String? = null,
 ) : SdkResource(), UserEventPayload
 
-class UserEventPayloadWithUserNameChangeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is UserEventPayloadWithUserNameChangeEnum && value == other.value
+class UserEventPayloadWithUserNameChangeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is UserEventPayloadWithUserNameChangeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -342,16 +358,18 @@ class UserEventPayloadWithUserNameChangeEnum private constructor(
         @JvmField val SET = UserEventPayloadWithUserNameChangeEnum("set")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = UserEventPayloadWithUserNameChangeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = UserEventPayloadWithUserNameChangeEnum(value)
     }
 }
 
-class UserEventPayloadWithUserNameScopeTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class UserEventPayloadWithUserNameScopeTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is UserEventPayloadWithUserNameScopeTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -361,17 +379,19 @@ class UserEventPayloadWithUserNameScopeTypeEnum private constructor(
         @JvmField val USER = UserEventPayloadWithUserNameScopeTypeEnum("user")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = UserEventPayloadWithUserNameScopeTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = UserEventPayloadWithUserNameScopeTypeEnum(value)
     }
 }
 
 data class UserEventPayloadWithOnlyCredentialCredential(
     val id: String,
     val name: String,
-    val providerSlug: String
+    val providerSlug: String,
 ) : SdkResource()
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class UserEventPayloadWithOnlyCredential(
     val credential: UserEventPayloadWithOnlyCredentialCredential
 ) : SdkResource(), UserEventPayload
@@ -379,40 +399,44 @@ data class UserEventPayloadWithOnlyCredential(
 data class UserEventPayloadWithChangedCredential(
     val id: String,
     val name: String,
-    val providerSlug: String
+    val providerSlug: String,
 ) : SdkResource()
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class UserEventPayloadWithChanged(
     val added: List<String>,
     val changed: List<String>,
     val credential: UserEventPayloadWithChangedCredential,
-    val removed: List<String>
+    val removed: List<String>,
 ) : SdkResource(), UserEventPayload
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-data class UserEventPayloadWithOnlyEnabledAndEnabledFalse(
-    val enabled: Boolean
-) : SdkResource(), UserEventPayload
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+data class UserEventPayloadWithOnlyEnabledAndEnabledFalse(val enabled: Boolean) :
+    SdkResource(), UserEventPayload
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class UserEventPayloadWithPurchaseIntentId(
     val amount: String,
-    val purchaseIntentId: String
+    val purchaseIntentId: String,
 ) : SdkResource(), UserEventPayload
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class UserEventPayloadWithOnlyAddedAndRemoved(
     val added: List<String>,
-    val removed: List<String>
+    val removed: List<String>,
 ) : SdkResource(), UserEventPayload
 
 data class UserEventPayloadWithPrivateModelProviderSlugPrivateModel(
     val providerSlug: String,
-    val slug: String
+    val slug: String,
 ) : SdkResource()
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class UserEventPayloadWithPrivateModelProviderSlug(
     val privateModel: UserEventPayloadWithPrivateModelProviderSlugPrivateModel
 ) : SdkResource(), UserEventPayload
@@ -421,95 +445,104 @@ data class UserEventPayloadWithPrivateModelWithoutPrivateModelProviderSlugPrivat
     val slug: String
 ) : SdkResource()
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class UserEventPayloadWithPrivateModelWithoutPrivateModelProviderSlug(
     val privateModel: UserEventPayloadWithPrivateModelWithoutPrivateModelProviderSlugPrivateModel
 ) : SdkResource(), UserEventPayload
 
-data class UserEventPayloadWithPrivateProviderPrivateProvider(
-    val slug: String
-) : SdkResource()
+data class UserEventPayloadWithPrivateProviderPrivateProvider(val slug: String) : SdkResource()
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class UserEventPayloadWithPrivateProvider(
     val privateProvider: UserEventPayloadWithPrivateProviderPrivateProvider
 ) : SdkResource(), UserEventPayload
 
 data class UserEventPayloadWithModerationPolicyCountPiiRedaction(
     val from: Boolean,
-    val to: Boolean
+    val to: Boolean,
 ) : SdkResource()
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class UserEventPayloadWithModerationPolicyCount(
     val moderationPolicyCount: Double,
     val piiRedaction: UserEventPayloadWithModerationPolicyCountPiiRedaction,
     val policiesAdded: List<String>,
     val policiesModified: List<String>,
-    val policiesRemoved: List<String>
+    val policiesRemoved: List<String>,
 ) : SdkResource(), UserEventPayload
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-data class UserEventPayloadWithRegions(
-    val regions: List<String>
-) : SdkResource(), UserEventPayload
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+data class UserEventPayloadWithRegions(val regions: List<String>) : SdkResource(), UserEventPayload
 
 data class UserEventPayloadWithRetentionRetention(
     val ceilingMode: UserEventPayloadWithRetentionRetentionCeilingModeEnum,
     val defaultMode: UserEventPayloadWithRetentionRetentionDefaultModeEnum,
     val ceilingDays: Double? = null,
-    val defaultDays: Double? = null
+    val defaultDays: Double? = null,
 ) : SdkResource()
 
-class UserEventPayloadWithRetentionRetentionCeilingModeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class UserEventPayloadWithRetentionRetentionCeilingModeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is UserEventPayloadWithRetentionRetentionCeilingModeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField val DAYS = UserEventPayloadWithRetentionRetentionCeilingModeEnum("days")
-        @JvmField val UNTIL_REQUESTED = UserEventPayloadWithRetentionRetentionCeilingModeEnum("until-requested")
+        @JvmField
+        val UNTIL_REQUESTED =
+            UserEventPayloadWithRetentionRetentionCeilingModeEnum("until-requested")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = UserEventPayloadWithRetentionRetentionCeilingModeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = UserEventPayloadWithRetentionRetentionCeilingModeEnum(value)
     }
 }
 
-class UserEventPayloadWithRetentionRetentionDefaultModeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class UserEventPayloadWithRetentionRetentionDefaultModeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is UserEventPayloadWithRetentionRetentionDefaultModeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField val DAYS = UserEventPayloadWithRetentionRetentionDefaultModeEnum("days")
-        @JvmField val UNTIL_REQUESTED = UserEventPayloadWithRetentionRetentionDefaultModeEnum("until-requested")
+        @JvmField
+        val UNTIL_REQUESTED =
+            UserEventPayloadWithRetentionRetentionDefaultModeEnum("until-requested")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = UserEventPayloadWithRetentionRetentionDefaultModeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = UserEventPayloadWithRetentionRetentionDefaultModeEnum(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-data class UserEventPayloadWithRetention(
-    val retention: UserEventPayloadWithRetentionRetention
-) : SdkResource(), UserEventPayload
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+data class UserEventPayloadWithRetention(val retention: UserEventPayloadWithRetentionRetention) :
+    SdkResource(), UserEventPayload
 
 data class UserEventPayloadWithRuleRewriteModelRule(
     val id: String,
     val type: String,
     val model: String? = null,
-    val rewriteModel: String? = null
+    val rewriteModel: String? = null,
 ) : SdkResource()
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class UserEventPayloadWithRuleRewriteModel(
     val rule: UserEventPayloadWithRuleRewriteModelRule
 ) : SdkResource(), UserEventPayload
@@ -517,10 +550,11 @@ data class UserEventPayloadWithRuleRewriteModel(
 data class UserEventPayloadWithOnlyRuleWithoutRuleRewriteModelRule(
     val id: String,
     val type: String,
-    val model: String? = null
+    val model: String? = null,
 ) : SdkResource()
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class UserEventPayloadWithOnlyRuleWithoutRuleRewriteModel(
     val rule: UserEventPayloadWithOnlyRuleWithoutRuleRewriteModelRule
 ) : SdkResource(), UserEventPayload
@@ -528,22 +562,24 @@ data class UserEventPayloadWithOnlyRuleWithoutRuleRewriteModel(
 data class UserEventPayloadWithOnlyRuleAndEnabledRule(
     val id: String,
     val type: String,
-    val model: String? = null
+    val model: String? = null,
 ) : SdkResource()
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class UserEventPayloadWithOnlyRuleAndEnabled(
     val rule: UserEventPayloadWithOnlyRuleAndEnabledRule,
-    val enabled: Boolean? = null
+    val enabled: Boolean? = null,
 ) : SdkResource(), UserEventPayload
 
 data class UserEventPayloadWithOnlyVirtualModelConfigVirtualModelConfig(
     val id: String,
     val displayName: String? = null,
-    val modelSlug: String? = null
+    val modelSlug: String? = null,
 ) : SdkResource()
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class UserEventPayloadWithOnlyVirtualModelConfig(
     val virtualModelConfig: UserEventPayloadWithOnlyVirtualModelConfigVirtualModelConfig
 ) : SdkResource(), UserEventPayload
@@ -551,97 +587,180 @@ data class UserEventPayloadWithOnlyVirtualModelConfig(
 data class UserEventPayloadWithOnlyVirtualModelConfigAndChangedFieldsVirtualModelConfig(
     val id: String,
     val displayName: String? = null,
-    val modelSlug: String? = null
+    val modelSlug: String? = null,
 ) : SdkResource()
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class UserEventPayloadWithOnlyVirtualModelConfigAndChangedFields(
-    val virtualModelConfig: UserEventPayloadWithOnlyVirtualModelConfigAndChangedFieldsVirtualModelConfig,
-    val changedFields: List<UserEventPayloadWithOnlyVirtualModelConfigAndChangedFieldsChangedFieldsItemEnum>? = null
+    val virtualModelConfig:
+        UserEventPayloadWithOnlyVirtualModelConfigAndChangedFieldsVirtualModelConfig,
+    val changedFields:
+        List<UserEventPayloadWithOnlyVirtualModelConfigAndChangedFieldsChangedFieldsItemEnum>? =
+        null,
 ) : SdkResource(), UserEventPayload
 
-class UserEventPayloadWithOnlyVirtualModelConfigAndChangedFieldsChangedFieldsItemEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class UserEventPayloadWithOnlyVirtualModelConfigAndChangedFieldsChangedFieldsItemEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is UserEventPayloadWithOnlyVirtualModelConfigAndChangedFieldsChangedFieldsItemEnum && value == other.value
+        other is UserEventPayloadWithOnlyVirtualModelConfigAndChangedFieldsChangedFieldsItemEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val ALLOWFALLBACKFROMFAST = UserEventPayloadWithOnlyVirtualModelConfigAndChangedFieldsChangedFieldsItemEnum("allowFallbackFromFast")
+        val ALLOWFALLBACKFROMFAST =
+            UserEventPayloadWithOnlyVirtualModelConfigAndChangedFieldsChangedFieldsItemEnum(
+                "allowFallbackFromFast"
+            )
         @JvmField
-        val BASEURL = UserEventPayloadWithOnlyVirtualModelConfigAndChangedFieldsChangedFieldsItemEnum("baseUrl")
+        val BASEURL =
+            UserEventPayloadWithOnlyVirtualModelConfigAndChangedFieldsChangedFieldsItemEnum(
+                "baseUrl"
+            )
         @JvmField
-        val BYOKCREDENTIALIDS = UserEventPayloadWithOnlyVirtualModelConfigAndChangedFieldsChangedFieldsItemEnum("byokCredentialIds")
+        val BYOKCREDENTIALIDS =
+            UserEventPayloadWithOnlyVirtualModelConfigAndChangedFieldsChangedFieldsItemEnum(
+                "byokCredentialIds"
+            )
         @JvmField
-        val CACHING = UserEventPayloadWithOnlyVirtualModelConfigAndChangedFieldsChangedFieldsItemEnum("caching")
+        val CACHING =
+            UserEventPayloadWithOnlyVirtualModelConfigAndChangedFieldsChangedFieldsItemEnum(
+                "caching"
+            )
         @JvmField
-        val DESCRIPTION = UserEventPayloadWithOnlyVirtualModelConfigAndChangedFieldsChangedFieldsItemEnum("description")
+        val DESCRIPTION =
+            UserEventPayloadWithOnlyVirtualModelConfigAndChangedFieldsChangedFieldsItemEnum(
+                "description"
+            )
         @JvmField
-        val DISALLOWPROMPTTRAINING = UserEventPayloadWithOnlyVirtualModelConfigAndChangedFieldsChangedFieldsItemEnum("disallowPromptTraining")
+        val DISALLOWPROMPTTRAINING =
+            UserEventPayloadWithOnlyVirtualModelConfigAndChangedFieldsChangedFieldsItemEnum(
+                "disallowPromptTraining"
+            )
         @JvmField
-        val DISPLAYNAME = UserEventPayloadWithOnlyVirtualModelConfigAndChangedFieldsChangedFieldsItemEnum("displayName")
-        @JvmField val HAS = UserEventPayloadWithOnlyVirtualModelConfigAndChangedFieldsChangedFieldsItemEnum("has")
+        val DISPLAYNAME =
+            UserEventPayloadWithOnlyVirtualModelConfigAndChangedFieldsChangedFieldsItemEnum(
+                "displayName"
+            )
         @JvmField
-        val HIPAACOMPLIANT = UserEventPayloadWithOnlyVirtualModelConfigAndChangedFieldsChangedFieldsItemEnum("hipaaCompliant")
+        val HAS =
+            UserEventPayloadWithOnlyVirtualModelConfigAndChangedFieldsChangedFieldsItemEnum("has")
         @JvmField
-        val INFERENCEREGION = UserEventPayloadWithOnlyVirtualModelConfigAndChangedFieldsChangedFieldsItemEnum("inferenceRegion")
+        val HIPAACOMPLIANT =
+            UserEventPayloadWithOnlyVirtualModelConfigAndChangedFieldsChangedFieldsItemEnum(
+                "hipaaCompliant"
+            )
         @JvmField
-        val MODELSLUG = UserEventPayloadWithOnlyVirtualModelConfigAndChangedFieldsChangedFieldsItemEnum("modelSlug")
-        @JvmField val MODELS = UserEventPayloadWithOnlyVirtualModelConfigAndChangedFieldsChangedFieldsItemEnum("models")
+        val INFERENCEREGION =
+            UserEventPayloadWithOnlyVirtualModelConfigAndChangedFieldsChangedFieldsItemEnum(
+                "inferenceRegion"
+            )
         @JvmField
-        val OBSERVABILITYTAGS = UserEventPayloadWithOnlyVirtualModelConfigAndChangedFieldsChangedFieldsItemEnum("observabilityTags")
+        val MODELSLUG =
+            UserEventPayloadWithOnlyVirtualModelConfigAndChangedFieldsChangedFieldsItemEnum(
+                "modelSlug"
+            )
         @JvmField
-        val PROVIDERONLY = UserEventPayloadWithOnlyVirtualModelConfigAndChangedFieldsChangedFieldsItemEnum("providerOnly")
+        val MODELS =
+            UserEventPayloadWithOnlyVirtualModelConfigAndChangedFieldsChangedFieldsItemEnum(
+                "models"
+            )
         @JvmField
-        val PROVIDEROPTIONS = UserEventPayloadWithOnlyVirtualModelConfigAndChangedFieldsChangedFieldsItemEnum("providerOptions")
+        val OBSERVABILITYTAGS =
+            UserEventPayloadWithOnlyVirtualModelConfigAndChangedFieldsChangedFieldsItemEnum(
+                "observabilityTags"
+            )
         @JvmField
-        val PROVIDERORDER = UserEventPayloadWithOnlyVirtualModelConfigAndChangedFieldsChangedFieldsItemEnum("providerOrder")
+        val PROVIDERONLY =
+            UserEventPayloadWithOnlyVirtualModelConfigAndChangedFieldsChangedFieldsItemEnum(
+                "providerOnly"
+            )
         @JvmField
-        val PROVIDERTIMEOUTS = UserEventPayloadWithOnlyVirtualModelConfigAndChangedFieldsChangedFieldsItemEnum("providerTimeouts")
+        val PROVIDEROPTIONS =
+            UserEventPayloadWithOnlyVirtualModelConfigAndChangedFieldsChangedFieldsItemEnum(
+                "providerOptions"
+            )
         @JvmField
-        val SELECTOR = UserEventPayloadWithOnlyVirtualModelConfigAndChangedFieldsChangedFieldsItemEnum("selector")
+        val PROVIDERORDER =
+            UserEventPayloadWithOnlyVirtualModelConfigAndChangedFieldsChangedFieldsItemEnum(
+                "providerOrder"
+            )
         @JvmField
-        val SELECTOROPTIONS = UserEventPayloadWithOnlyVirtualModelConfigAndChangedFieldsChangedFieldsItemEnum("selectorOptions")
+        val PROVIDERTIMEOUTS =
+            UserEventPayloadWithOnlyVirtualModelConfigAndChangedFieldsChangedFieldsItemEnum(
+                "providerTimeouts"
+            )
         @JvmField
-        val SERVICETIER = UserEventPayloadWithOnlyVirtualModelConfigAndChangedFieldsChangedFieldsItemEnum("serviceTier")
-        @JvmField val SORT = UserEventPayloadWithOnlyVirtualModelConfigAndChangedFieldsChangedFieldsItemEnum("sort")
-        @JvmField val SPEED = UserEventPayloadWithOnlyVirtualModelConfigAndChangedFieldsChangedFieldsItemEnum("speed")
-        @JvmField val STATUS = UserEventPayloadWithOnlyVirtualModelConfigAndChangedFieldsChangedFieldsItemEnum("status")
+        val SELECTOR =
+            UserEventPayloadWithOnlyVirtualModelConfigAndChangedFieldsChangedFieldsItemEnum(
+                "selector"
+            )
         @JvmField
-        val VISIBILITY = UserEventPayloadWithOnlyVirtualModelConfigAndChangedFieldsChangedFieldsItemEnum("visibility")
+        val SELECTOROPTIONS =
+            UserEventPayloadWithOnlyVirtualModelConfigAndChangedFieldsChangedFieldsItemEnum(
+                "selectorOptions"
+            )
         @JvmField
-        val ZERODATARETENTION = UserEventPayloadWithOnlyVirtualModelConfigAndChangedFieldsChangedFieldsItemEnum("zeroDataRetention")
+        val SERVICETIER =
+            UserEventPayloadWithOnlyVirtualModelConfigAndChangedFieldsChangedFieldsItemEnum(
+                "serviceTier"
+            )
+        @JvmField
+        val SORT =
+            UserEventPayloadWithOnlyVirtualModelConfigAndChangedFieldsChangedFieldsItemEnum("sort")
+        @JvmField
+        val SPEED =
+            UserEventPayloadWithOnlyVirtualModelConfigAndChangedFieldsChangedFieldsItemEnum("speed")
+        @JvmField
+        val STATUS =
+            UserEventPayloadWithOnlyVirtualModelConfigAndChangedFieldsChangedFieldsItemEnum(
+                "status"
+            )
+        @JvmField
+        val VISIBILITY =
+            UserEventPayloadWithOnlyVirtualModelConfigAndChangedFieldsChangedFieldsItemEnum(
+                "visibility"
+            )
+        @JvmField
+        val ZERODATARETENTION =
+            UserEventPayloadWithOnlyVirtualModelConfigAndChangedFieldsChangedFieldsItemEnum(
+                "zeroDataRetention"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = UserEventPayloadWithOnlyVirtualModelConfigAndChangedFieldsChangedFieldsItemEnum(value)
+        fun fromValue(value: String) =
+            UserEventPayloadWithOnlyVirtualModelConfigAndChangedFieldsChangedFieldsItemEnum(value)
     }
 }
 
 data class UserEventPayloadWithEntitlementsAndAccessGroupAccessGroup(
     val id: String,
-    val name: String
+    val name: String,
 ) : SdkResource()
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class UserEventPayloadWithEntitlementsAndAccessGroup(
     val accessGroup: UserEventPayloadWithEntitlementsAndAccessGroupAccessGroup,
     val entitlements: List<String>? = null,
     val teamPermissions: List<String>? = null,
-    val teamRoles: List<String>? = null
+    val teamRoles: List<String>? = null,
 ) : SdkResource(), UserEventPayload
 
 data class UserEventPayloadWithAuthorAccessGroup(
     val id: String,
-    val name: String
+    val name: String,
 ) : SdkResource()
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class UserEventPayloadWithAuthor(
     val accessGroup: UserEventPayloadWithAuthorAccessGroup,
-    val author: String
+    val author: String,
 ) : SdkResource(), UserEventPayload

@@ -27,143 +27,194 @@ sealed interface CancelDeploymentResponseSeatBlockGitUserId {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                node.isNumber -> DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    CancelDeploymentResponseSeatBlockGitUserId::class.java,
-                    "no CancelDeploymentResponseSeatBlockGitUserId branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                node.isNumber ->
+                    DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        CancelDeploymentResponseSeatBlockGitUserId::class.java,
+                        "no CancelDeploymentResponseSeatBlockGitUserId branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class StringValue(@get:JsonValue val value: String) : CancelDeploymentResponseSeatBlockGitUserId
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class StringValue(@get:JsonValue val value: String) :
+        CancelDeploymentResponseSeatBlockGitUserId
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class DoubleValue(@get:JsonValue val value: Double) : CancelDeploymentResponseSeatBlockGitUserId
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class DoubleValue(@get:JsonValue val value: Double) :
+        CancelDeploymentResponseSeatBlockGitUserId
 
     companion object {
         fun of(value: String): CancelDeploymentResponseSeatBlockGitUserId = StringValue(value)
+
         fun of(value: Double): CancelDeploymentResponseSeatBlockGitUserId = DoubleValue(value)
     }
 }
 
 data class CancelDeploymentResponseServicesItemExperimentalServicesBuilderConfigDaemonResourcesRequests(
-    val memory: CancelDeploymentResponseServicesItemExperimentalServicesBuilderConfigDaemonResourcesRequestsMemoryEnum
+    val memory:
+        CancelDeploymentResponseServicesItemExperimentalServicesBuilderConfigDaemonResourcesRequestsMemoryEnum
 ) : SdkResource()
 
-class CancelDeploymentResponseServicesItemExperimentalServicesBuilderConfigDaemonResourcesRequestsMemoryEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class CancelDeploymentResponseServicesItemExperimentalServicesBuilderConfigDaemonResourcesRequestsMemoryEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is CancelDeploymentResponseServicesItemExperimentalServicesBuilderConfigDaemonResourcesRequestsMemoryEnum &&
+        other is
+            CancelDeploymentResponseServicesItemExperimentalServicesBuilderConfigDaemonResourcesRequestsMemoryEnum &&
             value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val V1GI = CancelDeploymentResponseServicesItemExperimentalServicesBuilderConfigDaemonResourcesRequestsMemoryEnum("1Gi")
+        val V1GI =
+            CancelDeploymentResponseServicesItemExperimentalServicesBuilderConfigDaemonResourcesRequestsMemoryEnum(
+                "1Gi"
+            )
         @JvmField
-        val V2GI = CancelDeploymentResponseServicesItemExperimentalServicesBuilderConfigDaemonResourcesRequestsMemoryEnum("2Gi")
+        val V2GI =
+            CancelDeploymentResponseServicesItemExperimentalServicesBuilderConfigDaemonResourcesRequestsMemoryEnum(
+                "2Gi"
+            )
         @JvmField
-        val V4GI = CancelDeploymentResponseServicesItemExperimentalServicesBuilderConfigDaemonResourcesRequestsMemoryEnum("4Gi")
+        val V4GI =
+            CancelDeploymentResponseServicesItemExperimentalServicesBuilderConfigDaemonResourcesRequestsMemoryEnum(
+                "4Gi"
+            )
         @JvmField
-        val V8GI = CancelDeploymentResponseServicesItemExperimentalServicesBuilderConfigDaemonResourcesRequestsMemoryEnum("8Gi")
+        val V8GI =
+            CancelDeploymentResponseServicesItemExperimentalServicesBuilderConfigDaemonResourcesRequestsMemoryEnum(
+                "8Gi"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = CancelDeploymentResponseServicesItemExperimentalServicesBuilderConfigDaemonResourcesRequestsMemoryEnum(value)
+        fun fromValue(value: String) =
+            CancelDeploymentResponseServicesItemExperimentalServicesBuilderConfigDaemonResourcesRequestsMemoryEnum(
+                value
+            )
     }
 }
 
 data class CancelDeploymentResponseServicesItemExperimentalServicesBuilderConfigDaemonResources(
-    val requests: CancelDeploymentResponseServicesItemExperimentalServicesBuilderConfigDaemonResourcesRequests
+    val requests:
+        CancelDeploymentResponseServicesItemExperimentalServicesBuilderConfigDaemonResourcesRequests
 ) : SdkResource()
 
-/**
- * Set when this build produces the named daemon.
- */
+/** Set when this build produces the named daemon. */
 data class CancelDeploymentResponseServicesItemExperimentalServicesBuilderConfigDaemon(
     val entrypoint: String,
     val root: String,
     val name: String,
     val command: List<String>? = null,
-    /**
-     * Instance counts by region.
-     */
+    /** Instance counts by region. */
     val instances: Map<String, Double>? = null,
-    /**
-     * Instance counts by region.
-     */
+    /** Instance counts by region. */
     val replicas: Map<String, Double>? = null,
-    val resources: CancelDeploymentResponseServicesItemExperimentalServicesBuilderConfigDaemonResources? = null,
-    val terminationGracePeriodSeconds: Double? = null
+    val resources:
+        CancelDeploymentResponseServicesItemExperimentalServicesBuilderConfigDaemonResources? =
+        null,
+    val terminationGracePeriodSeconds: Double? = null,
 ) : SdkResource()
 
 data class CancelDeploymentResponseServicesItemExperimentalServicesBuilderConfigFunctionsValueAffinity(
-    val mode: CancelDeploymentResponseServicesItemExperimentalServicesBuilderConfigFunctionsValueAffinityModeEnum
+    val mode:
+        CancelDeploymentResponseServicesItemExperimentalServicesBuilderConfigFunctionsValueAffinityModeEnum
 ) : SdkResource()
 
-class CancelDeploymentResponseServicesItemExperimentalServicesBuilderConfigFunctionsValueAffinityModeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class CancelDeploymentResponseServicesItemExperimentalServicesBuilderConfigFunctionsValueAffinityModeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is CancelDeploymentResponseServicesItemExperimentalServicesBuilderConfigFunctionsValueAffinityModeEnum &&
+        other is
+            CancelDeploymentResponseServicesItemExperimentalServicesBuilderConfigFunctionsValueAffinityModeEnum &&
             value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val STRICT = CancelDeploymentResponseServicesItemExperimentalServicesBuilderConfigFunctionsValueAffinityModeEnum("strict")
+        val STRICT =
+            CancelDeploymentResponseServicesItemExperimentalServicesBuilderConfigFunctionsValueAffinityModeEnum(
+                "strict"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = CancelDeploymentResponseServicesItemExperimentalServicesBuilderConfigFunctionsValueAffinityModeEnum(value)
+        fun fromValue(value: String) =
+            CancelDeploymentResponseServicesItemExperimentalServicesBuilderConfigFunctionsValueAffinityModeEnum(
+                value
+            )
     }
 }
 
 data class CancelDeploymentResponseServicesItemExperimentalServicesBuilderConfigFunctionsValue(
-    val affinity: CancelDeploymentResponseServicesItemExperimentalServicesBuilderConfigFunctionsValueAffinity? = null,
-    val architecture: CancelDeploymentResponseServicesItemExperimentalServicesBuilderConfigFunctionsValueArchitectureEnum? =
+    val affinity:
+        CancelDeploymentResponseServicesItemExperimentalServicesBuilderConfigFunctionsValueAffinity? =
+        null,
+    val architecture:
+        CancelDeploymentResponseServicesItemExperimentalServicesBuilderConfigFunctionsValueArchitectureEnum? =
         null,
     val excludeFiles: String? = null,
-    val experimentalTriggers: List<CancelDeploymentResponseServicesItemExperimentalServicesBuilderConfigFunctionsValueExperimentalTriggersItem>? =
+    val experimentalTriggers:
+        List<
+            CancelDeploymentResponseServicesItemExperimentalServicesBuilderConfigFunctionsValueExperimentalTriggersItem
+        >? =
         null,
     val functionFailoverRegions: List<String>? = null,
     val includeFiles: String? = null,
     val maxConcurrency: Double? = null,
-    val maxDuration: CancelDeploymentResponseServicesItemExperimentalServicesBuilderConfigFunctionsValueMaxDuration? =
+    val maxDuration:
+        CancelDeploymentResponseServicesItemExperimentalServicesBuilderConfigFunctionsValueMaxDuration? =
         null,
     val memory: Double? = null,
     val regions: List<String>? = null,
     val runtime: String? = null,
-    val supportsCancellation: Boolean? = null
+    val supportsCancellation: Boolean? = null,
 ) : SdkResource()
 
-class CancelDeploymentResponseServicesItemExperimentalServicesBuilderConfigFunctionsValueArchitectureEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class CancelDeploymentResponseServicesItemExperimentalServicesBuilderConfigFunctionsValueArchitectureEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is CancelDeploymentResponseServicesItemExperimentalServicesBuilderConfigFunctionsValueArchitectureEnum &&
+        other is
+            CancelDeploymentResponseServicesItemExperimentalServicesBuilderConfigFunctionsValueArchitectureEnum &&
             value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val ARM64 = CancelDeploymentResponseServicesItemExperimentalServicesBuilderConfigFunctionsValueArchitectureEnum("arm64")
+        val ARM64 =
+            CancelDeploymentResponseServicesItemExperimentalServicesBuilderConfigFunctionsValueArchitectureEnum(
+                "arm64"
+            )
         @JvmField
-        val X86_64 = CancelDeploymentResponseServicesItemExperimentalServicesBuilderConfigFunctionsValueArchitectureEnum("x86_64")
+        val X86_64 =
+            CancelDeploymentResponseServicesItemExperimentalServicesBuilderConfigFunctionsValueArchitectureEnum(
+                "x86_64"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = CancelDeploymentResponseServicesItemExperimentalServicesBuilderConfigFunctionsValueArchitectureEnum(value)
+        fun fromValue(value: String) =
+            CancelDeploymentResponseServicesItemExperimentalServicesBuilderConfigFunctionsValueArchitectureEnum(
+                value
+            )
     }
 }
 
@@ -181,136 +232,144 @@ data class CancelDeploymentResponseServicesItemExperimentalServicesBuilderConfig
     val nodeVersion: String? = null,
     val outputDirectory: String? = null,
     val rootDirectory: String? = null,
-    val sourceFilesOutsideRootDirectory: Boolean? = null
+    val sourceFilesOutsideRootDirectory: Boolean? = null,
 ) : SdkResource()
 
 data class CancelDeploymentResponseServicesItemExperimentalServicesBuilderConfigScheduleFunctionEntrypointsItem(
-    /**
-     * Runtime-specific entrypoint locator from `vercel.json`.
-     */
+    /** Runtime-specific entrypoint locator from `vercel.json`. */
     val entrypoint: String,
-    /**
-     * Names of the schedules that dispatch to this entrypoint, in config order.
-     */
+    /** Names of the schedules that dispatch to this entrypoint, in config order. */
     val scheduleNames: List<String>,
-    /**
-     * Project-relative source file that contains the entrypoint.
-     */
-    val sourceFile: String
+    /** Project-relative source file that contains the entrypoint. */
+    val sourceFile: String,
 ) : SdkResource()
 
-/**
- * Set when this build produces a function for schedule entrypoints.
- */
+/** Set when this build produces a function for schedule entrypoints. */
 data class CancelDeploymentResponseServicesItemExperimentalServicesBuilderConfigScheduleFunction(
-    val entrypoints: List<CancelDeploymentResponseServicesItemExperimentalServicesBuilderConfigScheduleFunctionEntrypointsItem>,
-    /**
-     * Function output path every schedule in this build targets.
-     */
-    val outputPath: String
+    val entrypoints:
+        List<
+            CancelDeploymentResponseServicesItemExperimentalServicesBuilderConfigScheduleFunctionEntrypointsItem
+        >,
+    /** Function output path every schedule in this build targets. */
+    val outputPath: String,
 ) : SdkResource()
 
 data class CancelDeploymentResponseServicesItemExperimentalServicesBuilderConfig(
     val buildCommand: String? = null,
-    /**
-     * Buildpack runtime slug (e.g. "ruby").
-     */
+    /** Buildpack runtime slug (e.g. "ruby"). */
     val buildpack: String? = null,
     val bundle: Boolean? = null,
     val bunVersion: String? = null,
-    /**
-     * Set when this build produces the named daemon.
-     */
+    /** Set when this build produces the named daemon. */
     val daemon: CancelDeploymentResponseServicesItemExperimentalServicesBuilderConfigDaemon? = null,
     val debug: Boolean? = null,
     val devCommand: String? = null,
-    val excludeFiles: CancelDeploymentResponseServicesItemExperimentalServicesBuilderConfigExcludeFiles? = null,
+    val excludeFiles:
+        CancelDeploymentResponseServicesItemExperimentalServicesBuilderConfigExcludeFiles? =
+        null,
     val framework: String? = null,
-    val functions: Map<String, CancelDeploymentResponseServicesItemExperimentalServicesBuilderConfigFunctionsValue>? =
+    val functions:
+        Map<
+            String,
+            CancelDeploymentResponseServicesItemExperimentalServicesBuilderConfigFunctionsValue,
+        >? =
         null,
     val helpers: Boolean? = null,
     val import: Map<String, String>? = null,
-    val includeFiles: CancelDeploymentResponseServicesItemExperimentalServicesBuilderConfigIncludeFiles? = null,
+    val includeFiles:
+        CancelDeploymentResponseServicesItemExperimentalServicesBuilderConfigIncludeFiles? =
+        null,
     val installCommand: String? = null,
     val ldsflags: String? = null,
     val maxLambdaSize: String? = null,
     val middleware: Boolean? = null,
-    val middlewareMatcher: CancelDeploymentResponseServicesItemExperimentalServicesBuilderConfigMiddlewareMatcher? =
+    val middlewareMatcher:
+        CancelDeploymentResponseServicesItemExperimentalServicesBuilderConfigMiddlewareMatcher? =
         null,
-    /**
-     * Enforced runtime for explicitly configured Routing Middleware.
-     */
-    val middlewareRuntime: CancelDeploymentResponseServicesItemExperimentalServicesBuilderConfigMiddlewareRuntimeEnum? =
+    /** Enforced runtime for explicitly configured Routing Middleware. */
+    val middlewareRuntime:
+        CancelDeploymentResponseServicesItemExperimentalServicesBuilderConfigMiddlewareRuntimeEnum? =
         null,
     val nodeVersion: String? = null,
     val outputDirectory: String? = null,
-    val projectSettings: CancelDeploymentResponseServicesItemExperimentalServicesBuilderConfigProjectSettings? = null,
+    val projectSettings:
+        CancelDeploymentResponseServicesItemExperimentalServicesBuilderConfigProjectSettings? =
+        null,
     val rust: String? = null,
-    /**
-     * Set when this build produces a function for schedule entrypoints.
-     */
-    val scheduleFunction: CancelDeploymentResponseServicesItemExperimentalServicesBuilderConfigScheduleFunction? = null,
-    /**
-     * Owning service name; scopes per-function config such as the v2beta consumer.
-     */
+    /** Set when this build produces a function for schedule entrypoints. */
+    val scheduleFunction:
+        CancelDeploymentResponseServicesItemExperimentalServicesBuilderConfigScheduleFunction? =
+        null,
+    /** Owning service name; scopes per-function config such as the v2beta consumer. */
     val serviceName: String? = null,
-    val zeroConfig: Boolean? = null
+    val zeroConfig: Boolean? = null,
 ) : SdkResource()
 
-/**
- * Enforced runtime for explicitly configured Routing Middleware.
- */
-class CancelDeploymentResponseServicesItemExperimentalServicesBuilderConfigMiddlewareRuntimeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** Enforced runtime for explicitly configured Routing Middleware. */
+class CancelDeploymentResponseServicesItemExperimentalServicesBuilderConfigMiddlewareRuntimeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is CancelDeploymentResponseServicesItemExperimentalServicesBuilderConfigMiddlewareRuntimeEnum &&
+        other is
+            CancelDeploymentResponseServicesItemExperimentalServicesBuilderConfigMiddlewareRuntimeEnum &&
             value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val NODEJS = CancelDeploymentResponseServicesItemExperimentalServicesBuilderConfigMiddlewareRuntimeEnum("nodejs")
+        val NODEJS =
+            CancelDeploymentResponseServicesItemExperimentalServicesBuilderConfigMiddlewareRuntimeEnum(
+                "nodejs"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = CancelDeploymentResponseServicesItemExperimentalServicesBuilderConfigMiddlewareRuntimeEnum(value)
+        fun fromValue(value: String) =
+            CancelDeploymentResponseServicesItemExperimentalServicesBuilderConfigMiddlewareRuntimeEnum(
+                value
+            )
     }
 }
 
 data class CancelDeploymentResponseServicesItemExperimentalServicesBuilder(
     val use: String,
     val config: CancelDeploymentResponseServicesItemExperimentalServicesBuilderConfig? = null,
-    val src: String? = null
+    val src: String? = null,
 ) : SdkResource()
 
 data class CancelDeploymentResponseServicesItemExperimentalServicesEnvValue(
     val service: String,
-    val type: CancelDeploymentResponseServicesItemExperimentalServicesEnvValueTypeEnum
+    val type: CancelDeploymentResponseServicesItemExperimentalServicesEnvValueTypeEnum,
 ) : SdkResource()
 
-class CancelDeploymentResponseServicesItemExperimentalServicesEnvValueTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class CancelDeploymentResponseServicesItemExperimentalServicesEnvValueTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is CancelDeploymentResponseServicesItemExperimentalServicesEnvValueTypeEnum && value == other.value
+        other is CancelDeploymentResponseServicesItemExperimentalServicesEnvValueTypeEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val SERVICE_REF = CancelDeploymentResponseServicesItemExperimentalServicesEnvValueTypeEnum("service-ref")
+        val SERVICE_REF =
+            CancelDeploymentResponseServicesItemExperimentalServicesEnvValueTypeEnum("service-ref")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = CancelDeploymentResponseServicesItemExperimentalServicesEnvValueTypeEnum(value)
+        fun fromValue(value: String) =
+            CancelDeploymentResponseServicesItemExperimentalServicesEnvValueTypeEnum(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class CancelDeploymentResponseServicesItemExperimentalServices(
     val builder: CancelDeploymentResponseServicesItemExperimentalServicesBuilder,
     val name: String,
@@ -326,15 +385,19 @@ data class CancelDeploymentResponseServicesItemExperimentalServices(
     val installCommand: String? = null,
     val preDeployCommand: String? = null,
     val routePrefix: String? = null,
-    val routePrefixSource: CancelDeploymentResponseServicesItemExperimentalServicesRoutePrefixSourceEnum? = null,
+    val routePrefixSource:
+        CancelDeploymentResponseServicesItemExperimentalServicesRoutePrefixSourceEnum? =
+        null,
     val runtime: String? = null,
     val schedule: CancelDeploymentResponseServicesItemExperimentalServicesSchedule? = null,
     val subdomain: String? = null,
     val topics: CancelDeploymentResponseServicesItemExperimentalServicesTopics? = null,
-    val trigger: CancelDeploymentResponseServicesItemExperimentalServicesTriggerEnum? = null
+    val trigger: CancelDeploymentResponseServicesItemExperimentalServicesTriggerEnum? = null,
 ) : SdkResource(), CancelDeploymentResponseServicesItem
 
-enum class CancelDeploymentResponseServicesItemExperimentalServicesSchemaEnum(@JsonValue val value: String) {
+enum class CancelDeploymentResponseServicesItemExperimentalServicesSchemaEnum(
+    @JsonValue val value: String
+) {
     EXPERIMENTALSERVICES("experimentalServices");
 
     override fun toString() = value
@@ -342,188 +405,253 @@ enum class CancelDeploymentResponseServicesItemExperimentalServicesSchemaEnum(@J
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-class CancelDeploymentResponseServicesItemExperimentalServicesTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class CancelDeploymentResponseServicesItemExperimentalServicesTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is CancelDeploymentResponseServicesItemExperimentalServicesTypeEnum && value == other.value
+        other is CancelDeploymentResponseServicesItemExperimentalServicesTypeEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val CRON = CancelDeploymentResponseServicesItemExperimentalServicesTypeEnum("cron")
+        @JvmField
+        val CRON = CancelDeploymentResponseServicesItemExperimentalServicesTypeEnum("cron")
         @JvmField val JOB = CancelDeploymentResponseServicesItemExperimentalServicesTypeEnum("job")
         @JvmField val WEB = CancelDeploymentResponseServicesItemExperimentalServicesTypeEnum("web")
-        @JvmField val WORKER = CancelDeploymentResponseServicesItemExperimentalServicesTypeEnum("worker")
+        @JvmField
+        val WORKER = CancelDeploymentResponseServicesItemExperimentalServicesTypeEnum("worker")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = CancelDeploymentResponseServicesItemExperimentalServicesTypeEnum(value)
+        fun fromValue(value: String) =
+            CancelDeploymentResponseServicesItemExperimentalServicesTypeEnum(value)
     }
 }
 
-class CancelDeploymentResponseServicesItemExperimentalServicesRoutePrefixSourceEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class CancelDeploymentResponseServicesItemExperimentalServicesRoutePrefixSourceEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is CancelDeploymentResponseServicesItemExperimentalServicesRoutePrefixSourceEnum && value == other.value
+        other is CancelDeploymentResponseServicesItemExperimentalServicesRoutePrefixSourceEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val CONFIGURED = CancelDeploymentResponseServicesItemExperimentalServicesRoutePrefixSourceEnum("configured")
+        val CONFIGURED =
+            CancelDeploymentResponseServicesItemExperimentalServicesRoutePrefixSourceEnum(
+                "configured"
+            )
         @JvmField
-        val GENERATED = CancelDeploymentResponseServicesItemExperimentalServicesRoutePrefixSourceEnum("generated")
+        val GENERATED =
+            CancelDeploymentResponseServicesItemExperimentalServicesRoutePrefixSourceEnum(
+                "generated"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = CancelDeploymentResponseServicesItemExperimentalServicesRoutePrefixSourceEnum(value)
+        fun fromValue(value: String) =
+            CancelDeploymentResponseServicesItemExperimentalServicesRoutePrefixSourceEnum(value)
     }
 }
 
-class CancelDeploymentResponseServicesItemExperimentalServicesTriggerEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class CancelDeploymentResponseServicesItemExperimentalServicesTriggerEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is CancelDeploymentResponseServicesItemExperimentalServicesTriggerEnum && value == other.value
+        other is CancelDeploymentResponseServicesItemExperimentalServicesTriggerEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val QUEUE = CancelDeploymentResponseServicesItemExperimentalServicesTriggerEnum("queue")
-        @JvmField val SCHEDULE = CancelDeploymentResponseServicesItemExperimentalServicesTriggerEnum("schedule")
-        @JvmField val WORKFLOW = CancelDeploymentResponseServicesItemExperimentalServicesTriggerEnum("workflow")
+        @JvmField
+        val QUEUE = CancelDeploymentResponseServicesItemExperimentalServicesTriggerEnum("queue")
+        @JvmField
+        val SCHEDULE =
+            CancelDeploymentResponseServicesItemExperimentalServicesTriggerEnum("schedule")
+        @JvmField
+        val WORKFLOW =
+            CancelDeploymentResponseServicesItemExperimentalServicesTriggerEnum("workflow")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = CancelDeploymentResponseServicesItemExperimentalServicesTriggerEnum(value)
+        fun fromValue(value: String) =
+            CancelDeploymentResponseServicesItemExperimentalServicesTriggerEnum(value)
     }
 }
 
 data class CancelDeploymentResponseServicesItemExperimentalServicesV2BuilderConfigDaemonResourcesRequests(
-    val memory: CancelDeploymentResponseServicesItemExperimentalServicesV2BuilderConfigDaemonResourcesRequestsMemoryEnum
+    val memory:
+        CancelDeploymentResponseServicesItemExperimentalServicesV2BuilderConfigDaemonResourcesRequestsMemoryEnum
 ) : SdkResource()
 
-class CancelDeploymentResponseServicesItemExperimentalServicesV2BuilderConfigDaemonResourcesRequestsMemoryEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class CancelDeploymentResponseServicesItemExperimentalServicesV2BuilderConfigDaemonResourcesRequestsMemoryEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is CancelDeploymentResponseServicesItemExperimentalServicesV2BuilderConfigDaemonResourcesRequestsMemoryEnum &&
+        other is
+            CancelDeploymentResponseServicesItemExperimentalServicesV2BuilderConfigDaemonResourcesRequestsMemoryEnum &&
             value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val V1GI = CancelDeploymentResponseServicesItemExperimentalServicesV2BuilderConfigDaemonResourcesRequestsMemoryEnum("1Gi")
+        val V1GI =
+            CancelDeploymentResponseServicesItemExperimentalServicesV2BuilderConfigDaemonResourcesRequestsMemoryEnum(
+                "1Gi"
+            )
         @JvmField
-        val V2GI = CancelDeploymentResponseServicesItemExperimentalServicesV2BuilderConfigDaemonResourcesRequestsMemoryEnum("2Gi")
+        val V2GI =
+            CancelDeploymentResponseServicesItemExperimentalServicesV2BuilderConfigDaemonResourcesRequestsMemoryEnum(
+                "2Gi"
+            )
         @JvmField
-        val V4GI = CancelDeploymentResponseServicesItemExperimentalServicesV2BuilderConfigDaemonResourcesRequestsMemoryEnum("4Gi")
+        val V4GI =
+            CancelDeploymentResponseServicesItemExperimentalServicesV2BuilderConfigDaemonResourcesRequestsMemoryEnum(
+                "4Gi"
+            )
         @JvmField
-        val V8GI = CancelDeploymentResponseServicesItemExperimentalServicesV2BuilderConfigDaemonResourcesRequestsMemoryEnum("8Gi")
+        val V8GI =
+            CancelDeploymentResponseServicesItemExperimentalServicesV2BuilderConfigDaemonResourcesRequestsMemoryEnum(
+                "8Gi"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = CancelDeploymentResponseServicesItemExperimentalServicesV2BuilderConfigDaemonResourcesRequestsMemoryEnum(value)
+        fun fromValue(value: String) =
+            CancelDeploymentResponseServicesItemExperimentalServicesV2BuilderConfigDaemonResourcesRequestsMemoryEnum(
+                value
+            )
     }
 }
 
 data class CancelDeploymentResponseServicesItemExperimentalServicesV2BuilderConfigDaemonResources(
-    val requests: CancelDeploymentResponseServicesItemExperimentalServicesV2BuilderConfigDaemonResourcesRequests
+    val requests:
+        CancelDeploymentResponseServicesItemExperimentalServicesV2BuilderConfigDaemonResourcesRequests
 ) : SdkResource()
 
-/**
- * Set when this build produces the named daemon.
- */
+/** Set when this build produces the named daemon. */
 data class CancelDeploymentResponseServicesItemExperimentalServicesV2BuilderConfigDaemon(
     val entrypoint: String,
     val root: String,
     val name: String,
     val command: List<String>? = null,
-    /**
-     * Instance counts by region.
-     */
+    /** Instance counts by region. */
     val instances: Map<String, Double>? = null,
-    /**
-     * Instance counts by region.
-     */
+    /** Instance counts by region. */
     val replicas: Map<String, Double>? = null,
-    val resources: CancelDeploymentResponseServicesItemExperimentalServicesV2BuilderConfigDaemonResources? = null,
-    val terminationGracePeriodSeconds: Double? = null
+    val resources:
+        CancelDeploymentResponseServicesItemExperimentalServicesV2BuilderConfigDaemonResources? =
+        null,
+    val terminationGracePeriodSeconds: Double? = null,
 ) : SdkResource()
 
 data class CancelDeploymentResponseServicesItemExperimentalServicesV2BuilderConfigFunctionsValueAffinity(
-    val mode: CancelDeploymentResponseServicesItemExperimentalServicesV2BuilderConfigFunctionsValueAffinityModeEnum
+    val mode:
+        CancelDeploymentResponseServicesItemExperimentalServicesV2BuilderConfigFunctionsValueAffinityModeEnum
 ) : SdkResource()
 
-class CancelDeploymentResponseServicesItemExperimentalServicesV2BuilderConfigFunctionsValueAffinityModeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class CancelDeploymentResponseServicesItemExperimentalServicesV2BuilderConfigFunctionsValueAffinityModeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is CancelDeploymentResponseServicesItemExperimentalServicesV2BuilderConfigFunctionsValueAffinityModeEnum &&
+        other is
+            CancelDeploymentResponseServicesItemExperimentalServicesV2BuilderConfigFunctionsValueAffinityModeEnum &&
             value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val STRICT = CancelDeploymentResponseServicesItemExperimentalServicesV2BuilderConfigFunctionsValueAffinityModeEnum("strict")
+        val STRICT =
+            CancelDeploymentResponseServicesItemExperimentalServicesV2BuilderConfigFunctionsValueAffinityModeEnum(
+                "strict"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = CancelDeploymentResponseServicesItemExperimentalServicesV2BuilderConfigFunctionsValueAffinityModeEnum(value)
+        fun fromValue(value: String) =
+            CancelDeploymentResponseServicesItemExperimentalServicesV2BuilderConfigFunctionsValueAffinityModeEnum(
+                value
+            )
     }
 }
 
 data class CancelDeploymentResponseServicesItemExperimentalServicesV2BuilderConfigFunctionsValue(
-    val affinity: CancelDeploymentResponseServicesItemExperimentalServicesV2BuilderConfigFunctionsValueAffinity? = null,
-    val architecture: CancelDeploymentResponseServicesItemExperimentalServicesV2BuilderConfigFunctionsValueArchitectureEnum? =
+    val affinity:
+        CancelDeploymentResponseServicesItemExperimentalServicesV2BuilderConfigFunctionsValueAffinity? =
+        null,
+    val architecture:
+        CancelDeploymentResponseServicesItemExperimentalServicesV2BuilderConfigFunctionsValueArchitectureEnum? =
         null,
     val excludeFiles: String? = null,
-    val experimentalTriggers: List<CancelDeploymentResponseServicesItemExperimentalServicesV2BuilderConfigFunctionsValueExperimentalTriggersItem>? =
+    val experimentalTriggers:
+        List<
+            CancelDeploymentResponseServicesItemExperimentalServicesV2BuilderConfigFunctionsValueExperimentalTriggersItem
+        >? =
         null,
     val functionFailoverRegions: List<String>? = null,
     val includeFiles: String? = null,
     val maxConcurrency: Double? = null,
-    val maxDuration: CancelDeploymentResponseServicesItemExperimentalServicesV2BuilderConfigFunctionsValueMaxDuration? =
+    val maxDuration:
+        CancelDeploymentResponseServicesItemExperimentalServicesV2BuilderConfigFunctionsValueMaxDuration? =
         null,
     val memory: Double? = null,
     val regions: List<String>? = null,
     val runtime: String? = null,
-    val supportsCancellation: Boolean? = null
+    val supportsCancellation: Boolean? = null,
 ) : SdkResource()
 
-class CancelDeploymentResponseServicesItemExperimentalServicesV2BuilderConfigFunctionsValueArchitectureEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class CancelDeploymentResponseServicesItemExperimentalServicesV2BuilderConfigFunctionsValueArchitectureEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is CancelDeploymentResponseServicesItemExperimentalServicesV2BuilderConfigFunctionsValueArchitectureEnum &&
+        other is
+            CancelDeploymentResponseServicesItemExperimentalServicesV2BuilderConfigFunctionsValueArchitectureEnum &&
             value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val ARM64 = CancelDeploymentResponseServicesItemExperimentalServicesV2BuilderConfigFunctionsValueArchitectureEnum("arm64")
+        val ARM64 =
+            CancelDeploymentResponseServicesItemExperimentalServicesV2BuilderConfigFunctionsValueArchitectureEnum(
+                "arm64"
+            )
         @JvmField
-        val X86_64 = CancelDeploymentResponseServicesItemExperimentalServicesV2BuilderConfigFunctionsValueArchitectureEnum("x86_64")
+        val X86_64 =
+            CancelDeploymentResponseServicesItemExperimentalServicesV2BuilderConfigFunctionsValueArchitectureEnum(
+                "x86_64"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = CancelDeploymentResponseServicesItemExperimentalServicesV2BuilderConfigFunctionsValueArchitectureEnum(value)
+        fun fromValue(value: String) =
+            CancelDeploymentResponseServicesItemExperimentalServicesV2BuilderConfigFunctionsValueArchitectureEnum(
+                value
+            )
     }
 }
 
@@ -541,133 +669,125 @@ data class CancelDeploymentResponseServicesItemExperimentalServicesV2BuilderConf
     val nodeVersion: String? = null,
     val outputDirectory: String? = null,
     val rootDirectory: String? = null,
-    val sourceFilesOutsideRootDirectory: Boolean? = null
+    val sourceFilesOutsideRootDirectory: Boolean? = null,
 ) : SdkResource()
 
 data class CancelDeploymentResponseServicesItemExperimentalServicesV2BuilderConfigScheduleFunctionEntrypointsItem(
-    /**
-     * Runtime-specific entrypoint locator from `vercel.json`.
-     */
+    /** Runtime-specific entrypoint locator from `vercel.json`. */
     val entrypoint: String,
-    /**
-     * Names of the schedules that dispatch to this entrypoint, in config order.
-     */
+    /** Names of the schedules that dispatch to this entrypoint, in config order. */
     val scheduleNames: List<String>,
-    /**
-     * Project-relative source file that contains the entrypoint.
-     */
-    val sourceFile: String
+    /** Project-relative source file that contains the entrypoint. */
+    val sourceFile: String,
 ) : SdkResource()
 
-/**
- * Set when this build produces a function for schedule entrypoints.
- */
+/** Set when this build produces a function for schedule entrypoints. */
 data class CancelDeploymentResponseServicesItemExperimentalServicesV2BuilderConfigScheduleFunction(
-    val entrypoints: List<CancelDeploymentResponseServicesItemExperimentalServicesV2BuilderConfigScheduleFunctionEntrypointsItem>,
-    /**
-     * Function output path every schedule in this build targets.
-     */
-    val outputPath: String
+    val entrypoints:
+        List<
+            CancelDeploymentResponseServicesItemExperimentalServicesV2BuilderConfigScheduleFunctionEntrypointsItem
+        >,
+    /** Function output path every schedule in this build targets. */
+    val outputPath: String,
 ) : SdkResource()
 
 data class CancelDeploymentResponseServicesItemExperimentalServicesV2BuilderConfig(
     val buildCommand: String? = null,
-    /**
-     * Buildpack runtime slug (e.g. "ruby").
-     */
+    /** Buildpack runtime slug (e.g. "ruby"). */
     val buildpack: String? = null,
     val bundle: Boolean? = null,
     val bunVersion: String? = null,
-    /**
-     * Set when this build produces the named daemon.
-     */
-    val daemon: CancelDeploymentResponseServicesItemExperimentalServicesV2BuilderConfigDaemon? = null,
+    /** Set when this build produces the named daemon. */
+    val daemon: CancelDeploymentResponseServicesItemExperimentalServicesV2BuilderConfigDaemon? =
+        null,
     val debug: Boolean? = null,
     val devCommand: String? = null,
-    val excludeFiles: CancelDeploymentResponseServicesItemExperimentalServicesV2BuilderConfigExcludeFiles? = null,
+    val excludeFiles:
+        CancelDeploymentResponseServicesItemExperimentalServicesV2BuilderConfigExcludeFiles? =
+        null,
     val framework: String? = null,
-    val functions: Map<String, CancelDeploymentResponseServicesItemExperimentalServicesV2BuilderConfigFunctionsValue>? =
+    val functions:
+        Map<
+            String,
+            CancelDeploymentResponseServicesItemExperimentalServicesV2BuilderConfigFunctionsValue,
+        >? =
         null,
     val helpers: Boolean? = null,
     val import: Map<String, String>? = null,
-    val includeFiles: CancelDeploymentResponseServicesItemExperimentalServicesV2BuilderConfigIncludeFiles? = null,
+    val includeFiles:
+        CancelDeploymentResponseServicesItemExperimentalServicesV2BuilderConfigIncludeFiles? =
+        null,
     val installCommand: String? = null,
     val ldsflags: String? = null,
     val maxLambdaSize: String? = null,
     val middleware: Boolean? = null,
-    val middlewareMatcher: CancelDeploymentResponseServicesItemExperimentalServicesV2BuilderConfigMiddlewareMatcher? =
+    val middlewareMatcher:
+        CancelDeploymentResponseServicesItemExperimentalServicesV2BuilderConfigMiddlewareMatcher? =
         null,
-    /**
-     * Enforced runtime for explicitly configured Routing Middleware.
-     */
-    val middlewareRuntime: CancelDeploymentResponseServicesItemExperimentalServicesV2BuilderConfigMiddlewareRuntimeEnum? =
+    /** Enforced runtime for explicitly configured Routing Middleware. */
+    val middlewareRuntime:
+        CancelDeploymentResponseServicesItemExperimentalServicesV2BuilderConfigMiddlewareRuntimeEnum? =
         null,
     val nodeVersion: String? = null,
     val outputDirectory: String? = null,
-    val projectSettings: CancelDeploymentResponseServicesItemExperimentalServicesV2BuilderConfigProjectSettings? = null,
-    val rust: String? = null,
-    /**
-     * Set when this build produces a function for schedule entrypoints.
-     */
-    val scheduleFunction: CancelDeploymentResponseServicesItemExperimentalServicesV2BuilderConfigScheduleFunction? =
+    val projectSettings:
+        CancelDeploymentResponseServicesItemExperimentalServicesV2BuilderConfigProjectSettings? =
         null,
-    /**
-     * Owning service name; scopes per-function config such as the v2beta consumer.
-     */
+    val rust: String? = null,
+    /** Set when this build produces a function for schedule entrypoints. */
+    val scheduleFunction:
+        CancelDeploymentResponseServicesItemExperimentalServicesV2BuilderConfigScheduleFunction? =
+        null,
+    /** Owning service name; scopes per-function config such as the v2beta consumer. */
     val serviceName: String? = null,
-    val zeroConfig: Boolean? = null
+    val zeroConfig: Boolean? = null,
 ) : SdkResource()
 
-/**
- * Enforced runtime for explicitly configured Routing Middleware.
- */
-class CancelDeploymentResponseServicesItemExperimentalServicesV2BuilderConfigMiddlewareRuntimeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** Enforced runtime for explicitly configured Routing Middleware. */
+class CancelDeploymentResponseServicesItemExperimentalServicesV2BuilderConfigMiddlewareRuntimeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is CancelDeploymentResponseServicesItemExperimentalServicesV2BuilderConfigMiddlewareRuntimeEnum &&
+        other is
+            CancelDeploymentResponseServicesItemExperimentalServicesV2BuilderConfigMiddlewareRuntimeEnum &&
             value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val NODEJS = CancelDeploymentResponseServicesItemExperimentalServicesV2BuilderConfigMiddlewareRuntimeEnum("nodejs")
+        val NODEJS =
+            CancelDeploymentResponseServicesItemExperimentalServicesV2BuilderConfigMiddlewareRuntimeEnum(
+                "nodejs"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = CancelDeploymentResponseServicesItemExperimentalServicesV2BuilderConfigMiddlewareRuntimeEnum(value)
+        fun fromValue(value: String) =
+            CancelDeploymentResponseServicesItemExperimentalServicesV2BuilderConfigMiddlewareRuntimeEnum(
+                value
+            )
     }
 }
 
-/**
- * Builder selected by the resolver.
- */
+/** Builder selected by the resolver. */
 data class CancelDeploymentResponseServicesItemExperimentalServicesV2Builder(
     val use: String,
     val config: CancelDeploymentResponseServicesItemExperimentalServicesV2BuilderConfig? = null,
-    val src: String? = null
+    val src: String? = null,
 ) : SdkResource()
 
-/**
- * Caller-side bindings to other services.
- */
+/** Caller-side bindings to other services. */
 data class CancelDeploymentResponseServicesItemExperimentalServicesV2BindingsItem(
-    /**
-     * Environment variable name that will store the generated value
-     */
+    /** Environment variable name that will store the generated value */
     val env: String,
-    /**
-     * Generated value shape, must be `"url"`.
-     */
+    /** Generated value shape, must be `"url"`. */
     val format: CancelDeploymentResponseServicesItemExperimentalServicesV2BindingsItemFormatEnum,
-    /**
-     * Target service name from `services`.
-     */
+    /** Target service name from `services`. */
     val service: String,
-    /**
-     * If present, must be `"service"` for Service-to-Service HTTP bindings.
-     */
-    val type: CancelDeploymentResponseServicesItemExperimentalServicesV2BindingsItemTypeEnum? = null
+    /** If present, must be `"service"` for Service-to-Service HTTP bindings. */
+    val type: CancelDeploymentResponseServicesItemExperimentalServicesV2BindingsItemTypeEnum? =
+        null,
 ) : SdkResource()

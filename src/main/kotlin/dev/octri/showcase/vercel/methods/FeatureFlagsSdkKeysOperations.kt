@@ -12,8 +12,9 @@ import dev.octri.showcase.vercel.models.FlagsSdkKeyWithSecrets
 
 internal object FeatureFlagsGetSdkKeysOperation {
     /**
-     * Lists the SDK keys for a project. Use `projectIdOrName` to select the project whose keys you want to inspect. The
-     * response contains safe key metadata and does not include cleartext secrets.
+     * Lists the SDK keys for a project. Use `projectIdOrName` to select the project whose keys you
+     * want to inspect. The response contains safe key metadata and does not include cleartext
+     * secrets.
      *
      * Gets all SDK keys for a project.
      *
@@ -26,18 +27,21 @@ internal object FeatureFlagsGetSdkKeysOperation {
         projectIdOrName: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): FeatureFlags.GetSdkKeysResponse {
         return getSdkKeysWithRawResponse(clientConfig, projectIdOrName, teamId, slug, options).data
     }
 
-    /** [getSdkKeys], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [getSdkKeys], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun getSdkKeysWithRawResponse(
         clientConfig: ClientConfig,
         projectIdOrName: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<FeatureFlags.GetSdkKeysResponse> {
         return SdkClient.request<FeatureFlags.GetSdkKeysResponse>(
             SdkClient.RequestSpec(
@@ -46,9 +50,13 @@ internal object FeatureFlagsGetSdkKeysOperation {
                     "/${SdkClient.encodePathSegment(projectIdOrName, name = "projectIdOrName")}" +
                     "/feature-flags/sdk-keys",
                 config = clientConfig,
-                query = mapOf("teamId" to SdkClient.queryValue(teamId), "slug" to SdkClient.queryValue(slug)),
+                query =
+                    mapOf(
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
                 operationId = "getSdkKeys",
-                options = options
+                options = options,
             )
         )
     }
@@ -56,9 +64,9 @@ internal object FeatureFlagsGetSdkKeysOperation {
 
 internal object FeatureFlagsCreateSdkKeyOperation {
     /**
-     * Creates an SDK key for a project. Supply `sdkKeyType` and `environment` in the request body, and optionally
-     * provide a `label` to identify the key. The response includes the cleartext key value, which is disclosed only
-     * when the key is created.
+     * Creates an SDK key for a project. Supply `sdkKeyType` and `environment` in the request body,
+     * and optionally provide a `label` to identify the key. The response includes the cleartext key
+     * value, which is disclosed only when the key is created.
      *
      * Creates an SDK key.
      *
@@ -74,21 +82,25 @@ internal object FeatureFlagsCreateSdkKeyOperation {
         teamId: String? = null,
         slug: String? = null,
         label: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): FlagsSdkKeyWithSecrets {
         return createSdkKeyWithRawResponse(
-            clientConfig,
-            projectIdOrName,
-            sdkKeyType,
-            environment,
-            teamId,
-            slug,
-            label,
-            options
-        ).data
+                clientConfig,
+                projectIdOrName,
+                sdkKeyType,
+                environment,
+                teamId,
+                slug,
+                label,
+                options,
+            )
+            .data
     }
 
-    /** [createSdkKey], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [createSdkKey], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun createSdkKeyWithRawResponse(
         clientConfig: ClientConfig,
         projectIdOrName: String,
@@ -97,7 +109,7 @@ internal object FeatureFlagsCreateSdkKeyOperation {
         teamId: String? = null,
         slug: String? = null,
         label: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<FlagsSdkKeyWithSecrets> {
         return SdkClient.request<FlagsSdkKeyWithSecrets>(
             SdkClient.RequestSpec(
@@ -106,14 +118,19 @@ internal object FeatureFlagsCreateSdkKeyOperation {
                     "/${SdkClient.encodePathSegment(projectIdOrName, name = "projectIdOrName")}" +
                     "/feature-flags/sdk-keys",
                 config = clientConfig,
-                query = mapOf("teamId" to SdkClient.queryValue(teamId), "slug" to SdkClient.queryValue(slug)),
-                body = SdkClient.bodyMap(
-                    "sdkKeyType" to sdkKeyType,
-                    "environment" to environment,
-                    "label" to SdkClient.omitIfNull(label)
-                ),
+                query =
+                    mapOf(
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
+                body =
+                    SdkClient.bodyMap(
+                        "sdkKeyType" to sdkKeyType,
+                        "environment" to environment,
+                        "label" to SdkClient.omitIfNull(label),
+                    ),
                 operationId = "createSdkKey",
-                options = options
+                options = options,
             )
         )
     }
@@ -121,8 +138,9 @@ internal object FeatureFlagsCreateSdkKeyOperation {
 
 internal object FeatureFlagsDeleteSdkKeyOperation {
     /**
-     * Deletes an SDK key from a project. Use `projectIdOrName` and `hashKey` to identify the project and key to remove.
-     * The operation removes the key rather than merely hiding it from the project’s key list.
+     * Deletes an SDK key from a project. Use `projectIdOrName` and `hashKey` to identify the
+     * project and key to remove. The operation removes the key rather than merely hiding it from
+     * the project’s key list.
      *
      * Deletes an SDK key.
      *
@@ -137,19 +155,30 @@ internal object FeatureFlagsDeleteSdkKeyOperation {
         hashKey: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
-        return deleteSdkKeyWithRawResponse(clientConfig, projectIdOrName, hashKey, teamId, slug, options).data
+        return deleteSdkKeyWithRawResponse(
+                clientConfig,
+                projectIdOrName,
+                hashKey,
+                teamId,
+                slug,
+                options,
+            )
+            .data
     }
 
-    /** [deleteSdkKey], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [deleteSdkKey], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun deleteSdkKeyWithRawResponse(
         clientConfig: ClientConfig,
         projectIdOrName: String,
         hashKey: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -159,10 +188,14 @@ internal object FeatureFlagsDeleteSdkKeyOperation {
                     "/feature-flags/sdk-keys" +
                     "/${SdkClient.encodePathSegment(hashKey, name = "hashKey")}",
                 config = clientConfig,
-                query = mapOf("teamId" to SdkClient.queryValue(teamId), "slug" to SdkClient.queryValue(slug)),
+                query =
+                    mapOf(
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
                 operationId = "deleteSdkKey",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
-                options = options
+                options = options,
             )
         )
     }

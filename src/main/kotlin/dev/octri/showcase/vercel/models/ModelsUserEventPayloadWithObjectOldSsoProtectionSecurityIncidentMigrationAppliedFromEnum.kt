@@ -11,121 +11,159 @@ import com.fasterxml.jackson.databind.JsonDeserializer
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import dev.octri.showcase.vercel.SdkResource
 
-class UserEventPayloadWithObjectOldSsoProtectionSsoProtectionApril2026SecurityIncidentMigrationAppliedFromEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class UserEventPayloadWithObjectOldSsoProtectionSsoProtectionApril2026SecurityIncidentMigrationAppliedFromEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is UserEventPayloadWithObjectOldSsoProtectionSsoProtectionApril2026SecurityIncidentMigrationAppliedFromEnum &&
+        other is
+            UserEventPayloadWithObjectOldSsoProtectionSsoProtectionApril2026SecurityIncidentMigrationAppliedFromEnum &&
             value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val ALL = UserEventPayloadWithObjectOldSsoProtectionSsoProtectionApril2026SecurityIncidentMigrationAppliedFromEnum("all")
+        val ALL =
+            UserEventPayloadWithObjectOldSsoProtectionSsoProtectionApril2026SecurityIncidentMigrationAppliedFromEnum(
+                "all"
+            )
         @JvmField
-        val ALL_EXCEPT_CUSTOM_DOMAINS = UserEventPayloadWithObjectOldSsoProtectionSsoProtectionApril2026SecurityIncidentMigrationAppliedFromEnum("all_except_custom_domains")
+        val ALL_EXCEPT_CUSTOM_DOMAINS =
+            UserEventPayloadWithObjectOldSsoProtectionSsoProtectionApril2026SecurityIncidentMigrationAppliedFromEnum(
+                "all_except_custom_domains"
+            )
         @JvmField
-        val PREVIEW = UserEventPayloadWithObjectOldSsoProtectionSsoProtectionApril2026SecurityIncidentMigrationAppliedFromEnum("preview")
+        val PREVIEW =
+            UserEventPayloadWithObjectOldSsoProtectionSsoProtectionApril2026SecurityIncidentMigrationAppliedFromEnum(
+                "preview"
+            )
         @JvmField
         val PROD_DEPLOYMENT_URLS_AND_ALL_PREVIEWS =
-            UserEventPayloadWithObjectOldSsoProtectionSsoProtectionApril2026SecurityIncidentMigrationAppliedFromEnum("prod_deployment_urls_and_all_previews")
+            UserEventPayloadWithObjectOldSsoProtectionSsoProtectionApril2026SecurityIncidentMigrationAppliedFromEnum(
+                "prod_deployment_urls_and_all_previews"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = UserEventPayloadWithObjectOldSsoProtectionSsoProtectionApril2026SecurityIncidentMigrationAppliedFromEnum(value)
+        fun fromValue(value: String) =
+            UserEventPayloadWithObjectOldSsoProtectionSsoProtectionApril2026SecurityIncidentMigrationAppliedFromEnum(
+                value
+            )
     }
 }
 
-class UserEventPayloadWithObjectOldSsoProtectionSsoProtectionCve55182MigrationAppliedFromEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class UserEventPayloadWithObjectOldSsoProtectionSsoProtectionCve55182MigrationAppliedFromEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is UserEventPayloadWithObjectOldSsoProtectionSsoProtectionCve55182MigrationAppliedFromEnum &&
+        other is
+            UserEventPayloadWithObjectOldSsoProtectionSsoProtectionCve55182MigrationAppliedFromEnum &&
             value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val ALL = UserEventPayloadWithObjectOldSsoProtectionSsoProtectionCve55182MigrationAppliedFromEnum("all")
+        val ALL =
+            UserEventPayloadWithObjectOldSsoProtectionSsoProtectionCve55182MigrationAppliedFromEnum(
+                "all"
+            )
         @JvmField
-        val ALL_EXCEPT_CUSTOM_DOMAINS = UserEventPayloadWithObjectOldSsoProtectionSsoProtectionCve55182MigrationAppliedFromEnum("all_except_custom_domains")
+        val ALL_EXCEPT_CUSTOM_DOMAINS =
+            UserEventPayloadWithObjectOldSsoProtectionSsoProtectionCve55182MigrationAppliedFromEnum(
+                "all_except_custom_domains"
+            )
         @JvmField
-        val PREVIEW = UserEventPayloadWithObjectOldSsoProtectionSsoProtectionCve55182MigrationAppliedFromEnum("preview")
+        val PREVIEW =
+            UserEventPayloadWithObjectOldSsoProtectionSsoProtectionCve55182MigrationAppliedFromEnum(
+                "preview"
+            )
         @JvmField
         val PROD_DEPLOYMENT_URLS_AND_ALL_PREVIEWS =
-            UserEventPayloadWithObjectOldSsoProtectionSsoProtectionCve55182MigrationAppliedFromEnum("prod_deployment_urls_and_all_previews")
+            UserEventPayloadWithObjectOldSsoProtectionSsoProtectionCve55182MigrationAppliedFromEnum(
+                "prod_deployment_urls_and_all_previews"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = UserEventPayloadWithObjectOldSsoProtectionSsoProtectionCve55182MigrationAppliedFromEnum(value)
+        fun fromValue(value: String) =
+            UserEventPayloadWithObjectOldSsoProtectionSsoProtectionCve55182MigrationAppliedFromEnum(
+                value
+            )
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class UserEventPayloadWithObjectOldSsoProtection(
-    @get:JsonInclude val oldSsoProtection: UserEventPayloadWithObjectOldSsoProtectionOldSsoProtection?,
+    @get:JsonInclude
+    val oldSsoProtection: UserEventPayloadWithObjectOldSsoProtectionOldSsoProtection?,
     val scope: UserEventPayloadWithObjectOldSsoProtectionScopeEnum,
-    @get:JsonInclude val ssoProtection: UserEventPayloadWithObjectOldSsoProtectionSsoProtection?
+    @get:JsonInclude val ssoProtection: UserEventPayloadWithObjectOldSsoProtectionSsoProtection?,
 ) : SdkResource(), UserEventPayload
 
-class UserEventPayloadWithObjectOldSsoProtectionScopeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class UserEventPayloadWithObjectOldSsoProtectionScopeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is UserEventPayloadWithObjectOldSsoProtectionScopeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val ORGANIZATION = UserEventPayloadWithObjectOldSsoProtectionScopeEnum("organization")
+        @JvmField
+        val ORGANIZATION = UserEventPayloadWithObjectOldSsoProtectionScopeEnum("organization")
         @JvmField val TEAM = UserEventPayloadWithObjectOldSsoProtectionScopeEnum("team")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = UserEventPayloadWithObjectOldSsoProtectionScopeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = UserEventPayloadWithObjectOldSsoProtectionScopeEnum(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class UserEventPayloadWithHookName(
     val hookName: String,
     val projectId: String,
     val projectName: String,
-    val ref: String
+    val ref: String,
 ) : SdkResource(), UserEventPayload
 
 data class UserEventPayloadWithObjectJobJobDeployHook(
     val createdAt: Double,
     val id: String,
     val name: String,
-    val ref: String
+    val ref: String,
 ) : SdkResource()
 
 data class UserEventPayloadWithObjectJobJob(
     val deployHook: UserEventPayloadWithObjectJobJobDeployHook,
-    val state: String
+    val state: String,
 ) : SdkResource()
 
-data class UserEventPayloadWithObjectJobProject(
-    val name: String
-) : SdkResource()
+data class UserEventPayloadWithObjectJobProject(val name: String) : SdkResource()
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class UserEventPayloadWithObjectJob(
     val job: UserEventPayloadWithObjectJobJob,
-    val project: UserEventPayloadWithObjectJobProject
+    val project: UserEventPayloadWithObjectJobProject,
 ) : SdkResource(), UserEventPayload
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class UserEventPayloadWithCheckIdWithoutNext(
     val checkId: String,
     val checkName: String,
     val projectId: String,
-    val projectName: String
+    val projectName: String,
 ) : SdkResource(), UserEventPayload
 
 data class UserEventPayloadExternalTokenDeployment(
@@ -134,48 +172,70 @@ data class UserEventPayloadExternalTokenDeployment(
     val name: String,
     val url: String,
     /**
-     * A narrowed subset of the deployment's `readyStateReasonInternal` — only values in the public allowlist are
-     * permitted here. Callers should run their raw reason through `toAllowListedReadyStateReasonInternal` from
-     * `@api/events` before assigning. This keeps abuse / moderation / admin reasons out of the public activity log.
+     * A narrowed subset of the deployment's `readyStateReasonInternal` — only values in the public
+     * allowlist are permitted here. Callers should run their raw reason through
+     * `toAllowListedReadyStateReasonInternal` from `@api/events` before assigning. This keeps abuse
+     * / moderation / admin reasons out of the public activity log.
      */
-    val allowListedReadyStateReasonInternal: UserEventPayloadExternalTokenDeploymentAllowListedReadyStateReasonInternalEnum? =
+    val allowListedReadyStateReasonInternal:
+        UserEventPayloadExternalTokenDeploymentAllowListedReadyStateReasonInternalEnum? =
         null,
-    val readyState: String? = null
+    val readyState: String? = null,
 ) : SdkResource()
 
 /**
- * A narrowed subset of the deployment's `readyStateReasonInternal` — only values in the public allowlist are permitted
- * here. Callers should run their raw reason through `toAllowListedReadyStateReasonInternal` from `@api/events` before
- * assigning. This keeps abuse / moderation / admin reasons out of the public activity log.
+ * A narrowed subset of the deployment's `readyStateReasonInternal` — only values in the public
+ * allowlist are permitted here. Callers should run their raw reason through
+ * `toAllowListedReadyStateReasonInternal` from `@api/events` before assigning. This keeps abuse /
+ * moderation / admin reasons out of the public activity log.
  */
-class UserEventPayloadExternalTokenDeploymentAllowListedReadyStateReasonInternalEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class UserEventPayloadExternalTokenDeploymentAllowListedReadyStateReasonInternalEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is UserEventPayloadExternalTokenDeploymentAllowListedReadyStateReasonInternalEnum && value == other.value
+        other is UserEventPayloadExternalTokenDeploymentAllowListedReadyStateReasonInternalEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val EARLY_IGNORE_STEP = UserEventPayloadExternalTokenDeploymentAllowListedReadyStateReasonInternalEnum("EARLY_IGNORE_STEP")
+        val EARLY_IGNORE_STEP =
+            UserEventPayloadExternalTokenDeploymentAllowListedReadyStateReasonInternalEnum(
+                "EARLY_IGNORE_STEP"
+            )
         @JvmField
-        val IGNORE_STEP = UserEventPayloadExternalTokenDeploymentAllowListedReadyStateReasonInternalEnum("IGNORE_STEP")
+        val IGNORE_STEP =
+            UserEventPayloadExternalTokenDeploymentAllowListedReadyStateReasonInternalEnum(
+                "IGNORE_STEP"
+            )
         @JvmField
-        val NAMESPACE_PRUNED = UserEventPayloadExternalTokenDeploymentAllowListedReadyStateReasonInternalEnum("NAMESPACE_PRUNED")
+        val NAMESPACE_PRUNED =
+            UserEventPayloadExternalTokenDeploymentAllowListedReadyStateReasonInternalEnum(
+                "NAMESPACE_PRUNED"
+            )
         @JvmField
-        val UNAFFECTED_PROJECT = UserEventPayloadExternalTokenDeploymentAllowListedReadyStateReasonInternalEnum("UNAFFECTED_PROJECT")
+        val UNAFFECTED_PROJECT =
+            UserEventPayloadExternalTokenDeploymentAllowListedReadyStateReasonInternalEnum(
+                "UNAFFECTED_PROJECT"
+            )
         @JvmField
-        val UNVERIFIED_COMMIT = UserEventPayloadExternalTokenDeploymentAllowListedReadyStateReasonInternalEnum("UNVERIFIED_COMMIT")
+        val UNVERIFIED_COMMIT =
+            UserEventPayloadExternalTokenDeploymentAllowListedReadyStateReasonInternalEnum(
+                "UNVERIFIED_COMMIT"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = UserEventPayloadExternalTokenDeploymentAllowListedReadyStateReasonInternalEnum(value)
+        fun fromValue(value: String) =
+            UserEventPayloadExternalTokenDeploymentAllowListedReadyStateReasonInternalEnum(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class UserEventPayloadExternalToken(
     val url: String,
     val alias: List<String>? = null,
@@ -189,47 +249,48 @@ data class UserEventPayloadExternalToken(
     val projectId: String? = null,
     val regions: List<String>? = null,
     val target: String? = null,
-    val type: String? = null
+    val type: String? = null,
 ) : SdkResource(), UserEventPayload
 
-class UserEventPayloadExternalTokenGitCredentialSourceEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class UserEventPayloadExternalTokenGitCredentialSourceEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is UserEventPayloadExternalTokenGitCredentialSourceEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val EXTERNAL_TOKEN = UserEventPayloadExternalTokenGitCredentialSourceEnum("external-token")
+        @JvmField
+        val EXTERNAL_TOKEN = UserEventPayloadExternalTokenGitCredentialSourceEnum("external-token")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = UserEventPayloadExternalTokenGitCredentialSourceEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = UserEventPayloadExternalTokenGitCredentialSourceEnum(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-data class UserEventPayloadWithChoiceJob(
-    val job: UserEventPayloadWithChoiceJobJob
-) : SdkResource(), UserEventPayload
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+data class UserEventPayloadWithChoiceJob(val job: UserEventPayloadWithChoiceJobJob) :
+    SdkResource(), UserEventPayload
 
-data class UserEventPayloadWithNewTeamAndUrlNewTeam(
-    val name: String
-) : SdkResource()
+data class UserEventPayloadWithNewTeamAndUrlNewTeam(val name: String) : SdkResource()
 
-data class UserEventPayloadWithNewTeamAndUrlOldTeam(
-    val name: String
-) : SdkResource()
+data class UserEventPayloadWithNewTeamAndUrlOldTeam(val name: String) : SdkResource()
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class UserEventPayloadWithNewTeamAndUrl(
     val url: String,
     val newTeam: UserEventPayloadWithNewTeamAndUrlNewTeam? = null,
-    val oldTeam: UserEventPayloadWithNewTeamAndUrlOldTeam? = null
+    val oldTeam: UserEventPayloadWithNewTeamAndUrlOldTeam? = null,
 ) : SdkResource(), UserEventPayload
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class UserEventPayloadIpAllowList(
     val gitCommitterName: String,
     val gitUserPlatform: String,
@@ -237,14 +298,15 @@ data class UserEventPayloadIpAllowList(
     val sha: String,
     val source: String,
     val projectId: String? = null,
-    val reason: UserEventPayloadIpAllowListReasonEnum? = null
+    val reason: UserEventPayloadIpAllowListReasonEnum? = null,
 ) : SdkResource(), UserEventPayload
 
-class UserEventPayloadIpAllowListReasonEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is UserEventPayloadIpAllowListReasonEnum && value == other.value
+class UserEventPayloadIpAllowListReasonEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is UserEventPayloadIpAllowListReasonEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -252,7 +314,8 @@ class UserEventPayloadIpAllowListReasonEnum private constructor(
         @JvmField val IP_ALLOW_LIST = UserEventPayloadIpAllowListReasonEnum("ip_allow_list")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = UserEventPayloadIpAllowListReasonEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = UserEventPayloadIpAllowListReasonEnum(value)
     }
 }
 
@@ -260,70 +323,67 @@ data class UserEventPayloadWithDeploymentDeployment(
     val id: String,
     val meta: Map<String, String>,
     val name: String,
-    val url: String
+    val url: String,
 ) : SdkResource()
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class UserEventPayloadWithDeployment(
     val deployment: UserEventPayloadWithDeploymentDeployment,
     val deploymentId: String,
     val url: String,
-    val projectId: String? = null
+    val projectId: String? = null,
 ) : SdkResource(), UserEventPayload
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class UserEventPayloadWithRuleProvenance(
     val projectName: String,
-    /**
-     * Which rule blocked the deploy.
-     */
+    /** Which rule blocked the deploy. */
     val ruleName: UserEventPayloadWithRuleProvenanceRuleNameEnum,
-    /**
-     * Team-level or project-level rule.
-     */
+    /** Team-level or project-level rule. */
     val ruleProvenance: UserEventPayloadWithRuleProvenanceRuleProvenanceEnum,
-    /**
-     * Classified deploy source, e.g. 'cli', 'git', 'integration'.
-     */
+    /** Classified deploy source, e.g. 'cli', 'git', 'integration'. */
     val source: String,
     /**
-     * The blocked deployment's id (e.g. `dpl_…`). When present, the message links it to the deployment details
-     * (inspector) page. Optional so events emitted before this field was added still render.
+     * The blocked deployment's id (e.g. `dpl_…`). When present, the message links it to the
+     * deployment details (inspector) page. Optional so events emitted before this field was added
+     * still render.
      */
     val deploymentId: String? = null,
-    val projectId: String? = null
+    val projectId: String? = null,
 ) : SdkResource(), UserEventPayload
 
-/**
- * Which rule blocked the deploy.
- */
-class UserEventPayloadWithRuleProvenanceRuleNameEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** Which rule blocked the deploy. */
+class UserEventPayloadWithRuleProvenanceRuleNameEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is UserEventPayloadWithRuleProvenanceRuleNameEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val DEPLOYMENTSOURCES = UserEventPayloadWithRuleProvenanceRuleNameEnum("deploymentSources")
+        @JvmField
+        val DEPLOYMENTSOURCES = UserEventPayloadWithRuleProvenanceRuleNameEnum("deploymentSources")
         @JvmField val GITSOURCES = UserEventPayloadWithRuleProvenanceRuleNameEnum("gitSources")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = UserEventPayloadWithRuleProvenanceRuleNameEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = UserEventPayloadWithRuleProvenanceRuleNameEnum(value)
     }
 }
 
-/**
- * Team-level or project-level rule.
- */
-class UserEventPayloadWithRuleProvenanceRuleProvenanceEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** Team-level or project-level rule. */
+class UserEventPayloadWithRuleProvenanceRuleProvenanceEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is UserEventPayloadWithRuleProvenanceRuleProvenanceEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -333,22 +393,25 @@ class UserEventPayloadWithRuleProvenanceRuleProvenanceEnum private constructor(
         @JvmField val TEAM = UserEventPayloadWithRuleProvenanceRuleProvenanceEnum("team")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = UserEventPayloadWithRuleProvenanceRuleProvenanceEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = UserEventPayloadWithRuleProvenanceRuleProvenanceEnum(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class UserEventPayloadOrganization(
     @get:JsonInclude val mode: UserEventPayloadOrganizationModeEnum?,
     @get:JsonInclude val previousMode: UserEventPayloadOrganizationPreviousModeEnum?,
-    val scope: UserEventPayloadOrganizationScopeEnum
+    val scope: UserEventPayloadOrganizationScopeEnum,
 ) : SdkResource(), UserEventPayload
 
-class UserEventPayloadOrganizationModeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is UserEventPayloadOrganizationModeEnum && value == other.value
+class UserEventPayloadOrganizationModeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is UserEventPayloadOrganizationModeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -356,16 +419,18 @@ class UserEventPayloadOrganizationModeEnum private constructor(
         @JvmField val NONE = UserEventPayloadOrganizationModeEnum("none")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = UserEventPayloadOrganizationModeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = UserEventPayloadOrganizationModeEnum(value)
     }
 }
 
-class UserEventPayloadOrganizationPreviousModeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class UserEventPayloadOrganizationPreviousModeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is UserEventPayloadOrganizationPreviousModeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -373,15 +438,17 @@ class UserEventPayloadOrganizationPreviousModeEnum private constructor(
         @JvmField val NONE = UserEventPayloadOrganizationPreviousModeEnum("none")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = UserEventPayloadOrganizationPreviousModeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = UserEventPayloadOrganizationPreviousModeEnum(value)
     }
 }
 
-class UserEventPayloadOrganizationScopeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is UserEventPayloadOrganizationScopeEnum && value == other.value
+class UserEventPayloadOrganizationScopeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is UserEventPayloadOrganizationScopeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -389,21 +456,24 @@ class UserEventPayloadOrganizationScopeEnum private constructor(
         @JvmField val ORGANIZATION = UserEventPayloadOrganizationScopeEnum("organization")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = UserEventPayloadOrganizationScopeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = UserEventPayloadOrganizationScopeEnum(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class UserEventPayloadWithModeAll(
     val mode: UserEventPayloadWithModeAllModeEnum,
-    val previousMode: UserEventPayloadWithModeAllPreviousModeEnum
+    val previousMode: UserEventPayloadWithModeAllPreviousModeEnum,
 ) : SdkResource(), UserEventPayload
 
-class UserEventPayloadWithModeAllModeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is UserEventPayloadWithModeAllModeEnum && value == other.value
+class UserEventPayloadWithModeAllModeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is UserEventPayloadWithModeAllModeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -413,16 +483,18 @@ class UserEventPayloadWithModeAllModeEnum private constructor(
         @JvmField val NONE = UserEventPayloadWithModeAllModeEnum("none")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = UserEventPayloadWithModeAllModeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = UserEventPayloadWithModeAllModeEnum(value)
     }
 }
 
-class UserEventPayloadWithModeAllPreviousModeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class UserEventPayloadWithModeAllPreviousModeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is UserEventPayloadWithModeAllPreviousModeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -432,40 +504,45 @@ class UserEventPayloadWithModeAllPreviousModeEnum private constructor(
         @JvmField val NONE = UserEventPayloadWithModeAllPreviousModeEnum("none")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = UserEventPayloadWithModeAllPreviousModeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = UserEventPayloadWithModeAllPreviousModeEnum(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class UserEventPayloadWithDeploymentName(
     val deploymentId: String,
     @get:JsonInclude val deploymentName: String?,
     @get:JsonInclude val deploymentUrl: String?,
     val projectId: String,
-    val projectName: String
+    val projectName: String,
 ) : SdkResource(), UserEventPayload
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class UserEventPayloadWithStringListProjectIdsWithoutConfirmedScopes(
     val configurationId: String,
     val integrationId: String,
     val integrationName: String,
     val integrationSlug: String,
     val ownerId: String,
-    val projectIds: List<String>? = null
+    val projectIds: List<String>? = null,
 ) : SdkResource(), UserEventPayload
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class UserEventPayloadWithMxPriorityWithoutAction(
     val domain: String,
     val id: String,
     val name: String,
     val type: String,
     val value: String,
-    val mxPriority: Double? = null
+    val mxPriority: Double? = null,
 ) : SdkResource(), UserEventPayload
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class UserEventPayloadWithPreviousValue(
     val action: UserEventPayloadWithPreviousValueActionEnum,
     val domain: String,
@@ -476,15 +553,16 @@ data class UserEventPayloadWithPreviousValue(
     val value: String,
     val mxPriority: Double? = null,
     val previousValue: String? = null,
-    val source: String? = null
+    val source: String? = null,
 ) : SdkResource(), UserEventPayload
 
-class UserEventPayloadWithPreviousValueActionEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class UserEventPayloadWithPreviousValueActionEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is UserEventPayloadWithPreviousValueActionEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -494,16 +572,18 @@ class UserEventPayloadWithPreviousValueActionEnum private constructor(
         @JvmField val UPDATE = UserEventPayloadWithPreviousValueActionEnum("update")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = UserEventPayloadWithPreviousValueActionEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = UserEventPayloadWithPreviousValueActionEnum(value)
     }
 }
 
-class UserEventPayloadWithPreviousValueInitiatorEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class UserEventPayloadWithPreviousValueInitiatorEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is UserEventPayloadWithPreviousValueInitiatorEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -512,100 +592,107 @@ class UserEventPayloadWithPreviousValueInitiatorEnum private constructor(
         @JvmField val USER = UserEventPayloadWithPreviousValueInitiatorEnum("user")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = UserEventPayloadWithPreviousValueInitiatorEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = UserEventPayloadWithPreviousValueInitiatorEnum(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class UserEventPayloadWithValueWithoutMxPriority(
     val domain: String,
     val id: String,
     val name: String,
     val type: String,
-    val value: String
+    val value: String,
 ) : SdkResource(), UserEventPayload
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class UserEventPayloadWithOnlyNameAndZone(
     val name: String,
-    val zone: Boolean? = null
+    val zone: Boolean? = null,
 ) : SdkResource(), UserEventPayload
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class UserEventPayloadWithPrice(
     val name: String,
     val price: Double,
-    val currency: String? = null
+    val currency: String? = null,
 ) : SdkResource(), UserEventPayload
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class UserEventPayloadWithCdnEnabled(
     val cdnEnabled: Boolean,
-    val name: String
+    val name: String,
 ) : SdkResource(), UserEventPayload
 
-data class UserEventPayloadWithNewTeamAndNameNewTeam(
-    val name: String
-) : SdkResource()
+data class UserEventPayloadWithNewTeamAndNameNewTeam(val name: String) : SdkResource()
 
-data class UserEventPayloadWithNewTeamAndNameOldTeam(
-    val name: String
-) : SdkResource()
+data class UserEventPayloadWithNewTeamAndNameOldTeam(val name: String) : SdkResource()
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class UserEventPayloadWithNewTeamAndName(
     val name: String,
     val newTeam: UserEventPayloadWithNewTeamAndNameNewTeam? = null,
-    val oldTeam: UserEventPayloadWithNewTeamAndNameOldTeam? = null
+    val oldTeam: UserEventPayloadWithNewTeamAndNameOldTeam? = null,
 ) : SdkResource(), UserEventPayload
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class UserEventPayloadWithOwnerName(
     val name: String,
     val ownerName: String,
     val teamId: String,
-    val userId: String
+    val userId: String,
 ) : SdkResource(), UserEventPayload
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class UserEventPayloadWithDomainId(
     val domainId: String,
-    val name: String
+    val name: String,
 ) : SdkResource(), UserEventPayload
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class UserEventPayloadWithNameservers(
     val id: String,
     val name: String,
     val nameservers: List<String>,
     val previousServiceType: String,
-    val serviceType: String
+    val serviceType: String,
 ) : SdkResource(), UserEventPayload
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class UserEventPayloadWithCustomNameservers(
     @get:JsonInclude val customNameservers: List<String>?,
     val domain: String,
-    @get:JsonInclude val prevCustomNameservers: List<String>?
+    @get:JsonInclude val prevCustomNameservers: List<String>?,
 ) : SdkResource(), UserEventPayload
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-data class UserEventPayloadWithOnlyDomain(
-    val domain: String
-) : SdkResource(), UserEventPayload
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+data class UserEventPayloadWithOnlyDomain(val domain: String) : SdkResource(), UserEventPayload
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class UserEventPayloadWithEchMode(
     val domain: String,
     val echMode: UserEventPayloadWithEchModeEchModeEnum,
-    val previousEchMode: UserEventPayloadWithEchModePreviousEchModeEnum
+    val previousEchMode: UserEventPayloadWithEchModePreviousEchModeEnum,
 ) : SdkResource(), UserEventPayload
 
-class UserEventPayloadWithEchModeEchModeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is UserEventPayloadWithEchModeEchModeEnum && value == other.value
+class UserEventPayloadWithEchModeEchModeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is UserEventPayloadWithEchModeEchModeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -615,6 +702,7 @@ class UserEventPayloadWithEchModeEchModeEnum private constructor(
         @JvmField val ENABLED = UserEventPayloadWithEchModeEchModeEnum("enabled")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = UserEventPayloadWithEchModeEchModeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = UserEventPayloadWithEchModeEchModeEnum(value)
     }
 }

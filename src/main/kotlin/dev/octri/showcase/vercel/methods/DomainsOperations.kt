@@ -17,27 +17,28 @@ import kotlinx.coroutines.flow.Flow
 
 internal object DomainsReplaceDomainsByDomainRecordsOperation {
     /**
-     * Replaces the DNS records associated with a domain. Use this operation when you need to stage a replacement set of
-     * records rather than update one record individually. The response returns the identifiers of the records involved.
+     * Replaces the DNS records associated with a domain. Use this operation when you need to stage
+     * a replacement set of records rather than update one record individually. The response returns
+     * the identifiers of the records involved.
      *
      * @param domain The domain name
      */
     suspend fun replaceDomainsByDomainRecords(
         clientConfig: ClientConfig,
         domain: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Domains.ReplaceDomainsByDomainRecordsResponse {
         return replaceDomainsByDomainRecordsWithRawResponse(clientConfig, domain, options).data
     }
 
     /**
-     * [replaceDomainsByDomainRecords], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [replaceDomainsByDomainRecords], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun replaceDomainsByDomainRecordsWithRawResponse(
         clientConfig: ClientConfig,
         domain: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Domains.ReplaceDomainsByDomainRecordsResponse> {
         return SdkClient.request<Domains.ReplaceDomainsByDomainRecordsResponse>(
             SdkClient.RequestSpec(
@@ -45,7 +46,7 @@ internal object DomainsReplaceDomainsByDomainRecordsOperation {
                 "/domains/${SdkClient.encodePathSegment(domain, name = "domain")}/records",
                 config = clientConfig,
                 operationId = "replaceDomainsByDomainRecords",
-                options = options
+                options = options,
             )
         )
     }
@@ -53,27 +54,28 @@ internal object DomainsReplaceDomainsByDomainRecordsOperation {
 
 internal object DomainsGetDomainsRecordsByRecordIdOperation {
     /**
-     * Retrieves a DNS record by its unique identifier. Use this operation to inspect the record's domain, name, type,
-     * value, and other available properties. The response contains the requested record.
+     * Retrieves a DNS record by its unique identifier. Use this operation to inspect the record's
+     * domain, name, type, value, and other available properties. The response contains the
+     * requested record.
      *
      * @param recordId The unique ID of the DNS record
      */
     suspend fun getDomainsRecordsByRecordId(
         clientConfig: ClientConfig,
         recordId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Domains.GetDomainsRecordsByRecordIdResponse {
         return getDomainsRecordsByRecordIdWithRawResponse(clientConfig, recordId, options).data
     }
 
     /**
-     * [getDomainsRecordsByRecordId], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [getDomainsRecordsByRecordId], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun getDomainsRecordsByRecordIdWithRawResponse(
         clientConfig: ClientConfig,
         recordId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Domains.GetDomainsRecordsByRecordIdResponse> {
         return SdkClient.request<Domains.GetDomainsRecordsByRecordIdResponse>(
             SdkClient.RequestSpec(
@@ -81,7 +83,7 @@ internal object DomainsGetDomainsRecordsByRecordIdOperation {
                 "/domains/records/${SdkClient.encodePathSegment(recordId, name = "recordId")}",
                 config = clientConfig,
                 operationId = "getDomainsRecordsByRecordId",
-                options = options
+                options = options,
             )
         )
     }
@@ -89,20 +91,20 @@ internal object DomainsGetDomainsRecordsByRecordIdOperation {
 
 internal object DomainsGetDomainConfigOperation {
     /**
-     * Retrieves configuration information for a domain, including its detected configuration and recommended DNS
-     * values. Use `projectIdOrName` to associate a domain that is not yet linked to a project, and `strict` to control
-     * whether the response includes only nameservers assigned directly to the domain. The response also indicates
-     * supported certificate challenges and whether the domain is misconfigured.
+     * Retrieves configuration information for a domain, including its detected configuration and
+     * recommended DNS values. Use `projectIdOrName` to associate a domain that is not yet linked to
+     * a project, and `strict` to control whether the response includes only nameservers assigned
+     * directly to the domain. The response also indicates supported certificate challenges and
+     * whether the domain is misconfigured.
      *
      * Get a Domain's configuration.
      *
      * @param domain The name of the domain.
-     * @param projectIdOrName The project id or name that will be associated with the
-     *   domain. Use this when the domain is not yet associated with a project.
-     * @param strict When true, the response will only include the nameservers
-     *   assigned directly to the specified domain. When false and there are no
-     *   nameservers assigned directly to the specified domain, the response will
-     *   include the nameservers of the domain's parent zone.
+     * @param projectIdOrName The project id or name that will be associated with the domain. Use
+     *   this when the domain is not yet associated with a project.
+     * @param strict When true, the response will only include the nameservers assigned directly to
+     *   the specified domain. When false and there are no nameservers assigned directly to the
+     *   specified domain, the response will include the nameservers of the domain's parent zone.
      * @param teamId The Team identifier to perform the request on behalf of.
      * @param slug The Team slug to perform the request on behalf of.
      */
@@ -113,12 +115,24 @@ internal object DomainsGetDomainConfigOperation {
         strict: GetDomainConfigStrict? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Domains.GetDomainConfigResponse {
-        return getDomainConfigWithRawResponse(clientConfig, domain, projectIdOrName, strict, teamId, slug, options).data
+        return getDomainConfigWithRawResponse(
+                clientConfig,
+                domain,
+                projectIdOrName,
+                strict,
+                teamId,
+                slug,
+                options,
+            )
+            .data
     }
 
-    /** [getDomainConfig], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [getDomainConfig], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun getDomainConfigWithRawResponse(
         clientConfig: ClientConfig,
         domain: String,
@@ -126,21 +140,22 @@ internal object DomainsGetDomainConfigOperation {
         strict: GetDomainConfigStrict? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Domains.GetDomainConfigResponse> {
         return SdkClient.request<Domains.GetDomainConfigResponse>(
             SdkClient.RequestSpec(
                 "GET",
                 "/v6/domains/${SdkClient.encodePathSegment(domain, name = "domain")}/config",
                 config = clientConfig,
-                query = mapOf(
-                    "projectIdOrName" to SdkClient.queryValue(projectIdOrName),
-                    "strict" to SdkClient.queryValue(strict),
-                    "teamId" to SdkClient.queryValue(teamId),
-                    "slug" to SdkClient.queryValue(slug)
-                ),
+                query =
+                    mapOf(
+                        "projectIdOrName" to SdkClient.queryValue(projectIdOrName),
+                        "strict" to SdkClient.queryValue(strict),
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
                 operationId = "getDomainConfig",
-                options = options
+                options = options,
             )
         )
     }
@@ -148,13 +163,13 @@ internal object DomainsGetDomainConfigOperation {
 
 internal object DomainsGetDomainVerificationRecordOperation {
     /**
-     * Retrieves the TXT record needed to verify ownership of a domain for the authenticated user's team. Add the
-     * returned record to `_vercel.{domain}` in your DNS configuration before completing the ownership claim. Then call
-     * POST /domains/:domain/claim to transfer ownership.
+     * Retrieves the TXT record needed to verify ownership of a domain for the authenticated user's
+     * team. Add the returned record to `_vercel.{domain}` in your DNS configuration before
+     * completing the ownership claim. Then call POST /domains/:domain/claim to transfer ownership.
      *
-     * Get the TXT verification record needed to claim ownership of a domain for the authenticated team. The caller must
-     * add this TXT record to `_vercel.{domain}` in their DNS configuration, then call POST /domains/:domain/claim to
-     * complete the ownership transfer.
+     * Get the TXT verification record needed to claim ownership of a domain for the authenticated
+     * team. The caller must add this TXT record to `_vercel.{domain}` in their DNS configuration,
+     * then call POST /domains/:domain/claim to complete the ownership transfer.
      *
      * @param domain The domain name to get the verification record for
      * @param teamId The Team identifier to perform the request on behalf of.
@@ -165,30 +180,41 @@ internal object DomainsGetDomainVerificationRecordOperation {
         domain: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Domains.GetDomainVerificationRecordResponse {
-        return getDomainVerificationRecordWithRawResponse(clientConfig, domain, teamId, slug, options).data
+        return getDomainVerificationRecordWithRawResponse(
+                clientConfig,
+                domain,
+                teamId,
+                slug,
+                options,
+            )
+            .data
     }
 
     /**
-     * [getDomainVerificationRecord], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [getDomainVerificationRecord], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun getDomainVerificationRecordWithRawResponse(
         clientConfig: ClientConfig,
         domain: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Domains.GetDomainVerificationRecordResponse> {
         return SdkClient.request<Domains.GetDomainVerificationRecordResponse>(
             SdkClient.RequestSpec(
                 "GET",
                 "/v9/domains/${SdkClient.encodePathSegment(domain, name = "domain")}/verification",
                 config = clientConfig,
-                query = mapOf("teamId" to SdkClient.queryValue(teamId), "slug" to SdkClient.queryValue(slug)),
+                query =
+                    mapOf(
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
                 operationId = "getDomainVerificationRecord",
-                options = options
+                options = options,
             )
         )
     }
@@ -196,14 +222,16 @@ internal object DomainsGetDomainVerificationRecordOperation {
 
 internal object DomainsClaimDomainOwnershipOperation {
     /**
-     * Claims ownership of a domain for the authenticated user's team by verifying a TXT record. First add the record
-     * returned by GET /domains/:domain/verification to `_vercel.{domain}` in your DNS configuration. Once verified,
-     * ownership transfers to your team even if another user or team currently owns the domain.
+     * Claims ownership of a domain for the authenticated user's team by verifying a TXT record.
+     * First add the record returned by GET /domains/:domain/verification to `_vercel.{domain}` in
+     * your DNS configuration. Once verified, ownership transfers to your team even if another user
+     * or team currently owns the domain.
      *
-     * Claim ownership of a domain for the authenticated team by verifying a TXT record. The caller must first add a TXT
-     * record to `_vercel.{domain}` (obtained from GET /domains/:domain/verification), then call this endpoint to
-     * complete the ownership transfer. If the TXT record is verified, the domain ownership will be transferred to the
-     * caller's team, even if the domain is currently owned by another user or team.
+     * Claim ownership of a domain for the authenticated team by verifying a TXT record. The caller
+     * must first add a TXT record to `_vercel.{domain}` (obtained from GET
+     * /domains/:domain/verification), then call this endpoint to complete the ownership transfer.
+     * If the TXT record is verified, the domain ownership will be transferred to the caller's team,
+     * even if the domain is currently owned by another user or team.
      *
      * @param domain The domain name to claim ownership of
      * @param teamId The Team identifier to perform the request on behalf of.
@@ -214,27 +242,34 @@ internal object DomainsClaimDomainOwnershipOperation {
         domain: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Domains.ClaimDomainOwnershipResponse {
         return claimDomainOwnershipWithRawResponse(clientConfig, domain, teamId, slug, options).data
     }
 
-    /** [claimDomainOwnership], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [claimDomainOwnership], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun claimDomainOwnershipWithRawResponse(
         clientConfig: ClientConfig,
         domain: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Domains.ClaimDomainOwnershipResponse> {
         return SdkClient.request<Domains.ClaimDomainOwnershipResponse>(
             SdkClient.RequestSpec(
                 "POST",
                 "/v9/domains/${SdkClient.encodePathSegment(domain, name = "domain")}/claim",
                 config = clientConfig,
-                query = mapOf("teamId" to SdkClient.queryValue(teamId), "slug" to SdkClient.queryValue(slug)),
+                query =
+                    mapOf(
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
                 operationId = "claimDomainOwnership",
-                options = options
+                options = options,
             )
         )
     }
@@ -242,9 +277,10 @@ internal object DomainsClaimDomainOwnershipOperation {
 
 internal object DomainsGetDomainProjectDomainsOperation {
     /**
-     * Lists project domains associated with an apex domain owned by the authenticated user's account. Use `limit` to
-     * control the maximum number of results and `since` or `until` to filter by creation time using JavaScript
-     * timestamps. The response includes pagination metadata and the matching project domains.
+     * Lists project domains associated with an apex domain owned by the authenticated user's
+     * account. Use `limit` to control the maximum number of results and `since` or `until` to
+     * filter by creation time using JavaScript timestamps. The response includes pagination
+     * metadata and the matching project domains.
      *
      * List all project domains associated with an apex domain owned by the authenticated account.
      *
@@ -263,22 +299,24 @@ internal object DomainsGetDomainProjectDomainsOperation {
         until: Double? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Domains.GetDomainProjectDomainsResponse {
         return getDomainProjectDomainsWithRawResponse(
-            clientConfig,
-            domain,
-            limit,
-            since,
-            until,
-            teamId,
-            slug,
-            options
-        ).data
+                clientConfig,
+                domain,
+                limit,
+                since,
+                until,
+                teamId,
+                slug,
+                options,
+            )
+            .data
     }
 
     /**
-     * [getDomainProjectDomains], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [getDomainProjectDomains], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun getDomainProjectDomainsWithRawResponse(
         clientConfig: ClientConfig,
@@ -288,7 +326,7 @@ internal object DomainsGetDomainProjectDomainsOperation {
         until: Double? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Domains.GetDomainProjectDomainsResponse> {
         return SdkClient.request<Domains.GetDomainProjectDomainsResponse>(
             SdkClient.RequestSpec(
@@ -296,23 +334,25 @@ internal object DomainsGetDomainProjectDomainsOperation {
                 "/v1/domains/${SdkClient.encodePathSegment(domain, name = "domain")}" +
                     "/project-domains",
                 config = clientConfig,
-                query = mapOf(
-                    "limit" to SdkClient.queryValue(limit),
-                    "since" to SdkClient.queryValue(since),
-                    "until" to SdkClient.queryValue(until),
-                    "teamId" to SdkClient.queryValue(teamId),
-                    "slug" to SdkClient.queryValue(slug)
-                ),
+                query =
+                    mapOf(
+                        "limit" to SdkClient.queryValue(limit),
+                        "since" to SdkClient.queryValue(since),
+                        "until" to SdkClient.queryValue(until),
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
                 operationId = "getDomainProjectDomains",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Lists project domains associated with an apex domain owned by the authenticated user's account. Use `limit` to
-     * control the maximum number of results and `since` or `until` to filter by creation time using JavaScript
-     * timestamps. The response includes pagination metadata and the matching project domains.
+     * Lists project domains associated with an apex domain owned by the authenticated user's
+     * account. Use `limit` to control the maximum number of results and `since` or `until` to
+     * filter by creation time using JavaScript timestamps. The response includes pagination
+     * metadata and the matching project domains.
      *
      * List all project domains associated with an apex domain owned by the authenticated account.
      *
@@ -331,9 +371,20 @@ internal object DomainsGetDomainProjectDomainsOperation {
         until: Double? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<Domains.GetDomainProjectDomainsResponseProjectDomainsItem> =
-        sdkItems(getDomainProjectDomainsPages(clientConfig, domain, limit, since, until, teamId, slug, options))
+        sdkItems(
+            getDomainProjectDomainsPages(
+                clientConfig,
+                domain,
+                limit,
+                since,
+                until,
+                teamId,
+                slug,
+                options,
+            )
+        )
 
     /** The pages of [getDomainProjectDomainsPaginated], each with the answer it came in. */
     fun getDomainProjectDomainsPages(
@@ -344,21 +395,36 @@ internal object DomainsGetDomainProjectDomainsOperation {
         until: Double? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<Domains.GetDomainProjectDomainsResponse, Domains.GetDomainProjectDomainsResponseProjectDomainsItem>> =
+        options: RequestOptions? = null,
+    ): Flow<
+        SdkPage<
+            Domains.GetDomainProjectDomainsResponse,
+            Domains.GetDomainProjectDomainsResponseProjectDomainsItem,
+        >
+    > =
         sdkPages(until) { position ->
-        val answer = getDomainProjectDomains(clientConfig, domain, limit, since, position, teamId, slug, options)
-        val found = answer.projectDomains.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next = answer.pagination.next
-        Triple(answer, found, next)
-    }
+            val answer =
+                getDomainProjectDomains(
+                    clientConfig,
+                    domain,
+                    limit,
+                    since,
+                    position,
+                    teamId,
+                    slug,
+                    options,
+                )
+            val found = answer.projectDomains.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next = answer.pagination.next
+            Triple(answer, found, next)
+        }
 }
 
 internal object DomainsGetDomainsOperation {
     /**
-     * Retrieves information about a domain registered to an account or team. Use `teamId` or `slug` to make the request
-     * on behalf of a team.
+     * Retrieves information about a domain registered to an account or team. Use `teamId` or `slug`
+     * to make the request on behalf of a team.
      *
      * Get information for a single domain in an account or team.
      *
@@ -371,27 +437,34 @@ internal object DomainsGetDomainsOperation {
         domain: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Domains.GetDomainsResponse {
         return getDomainsWithRawResponse(clientConfig, domain, teamId, slug, options).data
     }
 
-    /** [getDomains], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [getDomains], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun getDomainsWithRawResponse(
         clientConfig: ClientConfig,
         domain: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Domains.GetDomainsResponse> {
         return SdkClient.request<Domains.GetDomainsResponse>(
             SdkClient.RequestSpec(
                 "GET",
                 "/v5/domains/${SdkClient.encodePathSegment(domain, name = "domain")}",
                 config = clientConfig,
-                query = mapOf("teamId" to SdkClient.queryValue(teamId), "slug" to SdkClient.queryValue(slug)),
+                query =
+                    mapOf(
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
                 operationId = "getDomains",
-                options = options
+                options = options,
             )
         )
     }
@@ -399,11 +472,12 @@ internal object DomainsGetDomainsOperation {
 
 internal object DomainsListDomainsOperation {
     /**
-     * Lists domains registered to the authenticated user or team. Use `since` and `until` to filter by creation time,
-     * and `limit` to control the number of domains returned; the response includes pagination metadata.
+     * Lists domains registered to the authenticated user or team. Use `since` and `until` to filter
+     * by creation time, and `limit` to control the number of domains returned; the response
+     * includes pagination metadata.
      *
-     * Retrieves a list of domains registered for the authenticated user or team. By default it returns the last 20
-     * domains if no limit is provided.
+     * Retrieves a list of domains registered for the authenticated user or team. By default it
+     * returns the last 20 domains if no limit is provided.
      *
      * @param limit Maximum number of domains to list from a request.
      * @param since Get domains created after this JavaScript timestamp.
@@ -418,12 +492,16 @@ internal object DomainsListDomainsOperation {
         until: Double? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Domains.ListDomainsResponse {
-        return listDomainsWithRawResponse(clientConfig, limit, since, until, teamId, slug, options).data
+        return listDomainsWithRawResponse(clientConfig, limit, since, until, teamId, slug, options)
+            .data
     }
 
-    /** [listDomains], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [listDomains], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun listDomainsWithRawResponse(
         clientConfig: ClientConfig,
         limit: Double? = null,
@@ -431,32 +509,34 @@ internal object DomainsListDomainsOperation {
         until: Double? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Domains.ListDomainsResponse> {
         return SdkClient.request<Domains.ListDomainsResponse>(
             SdkClient.RequestSpec(
                 "GET",
                 "/v5/domains",
                 config = clientConfig,
-                query = mapOf(
-                    "limit" to SdkClient.queryValue(limit),
-                    "since" to SdkClient.queryValue(since),
-                    "until" to SdkClient.queryValue(until),
-                    "teamId" to SdkClient.queryValue(teamId),
-                    "slug" to SdkClient.queryValue(slug)
-                ),
+                query =
+                    mapOf(
+                        "limit" to SdkClient.queryValue(limit),
+                        "since" to SdkClient.queryValue(since),
+                        "until" to SdkClient.queryValue(until),
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
                 operationId = "listDomains",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Lists domains registered to the authenticated user or team. Use `since` and `until` to filter by creation time,
-     * and `limit` to control the number of domains returned; the response includes pagination metadata.
+     * Lists domains registered to the authenticated user or team. Use `since` and `until` to filter
+     * by creation time, and `limit` to control the number of domains returned; the response
+     * includes pagination metadata.
      *
-     * Retrieves a list of domains registered for the authenticated user or team. By default it returns the last 20
-     * domains if no limit is provided.
+     * Retrieves a list of domains registered for the authenticated user or team. By default it
+     * returns the last 20 domains if no limit is provided.
      *
      * @param limit Maximum number of domains to list from a request.
      * @param since Get domains created after this JavaScript timestamp.
@@ -471,7 +551,7 @@ internal object DomainsListDomainsOperation {
         until: Double? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<Domains.ListDomainsResponseDomainsItem> =
         sdkItems(listDomainsPages(clientConfig, limit, since, until, teamId, slug, options))
 
@@ -483,59 +563,66 @@ internal object DomainsListDomainsOperation {
         until: Double? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<Domains.ListDomainsResponse, Domains.ListDomainsResponseDomainsItem>> =
         sdkPages(until) { position ->
-        val answer = listDomains(clientConfig, limit, since, position, teamId, slug, options)
-        val found = answer.domains.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next = answer.pagination.next
-        Triple(answer, found, next)
-    }
+            val answer = listDomains(clientConfig, limit, since, position, teamId, slug, options)
+            val found = answer.domains.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next = answer.pagination.next
+            Triple(answer, found, next)
+        }
 }
 
 internal object DomainsCreateOrTransferDomainOperation {
     /**
-     * Adds an apex domain to the authenticated user's account or team. Supply `name` and use the `method` field to
-     * select the add or move-in operation; a move-in request can also include its transfer token. Use the transfer-in
-     * endpoint for transfers from external registrars.
+     * Adds an apex domain to the authenticated user's account or team. Supply `name` and use the
+     * `method` field to select the add or move-in operation; a move-in request can also include its
+     * transfer token. Use the transfer-in endpoint for transfers from external registrars.
      *
-     * This endpoint is used for adding a new apex domain name with Vercel for the authenticating user. Note: This
-     * endpoint is no longer used for initiating domain transfers from external registrars to Vercel. For this, please
-     * use the endpoint Transfer-in a domain.
+     * This endpoint is used for adding a new apex domain name with Vercel for the authenticating
+     * user. Note: This endpoint is no longer used for initiating domain transfers from external
+     * registrars to Vercel. For this, please use the endpoint Transfer-in a domain.
      *
      * @param teamId The Team identifier to perform the request on behalf of.
      * @param slug The Team slug to perform the request on behalf of.
-     * @param method The domain operation to perform. It can be either `add` or
-     *   `move-in`.
+     * @param method The domain operation to perform. It can be either `add` or `move-in`.
      */
     suspend fun createOrTransferDomain(
         clientConfig: ClientConfig,
         teamId: String? = null,
         slug: String? = null,
         method: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Domains.CreateOrTransferDomainResponse {
-        return createOrTransferDomainWithRawResponse(clientConfig, teamId, slug, method, options).data
+        return createOrTransferDomainWithRawResponse(clientConfig, teamId, slug, method, options)
+            .data
     }
 
-    /** [createOrTransferDomain], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [createOrTransferDomain], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun createOrTransferDomainWithRawResponse(
         clientConfig: ClientConfig,
         teamId: String? = null,
         slug: String? = null,
         method: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Domains.CreateOrTransferDomainResponse> {
         return SdkClient.request<Domains.CreateOrTransferDomainResponse>(
             SdkClient.RequestSpec(
                 "POST",
                 "/v7/domains",
                 config = clientConfig,
-                query = mapOf("teamId" to SdkClient.queryValue(teamId), "slug" to SdkClient.queryValue(slug)),
+                query =
+                    mapOf(
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
                 body = SdkClient.bodyMap("method" to SdkClient.omitIfNull(method)),
                 operationId = "createOrTransferDomain",
-                options = options
+                options = options,
             )
         )
     }
@@ -543,12 +630,13 @@ internal object DomainsCreateOrTransferDomainOperation {
 
 internal object DomainsUpdateDomainsOperation {
     /**
-     * Updates settings for an apex domain or moves the domain to another user or team. Use the update operation for
-     * domain settings, or the move-out operation to specify a `destination`; use the dedicated registrar endpoints to
-     * change auto-renew or nameservers.
+     * Updates settings for an apex domain or moves the domain to another user or team. Use the
+     * update operation for domain settings, or the move-out operation to specify a `destination`;
+     * use the dedicated registrar endpoints to change auto-renew or nameservers.
      *
-     * Update or move apex domain. Note: This endpoint is no longer used for updating auto-renew or nameservers. For
-     * this, please use the endpoints Update auto-renew for a domain and Update nameservers for a domain.
+     * Update or move apex domain. Note: This endpoint is no longer used for updating auto-renew or
+     * nameservers. For this, please use the endpoints Update auto-renew for a domain and Update
+     * nameservers for a domain.
      *
      * @param teamId The Team identifier to perform the request on behalf of.
      * @param slug The Team slug to perform the request on behalf of.
@@ -559,29 +647,36 @@ internal object DomainsUpdateDomainsOperation {
         body: UpdateDomainsBody,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): UpdateDomainsResponse {
         return updateDomainsWithRawResponse(clientConfig, domain, body, teamId, slug, options).data
     }
 
-    /** [updateDomains], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [updateDomains], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun updateDomainsWithRawResponse(
         clientConfig: ClientConfig,
         domain: String,
         body: UpdateDomainsBody,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<UpdateDomainsResponse> {
         return SdkClient.request<UpdateDomainsResponse>(
             SdkClient.RequestSpec(
                 "PATCH",
                 "/v3/domains/${SdkClient.encodePathSegment(domain, name = "domain")}",
                 config = clientConfig,
-                query = mapOf("teamId" to SdkClient.queryValue(teamId), "slug" to SdkClient.queryValue(slug)),
+                query =
+                    mapOf(
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
                 body = body,
                 operationId = "updateDomains",
-                options = options
+                options = options,
             )
         )
     }
@@ -589,11 +684,11 @@ internal object DomainsUpdateDomainsOperation {
 
 internal object DomainsDeleteDomainOperation {
     /**
-     * Deletes a registered domain from Vercel. Use `domain` to identify the domain to remove; deleting it also removes
-     * any aliases associated with it.
+     * Deletes a registered domain from Vercel. Use `domain` to identify the domain to remove;
+     * deleting it also removes any aliases associated with it.
      *
-     * Delete a previously registered domain name from Vercel. Deleting a domain will automatically remove any
-     * associated aliases.
+     * Delete a previously registered domain name from Vercel. Deleting a domain will automatically
+     * remove any associated aliases.
      *
      * @param domain The name of the domain.
      * @param teamId The Team identifier to perform the request on behalf of.
@@ -604,27 +699,34 @@ internal object DomainsDeleteDomainOperation {
         domain: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Domains.DeleteDomainResponse {
         return deleteDomainWithRawResponse(clientConfig, domain, teamId, slug, options).data
     }
 
-    /** [deleteDomain], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [deleteDomain], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun deleteDomainWithRawResponse(
         clientConfig: ClientConfig,
         domain: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Domains.DeleteDomainResponse> {
         return SdkClient.request<Domains.DeleteDomainResponse>(
             SdkClient.RequestSpec(
                 "DELETE",
                 "/v6/domains/${SdkClient.encodePathSegment(domain, name = "domain")}",
                 config = clientConfig,
-                query = mapOf("teamId" to SdkClient.queryValue(teamId), "slug" to SdkClient.queryValue(slug)),
+                query =
+                    mapOf(
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
                 operationId = "deleteDomain",
-                options = options
+                options = options,
             )
         )
     }

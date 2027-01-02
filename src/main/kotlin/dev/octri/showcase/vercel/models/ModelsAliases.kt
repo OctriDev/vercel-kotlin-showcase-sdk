@@ -28,34 +28,46 @@ sealed interface GetAliasResponseMicrofrontendsApplications {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isArray -> ListValue(
-                    mapper.convertValue(node, object : TypeReference<List<Map<String, Any>>>() {})
-                )
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    GetAliasResponseMicrofrontendsApplications::class.java,
-                    "no GetAliasResponseMicrofrontendsApplications branch accepts this payload")
+                node.isArray ->
+                    ListValue(
+                        mapper.convertValue(
+                            node,
+                            object : TypeReference<List<Map<String, Any>>>() {},
+                        )
+                    )
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        GetAliasResponseMicrofrontendsApplications::class.java,
+                        "no GetAliasResponseMicrofrontendsApplications branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class ListValue(@get:JsonValue val value: List<Map<String, Any>>) : GetAliasResponseMicrofrontendsApplications
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class ListValue(@get:JsonValue val value: List<Map<String, Any>>) :
+        GetAliasResponseMicrofrontendsApplications
 
     companion object {
-        fun of(value: List<Map<String, Any>>): GetAliasResponseMicrofrontendsApplications = ListValue(value)
+        fun of(value: List<Map<String, Any>>): GetAliasResponseMicrofrontendsApplications =
+            ListValue(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class GetAliasResponseProtectionBypassValueShareableLink(
     val createdAt: Double,
     val createdBy: String,
     val scope: GetAliasResponseProtectionBypassValueShareableLinkScopeEnum,
-    val expires: Double? = null
+    val expires: Double? = null,
 ) : SdkResource(), GetAliasResponseProtectionBypassValue
 
-enum class GetAliasResponseProtectionBypassValueShareableLinkScopeEnum(@JsonValue val value: String) {
+enum class GetAliasResponseProtectionBypassValueShareableLinkScopeEnum(
+    @JsonValue val value: String
+) {
     SHAREABLE_LINK("shareable-link");
 
     override fun toString() = value
@@ -63,26 +75,29 @@ enum class GetAliasResponseProtectionBypassValueShareableLinkScopeEnum(@JsonValu
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class GetAliasResponseProtectionBypassValueUser(
     val access: GetAliasResponseProtectionBypassValueUserAccessEnum,
     val createdAt: Double,
     val lastUpdatedAt: Double,
     val lastUpdatedBy: String,
-    val scope: GetAliasResponseProtectionBypassValueUserScopeEnum
+    val scope: GetAliasResponseProtectionBypassValueUserScopeEnum,
 ) : SdkResource(), GetAliasResponseProtectionBypassValue
 
-class GetAliasResponseProtectionBypassValueUserAccessEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class GetAliasResponseProtectionBypassValueUserAccessEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is GetAliasResponseProtectionBypassValueUserAccessEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -91,7 +106,8 @@ class GetAliasResponseProtectionBypassValueUserAccessEnum private constructor(
         @JvmField val REQUESTED = GetAliasResponseProtectionBypassValueUserAccessEnum("requested")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = GetAliasResponseProtectionBypassValueUserAccessEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = GetAliasResponseProtectionBypassValueUserAccessEnum(value)
     }
 }
 
@@ -103,19 +119,23 @@ enum class GetAliasResponseProtectionBypassValueUserScopeEnum(@JsonValue val val
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class GetAliasResponseProtectionBypassValueAliasProtectionOverride(
     val createdAt: Double,
     val createdBy: String,
-    val scope: GetAliasResponseProtectionBypassValueAliasProtectionOverrideScopeEnum
+    val scope: GetAliasResponseProtectionBypassValueAliasProtectionOverrideScopeEnum,
 ) : SdkResource(), GetAliasResponseProtectionBypassValue
 
-enum class GetAliasResponseProtectionBypassValueAliasProtectionOverrideScopeEnum(@JsonValue val value: String) {
+enum class GetAliasResponseProtectionBypassValueAliasProtectionOverrideScopeEnum(
+    @JsonValue val value: String
+) {
     ALIAS_PROTECTION_OVERRIDE("alias-protection-override");
 
     override fun toString() = value
@@ -123,17 +143,19 @@ enum class GetAliasResponseProtectionBypassValueAliasProtectionOverrideScopeEnum
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class GetAliasResponseProtectionBypassValueEmailInvite(
     val createdAt: Double,
     val lastUpdatedAt: Double,
     val lastUpdatedBy: String,
-    val scope: GetAliasResponseProtectionBypassValueEmailInviteScopeEnum
+    val scope: GetAliasResponseProtectionBypassValueEmailInviteScopeEnum,
 ) : SdkResource(), GetAliasResponseProtectionBypassValue
 
 enum class GetAliasResponseProtectionBypassValueEmailInviteScopeEnum(@JsonValue val value: String) {
@@ -144,26 +166,31 @@ enum class GetAliasResponseProtectionBypassValueEmailInviteScopeEnum(@JsonValue 
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 @JsonTypeInfo(use = JsonTypeInfo.Id.NAME, property = "scope", visible = true)
 @JsonSubTypes(
-    JsonSubTypes.Type(value = GetAliasResponseProtectionBypassValueShareableLink::class, name = "shareable-link"),
+    JsonSubTypes.Type(
+        value = GetAliasResponseProtectionBypassValueShareableLink::class,
+        name = "shareable-link",
+    ),
     JsonSubTypes.Type(value = GetAliasResponseProtectionBypassValueUser::class, name = "user"),
     JsonSubTypes.Type(
         value = GetAliasResponseProtectionBypassValueAliasProtectionOverride::class,
-        name = "alias-protection-override"
+        name = "alias-protection-override",
     ),
-    JsonSubTypes.Type(value = GetAliasResponseProtectionBypassValueEmailInvite::class, name = "email_invite")
+    JsonSubTypes.Type(
+        value = GetAliasResponseProtectionBypassValueEmailInvite::class,
+        name = "email_invite",
+    ),
 )
 sealed interface GetAliasResponseProtectionBypassValue
 
-/**
- * Get only aliases of the given domain name
- */
+/** Get only aliases of the given domain name */
 @JsonDeserialize(using = ListAliasesDomain.Deserializer::class)
 sealed interface ListAliasesDomain {
     /** Chooses the branch this payload is shaped like. */
@@ -175,35 +202,48 @@ sealed interface ListAliasesDomain {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isArray -> ListValue(mapper.convertValue(node, object : TypeReference<List<String>>() {}))
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser, ListAliasesDomain::class.java, "no ListAliasesDomain branch accepts this payload")
+                node.isArray ->
+                    ListValue(mapper.convertValue(node, object : TypeReference<List<String>>() {}))
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        ListAliasesDomain::class.java,
+                        "no ListAliasesDomain branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class ListValue(@get:JsonValue val value: List<String>) : ListAliasesDomain
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class StringValue(@get:JsonValue val value: String) : ListAliasesDomain
 
     companion object {
         fun of(value: List<String>): ListAliasesDomain = ListValue(value)
+
         fun of(value: String): ListAliasesDomain = StringValue(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ListAliasesForDeploymentResponseAliasesItemProtectionBypassValueShareableLink(
     val createdAt: Double,
     val createdBy: String,
-    val scope: ListAliasesForDeploymentResponseAliasesItemProtectionBypassValueShareableLinkScopeEnum,
-    val expires: Double? = null
+    val scope:
+        ListAliasesForDeploymentResponseAliasesItemProtectionBypassValueShareableLinkScopeEnum,
+    val expires: Double? = null,
 ) : SdkResource(), ListAliasesForDeploymentResponseAliasesItemProtectionBypassValue
 
-enum class ListAliasesForDeploymentResponseAliasesItemProtectionBypassValueShareableLinkScopeEnum(@JsonValue val value: String) {
+enum class ListAliasesForDeploymentResponseAliasesItemProtectionBypassValueShareableLinkScopeEnum(
+    @JsonValue val value: String
+) {
     SHAREABLE_LINK("shareable-link");
 
     override fun toString() = value
@@ -211,42 +251,55 @@ enum class ListAliasesForDeploymentResponseAliasesItemProtectionBypassValueShare
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ListAliasesForDeploymentResponseAliasesItemProtectionBypassValueUser(
     val access: ListAliasesForDeploymentResponseAliasesItemProtectionBypassValueUserAccessEnum,
     val createdAt: Double,
     val lastUpdatedAt: Double,
     val lastUpdatedBy: String,
-    val scope: ListAliasesForDeploymentResponseAliasesItemProtectionBypassValueUserScopeEnum
+    val scope: ListAliasesForDeploymentResponseAliasesItemProtectionBypassValueUserScopeEnum,
 ) : SdkResource(), ListAliasesForDeploymentResponseAliasesItemProtectionBypassValue
 
-class ListAliasesForDeploymentResponseAliasesItemProtectionBypassValueUserAccessEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class ListAliasesForDeploymentResponseAliasesItemProtectionBypassValueUserAccessEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is ListAliasesForDeploymentResponseAliasesItemProtectionBypassValueUserAccessEnum && value == other.value
+        other is ListAliasesForDeploymentResponseAliasesItemProtectionBypassValueUserAccessEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val GRANTED = ListAliasesForDeploymentResponseAliasesItemProtectionBypassValueUserAccessEnum("granted")
+        val GRANTED =
+            ListAliasesForDeploymentResponseAliasesItemProtectionBypassValueUserAccessEnum(
+                "granted"
+            )
         @JvmField
-        val REQUESTED = ListAliasesForDeploymentResponseAliasesItemProtectionBypassValueUserAccessEnum("requested")
+        val REQUESTED =
+            ListAliasesForDeploymentResponseAliasesItemProtectionBypassValueUserAccessEnum(
+                "requested"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = ListAliasesForDeploymentResponseAliasesItemProtectionBypassValueUserAccessEnum(value)
+        fun fromValue(value: String) =
+            ListAliasesForDeploymentResponseAliasesItemProtectionBypassValueUserAccessEnum(value)
     }
 }
 
-enum class ListAliasesForDeploymentResponseAliasesItemProtectionBypassValueUserScopeEnum(@JsonValue val value: String) {
+enum class ListAliasesForDeploymentResponseAliasesItemProtectionBypassValueUserScopeEnum(
+    @JsonValue val value: String
+) {
     USER("user");
 
     override fun toString() = value
@@ -254,19 +307,24 @@ enum class ListAliasesForDeploymentResponseAliasesItemProtectionBypassValueUserS
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ListAliasesForDeploymentResponseAliasesItemProtectionBypassValueAliasProtectionOverride(
     val createdAt: Double,
     val createdBy: String,
-    val scope: ListAliasesForDeploymentResponseAliasesItemProtectionBypassValueAliasProtectionOverrideScopeEnum
+    val scope:
+        ListAliasesForDeploymentResponseAliasesItemProtectionBypassValueAliasProtectionOverrideScopeEnum,
 ) : SdkResource(), ListAliasesForDeploymentResponseAliasesItemProtectionBypassValue
 
-enum class ListAliasesForDeploymentResponseAliasesItemProtectionBypassValueAliasProtectionOverrideScopeEnum(@JsonValue val value: String) {
+enum class ListAliasesForDeploymentResponseAliasesItemProtectionBypassValueAliasProtectionOverrideScopeEnum(
+    @JsonValue val value: String
+) {
     ALIAS_PROTECTION_OVERRIDE("alias-protection-override");
 
     override fun toString() = value
@@ -274,20 +332,24 @@ enum class ListAliasesForDeploymentResponseAliasesItemProtectionBypassValueAlias
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ListAliasesForDeploymentResponseAliasesItemProtectionBypassValueEmailInvite(
     val createdAt: Double,
     val lastUpdatedAt: Double,
     val lastUpdatedBy: String,
-    val scope: ListAliasesForDeploymentResponseAliasesItemProtectionBypassValueEmailInviteScopeEnum
+    val scope: ListAliasesForDeploymentResponseAliasesItemProtectionBypassValueEmailInviteScopeEnum,
 ) : SdkResource(), ListAliasesForDeploymentResponseAliasesItemProtectionBypassValue
 
-enum class ListAliasesForDeploymentResponseAliasesItemProtectionBypassValueEmailInviteScopeEnum(@JsonValue val value: String) {
+enum class ListAliasesForDeploymentResponseAliasesItemProtectionBypassValueEmailInviteScopeEnum(
+    @JsonValue val value: String
+) {
     EMAIL_INVITE("email_invite");
 
     override fun toString() = value
@@ -295,36 +357,42 @@ enum class ListAliasesForDeploymentResponseAliasesItemProtectionBypassValueEmail
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 @JsonTypeInfo(use = JsonTypeInfo.Id.NAME, property = "scope", visible = true)
 @JsonSubTypes(
     JsonSubTypes.Type(
-        value = ListAliasesForDeploymentResponseAliasesItemProtectionBypassValueShareableLink::class,
-        name = "shareable-link"
+        value =
+            ListAliasesForDeploymentResponseAliasesItemProtectionBypassValueShareableLink::class,
+        name = "shareable-link",
     ),
     JsonSubTypes.Type(
         value = ListAliasesForDeploymentResponseAliasesItemProtectionBypassValueUser::class,
-        name = "user"
+        name = "user",
     ),
     JsonSubTypes.Type(
-        value = ListAliasesForDeploymentResponseAliasesItemProtectionBypassValueAliasProtectionOverride::class,
-        name = "alias-protection-override"
+        value =
+            ListAliasesForDeploymentResponseAliasesItemProtectionBypassValueAliasProtectionOverride::class,
+        name = "alias-protection-override",
     ),
     JsonSubTypes.Type(
         value = ListAliasesForDeploymentResponseAliasesItemProtectionBypassValueEmailInvite::class,
-        name = "email_invite"
-    )
+        name = "email_invite",
+    ),
 )
 sealed interface ListAliasesForDeploymentResponseAliasesItemProtectionBypassValue
 
-@JsonDeserialize(using = ListAliasesResponseAliasesItemMicrofrontendsApplications.Deserializer::class)
+@JsonDeserialize(
+    using = ListAliasesResponseAliasesItemMicrofrontendsApplications.Deserializer::class
+)
 sealed interface ListAliasesResponseAliasesItemMicrofrontendsApplications {
     /** Chooses the branch this payload is shaped like. */
-    class Deserializer : JsonDeserializer<ListAliasesResponseAliasesItemMicrofrontendsApplications>() {
+    class Deserializer :
+        JsonDeserializer<ListAliasesResponseAliasesItemMicrofrontendsApplications>() {
         override fun deserialize(
             parser: JsonParser,
             context: DeserializationContext,
@@ -332,37 +400,47 @@ sealed interface ListAliasesResponseAliasesItemMicrofrontendsApplications {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isArray -> ListValue(
-                    mapper.convertValue(node, object : TypeReference<List<Map<String, Any>>>() {})
-                )
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    ListAliasesResponseAliasesItemMicrofrontendsApplications::class.java,
-                    "no ListAliasesResponseAliasesItemMicrofrontendsApplications branch accepts this payload")
+                node.isArray ->
+                    ListValue(
+                        mapper.convertValue(
+                            node,
+                            object : TypeReference<List<Map<String, Any>>>() {},
+                        )
+                    )
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        ListAliasesResponseAliasesItemMicrofrontendsApplications::class.java,
+                        "no ListAliasesResponseAliasesItemMicrofrontendsApplications branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class ListValue(
-        @get:JsonValue val value: List<Map<String, Any>>
-    ) : ListAliasesResponseAliasesItemMicrofrontendsApplications
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class ListValue(@get:JsonValue val value: List<Map<String, Any>>) :
+        ListAliasesResponseAliasesItemMicrofrontendsApplications
 
     companion object {
-        fun of(value: List<Map<String, Any>>): ListAliasesResponseAliasesItemMicrofrontendsApplications =
-            ListValue(value)
+        fun of(
+            value: List<Map<String, Any>>
+        ): ListAliasesResponseAliasesItemMicrofrontendsApplications = ListValue(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ListAliasesResponseAliasesItemProtectionBypassValueShareableLink(
     val createdAt: Double,
     val createdBy: String,
     val scope: ListAliasesResponseAliasesItemProtectionBypassValueShareableLinkScopeEnum,
-    val expires: Double? = null
+    val expires: Double? = null,
 ) : SdkResource(), ListAliasesResponseAliasesItemProtectionBypassValue
 
-enum class ListAliasesResponseAliasesItemProtectionBypassValueShareableLinkScopeEnum(@JsonValue val value: String) {
+enum class ListAliasesResponseAliasesItemProtectionBypassValueShareableLinkScopeEnum(
+    @JsonValue val value: String
+) {
     SHAREABLE_LINK("shareable-link");
 
     override fun toString() = value
@@ -370,40 +448,50 @@ enum class ListAliasesResponseAliasesItemProtectionBypassValueShareableLinkScope
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ListAliasesResponseAliasesItemProtectionBypassValueUser(
     val access: ListAliasesResponseAliasesItemProtectionBypassValueUserAccessEnum,
     val createdAt: Double,
     val lastUpdatedAt: Double,
     val lastUpdatedBy: String,
-    val scope: ListAliasesResponseAliasesItemProtectionBypassValueUserScopeEnum
+    val scope: ListAliasesResponseAliasesItemProtectionBypassValueUserScopeEnum,
 ) : SdkResource(), ListAliasesResponseAliasesItemProtectionBypassValue
 
-class ListAliasesResponseAliasesItemProtectionBypassValueUserAccessEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class ListAliasesResponseAliasesItemProtectionBypassValueUserAccessEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is ListAliasesResponseAliasesItemProtectionBypassValueUserAccessEnum && value == other.value
+        other is ListAliasesResponseAliasesItemProtectionBypassValueUserAccessEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val GRANTED = ListAliasesResponseAliasesItemProtectionBypassValueUserAccessEnum("granted")
-        @JvmField val REQUESTED = ListAliasesResponseAliasesItemProtectionBypassValueUserAccessEnum("requested")
+        @JvmField
+        val GRANTED = ListAliasesResponseAliasesItemProtectionBypassValueUserAccessEnum("granted")
+        @JvmField
+        val REQUESTED =
+            ListAliasesResponseAliasesItemProtectionBypassValueUserAccessEnum("requested")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = ListAliasesResponseAliasesItemProtectionBypassValueUserAccessEnum(value)
+        fun fromValue(value: String) =
+            ListAliasesResponseAliasesItemProtectionBypassValueUserAccessEnum(value)
     }
 }
 
-enum class ListAliasesResponseAliasesItemProtectionBypassValueUserScopeEnum(@JsonValue val value: String) {
+enum class ListAliasesResponseAliasesItemProtectionBypassValueUserScopeEnum(
+    @JsonValue val value: String
+) {
     USER("user");
 
     override fun toString() = value
@@ -411,19 +499,23 @@ enum class ListAliasesResponseAliasesItemProtectionBypassValueUserScopeEnum(@Jso
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ListAliasesResponseAliasesItemProtectionBypassValueAliasProtectionOverride(
     val createdAt: Double,
     val createdBy: String,
-    val scope: ListAliasesResponseAliasesItemProtectionBypassValueAliasProtectionOverrideScopeEnum
+    val scope: ListAliasesResponseAliasesItemProtectionBypassValueAliasProtectionOverrideScopeEnum,
 ) : SdkResource(), ListAliasesResponseAliasesItemProtectionBypassValue
 
-enum class ListAliasesResponseAliasesItemProtectionBypassValueAliasProtectionOverrideScopeEnum(@JsonValue val value: String) {
+enum class ListAliasesResponseAliasesItemProtectionBypassValueAliasProtectionOverrideScopeEnum(
+    @JsonValue val value: String
+) {
     ALIAS_PROTECTION_OVERRIDE("alias-protection-override");
 
     override fun toString() = value
@@ -431,20 +523,24 @@ enum class ListAliasesResponseAliasesItemProtectionBypassValueAliasProtectionOve
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ListAliasesResponseAliasesItemProtectionBypassValueEmailInvite(
     val createdAt: Double,
     val lastUpdatedAt: Double,
     val lastUpdatedBy: String,
-    val scope: ListAliasesResponseAliasesItemProtectionBypassValueEmailInviteScopeEnum
+    val scope: ListAliasesResponseAliasesItemProtectionBypassValueEmailInviteScopeEnum,
 ) : SdkResource(), ListAliasesResponseAliasesItemProtectionBypassValue
 
-enum class ListAliasesResponseAliasesItemProtectionBypassValueEmailInviteScopeEnum(@JsonValue val value: String) {
+enum class ListAliasesResponseAliasesItemProtectionBypassValueEmailInviteScopeEnum(
+    @JsonValue val value: String
+) {
     EMAIL_INVITE("email_invite");
 
     override fun toString() = value
@@ -452,8 +548,9 @@ enum class ListAliasesResponseAliasesItemProtectionBypassValueEmailInviteScopeEn
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
@@ -461,73 +558,63 @@ enum class ListAliasesResponseAliasesItemProtectionBypassValueEmailInviteScopeEn
 @JsonSubTypes(
     JsonSubTypes.Type(
         value = ListAliasesResponseAliasesItemProtectionBypassValueShareableLink::class,
-        name = "shareable-link"
+        name = "shareable-link",
     ),
-    JsonSubTypes.Type(value = ListAliasesResponseAliasesItemProtectionBypassValueUser::class, name = "user"),
+    JsonSubTypes.Type(
+        value = ListAliasesResponseAliasesItemProtectionBypassValueUser::class,
+        name = "user",
+    ),
     JsonSubTypes.Type(
         value = ListAliasesResponseAliasesItemProtectionBypassValueAliasProtectionOverride::class,
-        name = "alias-protection-override"
+        name = "alias-protection-override",
     ),
     JsonSubTypes.Type(
         value = ListAliasesResponseAliasesItemProtectionBypassValueEmailInvite::class,
-        name = "email_invite"
-    )
+        name = "email_invite",
+    ),
 )
 sealed interface ListAliasesResponseAliasesItemProtectionBypassValue
 
-/**
- * Optional instructions for revoking and regenerating a shareable link
- */
+/** Optional instructions for revoking and regenerating a shareable link */
 data class PatchUrlProtectionBypassBodyWithTtlRevoke(
-    /**
-     * Sharebale link to revoked
-     */
+    /** Sharebale link to revoked */
     val secret: String,
     /**
      * Whether or not a new shareable link should be created after the provided secret is revoked
      */
-    val regenerate: Boolean
+    val regenerate: Boolean,
 ) : SdkResource()
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class PatchUrlProtectionBypassBodyWithTtl(
     /**
-     * Optional time the shareable link is valid for in seconds. If not provided, the shareable link will never expire.
+     * Optional time the shareable link is valid for in seconds. If not provided, the shareable link
+     * will never expire.
      */
     val ttl: Double? = null,
-    /**
-     * Optional instructions for revoking and regenerating a shareable link
-     */
-    val revoke: PatchUrlProtectionBypassBodyWithTtlRevoke? = null
+    /** Optional instructions for revoking and regenerating a shareable link */
+    val revoke: PatchUrlProtectionBypassBodyWithTtlRevoke? = null,
 ) : SdkResource(), PatchUrlProtectionBypassBody
 
-/**
- * Instructions for creating a user scoped protection bypass
- */
+/** Instructions for creating a user scoped protection bypass */
 data class PatchUrlProtectionBypassBodyWithScopeScope(
-    /**
-     * Invitation status for the user scoped bypass.
-     */
+    /** Invitation status for the user scoped bypass. */
     val access: PatchUrlProtectionBypassBodyWithScopeScopeAccessEnum,
-    /**
-     * Specified user id for the scoped bypass.
-     */
+    /** Specified user id for the scoped bypass. */
     val userId: String? = null,
-    /**
-     * Specified email for the scoped bypass.
-     */
-    val email: String? = null
+    /** Specified email for the scoped bypass. */
+    val email: String? = null,
 ) : SdkResource()
 
-/**
- * Invitation status for the user scoped bypass.
- */
-class PatchUrlProtectionBypassBodyWithScopeScopeAccessEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** Invitation status for the user scoped bypass. */
+class PatchUrlProtectionBypassBodyWithScopeScopeAccessEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is PatchUrlProtectionBypassBodyWithScopeScopeAccessEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -536,47 +623,52 @@ class PatchUrlProtectionBypassBodyWithScopeScopeAccessEnum private constructor(
         @JvmField val GRANTED = PatchUrlProtectionBypassBodyWithScopeScopeAccessEnum("granted")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = PatchUrlProtectionBypassBodyWithScopeScopeAccessEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = PatchUrlProtectionBypassBodyWithScopeScopeAccessEnum(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class PatchUrlProtectionBypassBodyWithScope(
-    /**
-     * Instructions for creating a user scoped protection bypass
-     */
+    /** Instructions for creating a user scoped protection bypass */
     val scope: PatchUrlProtectionBypassBodyWithScopeScope
 ) : SdkResource(), PatchUrlProtectionBypassBody
 
 data class PatchUrlProtectionBypassBodyWithOverrideOverride(
     val scope: PatchUrlProtectionBypassBodyWithOverrideOverrideScopeEnum,
-    val action: PatchUrlProtectionBypassBodyWithOverrideOverrideActionEnum
+    val action: PatchUrlProtectionBypassBodyWithOverrideOverrideActionEnum,
 ) : SdkResource()
 
-class PatchUrlProtectionBypassBodyWithOverrideOverrideScopeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class PatchUrlProtectionBypassBodyWithOverrideOverrideScopeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is PatchUrlProtectionBypassBodyWithOverrideOverrideScopeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val ALIAS_PROTECTION_OVERRIDE = PatchUrlProtectionBypassBodyWithOverrideOverrideScopeEnum("alias-protection-override")
+        val ALIAS_PROTECTION_OVERRIDE =
+            PatchUrlProtectionBypassBodyWithOverrideOverrideScopeEnum("alias-protection-override")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = PatchUrlProtectionBypassBodyWithOverrideOverrideScopeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            PatchUrlProtectionBypassBodyWithOverrideOverrideScopeEnum(value)
     }
 }
 
-class PatchUrlProtectionBypassBodyWithOverrideOverrideActionEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class PatchUrlProtectionBypassBodyWithOverrideOverrideActionEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is PatchUrlProtectionBypassBodyWithOverrideOverrideActionEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -585,11 +677,14 @@ class PatchUrlProtectionBypassBodyWithOverrideOverrideActionEnum private constru
         @JvmField val REVOKE = PatchUrlProtectionBypassBodyWithOverrideOverrideActionEnum("revoke")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = PatchUrlProtectionBypassBodyWithOverrideOverrideActionEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            PatchUrlProtectionBypassBodyWithOverrideOverrideActionEnum(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class PatchUrlProtectionBypassBodyWithOverride(
     val override: PatchUrlProtectionBypassBodyWithOverrideOverride
 ) : SdkResource(), PatchUrlProtectionBypassBody
@@ -598,6 +693,6 @@ data class PatchUrlProtectionBypassBodyWithOverride(
 @JsonSubTypes(
     JsonSubTypes.Type(value = PatchUrlProtectionBypassBodyWithTtl::class),
     JsonSubTypes.Type(value = PatchUrlProtectionBypassBodyWithScope::class),
-    JsonSubTypes.Type(value = PatchUrlProtectionBypassBodyWithOverride::class)
+    JsonSubTypes.Type(value = PatchUrlProtectionBypassBodyWithOverride::class),
 )
 sealed interface PatchUrlProtectionBypassBody

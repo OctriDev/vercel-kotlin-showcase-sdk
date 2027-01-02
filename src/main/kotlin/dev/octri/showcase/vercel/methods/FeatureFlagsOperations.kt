@@ -27,9 +27,9 @@ import kotlinx.coroutines.flow.Flow
 
 internal object FeatureFlagsListFlagsV2Operation {
     /**
-     * Lists a project's feature flags with cursor-based pagination. Use `state`, `search`, `tags`, or maintainer and
-     * creator filters to narrow the results, and pass the returned pagination cursor to continue through the list. The
-     * `state` filter defaults to `active`.
+     * Lists a project's feature flags with cursor-based pagination. Use `state`, `search`, `tags`,
+     * or maintainer and creator filters to narrow the results, and pass the returned pagination
+     * cursor to continue through the list. The `state` filter defaults to `active`.
      *
      * Retrieve feature flags for a project. Returns an opaque cursor for pagination.
      *
@@ -38,14 +38,12 @@ internal object FeatureFlagsListFlagsV2Operation {
      * @param limit Maximum number of flags to return.
      * @param cursor Pagination cursor to continue from.
      * @param search Search flags by their slug or description. Case-insensitive.
-     * @param tags Filter flags by tag. Repeat the parameter for multiple tags (all
-     *   must match).
-     * @param createdBy Filter flags by the id of the entity that created them (a
-     *   user or team id).
-     * @param maintainerIds Filter flags by maintainer user id. Repeat the parameter
-     *   for multiple maintainers (any may match).
-     * @param includeMarketplaceFlags Whether to include Marketplace experimentation
-     *   items in the paginated response. Defaults to false.
+     * @param tags Filter flags by tag. Repeat the parameter for multiple tags (all must match).
+     * @param createdBy Filter flags by the id of the entity that created them (a user or team id).
+     * @param maintainerIds Filter flags by maintainer user id. Repeat the parameter for multiple
+     *   maintainers (any may match).
+     * @param includeMarketplaceFlags Whether to include Marketplace experimentation items in the
+     *   paginated response. Defaults to false.
      * @param teamId The Team identifier to perform the request on behalf of.
      * @param slug The Team slug to perform the request on behalf of.
      */
@@ -62,26 +60,30 @@ internal object FeatureFlagsListFlagsV2Operation {
         includeMarketplaceFlags: Boolean? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): FeatureFlags.ListFlagsV2Response {
         return listFlagsV2WithRawResponse(
-            clientConfig,
-            projectIdOrName,
-            state,
-            limit,
-            cursor,
-            search,
-            tags,
-            createdBy,
-            maintainerIds,
-            includeMarketplaceFlags,
-            teamId,
-            slug,
-            options
-        ).data
+                clientConfig,
+                projectIdOrName,
+                state,
+                limit,
+                cursor,
+                search,
+                tags,
+                createdBy,
+                maintainerIds,
+                includeMarketplaceFlags,
+                teamId,
+                slug,
+                options,
+            )
+            .data
     }
 
-    /** [listFlagsV2], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [listFlagsV2], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun listFlagsV2WithRawResponse(
         clientConfig: ClientConfig,
         projectIdOrName: String,
@@ -95,7 +97,7 @@ internal object FeatureFlagsListFlagsV2Operation {
         includeMarketplaceFlags: Boolean? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<FeatureFlags.ListFlagsV2Response> {
         if (limit != null) {
             Validation.validateRange("limit", limit, Validation.RangeOpts(min = 1.0, max = 100.0))
@@ -110,7 +112,11 @@ internal object FeatureFlagsListFlagsV2Operation {
         }
 
         if (maintainerIds != null) {
-            Validation.validateItems("maintainerIds", maintainerIds, Validation.LengthOpts(max = 25))
+            Validation.validateItems(
+                "maintainerIds",
+                maintainerIds,
+                Validation.LengthOpts(max = 25),
+            )
         }
 
         return SdkClient.request<FeatureFlags.ListFlagsV2Response>(
@@ -120,28 +126,29 @@ internal object FeatureFlagsListFlagsV2Operation {
                     "/${SdkClient.encodePathSegment(projectIdOrName, name = "projectIdOrName")}" +
                     "/feature-flags/flags",
                 config = clientConfig,
-                query = mapOf(
-                    "state" to SdkClient.queryValue(state),
-                    "limit" to SdkClient.queryValue(limit),
-                    "cursor" to SdkClient.queryValue(cursor),
-                    "search" to SdkClient.queryValue(search),
-                    "tags" to SdkClient.queryValue(tags),
-                    "createdBy" to SdkClient.queryValue(createdBy),
-                    "maintainerIds" to SdkClient.queryValue(maintainerIds),
-                    "includeMarketplaceFlags" to
-                            SdkClient.queryValue(includeMarketplaceFlags),
-                            "teamId" to SdkClient.queryValue(teamId),
-                            "slug" to SdkClient.queryValue(slug)),
+                query =
+                    mapOf(
+                        "state" to SdkClient.queryValue(state),
+                        "limit" to SdkClient.queryValue(limit),
+                        "cursor" to SdkClient.queryValue(cursor),
+                        "search" to SdkClient.queryValue(search),
+                        "tags" to SdkClient.queryValue(tags),
+                        "createdBy" to SdkClient.queryValue(createdBy),
+                        "maintainerIds" to SdkClient.queryValue(maintainerIds),
+                        "includeMarketplaceFlags" to SdkClient.queryValue(includeMarketplaceFlags),
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
                 operationId = "listFlagsV2",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Lists a project's feature flags with cursor-based pagination. Use `state`, `search`, `tags`, or maintainer and
-     * creator filters to narrow the results, and pass the returned pagination cursor to continue through the list. The
-     * `state` filter defaults to `active`.
+     * Lists a project's feature flags with cursor-based pagination. Use `state`, `search`, `tags`,
+     * or maintainer and creator filters to narrow the results, and pass the returned pagination
+     * cursor to continue through the list. The `state` filter defaults to `active`.
      *
      * Retrieve feature flags for a project. Returns an opaque cursor for pagination.
      *
@@ -150,14 +157,12 @@ internal object FeatureFlagsListFlagsV2Operation {
      * @param limit Maximum number of flags to return.
      * @param cursor Pagination cursor to continue from.
      * @param search Search flags by their slug or description. Case-insensitive.
-     * @param tags Filter flags by tag. Repeat the parameter for multiple tags (all
-     *   must match).
-     * @param createdBy Filter flags by the id of the entity that created them (a
-     *   user or team id).
-     * @param maintainerIds Filter flags by maintainer user id. Repeat the parameter
-     *   for multiple maintainers (any may match).
-     * @param includeMarketplaceFlags Whether to include Marketplace experimentation
-     *   items in the paginated response. Defaults to false.
+     * @param tags Filter flags by tag. Repeat the parameter for multiple tags (all must match).
+     * @param createdBy Filter flags by the id of the entity that created them (a user or team id).
+     * @param maintainerIds Filter flags by maintainer user id. Repeat the parameter for multiple
+     *   maintainers (any may match).
+     * @param includeMarketplaceFlags Whether to include Marketplace experimentation items in the
+     *   paginated response. Defaults to false.
      * @param teamId The Team identifier to perform the request on behalf of.
      * @param slug The Team slug to perform the request on behalf of.
      */
@@ -174,7 +179,7 @@ internal object FeatureFlagsListFlagsV2Operation {
         includeMarketplaceFlags: Boolean? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<ListFlagsV2ResponseDataItem> =
         sdkItems(
             listFlagsV2Pages(
@@ -190,7 +195,7 @@ internal object FeatureFlagsListFlagsV2Operation {
                 includeMarketplaceFlags,
                 teamId,
                 slug,
-                options
+                options,
             )
         )
 
@@ -208,52 +213,53 @@ internal object FeatureFlagsListFlagsV2Operation {
         includeMarketplaceFlags: Boolean? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<FeatureFlags.ListFlagsV2Response, ListFlagsV2ResponseDataItem>> = sdkPages(cursor) { position ->
-        val answer = listFlagsV2(
-            clientConfig,
-            projectIdOrName,
-            state,
-            limit,
-            position,
-            search,
-            tags,
-            createdBy,
-            maintainerIds,
-            includeMarketplaceFlags,
-            teamId,
-            slug,
-            options
-        )
-        val found = answer.data.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next = answer.pagination.next?.takeIf { it.isNotEmpty() }
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<FeatureFlags.ListFlagsV2Response, ListFlagsV2ResponseDataItem>> =
+        sdkPages(cursor) { position ->
+            val answer =
+                listFlagsV2(
+                    clientConfig,
+                    projectIdOrName,
+                    state,
+                    limit,
+                    position,
+                    search,
+                    tags,
+                    createdBy,
+                    maintainerIds,
+                    includeMarketplaceFlags,
+                    teamId,
+                    slug,
+                    options,
+                )
+            val found = answer.data.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next = answer.pagination.next?.takeIf { it.isNotEmpty() }
+            Triple(answer, found, next)
+        }
 }
 
 internal object FeatureFlagsListFlagsOperation {
     /**
-     * Lists feature flags for a project, with optional filtering by state, slug or description, and tags. Use the
-     * `cursor` to continue through paginated results, or omit `limit` to retrieve all flags. The `withMetadata`
-     * parameter is deprecated; resolve creator identity separately or use the single-flag endpoint when you need that
-     * metadata.
+     * Lists feature flags for a project, with optional filtering by state, slug or description, and
+     * tags. Use the `cursor` to continue through paginated results, or omit `limit` to retrieve all
+     * flags. The `withMetadata` parameter is deprecated; resolve creator identity separately or use
+     * the single-flag endpoint when you need that metadata.
      *
-     * Retrieve feature flags for a project. The list can be filtered by state and supports pagination.
+     * Retrieve feature flags for a project. The list can be filtered by state and supports
+     * pagination.
      *
      * @param projectIdOrName The project id or name
      * @param state The state of the flags to retrieve. Defaults to `active`.
-     * @param withMetadata Deprecated. Whether to include creator metadata in each
-     *   flag in the response. Resolve creator identity client-side (e.g. via the team
-     *   members endpoint) instead; this parameter will be removed in a future release.
-     *   Use `GET /v1/projects/:id/feature-flags/flags/:flagIdOrSlug?withMetadata=true`
-     *   for single-flag lookups that need creator metadata.
-     * @param limit Maximum number of flags to return. When not set, all flags are
-     *   returned.
+     * @param withMetadata Deprecated. Whether to include creator metadata in each flag in the
+     *   response. Resolve creator identity client-side (e.g. via the team members endpoint)
+     *   instead; this parameter will be removed in a future release. Use `GET
+     *   /v1/projects/:id/feature-flags/flags/:flagIdOrSlug?withMetadata=true` for single-flag
+     *   lookups that need creator metadata.
+     * @param limit Maximum number of flags to return. When not set, all flags are returned.
      * @param cursor Pagination cursor to continue from.
      * @param search Search flags by their slug or description. Case-insensitive.
-     * @param tags Filter flags by tag. Repeat the parameter for multiple tags (all
-     *   must match).
+     * @param tags Filter flags by tag. Repeat the parameter for multiple tags (all must match).
      * @param teamId The Team identifier to perform the request on behalf of.
      * @param slug The Team slug to perform the request on behalf of.
      */
@@ -268,24 +274,28 @@ internal object FeatureFlagsListFlagsOperation {
         tags: List<String>? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): FeatureFlags.ListFlagsResponse {
         return listFlagsWithRawResponse(
-            clientConfig,
-            projectIdOrName,
-            state,
-            withMetadata,
-            limit,
-            cursor,
-            search,
-            tags,
-            teamId,
-            slug,
-            options
-        ).data
+                clientConfig,
+                projectIdOrName,
+                state,
+                withMetadata,
+                limit,
+                cursor,
+                search,
+                tags,
+                teamId,
+                slug,
+                options,
+            )
+            .data
     }
 
-    /** [listFlags], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [listFlags], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun listFlagsWithRawResponse(
         clientConfig: ClientConfig,
         projectIdOrName: String,
@@ -297,7 +307,7 @@ internal object FeatureFlagsListFlagsOperation {
         tags: List<String>? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<FeatureFlags.ListFlagsResponse> {
         if (limit != null) {
             Validation.validateRange("limit", limit, Validation.RangeOpts(min = 1.0, max = 100.0))
@@ -314,43 +324,43 @@ internal object FeatureFlagsListFlagsOperation {
                     "/${SdkClient.encodePathSegment(projectIdOrName, name = "projectIdOrName")}" +
                     "/feature-flags/flags",
                 config = clientConfig,
-                query = mapOf(
-                    "state" to SdkClient.queryValue(state),
-                    "withMetadata" to SdkClient.queryValue(withMetadata),
-                    "limit" to SdkClient.queryValue(limit),
-                    "cursor" to SdkClient.queryValue(cursor),
-                    "search" to SdkClient.queryValue(search),
-                    "tags" to SdkClient.queryValue(tags),
-                    "teamId" to SdkClient.queryValue(teamId),
-                    "slug" to SdkClient.queryValue(slug)
-                ),
+                query =
+                    mapOf(
+                        "state" to SdkClient.queryValue(state),
+                        "withMetadata" to SdkClient.queryValue(withMetadata),
+                        "limit" to SdkClient.queryValue(limit),
+                        "cursor" to SdkClient.queryValue(cursor),
+                        "search" to SdkClient.queryValue(search),
+                        "tags" to SdkClient.queryValue(tags),
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
                 operationId = "listFlags",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Lists feature flags for a project, with optional filtering by state, slug or description, and tags. Use the
-     * `cursor` to continue through paginated results, or omit `limit` to retrieve all flags. The `withMetadata`
-     * parameter is deprecated; resolve creator identity separately or use the single-flag endpoint when you need that
-     * metadata.
+     * Lists feature flags for a project, with optional filtering by state, slug or description, and
+     * tags. Use the `cursor` to continue through paginated results, or omit `limit` to retrieve all
+     * flags. The `withMetadata` parameter is deprecated; resolve creator identity separately or use
+     * the single-flag endpoint when you need that metadata.
      *
-     * Retrieve feature flags for a project. The list can be filtered by state and supports pagination.
+     * Retrieve feature flags for a project. The list can be filtered by state and supports
+     * pagination.
      *
      * @param projectIdOrName The project id or name
      * @param state The state of the flags to retrieve. Defaults to `active`.
-     * @param withMetadata Deprecated. Whether to include creator metadata in each
-     *   flag in the response. Resolve creator identity client-side (e.g. via the team
-     *   members endpoint) instead; this parameter will be removed in a future release.
-     *   Use `GET /v1/projects/:id/feature-flags/flags/:flagIdOrSlug?withMetadata=true`
-     *   for single-flag lookups that need creator metadata.
-     * @param limit Maximum number of flags to return. When not set, all flags are
-     *   returned.
+     * @param withMetadata Deprecated. Whether to include creator metadata in each flag in the
+     *   response. Resolve creator identity client-side (e.g. via the team members endpoint)
+     *   instead; this parameter will be removed in a future release. Use `GET
+     *   /v1/projects/:id/feature-flags/flags/:flagIdOrSlug?withMetadata=true` for single-flag
+     *   lookups that need creator metadata.
+     * @param limit Maximum number of flags to return. When not set, all flags are returned.
      * @param cursor Pagination cursor to continue from.
      * @param search Search flags by their slug or description. Case-insensitive.
-     * @param tags Filter flags by tag. Repeat the parameter for multiple tags (all
-     *   must match).
+     * @param tags Filter flags by tag. Repeat the parameter for multiple tags (all must match).
      * @param teamId The Team identifier to perform the request on behalf of.
      * @param slug The Team slug to perform the request on behalf of.
      */
@@ -365,7 +375,7 @@ internal object FeatureFlagsListFlagsOperation {
         tags: List<String>? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<Flag> =
         sdkItems(
             listFlagsPages(
@@ -379,7 +389,7 @@ internal object FeatureFlagsListFlagsOperation {
                 tags,
                 teamId,
                 slug,
-                options
+                options,
             )
         )
 
@@ -395,51 +405,54 @@ internal object FeatureFlagsListFlagsOperation {
         tags: List<String>? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<FeatureFlags.ListFlagsResponse, Flag>> = sdkPages(cursor) { position ->
-        val answer = listFlags(
-            clientConfig,
-            projectIdOrName,
-            state,
-            withMetadata,
-            limit,
-            position,
-            search,
-            tags,
-            teamId,
-            slug,
-            options
-        )
-        val found = answer.data.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next = answer.pagination.next?.takeIf { it.isNotEmpty() }
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<FeatureFlags.ListFlagsResponse, Flag>> =
+        sdkPages(cursor) { position ->
+            val answer =
+                listFlags(
+                    clientConfig,
+                    projectIdOrName,
+                    state,
+                    withMetadata,
+                    limit,
+                    position,
+                    search,
+                    tags,
+                    teamId,
+                    slug,
+                    options,
+                )
+            val found = answer.data.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next = answer.pagination.next?.takeIf { it.isNotEmpty() }
+            Triple(answer, found, next)
+        }
 }
 
 internal object FeatureFlagsCreateFlagOperation {
     /**
-     * Creates a feature flag for a project with a unique project-level slug, a flag kind, and environment
-     * configuration. Supply `slug`, `kind`, and `environments`; the flag kind must be boolean, string, number, or JSON.
-     * Configure optional variants, state, maintainers, and tags as needed.
+     * Creates a feature flag for a project with a unique project-level slug, a flag kind, and
+     * environment configuration. Supply `slug`, `kind`, and `environments`; the flag kind must be
+     * boolean, string, number, or JSON. Configure optional variants, state, maintainers, and tags
+     * as needed.
      *
-     * Create a new feature flag for a project. The flag must have a unique slug within the project and specify its kind
-     * (boolean, string, number, or json).
+     * Create a new feature flag for a project. The flag must have a unique slug within the project
+     * and specify its kind (boolean, string, number, or json).
      *
      * @param projectIdOrName The project id or name
-     * @param slug A unique (per project) key for the flag, composed of letters,
-     *   numbers, dashes, and underscores
+     * @param slug A unique (per project) key for the flag, composed of letters, numbers, dashes,
+     *   and underscores
      * @param kind The kind of flag
      * @param environments The configuration for the flag in different environments
      * @param teamId The Team identifier to perform the request on behalf of.
      * @param slug2 The Team slug to perform the request on behalf of.
      * @param variants The variants of the flag
-     * @param seed A random seed to prevent split points in different flags from
-     *   having the same targets
+     * @param seed A random seed to prevent split points in different flags from having the same
+     *   targets
      * @param description A description of the flag
      * @param maintainerIds The user ids of the maintainers of the flag
-     * @param permanent Whether this flag is marked as permanent, indicating it
-     *   should not be removed
+     * @param permanent Whether this flag is marked as permanent, indicating it should not be
+     *   removed
      * @param tags Tags for categorizing the flag
      */
     suspend fun createFlag(
@@ -457,28 +470,32 @@ internal object FeatureFlagsCreateFlagOperation {
         maintainerIds: List<String>? = null,
         permanent: Boolean? = null,
         tags: List<String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): FeatureFlags.CreateFlagResponse {
         return createFlagWithRawResponse(
-            clientConfig,
-            projectIdOrName,
-            slug,
-            kind,
-            environments,
-            teamId,
-            slug2,
-            variants,
-            seed,
-            description,
-            state,
-            maintainerIds,
-            permanent,
-            tags,
-            options
-        ).data
+                clientConfig,
+                projectIdOrName,
+                slug,
+                kind,
+                environments,
+                teamId,
+                slug2,
+                variants,
+                seed,
+                description,
+                state,
+                maintainerIds,
+                permanent,
+                tags,
+                options,
+            )
+            .data
     }
 
-    /** [createFlag], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [createFlag], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun createFlagWithRawResponse(
         clientConfig: ClientConfig,
         projectIdOrName: String,
@@ -494,7 +511,7 @@ internal object FeatureFlagsCreateFlagOperation {
         maintainerIds: List<String>? = null,
         permanent: Boolean? = null,
         tags: List<String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<FeatureFlags.CreateFlagResponse> {
         Validation.validatePattern("slug", slug, "^[a-zA-Z0-9_-]{1,512}$")
 
@@ -517,21 +534,26 @@ internal object FeatureFlagsCreateFlagOperation {
                     "/${SdkClient.encodePathSegment(projectIdOrName, name = "projectIdOrName")}" +
                     "/feature-flags/flags",
                 config = clientConfig,
-                query = mapOf("teamId" to SdkClient.queryValue(teamId), "slug" to SdkClient.queryValue(slug2)),
-                body = SdkClient.bodyMap(
-                    "slug" to slug,
-                    "kind" to kind,
-                    "environments" to environments,
-                    "variants" to SdkClient.omitIfNull(variants),
-                    "seed" to SdkClient.omitIfNull(seed),
-                    "description" to SdkClient.omitIfNull(description),
-                    "state" to SdkClient.omitIfNull(state),
-                    "maintainerIds" to SdkClient.omitIfNull(maintainerIds),
-                    "permanent" to SdkClient.omitIfNull(permanent),
-                    "tags" to SdkClient.omitIfNull(tags)
-                ),
+                query =
+                    mapOf(
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug2),
+                    ),
+                body =
+                    SdkClient.bodyMap(
+                        "slug" to slug,
+                        "kind" to kind,
+                        "environments" to environments,
+                        "variants" to SdkClient.omitIfNull(variants),
+                        "seed" to SdkClient.omitIfNull(seed),
+                        "description" to SdkClient.omitIfNull(description),
+                        "state" to SdkClient.omitIfNull(state),
+                        "maintainerIds" to SdkClient.omitIfNull(maintainerIds),
+                        "permanent" to SdkClient.omitIfNull(permanent),
+                        "tags" to SdkClient.omitIfNull(tags),
+                    ),
                 operationId = "createFlag",
-                options = options
+                options = options,
             )
         )
     }
@@ -539,16 +561,15 @@ internal object FeatureFlagsCreateFlagOperation {
 
 internal object FeatureFlagsGetFlagOperation {
     /**
-     * Retrieves a feature flag by its ID or slug within a project. Use `ifMatch` to send an ETag condition and
-     * `withMetadata` to include metadata in the response. The result contains the flag configuration, including its
-     * environments, variants, and current state.
+     * Retrieves a feature flag by its ID or slug within a project. Use `ifMatch` to send an ETag
+     * condition and `withMetadata` to include metadata in the response. The result contains the
+     * flag configuration, including its environments, variants, and current state.
      *
      * Retrieve a specific feature flag by its ID or slug.
      *
      * @param projectIdOrName The project id or name
      * @param flagIdOrSlug The flag id or name
-     * @param ifMatch Etag to match, can be used interchangeably with the `if-match`
-     *   header
+     * @param ifMatch Etag to match, can be used interchangeably with the `if-match` header
      * @param withMetadata Whether to include metadata in the response
      * @param teamId The Team identifier to perform the request on behalf of.
      * @param slug The Team slug to perform the request on behalf of.
@@ -561,21 +582,25 @@ internal object FeatureFlagsGetFlagOperation {
         withMetadata: Boolean? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flag {
         return getFlagWithRawResponse(
-            clientConfig,
-            projectIdOrName,
-            flagIdOrSlug,
-            ifMatch,
-            withMetadata,
-            teamId,
-            slug,
-            options
-        ).data
+                clientConfig,
+                projectIdOrName,
+                flagIdOrSlug,
+                ifMatch,
+                withMetadata,
+                teamId,
+                slug,
+                options,
+            )
+            .data
     }
 
-    /** [getFlag], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [getFlag], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun getFlagWithRawResponse(
         clientConfig: ClientConfig,
         projectIdOrName: String,
@@ -584,7 +609,7 @@ internal object FeatureFlagsGetFlagOperation {
         withMetadata: Boolean? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Flag> {
         return SdkClient.request<Flag>(
             SdkClient.RequestSpec(
@@ -594,14 +619,15 @@ internal object FeatureFlagsGetFlagOperation {
                     "/feature-flags/flags" +
                     "/${SdkClient.encodePathSegment(flagIdOrSlug, name = "flagIdOrSlug")}",
                 config = clientConfig,
-                query = mapOf(
-                    "ifMatch" to SdkClient.queryValue(ifMatch),
-                    "withMetadata" to SdkClient.queryValue(withMetadata),
-                    "teamId" to SdkClient.queryValue(teamId),
-                    "slug" to SdkClient.queryValue(slug)
-                ),
+                query =
+                    mapOf(
+                        "ifMatch" to SdkClient.queryValue(ifMatch),
+                        "withMetadata" to SdkClient.queryValue(withMetadata),
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
                 operationId = "getFlag",
-                options = options
+                options = options,
             )
         )
     }
@@ -609,17 +635,18 @@ internal object FeatureFlagsGetFlagOperation {
 
 internal object FeatureFlagsUpdateFlagOperation {
     /**
-     * Updates selected properties of an existing feature flag without requiring the full configuration. Supply only the
-     * fields to change, such as `variants`, `environments`, or `state`; any environment configuration you provide must
-     * include its required settings. Use `ifMatch` when you need to condition the update on an ETag.
+     * Updates selected properties of an existing feature flag without requiring the full
+     * configuration. Supply only the fields to change, such as `variants`, `environments`, or
+     * `state`; any environment configuration you provide must include its required settings. Use
+     * `ifMatch` when you need to condition the update on an ETag.
      *
-     * Update an existing feature flag. This endpoint supports partial updates, allowing you to modify specific
-     * properties like variants, environments, or state without providing the full flag configuration.
+     * Update an existing feature flag. This endpoint supports partial updates, allowing you to
+     * modify specific properties like variants, environments, or state without providing the full
+     * flag configuration.
      *
      * @param projectIdOrName The project id or name
      * @param flagIdOrSlug The flag id or name
-     * @param ifMatch Etag to match, can be used interchangeably with the `if-match`
-     *   header
+     * @param ifMatch Etag to match, can be used interchangeably with the `if-match` header
      * @param withMetadata Whether to include metadata in the response
      * @param teamId The Team identifier to perform the request on behalf of.
      * @param slug The Team slug to perform the request on behalf of.
@@ -627,12 +654,12 @@ internal object FeatureFlagsUpdateFlagOperation {
      * @param message Additional message for this version
      * @param variants The variants of the flag
      * @param environments The configuration for the flag in different environments
-     * @param seed A random seed to prevent split points in different flags from
-     *   having the same targets
+     * @param seed A random seed to prevent split points in different flags from having the same
+     *   targets
      * @param description A description of the flag
      * @param maintainerIds The user ids of the maintainers of the flag
-     * @param permanent Whether this flag is marked as permanent, indicating it
-     *   should not be removed
+     * @param permanent Whether this flag is marked as permanent, indicating it should not be
+     *   removed
      * @param tags Tags for categorizing the flag
      */
     suspend fun updateFlag(
@@ -653,31 +680,35 @@ internal object FeatureFlagsUpdateFlagOperation {
         maintainerIds: List<String>? = null,
         permanent: Boolean? = null,
         tags: List<String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): FeatureFlags.UpdateFlagResponse {
         return updateFlagWithRawResponse(
-            clientConfig,
-            projectIdOrName,
-            flagIdOrSlug,
-            ifMatch,
-            withMetadata,
-            teamId,
-            slug,
-            createdBy,
-            message,
-            variants,
-            environments,
-            seed,
-            description,
-            state,
-            maintainerIds,
-            permanent,
-            tags,
-            options
-        ).data
+                clientConfig,
+                projectIdOrName,
+                flagIdOrSlug,
+                ifMatch,
+                withMetadata,
+                teamId,
+                slug,
+                createdBy,
+                message,
+                variants,
+                environments,
+                seed,
+                description,
+                state,
+                maintainerIds,
+                permanent,
+                tags,
+                options,
+            )
+            .data
     }
 
-    /** [updateFlag], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [updateFlag], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun updateFlagWithRawResponse(
         clientConfig: ClientConfig,
         projectIdOrName: String,
@@ -696,7 +727,7 @@ internal object FeatureFlagsUpdateFlagOperation {
         maintainerIds: List<String>? = null,
         permanent: Boolean? = null,
         tags: List<String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<FeatureFlags.UpdateFlagResponse> {
         if (seed != null) {
             Validation.validateRange("seed", seed, Validation.RangeOpts(min = 0.0, max = 100000.0))
@@ -718,26 +749,28 @@ internal object FeatureFlagsUpdateFlagOperation {
                     "/feature-flags/flags" +
                     "/${SdkClient.encodePathSegment(flagIdOrSlug, name = "flagIdOrSlug")}",
                 config = clientConfig,
-                query = mapOf(
-                    "ifMatch" to SdkClient.queryValue(ifMatch),
-                    "withMetadata" to SdkClient.queryValue(withMetadata),
-                    "teamId" to SdkClient.queryValue(teamId),
-                    "slug" to SdkClient.queryValue(slug)
-                ),
-                body = SdkClient.bodyMap(
-                    "createdBy" to SdkClient.omitIfNull(createdBy),
-                    "message" to SdkClient.omitIfNull(message),
-                    "variants" to SdkClient.omitIfNull(variants),
-                    "environments" to SdkClient.omitIfNull(environments),
-                    "seed" to SdkClient.omitIfNull(seed),
-                    "description" to SdkClient.omitIfNull(description),
-                    "state" to SdkClient.omitIfNull(state),
-                    "maintainerIds" to SdkClient.omitIfNull(maintainerIds),
-                    "permanent" to SdkClient.omitIfNull(permanent),
-                    "tags" to SdkClient.omitIfNull(tags)
-                ),
+                query =
+                    mapOf(
+                        "ifMatch" to SdkClient.queryValue(ifMatch),
+                        "withMetadata" to SdkClient.queryValue(withMetadata),
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
+                body =
+                    SdkClient.bodyMap(
+                        "createdBy" to SdkClient.omitIfNull(createdBy),
+                        "message" to SdkClient.omitIfNull(message),
+                        "variants" to SdkClient.omitIfNull(variants),
+                        "environments" to SdkClient.omitIfNull(environments),
+                        "seed" to SdkClient.omitIfNull(seed),
+                        "description" to SdkClient.omitIfNull(description),
+                        "state" to SdkClient.omitIfNull(state),
+                        "maintainerIds" to SdkClient.omitIfNull(maintainerIds),
+                        "permanent" to SdkClient.omitIfNull(permanent),
+                        "tags" to SdkClient.omitIfNull(tags),
+                    ),
                 operationId = "updateFlag",
-                options = options
+                options = options,
             )
         )
     }
@@ -745,17 +778,16 @@ internal object FeatureFlagsUpdateFlagOperation {
 
 internal object FeatureFlagsDeleteFlagOperation {
     /**
-     * Deletes a feature flag from a project permanently. Use this operation only when you no longer need the flag,
-     * because deletion cannot be undone; archive the flag instead if you may need it later. A 204 response has no
-     * response body.
+     * Deletes a feature flag from a project permanently. Use this operation only when you no longer
+     * need the flag, because deletion cannot be undone; archive the flag instead if you may need it
+     * later. A 204 response has no response body.
      *
-     * Permanently delete a feature flag from the project. This action cannot be undone. Consider archiving the flag
-     * instead if you may need it in the future.
+     * Permanently delete a feature flag from the project. This action cannot be undone. Consider
+     * archiving the flag instead if you may need it in the future.
      *
      * @param projectIdOrName The project id or name
      * @param flagIdOrSlug The flag id or name
-     * @param ifMatch Etag to match, can be used interchangeably with the `if-match`
-     *   header
+     * @param ifMatch Etag to match, can be used interchangeably with the `if-match` header
      * @param withMetadata Whether to include metadata in the response
      * @param teamId The Team identifier to perform the request on behalf of.
      * @param slug The Team slug to perform the request on behalf of.
@@ -768,21 +800,25 @@ internal object FeatureFlagsDeleteFlagOperation {
         withMetadata: Boolean? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return deleteFlagWithRawResponse(
-            clientConfig,
-            projectIdOrName,
-            flagIdOrSlug,
-            ifMatch,
-            withMetadata,
-            teamId,
-            slug,
-            options
-        ).data
+                clientConfig,
+                projectIdOrName,
+                flagIdOrSlug,
+                ifMatch,
+                withMetadata,
+                teamId,
+                slug,
+                options,
+            )
+            .data
     }
 
-    /** [deleteFlag], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [deleteFlag], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun deleteFlagWithRawResponse(
         clientConfig: ClientConfig,
         projectIdOrName: String,
@@ -791,7 +827,7 @@ internal object FeatureFlagsDeleteFlagOperation {
         withMetadata: Boolean? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -801,15 +837,16 @@ internal object FeatureFlagsDeleteFlagOperation {
                     "/feature-flags/flags" +
                     "/${SdkClient.encodePathSegment(flagIdOrSlug, name = "flagIdOrSlug")}",
                 config = clientConfig,
-                query = mapOf(
-                    "ifMatch" to SdkClient.queryValue(ifMatch),
-                    "withMetadata" to SdkClient.queryValue(withMetadata),
-                    "teamId" to SdkClient.queryValue(teamId),
-                    "slug" to SdkClient.queryValue(slug)
-                ),
+                query =
+                    mapOf(
+                        "ifMatch" to SdkClient.queryValue(ifMatch),
+                        "withMetadata" to SdkClient.queryValue(withMetadata),
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
                 operationId = "deleteFlag",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
-                options = options
+                options = options,
             )
         )
     }
@@ -817,11 +854,12 @@ internal object FeatureFlagsDeleteFlagOperation {
 
 internal object FeatureFlagsListTeamFlagsV2Operation {
     /**
-     * Lists feature flags across all projects in a team. Filter the results by state, kind, tags, creator, maintainers,
-     * or search text, and use `cursor` to continue through the results. The response includes an opaque next cursor for
-     * pagination.
+     * Lists feature flags across all projects in a team. Filter the results by state, kind, tags,
+     * creator, maintainers, or search text, and use `cursor` to continue through the results. The
+     * response includes an opaque next cursor for pagination.
      *
-     * Retrieve all feature flags for a team across all projects. Returns an opaque cursor for pagination.
+     * Retrieve all feature flags for a team across all projects. Returns an opaque cursor for
+     * pagination.
      *
      * @param teamId The Team identifier to perform the request on behalf of.
      * @param state The state of the flags to retrieve. Defaults to `active`.
@@ -829,14 +867,12 @@ internal object FeatureFlagsListTeamFlagsV2Operation {
      * @param cursor Pagination cursor to continue from.
      * @param search Search flags by their slug or description. Case-insensitive.
      * @param kind The kind of flags to retrieve.
-     * @param tags Filter flags by tag. Repeat the parameter for multiple tags (all
-     *   must match).
-     * @param createdBy Filter flags by the id of the entity that created them (a
-     *   user or team id).
-     * @param maintainerIds Filter flags by maintainer user id. Repeat the parameter
-     *   for multiple maintainers (any may match).
-     * @param includeMarketplaceFlags Whether to include Marketplace experimentation
-     *   items in the paginated response. Defaults to false.
+     * @param tags Filter flags by tag. Repeat the parameter for multiple tags (all must match).
+     * @param createdBy Filter flags by the id of the entity that created them (a user or team id).
+     * @param maintainerIds Filter flags by maintainer user id. Repeat the parameter for multiple
+     *   maintainers (any may match).
+     * @param includeMarketplaceFlags Whether to include Marketplace experimentation items in the
+     *   paginated response. Defaults to false.
      * @param slug The Team slug to perform the request on behalf of.
      */
     suspend fun listTeamFlagsV2(
@@ -852,26 +888,30 @@ internal object FeatureFlagsListTeamFlagsV2Operation {
         maintainerIds: List<String>? = null,
         includeMarketplaceFlags: Boolean? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): FeatureFlags.ListTeamFlagsV2Response {
         return listTeamFlagsV2WithRawResponse(
-            clientConfig,
-            teamId,
-            state,
-            limit,
-            cursor,
-            search,
-            kind,
-            tags,
-            createdBy,
-            maintainerIds,
-            includeMarketplaceFlags,
-            slug,
-            options
-        ).data
+                clientConfig,
+                teamId,
+                state,
+                limit,
+                cursor,
+                search,
+                kind,
+                tags,
+                createdBy,
+                maintainerIds,
+                includeMarketplaceFlags,
+                slug,
+                options,
+            )
+            .data
     }
 
-    /** [listTeamFlagsV2], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [listTeamFlagsV2], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun listTeamFlagsV2WithRawResponse(
         clientConfig: ClientConfig,
         teamId: String,
@@ -885,7 +925,7 @@ internal object FeatureFlagsListTeamFlagsV2Operation {
         maintainerIds: List<String>? = null,
         includeMarketplaceFlags: Boolean? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<FeatureFlags.ListTeamFlagsV2Response> {
         if (limit != null) {
             Validation.validateRange("limit", limit, Validation.RangeOpts(min = 1.0, max = 100.0))
@@ -900,7 +940,11 @@ internal object FeatureFlagsListTeamFlagsV2Operation {
         }
 
         if (maintainerIds != null) {
-            Validation.validateItems("maintainerIds", maintainerIds, Validation.LengthOpts(max = 25))
+            Validation.validateItems(
+                "maintainerIds",
+                maintainerIds,
+                Validation.LengthOpts(max = 25),
+            )
         }
 
         return SdkClient.request<FeatureFlags.ListTeamFlagsV2Response>(
@@ -909,29 +953,32 @@ internal object FeatureFlagsListTeamFlagsV2Operation {
                 "/v2/teams/${SdkClient.encodePathSegment(teamId, name = "teamId")}/feature-flags" +
                     "/flags",
                 config = clientConfig,
-                query = mapOf(
-                    "state" to SdkClient.queryValue(state),
-                    "limit" to SdkClient.queryValue(limit),
-                    "cursor" to SdkClient.queryValue(cursor),
-                    "search" to SdkClient.queryValue(search),
-                    "kind" to SdkClient.queryValue(kind),
-                    "tags" to SdkClient.queryValue(tags),
-                    "createdBy" to SdkClient.queryValue(createdBy),
-                    "maintainerIds" to SdkClient.queryValue(maintainerIds),
-                    "includeMarketplaceFlags" to
-                            SdkClient.queryValue(includeMarketplaceFlags), "slug" to SdkClient.queryValue(slug)),
+                query =
+                    mapOf(
+                        "state" to SdkClient.queryValue(state),
+                        "limit" to SdkClient.queryValue(limit),
+                        "cursor" to SdkClient.queryValue(cursor),
+                        "search" to SdkClient.queryValue(search),
+                        "kind" to SdkClient.queryValue(kind),
+                        "tags" to SdkClient.queryValue(tags),
+                        "createdBy" to SdkClient.queryValue(createdBy),
+                        "maintainerIds" to SdkClient.queryValue(maintainerIds),
+                        "includeMarketplaceFlags" to SdkClient.queryValue(includeMarketplaceFlags),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
                 operationId = "listTeamFlagsV2",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Lists feature flags across all projects in a team. Filter the results by state, kind, tags, creator, maintainers,
-     * or search text, and use `cursor` to continue through the results. The response includes an opaque next cursor for
-     * pagination.
+     * Lists feature flags across all projects in a team. Filter the results by state, kind, tags,
+     * creator, maintainers, or search text, and use `cursor` to continue through the results. The
+     * response includes an opaque next cursor for pagination.
      *
-     * Retrieve all feature flags for a team across all projects. Returns an opaque cursor for pagination.
+     * Retrieve all feature flags for a team across all projects. Returns an opaque cursor for
+     * pagination.
      *
      * @param teamId The Team identifier to perform the request on behalf of.
      * @param state The state of the flags to retrieve. Defaults to `active`.
@@ -939,14 +986,12 @@ internal object FeatureFlagsListTeamFlagsV2Operation {
      * @param cursor Pagination cursor to continue from.
      * @param search Search flags by their slug or description. Case-insensitive.
      * @param kind The kind of flags to retrieve.
-     * @param tags Filter flags by tag. Repeat the parameter for multiple tags (all
-     *   must match).
-     * @param createdBy Filter flags by the id of the entity that created them (a
-     *   user or team id).
-     * @param maintainerIds Filter flags by maintainer user id. Repeat the parameter
-     *   for multiple maintainers (any may match).
-     * @param includeMarketplaceFlags Whether to include Marketplace experimentation
-     *   items in the paginated response. Defaults to false.
+     * @param tags Filter flags by tag. Repeat the parameter for multiple tags (all must match).
+     * @param createdBy Filter flags by the id of the entity that created them (a user or team id).
+     * @param maintainerIds Filter flags by maintainer user id. Repeat the parameter for multiple
+     *   maintainers (any may match).
+     * @param includeMarketplaceFlags Whether to include Marketplace experimentation items in the
+     *   paginated response. Defaults to false.
      * @param slug The Team slug to perform the request on behalf of.
      */
     fun listTeamFlagsV2Paginated(
@@ -962,7 +1007,7 @@ internal object FeatureFlagsListTeamFlagsV2Operation {
         maintainerIds: List<String>? = null,
         includeMarketplaceFlags: Boolean? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<ListTeamFlagsV2ResponseDataItem> =
         sdkItems(
             listTeamFlagsV2Pages(
@@ -978,7 +1023,7 @@ internal object FeatureFlagsListTeamFlagsV2Operation {
                 maintainerIds,
                 includeMarketplaceFlags,
                 slug,
-                options
+                options,
             )
         )
 
@@ -996,51 +1041,51 @@ internal object FeatureFlagsListTeamFlagsV2Operation {
         maintainerIds: List<String>? = null,
         includeMarketplaceFlags: Boolean? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<FeatureFlags.ListTeamFlagsV2Response, ListTeamFlagsV2ResponseDataItem>> =
         sdkPages(cursor) { position ->
-        val answer = listTeamFlagsV2(
-            clientConfig,
-            teamId,
-            state,
-            limit,
-            position,
-            search,
-            kind,
-            tags,
-            createdBy,
-            maintainerIds,
-            includeMarketplaceFlags,
-            slug,
-            options
-        )
-        val found = answer.data.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next = answer.pagination.next?.takeIf { it.isNotEmpty() }
-        Triple(answer, found, next)
-    }
+            val answer =
+                listTeamFlagsV2(
+                    clientConfig,
+                    teamId,
+                    state,
+                    limit,
+                    position,
+                    search,
+                    kind,
+                    tags,
+                    createdBy,
+                    maintainerIds,
+                    includeMarketplaceFlags,
+                    slug,
+                    options,
+                )
+            val found = answer.data.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next = answer.pagination.next?.takeIf { it.isNotEmpty() }
+            Triple(answer, found, next)
+        }
 }
 
 internal object FeatureFlagsListTeamFlagsOperation {
     /**
-     * Lists feature flags across all projects in a team. Filter the results by state, kind, tags, or search text, and
-     * use `cursor` to continue through the results. The `withMetadata` parameter is deprecated; resolve creator
-     * identity separately instead.
+     * Lists feature flags across all projects in a team. Filter the results by state, kind, tags,
+     * or search text, and use `cursor` to continue through the results. The `withMetadata`
+     * parameter is deprecated; resolve creator identity separately instead.
      *
-     * Retrieve all feature flags for a team across all projects. The list can be filtered by state and supports
-     * pagination.
+     * Retrieve all feature flags for a team across all projects. The list can be filtered by state
+     * and supports pagination.
      *
      * @param teamId The Team identifier to perform the request on behalf of.
      * @param state The state of the flags to retrieve. Defaults to `active`.
-     * @param withMetadata Deprecated. Whether to include creator metadata in each
-     *   flag in the response. Resolve creator identity client-side (e.g. via the team
-     *   members endpoint) instead; this parameter will be removed in a future release.
+     * @param withMetadata Deprecated. Whether to include creator metadata in each flag in the
+     *   response. Resolve creator identity client-side (e.g. via the team members endpoint)
+     *   instead; this parameter will be removed in a future release.
      * @param limit Maximum number of flags to return.
      * @param cursor Pagination cursor to continue from.
      * @param search Search flags by their slug or description. Case-insensitive.
      * @param kind The kind of flags to retrieve.
-     * @param tags Filter flags by tag. Repeat the parameter for multiple tags (all
-     *   must match).
+     * @param tags Filter flags by tag. Repeat the parameter for multiple tags (all must match).
      * @param slug The Team slug to perform the request on behalf of.
      */
     suspend fun listTeamFlags(
@@ -1054,24 +1099,28 @@ internal object FeatureFlagsListTeamFlagsOperation {
         kind: ListTeamFlagsKind? = null,
         tags: List<String>? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): FeatureFlags.ListTeamFlagsResponse {
         return listTeamFlagsWithRawResponse(
-            clientConfig,
-            teamId,
-            state,
-            withMetadata,
-            limit,
-            cursor,
-            search,
-            kind,
-            tags,
-            slug,
-            options
-        ).data
+                clientConfig,
+                teamId,
+                state,
+                withMetadata,
+                limit,
+                cursor,
+                search,
+                kind,
+                tags,
+                slug,
+                options,
+            )
+            .data
     }
 
-    /** [listTeamFlags], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [listTeamFlags], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun listTeamFlagsWithRawResponse(
         clientConfig: ClientConfig,
         teamId: String,
@@ -1083,7 +1132,7 @@ internal object FeatureFlagsListTeamFlagsOperation {
         kind: ListTeamFlagsKind? = null,
         tags: List<String>? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<FeatureFlags.ListTeamFlagsResponse> {
         if (limit != null) {
             Validation.validateRange("limit", limit, Validation.RangeOpts(min = 1.0, max = 100.0))
@@ -1099,41 +1148,41 @@ internal object FeatureFlagsListTeamFlagsOperation {
                 "/v1/teams/${SdkClient.encodePathSegment(teamId, name = "teamId")}/feature-flags" +
                     "/flags",
                 config = clientConfig,
-                query = mapOf(
-                    "state" to SdkClient.queryValue(state),
-                    "withMetadata" to SdkClient.queryValue(withMetadata),
-                    "limit" to SdkClient.queryValue(limit),
-                    "cursor" to SdkClient.queryValue(cursor),
-                    "search" to SdkClient.queryValue(search),
-                    "kind" to SdkClient.queryValue(kind),
-                    "tags" to SdkClient.queryValue(tags),
-                    "slug" to SdkClient.queryValue(slug)
-                ),
+                query =
+                    mapOf(
+                        "state" to SdkClient.queryValue(state),
+                        "withMetadata" to SdkClient.queryValue(withMetadata),
+                        "limit" to SdkClient.queryValue(limit),
+                        "cursor" to SdkClient.queryValue(cursor),
+                        "search" to SdkClient.queryValue(search),
+                        "kind" to SdkClient.queryValue(kind),
+                        "tags" to SdkClient.queryValue(tags),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
                 operationId = "listTeamFlags",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Lists feature flags across all projects in a team. Filter the results by state, kind, tags, or search text, and
-     * use `cursor` to continue through the results. The `withMetadata` parameter is deprecated; resolve creator
-     * identity separately instead.
+     * Lists feature flags across all projects in a team. Filter the results by state, kind, tags,
+     * or search text, and use `cursor` to continue through the results. The `withMetadata`
+     * parameter is deprecated; resolve creator identity separately instead.
      *
-     * Retrieve all feature flags for a team across all projects. The list can be filtered by state and supports
-     * pagination.
+     * Retrieve all feature flags for a team across all projects. The list can be filtered by state
+     * and supports pagination.
      *
      * @param teamId The Team identifier to perform the request on behalf of.
      * @param state The state of the flags to retrieve. Defaults to `active`.
-     * @param withMetadata Deprecated. Whether to include creator metadata in each
-     *   flag in the response. Resolve creator identity client-side (e.g. via the team
-     *   members endpoint) instead; this parameter will be removed in a future release.
+     * @param withMetadata Deprecated. Whether to include creator metadata in each flag in the
+     *   response. Resolve creator identity client-side (e.g. via the team members endpoint)
+     *   instead; this parameter will be removed in a future release.
      * @param limit Maximum number of flags to return.
      * @param cursor Pagination cursor to continue from.
      * @param search Search flags by their slug or description. Case-insensitive.
      * @param kind The kind of flags to retrieve.
-     * @param tags Filter flags by tag. Repeat the parameter for multiple tags (all
-     *   must match).
+     * @param tags Filter flags by tag. Repeat the parameter for multiple tags (all must match).
      * @param slug The Team slug to perform the request on behalf of.
      */
     fun listTeamFlagsPaginated(
@@ -1147,7 +1196,7 @@ internal object FeatureFlagsListTeamFlagsOperation {
         kind: ListTeamFlagsKind? = null,
         tags: List<String>? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<Flag> =
         sdkItems(
             listTeamFlagsPages(
@@ -1161,7 +1210,7 @@ internal object FeatureFlagsListTeamFlagsOperation {
                 kind,
                 tags,
                 slug,
-                options
+                options,
             )
         )
 
@@ -1177,32 +1226,35 @@ internal object FeatureFlagsListTeamFlagsOperation {
         kind: ListTeamFlagsKind? = null,
         tags: List<String>? = null,
         slug: String? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<FeatureFlags.ListTeamFlagsResponse, Flag>> = sdkPages(cursor) { position ->
-        val answer = listTeamFlags(
-            clientConfig,
-            teamId,
-            state,
-            withMetadata,
-            limit,
-            position,
-            search,
-            kind,
-            tags,
-            slug,
-            options
-        )
-        val found = answer.data.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next = answer.pagination.next?.takeIf { it.isNotEmpty() }
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<FeatureFlags.ListTeamFlagsResponse, Flag>> =
+        sdkPages(cursor) { position ->
+            val answer =
+                listTeamFlags(
+                    clientConfig,
+                    teamId,
+                    state,
+                    withMetadata,
+                    limit,
+                    position,
+                    search,
+                    kind,
+                    tags,
+                    slug,
+                    options,
+                )
+            val found = answer.data.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next = answer.pagination.next?.takeIf { it.isNotEmpty() }
+            Triple(answer, found, next)
+        }
 }
 
 internal object FeatureFlagsGetDeploymentFeatureFlagsOperation {
     /**
-     * Retrieves the feature flags associated with a deployment. Use `deploymentId` to identify the deployment whose
-     * flags you need. The response includes the flags and status information for the deployment.
+     * Retrieves the feature flags associated with a deployment. Use `deploymentId` to identify the
+     * deployment whose flags you need. The response includes the flags and status information for
+     * the deployment.
      *
      * Retrieve the feature flags of a deployment.
      *
@@ -1214,20 +1266,28 @@ internal object FeatureFlagsGetDeploymentFeatureFlagsOperation {
         deploymentId: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): FeatureFlags.GetDeploymentFeatureFlagsResponse {
-        return getDeploymentFeatureFlagsWithRawResponse(clientConfig, deploymentId, teamId, slug, options).data
+        return getDeploymentFeatureFlagsWithRawResponse(
+                clientConfig,
+                deploymentId,
+                teamId,
+                slug,
+                options,
+            )
+            .data
     }
 
     /**
-     * [getDeploymentFeatureFlags], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [getDeploymentFeatureFlags], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun getDeploymentFeatureFlagsWithRawResponse(
         clientConfig: ClientConfig,
         deploymentId: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<FeatureFlags.GetDeploymentFeatureFlagsResponse> {
         return SdkClient.request<FeatureFlags.GetDeploymentFeatureFlagsResponse>(
             SdkClient.RequestSpec(
@@ -1236,9 +1296,13 @@ internal object FeatureFlagsGetDeploymentFeatureFlagsOperation {
                     "/${SdkClient.encodePathSegment(deploymentId, name = "deploymentId")}" +
                     "/feature-flags",
                 config = clientConfig,
-                query = mapOf("teamId" to SdkClient.queryValue(teamId), "slug" to SdkClient.queryValue(slug)),
+                query =
+                    mapOf(
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
                 operationId = "getDeploymentFeatureFlags",
-                options = options
+                options = options,
             )
         )
     }

@@ -16,21 +16,32 @@ import com.fasterxml.jackson.databind.exc.MismatchedInputException
 import dev.octri.showcase.vercel.SdkResource
 
 @JsonDeserialize(
-    using = GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueNumberUiDescription.Deserializer::class
+    using =
+        GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueNumberUiDescription
+            .Deserializer::class
 )
 sealed interface GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueNumberUiDescription {
     /** Chooses the branch this payload is shaped like. */
-    class Deserializer : JsonDeserializer<GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueNumberUiDescription>() {
+    class Deserializer :
+        JsonDeserializer<
+            GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueNumberUiDescription
+        >() {
         override fun deserialize(
             parser: JsonParser,
             context: DeserializationContext,
         ): GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueNumberUiDescription {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val objectTypes: List<Class<out GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueNumberUiDescription>> =
+            val objectTypes:
+                List<
+                    Class<
+                        out GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueNumberUiDescription
+                    >
+                > =
                 listOf(
-                GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueNumberUiDescriptionObject::class.java
-            )
+                    GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueNumberUiDescriptionObject::class
+                        .java
+                )
             for (objectType in objectTypes) {
                 try {
                     return mapper.convertValue(node, objectType)
@@ -39,45 +50,67 @@ sealed interface GetConfigurationProductsResponseProductsItemMetadataSchemaPrope
                 }
             }
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueNumberUiDescription::class.java,
-                    "no GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueNumberUiDescription branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueNumberUiDescription::class
+                            .java,
+                        "no GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueNumberUiDescription branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class StringValue(@get:JsonValue val value: String) : GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueNumberUiDescription
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class StringValue(@get:JsonValue val value: String) :
+        GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueNumberUiDescription
 
     companion object {
-        fun of(value: String): GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueNumberUiDescription =
+        fun of(
+            value: String
+        ): GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueNumberUiDescription =
             StringValue(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueNumberUiDisabledObject(
     val expr: String
-) : SdkResource(), GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueNumberUiDisabled
+) :
+    SdkResource(),
+    GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueNumberUiDisabled
 
 @JsonDeserialize(
-    using = GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueNumberUiDisabled.Deserializer::class
+    using =
+        GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueNumberUiDisabled
+            .Deserializer::class
 )
 sealed interface GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueNumberUiDisabled {
     /** Chooses the branch this payload is shaped like. */
-    class Deserializer : JsonDeserializer<GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueNumberUiDisabled>() {
+    class Deserializer :
+        JsonDeserializer<
+            GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueNumberUiDisabled
+        >() {
         override fun deserialize(
             parser: JsonParser,
             context: DeserializationContext,
         ): GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueNumberUiDisabled {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val objectTypes: List<Class<out GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueNumberUiDisabled>> =
+            val objectTypes:
+                List<
+                    Class<
+                        out GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueNumberUiDisabled
+                    >
+                > =
                 listOf(
-                GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueNumberUiDisabledObject::class.java
-            )
+                    GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueNumberUiDisabledObject::class
+                        .java
+                )
             for (objectType in objectTypes) {
                 try {
                     return mapper.convertValue(node, objectType)
@@ -86,51 +119,79 @@ sealed interface GetConfigurationProductsResponseProductsItemMetadataSchemaPrope
                 }
             }
             return when {
-                node.isBoolean -> BooleanValue(mapper.convertValue(node, object : TypeReference<Boolean>() {}))
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueNumberUiDisabled::class.java,
-                    "no GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueNumberUiDisabled branch accepts this payload")
+                node.isBoolean ->
+                    BooleanValue(mapper.convertValue(node, object : TypeReference<Boolean>() {}))
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueNumberUiDisabled::class
+                            .java,
+                        "no GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueNumberUiDisabled branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class BooleanValue(@get:JsonValue val value: Boolean) : GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueNumberUiDisabled
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class BooleanValue(@get:JsonValue val value: Boolean) :
+        GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueNumberUiDisabled
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class StringValue(@get:JsonValue val value: String) : GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueNumberUiDisabled
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class StringValue(@get:JsonValue val value: String) :
+        GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueNumberUiDisabled
 
     companion object {
-        fun of(value: Boolean): GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueNumberUiDisabled =
+        fun of(
+            value: Boolean
+        ): GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueNumberUiDisabled =
             BooleanValue(value)
-        fun of(value: String): GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueNumberUiDisabled =
+
+        fun of(
+            value: String
+        ): GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueNumberUiDisabled =
             StringValue(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueNumberUiHiddenObject(
     val expr: String
-) : SdkResource(), GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueNumberUiHidden
+) :
+    SdkResource(),
+    GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueNumberUiHidden
 
 @JsonDeserialize(
-    using = GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueNumberUiHidden.Deserializer::class
+    using =
+        GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueNumberUiHidden
+            .Deserializer::class
 )
 sealed interface GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueNumberUiHidden {
     /** Chooses the branch this payload is shaped like. */
-    class Deserializer : JsonDeserializer<GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueNumberUiHidden>() {
+    class Deserializer :
+        JsonDeserializer<
+            GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueNumberUiHidden
+        >() {
         override fun deserialize(
             parser: JsonParser,
             context: DeserializationContext,
         ): GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueNumberUiHidden {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val objectTypes: List<Class<out GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueNumberUiHidden>> =
+            val objectTypes:
+                List<
+                    Class<
+                        out GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueNumberUiHidden
+                    >
+                > =
                 listOf(
-                GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueNumberUiHiddenObject::class.java
-            )
+                    GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueNumberUiHiddenObject::class
+                        .java
+                )
             for (objectType in objectTypes) {
                 try {
                     return mapper.convertValue(node, objectType)
@@ -139,51 +200,79 @@ sealed interface GetConfigurationProductsResponseProductsItemMetadataSchemaPrope
                 }
             }
             return when {
-                node.isBoolean -> BooleanValue(mapper.convertValue(node, object : TypeReference<Boolean>() {}))
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueNumberUiHidden::class.java,
-                    "no GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueNumberUiHidden branch accepts this payload")
+                node.isBoolean ->
+                    BooleanValue(mapper.convertValue(node, object : TypeReference<Boolean>() {}))
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueNumberUiHidden::class
+                            .java,
+                        "no GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueNumberUiHidden branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class BooleanValue(@get:JsonValue val value: Boolean) : GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueNumberUiHidden
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class BooleanValue(@get:JsonValue val value: Boolean) :
+        GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueNumberUiHidden
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class StringValue(@get:JsonValue val value: String) : GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueNumberUiHidden
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class StringValue(@get:JsonValue val value: String) :
+        GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueNumberUiHidden
 
     companion object {
-        fun of(value: Boolean): GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueNumberUiHidden =
+        fun of(
+            value: Boolean
+        ): GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueNumberUiHidden =
             BooleanValue(value)
-        fun of(value: String): GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueNumberUiHidden =
+
+        fun of(
+            value: String
+        ): GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueNumberUiHidden =
             StringValue(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueNumberUiReadOnlyObject(
     val expr: String
-) : SdkResource(), GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueNumberUiReadOnly
+) :
+    SdkResource(),
+    GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueNumberUiReadOnly
 
 @JsonDeserialize(
-    using = GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueNumberUiReadOnly.Deserializer::class
+    using =
+        GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueNumberUiReadOnly
+            .Deserializer::class
 )
 sealed interface GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueNumberUiReadOnly {
     /** Chooses the branch this payload is shaped like. */
-    class Deserializer : JsonDeserializer<GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueNumberUiReadOnly>() {
+    class Deserializer :
+        JsonDeserializer<
+            GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueNumberUiReadOnly
+        >() {
         override fun deserialize(
             parser: JsonParser,
             context: DeserializationContext,
         ): GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueNumberUiReadOnly {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val objectTypes: List<Class<out GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueNumberUiReadOnly>> =
+            val objectTypes:
+                List<
+                    Class<
+                        out GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueNumberUiReadOnly
+                    >
+                > =
                 listOf(
-                GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueNumberUiReadOnlyObject::class.java
-            )
+                    GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueNumberUiReadOnlyObject::class
+                        .java
+                )
             for (objectType in objectTypes) {
                 try {
                     return mapper.convertValue(node, objectType)
@@ -192,51 +281,79 @@ sealed interface GetConfigurationProductsResponseProductsItemMetadataSchemaPrope
                 }
             }
             return when {
-                node.isBoolean -> BooleanValue(mapper.convertValue(node, object : TypeReference<Boolean>() {}))
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueNumberUiReadOnly::class.java,
-                    "no GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueNumberUiReadOnly branch accepts this payload")
+                node.isBoolean ->
+                    BooleanValue(mapper.convertValue(node, object : TypeReference<Boolean>() {}))
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueNumberUiReadOnly::class
+                            .java,
+                        "no GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueNumberUiReadOnly branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class BooleanValue(@get:JsonValue val value: Boolean) : GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueNumberUiReadOnly
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class BooleanValue(@get:JsonValue val value: Boolean) :
+        GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueNumberUiReadOnly
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class StringValue(@get:JsonValue val value: String) : GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueNumberUiReadOnly
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class StringValue(@get:JsonValue val value: String) :
+        GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueNumberUiReadOnly
 
     companion object {
-        fun of(value: Boolean): GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueNumberUiReadOnly =
+        fun of(
+            value: Boolean
+        ): GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueNumberUiReadOnly =
             BooleanValue(value)
-        fun of(value: String): GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueNumberUiReadOnly =
+
+        fun of(
+            value: String
+        ): GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueNumberUiReadOnly =
             StringValue(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringUiDescriptionObject(
     val expr: String
-) : SdkResource(), GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringUiDescription
+) :
+    SdkResource(),
+    GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringUiDescription
 
 @JsonDeserialize(
-    using = GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringUiDescription.Deserializer::class
+    using =
+        GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringUiDescription
+            .Deserializer::class
 )
 sealed interface GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringUiDescription {
     /** Chooses the branch this payload is shaped like. */
-    class Deserializer : JsonDeserializer<GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringUiDescription>() {
+    class Deserializer :
+        JsonDeserializer<
+            GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringUiDescription
+        >() {
         override fun deserialize(
             parser: JsonParser,
             context: DeserializationContext,
         ): GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringUiDescription {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val objectTypes: List<Class<out GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringUiDescription>> =
+            val objectTypes:
+                List<
+                    Class<
+                        out GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringUiDescription
+                    >
+                > =
                 listOf(
-                GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringUiDescriptionObject::class.java
-            )
+                    GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringUiDescriptionObject::class
+                        .java
+                )
             for (objectType in objectTypes) {
                 try {
                     return mapper.convertValue(node, objectType)
@@ -245,45 +362,67 @@ sealed interface GetConfigurationProductsResponseProductsItemMetadataSchemaPrope
                 }
             }
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringUiDescription::class.java,
-                    "no GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringUiDescription branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringUiDescription::class
+                            .java,
+                        "no GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringUiDescription branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class StringValue(@get:JsonValue val value: String) : GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringUiDescription
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class StringValue(@get:JsonValue val value: String) :
+        GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringUiDescription
 
     companion object {
-        fun of(value: String): GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringUiDescription =
+        fun of(
+            value: String
+        ): GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringUiDescription =
             StringValue(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringUiDisabledObject(
     val expr: String
-) : SdkResource(), GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringUiDisabled
+) :
+    SdkResource(),
+    GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringUiDisabled
 
 @JsonDeserialize(
-    using = GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringUiDisabled.Deserializer::class
+    using =
+        GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringUiDisabled
+            .Deserializer::class
 )
 sealed interface GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringUiDisabled {
     /** Chooses the branch this payload is shaped like. */
-    class Deserializer : JsonDeserializer<GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringUiDisabled>() {
+    class Deserializer :
+        JsonDeserializer<
+            GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringUiDisabled
+        >() {
         override fun deserialize(
             parser: JsonParser,
             context: DeserializationContext,
         ): GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringUiDisabled {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val objectTypes: List<Class<out GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringUiDisabled>> =
+            val objectTypes:
+                List<
+                    Class<
+                        out GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringUiDisabled
+                    >
+                > =
                 listOf(
-                GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringUiDisabledObject::class.java
-            )
+                    GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringUiDisabledObject::class
+                        .java
+                )
             for (objectType in objectTypes) {
                 try {
                     return mapper.convertValue(node, objectType)
@@ -292,51 +431,79 @@ sealed interface GetConfigurationProductsResponseProductsItemMetadataSchemaPrope
                 }
             }
             return when {
-                node.isBoolean -> BooleanValue(mapper.convertValue(node, object : TypeReference<Boolean>() {}))
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringUiDisabled::class.java,
-                    "no GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringUiDisabled branch accepts this payload")
+                node.isBoolean ->
+                    BooleanValue(mapper.convertValue(node, object : TypeReference<Boolean>() {}))
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringUiDisabled::class
+                            .java,
+                        "no GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringUiDisabled branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class BooleanValue(@get:JsonValue val value: Boolean) : GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringUiDisabled
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class BooleanValue(@get:JsonValue val value: Boolean) :
+        GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringUiDisabled
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class StringValue(@get:JsonValue val value: String) : GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringUiDisabled
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class StringValue(@get:JsonValue val value: String) :
+        GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringUiDisabled
 
     companion object {
-        fun of(value: Boolean): GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringUiDisabled =
+        fun of(
+            value: Boolean
+        ): GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringUiDisabled =
             BooleanValue(value)
-        fun of(value: String): GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringUiDisabled =
+
+        fun of(
+            value: String
+        ): GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringUiDisabled =
             StringValue(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringUiHiddenObject(
     val expr: String
-) : SdkResource(), GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringUiHidden
+) :
+    SdkResource(),
+    GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringUiHidden
 
 @JsonDeserialize(
-    using = GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringUiHidden.Deserializer::class
+    using =
+        GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringUiHidden
+            .Deserializer::class
 )
 sealed interface GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringUiHidden {
     /** Chooses the branch this payload is shaped like. */
-    class Deserializer : JsonDeserializer<GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringUiHidden>() {
+    class Deserializer :
+        JsonDeserializer<
+            GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringUiHidden
+        >() {
         override fun deserialize(
             parser: JsonParser,
             context: DeserializationContext,
         ): GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringUiHidden {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val objectTypes: List<Class<out GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringUiHidden>> =
+            val objectTypes:
+                List<
+                    Class<
+                        out GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringUiHidden
+                    >
+                > =
                 listOf(
-                GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringUiHiddenObject::class.java
-            )
+                    GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringUiHiddenObject::class
+                        .java
+                )
             for (objectType in objectTypes) {
                 try {
                     return mapper.convertValue(node, objectType)
@@ -345,51 +512,79 @@ sealed interface GetConfigurationProductsResponseProductsItemMetadataSchemaPrope
                 }
             }
             return when {
-                node.isBoolean -> BooleanValue(mapper.convertValue(node, object : TypeReference<Boolean>() {}))
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringUiHidden::class.java,
-                    "no GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringUiHidden branch accepts this payload")
+                node.isBoolean ->
+                    BooleanValue(mapper.convertValue(node, object : TypeReference<Boolean>() {}))
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringUiHidden::class
+                            .java,
+                        "no GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringUiHidden branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class BooleanValue(@get:JsonValue val value: Boolean) : GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringUiHidden
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class BooleanValue(@get:JsonValue val value: Boolean) :
+        GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringUiHidden
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class StringValue(@get:JsonValue val value: String) : GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringUiHidden
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class StringValue(@get:JsonValue val value: String) :
+        GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringUiHidden
 
     companion object {
-        fun of(value: Boolean): GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringUiHidden =
+        fun of(
+            value: Boolean
+        ): GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringUiHidden =
             BooleanValue(value)
-        fun of(value: String): GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringUiHidden =
+
+        fun of(
+            value: String
+        ): GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringUiHidden =
             StringValue(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringUiReadOnlyObject(
     val expr: String
-) : SdkResource(), GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringUiReadOnly
+) :
+    SdkResource(),
+    GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringUiReadOnly
 
 @JsonDeserialize(
-    using = GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringUiReadOnly.Deserializer::class
+    using =
+        GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringUiReadOnly
+            .Deserializer::class
 )
 sealed interface GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringUiReadOnly {
     /** Chooses the branch this payload is shaped like. */
-    class Deserializer : JsonDeserializer<GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringUiReadOnly>() {
+    class Deserializer :
+        JsonDeserializer<
+            GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringUiReadOnly
+        >() {
         override fun deserialize(
             parser: JsonParser,
             context: DeserializationContext,
         ): GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringUiReadOnly {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val objectTypes: List<Class<out GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringUiReadOnly>> =
+            val objectTypes:
+                List<
+                    Class<
+                        out GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringUiReadOnly
+                    >
+                > =
                 listOf(
-                GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringUiReadOnlyObject::class.java
-            )
+                    GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringUiReadOnlyObject::class
+                        .java
+                )
             for (objectType in objectTypes) {
                 try {
                     return mapper.convertValue(node, objectType)
@@ -398,52 +593,79 @@ sealed interface GetConfigurationProductsResponseProductsItemMetadataSchemaPrope
                 }
             }
             return when {
-                node.isBoolean -> BooleanValue(mapper.convertValue(node, object : TypeReference<Boolean>() {}))
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringUiReadOnly::class.java,
-                    "no GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringUiReadOnly branch accepts this payload")
+                node.isBoolean ->
+                    BooleanValue(mapper.convertValue(node, object : TypeReference<Boolean>() {}))
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringUiReadOnly::class
+                            .java,
+                        "no GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringUiReadOnly branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class BooleanValue(@get:JsonValue val value: Boolean) : GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringUiReadOnly
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class BooleanValue(@get:JsonValue val value: Boolean) :
+        GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringUiReadOnly
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class StringValue(@get:JsonValue val value: String) : GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringUiReadOnly
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class StringValue(@get:JsonValue val value: String) :
+        GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringUiReadOnly
 
     companion object {
-        fun of(value: Boolean): GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringUiReadOnly =
+        fun of(
+            value: Boolean
+        ): GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringUiReadOnly =
             BooleanValue(value)
-        fun of(value: String): GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringUiReadOnly =
+
+        fun of(
+            value: String
+        ): GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringUiReadOnly =
             StringValue(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class GetConfigurationProductsResponseProductsItemMetadataSchemaValueStringWithGitProvidersUiDescriptionObject(
     val expr: String
-) : SdkResource(),
-GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringWithGitProvidersUiDescription
+) :
+    SdkResource(),
+    GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringWithGitProvidersUiDescription
 
 @JsonDeserialize(
-    using = GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringWithGitProvidersUiDescription.Deserializer::class
+    using =
+        GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringWithGitProvidersUiDescription
+            .Deserializer::class
 )
 sealed interface GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringWithGitProvidersUiDescription {
     /** Chooses the branch this payload is shaped like. */
-    class Deserializer : JsonDeserializer<GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringWithGitProvidersUiDescription>() {
+    class Deserializer :
+        JsonDeserializer<
+            GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringWithGitProvidersUiDescription
+        >() {
         override fun deserialize(
             parser: JsonParser,
             context: DeserializationContext,
         ): GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringWithGitProvidersUiDescription {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val objectTypes: List<Class<out GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringWithGitProvidersUiDescription>> =
+            val objectTypes:
+                List<
+                    Class<
+                        out GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringWithGitProvidersUiDescription
+                    >
+                > =
                 listOf(
-                GetConfigurationProductsResponseProductsItemMetadataSchemaValueStringWithGitProvidersUiDescriptionObject::class.java
-            )
+                    GetConfigurationProductsResponseProductsItemMetadataSchemaValueStringWithGitProvidersUiDescriptionObject::class
+                        .java
+                )
             for (objectType in objectTypes) {
                 try {
                     return mapper.convertValue(node, objectType)
@@ -452,46 +674,67 @@ sealed interface GetConfigurationProductsResponseProductsItemMetadataSchemaPrope
                 }
             }
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringWithGitProvidersUiDescription::class.java,
-                    "no GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringWithGitProvidersUiDescription branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringWithGitProvidersUiDescription::class
+                            .java,
+                        "no GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringWithGitProvidersUiDescription branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class StringValue(@get:JsonValue val value: String) : GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringWithGitProvidersUiDescription
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class StringValue(@get:JsonValue val value: String) :
+        GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringWithGitProvidersUiDescription
 
     companion object {
-        fun of(value: String): GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringWithGitProvidersUiDescription =
+        fun of(
+            value: String
+        ): GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringWithGitProvidersUiDescription =
             StringValue(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class GetConfigurationProductsResponseProductsItemMetadataSchemaValueStringWithGitProvidersUiDisabledObject(
     val expr: String
-) : SdkResource(),
-GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringWithGitProvidersUiDisabled
+) :
+    SdkResource(),
+    GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringWithGitProvidersUiDisabled
 
 @JsonDeserialize(
-    using = GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringWithGitProvidersUiDisabled.Deserializer::class
+    using =
+        GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringWithGitProvidersUiDisabled
+            .Deserializer::class
 )
 sealed interface GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringWithGitProvidersUiDisabled {
     /** Chooses the branch this payload is shaped like. */
-    class Deserializer : JsonDeserializer<GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringWithGitProvidersUiDisabled>() {
+    class Deserializer :
+        JsonDeserializer<
+            GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringWithGitProvidersUiDisabled
+        >() {
         override fun deserialize(
             parser: JsonParser,
             context: DeserializationContext,
         ): GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringWithGitProvidersUiDisabled {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val objectTypes: List<Class<out GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringWithGitProvidersUiDisabled>> =
+            val objectTypes:
+                List<
+                    Class<
+                        out GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringWithGitProvidersUiDisabled
+                    >
+                > =
                 listOf(
-                GetConfigurationProductsResponseProductsItemMetadataSchemaValueStringWithGitProvidersUiDisabledObject::class.java
-            )
+                    GetConfigurationProductsResponseProductsItemMetadataSchemaValueStringWithGitProvidersUiDisabledObject::class
+                        .java
+                )
             for (objectType in objectTypes) {
                 try {
                     return mapper.convertValue(node, objectType)
@@ -500,52 +743,79 @@ sealed interface GetConfigurationProductsResponseProductsItemMetadataSchemaPrope
                 }
             }
             return when {
-                node.isBoolean -> BooleanValue(mapper.convertValue(node, object : TypeReference<Boolean>() {}))
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringWithGitProvidersUiDisabled::class.java,
-                    "no GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringWithGitProvidersUiDisabled branch accepts this payload")
+                node.isBoolean ->
+                    BooleanValue(mapper.convertValue(node, object : TypeReference<Boolean>() {}))
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringWithGitProvidersUiDisabled::class
+                            .java,
+                        "no GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringWithGitProvidersUiDisabled branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class BooleanValue(@get:JsonValue val value: Boolean) : GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringWithGitProvidersUiDisabled
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class BooleanValue(@get:JsonValue val value: Boolean) :
+        GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringWithGitProvidersUiDisabled
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class StringValue(@get:JsonValue val value: String) : GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringWithGitProvidersUiDisabled
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class StringValue(@get:JsonValue val value: String) :
+        GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringWithGitProvidersUiDisabled
 
     companion object {
-        fun of(value: Boolean): GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringWithGitProvidersUiDisabled =
+        fun of(
+            value: Boolean
+        ): GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringWithGitProvidersUiDisabled =
             BooleanValue(value)
-        fun of(value: String): GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringWithGitProvidersUiDisabled =
+
+        fun of(
+            value: String
+        ): GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringWithGitProvidersUiDisabled =
             StringValue(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringWithGitProvidersUiHiddenObject(
     val expr: String
-) : SdkResource(),
-GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringWithGitProvidersUiHidden
+) :
+    SdkResource(),
+    GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringWithGitProvidersUiHidden
 
 @JsonDeserialize(
-    using = GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringWithGitProvidersUiHidden.Deserializer::class
+    using =
+        GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringWithGitProvidersUiHidden
+            .Deserializer::class
 )
 sealed interface GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringWithGitProvidersUiHidden {
     /** Chooses the branch this payload is shaped like. */
-    class Deserializer : JsonDeserializer<GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringWithGitProvidersUiHidden>() {
+    class Deserializer :
+        JsonDeserializer<
+            GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringWithGitProvidersUiHidden
+        >() {
         override fun deserialize(
             parser: JsonParser,
             context: DeserializationContext,
         ): GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringWithGitProvidersUiHidden {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val objectTypes: List<Class<out GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringWithGitProvidersUiHidden>> =
+            val objectTypes:
+                List<
+                    Class<
+                        out GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringWithGitProvidersUiHidden
+                    >
+                > =
                 listOf(
-                GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringWithGitProvidersUiHiddenObject::class.java
-            )
+                    GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringWithGitProvidersUiHiddenObject::class
+                        .java
+                )
             for (objectType in objectTypes) {
                 try {
                     return mapper.convertValue(node, objectType)
@@ -554,52 +824,79 @@ sealed interface GetConfigurationProductsResponseProductsItemMetadataSchemaPrope
                 }
             }
             return when {
-                node.isBoolean -> BooleanValue(mapper.convertValue(node, object : TypeReference<Boolean>() {}))
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringWithGitProvidersUiHidden::class.java,
-                    "no GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringWithGitProvidersUiHidden branch accepts this payload")
+                node.isBoolean ->
+                    BooleanValue(mapper.convertValue(node, object : TypeReference<Boolean>() {}))
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringWithGitProvidersUiHidden::class
+                            .java,
+                        "no GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringWithGitProvidersUiHidden branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class BooleanValue(@get:JsonValue val value: Boolean) : GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringWithGitProvidersUiHidden
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class BooleanValue(@get:JsonValue val value: Boolean) :
+        GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringWithGitProvidersUiHidden
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class StringValue(@get:JsonValue val value: String) : GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringWithGitProvidersUiHidden
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class StringValue(@get:JsonValue val value: String) :
+        GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringWithGitProvidersUiHidden
 
     companion object {
-        fun of(value: Boolean): GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringWithGitProvidersUiHidden =
+        fun of(
+            value: Boolean
+        ): GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringWithGitProvidersUiHidden =
             BooleanValue(value)
-        fun of(value: String): GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringWithGitProvidersUiHidden =
+
+        fun of(
+            value: String
+        ): GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringWithGitProvidersUiHidden =
             StringValue(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class GetConfigurationProductsResponseProductsItemMetadataSchemaValueStringWithGitProvidersUiReadOnlyObject(
     val expr: String
-) : SdkResource(),
-GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringWithGitProvidersUiReadOnly
+) :
+    SdkResource(),
+    GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringWithGitProvidersUiReadOnly
 
 @JsonDeserialize(
-    using = GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringWithGitProvidersUiReadOnly.Deserializer::class
+    using =
+        GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringWithGitProvidersUiReadOnly
+            .Deserializer::class
 )
 sealed interface GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringWithGitProvidersUiReadOnly {
     /** Chooses the branch this payload is shaped like. */
-    class Deserializer : JsonDeserializer<GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringWithGitProvidersUiReadOnly>() {
+    class Deserializer :
+        JsonDeserializer<
+            GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringWithGitProvidersUiReadOnly
+        >() {
         override fun deserialize(
             parser: JsonParser,
             context: DeserializationContext,
         ): GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringWithGitProvidersUiReadOnly {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val objectTypes: List<Class<out GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringWithGitProvidersUiReadOnly>> =
+            val objectTypes:
+                List<
+                    Class<
+                        out GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringWithGitProvidersUiReadOnly
+                    >
+                > =
                 listOf(
-                GetConfigurationProductsResponseProductsItemMetadataSchemaValueStringWithGitProvidersUiReadOnlyObject::class.java
-            )
+                    GetConfigurationProductsResponseProductsItemMetadataSchemaValueStringWithGitProvidersUiReadOnlyObject::class
+                        .java
+                )
             for (objectType in objectTypes) {
                 try {
                     return mapper.convertValue(node, objectType)
@@ -608,51 +905,79 @@ sealed interface GetConfigurationProductsResponseProductsItemMetadataSchemaPrope
                 }
             }
             return when {
-                node.isBoolean -> BooleanValue(mapper.convertValue(node, object : TypeReference<Boolean>() {}))
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringWithGitProvidersUiReadOnly::class.java,
-                    "no GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringWithGitProvidersUiReadOnly branch accepts this payload")
+                node.isBoolean ->
+                    BooleanValue(mapper.convertValue(node, object : TypeReference<Boolean>() {}))
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringWithGitProvidersUiReadOnly::class
+                            .java,
+                        "no GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringWithGitProvidersUiReadOnly branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class BooleanValue(@get:JsonValue val value: Boolean) : GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringWithGitProvidersUiReadOnly
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class BooleanValue(@get:JsonValue val value: Boolean) :
+        GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringWithGitProvidersUiReadOnly
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class StringValue(@get:JsonValue val value: String) : GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringWithGitProvidersUiReadOnly
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class StringValue(@get:JsonValue val value: String) :
+        GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringWithGitProvidersUiReadOnly
 
     companion object {
-        fun of(value: Boolean): GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringWithGitProvidersUiReadOnly =
+        fun of(
+            value: Boolean
+        ): GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringWithGitProvidersUiReadOnly =
             BooleanValue(value)
-        fun of(value: String): GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringWithGitProvidersUiReadOnly =
+
+        fun of(
+            value: String
+        ): GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringWithGitProvidersUiReadOnly =
             StringValue(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class GetConfigurationProductsResponseProductsItemMetadataSchemaValueStringWithUiControlDomainUiDescriptionObject(
     val expr: String
-) : SdkResource(), GetConfigurationProductsResponseProductsItemMetadataSchemaValueStringWithUiControlDomainUiDescription
+) :
+    SdkResource(),
+    GetConfigurationProductsResponseProductsItemMetadataSchemaValueStringWithUiControlDomainUiDescription
 
 @JsonDeserialize(
-    using = GetConfigurationProductsResponseProductsItemMetadataSchemaValueStringWithUiControlDomainUiDescription.Deserializer::class
+    using =
+        GetConfigurationProductsResponseProductsItemMetadataSchemaValueStringWithUiControlDomainUiDescription
+            .Deserializer::class
 )
 sealed interface GetConfigurationProductsResponseProductsItemMetadataSchemaValueStringWithUiControlDomainUiDescription {
     /** Chooses the branch this payload is shaped like. */
-    class Deserializer : JsonDeserializer<GetConfigurationProductsResponseProductsItemMetadataSchemaValueStringWithUiControlDomainUiDescription>() {
+    class Deserializer :
+        JsonDeserializer<
+            GetConfigurationProductsResponseProductsItemMetadataSchemaValueStringWithUiControlDomainUiDescription
+        >() {
         override fun deserialize(
             parser: JsonParser,
             context: DeserializationContext,
         ): GetConfigurationProductsResponseProductsItemMetadataSchemaValueStringWithUiControlDomainUiDescription {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val objectTypes: List<Class<out GetConfigurationProductsResponseProductsItemMetadataSchemaValueStringWithUiControlDomainUiDescription>> =
+            val objectTypes:
+                List<
+                    Class<
+                        out GetConfigurationProductsResponseProductsItemMetadataSchemaValueStringWithUiControlDomainUiDescription
+                    >
+                > =
                 listOf(
-                GetConfigurationProductsResponseProductsItemMetadataSchemaValueStringWithUiControlDomainUiDescriptionObject::class.java
-            )
+                    GetConfigurationProductsResponseProductsItemMetadataSchemaValueStringWithUiControlDomainUiDescriptionObject::class
+                        .java
+                )
             for (objectType in objectTypes) {
                 try {
                     return mapper.convertValue(node, objectType)
@@ -661,46 +986,67 @@ sealed interface GetConfigurationProductsResponseProductsItemMetadataSchemaValue
                 }
             }
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    GetConfigurationProductsResponseProductsItemMetadataSchemaValueStringWithUiControlDomainUiDescription::class.java,
-                    "no GetConfigurationProductsResponseProductsItemMetadataSchemaValueStringWithUiControlDomainUiDescription branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        GetConfigurationProductsResponseProductsItemMetadataSchemaValueStringWithUiControlDomainUiDescription::class
+                            .java,
+                        "no GetConfigurationProductsResponseProductsItemMetadataSchemaValueStringWithUiControlDomainUiDescription branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class StringValue(@get:JsonValue val value: String) : GetConfigurationProductsResponseProductsItemMetadataSchemaValueStringWithUiControlDomainUiDescription
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class StringValue(@get:JsonValue val value: String) :
+        GetConfigurationProductsResponseProductsItemMetadataSchemaValueStringWithUiControlDomainUiDescription
 
     companion object {
-        fun of(value: String): GetConfigurationProductsResponseProductsItemMetadataSchemaValueStringWithUiControlDomainUiDescription =
+        fun of(
+            value: String
+        ): GetConfigurationProductsResponseProductsItemMetadataSchemaValueStringWithUiControlDomainUiDescription =
             StringValue(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class GetConfigurationProductsResponseProductsItemMetadataSchemaValueStringWithUiControlDomainUiDisabledObject(
     val expr: String
-) : SdkResource(),
-GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringWithUiControlDomainUiDisabled
+) :
+    SdkResource(),
+    GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringWithUiControlDomainUiDisabled
 
 @JsonDeserialize(
-    using = GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringWithUiControlDomainUiDisabled.Deserializer::class
+    using =
+        GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringWithUiControlDomainUiDisabled
+            .Deserializer::class
 )
 sealed interface GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringWithUiControlDomainUiDisabled {
     /** Chooses the branch this payload is shaped like. */
-    class Deserializer : JsonDeserializer<GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringWithUiControlDomainUiDisabled>() {
+    class Deserializer :
+        JsonDeserializer<
+            GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringWithUiControlDomainUiDisabled
+        >() {
         override fun deserialize(
             parser: JsonParser,
             context: DeserializationContext,
         ): GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringWithUiControlDomainUiDisabled {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val objectTypes: List<Class<out GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringWithUiControlDomainUiDisabled>> =
+            val objectTypes:
+                List<
+                    Class<
+                        out GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringWithUiControlDomainUiDisabled
+                    >
+                > =
                 listOf(
-                GetConfigurationProductsResponseProductsItemMetadataSchemaValueStringWithUiControlDomainUiDisabledObject::class.java
-            )
+                    GetConfigurationProductsResponseProductsItemMetadataSchemaValueStringWithUiControlDomainUiDisabledObject::class
+                        .java
+                )
             for (objectType in objectTypes) {
                 try {
                     return mapper.convertValue(node, objectType)
@@ -709,32 +1055,48 @@ sealed interface GetConfigurationProductsResponseProductsItemMetadataSchemaPrope
                 }
             }
             return when {
-                node.isBoolean -> BooleanValue(mapper.convertValue(node, object : TypeReference<Boolean>() {}))
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringWithUiControlDomainUiDisabled::class.java,
-                    "no GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringWithUiControlDomainUiDisabled branch accepts this payload")
+                node.isBoolean ->
+                    BooleanValue(mapper.convertValue(node, object : TypeReference<Boolean>() {}))
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringWithUiControlDomainUiDisabled::class
+                            .java,
+                        "no GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringWithUiControlDomainUiDisabled branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class BooleanValue(@get:JsonValue val value: Boolean) : GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringWithUiControlDomainUiDisabled
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class BooleanValue(@get:JsonValue val value: Boolean) :
+        GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringWithUiControlDomainUiDisabled
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class StringValue(@get:JsonValue val value: String) : GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringWithUiControlDomainUiDisabled
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class StringValue(@get:JsonValue val value: String) :
+        GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringWithUiControlDomainUiDisabled
 
     companion object {
-        fun of(value: Boolean): GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringWithUiControlDomainUiDisabled =
+        fun of(
+            value: Boolean
+        ): GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringWithUiControlDomainUiDisabled =
             BooleanValue(value)
-        fun of(value: String): GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringWithUiControlDomainUiDisabled =
+
+        fun of(
+            value: String
+        ): GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringWithUiControlDomainUiDisabled =
             StringValue(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class GetConfigurationProductsResponseProductsItemMetadataSchemaValueStringWithUiControlDomainUiHiddenObject(
     val expr: String
-) : SdkResource(),
-GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringWithUiControlDomainUiHidden
+) :
+    SdkResource(),
+    GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringWithUiControlDomainUiHidden

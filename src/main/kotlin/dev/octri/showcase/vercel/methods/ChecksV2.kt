@@ -56,12 +56,12 @@ object ChecksV2 {
         val timeout: Double,
         val updatedAt: Double,
         val deletedAt: Double? = null,
-        val sourceIntegrationConfigurationId: String? = null
+        val sourceIntegrationConfigurationId: String? = null,
     ) : SdkResource()
 
     data class ListProjectChecksResponse(
         val availableNativeChecks: List<String>,
-        val checks: List<ListProjectChecksResponseChecksItem>
+        val checks: List<ListProjectChecksResponseChecksItem>,
     ) : SdkResource()
 
     data class CreateProjectCheckResponse(
@@ -79,7 +79,7 @@ object ChecksV2 {
         val timeout: Double,
         val updatedAt: Double,
         val deletedAt: Double? = null,
-        val sourceIntegrationConfigurationId: String? = null
+        val sourceIntegrationConfigurationId: String? = null,
     ) : SdkResource()
 
     data class GetProjectCheckResponse(
@@ -97,7 +97,7 @@ object ChecksV2 {
         val timeout: Double,
         val updatedAt: Double,
         val deletedAt: Double? = null,
-        val sourceIntegrationConfigurationId: String? = null
+        val sourceIntegrationConfigurationId: String? = null,
     ) : SdkResource()
 
     data class UpdateProjectCheckResponse(
@@ -115,24 +115,21 @@ object ChecksV2 {
         val timeout: Double,
         val updatedAt: Double,
         val deletedAt: Double? = null,
-        val sourceIntegrationConfigurationId: String? = null
+        val sourceIntegrationConfigurationId: String? = null,
     ) : SdkResource()
 
-    data class DeleteProjectCheckResponse(
-        val success: Boolean
-    ) : SdkResource()
+    data class DeleteProjectCheckResponse(val success: Boolean) : SdkResource()
 
-    data class ListCheckRunsResponse(
-        val runs: List<ListCheckRunsResponseRunsItem>
-    ) : SdkResource()
+    data class ListCheckRunsResponse(val runs: List<ListCheckRunsResponseRunsItem>) : SdkResource()
 
     data class ListDeploymentCheckRunsResponse(
         val runs: List<ListDeploymentCheckRunsResponseRunsItem>
     ) : SdkResource()
 
     /**
-     * Lists the checks configured for a project, with an optional filter for the deployment target that a check blocks.
-     * Use `blocks` to select a target, or omit it to retrieve checks without that filter.
+     * Lists the checks configured for a project, with an optional filter for the deployment target
+     * that a check blocks. Use `blocks` to select a target, or omit it to retrieve checks without
+     * that filter.
      *
      * List all checks for a project, optionally filtered by target.
      *
@@ -145,19 +142,30 @@ object ChecksV2 {
         blocks: ListProjectChecksBlocks? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ListProjectChecksResponse {
-        return listProjectChecksWithRawResponse(clientConfig, projectIdOrName, blocks, teamId, slug, options).data
+        return listProjectChecksWithRawResponse(
+                clientConfig,
+                projectIdOrName,
+                blocks,
+                teamId,
+                slug,
+                options,
+            )
+            .data
     }
 
-    /** [listProjectChecks], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [listProjectChecks], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun listProjectChecksWithRawResponse(
         clientConfig: ClientConfig,
         projectIdOrName: String,
         blocks: ListProjectChecksBlocks? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ListProjectChecksResponse> {
         return SdkClient.request<ListProjectChecksResponse>(
             SdkClient.RequestSpec(
@@ -166,21 +174,23 @@ object ChecksV2 {
                     "/${SdkClient.encodePathSegment(projectIdOrName, name = "projectIdOrName")}" +
                     "/checks",
                 config = clientConfig,
-                query = mapOf(
-                    "blocks" to SdkClient.queryValue(blocks),
-                    "teamId" to SdkClient.queryValue(teamId),
-                    "slug" to SdkClient.queryValue(slug)
-                ),
+                query =
+                    mapOf(
+                        "blocks" to SdkClient.queryValue(blocks),
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
                 operationId = "listProjectChecks",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Creates a check for a project. Provide `name` and `requires`, and configure its targets, source, blocking
-     * behavior, and timeout as needed. The check uses `deployment-url` for `requires`, `deployment-alias` for `blocks`,
-     * and 300 seconds for `timeout` when those fields are omitted.
+     * Creates a check for a project. Provide `name` and `requires`, and configure its targets,
+     * source, blocking behavior, and timeout as needed. The check uses `deployment-url` for
+     * `requires`, `deployment-alias` for `blocks`, and 300 seconds for `timeout` when those fields
+     * are omitted.
      *
      * Creates a new check for a project.
      *
@@ -199,25 +209,29 @@ object ChecksV2 {
         blocks: CreateProjectCheckBlocksEnum? = null,
         source: CreateProjectCheckRequestSource? = null,
         timeout: Double? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CreateProjectCheckResponse {
         return createProjectCheckWithRawResponse(
-            clientConfig,
-            projectIdOrName,
-            name,
-            requires,
-            teamId,
-            slug,
-            isRerequestable,
-            targets,
-            blocks,
-            source,
-            timeout,
-            options
-        ).data
+                clientConfig,
+                projectIdOrName,
+                name,
+                requires,
+                teamId,
+                slug,
+                isRerequestable,
+                targets,
+                blocks,
+                source,
+                timeout,
+                options,
+            )
+            .data
     }
 
-    /** [createProjectCheck], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [createProjectCheck], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun createProjectCheckWithRawResponse(
         clientConfig: ClientConfig,
         projectIdOrName: String,
@@ -230,7 +244,7 @@ object ChecksV2 {
         blocks: CreateProjectCheckBlocksEnum? = null,
         source: CreateProjectCheckRequestSource? = null,
         timeout: Double? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<CreateProjectCheckResponse> {
         return SdkClient.request<CreateProjectCheckResponse>(
             SdkClient.RequestSpec(
@@ -239,25 +253,30 @@ object ChecksV2 {
                     "/${SdkClient.encodePathSegment(projectIdOrName, name = "projectIdOrName")}" +
                     "/checks",
                 config = clientConfig,
-                query = mapOf("teamId" to SdkClient.queryValue(teamId), "slug" to SdkClient.queryValue(slug)),
-                body = SdkClient.bodyMap(
-                    "name" to name,
-                    "requires" to requires,
-                    "isRerequestable" to SdkClient.omitIfNull(isRerequestable),
-                    "targets" to SdkClient.omitIfNull(targets),
-                    "blocks" to SdkClient.omitIfNull(blocks),
-                    "source" to SdkClient.omitIfNull(source),
-                    "timeout" to SdkClient.omitIfNull(timeout)
-                ),
+                query =
+                    mapOf(
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
+                body =
+                    SdkClient.bodyMap(
+                        "name" to name,
+                        "requires" to requires,
+                        "isRerequestable" to SdkClient.omitIfNull(isRerequestable),
+                        "targets" to SdkClient.omitIfNull(targets),
+                        "blocks" to SdkClient.omitIfNull(blocks),
+                        "source" to SdkClient.omitIfNull(source),
+                        "timeout" to SdkClient.omitIfNull(timeout),
+                    ),
                 operationId = "createProjectCheck",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Retrieves the details of a single check configured for a project. Provide the project identifier or name and the
-     * check identifier to select the check you want to inspect.
+     * Retrieves the details of a single check configured for a project. Provide the project
+     * identifier or name and the check identifier to select the check you want to inspect.
      *
      * Return a detailed response for a single check.
      *
@@ -271,19 +290,30 @@ object ChecksV2 {
         checkId: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): GetProjectCheckResponse {
-        return getProjectCheckWithRawResponse(clientConfig, projectIdOrName, checkId, teamId, slug, options).data
+        return getProjectCheckWithRawResponse(
+                clientConfig,
+                projectIdOrName,
+                checkId,
+                teamId,
+                slug,
+                options,
+            )
+            .data
     }
 
-    /** [getProjectCheck], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [getProjectCheck], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun getProjectCheckWithRawResponse(
         clientConfig: ClientConfig,
         projectIdOrName: String,
         checkId: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<GetProjectCheckResponse> {
         return SdkClient.request<GetProjectCheckResponse>(
             SdkClient.RequestSpec(
@@ -292,17 +322,22 @@ object ChecksV2 {
                     "/${SdkClient.encodePathSegment(projectIdOrName, name = "projectIdOrName")}" +
                     "/checks/${SdkClient.encodePathSegment(checkId, name = "checkId")}",
                 config = clientConfig,
-                query = mapOf("teamId" to SdkClient.queryValue(teamId), "slug" to SdkClient.queryValue(slug)),
+                query =
+                    mapOf(
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
                 operationId = "getProjectCheck",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Updates a project check's configuration, including its name, targets, and deployment behavior. Supply only the
-     * properties you want to change; `requires`, `blocks`, and `timeout` have defaults when omitted. Use the project
-     * and check identifiers to select the check to update.
+     * Updates a project check's configuration, including its name, targets, and deployment
+     * behavior. Supply only the properties you want to change; `requires`, `blocks`, and `timeout`
+     * have defaults when omitted. Use the project and check identifiers to select the check to
+     * update.
      *
      * Update an existing check.
      *
@@ -321,25 +356,29 @@ object ChecksV2 {
         targets: List<String>? = null,
         blocks: UpdateProjectCheckBlocksEnum? = null,
         timeout: Double? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): UpdateProjectCheckResponse {
         return updateProjectCheckWithRawResponse(
-            clientConfig,
-            projectIdOrName,
-            checkId,
-            teamId,
-            slug,
-            name,
-            isRerequestable,
-            requires,
-            targets,
-            blocks,
-            timeout,
-            options
-        ).data
+                clientConfig,
+                projectIdOrName,
+                checkId,
+                teamId,
+                slug,
+                name,
+                isRerequestable,
+                requires,
+                targets,
+                blocks,
+                timeout,
+                options,
+            )
+            .data
     }
 
-    /** [updateProjectCheck], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [updateProjectCheck], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun updateProjectCheckWithRawResponse(
         clientConfig: ClientConfig,
         projectIdOrName: String,
@@ -352,7 +391,7 @@ object ChecksV2 {
         targets: List<String>? = null,
         blocks: UpdateProjectCheckBlocksEnum? = null,
         timeout: Double? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<UpdateProjectCheckResponse> {
         return SdkClient.request<UpdateProjectCheckResponse>(
             SdkClient.RequestSpec(
@@ -361,24 +400,29 @@ object ChecksV2 {
                     "/${SdkClient.encodePathSegment(projectIdOrName, name = "projectIdOrName")}" +
                     "/checks/${SdkClient.encodePathSegment(checkId, name = "checkId")}",
                 config = clientConfig,
-                query = mapOf("teamId" to SdkClient.queryValue(teamId), "slug" to SdkClient.queryValue(slug)),
-                body = SdkClient.bodyMap(
-                    "name" to SdkClient.omitIfNull(name),
-                    "isRerequestable" to SdkClient.omitIfNull(isRerequestable),
-                    "requires" to SdkClient.omitIfNull(requires),
-                    "targets" to SdkClient.omitIfNull(targets),
-                    "blocks" to SdkClient.omitIfNull(blocks),
-                    "timeout" to SdkClient.omitIfNull(timeout)
-                ),
+                query =
+                    mapOf(
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
+                body =
+                    SdkClient.bodyMap(
+                        "name" to SdkClient.omitIfNull(name),
+                        "isRerequestable" to SdkClient.omitIfNull(isRerequestable),
+                        "requires" to SdkClient.omitIfNull(requires),
+                        "targets" to SdkClient.omitIfNull(targets),
+                        "blocks" to SdkClient.omitIfNull(blocks),
+                        "timeout" to SdkClient.omitIfNull(timeout),
+                    ),
                 operationId = "updateProjectCheck",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Deletes a project check and all of its runs. Use the project and check identifiers to select the check to remove.
-     * The response confirms whether the deletion succeeded.
+     * Deletes a project check and all of its runs. Use the project and check identifiers to select
+     * the check to remove. The response confirms whether the deletion succeeded.
      *
      * Delete an existing check and all of its runs.
      *
@@ -391,19 +435,30 @@ object ChecksV2 {
         checkId: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): DeleteProjectCheckResponse {
-        return deleteProjectCheckWithRawResponse(clientConfig, projectIdOrName, checkId, teamId, slug, options).data
+        return deleteProjectCheckWithRawResponse(
+                clientConfig,
+                projectIdOrName,
+                checkId,
+                teamId,
+                slug,
+                options,
+            )
+            .data
     }
 
-    /** [deleteProjectCheck], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [deleteProjectCheck], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun deleteProjectCheckWithRawResponse(
         clientConfig: ClientConfig,
         projectIdOrName: String,
         checkId: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<DeleteProjectCheckResponse> {
         return SdkClient.request<DeleteProjectCheckResponse>(
             SdkClient.RequestSpec(
@@ -412,16 +467,21 @@ object ChecksV2 {
                     "/${SdkClient.encodePathSegment(projectIdOrName, name = "projectIdOrName")}" +
                     "/checks/${SdkClient.encodePathSegment(checkId, name = "checkId")}",
                 config = clientConfig,
-                query = mapOf("teamId" to SdkClient.queryValue(teamId), "slug" to SdkClient.queryValue(slug)),
+                query =
+                    mapOf(
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
                 operationId = "deleteProjectCheck",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Lists all runs associated with a project check. Use the project and check identifiers to select the check whose
-     * run history you need. The response groups the results in a `runs` array.
+     * Lists all runs associated with a project check. Use the project and check identifiers to
+     * select the check whose run history you need. The response groups the results in a `runs`
+     * array.
      *
      * List all runs associated with a given check.
      *
@@ -435,19 +495,30 @@ object ChecksV2 {
         checkId: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ListCheckRunsResponse {
-        return listCheckRunsWithRawResponse(clientConfig, projectIdOrName, checkId, teamId, slug, options).data
+        return listCheckRunsWithRawResponse(
+                clientConfig,
+                projectIdOrName,
+                checkId,
+                teamId,
+                slug,
+                options,
+            )
+            .data
     }
 
-    /** [listCheckRuns], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [listCheckRuns], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun listCheckRunsWithRawResponse(
         clientConfig: ClientConfig,
         projectIdOrName: String,
         checkId: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ListCheckRunsResponse> {
         return SdkClient.request<ListCheckRunsResponse>(
             SdkClient.RequestSpec(
@@ -456,16 +527,21 @@ object ChecksV2 {
                     "/${SdkClient.encodePathSegment(projectIdOrName, name = "projectIdOrName")}" +
                     "/checks/${SdkClient.encodePathSegment(checkId, name = "checkId")}/runs",
                 config = clientConfig,
-                query = mapOf("teamId" to SdkClient.queryValue(teamId), "slug" to SdkClient.queryValue(slug)),
+                query =
+                    mapOf(
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
                 operationId = "listCheckRuns",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Lists all check runs associated with a deployment. Use `deploymentId` to select the deployment whose check runs
-     * you want to inspect. The response groups the results in a `runs` array.
+     * Lists all check runs associated with a deployment. Use `deploymentId` to select the
+     * deployment whose check runs you want to inspect. The response groups the results in a `runs`
+     * array.
      *
      * List all check runs for a deployment.
      *
@@ -477,20 +553,28 @@ object ChecksV2 {
         deploymentId: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ListDeploymentCheckRunsResponse {
-        return listDeploymentCheckRunsWithRawResponse(clientConfig, deploymentId, teamId, slug, options).data
+        return listDeploymentCheckRunsWithRawResponse(
+                clientConfig,
+                deploymentId,
+                teamId,
+                slug,
+                options,
+            )
+            .data
     }
 
     /**
-     * [listDeploymentCheckRuns], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [listDeploymentCheckRuns], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun listDeploymentCheckRunsWithRawResponse(
         clientConfig: ClientConfig,
         deploymentId: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ListDeploymentCheckRunsResponse> {
         return SdkClient.request<ListDeploymentCheckRunsResponse>(
             SdkClient.RequestSpec(
@@ -498,17 +582,22 @@ object ChecksV2 {
                 "/v2/deployments" +
                     "/${SdkClient.encodePathSegment(deploymentId, name = "deploymentId")}/check-runs",
                 config = clientConfig,
-                query = mapOf("teamId" to SdkClient.queryValue(teamId), "slug" to SdkClient.queryValue(slug)),
+                query =
+                    mapOf(
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
                 operationId = "listDeploymentCheckRuns",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Creates a check run for a deployment. Supply `checkId` to associate the run with a project-level check; the
-     * request body is optional in the operation definition, but `checkId` is required when you provide a body. Use the
-     * deployment identifier to select the deployment for the new run.
+     * Creates a check run for a deployment. Supply `checkId` to associate the run with a
+     * project-level check; the request body is optional in the operation definition, but `checkId`
+     * is required when you provide a body. Use the deployment identifier to select the deployment
+     * for the new run.
      *
      * Creates a new check run for a deployment.
      *
@@ -521,13 +610,22 @@ object ChecksV2 {
         checkId: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CreateDeploymentCheckRunResponse {
-        return createDeploymentCheckRunWithRawResponse(clientConfig, deploymentId, checkId, teamId, slug, options).data
+        return createDeploymentCheckRunWithRawResponse(
+                clientConfig,
+                deploymentId,
+                checkId,
+                teamId,
+                slug,
+                options,
+            )
+            .data
     }
 
     /**
-     * [createDeploymentCheckRun], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [createDeploymentCheckRun], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun createDeploymentCheckRunWithRawResponse(
         clientConfig: ClientConfig,
@@ -535,7 +633,7 @@ object ChecksV2 {
         checkId: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<CreateDeploymentCheckRunResponse> {
         return SdkClient.request<CreateDeploymentCheckRunResponse>(
             SdkClient.RequestSpec(
@@ -543,18 +641,22 @@ object ChecksV2 {
                 "/v2/deployments" +
                     "/${SdkClient.encodePathSegment(deploymentId, name = "deploymentId")}/check-runs",
                 config = clientConfig,
-                query = mapOf("teamId" to SdkClient.queryValue(teamId), "slug" to SdkClient.queryValue(slug)),
+                query =
+                    mapOf(
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
                 body = SdkClient.bodyMap("checkId" to checkId),
                 operationId = "createDeploymentCheckRun",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Retrieves a single check run for a deployment. Use the deployment and check run identifiers to select the record.
-     * The response includes the run details and supports both runs backed by a project-level check and Vercel CI runs
-     * without a parent check.
+     * Retrieves a single check run for a deployment. Use the deployment and check run identifiers
+     * to select the record. The response includes the run details and supports both runs backed by
+     * a project-level check and Vercel CI runs without a parent check.
      *
      * Return a detailed response for a single check run.
      *
@@ -568,19 +670,30 @@ object ChecksV2 {
         checkRunId: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): GetDeploymentCheckRunResponse {
-        return getDeploymentCheckRunWithRawResponse(clientConfig, deploymentId, checkRunId, teamId, slug, options).data
+        return getDeploymentCheckRunWithRawResponse(
+                clientConfig,
+                deploymentId,
+                checkRunId,
+                teamId,
+                slug,
+                options,
+            )
+            .data
     }
 
-    /** [getDeploymentCheckRun], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [getDeploymentCheckRun], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun getDeploymentCheckRunWithRawResponse(
         clientConfig: ClientConfig,
         deploymentId: String,
         checkRunId: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<GetDeploymentCheckRunResponse> {
         return SdkClient.request<GetDeploymentCheckRunResponse>(
             SdkClient.RequestSpec(
@@ -589,17 +702,21 @@ object ChecksV2 {
                     "/${SdkClient.encodePathSegment(deploymentId, name = "deploymentId")}/check-runs" +
                     "/${SdkClient.encodePathSegment(checkRunId, name = "checkRunId")}",
                 config = clientConfig,
-                query = mapOf("teamId" to SdkClient.queryValue(teamId), "slug" to SdkClient.queryValue(slug)),
+                query =
+                    mapOf(
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
                 operationId = "getDeploymentCheckRun",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Updates a check run's status and related metadata for a deployment. Supply only the fields you want to change;
-     * `status` and `conclusion` are limited to their documented values, and `externalUrl` accepts the specified URL
-     * formats. The response returns the updated check run.
+     * Updates a check run's status and related metadata for a deployment. Supply only the fields
+     * you want to change; `status` and `conclusion` are limited to their documented values, and
+     * `externalUrl` accepts the specified URL formats. The response returns the updated check run.
      *
      * Update an existing check run for a deployment.
      *
@@ -619,27 +736,29 @@ object ChecksV2 {
         completedAt: Double? = null,
         conclusion: UpdateDeploymentCheckRunConclusionEnum? = null,
         conclusionText: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): UpdateDeploymentCheckRunResponse {
         return updateDeploymentCheckRunWithRawResponse(
-            clientConfig,
-            deploymentId,
-            checkRunId,
-            teamId,
-            slug,
-            externalId,
-            externalUrl,
-            status,
-            output,
-            completedAt,
-            conclusion,
-            conclusionText,
-            options
-        ).data
+                clientConfig,
+                deploymentId,
+                checkRunId,
+                teamId,
+                slug,
+                externalId,
+                externalUrl,
+                status,
+                output,
+                completedAt,
+                conclusion,
+                conclusionText,
+                options,
+            )
+            .data
     }
 
     /**
-     * [updateDeploymentCheckRun], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [updateDeploymentCheckRun], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun updateDeploymentCheckRunWithRawResponse(
         clientConfig: ClientConfig,
@@ -654,7 +773,7 @@ object ChecksV2 {
         completedAt: Double? = null,
         conclusion: UpdateDeploymentCheckRunConclusionEnum? = null,
         conclusionText: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<UpdateDeploymentCheckRunResponse> {
         if (externalUrl != null) {
             Validation.validatePattern("externalUrl", externalUrl, "^https?://|^sso:")
@@ -668,20 +787,24 @@ object ChecksV2 {
                     "/${SdkClient.encodePathSegment(deploymentId, name = "deploymentId")}/check-runs" +
                     "/${SdkClient.encodePathSegment(checkRunId, name = "checkRunId")}",
                 config = clientConfig,
-                query = mapOf("teamId" to SdkClient.queryValue(teamId), "slug" to SdkClient.queryValue(slug)),
-                body = SdkClient.bodyMap(
-                    "externalId" to SdkClient.omitIfNull(externalId),
-                    "externalUrl" to SdkClient.omitIfNull(externalUrl),
-                    "status" to SdkClient.omitIfNull(status),
-                    "output" to SdkClient.omitIfNull(output),
-                    "completedAt" to SdkClient.omitIfNull(completedAt),
-                    "conclusion" to SdkClient.omitIfNull(conclusion),
-                    "conclusionText" to SdkClient.omitIfNull(conclusionText)
-                ),
+                query =
+                    mapOf(
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
+                body =
+                    SdkClient.bodyMap(
+                        "externalId" to SdkClient.omitIfNull(externalId),
+                        "externalUrl" to SdkClient.omitIfNull(externalUrl),
+                        "status" to SdkClient.omitIfNull(status),
+                        "output" to SdkClient.omitIfNull(output),
+                        "completedAt" to SdkClient.omitIfNull(completedAt),
+                        "conclusion" to SdkClient.omitIfNull(conclusion),
+                        "conclusionText" to SdkClient.omitIfNull(conclusionText),
+                    ),
                 operationId = "updateDeploymentCheckRun",
-                options = options
+                options = options,
             )
         )
     }
-
 }

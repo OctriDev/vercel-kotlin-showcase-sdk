@@ -9,14 +9,14 @@ import kotlin.Deprecated
 
 class ChecksNamespace(private val clientConfig: ClientConfig) {
     /**
-     * Creates a check for a deployment. Provide `name` and `blocking` in the request body, and use OAuth2
-     * authentication as required by this operation. This operation is closing down and will be removed on a date not
-     * specified in the API definition.
+     * Creates a check for a deployment. Provide `name` and `blocking` in the request body, and use
+     * OAuth2 authentication as required by this operation. This operation is closing down and will
+     * be removed on a date not specified in the API definition.
      *
-     * Creates a new check. This endpoint must be called with an OAuth2 or it will produce a 400 error.
+     * Creates a new check. This endpoint must be called with an OAuth2 or it will produce a 400
+     * error.
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -30,7 +30,7 @@ class ChecksNamespace(private val clientConfig: ClientConfig) {
         detailsUrl: String? = null,
         externalId: String? = null,
         rerequestable: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.vercel.methods.Checks.CreateCheckResponse {
         return dev.octri.showcase.vercel.methods.Checks.createCheck(
             clientConfig,
@@ -43,18 +43,18 @@ class ChecksNamespace(private val clientConfig: ClientConfig) {
             detailsUrl,
             externalId,
             rerequestable,
-            options
+            options,
         )
     }
 
     /**
-     * Lists the checks created for a deployment. Use `deploymentId` to select the deployment whose checks you want to
-     * inspect. This operation is closing down and will be removed on a date not specified in the API definition.
+     * Lists the checks created for a deployment. Use `deploymentId` to select the deployment whose
+     * checks you want to inspect. This operation is closing down and will be removed on a date not
+     * specified in the API definition.
      *
      * List all of the checks created for a deployment.
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -62,20 +62,25 @@ class ChecksNamespace(private val clientConfig: ClientConfig) {
         deploymentId: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.vercel.methods.Checks.ListChecksResponse {
-        return dev.octri.showcase.vercel.methods.Checks.listChecks(clientConfig, deploymentId, teamId, slug, options)
+        return dev.octri.showcase.vercel.methods.Checks.listChecks(
+            clientConfig,
+            deploymentId,
+            teamId,
+            slug,
+            options,
+        )
     }
 
     /**
-     * Retrieves the details of a single check for a deployment. Use `deploymentId` and `checkId` to identify the
-     * deployment and check. This operation is closing down and will be removed on a date not specified in the API
-     * definition.
+     * Retrieves the details of a single check for a deployment. Use `deploymentId` and `checkId` to
+     * identify the deployment and check. This operation is closing down and will be removed on a
+     * date not specified in the API definition.
      *
      * Return a detailed response for a single check.
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -84,7 +89,7 @@ class ChecksNamespace(private val clientConfig: ClientConfig) {
         checkId: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.vercel.methods.Checks.GetCheckResponse {
         return dev.octri.showcase.vercel.methods.Checks.getCheck(
             clientConfig,
@@ -92,19 +97,19 @@ class ChecksNamespace(private val clientConfig: ClientConfig) {
             checkId,
             teamId,
             slug,
-            options
+            options,
         )
     }
 
     /**
-     * Updates an existing check for a deployment. Supply the check fields you want to change, such as `status`,
-     * `conclusion`, or `output`; call the operation with OAuth2 authentication. A 200 response returns the updated
-     * check object.
+     * Updates an existing check for a deployment. Supply the check fields you want to change, such
+     * as `status`, `conclusion`, or `output`; call the operation with OAuth2 authentication. A 200
+     * response returns the updated check object.
      *
-     * Update an existing check. This endpoint must be called with an OAuth2 or it will produce a 400 error.
+     * Update an existing check. This endpoint must be called with an OAuth2 or it will produce a
+     * 400 error.
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -120,7 +125,7 @@ class ChecksNamespace(private val clientConfig: ClientConfig) {
         detailsUrl: String? = null,
         output: dev.octri.showcase.vercel.methods.Checks.UpdateCheckOutput? = null,
         externalId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.vercel.methods.Checks.UpdateCheckResponse {
         return dev.octri.showcase.vercel.methods.Checks.updateCheck(
             clientConfig,
@@ -135,19 +140,18 @@ class ChecksNamespace(private val clientConfig: ClientConfig) {
             detailsUrl,
             output,
             externalId,
-            options
+            options,
         )
     }
 
     /**
-     * Triggers another run of a selected check that has failed. Use `deploymentId` and `checkId` to identify the
-     * deployment and check, and set `autoUpdate` to mark the check as running. This operation is closing down and will
-     * be removed on a date not specified in the API definition.
+     * Triggers another run of a selected check that has failed. Use `deploymentId` and `checkId` to
+     * identify the deployment and check, and set `autoUpdate` to mark the check as running. This
+     * operation is closing down and will be removed on a date not specified in the API definition.
      *
      * Rerequest a selected check that has failed.
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -157,7 +161,7 @@ class ChecksNamespace(private val clientConfig: ClientConfig) {
         autoUpdate: Boolean? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Map<String, Any> {
         return dev.octri.showcase.vercel.methods.Checks.rerequestCheck(
             clientConfig,
@@ -166,24 +170,29 @@ class ChecksNamespace(private val clientConfig: ClientConfig) {
             autoUpdate,
             teamId,
             slug,
-            options
+            options,
         )
     }
 
-    /** These operations, each returning its [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * These operations, each returning its [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun withRawResponse(): WithRawResponse = WithRawResponse(clientConfig)
 
-    /** The operations of [ChecksNamespace], returning the [SdkResponse] envelope around each result. */
+    /**
+     * The operations of [ChecksNamespace], returning the [SdkResponse] envelope around each result.
+     */
     class WithRawResponse internal constructor(private val clientConfig: ClientConfig) {
         /**
-         * Creates a check for a deployment. Provide `name` and `blocking` in the request body, and use OAuth2
-         * authentication as required by this operation. This operation is closing down and will be removed on a date
-         * not specified in the API definition.
+         * Creates a check for a deployment. Provide `name` and `blocking` in the request body, and
+         * use OAuth2 authentication as required by this operation. This operation is closing down
+         * and will be removed on a date not specified in the API definition.
          *
-         * Creates a new check. This endpoint must be called with an OAuth2 or it will produce a 400 error.
+         * Creates a new check. This endpoint must be called with an OAuth2 or it will produce a 400
+         * error.
          *
-         * @deprecated This operation is deprecated and may be removed in a future
-         *   release.
+         * @deprecated This operation is deprecated and may be removed in a future release.
          */
         @Deprecated("This operation is deprecated and may be removed in a future release.")
         @Suppress("DEPRECATION")
@@ -197,7 +206,7 @@ class ChecksNamespace(private val clientConfig: ClientConfig) {
             detailsUrl: String? = null,
             externalId: String? = null,
             rerequestable: Boolean? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<dev.octri.showcase.vercel.methods.Checks.CreateCheckResponse> {
             return dev.octri.showcase.vercel.methods.Checks.createCheckWithRawResponse(
                 clientConfig,
@@ -210,18 +219,18 @@ class ChecksNamespace(private val clientConfig: ClientConfig) {
                 detailsUrl,
                 externalId,
                 rerequestable,
-                options
+                options,
             )
         }
 
         /**
-         * Lists the checks created for a deployment. Use `deploymentId` to select the deployment whose checks you want
-         * to inspect. This operation is closing down and will be removed on a date not specified in the API definition.
+         * Lists the checks created for a deployment. Use `deploymentId` to select the deployment
+         * whose checks you want to inspect. This operation is closing down and will be removed on a
+         * date not specified in the API definition.
          *
          * List all of the checks created for a deployment.
          *
-         * @deprecated This operation is deprecated and may be removed in a future
-         *   release.
+         * @deprecated This operation is deprecated and may be removed in a future release.
          */
         @Deprecated("This operation is deprecated and may be removed in a future release.")
         @Suppress("DEPRECATION")
@@ -229,26 +238,25 @@ class ChecksNamespace(private val clientConfig: ClientConfig) {
             deploymentId: String,
             teamId: String? = null,
             slug: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<dev.octri.showcase.vercel.methods.Checks.ListChecksResponse> {
             return dev.octri.showcase.vercel.methods.Checks.listChecksWithRawResponse(
                 clientConfig,
                 deploymentId,
                 teamId,
                 slug,
-                options
+                options,
             )
         }
 
         /**
-         * Retrieves the details of a single check for a deployment. Use `deploymentId` and `checkId` to identify the
-         * deployment and check. This operation is closing down and will be removed on a date not specified in the API
-         * definition.
+         * Retrieves the details of a single check for a deployment. Use `deploymentId` and
+         * `checkId` to identify the deployment and check. This operation is closing down and will
+         * be removed on a date not specified in the API definition.
          *
          * Return a detailed response for a single check.
          *
-         * @deprecated This operation is deprecated and may be removed in a future
-         *   release.
+         * @deprecated This operation is deprecated and may be removed in a future release.
          */
         @Deprecated("This operation is deprecated and may be removed in a future release.")
         @Suppress("DEPRECATION")
@@ -257,7 +265,7 @@ class ChecksNamespace(private val clientConfig: ClientConfig) {
             checkId: String,
             teamId: String? = null,
             slug: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<dev.octri.showcase.vercel.methods.Checks.GetCheckResponse> {
             return dev.octri.showcase.vercel.methods.Checks.getCheckWithRawResponse(
                 clientConfig,
@@ -265,19 +273,19 @@ class ChecksNamespace(private val clientConfig: ClientConfig) {
                 checkId,
                 teamId,
                 slug,
-                options
+                options,
             )
         }
 
         /**
-         * Updates an existing check for a deployment. Supply the check fields you want to change, such as `status`,
-         * `conclusion`, or `output`; call the operation with OAuth2 authentication. A 200 response returns the updated
-         * check object.
+         * Updates an existing check for a deployment. Supply the check fields you want to change,
+         * such as `status`, `conclusion`, or `output`; call the operation with OAuth2
+         * authentication. A 200 response returns the updated check object.
          *
-         * Update an existing check. This endpoint must be called with an OAuth2 or it will produce a 400 error.
+         * Update an existing check. This endpoint must be called with an OAuth2 or it will produce
+         * a 400 error.
          *
-         * @deprecated This operation is deprecated and may be removed in a future
-         *   release.
+         * @deprecated This operation is deprecated and may be removed in a future release.
          */
         @Deprecated("This operation is deprecated and may be removed in a future release.")
         @Suppress("DEPRECATION")
@@ -293,7 +301,7 @@ class ChecksNamespace(private val clientConfig: ClientConfig) {
             detailsUrl: String? = null,
             output: dev.octri.showcase.vercel.methods.Checks.UpdateCheckOutput? = null,
             externalId: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<dev.octri.showcase.vercel.methods.Checks.UpdateCheckResponse> {
             return dev.octri.showcase.vercel.methods.Checks.updateCheckWithRawResponse(
                 clientConfig,
@@ -308,19 +316,19 @@ class ChecksNamespace(private val clientConfig: ClientConfig) {
                 detailsUrl,
                 output,
                 externalId,
-                options
+                options,
             )
         }
 
         /**
-         * Triggers another run of a selected check that has failed. Use `deploymentId` and `checkId` to identify the
-         * deployment and check, and set `autoUpdate` to mark the check as running. This operation is closing down and
-         * will be removed on a date not specified in the API definition.
+         * Triggers another run of a selected check that has failed. Use `deploymentId` and
+         * `checkId` to identify the deployment and check, and set `autoUpdate` to mark the check as
+         * running. This operation is closing down and will be removed on a date not specified in
+         * the API definition.
          *
          * Rerequest a selected check that has failed.
          *
-         * @deprecated This operation is deprecated and may be removed in a future
-         *   release.
+         * @deprecated This operation is deprecated and may be removed in a future release.
          */
         @Deprecated("This operation is deprecated and may be removed in a future release.")
         @Suppress("DEPRECATION")
@@ -330,7 +338,7 @@ class ChecksNamespace(private val clientConfig: ClientConfig) {
             autoUpdate: Boolean? = null,
             teamId: String? = null,
             slug: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Map<String, Any>> {
             return dev.octri.showcase.vercel.methods.Checks.rerequestCheckWithRawResponse(
                 clientConfig,
@@ -339,9 +347,8 @@ class ChecksNamespace(private val clientConfig: ClientConfig) {
                 autoUpdate,
                 teamId,
                 slug,
-                options
+                options,
             )
         }
-
     }
 }

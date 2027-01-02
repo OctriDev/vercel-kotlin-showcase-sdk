@@ -25,23 +25,17 @@ import kotlinx.coroutines.flow.Flow
 
 object Vcr {
     data class CreateRepositoryResponse(
-        /**
-         * A Vercel Container Registry repository.
-         */
+        /** A Vercel Container Registry repository. */
         val repository: VcrRepository
     ) : SdkResource()
 
     data class GetRepositoryResponse(
-        /**
-         * A Vercel Container Registry repository.
-         */
+        /** A Vercel Container Registry repository. */
         val repository: VcrRepository
     ) : SdkResource()
 
     data class AddRepositoryPermissionResponse(
-        /**
-         * A team's access grant to a Vercel Container Registry repository.
-         */
+        /** A team's access grant to a Vercel Container Registry repository. */
         val permission: VcrRepositoryPermission
     ) : SdkResource()
 
@@ -56,38 +50,36 @@ object Vcr {
         val updatedAt: String,
         val arch: String? = null,
         val platform: String? = null,
-        val pushedBy: String? = null
+        val pushedBy: String? = null,
     ) : SdkResource()
 
     data class ListRepositoryTagsResponse(
         val tags: List<ListRepositoryTagsResponseTagsItem>,
-        val nextCursor: String? = null
+        val nextCursor: String? = null,
     ) : SdkResource()
 
     data class GetRepositoryTagResponse(
         /**
-         * A tag pointing at an image in a Vercel Container Registry repository, enriched with the backing image's
-         * metadata and VHS-readiness status.
+         * A tag pointing at an image in a Vercel Container Registry repository, enriched with the
+         * backing image's metadata and VHS-readiness status.
          */
         val tag: VcrTag
     ) : SdkResource()
 
     data class GetRepositoryImageResponse(
-        /**
-         * A single image with its tags, status and resolved Dockerfile layer history.
-         */
+        /** A single image with its tags, status and resolved Dockerfile layer history. */
         val image: VcrImageDetail
     ) : SdkResource()
 
     data class GetByTeamSlugByProjectSlugByRepositoryNameTagsListResponse(
         val name: String,
-        val tags: List<String>
+        val tags: List<String>,
     ) : SdkResource()
 
     /**
-     * Creates a container registry repository for a project. Supply `projectId` and `name` in the request body; the
-     * name must follow the allowed lowercase repository-name format. The `teamId` or `slug` query parameter selects the
-     * team to act on behalf of.
+     * Creates a container registry repository for a project. Supply `projectId` and `name` in the
+     * request body; the name must follow the allowed lowercase repository-name format. The `teamId`
+     * or `slug` query parameter selects the team to act on behalf of.
      */
     suspend fun createRepository(
         clientConfig: ClientConfig,
@@ -95,7 +87,7 @@ object Vcr {
         name: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CreateRepositoryResponse =
         dev.octri.showcase.vercel.methods.VcrCreateRepositoryOperation.createRepository(
             clientConfig,
@@ -107,9 +99,9 @@ object Vcr {
         )
 
     /**
-     * Creates a container registry repository for a project. Supply `projectId` and `name` in the request body; the
-     * name must follow the allowed lowercase repository-name format. The `teamId` or `slug` query parameter selects the
-     * team to act on behalf of.
+     * Creates a container registry repository for a project. Supply `projectId` and `name` in the
+     * request body; the name must follow the allowed lowercase repository-name format. The `teamId`
+     * or `slug` query parameter selects the team to act on behalf of.
      */
     suspend fun createRepositoryWithRawResponse(
         clientConfig: ClientConfig,
@@ -117,20 +109,22 @@ object Vcr {
         name: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<CreateRepositoryResponse> =
-        dev.octri.showcase.vercel.methods.VcrCreateRepositoryOperation.createRepositoryWithRawResponse(
-            clientConfig,
-            projectId,
-            name,
-            teamId,
-            slug,
-            options,
-        )
+        dev.octri.showcase.vercel.methods.VcrCreateRepositoryOperation
+            .createRepositoryWithRawResponse(
+                clientConfig,
+                projectId,
+                name,
+                teamId,
+                slug,
+                options,
+            )
 
     /**
-     * Lists container registry repositories for a project in the authenticated team. Supply `projectId` to select the
-     * project; use `cursor` to continue through paginated results and `limit` to control the page size.
+     * Lists container registry repositories for a project in the authenticated team. Supply
+     * `projectId` to select the project; use `cursor` to continue through paginated results and
+     * `limit` to control the page size.
      */
     suspend fun listRepositories(
         clientConfig: ClientConfig,
@@ -139,7 +133,7 @@ object Vcr {
         cursor: String? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): VcrRepositoryList =
         dev.octri.showcase.vercel.methods.VcrListRepositoriesOperation.listRepositories(
             clientConfig,
@@ -152,8 +146,9 @@ object Vcr {
         )
 
     /**
-     * Lists container registry repositories for a project in the authenticated team. Supply `projectId` to select the
-     * project; use `cursor` to continue through paginated results and `limit` to control the page size.
+     * Lists container registry repositories for a project in the authenticated team. Supply
+     * `projectId` to select the project; use `cursor` to continue through paginated results and
+     * `limit` to control the page size.
      */
     suspend fun listRepositoriesWithRawResponse(
         clientConfig: ClientConfig,
@@ -162,22 +157,23 @@ object Vcr {
         cursor: String? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<VcrRepositoryList> =
-        dev.octri.showcase.vercel.methods.VcrListRepositoriesOperation.listRepositoriesWithRawResponse(
-            clientConfig,
-            projectId,
-            limit,
-            cursor,
-            teamId,
-            slug,
-            options,
-        )
+        dev.octri.showcase.vercel.methods.VcrListRepositoriesOperation
+            .listRepositoriesWithRawResponse(
+                clientConfig,
+                projectId,
+                limit,
+                cursor,
+                teamId,
+                slug,
+                options,
+            )
 
     /**
-     * Iterates through all pages: Lists container registry repositories for a project in the authenticated team. Supply
-     * `projectId` to select the project; use `cursor` to continue through paginated results and `limit` to control the
-     * page size.
+     * Iterates through all pages: Lists container registry repositories for a project in the
+     * authenticated team. Supply `projectId` to select the project; use `cursor` to continue
+     * through paginated results and `limit` to control the page size.
      */
     fun listRepositoriesPaginated(
         clientConfig: ClientConfig,
@@ -186,7 +182,7 @@ object Vcr {
         cursor: String? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<VcrRepository> =
         dev.octri.showcase.vercel.methods.VcrListRepositoriesOperation.listRepositoriesPaginated(
             clientConfig,
@@ -199,8 +195,9 @@ object Vcr {
         )
 
     /**
-     * Lists container registry repositories for a project in the authenticated team. Supply `projectId` to select the
-     * project; use `cursor` to continue through paginated results and `limit` to control the page size.
+     * Lists container registry repositories for a project in the authenticated team. Supply
+     * `projectId` to select the project; use `cursor` to continue through paginated results and
+     * `limit` to control the page size.
      */
     fun listRepositoriesPages(
         clientConfig: ClientConfig,
@@ -209,7 +206,7 @@ object Vcr {
         cursor: String? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<VcrRepositoryList, VcrRepository>> =
         dev.octri.showcase.vercel.methods.VcrListRepositoriesOperation.listRepositoriesPages(
             clientConfig,
@@ -222,8 +219,9 @@ object Vcr {
         )
 
     /**
-     * Retrieves a container registry repository for a project by its identifier or name. Supply `projectId` to select
-     * the project; IDs take precedence over names when identifying the project.
+     * Retrieves a container registry repository for a project by its identifier or name. Supply
+     * `projectId` to select the project; IDs take precedence over names when identifying the
+     * project.
      */
     suspend fun getRepository(
         clientConfig: ClientConfig,
@@ -231,7 +229,7 @@ object Vcr {
         projectId: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): GetRepositoryResponse =
         dev.octri.showcase.vercel.methods.VcrGetRepositoryOperation.getRepository(
             clientConfig,
@@ -243,8 +241,9 @@ object Vcr {
         )
 
     /**
-     * Retrieves a container registry repository for a project by its identifier or name. Supply `projectId` to select
-     * the project; IDs take precedence over names when identifying the project.
+     * Retrieves a container registry repository for a project by its identifier or name. Supply
+     * `projectId` to select the project; IDs take precedence over names when identifying the
+     * project.
      */
     suspend fun getRepositoryWithRawResponse(
         clientConfig: ClientConfig,
@@ -252,7 +251,7 @@ object Vcr {
         projectId: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<GetRepositoryResponse> =
         dev.octri.showcase.vercel.methods.VcrGetRepositoryOperation.getRepositoryWithRawResponse(
             clientConfig,
@@ -264,8 +263,9 @@ object Vcr {
         )
 
     /**
-     * Deletes a container registry repository by scheduling it for removal. The repository disappears from list and get
-     * results immediately, while its images and associated data are reclaimed asynchronously.
+     * Deletes a container registry repository by scheduling it for removal. The repository
+     * disappears from list and get results immediately, while its images and associated data are
+     * reclaimed asynchronously.
      */
     suspend fun deleteRepository(
         clientConfig: ClientConfig,
@@ -273,7 +273,7 @@ object Vcr {
         projectId: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Any =
         dev.octri.showcase.vercel.methods.VcrDeleteRepositoryOperation.deleteRepository(
             clientConfig,
@@ -285,8 +285,9 @@ object Vcr {
         )
 
     /**
-     * Deletes a container registry repository by scheduling it for removal. The repository disappears from list and get
-     * results immediately, while its images and associated data are reclaimed asynchronously.
+     * Deletes a container registry repository by scheduling it for removal. The repository
+     * disappears from list and get results immediately, while its images and associated data are
+     * reclaimed asynchronously.
      */
     suspend fun deleteRepositoryWithRawResponse(
         clientConfig: ClientConfig,
@@ -294,21 +295,22 @@ object Vcr {
         projectId: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Any> =
-        dev.octri.showcase.vercel.methods.VcrDeleteRepositoryOperation.deleteRepositoryWithRawResponse(
-            clientConfig,
-            idOrName,
-            projectId,
-            teamId,
-            slug,
-            options,
-        )
+        dev.octri.showcase.vercel.methods.VcrDeleteRepositoryOperation
+            .deleteRepositoryWithRawResponse(
+                clientConfig,
+                idOrName,
+                projectId,
+                teamId,
+                slug,
+                options,
+            )
 
     /**
-     * Lists images and their tags for a container registry repository. Supply `projectId` and `idOrName` to identify
-     * the repository, and use `untagged` to filter for images without tags. Use `cursor` to continue through paginated
-     * results.
+     * Lists images and their tags for a container registry repository. Supply `projectId` and
+     * `idOrName` to identify the repository, and use `untagged` to filter for images without tags.
+     * Use `cursor` to continue through paginated results.
      */
     suspend fun listRepositoryImages(
         clientConfig: ClientConfig,
@@ -319,7 +321,7 @@ object Vcr {
         untagged: Boolean? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): VcrImageList =
         dev.octri.showcase.vercel.methods.VcrListRepositoryImagesOperation.listRepositoryImages(
             clientConfig,
@@ -334,9 +336,9 @@ object Vcr {
         )
 
     /**
-     * Lists images and their tags for a container registry repository. Supply `projectId` and `idOrName` to identify
-     * the repository, and use `untagged` to filter for images without tags. Use `cursor` to continue through paginated
-     * results.
+     * Lists images and their tags for a container registry repository. Supply `projectId` and
+     * `idOrName` to identify the repository, and use `untagged` to filter for images without tags.
+     * Use `cursor` to continue through paginated results.
      */
     suspend fun listRepositoryImagesWithRawResponse(
         clientConfig: ClientConfig,
@@ -347,24 +349,25 @@ object Vcr {
         untagged: Boolean? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<VcrImageList> =
-        dev.octri.showcase.vercel.methods.VcrListRepositoryImagesOperation.listRepositoryImagesWithRawResponse(
-            clientConfig,
-            idOrName,
-            projectId,
-            limit,
-            cursor,
-            untagged,
-            teamId,
-            slug,
-            options,
-        )
+        dev.octri.showcase.vercel.methods.VcrListRepositoryImagesOperation
+            .listRepositoryImagesWithRawResponse(
+                clientConfig,
+                idOrName,
+                projectId,
+                limit,
+                cursor,
+                untagged,
+                teamId,
+                slug,
+                options,
+            )
 
     /**
-     * Iterates through all pages: Lists images and their tags for a container registry repository. Supply `projectId`
-     * and `idOrName` to identify the repository, and use `untagged` to filter for images without tags. Use `cursor` to
-     * continue through paginated results.
+     * Iterates through all pages: Lists images and their tags for a container registry repository.
+     * Supply `projectId` and `idOrName` to identify the repository, and use `untagged` to filter
+     * for images without tags. Use `cursor` to continue through paginated results.
      */
     fun listRepositoryImagesPaginated(
         clientConfig: ClientConfig,
@@ -375,24 +378,25 @@ object Vcr {
         untagged: Boolean? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<VcrImageListItem> =
-        dev.octri.showcase.vercel.methods.VcrListRepositoryImagesOperation.listRepositoryImagesPaginated(
-            clientConfig,
-            idOrName,
-            projectId,
-            limit,
-            cursor,
-            untagged,
-            teamId,
-            slug,
-            options,
-        )
+        dev.octri.showcase.vercel.methods.VcrListRepositoryImagesOperation
+            .listRepositoryImagesPaginated(
+                clientConfig,
+                idOrName,
+                projectId,
+                limit,
+                cursor,
+                untagged,
+                teamId,
+                slug,
+                options,
+            )
 
     /**
-     * Lists images and their tags for a container registry repository. Supply `projectId` and `idOrName` to identify
-     * the repository, and use `untagged` to filter for images without tags. Use `cursor` to continue through paginated
-     * results.
+     * Lists images and their tags for a container registry repository. Supply `projectId` and
+     * `idOrName` to identify the repository, and use `untagged` to filter for images without tags.
+     * Use `cursor` to continue through paginated results.
      */
     fun listRepositoryImagesPages(
         clientConfig: ClientConfig,
@@ -403,24 +407,25 @@ object Vcr {
         untagged: Boolean? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<VcrImageList, VcrImageListItem>> =
-        dev.octri.showcase.vercel.methods.VcrListRepositoryImagesOperation.listRepositoryImagesPages(
-            clientConfig,
-            idOrName,
-            projectId,
-            limit,
-            cursor,
-            untagged,
-            teamId,
-            slug,
-            options,
-        )
+        dev.octri.showcase.vercel.methods.VcrListRepositoryImagesOperation
+            .listRepositoryImagesPages(
+                clientConfig,
+                idOrName,
+                projectId,
+                limit,
+                cursor,
+                untagged,
+                teamId,
+                slug,
+                options,
+            )
 
     /**
-     * Grants a team access to a VCR repository, with sharing applied to the entire repository. Supply the repository
-     * and project identifiers, then identify the team using the request body. The response includes the permission
-     * grant and its creation time.
+     * Grants a team access to a VCR repository, with sharing applied to the entire repository.
+     * Supply the repository and project identifiers, then identify the team using the request body.
+     * The response includes the permission grant and its creation time.
      */
     suspend fun addRepositoryPermission(
         clientConfig: ClientConfig,
@@ -430,23 +435,24 @@ object Vcr {
         slug: String? = null,
         teamId2: String? = null,
         teamSlug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): AddRepositoryPermissionResponse =
-        dev.octri.showcase.vercel.methods.VcrAddRepositoryPermissionOperation.addRepositoryPermission(
-            clientConfig,
-            idOrName,
-            projectId,
-            teamId,
-            slug,
-            teamId2,
-            teamSlug,
-            options,
-        )
+        dev.octri.showcase.vercel.methods.VcrAddRepositoryPermissionOperation
+            .addRepositoryPermission(
+                clientConfig,
+                idOrName,
+                projectId,
+                teamId,
+                slug,
+                teamId2,
+                teamSlug,
+                options,
+            )
 
     /**
-     * Grants a team access to a VCR repository, with sharing applied to the entire repository. Supply the repository
-     * and project identifiers, then identify the team using the request body. The response includes the permission
-     * grant and its creation time.
+     * Grants a team access to a VCR repository, with sharing applied to the entire repository.
+     * Supply the repository and project identifiers, then identify the team using the request body.
+     * The response includes the permission grant and its creation time.
      */
     suspend fun addRepositoryPermissionWithRawResponse(
         clientConfig: ClientConfig,
@@ -456,22 +462,24 @@ object Vcr {
         slug: String? = null,
         teamId2: String? = null,
         teamSlug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<AddRepositoryPermissionResponse> =
-        dev.octri.showcase.vercel.methods.VcrAddRepositoryPermissionOperation.addRepositoryPermissionWithRawResponse(
-            clientConfig,
-            idOrName,
-            projectId,
-            teamId,
-            slug,
-            teamId2,
-            teamSlug,
-            options,
-        )
+        dev.octri.showcase.vercel.methods.VcrAddRepositoryPermissionOperation
+            .addRepositoryPermissionWithRawResponse(
+                clientConfig,
+                idOrName,
+                projectId,
+                teamId,
+                slug,
+                teamId2,
+                teamSlug,
+                options,
+            )
 
     /**
-     * Revokes a team's access to a VCR repository. Supply the repository and project identifiers, then identify the
-     * team whose permission you want to remove. The operation removes the team's repository-wide access grant.
+     * Revokes a team's access to a VCR repository. Supply the repository and project identifiers,
+     * then identify the team whose permission you want to remove. The operation removes the team's
+     * repository-wide access grant.
      */
     suspend fun removeRepositoryPermission(
         clientConfig: ClientConfig,
@@ -481,22 +489,24 @@ object Vcr {
         slug: String? = null,
         teamId2: String? = null,
         teamSlug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit =
-        dev.octri.showcase.vercel.methods.VcrRemoveRepositoryPermissionOperation.removeRepositoryPermission(
-            clientConfig,
-            idOrName,
-            projectId,
-            teamId,
-            slug,
-            teamId2,
-            teamSlug,
-            options,
-        )
+        dev.octri.showcase.vercel.methods.VcrRemoveRepositoryPermissionOperation
+            .removeRepositoryPermission(
+                clientConfig,
+                idOrName,
+                projectId,
+                teamId,
+                slug,
+                teamId2,
+                teamSlug,
+                options,
+            )
 
     /**
-     * Revokes a team's access to a VCR repository. Supply the repository and project identifiers, then identify the
-     * team whose permission you want to remove. The operation removes the team's repository-wide access grant.
+     * Revokes a team's access to a VCR repository. Supply the repository and project identifiers,
+     * then identify the team whose permission you want to remove. The operation removes the team's
+     * repository-wide access grant.
      */
     suspend fun removeRepositoryPermissionWithRawResponse(
         clientConfig: ClientConfig,
@@ -506,22 +516,24 @@ object Vcr {
         slug: String? = null,
         teamId2: String? = null,
         teamSlug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> =
-        dev.octri.showcase.vercel.methods.VcrRemoveRepositoryPermissionOperation.removeRepositoryPermissionWithRawResponse(
-            clientConfig,
-            idOrName,
-            projectId,
-            teamId,
-            slug,
-            teamId2,
-            teamSlug,
-            options,
-        )
+        dev.octri.showcase.vercel.methods.VcrRemoveRepositoryPermissionOperation
+            .removeRepositoryPermissionWithRawResponse(
+                clientConfig,
+                idOrName,
+                projectId,
+                teamId,
+                slug,
+                teamId2,
+                teamSlug,
+                options,
+            )
 
     /**
-     * Lists the teams that a container registry repository is shared with. Supply `projectId` and `idOrName` to
-     * identify the repository, and use `cursor` to continue through paginated results.
+     * Lists the teams that a container registry repository is shared with. Supply `projectId` and
+     * `idOrName` to identify the repository, and use `cursor` to continue through paginated
+     * results.
      */
     suspend fun listRepositoryPermissions(
         clientConfig: ClientConfig,
@@ -531,22 +543,24 @@ object Vcr {
         cursor: String? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): VcrRepositoryPermissionList =
-        dev.octri.showcase.vercel.methods.VcrListRepositoryPermissionsOperation.listRepositoryPermissions(
-            clientConfig,
-            idOrName,
-            projectId,
-            limit,
-            cursor,
-            teamId,
-            slug,
-            options,
-        )
+        dev.octri.showcase.vercel.methods.VcrListRepositoryPermissionsOperation
+            .listRepositoryPermissions(
+                clientConfig,
+                idOrName,
+                projectId,
+                limit,
+                cursor,
+                teamId,
+                slug,
+                options,
+            )
 
     /**
-     * Lists the teams that a container registry repository is shared with. Supply `projectId` and `idOrName` to
-     * identify the repository, and use `cursor` to continue through paginated results.
+     * Lists the teams that a container registry repository is shared with. Supply `projectId` and
+     * `idOrName` to identify the repository, and use `cursor` to continue through paginated
+     * results.
      */
     suspend fun listRepositoryPermissionsWithRawResponse(
         clientConfig: ClientConfig,
@@ -556,22 +570,24 @@ object Vcr {
         cursor: String? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<VcrRepositoryPermissionList> =
-        dev.octri.showcase.vercel.methods.VcrListRepositoryPermissionsOperation.listRepositoryPermissionsWithRawResponse(
-            clientConfig,
-            idOrName,
-            projectId,
-            limit,
-            cursor,
-            teamId,
-            slug,
-            options,
-        )
+        dev.octri.showcase.vercel.methods.VcrListRepositoryPermissionsOperation
+            .listRepositoryPermissionsWithRawResponse(
+                clientConfig,
+                idOrName,
+                projectId,
+                limit,
+                cursor,
+                teamId,
+                slug,
+                options,
+            )
 
     /**
-     * Iterates through all pages: Lists the teams that a container registry repository is shared with. Supply
-     * `projectId` and `idOrName` to identify the repository, and use `cursor` to continue through paginated results.
+     * Iterates through all pages: Lists the teams that a container registry repository is shared
+     * with. Supply `projectId` and `idOrName` to identify the repository, and use `cursor` to
+     * continue through paginated results.
      */
     fun listRepositoryPermissionsPaginated(
         clientConfig: ClientConfig,
@@ -581,22 +597,24 @@ object Vcr {
         cursor: String? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<VcrRepositoryPermission> =
-        dev.octri.showcase.vercel.methods.VcrListRepositoryPermissionsOperation.listRepositoryPermissionsPaginated(
-            clientConfig,
-            idOrName,
-            projectId,
-            limit,
-            cursor,
-            teamId,
-            slug,
-            options,
-        )
+        dev.octri.showcase.vercel.methods.VcrListRepositoryPermissionsOperation
+            .listRepositoryPermissionsPaginated(
+                clientConfig,
+                idOrName,
+                projectId,
+                limit,
+                cursor,
+                teamId,
+                slug,
+                options,
+            )
 
     /**
-     * Lists the teams that a container registry repository is shared with. Supply `projectId` and `idOrName` to
-     * identify the repository, and use `cursor` to continue through paginated results.
+     * Lists the teams that a container registry repository is shared with. Supply `projectId` and
+     * `idOrName` to identify the repository, and use `cursor` to continue through paginated
+     * results.
      */
     fun listRepositoryPermissionsPages(
         clientConfig: ClientConfig,
@@ -606,23 +624,24 @@ object Vcr {
         cursor: String? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<VcrRepositoryPermissionList, VcrRepositoryPermission>> =
-        dev.octri.showcase.vercel.methods.VcrListRepositoryPermissionsOperation.listRepositoryPermissionsPages(
-            clientConfig,
-            idOrName,
-            projectId,
-            limit,
-            cursor,
-            teamId,
-            slug,
-            options,
-        )
+        dev.octri.showcase.vercel.methods.VcrListRepositoryPermissionsOperation
+            .listRepositoryPermissionsPages(
+                clientConfig,
+                idOrName,
+                projectId,
+                limit,
+                cursor,
+                teamId,
+                slug,
+                options,
+            )
 
     /**
-     * Revokes every team's access to a VCR repository. Use this operation to clear all repository permissions at once;
-     * clearing a repository with no shared access has no effect. The operation requires the repository and project
-     * identifiers.
+     * Revokes every team's access to a VCR repository. Use this operation to clear all repository
+     * permissions at once; clearing a repository with no shared access has no effect. The operation
+     * requires the repository and project identifiers.
      */
     suspend fun clearRepositoryPermissions(
         clientConfig: ClientConfig,
@@ -630,21 +649,22 @@ object Vcr {
         projectId: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit =
-        dev.octri.showcase.vercel.methods.VcrClearRepositoryPermissionsOperation.clearRepositoryPermissions(
-            clientConfig,
-            idOrName,
-            projectId,
-            teamId,
-            slug,
-            options,
-        )
+        dev.octri.showcase.vercel.methods.VcrClearRepositoryPermissionsOperation
+            .clearRepositoryPermissions(
+                clientConfig,
+                idOrName,
+                projectId,
+                teamId,
+                slug,
+                options,
+            )
 
     /**
-     * Revokes every team's access to a VCR repository. Use this operation to clear all repository permissions at once;
-     * clearing a repository with no shared access has no effect. The operation requires the repository and project
-     * identifiers.
+     * Revokes every team's access to a VCR repository. Use this operation to clear all repository
+     * permissions at once; clearing a repository with no shared access has no effect. The operation
+     * requires the repository and project identifiers.
      */
     suspend fun clearRepositoryPermissionsWithRawResponse(
         clientConfig: ClientConfig,
@@ -652,21 +672,22 @@ object Vcr {
         projectId: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> =
-        dev.octri.showcase.vercel.methods.VcrClearRepositoryPermissionsOperation.clearRepositoryPermissionsWithRawResponse(
-            clientConfig,
-            idOrName,
-            projectId,
-            teamId,
-            slug,
-            options,
-        )
+        dev.octri.showcase.vercel.methods.VcrClearRepositoryPermissionsOperation
+            .clearRepositoryPermissionsWithRawResponse(
+                clientConfig,
+                idOrName,
+                projectId,
+                teamId,
+                slug,
+                options,
+            )
 
     /**
-     * Lists tags in a VCR repository, with optional pagination and sorting for non-pinned tags. Use `cursor` to
-     * continue from a previous page and the sort parameters to control tag ordering. The response includes a
-     * `nextCursor` when another page is available.
+     * Lists tags in a VCR repository, with optional pagination and sorting for non-pinned tags. Use
+     * `cursor` to continue from a previous page and the sort parameters to control tag ordering.
+     * The response includes a `nextCursor` when another page is available.
      */
     suspend fun listRepositoryTags(
         clientConfig: ClientConfig,
@@ -678,7 +699,7 @@ object Vcr {
         sortOrder: ListRepositoryTagsSortOrder? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ListRepositoryTagsResponse =
         dev.octri.showcase.vercel.methods.VcrListRepositoryTagsOperation.listRepositoryTags(
             clientConfig,
@@ -694,9 +715,9 @@ object Vcr {
         )
 
     /**
-     * Lists tags in a VCR repository, with optional pagination and sorting for non-pinned tags. Use `cursor` to
-     * continue from a previous page and the sort parameters to control tag ordering. The response includes a
-     * `nextCursor` when another page is available.
+     * Lists tags in a VCR repository, with optional pagination and sorting for non-pinned tags. Use
+     * `cursor` to continue from a previous page and the sort parameters to control tag ordering.
+     * The response includes a `nextCursor` when another page is available.
      */
     suspend fun listRepositoryTagsWithRawResponse(
         clientConfig: ClientConfig,
@@ -708,25 +729,27 @@ object Vcr {
         sortOrder: ListRepositoryTagsSortOrder? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ListRepositoryTagsResponse> =
-        dev.octri.showcase.vercel.methods.VcrListRepositoryTagsOperation.listRepositoryTagsWithRawResponse(
-            clientConfig,
-            idOrName,
-            projectId,
-            limit,
-            cursor,
-            sortBy,
-            sortOrder,
-            teamId,
-            slug,
-            options,
-        )
+        dev.octri.showcase.vercel.methods.VcrListRepositoryTagsOperation
+            .listRepositoryTagsWithRawResponse(
+                clientConfig,
+                idOrName,
+                projectId,
+                limit,
+                cursor,
+                sortBy,
+                sortOrder,
+                teamId,
+                slug,
+                options,
+            )
 
     /**
-     * Iterates through all pages: Lists tags in a VCR repository, with optional pagination and sorting for non-pinned
-     * tags. Use `cursor` to continue from a previous page and the sort parameters to control tag ordering. The response
-     * includes a `nextCursor` when another page is available.
+     * Iterates through all pages: Lists tags in a VCR repository, with optional pagination and
+     * sorting for non-pinned tags. Use `cursor` to continue from a previous page and the sort
+     * parameters to control tag ordering. The response includes a `nextCursor` when another page is
+     * available.
      */
     fun listRepositoryTagsPaginated(
         clientConfig: ClientConfig,
@@ -738,25 +761,26 @@ object Vcr {
         sortOrder: ListRepositoryTagsSortOrder? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<ListRepositoryTagsResponseTagsItem> =
-        dev.octri.showcase.vercel.methods.VcrListRepositoryTagsOperation.listRepositoryTagsPaginated(
-            clientConfig,
-            idOrName,
-            projectId,
-            limit,
-            cursor,
-            sortBy,
-            sortOrder,
-            teamId,
-            slug,
-            options,
-        )
+        dev.octri.showcase.vercel.methods.VcrListRepositoryTagsOperation
+            .listRepositoryTagsPaginated(
+                clientConfig,
+                idOrName,
+                projectId,
+                limit,
+                cursor,
+                sortBy,
+                sortOrder,
+                teamId,
+                slug,
+                options,
+            )
 
     /**
-     * Lists tags in a VCR repository, with optional pagination and sorting for non-pinned tags. Use `cursor` to
-     * continue from a previous page and the sort parameters to control tag ordering. The response includes a
-     * `nextCursor` when another page is available.
+     * Lists tags in a VCR repository, with optional pagination and sorting for non-pinned tags. Use
+     * `cursor` to continue from a previous page and the sort parameters to control tag ordering.
+     * The response includes a `nextCursor` when another page is available.
      */
     fun listRepositoryTagsPages(
         clientConfig: ClientConfig,
@@ -768,7 +792,7 @@ object Vcr {
         sortOrder: ListRepositoryTagsSortOrder? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<ListRepositoryTagsResponse, ListRepositoryTagsResponseTagsItem>> =
         dev.octri.showcase.vercel.methods.VcrListRepositoryTagsOperation.listRepositoryTagsPages(
             clientConfig,
@@ -784,9 +808,9 @@ object Vcr {
         )
 
     /**
-     * Retrieves a single tag from a VCR repository, including metadata for its backing image and its VHS-readiness
-     * status. Use the repository and tag identifiers to select the tag you want to inspect. The response contains the
-     * tag and its associated image details.
+     * Retrieves a single tag from a VCR repository, including metadata for its backing image and
+     * its VHS-readiness status. Use the repository and tag identifiers to select the tag you want
+     * to inspect. The response contains the tag and its associated image details.
      */
     suspend fun getRepositoryTag(
         clientConfig: ClientConfig,
@@ -795,7 +819,7 @@ object Vcr {
         projectId: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): GetRepositoryTagResponse =
         dev.octri.showcase.vercel.methods.VcrGetRepositoryTagOperation.getRepositoryTag(
             clientConfig,
@@ -808,9 +832,9 @@ object Vcr {
         )
 
     /**
-     * Retrieves a single tag from a VCR repository, including metadata for its backing image and its VHS-readiness
-     * status. Use the repository and tag identifiers to select the tag you want to inspect. The response contains the
-     * tag and its associated image details.
+     * Retrieves a single tag from a VCR repository, including metadata for its backing image and
+     * its VHS-readiness status. Use the repository and tag identifiers to select the tag you want
+     * to inspect. The response contains the tag and its associated image details.
      */
     suspend fun getRepositoryTagWithRawResponse(
         clientConfig: ClientConfig,
@@ -819,22 +843,24 @@ object Vcr {
         projectId: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<GetRepositoryTagResponse> =
-        dev.octri.showcase.vercel.methods.VcrGetRepositoryTagOperation.getRepositoryTagWithRawResponse(
-            clientConfig,
-            idOrName,
-            tag,
-            projectId,
-            teamId,
-            slug,
-            options,
-        )
+        dev.octri.showcase.vercel.methods.VcrGetRepositoryTagOperation
+            .getRepositoryTagWithRawResponse(
+                clientConfig,
+                idOrName,
+                tag,
+                projectId,
+                teamId,
+                slug,
+                options,
+            )
 
     /**
-     * Retrieves an image from a VCR repository, including its tags and resolved Dockerfile layer history. Identify the
-     * image by its internal ID or manifest digest to inspect its metadata and layer details. The image identifier may
-     * use the `image_` ID form or the `sha256:` digest form.
+     * Retrieves an image from a VCR repository, including its tags and resolved Dockerfile layer
+     * history. Identify the image by its internal ID or manifest digest to inspect its metadata and
+     * layer details. The image identifier may use the `image_` ID form or the `sha256:` digest
+     * form.
      */
     suspend fun getRepositoryImage(
         clientConfig: ClientConfig,
@@ -843,7 +869,7 @@ object Vcr {
         projectId: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): GetRepositoryImageResponse =
         dev.octri.showcase.vercel.methods.VcrGetRepositoryImageOperation.getRepositoryImage(
             clientConfig,
@@ -856,9 +882,10 @@ object Vcr {
         )
 
     /**
-     * Retrieves an image from a VCR repository, including its tags and resolved Dockerfile layer history. Identify the
-     * image by its internal ID or manifest digest to inspect its metadata and layer details. The image identifier may
-     * use the `image_` ID form or the `sha256:` digest form.
+     * Retrieves an image from a VCR repository, including its tags and resolved Dockerfile layer
+     * history. Identify the image by its internal ID or manifest digest to inspect its metadata and
+     * layer details. The image identifier may use the `image_` ID form or the `sha256:` digest
+     * form.
      */
     suspend fun getRepositoryImageWithRawResponse(
         clientConfig: ClientConfig,
@@ -867,22 +894,23 @@ object Vcr {
         projectId: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<GetRepositoryImageResponse> =
-        dev.octri.showcase.vercel.methods.VcrGetRepositoryImageOperation.getRepositoryImageWithRawResponse(
-            clientConfig,
-            idOrName,
-            imageIdOrDigest,
-            projectId,
-            teamId,
-            slug,
-            options,
-        )
+        dev.octri.showcase.vercel.methods.VcrGetRepositoryImageOperation
+            .getRepositoryImageWithRawResponse(
+                clientConfig,
+                idOrName,
+                imageIdOrDigest,
+                projectId,
+                teamId,
+                slug,
+                options,
+            )
 
     /**
-     * Schedules a VCR repository image for deletion. The image disappears from list and retrieve results immediately,
-     * while its manifest, blobs, tags, and database record are reclaimed asynchronously. The cleanup is performed
-     * through the `VcrManifestRemoved` event.
+     * Schedules a VCR repository image for deletion. The image disappears from list and retrieve
+     * results immediately, while its manifest, blobs, tags, and database record are reclaimed
+     * asynchronously. The cleanup is performed through the `VcrManifestRemoved` event.
      */
     suspend fun deleteRepositoryImage(
         clientConfig: ClientConfig,
@@ -891,7 +919,7 @@ object Vcr {
         projectId: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Any =
         dev.octri.showcase.vercel.methods.VcrDeleteRepositoryImageOperation.deleteRepositoryImage(
             clientConfig,
@@ -904,9 +932,9 @@ object Vcr {
         )
 
     /**
-     * Schedules a VCR repository image for deletion. The image disappears from list and retrieve results immediately,
-     * while its manifest, blobs, tags, and database record are reclaimed asynchronously. The cleanup is performed
-     * through the `VcrManifestRemoved` event.
+     * Schedules a VCR repository image for deletion. The image disappears from list and retrieve
+     * results immediately, while its manifest, blobs, tags, and database record are reclaimed
+     * asynchronously. The cleanup is performed through the `VcrManifestRemoved` event.
      */
     suspend fun deleteRepositoryImageWithRawResponse(
         clientConfig: ClientConfig,
@@ -915,37 +943,41 @@ object Vcr {
         projectId: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Any> =
-        dev.octri.showcase.vercel.methods.VcrDeleteRepositoryImageOperation.deleteRepositoryImageWithRawResponse(
-            clientConfig,
-            idOrName,
-            imageId,
-            projectId,
-            teamId,
-            slug,
-            options,
-        )
+        dev.octri.showcase.vercel.methods.VcrDeleteRepositoryImageOperation
+            .deleteRepositoryImageWithRawResponse(
+                clientConfig,
+                idOrName,
+                imageId,
+                projectId,
+                teamId,
+                slug,
+                options,
+            )
 
     /**
-     * Checks whether the Docker Registry API v2 is supported. Send valid credentials in the `Authorization` header to
-     * receive a successful response and proceed with registry requests. Without credentials, the registry returns an
-     * authentication challenge for the Docker client.
+     * Checks whether the Docker Registry API v2 is supported. Send valid credentials in the
+     * `Authorization` header to receive a successful response and proceed with registry requests.
+     * Without credentials, the registry returns an authentication challenge for the Docker client.
      */
-    suspend fun getRoot(clientConfig: ClientConfig, options: RequestOptions? = null): Map<String, Any> =
+    suspend fun getRoot(
+        clientConfig: ClientConfig,
+        options: RequestOptions? = null,
+    ): Map<String, Any> =
         dev.octri.showcase.vercel.methods.VcrGetRootOperation.getRoot(
             clientConfig,
             options,
         )
 
     /**
-     * Checks whether the Docker Registry API v2 is supported. Send valid credentials in the `Authorization` header to
-     * receive a successful response and proceed with registry requests. Without credentials, the registry returns an
-     * authentication challenge for the Docker client.
+     * Checks whether the Docker Registry API v2 is supported. Send valid credentials in the
+     * `Authorization` header to receive a successful response and proceed with registry requests.
+     * Without credentials, the registry returns an authentication challenge for the Docker client.
      */
     suspend fun getRootWithRawResponse(
         clientConfig: ClientConfig,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Map<String, Any>> =
         dev.octri.showcase.vercel.methods.VcrGetRootOperation.getRootWithRawResponse(
             clientConfig,
@@ -953,9 +985,9 @@ object Vcr {
         )
 
     /**
-     * Checks whether a blob exists in a Docker repository. Docker clients use this check before pushing a layer to
-     * avoid uploading content that is already present. Supply the repository components and the blob's
-     * content-addressable `digest`.
+     * Checks whether a blob exists in a Docker repository. Docker clients use this check before
+     * pushing a layer to avoid uploading content that is already present. Supply the repository
+     * components and the blob's content-addressable `digest`.
      */
     suspend fun headByTeamSlugByProjectSlugByRepositoryNameBlobsByDigest(
         clientConfig: ClientConfig,
@@ -963,21 +995,23 @@ object Vcr {
         projectSlug: String,
         repositoryName: String,
         digest: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit =
-        dev.octri.showcase.vercel.methods.VcrHeadByTeamSlugByProjectSlugByRepositoryNameBlobsByDigestOperation.headByTeamSlugByProjectSlugByRepositoryNameBlobsByDigest(
-            clientConfig,
-            teamSlug,
-            projectSlug,
-            repositoryName,
-            digest,
-            options,
-        )
+        dev.octri.showcase.vercel.methods
+            .VcrHeadByTeamSlugByProjectSlugByRepositoryNameBlobsByDigestOperation
+            .headByTeamSlugByProjectSlugByRepositoryNameBlobsByDigest(
+                clientConfig,
+                teamSlug,
+                projectSlug,
+                repositoryName,
+                digest,
+                options,
+            )
 
     /**
-     * Checks whether a blob exists in a Docker repository. Docker clients use this check before pushing a layer to
-     * avoid uploading content that is already present. Supply the repository components and the blob's
-     * content-addressable `digest`.
+     * Checks whether a blob exists in a Docker repository. Docker clients use this check before
+     * pushing a layer to avoid uploading content that is already present. Supply the repository
+     * components and the blob's content-addressable `digest`.
      */
     suspend fun headByTeamSlugByProjectSlugByRepositoryNameBlobsByDigestWithRawResponse(
         clientConfig: ClientConfig,
@@ -985,21 +1019,23 @@ object Vcr {
         projectSlug: String,
         repositoryName: String,
         digest: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> =
-        dev.octri.showcase.vercel.methods.VcrHeadByTeamSlugByProjectSlugByRepositoryNameBlobsByDigestOperation.headByTeamSlugByProjectSlugByRepositoryNameBlobsByDigestWithRawResponse(
-            clientConfig,
-            teamSlug,
-            projectSlug,
-            repositoryName,
-            digest,
-            options,
-        )
+        dev.octri.showcase.vercel.methods
+            .VcrHeadByTeamSlugByProjectSlugByRepositoryNameBlobsByDigestOperation
+            .headByTeamSlugByProjectSlugByRepositoryNameBlobsByDigestWithRawResponse(
+                clientConfig,
+                teamSlug,
+                projectSlug,
+                repositoryName,
+                digest,
+                options,
+            )
 
     /**
-     * Downloads a blob from a Docker Registry repository by its content-addressable digest. Supply the team, project,
-     * repository, and digest as path components to identify the blob. The digest must use an algorithm followed by a
-     * colon and hexadecimal value.
+     * Downloads a blob from a Docker Registry repository by its content-addressable digest. Supply
+     * the team, project, repository, and digest as path components to identify the blob. The digest
+     * must use an algorithm followed by a colon and hexadecimal value.
      */
     suspend fun getByTeamSlugByProjectSlugByRepositoryNameBlobsByDigest(
         clientConfig: ClientConfig,
@@ -1007,21 +1043,23 @@ object Vcr {
         projectSlug: String,
         repositoryName: String,
         digest: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Any =
-        dev.octri.showcase.vercel.methods.VcrGetByTeamSlugByProjectSlugByRepositoryNameBlobsByDigestOperation.getByTeamSlugByProjectSlugByRepositoryNameBlobsByDigest(
-            clientConfig,
-            teamSlug,
-            projectSlug,
-            repositoryName,
-            digest,
-            options,
-        )
+        dev.octri.showcase.vercel.methods
+            .VcrGetByTeamSlugByProjectSlugByRepositoryNameBlobsByDigestOperation
+            .getByTeamSlugByProjectSlugByRepositoryNameBlobsByDigest(
+                clientConfig,
+                teamSlug,
+                projectSlug,
+                repositoryName,
+                digest,
+                options,
+            )
 
     /**
-     * Downloads a blob from a Docker Registry repository by its content-addressable digest. Supply the team, project,
-     * repository, and digest as path components to identify the blob. The digest must use an algorithm followed by a
-     * colon and hexadecimal value.
+     * Downloads a blob from a Docker Registry repository by its content-addressable digest. Supply
+     * the team, project, repository, and digest as path components to identify the blob. The digest
+     * must use an algorithm followed by a colon and hexadecimal value.
      */
     suspend fun getByTeamSlugByProjectSlugByRepositoryNameBlobsByDigestWithRawResponse(
         clientConfig: ClientConfig,
@@ -1029,21 +1067,24 @@ object Vcr {
         projectSlug: String,
         repositoryName: String,
         digest: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Any> =
-        dev.octri.showcase.vercel.methods.VcrGetByTeamSlugByProjectSlugByRepositoryNameBlobsByDigestOperation.getByTeamSlugByProjectSlugByRepositoryNameBlobsByDigestWithRawResponse(
-            clientConfig,
-            teamSlug,
-            projectSlug,
-            repositoryName,
-            digest,
-            options,
-        )
+        dev.octri.showcase.vercel.methods
+            .VcrGetByTeamSlugByProjectSlugByRepositoryNameBlobsByDigestOperation
+            .getByTeamSlugByProjectSlugByRepositoryNameBlobsByDigestWithRawResponse(
+                clientConfig,
+                teamSlug,
+                projectSlug,
+                repositoryName,
+                digest,
+                options,
+            )
 
     /**
-     * Rejects attempts to delete a blob from a Docker Registry repository because blob deletion is intentionally
-     * unsupported. Use the team, project, repository, and digest path components to identify the blob involved in the
-     * request. The operation follows the behavior of most public registries.
+     * Rejects attempts to delete a blob from a Docker Registry repository because blob deletion is
+     * intentionally unsupported. Use the team, project, repository, and digest path components to
+     * identify the blob involved in the request. The operation follows the behavior of most public
+     * registries.
      */
     suspend fun deleteByTeamSlugByProjectSlugByRepositoryNameBlobsByDigest(
         clientConfig: ClientConfig,
@@ -1051,21 +1092,24 @@ object Vcr {
         projectSlug: String,
         repositoryName: String,
         digest: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Any =
-        dev.octri.showcase.vercel.methods.VcrDeleteByTeamSlugByProjectSlugByRepositoryNameBlobsByDigestOperation.deleteByTeamSlugByProjectSlugByRepositoryNameBlobsByDigest(
-            clientConfig,
-            teamSlug,
-            projectSlug,
-            repositoryName,
-            digest,
-            options,
-        )
+        dev.octri.showcase.vercel.methods
+            .VcrDeleteByTeamSlugByProjectSlugByRepositoryNameBlobsByDigestOperation
+            .deleteByTeamSlugByProjectSlugByRepositoryNameBlobsByDigest(
+                clientConfig,
+                teamSlug,
+                projectSlug,
+                repositoryName,
+                digest,
+                options,
+            )
 
     /**
-     * Rejects attempts to delete a blob from a Docker Registry repository because blob deletion is intentionally
-     * unsupported. Use the team, project, repository, and digest path components to identify the blob involved in the
-     * request. The operation follows the behavior of most public registries.
+     * Rejects attempts to delete a blob from a Docker Registry repository because blob deletion is
+     * intentionally unsupported. Use the team, project, repository, and digest path components to
+     * identify the blob involved in the request. The operation follows the behavior of most public
+     * registries.
      */
     suspend fun deleteByTeamSlugByProjectSlugByRepositoryNameBlobsByDigestWithRawResponse(
         clientConfig: ClientConfig,
@@ -1073,21 +1117,23 @@ object Vcr {
         projectSlug: String,
         repositoryName: String,
         digest: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Any> =
-        dev.octri.showcase.vercel.methods.VcrDeleteByTeamSlugByProjectSlugByRepositoryNameBlobsByDigestOperation.deleteByTeamSlugByProjectSlugByRepositoryNameBlobsByDigestWithRawResponse(
-            clientConfig,
-            teamSlug,
-            projectSlug,
-            repositoryName,
-            digest,
-            options,
-        )
+        dev.octri.showcase.vercel.methods
+            .VcrDeleteByTeamSlugByProjectSlugByRepositoryNameBlobsByDigestOperation
+            .deleteByTeamSlugByProjectSlugByRepositoryNameBlobsByDigestWithRawResponse(
+                clientConfig,
+                teamSlug,
+                projectSlug,
+                repositoryName,
+                digest,
+                options,
+            )
 
     /**
-     * Retrieves the status of an in-progress blob upload in a Docker repository. Use this operation to check an upload
-     * session before resuming a partial upload after an interruption. Supply the repository components and the
-     * session's `uuid`.
+     * Retrieves the status of an in-progress blob upload in a Docker repository. Use this operation
+     * to check an upload session before resuming a partial upload after an interruption. Supply the
+     * repository components and the session's `uuid`.
      */
     suspend fun getByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuid(
         clientConfig: ClientConfig,
@@ -1095,21 +1141,23 @@ object Vcr {
         projectSlug: String,
         repositoryName: String,
         uuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit =
-        dev.octri.showcase.vercel.methods.VcrGetByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuidOperation.getByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuid(
-            clientConfig,
-            teamSlug,
-            projectSlug,
-            repositoryName,
-            uuid,
-            options,
-        )
+        dev.octri.showcase.vercel.methods
+            .VcrGetByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuidOperation
+            .getByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuid(
+                clientConfig,
+                teamSlug,
+                projectSlug,
+                repositoryName,
+                uuid,
+                options,
+            )
 
     /**
-     * Retrieves the status of an in-progress blob upload in a Docker repository. Use this operation to check an upload
-     * session before resuming a partial upload after an interruption. Supply the repository components and the
-     * session's `uuid`.
+     * Retrieves the status of an in-progress blob upload in a Docker repository. Use this operation
+     * to check an upload session before resuming a partial upload after an interruption. Supply the
+     * repository components and the session's `uuid`.
      */
     suspend fun getByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuidWithRawResponse(
         clientConfig: ClientConfig,
@@ -1117,21 +1165,23 @@ object Vcr {
         projectSlug: String,
         repositoryName: String,
         uuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> =
-        dev.octri.showcase.vercel.methods.VcrGetByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuidOperation.getByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuidWithRawResponse(
-            clientConfig,
-            teamSlug,
-            projectSlug,
-            repositoryName,
-            uuid,
-            options,
-        )
+        dev.octri.showcase.vercel.methods
+            .VcrGetByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuidOperation
+            .getByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuidWithRawResponse(
+                clientConfig,
+                teamSlug,
+                projectSlug,
+                repositoryName,
+                uuid,
+                options,
+            )
 
     /**
-     * Deletes an in-progress blob upload from a Docker repository and discards its session. Use this operation to
-     * cancel an upload; it also aborts the underlying multipart upload if one was started. Supply the repository
-     * components and upload session `uuid`.
+     * Deletes an in-progress blob upload from a Docker repository and discards its session. Use
+     * this operation to cancel an upload; it also aborts the underlying multipart upload if one was
+     * started. Supply the repository components and upload session `uuid`.
      */
     suspend fun deleteByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuid(
         clientConfig: ClientConfig,
@@ -1139,21 +1189,23 @@ object Vcr {
         projectSlug: String,
         repositoryName: String,
         uuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit =
-        dev.octri.showcase.vercel.methods.VcrDeleteByTeamSlugByProjectRepositoryNameBlobsUploadsByUuidOperation.deleteByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuid(
-            clientConfig,
-            teamSlug,
-            projectSlug,
-            repositoryName,
-            uuid,
-            options,
-        )
+        dev.octri.showcase.vercel.methods
+            .VcrDeleteByTeamSlugByProjectRepositoryNameBlobsUploadsByUuidOperation
+            .deleteByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuid(
+                clientConfig,
+                teamSlug,
+                projectSlug,
+                repositoryName,
+                uuid,
+                options,
+            )
 
     /**
-     * Deletes an in-progress blob upload from a Docker repository and discards its session. Use this operation to
-     * cancel an upload; it also aborts the underlying multipart upload if one was started. Supply the repository
-     * components and upload session `uuid`.
+     * Deletes an in-progress blob upload from a Docker repository and discards its session. Use
+     * this operation to cancel an upload; it also aborts the underlying multipart upload if one was
+     * started. Supply the repository components and upload session `uuid`.
      */
     suspend fun deleteByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuidWithRawResponse(
         clientConfig: ClientConfig,
@@ -1161,21 +1213,23 @@ object Vcr {
         projectSlug: String,
         repositoryName: String,
         uuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> =
-        dev.octri.showcase.vercel.methods.VcrDeleteByTeamSlugByProjectRepositoryNameBlobsUploadsByUuidOperation.deleteByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuidWithRawResponse(
-            clientConfig,
-            teamSlug,
-            projectSlug,
-            repositoryName,
-            uuid,
-            options,
-        )
+        dev.octri.showcase.vercel.methods
+            .VcrDeleteByTeamSlugByProjectRepositoryNameBlobsUploadsByUuidOperation
+            .deleteByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuidWithRawResponse(
+                clientConfig,
+                teamSlug,
+                projectSlug,
+                repositoryName,
+                uuid,
+                options,
+            )
 
     /**
-     * Uploads a chunk of blob data to an in-progress Docker repository upload. The chunk is streamed to storage and
-     * hashed incrementally, so you can call this operation multiple times for a chunked upload. Supply the repository
-     * components and upload session `uuid`.
+     * Uploads a chunk of blob data to an in-progress Docker repository upload. The chunk is
+     * streamed to storage and hashed incrementally, so you can call this operation multiple times
+     * for a chunked upload. Supply the repository components and upload session `uuid`.
      */
     suspend fun updateByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuid(
         clientConfig: ClientConfig,
@@ -1183,21 +1237,23 @@ object Vcr {
         projectSlug: String,
         repositoryName: String,
         uuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Any =
-        dev.octri.showcase.vercel.methods.VcrUpdateByTeamSlugByProjectRepositoryNameBlobsUploadsByUuidOperation.updateByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuid(
-            clientConfig,
-            teamSlug,
-            projectSlug,
-            repositoryName,
-            uuid,
-            options,
-        )
+        dev.octri.showcase.vercel.methods
+            .VcrUpdateByTeamSlugByProjectRepositoryNameBlobsUploadsByUuidOperation
+            .updateByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuid(
+                clientConfig,
+                teamSlug,
+                projectSlug,
+                repositoryName,
+                uuid,
+                options,
+            )
 
     /**
-     * Uploads a chunk of blob data to an in-progress Docker repository upload. The chunk is streamed to storage and
-     * hashed incrementally, so you can call this operation multiple times for a chunked upload. Supply the repository
-     * components and upload session `uuid`.
+     * Uploads a chunk of blob data to an in-progress Docker repository upload. The chunk is
+     * streamed to storage and hashed incrementally, so you can call this operation multiple times
+     * for a chunked upload. Supply the repository components and upload session `uuid`.
      */
     suspend fun updateByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuidWithRawResponse(
         clientConfig: ClientConfig,
@@ -1205,21 +1261,23 @@ object Vcr {
         projectSlug: String,
         repositoryName: String,
         uuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Any> =
-        dev.octri.showcase.vercel.methods.VcrUpdateByTeamSlugByProjectRepositoryNameBlobsUploadsByUuidOperation.updateByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuidWithRawResponse(
-            clientConfig,
-            teamSlug,
-            projectSlug,
-            repositoryName,
-            uuid,
-            options,
-        )
+        dev.octri.showcase.vercel.methods
+            .VcrUpdateByTeamSlugByProjectRepositoryNameBlobsUploadsByUuidOperation
+            .updateByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuidWithRawResponse(
+                clientConfig,
+                teamSlug,
+                projectSlug,
+                repositoryName,
+                uuid,
+                options,
+            )
 
     /**
-     * Completes a blob upload to a Docker repository. Include the final data chunk in the request body for a monolithic
-     * upload, or omit it to finalize a previously uploaded chunked blob. Supply the upload session `uuid` and the
-     * blob's `digest`.
+     * Completes a blob upload to a Docker repository. Include the final data chunk in the request
+     * body for a monolithic upload, or omit it to finalize a previously uploaded chunked blob.
+     * Supply the upload session `uuid` and the blob's `digest`.
      */
     suspend fun replaceByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuid(
         clientConfig: ClientConfig,
@@ -1228,22 +1286,24 @@ object Vcr {
         repositoryName: String,
         uuid: String,
         digest: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Any =
-        dev.octri.showcase.vercel.methods.VcrReplaceByTeamSlugByProjectRepositoryNameBlobsUploadsByUuidOperation.replaceByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuid(
-            clientConfig,
-            teamSlug,
-            projectSlug,
-            repositoryName,
-            uuid,
-            digest,
-            options,
-        )
+        dev.octri.showcase.vercel.methods
+            .VcrReplaceByTeamSlugByProjectRepositoryNameBlobsUploadsByUuidOperation
+            .replaceByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuid(
+                clientConfig,
+                teamSlug,
+                projectSlug,
+                repositoryName,
+                uuid,
+                digest,
+                options,
+            )
 
     /**
-     * Completes a blob upload to a Docker repository. Include the final data chunk in the request body for a monolithic
-     * upload, or omit it to finalize a previously uploaded chunked blob. Supply the upload session `uuid` and the
-     * blob's `digest`.
+     * Completes a blob upload to a Docker repository. Include the final data chunk in the request
+     * body for a monolithic upload, or omit it to finalize a previously uploaded chunked blob.
+     * Supply the upload session `uuid` and the blob's `digest`.
      */
     suspend fun replaceByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuidWithRawResponse(
         clientConfig: ClientConfig,
@@ -1252,22 +1312,25 @@ object Vcr {
         repositoryName: String,
         uuid: String,
         digest: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Any> =
-        dev.octri.showcase.vercel.methods.VcrReplaceByTeamSlugByProjectRepositoryNameBlobsUploadsByUuidOperation.replaceByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuidWithRawResponse(
-            clientConfig,
-            teamSlug,
-            projectSlug,
-            repositoryName,
-            uuid,
-            digest,
-            options,
-        )
+        dev.octri.showcase.vercel.methods
+            .VcrReplaceByTeamSlugByProjectRepositoryNameBlobsUploadsByUuidOperation
+            .replaceByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuidWithRawResponse(
+                clientConfig,
+                teamSlug,
+                projectSlug,
+                repositoryName,
+                uuid,
+                digest,
+                options,
+            )
 
     /**
-     * Starts a blob upload to a Docker repository. Use the optional `mount` and `from` query parameters to request
-     * mounting a blob from another repository; otherwise, the operation initiates an upload session. Use the UUID in
-     * the response's `Location` header for subsequent chunk upload and completion requests.
+     * Starts a blob upload to a Docker repository. Use the optional `mount` and `from` query
+     * parameters to request mounting a blob from another repository; otherwise, the operation
+     * initiates an upload session. Use the UUID in the response's `Location` header for subsequent
+     * chunk upload and completion requests.
      */
     suspend fun createByTeamSlugByProjectSlugByRepositoryNameBlobsUploads(
         clientConfig: ClientConfig,
@@ -1276,22 +1339,25 @@ object Vcr {
         repositoryName: String,
         mount: String? = null,
         from: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Any =
-        dev.octri.showcase.vercel.methods.VcrCreateByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsOperation.createByTeamSlugByProjectSlugByRepositoryNameBlobsUploads(
-            clientConfig,
-            teamSlug,
-            projectSlug,
-            repositoryName,
-            mount,
-            from,
-            options,
-        )
+        dev.octri.showcase.vercel.methods
+            .VcrCreateByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsOperation
+            .createByTeamSlugByProjectSlugByRepositoryNameBlobsUploads(
+                clientConfig,
+                teamSlug,
+                projectSlug,
+                repositoryName,
+                mount,
+                from,
+                options,
+            )
 
     /**
-     * Starts a blob upload to a Docker repository. Use the optional `mount` and `from` query parameters to request
-     * mounting a blob from another repository; otherwise, the operation initiates an upload session. Use the UUID in
-     * the response's `Location` header for subsequent chunk upload and completion requests.
+     * Starts a blob upload to a Docker repository. Use the optional `mount` and `from` query
+     * parameters to request mounting a blob from another repository; otherwise, the operation
+     * initiates an upload session. Use the UUID in the response's `Location` header for subsequent
+     * chunk upload and completion requests.
      */
     suspend fun createByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsWithRawResponse(
         clientConfig: ClientConfig,
@@ -1300,22 +1366,24 @@ object Vcr {
         repositoryName: String,
         mount: String? = null,
         from: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Any> =
-        dev.octri.showcase.vercel.methods.VcrCreateByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsOperation.createByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsWithRawResponse(
-            clientConfig,
-            teamSlug,
-            projectSlug,
-            repositoryName,
-            mount,
-            from,
-            options,
-        )
+        dev.octri.showcase.vercel.methods
+            .VcrCreateByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsOperation
+            .createByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsWithRawResponse(
+                clientConfig,
+                teamSlug,
+                projectSlug,
+                repositoryName,
+                mount,
+                from,
+                options,
+            )
 
     /**
-     * Uploads an image manifest to a Docker repository and associates it with the specified tag or digest reference.
-     * Use this operation to push a manifest after uploading its referenced blobs. The server computes the manifest
-     * digest and returns it in the `Docker-Content-Digest` header.
+     * Uploads an image manifest to a Docker repository and associates it with the specified tag or
+     * digest reference. Use this operation to push a manifest after uploading its referenced blobs.
+     * The server computes the manifest digest and returns it in the `Docker-Content-Digest` header.
      */
     suspend fun replaceByTeamSlugByProjectSlugByRepositoryNameManifestsByReference(
         clientConfig: ClientConfig,
@@ -1323,21 +1391,23 @@ object Vcr {
         projectSlug: String,
         repositoryName: String,
         reference: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Any =
-        dev.octri.showcase.vercel.methods.VcrReplaceByTeamSlugByProjectRepositoryNameManifestsByReferenceOperation.replaceByTeamSlugByProjectSlugByRepositoryNameManifestsByReference(
-            clientConfig,
-            teamSlug,
-            projectSlug,
-            repositoryName,
-            reference,
-            options,
-        )
+        dev.octri.showcase.vercel.methods
+            .VcrReplaceByTeamSlugByProjectRepositoryNameManifestsByReferenceOperation
+            .replaceByTeamSlugByProjectSlugByRepositoryNameManifestsByReference(
+                clientConfig,
+                teamSlug,
+                projectSlug,
+                repositoryName,
+                reference,
+                options,
+            )
 
     /**
-     * Uploads an image manifest to a Docker repository and associates it with the specified tag or digest reference.
-     * Use this operation to push a manifest after uploading its referenced blobs. The server computes the manifest
-     * digest and returns it in the `Docker-Content-Digest` header.
+     * Uploads an image manifest to a Docker repository and associates it with the specified tag or
+     * digest reference. Use this operation to push a manifest after uploading its referenced blobs.
+     * The server computes the manifest digest and returns it in the `Docker-Content-Digest` header.
      */
     suspend fun replaceByTeamSlugByProjectSlugByRepositoryNameManifestsByReferenceWithRawResponse(
         clientConfig: ClientConfig,
@@ -1345,21 +1415,23 @@ object Vcr {
         projectSlug: String,
         repositoryName: String,
         reference: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Any> =
-        dev.octri.showcase.vercel.methods.VcrReplaceByTeamSlugByProjectRepositoryNameManifestsByReferenceOperation.replaceByTeamSlugByProjectSlugByRepositoryNameManifestsByReferenceWithRawResponse(
-            clientConfig,
-            teamSlug,
-            projectSlug,
-            repositoryName,
-            reference,
-            options,
-        )
+        dev.octri.showcase.vercel.methods
+            .VcrReplaceByTeamSlugByProjectRepositoryNameManifestsByReferenceOperation
+            .replaceByTeamSlugByProjectSlugByRepositoryNameManifestsByReferenceWithRawResponse(
+                clientConfig,
+                teamSlug,
+                projectSlug,
+                repositoryName,
+                reference,
+                options,
+            )
 
     /**
-     * Checks whether a manifest exists in a Docker repository by its tag or digest reference. Docker clients use this
-     * check during a push to determine whether the manifest or a referenced config blob is already present. Supply the
-     * repository components and a valid `reference`.
+     * Checks whether a manifest exists in a Docker repository by its tag or digest reference.
+     * Docker clients use this check during a push to determine whether the manifest or a referenced
+     * config blob is already present. Supply the repository components and a valid `reference`.
      */
     suspend fun headByTeamSlugByProjectSlugByRepositoryNameManifestsByReference(
         clientConfig: ClientConfig,
@@ -1367,21 +1439,23 @@ object Vcr {
         projectSlug: String,
         repositoryName: String,
         reference: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit =
-        dev.octri.showcase.vercel.methods.VcrHeadByTeamSlugByProjectByRepositoryNameManifestsByReferenceOperation.headByTeamSlugByProjectSlugByRepositoryNameManifestsByReference(
-            clientConfig,
-            teamSlug,
-            projectSlug,
-            repositoryName,
-            reference,
-            options,
-        )
+        dev.octri.showcase.vercel.methods
+            .VcrHeadByTeamSlugByProjectByRepositoryNameManifestsByReferenceOperation
+            .headByTeamSlugByProjectSlugByRepositoryNameManifestsByReference(
+                clientConfig,
+                teamSlug,
+                projectSlug,
+                repositoryName,
+                reference,
+                options,
+            )
 
     /**
-     * Checks whether a manifest exists in a Docker repository by its tag or digest reference. Docker clients use this
-     * check during a push to determine whether the manifest or a referenced config blob is already present. Supply the
-     * repository components and a valid `reference`.
+     * Checks whether a manifest exists in a Docker repository by its tag or digest reference.
+     * Docker clients use this check during a push to determine whether the manifest or a referenced
+     * config blob is already present. Supply the repository components and a valid `reference`.
      */
     suspend fun headByTeamSlugByProjectSlugByRepositoryNameManifestsByReferenceWithRawResponse(
         clientConfig: ClientConfig,
@@ -1389,21 +1463,23 @@ object Vcr {
         projectSlug: String,
         repositoryName: String,
         reference: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> =
-        dev.octri.showcase.vercel.methods.VcrHeadByTeamSlugByProjectByRepositoryNameManifestsByReferenceOperation.headByTeamSlugByProjectSlugByRepositoryNameManifestsByReferenceWithRawResponse(
-            clientConfig,
-            teamSlug,
-            projectSlug,
-            repositoryName,
-            reference,
-            options,
-        )
+        dev.octri.showcase.vercel.methods
+            .VcrHeadByTeamSlugByProjectByRepositoryNameManifestsByReferenceOperation
+            .headByTeamSlugByProjectSlugByRepositoryNameManifestsByReferenceWithRawResponse(
+                clientConfig,
+                teamSlug,
+                projectSlug,
+                repositoryName,
+                reference,
+                options,
+            )
 
     /**
-     * Retrieves an image manifest from a Docker repository using its tag or digest as the reference. Use this operation
-     * when you need to fetch the manifest associated with a repository reference. Supply a valid `reference` along with
-     * the repository components.
+     * Retrieves an image manifest from a Docker repository using its tag or digest as the
+     * reference. Use this operation when you need to fetch the manifest associated with a
+     * repository reference. Supply a valid `reference` along with the repository components.
      */
     suspend fun getByTeamSlugByProjectSlugByRepositoryNameManifestsByReference(
         clientConfig: ClientConfig,
@@ -1411,21 +1487,23 @@ object Vcr {
         projectSlug: String,
         repositoryName: String,
         reference: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Any =
-        dev.octri.showcase.vercel.methods.VcrGetByTeamSlugByProjectByRepositoryNameManifestsByReferenceOperation.getByTeamSlugByProjectSlugByRepositoryNameManifestsByReference(
-            clientConfig,
-            teamSlug,
-            projectSlug,
-            repositoryName,
-            reference,
-            options,
-        )
+        dev.octri.showcase.vercel.methods
+            .VcrGetByTeamSlugByProjectByRepositoryNameManifestsByReferenceOperation
+            .getByTeamSlugByProjectSlugByRepositoryNameManifestsByReference(
+                clientConfig,
+                teamSlug,
+                projectSlug,
+                repositoryName,
+                reference,
+                options,
+            )
 
     /**
-     * Retrieves an image manifest from a Docker repository using its tag or digest as the reference. Use this operation
-     * when you need to fetch the manifest associated with a repository reference. Supply a valid `reference` along with
-     * the repository components.
+     * Retrieves an image manifest from a Docker repository using its tag or digest as the
+     * reference. Use this operation when you need to fetch the manifest associated with a
+     * repository reference. Supply a valid `reference` along with the repository components.
      */
     suspend fun getByTeamSlugByProjectSlugByRepositoryNameManifestsByReferenceWithRawResponse(
         clientConfig: ClientConfig,
@@ -1433,20 +1511,23 @@ object Vcr {
         projectSlug: String,
         repositoryName: String,
         reference: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Any> =
-        dev.octri.showcase.vercel.methods.VcrGetByTeamSlugByProjectByRepositoryNameManifestsByReferenceOperation.getByTeamSlugByProjectSlugByRepositoryNameManifestsByReferenceWithRawResponse(
-            clientConfig,
-            teamSlug,
-            projectSlug,
-            repositoryName,
-            reference,
-            options,
-        )
+        dev.octri.showcase.vercel.methods
+            .VcrGetByTeamSlugByProjectByRepositoryNameManifestsByReferenceOperation
+            .getByTeamSlugByProjectSlugByRepositoryNameManifestsByReferenceWithRawResponse(
+                clientConfig,
+                teamSlug,
+                projectSlug,
+                repositoryName,
+                reference,
+                options,
+            )
 
     /**
-     * Deletes an image manifest from a Docker repository by its content-addressable digest. Use this operation to
-     * remove a manifest by digest rather than by tag. Supply the repository components and a digest-form `reference`.
+     * Deletes an image manifest from a Docker repository by its content-addressable digest. Use
+     * this operation to remove a manifest by digest rather than by tag. Supply the repository
+     * components and a digest-form `reference`.
      */
     suspend fun deleteByTeamSlugByProjectSlugByRepositoryNameManifestsByReference(
         clientConfig: ClientConfig,
@@ -1454,20 +1535,23 @@ object Vcr {
         projectSlug: String,
         repositoryName: String,
         reference: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Any =
-        dev.octri.showcase.vercel.methods.VcrDeleteByTeamSlugByProjectRepositoryNameManifestsByReferenceOperation.deleteByTeamSlugByProjectSlugByRepositoryNameManifestsByReference(
-            clientConfig,
-            teamSlug,
-            projectSlug,
-            repositoryName,
-            reference,
-            options,
-        )
+        dev.octri.showcase.vercel.methods
+            .VcrDeleteByTeamSlugByProjectRepositoryNameManifestsByReferenceOperation
+            .deleteByTeamSlugByProjectSlugByRepositoryNameManifestsByReference(
+                clientConfig,
+                teamSlug,
+                projectSlug,
+                repositoryName,
+                reference,
+                options,
+            )
 
     /**
-     * Deletes an image manifest from a Docker repository by its content-addressable digest. Use this operation to
-     * remove a manifest by digest rather than by tag. Supply the repository components and a digest-form `reference`.
+     * Deletes an image manifest from a Docker repository by its content-addressable digest. Use
+     * this operation to remove a manifest by digest rather than by tag. Supply the repository
+     * components and a digest-form `reference`.
      */
     suspend fun deleteByTeamSlugByProjectSlugByRepositoryNameManifestsByReferenceWithRawResponse(
         clientConfig: ClientConfig,
@@ -1475,21 +1559,23 @@ object Vcr {
         projectSlug: String,
         repositoryName: String,
         reference: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Any> =
-        dev.octri.showcase.vercel.methods.VcrDeleteByTeamSlugByProjectRepositoryNameManifestsByReferenceOperation.deleteByTeamSlugByProjectSlugByRepositoryNameManifestsByReferenceWithRawResponse(
-            clientConfig,
-            teamSlug,
-            projectSlug,
-            repositoryName,
-            reference,
-            options,
-        )
+        dev.octri.showcase.vercel.methods
+            .VcrDeleteByTeamSlugByProjectRepositoryNameManifestsByReferenceOperation
+            .deleteByTeamSlugByProjectSlugByRepositoryNameManifestsByReferenceWithRawResponse(
+                clientConfig,
+                teamSlug,
+                projectSlug,
+                repositoryName,
+                reference,
+                options,
+            )
 
     /**
-     * Lists image tags in a Docker repository. Use `teamSlug`, `projectSlug`, and `repositoryName` to identify the
-     * repository, and `n` to control the page size. Pass the opaque cursor from a previous response's `Link` header in
-     * `last` to continue listing.
+     * Lists image tags in a Docker repository. Use `teamSlug`, `projectSlug`, and `repositoryName`
+     * to identify the repository, and `n` to control the page size. Pass the opaque cursor from a
+     * previous response's `Link` header in `last` to continue listing.
      */
     suspend fun getByTeamSlugByProjectSlugByRepositoryNameTagsList(
         clientConfig: ClientConfig,
@@ -1498,22 +1584,24 @@ object Vcr {
         repositoryName: String,
         n: Long? = null,
         last: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): GetByTeamSlugByProjectSlugByRepositoryNameTagsListResponse =
-        dev.octri.showcase.vercel.methods.VcrGetByTeamSlugByProjectSlugByRepositoryNameTagsListOperation.getByTeamSlugByProjectSlugByRepositoryNameTagsList(
-            clientConfig,
-            teamSlug,
-            projectSlug,
-            repositoryName,
-            n,
-            last,
-            options,
-        )
+        dev.octri.showcase.vercel.methods
+            .VcrGetByTeamSlugByProjectSlugByRepositoryNameTagsListOperation
+            .getByTeamSlugByProjectSlugByRepositoryNameTagsList(
+                clientConfig,
+                teamSlug,
+                projectSlug,
+                repositoryName,
+                n,
+                last,
+                options,
+            )
 
     /**
-     * Lists image tags in a Docker repository. Use `teamSlug`, `projectSlug`, and `repositoryName` to identify the
-     * repository, and `n` to control the page size. Pass the opaque cursor from a previous response's `Link` header in
-     * `last` to continue listing.
+     * Lists image tags in a Docker repository. Use `teamSlug`, `projectSlug`, and `repositoryName`
+     * to identify the repository, and `n` to control the page size. Pass the opaque cursor from a
+     * previous response's `Link` header in `last` to continue listing.
      */
     suspend fun getByTeamSlugByProjectSlugByRepositoryNameTagsListWithRawResponse(
         clientConfig: ClientConfig,
@@ -1522,15 +1610,17 @@ object Vcr {
         repositoryName: String,
         n: Long? = null,
         last: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<GetByTeamSlugByProjectSlugByRepositoryNameTagsListResponse> =
-        dev.octri.showcase.vercel.methods.VcrGetByTeamSlugByProjectSlugByRepositoryNameTagsListOperation.getByTeamSlugByProjectSlugByRepositoryNameTagsListWithRawResponse(
-            clientConfig,
-            teamSlug,
-            projectSlug,
-            repositoryName,
-            n,
-            last,
-            options,
-        )
+        dev.octri.showcase.vercel.methods
+            .VcrGetByTeamSlugByProjectSlugByRepositoryNameTagsListOperation
+            .getByTeamSlugByProjectSlugByRepositoryNameTagsListWithRawResponse(
+                clientConfig,
+                teamSlug,
+                projectSlug,
+                repositoryName,
+                n,
+                last,
+                options,
+            )
 }

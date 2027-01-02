@@ -11,34 +11,38 @@ import com.fasterxml.jackson.databind.JsonDeserializer
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import dev.octri.showcase.vercel.SdkResource
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class CreateProjectCheckRequestSourceWithIntegrationId(
     val kind: String? = null,
     val integrationId: String? = null,
     val integrationConfigurationId: String? = null,
     val resourceId: String? = null,
-    val externalResourceId: String? = null
+    val externalResourceId: String? = null,
 ) : SdkResource(), CreateProjectCheckRequestSource
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class CreateProjectCheckRequestSourceWithWebhookId(
     val kind: String,
-    val webhookId: String? = null
+    val webhookId: String? = null,
 ) : SdkResource(), CreateProjectCheckRequestSource
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class CreateProjectCheckRequestSourceGithub(
     val kind: String,
     val externalCheckName: String,
-    val provider: CreateProjectCheckRequestSourceGithubProviderEnum
+    val provider: CreateProjectCheckRequestSourceGithubProviderEnum,
 ) : SdkResource(), CreateProjectCheckRequestSource
 
-class CreateProjectCheckRequestSourceGithubProviderEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class CreateProjectCheckRequestSourceGithubProviderEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is CreateProjectCheckRequestSourceGithubProviderEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -46,7 +50,8 @@ class CreateProjectCheckRequestSourceGithubProviderEnum private constructor(
         @JvmField val GITHUB = CreateProjectCheckRequestSourceGithubProviderEnum("github")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CreateProjectCheckRequestSourceGithubProviderEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CreateProjectCheckRequestSourceGithubProviderEnum(value)
     }
 }
 
@@ -54,17 +59,18 @@ class CreateProjectCheckRequestSourceGithubProviderEnum private constructor(
 @JsonSubTypes(
     JsonSubTypes.Type(value = CreateProjectCheckRequestSourceWithIntegrationId::class),
     JsonSubTypes.Type(value = CreateProjectCheckRequestSourceWithWebhookId::class),
-    JsonSubTypes.Type(value = CreateProjectCheckRequestSourceGithub::class)
+    JsonSubTypes.Type(value = CreateProjectCheckRequestSourceGithub::class),
 )
 sealed interface CreateProjectCheckRequestSource
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class CreateProjectCheckResponseSourceIntegration(
     val integrationConfigurationId: String,
     val integrationId: String,
     val kind: CreateProjectCheckResponseSourceIntegrationKindEnum,
     val externalResourceId: String? = null,
-    val resourceId: String? = null
+    val resourceId: String? = null,
 ) : SdkResource(), CreateProjectCheckResponseSource
 
 enum class CreateProjectCheckResponseSourceIntegrationKindEnum(@JsonValue val value: String) {
@@ -75,15 +81,17 @@ enum class CreateProjectCheckResponseSourceIntegrationKindEnum(@JsonValue val va
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class CreateProjectCheckResponseSourceWebhook(
     val kind: CreateProjectCheckResponseSourceWebhookKindEnum,
-    val webhookId: String? = null
+    val webhookId: String? = null,
 ) : SdkResource(), CreateProjectCheckResponseSource
 
 enum class CreateProjectCheckResponseSourceWebhookKindEnum(@JsonValue val value: String) {
@@ -94,16 +102,18 @@ enum class CreateProjectCheckResponseSourceWebhookKindEnum(@JsonValue val value:
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class CreateProjectCheckResponseSourceGitProvider(
     val externalCheckName: String,
     val kind: CreateProjectCheckResponseSourceGitProviderKindEnum,
-    val provider: CreateProjectCheckResponseSourceGitProviderProviderEnum
+    val provider: CreateProjectCheckResponseSourceGitProviderProviderEnum,
 ) : SdkResource(), CreateProjectCheckResponseSource
 
 enum class CreateProjectCheckResponseSourceGitProviderKindEnum(@JsonValue val value: String) {
@@ -114,34 +124,45 @@ enum class CreateProjectCheckResponseSourceGitProviderKindEnum(@JsonValue val va
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-class CreateProjectCheckResponseSourceGitProviderProviderEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class CreateProjectCheckResponseSourceGitProviderProviderEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is CreateProjectCheckResponseSourceGitProviderProviderEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val BITBUCKET = CreateProjectCheckResponseSourceGitProviderProviderEnum("bitbucket")
+        @JvmField
+        val BITBUCKET = CreateProjectCheckResponseSourceGitProviderProviderEnum("bitbucket")
         @JvmField val GITHUB = CreateProjectCheckResponseSourceGitProviderProviderEnum("github")
         @JvmField val GITLAB = CreateProjectCheckResponseSourceGitProviderProviderEnum("gitlab")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CreateProjectCheckResponseSourceGitProviderProviderEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            CreateProjectCheckResponseSourceGitProviderProviderEnum(value)
     }
 }
 
 @JsonTypeInfo(use = JsonTypeInfo.Id.NAME, property = "kind", visible = true)
 @JsonSubTypes(
-    JsonSubTypes.Type(value = CreateProjectCheckResponseSourceIntegration::class, name = "integration"),
+    JsonSubTypes.Type(
+        value = CreateProjectCheckResponseSourceIntegration::class,
+        name = "integration",
+    ),
     JsonSubTypes.Type(value = CreateProjectCheckResponseSourceWebhook::class, name = "webhook"),
-    JsonSubTypes.Type(value = CreateProjectCheckResponseSourceGitProvider::class, name = "git-provider")
+    JsonSubTypes.Type(
+        value = CreateProjectCheckResponseSourceGitProvider::class,
+        name = "git-provider",
+    ),
 )
 sealed interface CreateProjectCheckResponseSource

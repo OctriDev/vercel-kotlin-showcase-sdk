@@ -15,10 +15,10 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import com.fasterxml.jackson.databind.exc.MismatchedInputException
 import dev.octri.showcase.vercel.SdkResource
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-data class PostTeamDsyncRolesBodyRolesValueObject(
-    val accessGroupId: String
-) : SdkResource(), PostTeamDsyncRolesBodyRolesValue
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+data class PostTeamDsyncRolesBodyRolesValueObject(val accessGroupId: String) :
+    SdkResource(), PostTeamDsyncRolesBodyRolesValue
 
 @JsonDeserialize(using = PostTeamDsyncRolesBodyRolesValue.Deserializer::class)
 sealed interface PostTeamDsyncRolesBodyRolesValue {
@@ -30,9 +30,8 @@ sealed interface PostTeamDsyncRolesBodyRolesValue {
         ): PostTeamDsyncRolesBodyRolesValue {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val objectTypes: List<Class<out PostTeamDsyncRolesBodyRolesValue>> = listOf(
-                PostTeamDsyncRolesBodyRolesValueObject::class.java
-            )
+            val objectTypes: List<Class<out PostTeamDsyncRolesBodyRolesValue>> =
+                listOf(PostTeamDsyncRolesBodyRolesValueObject::class.java)
             for (objectType in objectTypes) {
                 try {
                     return mapper.convertValue(node, objectType)
@@ -41,16 +40,20 @@ sealed interface PostTeamDsyncRolesBodyRolesValue {
                 }
             }
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    PostTeamDsyncRolesBodyRolesValue::class.java,
-                    "no PostTeamDsyncRolesBodyRolesValue branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        PostTeamDsyncRolesBodyRolesValue::class.java,
+                        "no PostTeamDsyncRolesBodyRolesValue branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class StringValue(@get:JsonValue val value: String) : PostTeamDsyncRolesBodyRolesValue
 
     companion object {

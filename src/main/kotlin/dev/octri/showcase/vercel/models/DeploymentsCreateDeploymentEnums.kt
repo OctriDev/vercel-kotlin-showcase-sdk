@@ -6,14 +6,13 @@ package dev.octri.showcase.vercel.models
 import com.fasterxml.jackson.annotation.JsonCreator
 import com.fasterxml.jackson.annotation.JsonValue
 
-/**
- * Selects a custom build machine for this deployment without changing project settings.
- */
-class CreateDeploymentBuildMachineEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is CreateDeploymentBuildMachineEnum && value == other.value
+/** Selects a custom build machine for this deployment without changing project settings. */
+class CreateDeploymentBuildMachineEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is CreateDeploymentBuildMachineEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -21,19 +20,21 @@ class CreateDeploymentBuildMachineEnum private constructor(
         @JvmField val TURBO = CreateDeploymentBuildMachineEnum("turbo")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CreateDeploymentBuildMachineEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CreateDeploymentBuildMachineEnum(value)
     }
 }
 
 /**
  * The framework that is being used for this project. When `null` is used no framework is selected
  */
-class CreateDeploymentProjectSettingsFrameworkEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class CreateDeploymentProjectSettingsFrameworkEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is CreateDeploymentProjectSettingsFrameworkEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -64,7 +65,8 @@ class CreateDeploymentProjectSettingsFrameworkEnum private constructor(
         @JvmField val SVELTEKIT = CreateDeploymentProjectSettingsFrameworkEnum("sveltekit")
         @JvmField val SVELTEKIT_1 = CreateDeploymentProjectSettingsFrameworkEnum("sveltekit-1")
         @JvmField val IONIC_REACT = CreateDeploymentProjectSettingsFrameworkEnum("ionic-react")
-        @JvmField val CREATE_REACT_APP = CreateDeploymentProjectSettingsFrameworkEnum("create-react-app")
+        @JvmField
+        val CREATE_REACT_APP = CreateDeploymentProjectSettingsFrameworkEnum("create-react-app")
         @JvmField val GRIDSOME = CreateDeploymentProjectSettingsFrameworkEnum("gridsome")
         @JvmField val UMIJS = CreateDeploymentProjectSettingsFrameworkEnum("umijs")
         @JvmField val SAPPER = CreateDeploymentProjectSettingsFrameworkEnum("sapper")
@@ -79,8 +81,11 @@ class CreateDeploymentProjectSettingsFrameworkEnum private constructor(
         @JvmField val ZOLA = CreateDeploymentProjectSettingsFrameworkEnum("zola")
         @JvmField val HYDROGEN = CreateDeploymentProjectSettingsFrameworkEnum("hydrogen")
         @JvmField val VITE = CreateDeploymentProjectSettingsFrameworkEnum("vite")
-        @JvmField val TANSTACK_START = CreateDeploymentProjectSettingsFrameworkEnum("tanstack-start")
-        @JvmField val TANSTACK_START_LOVABLE = CreateDeploymentProjectSettingsFrameworkEnum("tanstack-start-lovable")
+        @JvmField
+        val TANSTACK_START = CreateDeploymentProjectSettingsFrameworkEnum("tanstack-start")
+        @JvmField
+        val TANSTACK_START_LOVABLE =
+            CreateDeploymentProjectSettingsFrameworkEnum("tanstack-start-lovable")
         @JvmField val VITEPRESS = CreateDeploymentProjectSettingsFrameworkEnum("vitepress")
         @JvmField val VUEPRESS = CreateDeploymentProjectSettingsFrameworkEnum("vuepress")
         @JvmField val PARCEL = CreateDeploymentProjectSettingsFrameworkEnum("parcel")
@@ -114,19 +119,19 @@ class CreateDeploymentProjectSettingsFrameworkEnum private constructor(
         @JvmField val MASTRA = CreateDeploymentProjectSettingsFrameworkEnum("mastra")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CreateDeploymentProjectSettingsFrameworkEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CreateDeploymentProjectSettingsFrameworkEnum(value)
     }
 }
 
-/**
- * Override the Node.js version that should be used for this deployment
- */
-class CreateDeploymentProjectSettingsNodeVersionEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** Override the Node.js version that should be used for this deployment */
+class CreateDeploymentProjectSettingsNodeVersionEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is CreateDeploymentProjectSettingsNodeVersionEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -143,6 +148,7 @@ class CreateDeploymentProjectSettingsNodeVersionEnum private constructor(
         @JvmField val V8_10_X = CreateDeploymentProjectSettingsNodeVersionEnum("8.10.x")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CreateDeploymentProjectSettingsNodeVersionEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CreateDeploymentProjectSettingsNodeVersionEnum(value)
     }
 }

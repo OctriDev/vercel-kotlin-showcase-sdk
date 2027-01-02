@@ -7,40 +7,27 @@ import com.fasterxml.jackson.annotation.JsonCreator
 import com.fasterxml.jackson.annotation.JsonValue
 import dev.octri.showcase.vercel.SdkResource
 
-/**
- * A user-facing event type.
- */
+/** A user-facing event type. */
 data class ListEventType(
-    /**
-     * Categories that group this event type with related event types.
-     */
+    /** Categories that group this event type with related event types. */
     val categories: List<ListEventTypeCategoriesItemEnum>,
-    /**
-     * Description of the event, visible to users in the Activity dashboard and docs.
-     */
+    /** Description of the event, visible to users in the Activity dashboard and docs. */
     val description: String,
-    /**
-     * The name of the event type.
-     */
+    /** The name of the event type. */
     val name: ListEventTypeNameEnum,
-    /**
-     * Present only when this event type is deprecated.
-     */
+    /** Present only when this event type is deprecated. */
     val deprecated: Boolean? = null,
-    /**
-     * Event type names that supersede this deprecated event type.
-     */
-    val replacedBy: List<ListEventTypeReplacedByItemEnum>? = null
+    /** Event type names that supersede this deprecated event type. */
+    val replacedBy: List<ListEventTypeReplacedByItemEnum>? = null,
 ) : SdkResource()
 
-/**
- * Categories that group this event type with related event types.
- */
-class ListEventTypeCategoriesItemEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is ListEventTypeCategoriesItemEnum && value == other.value
+/** Categories that group this event type with related event types. */
+class ListEventTypeCategoriesItemEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is ListEventTypeCategoriesItemEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -70,6 +57,7 @@ class ListEventTypeCategoriesItemEnum private constructor(
         @JvmField val WORKFLOW = ListEventTypeCategoriesItemEnum("workflow")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ListEventTypeCategoriesItemEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = ListEventTypeCategoriesItemEnum(value)
     }
 }

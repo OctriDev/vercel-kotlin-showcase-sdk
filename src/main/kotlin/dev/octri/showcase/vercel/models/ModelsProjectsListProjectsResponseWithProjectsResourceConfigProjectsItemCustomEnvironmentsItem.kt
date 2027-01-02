@@ -9,211 +9,270 @@ import com.fasterxml.jackson.annotation.JsonProperty
 import com.fasterxml.jackson.annotation.JsonValue
 import dev.octri.showcase.vercel.SdkResource
 
-/**
- * Internal representation of a custom environment with all required properties
- */
+/** Internal representation of a custom environment with all required properties */
 data class ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemCustomEnvironmentsItem(
-    /**
-     * Timestamp when the environment was created
-     */
+    /** Timestamp when the environment was created */
     val createdAt: Double,
-    /**
-     * Unique identifier for the custom environment (format: env_*)
-     */
+    /** Unique identifier for the custom environment (format: env_*) */
     val id: String,
-    /**
-     * URL-friendly name of the environment
-     */
+    /** URL-friendly name of the environment */
     val slug: String,
-    /**
-     * The type of environment (production, preview, or development)
-     */
-    val type: ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemCustomEnvironmentsItemTypeEnum,
-    /**
-     * Timestamp when the environment was last updated
-     */
+    /** The type of environment (production, preview, or development) */
+    val type:
+        ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemCustomEnvironmentsItemTypeEnum,
+    /** Timestamp when the environment was last updated */
     val updatedAt: Double,
-    /**
-     * Configuration for matching git branches to this environment
-     */
-    val branchMatcher: ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemCustomEnvironmentsItemBranchMatcher? =
+    /** Configuration for matching git branches to this environment */
+    val branchMatcher:
+        ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemCustomEnvironmentsItemBranchMatcher? =
         null,
-    /**
-     * List of aliases for the current deployment
-     */
+    /** List of aliases for the current deployment */
     val currentDeploymentAliases: List<String>? = null,
-    /**
-     * Optional description of the environment's purpose
-     */
+    /** Optional description of the environment's purpose */
     val description: String? = null,
-    /**
-     * List of domains associated with this environment
-     */
-    val domains: List<ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemCustomEnvironmentsItemDomainsItem>? =
-        null
+    /** List of domains associated with this environment */
+    val domains:
+        List<
+            ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemCustomEnvironmentsItemDomainsItem
+        >? =
+        null,
 ) : SdkResource()
 
-/**
- * The type of environment (production, preview, or development)
- */
-class ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemCustomEnvironmentsItemTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The type of environment (production, preview, or development) */
+class ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemCustomEnvironmentsItemTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemCustomEnvironmentsItemTypeEnum &&
+        other is
+            ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemCustomEnvironmentsItemTypeEnum &&
             value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val DEVELOPMENT = ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemCustomEnvironmentsItemTypeEnum("development")
+        val DEVELOPMENT =
+            ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemCustomEnvironmentsItemTypeEnum(
+                "development"
+            )
         @JvmField
-        val PREVIEW = ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemCustomEnvironmentsItemTypeEnum("preview")
+        val PREVIEW =
+            ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemCustomEnvironmentsItemTypeEnum(
+                "preview"
+            )
         @JvmField
-        val PRODUCTION = ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemCustomEnvironmentsItemTypeEnum("production")
+        val PRODUCTION =
+            ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemCustomEnvironmentsItemTypeEnum(
+                "production"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemCustomEnvironmentsItemTypeEnum(value)
+        fun fromValue(value: String) =
+            ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemCustomEnvironmentsItemTypeEnum(
+                value
+            )
     }
 }
 
 data class ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemDataCache(
     val userDisabled: Boolean,
     val storageSizeBytes: Double? = null,
-    val unlimited: Boolean? = null
+    val unlimited: Boolean? = null,
 ) : SdkResource()
 
-/**
- * `enabled: true` with empty `sources` is deny-all.
- */
+/** `enabled: true` with empty `sources` is deny-all. */
 data class ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemDeploymentPolicyDeploymentSourcesItem(
     val enabled: Boolean,
-    val environments: List<ListProjectsResponseWithProjectsDefaultResourceConfigProjectsDeploymentPolicyDeploymentSourcesEnvironmentsItem>,
-    val sources: List<ListProjectsResponseWithProjectsDefaultResourceConfigProjectsDeploymentPolicyDeploymentSourcesSourcesItemEnum>
+    val environments:
+        List<
+            ListProjectsResponseWithProjectsDefaultResourceConfigProjectsDeploymentPolicyDeploymentSourcesEnvironmentsItem
+        >,
+    val sources:
+        List<
+            ListProjectsResponseWithProjectsDefaultResourceConfigProjectsDeploymentPolicyDeploymentSourcesSourcesItemEnum
+        >,
 ) : SdkResource()
 
 /**
  * Customer-configurable deployment sources. Every deploy classifies to exactly one. JSON schema in
- * `packages/deployment-policy/schemas/body.ts` enumerates exactly these values. - `'git'` — git provider webhook. -
- * `'cli'` — Vercel CLI (legacy classic-token CLI and SIWV CLI both). - `'rest-api'` — direct user/team-token REST
- * upload. Does NOT cover deploy hooks, Marketplace integrations, or first-party app tokens. - `'deploy-hook'` — project
- * deploy-hook URL. The URL is the…
+ * `packages/deployment-policy/schemas/body.ts` enumerates exactly these values. - `'git'` — git
+ * provider webhook. - `'cli'` — Vercel CLI (legacy classic-token CLI and SIWV CLI both). -
+ * `'rest-api'` — direct user/team-token REST upload. Does NOT cover deploy hooks, Marketplace
+ * integrations, or first-party app tokens. - `'deploy-hook'` — project deploy-hook URL. The URL is
+ * the…
  */
-class ListProjectsResponseWithProjectsDefaultResourceConfigProjectsDeploymentPolicyDeploymentSourcesSourcesItemEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class ListProjectsResponseWithProjectsDefaultResourceConfigProjectsDeploymentPolicyDeploymentSourcesSourcesItemEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is ListProjectsResponseWithProjectsDefaultResourceConfigProjectsDeploymentPolicyDeploymentSourcesSourcesItemEnum &&
+        other is
+            ListProjectsResponseWithProjectsDefaultResourceConfigProjectsDeploymentPolicyDeploymentSourcesSourcesItemEnum &&
             value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val CLI = ListProjectsResponseWithProjectsDefaultResourceConfigProjectsDeploymentPolicyDeploymentSourcesSourcesItemEnum("cli")
+        val CLI =
+            ListProjectsResponseWithProjectsDefaultResourceConfigProjectsDeploymentPolicyDeploymentSourcesSourcesItemEnum(
+                "cli"
+            )
         @JvmField
-        val DEPLOY_HOOK = ListProjectsResponseWithProjectsDefaultResourceConfigProjectsDeploymentPolicyDeploymentSourcesSourcesItemEnum("deploy-hook")
+        val DEPLOY_HOOK =
+            ListProjectsResponseWithProjectsDefaultResourceConfigProjectsDeploymentPolicyDeploymentSourcesSourcesItemEnum(
+                "deploy-hook"
+            )
         @JvmField
-        val GIT = ListProjectsResponseWithProjectsDefaultResourceConfigProjectsDeploymentPolicyDeploymentSourcesSourcesItemEnum("git")
+        val GIT =
+            ListProjectsResponseWithProjectsDefaultResourceConfigProjectsDeploymentPolicyDeploymentSourcesSourcesItemEnum(
+                "git"
+            )
         @JvmField
-        val INTEGRATION = ListProjectsResponseWithProjectsDefaultResourceConfigProjectsDeploymentPolicyDeploymentSourcesSourcesItemEnum("integration")
+        val INTEGRATION =
+            ListProjectsResponseWithProjectsDefaultResourceConfigProjectsDeploymentPolicyDeploymentSourcesSourcesItemEnum(
+                "integration"
+            )
         @JvmField
-        val REST_API = ListProjectsResponseWithProjectsDefaultResourceConfigProjectsDeploymentPolicyDeploymentSourcesSourcesItemEnum("rest-api")
+        val REST_API =
+            ListProjectsResponseWithProjectsDefaultResourceConfigProjectsDeploymentPolicyDeploymentSourcesSourcesItemEnum(
+                "rest-api"
+            )
         @JvmField
-        val V0 = ListProjectsResponseWithProjectsDefaultResourceConfigProjectsDeploymentPolicyDeploymentSourcesSourcesItemEnum("v0")
+        val V0 =
+            ListProjectsResponseWithProjectsDefaultResourceConfigProjectsDeploymentPolicyDeploymentSourcesSourcesItemEnum(
+                "v0"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = ListProjectsResponseWithProjectsDefaultResourceConfigProjectsDeploymentPolicyDeploymentSourcesSourcesItemEnum(value)
+        fun fromValue(value: String) =
+            ListProjectsResponseWithProjectsDefaultResourceConfigProjectsDeploymentPolicyDeploymentSourcesSourcesItemEnum(
+                value
+            )
     }
 }
 
-/**
- * `enabled: true` with empty `sources` is deny-all.
- */
+/** `enabled: true` with empty `sources` is deny-all. */
 data class ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemDeploymentPolicyGitSourcesItem(
     val enabled: Boolean,
-    val environments: List<ListProjectsResponseWithProjectsDefaultResourceConfigProjectsDeploymentPolicyGitSourcesItemEnvironmentsItem>,
-    val sources: List<ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemDeploymentPolicyGitSourcesItemSourcesItem>
+    val environments:
+        List<
+            ListProjectsResponseWithProjectsDefaultResourceConfigProjectsDeploymentPolicyGitSourcesItemEnvironmentsItem
+        >,
+    val sources:
+        List<
+            ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemDeploymentPolicyGitSourcesItemSourcesItem
+        >,
 ) : SdkResource()
 
 /**
- * Project shape. `null` on a rule list clears the project's override for that rule type (fall back to team for every
- * env); omitting is equivalent. Setting `deploymentPolicy` itself to `null` clears every override at once. Kept
- * structurally distinct from {@link TeamDeploymentPolicy} so the two storage locations don't share a type by accident.
+ * Project shape. `null` on a rule list clears the project's override for that rule type (fall back
+ * to team for every env); omitting is equivalent. Setting `deploymentPolicy` itself to `null`
+ * clears every override at once. Kept structurally distinct from {@link TeamDeploymentPolicy} so
+ * the two storage locations don't share a type by accident.
  */
 data class ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemDeploymentPolicy(
-    val deploymentSources: List<ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemDeploymentPolicyDeploymentSourcesItem>? =
+    val deploymentSources:
+        List<
+            ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemDeploymentPolicyDeploymentSourcesItem
+        >? =
         null,
-    val gitSources: List<ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemDeploymentPolicyGitSourcesItem>? =
-        null
+    val gitSources:
+        List<
+            ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemDeploymentPolicyGitSourcesItem
+        >? =
+        null,
 ) : SdkResource()
 
 data class ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemDismissedToastsItem(
-    val action: ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemDismissedToastsItemActionEnum,
+    val action:
+        ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemDismissedToastsItemActionEnum,
     val dismissedAt: Double,
     val key: String,
     @get:JsonInclude
-    val value: ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemDismissedToastsItemValue?
+    val value:
+        ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemDismissedToastsItemValue?,
 ) : SdkResource()
 
-class ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemDismissedToastsItemActionEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemDismissedToastsItemActionEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemDismissedToastsItemActionEnum &&
+        other is
+            ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemDismissedToastsItemActionEnum &&
             value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val ACCEPT = ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemDismissedToastsItemActionEnum("accept")
+        val ACCEPT =
+            ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemDismissedToastsItemActionEnum(
+                "accept"
+            )
         @JvmField
-        val CANCEL = ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemDismissedToastsItemActionEnum("cancel")
+        val CANCEL =
+            ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemDismissedToastsItemActionEnum(
+                "cancel"
+            )
         @JvmField
-        val DELETE = ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemDismissedToastsItemActionEnum("delete")
+        val DELETE =
+            ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemDismissedToastsItemActionEnum(
+                "delete"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemDismissedToastsItemActionEnum(value)
+        fun fromValue(value: String) =
+            ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemDismissedToastsItemActionEnum(
+                value
+            )
     }
 }
 
-/**
- * Similar to `contentHints`, but should not be exposed to the user.
- */
+/** Similar to `contentHints`, but should not be exposed to the user. */
 data class ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemEnvItemInternalContentHint(
     /**
-     * Contains the `value` of the env variable, encrypted with a special key to make decryption possible in the
-     * subscriber Lambda.
+     * Contains the `value` of the env variable, encrypted with a special key to make decryption
+     * possible in the subscriber Lambda.
      */
     val encryptedValue: String,
-    val type: ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemEnvItemInternalContentHintTypeEnum
+    val type:
+        ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemEnvItemInternalContentHintTypeEnum,
 ) : SdkResource()
 
-class ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemEnvItemInternalContentHintTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemEnvItemInternalContentHintTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemEnvItemInternalContentHintTypeEnum &&
+        other is
+            ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemEnvItemInternalContentHintTypeEnum &&
             value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val FLAGS_SECRET = ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemEnvItemInternalContentHintTypeEnum("flags-secret")
+        val FLAGS_SECRET =
+            ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemEnvItemInternalContentHintTypeEnum(
+                "flags-secret"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemEnvItemInternalContentHintTypeEnum(value)
+        fun fromValue(value: String) =
+            ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemEnvItemInternalContentHintTypeEnum(
+                value
+            )
     }
 }
 
@@ -223,7 +282,9 @@ data class ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItem
     val value: String,
     val comment: String? = null,
     val configurationId: String? = null,
-    val contentHint: ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemEnvItemContentHint? = null,
+    val contentHint:
+        ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemEnvItemContentHint? =
+        null,
     val createdAt: Double? = null,
     val createdBy: String? = null,
     val customEnvironmentIds: List<String>? = null,
@@ -232,81 +293,111 @@ data class ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItem
     val edgeConfigTokenId: String? = null,
     val gitBranch: String? = null,
     val id: String? = null,
-    /**
-     * Similar to `contentHints`, but should not be exposed to the user.
-     */
-    val internalContentHint: ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemEnvItemInternalContentHint? =
+    /** Similar to `contentHints`, but should not be exposed to the user. */
+    val internalContentHint:
+        ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemEnvItemInternalContentHint? =
         null,
-    /**
-     * Legacy now-encryption ciphertext, present after migration swaps value/vsmValue
-     */
+    /** Legacy now-encryption ciphertext, present after migration swaps value/vsmValue */
     val legacyValue: String? = null,
-    /**
-     * This is used to identify variables that have been migrated from type secret to sensitive.
-     */
+    /** This is used to identify variables that have been migrated from type secret to sensitive. */
     val sunsetSecretId: String? = null,
-    val target: ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemEnvItemTarget? = null,
+    val target:
+        ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemEnvItemTarget? =
+        null,
     val updatedAt: Double? = null,
     val updatedBy: String? = null,
     /**
-     * User-facing config/secret model. When set, authoritative for new code paths. Legacy rows omit this field and
-     * callers fall back to existing `type` behavior.
+     * User-facing config/secret model. When set, authoritative for new code paths. Legacy rows omit
+     * this field and callers fall back to existing `type` behavior.
      */
-    val visibility: ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemEnvItemVisibilityEnum? = null,
-    val vsmValue: String? = null
+    val visibility:
+        ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemEnvItemVisibilityEnum? =
+        null,
+    val vsmValue: String? = null,
 ) : SdkResource()
 
-class ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemEnvItemTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemEnvItemTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemEnvItemTypeEnum &&
+        other is
+            ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemEnvItemTypeEnum &&
             value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val ENCRYPTED = ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemEnvItemTypeEnum("encrypted")
+        val ENCRYPTED =
+            ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemEnvItemTypeEnum(
+                "encrypted"
+            )
         @JvmField
-        val PLAIN = ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemEnvItemTypeEnum("plain")
+        val PLAIN =
+            ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemEnvItemTypeEnum(
+                "plain"
+            )
         @JvmField
-        val SECRET = ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemEnvItemTypeEnum("secret")
+        val SECRET =
+            ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemEnvItemTypeEnum(
+                "secret"
+            )
         @JvmField
-        val SENSITIVE = ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemEnvItemTypeEnum("sensitive")
+        val SENSITIVE =
+            ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemEnvItemTypeEnum(
+                "sensitive"
+            )
         @JvmField
-        val SYSTEM = ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemEnvItemTypeEnum("system")
+        val SYSTEM =
+            ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemEnvItemTypeEnum(
+                "system"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemEnvItemTypeEnum(value)
+        fun fromValue(value: String) =
+            ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemEnvItemTypeEnum(
+                value
+            )
     }
 }
 
 /**
- * User-facing config/secret model. When set, authoritative for new code paths. Legacy rows omit this field and callers
- * fall back to existing `type` behavior.
+ * User-facing config/secret model. When set, authoritative for new code paths. Legacy rows omit
+ * this field and callers fall back to existing `type` behavior.
  */
-class ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemEnvItemVisibilityEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemEnvItemVisibilityEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemEnvItemVisibilityEnum &&
+        other is
+            ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemEnvItemVisibilityEnum &&
             value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val CONFIG = ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemEnvItemVisibilityEnum("config")
+        val CONFIG =
+            ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemEnvItemVisibilityEnum(
+                "config"
+            )
         @JvmField
-        val SECRET = ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemEnvItemVisibilityEnum("secret")
+        val SECRET =
+            ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemEnvItemVisibilityEnum(
+                "secret"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemEnvItemVisibilityEnum(value)
+        fun fromValue(value: String) =
+            ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemEnvItemVisibilityEnum(
+                value
+            )
     }
 }
 
@@ -315,92 +406,100 @@ data class ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItem
 ) : SdkResource()
 
 data class ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemGitComments(
-    /**
-     * Whether the Vercel bot should comment on commits
-     */
+    /** Whether the Vercel bot should comment on commits */
     val onCommit: Boolean,
-    /**
-     * Whether the Vercel bot should comment on PRs
-     */
-    val onPullRequest: Boolean
+    /** Whether the Vercel bot should comment on PRs */
+    val onPullRequest: Boolean,
 ) : SdkResource()
 
 /**
- * Configuration for consolidated git commit status reporting. When enabled, Vercel will post a single consolidated
- * commit status instead of individual statuses for each deployment.
+ * Configuration for consolidated git commit status reporting. When enabled, Vercel will post a
+ * single consolidated commit status instead of individual statuses for each deployment.
  */
 data class ListProjectsResponseWithProjectsDefaultResourceConfigProjectsItemGitProviderOptionsConsolidatedGitCommitStatus(
-    /**
-     * Whether consolidated commit status is enabled.
-     */
+    /** Whether consolidated commit status is enabled. */
     val enabled: Boolean,
-    /**
-     * Whether to propagate individual deployment failures to the consolidated status.
-     */
-    val propagateFailures: Boolean
+    /** Whether to propagate individual deployment failures to the consolidated status. */
+    val propagateFailures: Boolean,
 ) : SdkResource()
 
 data class ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemGitProviderOptions(
     /**
-     * Whether the Vercel bot should automatically create GitHub deployments docs.github.com NOTE: repository-dispatch
-     * events should be used instead
+     * Whether the Vercel bot should automatically create GitHub deployments docs.github.com NOTE:
+     * repository-dispatch events should be used instead
      */
-    val createDeployments: ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemGitProviderOptionsCreateDeploymentsEnum,
+    val createDeployments:
+        ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemGitProviderOptionsCreateDeploymentsEnum,
     /**
-     * Configuration for consolidated git commit status reporting. When enabled, Vercel will post a single consolidated
-     * commit status instead of individual statuses for each deployment.
+     * Configuration for consolidated git commit status reporting. When enabled, Vercel will post a
+     * single consolidated commit status instead of individual statuses for each deployment.
      */
-    val consolidatedGitCommitStatus: ListProjectsResponseWithProjectsDefaultResourceConfigProjectsItemGitProviderOptionsConsolidatedGitCommitStatus? =
+    val consolidatedGitCommitStatus:
+        ListProjectsResponseWithProjectsDefaultResourceConfigProjectsItemGitProviderOptionsConsolidatedGitCommitStatus? =
         null,
     /**
-     * Whether the Vercel bot should not automatically create GitHub repository-dispatch events on deployment events.
-     * vercel.com - `true`: disable repository-dispatch events for this project (explicit override of the team setting). -
-     * `false`: enable repository-dispatch events for this project (explicit override of the team setting). - absent:
-     * inherit from `team.disableRepositoryDispatchEvents`.
+     * Whether the Vercel bot should not automatically create GitHub repository-dispatch events on
+     * deployment events. vercel.com - `true`: disable repository-dispatch events for this project
+     * (explicit override of the team setting). - `false`: enable repository-dispatch events for
+     * this project (explicit override of the team setting). - absent: inherit from
+     * `team.disableRepositoryDispatchEvents`.
      */
     val disableRepositoryDispatchEvents: Boolean? = null,
     /**
-     * Whether Vercel should post commit statuses for this project. When omitted, commit statuses remain enabled.
+     * Whether Vercel should post commit statuses for this project. When omitted, commit statuses
+     * remain enabled.
      */
     val gitCommitStatus: Boolean? = null,
     /**
-     * Whether the project requires commits to be signed & verified before deployments will be created. - `true`:
-     * require verified commits for this project (explicit override of the team setting). - `false`: do not require
-     * verified commits (explicit override of the team setting). - absent: inherit from `team.requireVerifiedCommits`.
+     * Whether the project requires commits to be signed & verified before deployments will be
+     * created. - `true`: require verified commits for this project (explicit override of the team
+     * setting). - `false`: do not require verified commits (explicit override of the team
+     * setting). - absent: inherit from `team.requireVerifiedCommits`.
      */
-    val requireVerifiedCommits: Boolean? = null
+    val requireVerifiedCommits: Boolean? = null,
 ) : SdkResource()
 
 /**
- * Whether the Vercel bot should automatically create GitHub deployments docs.github.com NOTE: repository-dispatch
- * events should be used instead
+ * Whether the Vercel bot should automatically create GitHub deployments docs.github.com NOTE:
+ * repository-dispatch events should be used instead
  */
-class ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemGitProviderOptionsCreateDeploymentsEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemGitProviderOptionsCreateDeploymentsEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemGitProviderOptionsCreateDeploymentsEnum &&
+        other is
+            ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemGitProviderOptionsCreateDeploymentsEnum &&
             value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val DISABLED = ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemGitProviderOptionsCreateDeploymentsEnum("disabled")
+        val DISABLED =
+            ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemGitProviderOptionsCreateDeploymentsEnum(
+                "disabled"
+            )
         @JvmField
-        val ENABLED = ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemGitProviderOptionsCreateDeploymentsEnum("enabled")
+        val ENABLED =
+            ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemGitProviderOptionsCreateDeploymentsEnum(
+                "enabled"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemGitProviderOptionsCreateDeploymentsEnum(value)
+        fun fromValue(value: String) =
+            ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemGitProviderOptionsCreateDeploymentsEnum(
+                value
+            )
     }
 }
 
 data class ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemIpBucketsItem(
     val bucket: String,
     val default: Boolean? = null,
-    val supportUntil: Double? = null
+    val supportUntil: Double? = null,
 ) : SdkResource()
 
 data class ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemJobsFlagDefinitionsPresent(
@@ -421,75 +520,112 @@ data class ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItem
 
 data class ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemJobs(
     @JsonProperty("flag-definitions-present")
-    val flagDefinitionsPresent: ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemJobsFlagDefinitionsPresent? =
+    val flagDefinitionsPresent:
+        ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemJobsFlagDefinitionsPresent? =
         null,
     val lint: ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemJobsLint? = null,
     @JsonProperty("mfe-config-present")
-    val mfeConfigPresent: ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemJobsMfeConfigPresent? =
+    val mfeConfigPresent:
+        ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemJobsMfeConfigPresent? =
         null,
-    val typecheck: ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemJobsTypecheck? = null
+    val typecheck:
+        ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemJobsTypecheck? =
+        null,
 ) : SdkResource()
 
 data class ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemLastAliasRequest(
     @get:JsonInclude val fromDeploymentId: String?,
-    val jobStatus: ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemLastAliasRequestJobStatusEnum,
+    val jobStatus:
+        ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemLastAliasRequestJobStatusEnum,
     val requestedAt: Double,
     val toDeploymentId: String,
-    val type: ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemLastAliasRequestTypeEnum,
+    val type:
+        ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemLastAliasRequestTypeEnum,
     /**
-     * If rolling back from a rolling release, fromDeploymentId captures the "base" of that rolling release, and
-     * fromRollingReleaseId captures the "target" of that rolling release.
+     * If rolling back from a rolling release, fromDeploymentId captures the "base" of that rolling
+     * release, and fromRollingReleaseId captures the "target" of that rolling release.
      */
-    val fromRollingReleaseId: String? = null
+    val fromRollingReleaseId: String? = null,
 ) : SdkResource()
 
-class ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemLastAliasRequestJobStatusEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemLastAliasRequestJobStatusEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemLastAliasRequestJobStatusEnum &&
+        other is
+            ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemLastAliasRequestJobStatusEnum &&
             value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val FAILED = ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemLastAliasRequestJobStatusEnum("failed")
+        val FAILED =
+            ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemLastAliasRequestJobStatusEnum(
+                "failed"
+            )
         @JvmField
-        val IN_PROGRESS = ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemLastAliasRequestJobStatusEnum("in-progress")
+        val IN_PROGRESS =
+            ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemLastAliasRequestJobStatusEnum(
+                "in-progress"
+            )
         @JvmField
-        val PENDING = ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemLastAliasRequestJobStatusEnum("pending")
+        val PENDING =
+            ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemLastAliasRequestJobStatusEnum(
+                "pending"
+            )
         @JvmField
-        val SKIPPED = ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemLastAliasRequestJobStatusEnum("skipped")
+        val SKIPPED =
+            ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemLastAliasRequestJobStatusEnum(
+                "skipped"
+            )
         @JvmField
-        val SUCCEEDED = ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemLastAliasRequestJobStatusEnum("succeeded")
+        val SUCCEEDED =
+            ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemLastAliasRequestJobStatusEnum(
+                "succeeded"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemLastAliasRequestJobStatusEnum(value)
+        fun fromValue(value: String) =
+            ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemLastAliasRequestJobStatusEnum(
+                value
+            )
     }
 }
 
-class ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemLastAliasRequestTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemLastAliasRequestTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemLastAliasRequestTypeEnum &&
+        other is
+            ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemLastAliasRequestTypeEnum &&
             value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val PROMOTE = ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemLastAliasRequestTypeEnum("promote")
+        val PROMOTE =
+            ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemLastAliasRequestTypeEnum(
+                "promote"
+            )
         @JvmField
-        val ROLLBACK = ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemLastAliasRequestTypeEnum("rollback")
+        val ROLLBACK =
+            ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemLastAliasRequestTypeEnum(
+                "rollback"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemLastAliasRequestTypeEnum(value)
+        fun fromValue(value: String) =
+            ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemLastAliasRequestTypeEnum(
+                value
+            )
     }
 }
 
@@ -498,56 +634,65 @@ data class ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItem
     val uid: String,
     val username: String,
     val githubLogin: String? = null,
-    val gitlabLogin: String? = null
+    val gitlabLogin: String? = null,
 ) : SdkResource()
 
 data class ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemLatestDeploymentsItemAliasError(
     val code: String,
-    val message: String
+    val message: String,
 ) : SdkResource()
 
 data class ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemLatestDeploymentsItemBranchMatcher(
-    /**
-     * The pattern to match against branch names
-     */
+    /** The pattern to match against branch names */
     val pattern: String,
-    /**
-     * The type of matching to perform
-     */
-    val type: ListProjectsResponseWithProjectsDefaultResourceConfigProjectsItemLatestDeploymentsItemBranchMatcherTypeEnum
+    /** The type of matching to perform */
+    val type:
+        ListProjectsResponseWithProjectsDefaultResourceConfigProjectsItemLatestDeploymentsItemBranchMatcherTypeEnum,
 ) : SdkResource()
 
-/**
- * The type of matching to perform
- */
-class ListProjectsResponseWithProjectsDefaultResourceConfigProjectsItemLatestDeploymentsItemBranchMatcherTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The type of matching to perform */
+class ListProjectsResponseWithProjectsDefaultResourceConfigProjectsItemLatestDeploymentsItemBranchMatcherTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is ListProjectsResponseWithProjectsDefaultResourceConfigProjectsItemLatestDeploymentsItemBranchMatcherTypeEnum &&
+        other is
+            ListProjectsResponseWithProjectsDefaultResourceConfigProjectsItemLatestDeploymentsItemBranchMatcherTypeEnum &&
             value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val ENDSWITH = ListProjectsResponseWithProjectsDefaultResourceConfigProjectsItemLatestDeploymentsItemBranchMatcherTypeEnum("endsWith")
+        val ENDSWITH =
+            ListProjectsResponseWithProjectsDefaultResourceConfigProjectsItemLatestDeploymentsItemBranchMatcherTypeEnum(
+                "endsWith"
+            )
         @JvmField
-        val EQUALS = ListProjectsResponseWithProjectsDefaultResourceConfigProjectsItemLatestDeploymentsItemBranchMatcherTypeEnum("equals")
+        val EQUALS =
+            ListProjectsResponseWithProjectsDefaultResourceConfigProjectsItemLatestDeploymentsItemBranchMatcherTypeEnum(
+                "equals"
+            )
         @JvmField
-        val STARTSWITH = ListProjectsResponseWithProjectsDefaultResourceConfigProjectsItemLatestDeploymentsItemBranchMatcherTypeEnum("startsWith")
+        val STARTSWITH =
+            ListProjectsResponseWithProjectsDefaultResourceConfigProjectsItemLatestDeploymentsItemBranchMatcherTypeEnum(
+                "startsWith"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = ListProjectsResponseWithProjectsDefaultResourceConfigProjectsItemLatestDeploymentsItemBranchMatcherTypeEnum(value)
+        fun fromValue(value: String) =
+            ListProjectsResponseWithProjectsDefaultResourceConfigProjectsItemLatestDeploymentsItemBranchMatcherTypeEnum(
+                value
+            )
     }
 }
 
 data class ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemLatestDeploymentsItemBuildsItem(
     val use: String,
     val dest: String? = null,
-    val src: String? = null
+    val src: String? = null,
 ) : SdkResource()
 
 data class ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemLatestDeploymentsItemOidcTokenClaims(
@@ -563,37 +708,49 @@ data class ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItem
     @JsonProperty("custom_environment_id") val customEnvironmentId: String? = null,
     @JsonProperty("deployment_id") val deploymentId: String? = null,
     @JsonProperty("mfe_group_ids") val mfeGroupIds: List<String>? = null,
-    val plan: String? = null
+    val plan: String? = null,
 ) : SdkResource()
 
 class ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemLatestDeploymentsItem(
     val createdAt: Double,
     val createdIn: String,
     @get:JsonInclude
-    val creator: ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemLatestDeploymentsItemCreator?,
+    val creator:
+        ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemLatestDeploymentsItemCreator?,
     val deploymentHostname: String,
     val id: String,
     val name: String,
-    val plan: ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemLatestDeploymentsItemPlanEnum,
+    val plan:
+        ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemLatestDeploymentsItemPlanEnum,
     val private: Boolean,
-    val readyState: ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemLatestDeploymentsItemReadyStateEnum,
-    val type: ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemLatestDeploymentsItemTypeEnum,
+    val readyState:
+        ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemLatestDeploymentsItemReadyStateEnum,
+    val type:
+        ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemLatestDeploymentsItemTypeEnum,
     val url: String,
     val alias: List<String>? = null,
-    val aliasAssigned: ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemLatestDeploymentsItemAliasAssigned? =
+    val aliasAssigned:
+        ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemLatestDeploymentsItemAliasAssigned? =
         null,
-    val aliasError: ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemLatestDeploymentsItemAliasError? =
+    val aliasError:
+        ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemLatestDeploymentsItemAliasError? =
         null,
     val aliasFinal: String? = null,
     val automaticAliases: List<String>? = null,
-    val branchMatcher: ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemLatestDeploymentsItemBranchMatcher? =
+    val branchMatcher:
+        ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemLatestDeploymentsItemBranchMatcher? =
         null,
     val buildingAt: Double? = null,
-    val builds: List<ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemLatestDeploymentsItemBuildsItem>? =
+    val builds:
+        List<
+            ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemLatestDeploymentsItemBuildsItem
+        >? =
         null,
-    val checksConclusion: ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemLatestDeploymentsItemChecksConclusionEnum? =
+    val checksConclusion:
+        ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemLatestDeploymentsItemChecksConclusionEnum? =
         null,
-    val checksState: ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemLatestDeploymentsItemChecksStateEnum? =
+    val checksState:
+        ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemLatestDeploymentsItemChecksStateEnum? =
         null,
     val connectBuildsEnabled: Boolean? = null,
     val connectConfigurationId: String? = null,
@@ -601,123 +758,186 @@ class ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemLates
     val forced: Boolean? = null,
     val meta: Map<String, String>? = null,
     val monorepoManager: String? = null,
-    val oidcTokenClaims: ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemLatestDeploymentsItemOidcTokenClaims? =
+    val oidcTokenClaims:
+        ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemLatestDeploymentsItemOidcTokenClaims? =
         null,
-    /**
-     * Whether or not preview comments are enabled for the deployment
-     */
+    /** Whether or not preview comments are enabled for the deployment */
     val previewCommentsEnabled: Boolean? = null,
     val readyAt: Double? = null,
-    val readySubstate: ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemLatestDeploymentsItemReadySubstateEnum? =
+    val readySubstate:
+        ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemLatestDeploymentsItemReadySubstateEnum? =
         null,
     val requestedAt: Double? = null,
     val target: String? = null,
     val teamId: String? = null,
-    /**
-     * Present for user creators; omitted for app/integration/system creators.
-     */
+    /** Present for user creators; omitted for app/integration/system creators. */
     val userId: String? = null,
-    val withCache: Boolean? = null
+    val withCache: Boolean? = null,
 ) : SdkResource()
 
-class ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemLatestDeploymentsItemPlanEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemLatestDeploymentsItemPlanEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemLatestDeploymentsItemPlanEnum &&
+        other is
+            ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemLatestDeploymentsItemPlanEnum &&
             value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val ENTERPRISE = ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemLatestDeploymentsItemPlanEnum("enterprise")
+        val ENTERPRISE =
+            ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemLatestDeploymentsItemPlanEnum(
+                "enterprise"
+            )
         @JvmField
-        val HOBBY = ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemLatestDeploymentsItemPlanEnum("hobby")
+        val HOBBY =
+            ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemLatestDeploymentsItemPlanEnum(
+                "hobby"
+            )
         @JvmField
-        val PRO = ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemLatestDeploymentsItemPlanEnum("pro")
+        val PRO =
+            ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemLatestDeploymentsItemPlanEnum(
+                "pro"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemLatestDeploymentsItemPlanEnum(value)
+        fun fromValue(value: String) =
+            ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemLatestDeploymentsItemPlanEnum(
+                value
+            )
     }
 }
 
-class ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemLatestDeploymentsItemReadyStateEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemLatestDeploymentsItemReadyStateEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemLatestDeploymentsItemReadyStateEnum &&
+        other is
+            ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemLatestDeploymentsItemReadyStateEnum &&
             value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val BLOCKED = ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemLatestDeploymentsItemReadyStateEnum("BLOCKED")
+        val BLOCKED =
+            ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemLatestDeploymentsItemReadyStateEnum(
+                "BLOCKED"
+            )
         @JvmField
-        val BUILDING = ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemLatestDeploymentsItemReadyStateEnum("BUILDING")
+        val BUILDING =
+            ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemLatestDeploymentsItemReadyStateEnum(
+                "BUILDING"
+            )
         @JvmField
-        val CANCELED = ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemLatestDeploymentsItemReadyStateEnum("CANCELED")
+        val CANCELED =
+            ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemLatestDeploymentsItemReadyStateEnum(
+                "CANCELED"
+            )
         @JvmField
-        val ERROR = ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemLatestDeploymentsItemReadyStateEnum("ERROR")
+        val ERROR =
+            ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemLatestDeploymentsItemReadyStateEnum(
+                "ERROR"
+            )
         @JvmField
-        val INITIALIZING = ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemLatestDeploymentsItemReadyStateEnum("INITIALIZING")
+        val INITIALIZING =
+            ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemLatestDeploymentsItemReadyStateEnum(
+                "INITIALIZING"
+            )
         @JvmField
-        val QUEUED = ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemLatestDeploymentsItemReadyStateEnum("QUEUED")
+        val QUEUED =
+            ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemLatestDeploymentsItemReadyStateEnum(
+                "QUEUED"
+            )
         @JvmField
-        val READY = ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemLatestDeploymentsItemReadyStateEnum("READY")
+        val READY =
+            ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemLatestDeploymentsItemReadyStateEnum(
+                "READY"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemLatestDeploymentsItemReadyStateEnum(value)
+        fun fromValue(value: String) =
+            ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemLatestDeploymentsItemReadyStateEnum(
+                value
+            )
     }
 }
 
-class ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemLatestDeploymentsItemTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemLatestDeploymentsItemTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemLatestDeploymentsItemTypeEnum &&
+        other is
+            ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemLatestDeploymentsItemTypeEnum &&
             value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val LAMBDAS = ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemLatestDeploymentsItemTypeEnum("LAMBDAS")
+        val LAMBDAS =
+            ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemLatestDeploymentsItemTypeEnum(
+                "LAMBDAS"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemLatestDeploymentsItemTypeEnum(value)
+        fun fromValue(value: String) =
+            ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemLatestDeploymentsItemTypeEnum(
+                value
+            )
     }
 }
 
-class ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemLatestDeploymentsItemChecksConclusionEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemLatestDeploymentsItemChecksConclusionEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemLatestDeploymentsItemChecksConclusionEnum &&
+        other is
+            ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemLatestDeploymentsItemChecksConclusionEnum &&
             value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val CANCELED = ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemLatestDeploymentsItemChecksConclusionEnum("canceled")
+        val CANCELED =
+            ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemLatestDeploymentsItemChecksConclusionEnum(
+                "canceled"
+            )
         @JvmField
-        val FAILED = ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemLatestDeploymentsItemChecksConclusionEnum("failed")
+        val FAILED =
+            ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemLatestDeploymentsItemChecksConclusionEnum(
+                "failed"
+            )
         @JvmField
-        val SKIPPED = ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemLatestDeploymentsItemChecksConclusionEnum("skipped")
+        val SKIPPED =
+            ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemLatestDeploymentsItemChecksConclusionEnum(
+                "skipped"
+            )
         @JvmField
-        val SUCCEEDED = ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemLatestDeploymentsItemChecksConclusionEnum("succeeded")
+        val SUCCEEDED =
+            ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemLatestDeploymentsItemChecksConclusionEnum(
+                "succeeded"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemLatestDeploymentsItemChecksConclusionEnum(value)
+        fun fromValue(value: String) =
+            ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemLatestDeploymentsItemChecksConclusionEnum(
+                value
+            )
     }
 }

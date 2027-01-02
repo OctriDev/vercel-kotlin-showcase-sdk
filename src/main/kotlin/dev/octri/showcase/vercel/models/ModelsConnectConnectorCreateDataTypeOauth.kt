@@ -16,132 +16,105 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import com.fasterxml.jackson.databind.exc.MismatchedInputException
 import dev.octri.showcase.vercel.SdkResource
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ConnectConnectorCreateDataTypeOauth(
-    /**
-     * OAuth client ID assigned by the provider.
-     */
+    /** OAuth client ID assigned by the provider. */
     val clientId: String,
-    /**
-     * Authorization server base URL used for discovery.
-     */
+    /** Authorization server base URL used for discovery. */
     val serverUrl: String? = null,
     /**
-     * Authorization server metadata. Values override discovered metadata. Empty known string fields remove their stored
-     * overrides.
+     * Authorization server metadata. Values override discovered metadata. Empty known string fields
+     * remove their stored overrides.
      */
     val serverConfig: ConnectConnectorCreateDataTypeOauthServerConfig? = null,
-    /**
-     * OAuth client name.
-     */
+    /** OAuth client name. */
     val clientName: String? = null,
     /**
-     * OAuth token endpoint authentication method. Common values are client_secret_post, client_secret_basic, none, and
-     * private_key_jwt. If omitted, Vercel selects a supported method from serverConfig and otherwise uses
-     * client_secret_post.
+     * OAuth token endpoint authentication method. Common values are client_secret_post,
+     * client_secret_basic, none, and private_key_jwt. If omitted, Vercel selects a supported method
+     * from serverConfig and otherwise uses client_secret_post.
      */
     val tokenEndpointAuthMethod: String? = null,
     /**
-     * OAuth authorization response type. Defaults to code. Other provider-supported values are accepted. An empty
-     * string clears the configured type.
+     * OAuth authorization response type. Defaults to code. Other provider-supported values are
+     * accepted. An empty string clears the configured type.
      */
     val responseType: String? = null,
-    /**
-     * Whether user authorization must use PKCE.
-     */
+    /** Whether user authorization must use PKCE. */
     val pkceRequired: Boolean? = null,
     /**
-     * PKCE code challenge method. Supported values are S256 and plain. Vercel prefers S256 when the provider supports
-     * it. An empty string clears the configured method.
+     * PKCE code challenge method. Supported values are S256 and plain. Vercel prefers S256 when the
+     * provider supports it. An empty string clears the configured method.
      */
     val codeChallengeMethod: String? = null,
-    /**
-     * User authorization grant settings.
-     */
+    /** User authorization grant settings. */
     val userAuthorization: ConnectConnectorCreateDataTypeOauthUserAuthorization? = null,
-    /**
-     * Refresh token settings.
-     */
+    /** Refresh token settings. */
     val refreshTokens: ConnectConnectorCreateDataTypeOauthRefreshTokens? = null,
-    /**
-     * Client credentials grant settings.
-     */
+    /** Client credentials grant settings. */
     val clientCredentials: ConnectConnectorCreateDataTypeOauthClientCredentials? = null,
     /**
-     * Allow-list of extra claims to propagate, keyed by source (idToken). Only claims named here and present in that
-     * source are exposed.
+     * Allow-list of extra claims to propagate, keyed by source (idToken). Only claims named here
+     * and present in that source are exposed.
      */
     val forwardedClaims: ConnectConnectorCreateDataTypeOauthForwardedClaims? = null,
-    /**
-     * Default audience used when a token request omits one. An empty string clears the default.
-     */
+    /** Default audience used when a token request omits one. An empty string clears the default. */
     val defaultAudience: String? = null,
     /**
-     * Default RFC 8707 resource sent on authorization and token requests when a token request omits one. An empty
-     * string clears the default.
+     * Default RFC 8707 resource sent on authorization and token requests when a token request omits
+     * one. An empty string clears the default.
      */
     val defaultResource: String? = null,
-    /**
-     * Default token lifetime in seconds to use when the token response omits expires_in.
-     */
+    /** Default token lifetime in seconds to use when the token response omits expires_in. */
     val defaultTokenExpiresIn: Double? = null,
-    /**
-     * Extra query parameters added to authorization URLs.
-     */
+    /** Extra query parameters added to authorization URLs. */
     val authorizationUrlParams: Map<String, String>? = null,
-    /**
-     * JWT bearer grant settings.
-     */
+    /** JWT bearer grant settings. */
     val jwtBearer: ConnectConnectorCreateDataTypeOauthJwtBearer? = null,
-    /**
-     * `private_key_jwt` client assertion settings.
-     */
-    val clientAssertion: ConnectConnectorCreateDataTypeOauthClientAssertion? = null
+    /** `private_key_jwt` client assertion settings. */
+    val clientAssertion: ConnectConnectorCreateDataTypeOauthClientAssertion? = null,
 ) : SdkResource(), ConnectConnectorCreateData
 
 data class ConnectConnectorCreateDataTypeApiKeyValuesItem(
-    /**
-     * Optional scope associated with the API key value.
-     */
+    /** Optional scope associated with the API key value. */
     val scope: String? = null,
-    /**
-     * The timestamp when the API key value expires in milliseconds.
-     */
-    val expiresAt: Long? = null
+    /** The timestamp when the API key value expires in milliseconds. */
+    val expiresAt: Long? = null,
 ) : SdkResource()
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ConnectConnectorCreateDataTypeApiKey(
     /**
-     * Which subject the connector issues tokens for. Defaults to \"app\" (connector-level keys). \"user\" connectors
-     * store no connector-level values; each user supplies their own key during authorization.
+     * Which subject the connector issues tokens for. Defaults to \"app\" (connector-level keys).
+     * \"user\" connectors store no connector-level values; each user supplies their own key during
+     * authorization.
      */
     val subjectType: ConnectConnectorCreateDataTypeApiKeySubjectTypeEnum? = null,
-    /**
-     * Initial API key values stored by the connector.
-     */
+    /** Initial API key values stored by the connector. */
     val values: List<ConnectConnectorCreateDataTypeApiKeyValuesItem>? = null,
-    /**
-     * The HTTPS resources the API key authenticates against.
-     */
+    /** The HTTPS resources the API key authenticates against. */
     val serviceUrls: List<String>? = null,
     /**
-     * Markdown instructions shown to each user on the authorization screen, explaining how to obtain the key they
-     * should paste.
+     * Markdown instructions shown to each user on the authorization screen, explaining how to
+     * obtain the key they should paste.
      */
-    val instructions: String? = null
+    val instructions: String? = null,
 ) : SdkResource(), ConnectConnectorCreateData
 
 /**
- * Which subject the connector issues tokens for. Defaults to \"app\" (connector-level keys). \"user\" connectors store
- * no connector-level values; each user supplies their own key during authorization.
+ * Which subject the connector issues tokens for. Defaults to \"app\" (connector-level keys).
+ * \"user\" connectors store no connector-level values; each user supplies their own key during
+ * authorization.
  */
-class ConnectConnectorCreateDataTypeApiKeySubjectTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class ConnectConnectorCreateDataTypeApiKeySubjectTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is ConnectConnectorCreateDataTypeApiKeySubjectTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -150,298 +123,197 @@ class ConnectConnectorCreateDataTypeApiKeySubjectTypeEnum private constructor(
         @JvmField val USER = ConnectConnectorCreateDataTypeApiKeySubjectTypeEnum("user")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ConnectConnectorCreateDataTypeApiKeySubjectTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = ConnectConnectorCreateDataTypeApiKeySubjectTypeEnum(value)
     }
 }
 
-/**
- * GitHub App owner.
- */
+/** GitHub App owner. */
 data class ConnectConnectorCreateDataTypeGithubOwner(
-    /**
-     * GitHub App owner type.
-     */
+    /** GitHub App owner type. */
     val type: ConnectConnectorCreateDataTypeGithubOwnerTypeEnum,
-    /**
-     * GitHub App owner numeric ID.
-     */
+    /** GitHub App owner numeric ID. */
     val id: Long,
-    /**
-     * GitHub App owner login.
-     */
+    /** GitHub App owner login. */
     val slug: String,
-    /**
-     * GitHub App owner display name.
-     */
-    val name: String? = null
+    /** GitHub App owner display name. */
+    val name: String? = null,
 ) : SdkResource()
 
-/**
- * GitHub App owner type.
- */
-class ConnectConnectorCreateDataTypeGithubOwnerTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** GitHub App owner type. */
+class ConnectConnectorCreateDataTypeGithubOwnerTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is ConnectConnectorCreateDataTypeGithubOwnerTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField val USER = ConnectConnectorCreateDataTypeGithubOwnerTypeEnum("user")
-        @JvmField val ORGANIZATION = ConnectConnectorCreateDataTypeGithubOwnerTypeEnum("organization")
+        @JvmField
+        val ORGANIZATION = ConnectConnectorCreateDataTypeGithubOwnerTypeEnum("organization")
         @JvmField val USER_2 = ConnectConnectorCreateDataTypeGithubOwnerTypeEnum("User")
-        @JvmField val ORGANIZATION_2 = ConnectConnectorCreateDataTypeGithubOwnerTypeEnum("Organization")
+        @JvmField
+        val ORGANIZATION_2 = ConnectConnectorCreateDataTypeGithubOwnerTypeEnum("Organization")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ConnectConnectorCreateDataTypeGithubOwnerTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = ConnectConnectorCreateDataTypeGithubOwnerTypeEnum(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ConnectConnectorCreateDataTypeGithub(
-    /**
-     * GitHub App numeric ID.
-     */
+    /** GitHub App numeric ID. */
     val appId: Long,
-    /**
-     * GitHub App slug.
-     */
+    /** GitHub App slug. */
     val appSlug: String,
-    /**
-     * GitHub App display name.
-     */
+    /** GitHub App display name. */
     val appName: String,
-    /**
-     * OAuth client ID assigned by GitHub.
-     */
+    /** OAuth client ID assigned by GitHub. */
     val clientId: String,
-    /**
-     * GitHub App owner.
-     */
+    /** GitHub App owner. */
     val owner: ConnectConnectorCreateDataTypeGithubOwner? = null,
-    /**
-     * Additional provider metadata stored with the connector.
-     */
-    val extras: Map<String, Any>? = null
+    /** Additional provider metadata stored with the connector. */
+    val extras: Map<String, Any>? = null,
 ) : SdkResource(), ConnectConnectorCreateData
 
-/**
- * Linear organization that owns the OAuth application.
- */
+/** Linear organization that owns the OAuth application. */
 data class ConnectConnectorCreateDataTypeLinearOwnerOrganization(
-    /**
-     * Linear organization ID.
-     */
+    /** Linear organization ID. */
     val id: String,
-    /**
-     * Linear organization slug.
-     */
+    /** Linear organization slug. */
     val slug: String,
-    /**
-     * Linear organization name.
-     */
+    /** Linear organization name. */
     val name: String,
-    /**
-     * Linear organization logo URL.
-     */
-    val logoUrl: String? = null
+    /** Linear organization logo URL. */
+    val logoUrl: String? = null,
 ) : SdkResource()
 
-/**
- * Linear OAuth application metadata.
- */
+/** Linear OAuth application metadata. */
 data class ConnectConnectorCreateDataTypeLinearApplication(
-    /**
-     * Linear OAuth application ID.
-     */
+    /** Linear OAuth application ID. */
     val id: String,
-    /**
-     * Linear OAuth client ID.
-     */
+    /** Linear OAuth client ID. */
     val clientId: String,
-    /**
-     * Linear OAuth application name.
-     */
+    /** Linear OAuth application name. */
     val name: String,
-    /**
-     * Linear OAuth application description.
-     */
+    /** Linear OAuth application description. */
     val description: String? = null,
-    /**
-     * Linear OAuth application developer name.
-     */
+    /** Linear OAuth application developer name. */
     val developer: String? = null,
-    /**
-     * Linear OAuth application developer URL.
-     */
+    /** Linear OAuth application developer URL. */
     val developerUrl: String? = null,
-    /**
-     * Linear OAuth application image URL.
-     */
+    /** Linear OAuth application image URL. */
     val imageUrl: String? = null,
-    /**
-     * Registered redirect URIs for the Linear OAuth application.
-     */
+    /** Registered redirect URIs for the Linear OAuth application. */
     val redirectUris: List<String>? = null,
-    /**
-     * Linear OAuth application distribution mode.
-     */
+    /** Linear OAuth application distribution mode. */
     val distribution: String? = null,
-    /**
-     * Linear resource types delivered to the webhook.
-     */
+    /** Linear resource types delivered to the webhook. */
     val webhookResourceTypes: List<String>? = null,
-    /**
-     * Linear webhook URL.
-     */
+    /** Linear webhook URL. */
     val webhookUrl: String? = null,
-    /**
-     * Whether the Linear webhook is enabled.
-     */
+    /** Whether the Linear webhook is enabled. */
     val webhookEnabled: Boolean? = null,
-    /**
-     * Linear OAuth application creation timestamp.
-     */
+    /** Linear OAuth application creation timestamp. */
     val createdAt: String? = null,
-    /**
-     * Linear OAuth application update timestamp.
-     */
-    val updatedAt: String? = null
+    /** Linear OAuth application update timestamp. */
+    val updatedAt: String? = null,
 ) : SdkResource()
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ConnectConnectorCreateDataTypeLinear(
-    /**
-     * OAuth client ID assigned by Linear.
-     */
+    /** OAuth client ID assigned by Linear. */
     val clientId: String,
-    /**
-     * Linear application ID.
-     */
+    /** Linear application ID. */
     val appId: String? = null,
-    /**
-     * Linear application name.
-     */
+    /** Linear application name. */
     val appName: String? = null,
-    /**
-     * OAuth scopes requested for Linear application tokens.
-     */
+    /** OAuth scopes requested for Linear application tokens. */
     val appScopes: List<String>? = null,
-    /**
-     * OAuth scopes requested for Linear user tokens.
-     */
+    /** OAuth scopes requested for Linear user tokens. */
     val userScopes: List<String>? = null,
-    /**
-     * Linear organization that owns the OAuth application.
-     */
+    /** Linear organization that owns the OAuth application. */
     val ownerOrganization: ConnectConnectorCreateDataTypeLinearOwnerOrganization? = null,
-    /**
-     * Linear OAuth application metadata.
-     */
+    /** Linear OAuth application metadata. */
     val application: ConnectConnectorCreateDataTypeLinearApplication? = null,
-    /**
-     * Additional provider metadata stored with the connector.
-     */
-    val extras: Map<String, Any>? = null
+    /** Additional provider metadata stored with the connector. */
+    val extras: Map<String, Any>? = null,
 ) : SdkResource(), ConnectConnectorCreateData
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-data class ConnectConnectorCreateDataTypeLinq(
-    val phoneNumbers: List<String>? = null
-) : SdkResource(), ConnectConnectorCreateData
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+data class ConnectConnectorCreateDataTypeLinq(val phoneNumbers: List<String>? = null) :
+    SdkResource(), ConnectConnectorCreateData
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ConnectConnectorCreateDataTypeSalesforce(
-    /**
-     * Salesforce connected app consumer key.
-     */
+    /** Salesforce connected app consumer key. */
     val consumerKey: String,
-    /**
-     * Salesforce login host, such as login.salesforce.com.
-     */
-    val loginHost: String
+    /** Salesforce login host, such as login.salesforce.com. */
+    val loginHost: String,
 ) : SdkResource(), ConnectConnectorCreateData
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ConnectConnectorCreateDataTypeSendblue(
-    /**
-     * Sendblue API key id (`sb-api-key-id`).
-     */
+    /** Sendblue API key id (`sb-api-key-id`). */
     val apiKeyId: String,
     /**
-     * E.164 Sendblue lines this connector sends and receives on. Used as the connector's display name, and the only
-     * lines its webhooks are registered for; an empty array clears them, which also removes the webhook subscription.
+     * E.164 Sendblue lines this connector sends and receives on. Used as the connector's display
+     * name, and the only lines its webhooks are registered for; an empty array clears them, which
+     * also removes the webhook subscription.
      */
-    val phoneNumbers: List<String>? = null
+    val phoneNumbers: List<String>? = null,
 ) : SdkResource(), ConnectConnectorCreateData
 
-/**
- * Slack workspace metadata.
- */
+/** Slack workspace metadata. */
 data class ConnectConnectorCreateDataTypeSlackSlackTeam(
-    /**
-     * Slack workspace ID.
-     */
+    /** Slack workspace ID. */
     val id: String,
-    /**
-     * Slack workspace name.
-     */
+    /** Slack workspace name. */
     val name: String? = null,
-    /**
-     * Slack workspace domain.
-     */
-    val domain: String? = null
+    /** Slack workspace domain. */
+    val domain: String? = null,
 ) : SdkResource()
 
 data class ConnectConnectorCreateDataTypeSlackSlashCommandsItem(
-    /**
-     * Slash command including its leading slash.
-     */
+    /** Slash command including its leading slash. */
     val command: String,
-    /**
-     * Description shown for the slash command in Slack.
-     */
+    /** Description shown for the slash command in Slack. */
     val description: String,
-    /**
-     * Optional usage hint shown for the slash command.
-     */
+    /** Optional usage hint shown for the slash command. */
     val usageHint: String? = null,
-    /**
-     * Whether Slack should escape command arguments.
-     */
-    val shouldEscape: Boolean? = null
+    /** Whether Slack should escape command arguments. */
+    val shouldEscape: Boolean? = null,
 ) : SdkResource()
 
 data class ConnectConnectorCreateDataTypeSlackShortcutsItem(
-    /**
-     * Where Slack exposes the shortcut.
-     */
+    /** Where Slack exposes the shortcut. */
     val type: ConnectConnectorCreateDataTypeSlackShortcutsItemTypeEnum,
-    /**
-     * Shortcut display name.
-     */
+    /** Shortcut display name. */
     val name: String,
-    /**
-     * Identifier included in the shortcut callback.
-     */
+    /** Identifier included in the shortcut callback. */
     val callbackId: String,
-    /**
-     * Description shown for the shortcut in Slack.
-     */
-    val description: String
+    /** Description shown for the shortcut in Slack. */
+    val description: String,
 ) : SdkResource()
 
-/**
- * Where Slack exposes the shortcut.
- */
-class ConnectConnectorCreateDataTypeSlackShortcutsItemTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** Where Slack exposes the shortcut. */
+class ConnectConnectorCreateDataTypeSlackShortcutsItemTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is ConnectConnectorCreateDataTypeSlackShortcutsItemTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -450,98 +322,70 @@ class ConnectConnectorCreateDataTypeSlackShortcutsItemTypeEnum private construct
         @JvmField val MESSAGE = ConnectConnectorCreateDataTypeSlackShortcutsItemTypeEnum("message")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ConnectConnectorCreateDataTypeSlackShortcutsItemTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            ConnectConnectorCreateDataTypeSlackShortcutsItemTypeEnum(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ConnectConnectorCreateDataTypeSlack(
-    /**
-     * Slack app ID.
-     */
+    /** Slack app ID. */
     val appId: String,
-    /**
-     * Slack app display name.
-     */
+    /** Slack app display name. */
     val appName: String,
-    /**
-     * OAuth client ID assigned by Slack.
-     */
+    /** OAuth client ID assigned by Slack. */
     val clientId: String,
-    /**
-     * Slack workspace metadata.
-     */
+    /** Slack workspace metadata. */
     val slackTeam: ConnectConnectorCreateDataTypeSlackSlackTeam? = null,
-    /**
-     * OAuth scopes requested for Slack bot tokens.
-     */
+    /** OAuth scopes requested for Slack bot tokens. */
     val botScopes: List<String>? = null,
-    /**
-     * OAuth scopes requested for Slack user tokens.
-     */
+    /** OAuth scopes requested for Slack user tokens. */
     val userScopes: List<String>? = null,
-    /**
-     * Slash commands configured for the managed Slack app.
-     */
+    /** Slash commands configured for the managed Slack app. */
     val slashCommands: List<ConnectConnectorCreateDataTypeSlackSlashCommandsItem>? = null,
-    /**
-     * Global and message shortcuts configured for the Slack app.
-     */
+    /** Global and message shortcuts configured for the Slack app. */
     val shortcuts: List<ConnectConnectorCreateDataTypeSlackShortcutsItem>? = null,
-    /**
-     * Additional provider metadata stored with the connector.
-     */
-    val extras: Map<String, Any>? = null
+    /** Additional provider metadata stored with the connector. */
+    val extras: Map<String, Any>? = null,
 ) : SdkResource(), ConnectConnectorCreateData
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ConnectConnectorCreateDataTypeSnowflake(
-    /**
-     * Snowflake account identifier.
-     */
+    /** Snowflake account identifier. */
     val accountIdentifier: String,
-    /**
-     * Snowflake OAuth client name.
-     */
+    /** Snowflake OAuth client name. */
     val clientName: String? = null,
-    /**
-     * Default Snowflake role for created sessions.
-     */
+    /** Default Snowflake role for created sessions. */
     val defaultSessionRole: String? = null,
-    /**
-     * Additional provider metadata stored with the connector.
-     */
-    val extras: Map<String, Any>? = null
+    /** Additional provider metadata stored with the connector. */
+    val extras: Map<String, Any>? = null,
 ) : SdkResource(), ConnectConnectorCreateData
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ConnectConnectorCreateDataTypeSnowflakeWif(
-    /**
-     * Snowflake client name.
-     */
+    /** Snowflake client name. */
     val clientName: String? = null,
-    /**
-     * Snowflake account identifier.
-     */
+    /** Snowflake account identifier. */
     val accountIdentifier: String? = null,
-    /**
-     * Additional provider metadata stored with the connector.
-     */
-    val extras: Map<String, Any>? = null
+    /** Additional provider metadata stored with the connector. */
+    val extras: Map<String, Any>? = null,
 ) : SdkResource(), ConnectConnectorCreateData
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ConnectConnectorCreateDataTypePhoton(
-    /**
-     * Photon project ID.
-     */
+    /** Photon project ID. */
     val projectId: String
 ) : SdkResource(), ConnectConnectorCreateData
 
 /**
- * Provider configuration. With type, provide the complete configuration for that type. With service and
- * connectionMethod, provide only credentials and preferences; Connect supplies the type, endpoints, templates, and
- * defaults. Other connector types accept an arbitrary object.
+ * Provider configuration. With type, provide the complete configuration for that type. With service
+ * and connectionMethod, provide only credentials and preferences; Connect supplies the type,
+ * endpoints, templates, and defaults. Other connector types accept an arbitrary object.
  */
 @JsonDeserialize(using = ConnectConnectorCreateData.Deserializer::class)
 sealed interface ConnectConnectorCreateData {
@@ -553,38 +397,51 @@ sealed interface ConnectConnectorCreateData {
         ): ConnectConnectorCreateData {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val ownedType = ConnectConnectorCreateDataOwnedTypes.firstOrNull {
-                (keys, _) -> keys.any(node::has)
-            }?.second
-            val objectTypes: List<Class<out ConnectConnectorCreateData>> = listOf(
-                ConnectConnectorCreateDataTypeOauth::class.java,
-                ConnectConnectorCreateDataTypeApiKey::class.java,
-                ConnectConnectorCreateDataTypeGithub::class.java,
-                ConnectConnectorCreateDataTypeLinear::class.java,
-                ConnectConnectorCreateDataTypeLinq::class.java,
-                ConnectConnectorCreateDataTypeSalesforce::class.java,
-                ConnectConnectorCreateDataTypeSendblue::class.java,
-                ConnectConnectorCreateDataTypeSlack::class.java,
-                ConnectConnectorCreateDataTypeSnowflake::class.java,
-                ConnectConnectorCreateDataTypeSnowflakeWif::class.java,
-                ConnectConnectorCreateDataTypePhoton::class.java
-            )
-            dev.octri.showcase.vercel.sdkObjectBranch(
-                mapper,
-                node,
-                listOfNotNull(ownedType) + objectTypes
-            )?.let { return it }
+            val ownedType =
+                ConnectConnectorCreateDataOwnedTypes.firstOrNull { (keys, _) ->
+                        keys.any(node::has)
+                    }
+                    ?.second
+            val objectTypes: List<Class<out ConnectConnectorCreateData>> =
+                listOf(
+                    ConnectConnectorCreateDataTypeOauth::class.java,
+                    ConnectConnectorCreateDataTypeApiKey::class.java,
+                    ConnectConnectorCreateDataTypeGithub::class.java,
+                    ConnectConnectorCreateDataTypeLinear::class.java,
+                    ConnectConnectorCreateDataTypeLinq::class.java,
+                    ConnectConnectorCreateDataTypeSalesforce::class.java,
+                    ConnectConnectorCreateDataTypeSendblue::class.java,
+                    ConnectConnectorCreateDataTypeSlack::class.java,
+                    ConnectConnectorCreateDataTypeSnowflake::class.java,
+                    ConnectConnectorCreateDataTypeSnowflakeWif::class.java,
+                    ConnectConnectorCreateDataTypePhoton::class.java,
+                )
+            dev.octri.showcase.vercel
+                .sdkObjectBranch(
+                    mapper,
+                    node,
+                    listOfNotNull(ownedType) + objectTypes,
+                )
+                ?.let {
+                    return it
+                }
             return when {
-                node.isObject -> MapValue(mapper.convertValue(node, object : TypeReference<Map<String, Any>>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    ConnectConnectorCreateData::class.java,
-                    "no ConnectConnectorCreateData branch accepts this payload")
+                node.isObject ->
+                    MapValue(
+                        mapper.convertValue(node, object : TypeReference<Map<String, Any>>() {})
+                    )
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        ConnectConnectorCreateData::class.java,
+                        "no ConnectConnectorCreateData branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class MapValue(@get:JsonValue val value: Map<String, Any>) : ConnectConnectorCreateData
 
     companion object {
@@ -592,51 +449,50 @@ sealed interface ConnectConnectorCreateData {
     }
 }
 
-internal val ConnectConnectorCreateDataOwnedTypes: List<Pair<List<String>, Class<out ConnectConnectorCreateData>>> =
+internal val ConnectConnectorCreateDataOwnedTypes:
+    List<Pair<List<String>, Class<out ConnectConnectorCreateData>>> =
     listOf(
-    listOf(
-        "serverUrl",
-        "serverConfig",
-        "tokenEndpointAuthMethod",
-        "responseType",
-        "pkceRequired",
-        "codeChallengeMethod",
-        "userAuthorization",
-        "refreshTokens",
-        "clientCredentials",
-        "forwardedClaims",
-        "defaultAudience",
-        "defaultResource",
-        "defaultTokenExpiresIn",
-        "authorizationUrlParams",
-        "jwtBearer",
-        "clientAssertion"
-    ) to ConnectConnectorCreateDataTypeOauth::class.java,
-    listOf("subjectType", "values", "serviceUrls", "instructions") to ConnectConnectorCreateDataTypeApiKey::class.java,
-    listOf("appSlug", "owner") to ConnectConnectorCreateDataTypeGithub::class.java,
-    listOf("appScopes", "ownerOrganization", "application") to ConnectConnectorCreateDataTypeLinear::class.java,
-    listOf("consumerKey", "loginHost") to ConnectConnectorCreateDataTypeSalesforce::class.java,
-    listOf("apiKeyId") to ConnectConnectorCreateDataTypeSendblue::class.java,
-    listOf("slackTeam", "botScopes", "slashCommands", "shortcuts") to ConnectConnectorCreateDataTypeSlack::class.java,
-    listOf("defaultSessionRole") to ConnectConnectorCreateDataTypeSnowflake::class.java,
-    listOf("projectId") to ConnectConnectorCreateDataTypePhoton::class.java,
-)
+        listOf(
+            "serverUrl",
+            "serverConfig",
+            "tokenEndpointAuthMethod",
+            "responseType",
+            "pkceRequired",
+            "codeChallengeMethod",
+            "userAuthorization",
+            "refreshTokens",
+            "clientCredentials",
+            "forwardedClaims",
+            "defaultAudience",
+            "defaultResource",
+            "defaultTokenExpiresIn",
+            "authorizationUrlParams",
+            "jwtBearer",
+            "clientAssertion",
+        ) to ConnectConnectorCreateDataTypeOauth::class.java,
+        listOf("subjectType", "values", "serviceUrls", "instructions") to
+            ConnectConnectorCreateDataTypeApiKey::class.java,
+        listOf("appSlug", "owner") to ConnectConnectorCreateDataTypeGithub::class.java,
+        listOf("appScopes", "ownerOrganization", "application") to
+            ConnectConnectorCreateDataTypeLinear::class.java,
+        listOf("consumerKey", "loginHost") to ConnectConnectorCreateDataTypeSalesforce::class.java,
+        listOf("apiKeyId") to ConnectConnectorCreateDataTypeSendblue::class.java,
+        listOf("slackTeam", "botScopes", "slashCommands", "shortcuts") to
+            ConnectConnectorCreateDataTypeSlack::class.java,
+        listOf("defaultSessionRole") to ConnectConnectorCreateDataTypeSnowflake::class.java,
+        listOf("projectId") to ConnectConnectorCreateDataTypePhoton::class.java,
+    )
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ConnectConnectorCreatedByUser(
-    /**
-     * Vercel user ID.
-     */
+    /** Vercel user ID. */
     val id: String,
-    /**
-     * Principal kind.
-     */
-    val type: ConnectConnectorCreatedByUserTypeEnum
+    /** Principal kind. */
+    val type: ConnectConnectorCreatedByUserTypeEnum,
 ) : SdkResource(), ConnectConnectorCreatedBy
 
-/**
- * Principal kind.
- */
+/** Principal kind. */
 enum class ConnectConnectorCreatedByUserTypeEnum(@JsonValue val value: String) {
     USER("user");
 
@@ -645,36 +501,31 @@ enum class ConnectConnectorCreatedByUserTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ConnectConnectorCreatedByProject(
-    /**
-     * Deployment environment of the project principal.
-     */
+    /** Deployment environment of the project principal. */
     val environment: ConnectConnectorCreatedByProjectEnvironmentEnum,
-    /**
-     * Vercel project ID.
-     */
+    /** Vercel project ID. */
     val id: String,
-    /**
-     * Principal kind.
-     */
-    val type: ConnectConnectorCreatedByProjectTypeEnum
+    /** Principal kind. */
+    val type: ConnectConnectorCreatedByProjectTypeEnum,
 ) : SdkResource(), ConnectConnectorCreatedBy
 
-/**
- * Deployment environment of the project principal.
- */
-class ConnectConnectorCreatedByProjectEnvironmentEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** Deployment environment of the project principal. */
+class ConnectConnectorCreatedByProjectEnvironmentEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is ConnectConnectorCreatedByProjectEnvironmentEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -684,6 +535,7 @@ class ConnectConnectorCreatedByProjectEnvironmentEnum private constructor(
         @JvmField val PRODUCTION = ConnectConnectorCreatedByProjectEnvironmentEnum("production")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ConnectConnectorCreatedByProjectEnvironmentEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = ConnectConnectorCreatedByProjectEnvironmentEnum(value)
     }
 }

@@ -6,69 +6,89 @@ package dev.octri.showcase.vercel.models
 import com.fasterxml.jackson.annotation.JsonCreator
 import com.fasterxml.jackson.annotation.JsonValue
 
-/**
- * Specify if the password will apply to every Deployment Target or just Preview
- */
-class UpdateTeamDefaultDeploymentProtectionPasswordProtectionDeploymentTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** Specify if the password will apply to every Deployment Target or just Preview */
+class UpdateTeamDefaultDeploymentProtectionPasswordProtectionDeploymentTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is UpdateTeamDefaultDeploymentProtectionPasswordProtectionDeploymentTypeEnum && value == other.value
+        other is UpdateTeamDefaultDeploymentProtectionPasswordProtectionDeploymentTypeEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val ALL = UpdateTeamDefaultDeploymentProtectionPasswordProtectionDeploymentTypeEnum("all")
-        @JvmField val PREVIEW = UpdateTeamDefaultDeploymentProtectionPasswordProtectionDeploymentTypeEnum("preview")
+        @JvmField
+        val ALL = UpdateTeamDefaultDeploymentProtectionPasswordProtectionDeploymentTypeEnum("all")
+        @JvmField
+        val PREVIEW =
+            UpdateTeamDefaultDeploymentProtectionPasswordProtectionDeploymentTypeEnum("preview")
         @JvmField
         val PROD_DEPLOYMENT_URLS_AND_ALL_PREVIEWS =
-            UpdateTeamDefaultDeploymentProtectionPasswordProtectionDeploymentTypeEnum("prod_deployment_urls_and_all_previews")
+            UpdateTeamDefaultDeploymentProtectionPasswordProtectionDeploymentTypeEnum(
+                "prod_deployment_urls_and_all_previews"
+            )
         @JvmField
-        val ALL_EXCEPT_CUSTOM_DOMAINS = UpdateTeamDefaultDeploymentProtectionPasswordProtectionDeploymentTypeEnum("all_except_custom_domains")
+        val ALL_EXCEPT_CUSTOM_DOMAINS =
+            UpdateTeamDefaultDeploymentProtectionPasswordProtectionDeploymentTypeEnum(
+                "all_except_custom_domains"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = UpdateTeamDefaultDeploymentProtectionPasswordProtectionDeploymentTypeEnum(value)
+        fun fromValue(value: String) =
+            UpdateTeamDefaultDeploymentProtectionPasswordProtectionDeploymentTypeEnum(value)
     }
 }
 
 /**
- * Specify if the Vercel Authentication (SSO Protection) will apply to every Deployment Target or just Preview
+ * Specify if the Vercel Authentication (SSO Protection) will apply to every Deployment Target or
+ * just Preview
  */
-class UpdateTeamDefaultDeploymentProtectionSsoProtectionDeploymentTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class UpdateTeamDefaultDeploymentProtectionSsoProtectionDeploymentTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is UpdateTeamDefaultDeploymentProtectionSsoProtectionDeploymentTypeEnum && value == other.value
+        other is UpdateTeamDefaultDeploymentProtectionSsoProtectionDeploymentTypeEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val ALL = UpdateTeamDefaultDeploymentProtectionSsoProtectionDeploymentTypeEnum("all")
-        @JvmField val PREVIEW = UpdateTeamDefaultDeploymentProtectionSsoProtectionDeploymentTypeEnum("preview")
+        @JvmField
+        val ALL = UpdateTeamDefaultDeploymentProtectionSsoProtectionDeploymentTypeEnum("all")
+        @JvmField
+        val PREVIEW =
+            UpdateTeamDefaultDeploymentProtectionSsoProtectionDeploymentTypeEnum("preview")
         @JvmField
         val PROD_DEPLOYMENT_URLS_AND_ALL_PREVIEWS =
-            UpdateTeamDefaultDeploymentProtectionSsoProtectionDeploymentTypeEnum("prod_deployment_urls_and_all_previews")
+            UpdateTeamDefaultDeploymentProtectionSsoProtectionDeploymentTypeEnum(
+                "prod_deployment_urls_and_all_previews"
+            )
         @JvmField
-        val ALL_EXCEPT_CUSTOM_DOMAINS = UpdateTeamDefaultDeploymentProtectionSsoProtectionDeploymentTypeEnum("all_except_custom_domains")
+        val ALL_EXCEPT_CUSTOM_DOMAINS =
+            UpdateTeamDefaultDeploymentProtectionSsoProtectionDeploymentTypeEnum(
+                "all_except_custom_domains"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = UpdateTeamDefaultDeploymentProtectionSsoProtectionDeploymentTypeEnum(value)
+        fun fromValue(value: String) =
+            UpdateTeamDefaultDeploymentProtectionSsoProtectionDeploymentTypeEnum(value)
     }
 }
 
-/**
- * The time period to keep non-production deployments for
- */
-class UpdateTeamDefaultExpirationSettingsExpirationEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The time period to keep non-production deployments for */
+class UpdateTeamDefaultExpirationSettingsExpirationEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is UpdateTeamDefaultExpirationSettingsExpirationEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -86,19 +106,19 @@ class UpdateTeamDefaultExpirationSettingsExpirationEnum private constructor(
         @JvmField val UNLIMITED = UpdateTeamDefaultExpirationSettingsExpirationEnum("unlimited")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = UpdateTeamDefaultExpirationSettingsExpirationEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = UpdateTeamDefaultExpirationSettingsExpirationEnum(value)
     }
 }
 
-/**
- * The time period to keep canceled deployments for
- */
-class UpdateTeamDefaultExpirationSettingsExpirationCanceledEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The time period to keep canceled deployments for */
+class UpdateTeamDefaultExpirationSettingsExpirationCanceledEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is UpdateTeamDefaultExpirationSettingsExpirationCanceledEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -111,22 +131,24 @@ class UpdateTeamDefaultExpirationSettingsExpirationCanceledEnum private construc
         @JvmField val V2W = UpdateTeamDefaultExpirationSettingsExpirationCanceledEnum("2w")
         @JvmField val V1W = UpdateTeamDefaultExpirationSettingsExpirationCanceledEnum("1w")
         @JvmField val V1D = UpdateTeamDefaultExpirationSettingsExpirationCanceledEnum("1d")
-        @JvmField val UNLIMITED = UpdateTeamDefaultExpirationSettingsExpirationCanceledEnum("unlimited")
+        @JvmField
+        val UNLIMITED = UpdateTeamDefaultExpirationSettingsExpirationCanceledEnum("unlimited")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = UpdateTeamDefaultExpirationSettingsExpirationCanceledEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            UpdateTeamDefaultExpirationSettingsExpirationCanceledEnum(value)
     }
 }
 
-/**
- * The time period to keep errored deployments for
- */
-class UpdateTeamDefaultExpirationSettingsExpirationErroredEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The time period to keep errored deployments for */
+class UpdateTeamDefaultExpirationSettingsExpirationErroredEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is UpdateTeamDefaultExpirationSettingsExpirationErroredEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -139,22 +161,24 @@ class UpdateTeamDefaultExpirationSettingsExpirationErroredEnum private construct
         @JvmField val V2W = UpdateTeamDefaultExpirationSettingsExpirationErroredEnum("2w")
         @JvmField val V1W = UpdateTeamDefaultExpirationSettingsExpirationErroredEnum("1w")
         @JvmField val V1D = UpdateTeamDefaultExpirationSettingsExpirationErroredEnum("1d")
-        @JvmField val UNLIMITED = UpdateTeamDefaultExpirationSettingsExpirationErroredEnum("unlimited")
+        @JvmField
+        val UNLIMITED = UpdateTeamDefaultExpirationSettingsExpirationErroredEnum("unlimited")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = UpdateTeamDefaultExpirationSettingsExpirationErroredEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            UpdateTeamDefaultExpirationSettingsExpirationErroredEnum(value)
     }
 }
 
-/**
- * The time period to keep production deployments for
- */
-class UpdateTeamDefaultExpirationSettingsExpirationProductionEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The time period to keep production deployments for */
+class UpdateTeamDefaultExpirationSettingsExpirationProductionEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is UpdateTeamDefaultExpirationSettingsExpirationProductionEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -169,19 +193,23 @@ class UpdateTeamDefaultExpirationSettingsExpirationProductionEnum private constr
         @JvmField val V2W = UpdateTeamDefaultExpirationSettingsExpirationProductionEnum("2w")
         @JvmField val V1W = UpdateTeamDefaultExpirationSettingsExpirationProductionEnum("1w")
         @JvmField val V1D = UpdateTeamDefaultExpirationSettingsExpirationProductionEnum("1d")
-        @JvmField val UNLIMITED = UpdateTeamDefaultExpirationSettingsExpirationProductionEnum("unlimited")
+        @JvmField
+        val UNLIMITED = UpdateTeamDefaultExpirationSettingsExpirationProductionEnum("unlimited")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = UpdateTeamDefaultExpirationSettingsExpirationProductionEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            UpdateTeamDefaultExpirationSettingsExpirationProductionEnum(value)
     }
 }
 
-class UpdateTeamDefaultPassportDeploymentTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class UpdateTeamDefaultPassportDeploymentTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is UpdateTeamDefaultPassportDeploymentTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -192,21 +220,22 @@ class UpdateTeamDefaultPassportDeploymentTypeEnum private constructor(
         val PROD_DEPLOYMENT_URLS_AND_ALL_PREVIEWS =
             UpdateTeamDefaultPassportDeploymentTypeEnum("prod_deployment_urls_and_all_previews")
         @JvmField
-        val ALL_EXCEPT_CUSTOM_DOMAINS = UpdateTeamDefaultPassportDeploymentTypeEnum("all_except_custom_domains")
+        val ALL_EXCEPT_CUSTOM_DOMAINS =
+            UpdateTeamDefaultPassportDeploymentTypeEnum("all_except_custom_domains")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = UpdateTeamDefaultPassportDeploymentTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = UpdateTeamDefaultPassportDeploymentTypeEnum(value)
     }
 }
 
-/**
- * Controls who can request access to protected deployments.
- */
-class UpdateTeamDpAccessRequestsModeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is UpdateTeamDpAccessRequestsModeEnum && value == other.value
+/** Controls who can request access to protected deployments. */
+class UpdateTeamDpAccessRequestsModeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is UpdateTeamDpAccessRequestsModeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -216,19 +245,19 @@ class UpdateTeamDpAccessRequestsModeEnum private constructor(
         @JvmField val EMAIL_DOMAIN = UpdateTeamDpAccessRequestsModeEnum("email-domain")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = UpdateTeamDpAccessRequestsModeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = UpdateTeamDpAccessRequestsModeEnum(value)
     }
 }
 
-/**
- * Default build machine type for new builds: standard, enhanced, turbo, or elastic.
- */
-class UpdateTeamResourceConfigBuildMachineDefaultEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** Default build machine type for new builds: standard, enhanced, turbo, or elastic. */
+class UpdateTeamResourceConfigBuildMachineDefaultEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is UpdateTeamResourceConfigBuildMachineDefaultEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -240,6 +269,7 @@ class UpdateTeamResourceConfigBuildMachineDefaultEnum private constructor(
         @JvmField val ELASTIC = UpdateTeamResourceConfigBuildMachineDefaultEnum("elastic")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = UpdateTeamResourceConfigBuildMachineDefaultEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = UpdateTeamResourceConfigBuildMachineDefaultEnum(value)
     }
 }

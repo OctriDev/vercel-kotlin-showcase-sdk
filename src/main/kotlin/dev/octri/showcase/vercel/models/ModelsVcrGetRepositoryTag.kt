@@ -9,64 +9,49 @@ import com.fasterxml.jackson.annotation.JsonValue
 import dev.octri.showcase.vercel.SdkResource
 
 /**
- * A tag pointing at an image in a Vercel Container Registry repository, enriched with the backing image's metadata and
- * VHS-readiness status.
+ * A tag pointing at an image in a Vercel Container Registry repository, enriched with the backing
+ * image's metadata and VHS-readiness status.
  */
 data class VcrTag(
-    /**
-     * ISO 8601 timestamp of when the tag was created.
-     */
+    /** ISO 8601 timestamp of when the tag was created. */
     val createdAt: String,
-    /**
-     * Internal identifier of the image the tag points at.
-     */
+    /** Internal identifier of the image the tag points at. */
     val imageId: String,
     /**
-     * Whether the manifest is a multi-platform image index, a single-platform image manifest or an attestation.
+     * Whether the manifest is a multi-platform image index, a single-platform image manifest or an
+     * attestation.
      */
     val kind: VcrTagKindEnum,
-    /**
-     * SHA-256 digest of the image manifest the tag points at.
-     */
+    /** SHA-256 digest of the image manifest the tag points at. */
     val manifestDigest: String,
     /**
-     * Total size in bytes of the image's resources (manifest, config and layer blobs) stored by the registry.
+     * Total size in bytes of the image's resources (manifest, config and layer blobs) stored by the
+     * registry.
      */
     val sizeInBytes: Double,
-    /**
-     * VHS-readiness status, or `null` for a multi-platform index.
-     */
+    /** VHS-readiness status, or `null` for a multi-platform index. */
     @get:JsonInclude val status: VcrTagStatusEnum?,
-    /**
-     * The tag name.
-     */
+    /** The tag name. */
     val tag: String,
-    /**
-     * ISO 8601 timestamp of when the tag was last updated.
-     */
+    /** ISO 8601 timestamp of when the tag was last updated. */
     val updatedAt: String,
-    /**
-     * CPU architecture the manifest targets. Only present for single-platform manifests.
-     */
+    /** CPU architecture the manifest targets. Only present for single-platform manifests. */
     val arch: String? = null,
-    /**
-     * Operating system the manifest targets. Only present for single-platform manifests.
-     */
+    /** Operating system the manifest targets. Only present for single-platform manifests. */
     val platform: String? = null,
-    /**
-     * Identifier of the actor that pushed the image.
-     */
-    val pushedBy: String? = null
+    /** Identifier of the actor that pushed the image. */
+    val pushedBy: String? = null,
 ) : SdkResource()
 
 /**
- * Whether the manifest is a multi-platform image index, a single-platform image manifest or an attestation.
+ * Whether the manifest is a multi-platform image index, a single-platform image manifest or an
+ * attestation.
  */
-class VcrTagKindEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class VcrTagKindEnum private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean = other is VcrTagKindEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -76,18 +61,17 @@ class VcrTagKindEnum private constructor(
         @JvmField val MANIFEST = VcrTagKindEnum("manifest")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = VcrTagKindEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = VcrTagKindEnum(value)
     }
 }
 
-/**
- * VHS-readiness status, or `null` for a multi-platform index.
- */
-class VcrTagStatusEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** VHS-readiness status, or `null` for a multi-platform index. */
+class VcrTagStatusEnum private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean = other is VcrTagStatusEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -98,6 +82,7 @@ class VcrTagStatusEnum private constructor(
         @JvmField val UNOPTIMIZED = VcrTagStatusEnum("unoptimized")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = VcrTagStatusEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = VcrTagStatusEnum(value)
     }
 }

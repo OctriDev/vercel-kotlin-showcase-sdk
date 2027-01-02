@@ -11,31 +11,32 @@ import dev.octri.showcase.vercel.SdkResponse
 
 object SpeedInsights {
 
-    data class CreateSpeedInsightsToggleResponse(
-        val value: Boolean
-    ) : SdkResource()
+    data class CreateSpeedInsightsToggleResponse(val value: Boolean) : SdkResource()
 
     /**
-     * Updates the Speed Insights toggle for a project. Provide the `value` field to set the toggle state, and use
-     * `projectId` to select the project. The response confirms the resulting toggle value.
+     * Updates the Speed Insights toggle for a project. Provide the `value` field to set the toggle
+     * state, and use `projectId` to select the project. The response confirms the resulting toggle
+     * value.
      */
     suspend fun createSpeedInsightsToggle(
         clientConfig: ClientConfig,
         projectId: String,
         value: Boolean,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CreateSpeedInsightsToggleResponse {
-        return createSpeedInsightsToggleWithRawResponse(clientConfig, projectId, value, options).data
+        return createSpeedInsightsToggleWithRawResponse(clientConfig, projectId, value, options)
+            .data
     }
 
     /**
-     * [createSpeedInsightsToggle], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [createSpeedInsightsToggle], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun createSpeedInsightsToggleWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String,
         value: Boolean,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<CreateSpeedInsightsToggleResponse> {
         return SdkClient.request<CreateSpeedInsightsToggleResponse>(
             SdkClient.RequestSpec(
@@ -45,9 +46,8 @@ object SpeedInsights {
                 query = mapOf("projectId" to SdkClient.queryValue(projectId)),
                 body = SdkClient.bodyMap("value" to value),
                 operationId = "createSpeedInsightsToggle",
-                options = options
+                options = options,
             )
         )
     }
-
 }

@@ -9,8 +9,8 @@ import dev.octri.showcase.vercel.models.UpdateAccessGroupProjectRoleEnum
 
 class AccessGroupsNamespace(private val clientConfig: ClientConfig) {
     /**
-     * Retrieves an access group by its ID or name. Use `idOrName` to identify the group and `teamId` or `slug` to
-     * select the team for the request.
+     * Retrieves an access group by its ID or name. Use `idOrName` to identify the group and
+     * `teamId` or `slug` to select the team for the request.
      *
      * Allows to read an access group
      */
@@ -18,20 +18,21 @@ class AccessGroupsNamespace(private val clientConfig: ClientConfig) {
         idOrName: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.vercel.methods.AccessGroups.ReadAccessGroupResponse {
         return dev.octri.showcase.vercel.methods.AccessGroups.readAccessGroup(
             clientConfig,
             idOrName,
             teamId,
             slug,
-            options
+            options,
         )
     }
 
     /**
-     * Updates an access group's metadata, members, or project roles. Supply only the fields you want to change; `name`
-     * is limited to 50 characters and `projects` associates projects with roles.
+     * Updates an access group's metadata, members, or project roles. Supply only the fields you
+     * want to change; `name` is limited to 50 characters and `projects` associates projects with
+     * roles.
      *
      * Allows to update an access group metadata
      */
@@ -40,10 +41,12 @@ class AccessGroupsNamespace(private val clientConfig: ClientConfig) {
         teamId: String? = null,
         slug: String? = null,
         name: String? = null,
-        projects: List<dev.octri.showcase.vercel.methods.AccessGroups.UpdateAccessGroupProjectsItem>? = null,
+        projects:
+            List<dev.octri.showcase.vercel.methods.AccessGroups.UpdateAccessGroupProjectsItem>? =
+            null,
         membersToAdd: List<String>? = null,
         membersToRemove: List<String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.vercel.methods.AccessGroups.UpdateAccessGroupResponse {
         return dev.octri.showcase.vercel.methods.AccessGroups.updateAccessGroup(
             clientConfig,
@@ -54,13 +57,13 @@ class AccessGroupsNamespace(private val clientConfig: ClientConfig) {
             projects,
             membersToAdd,
             membersToRemove,
-            options
+            options,
         )
     }
 
     /**
-     * Deletes an access group. Use `idOrName` to identify the group and `teamId` or `slug` to select the team for the
-     * request.
+     * Deletes an access group. Use `idOrName` to identify the group and `teamId` or `slug` to
+     * select the team for the request.
      *
      * Allows to delete an access group
      */
@@ -68,20 +71,20 @@ class AccessGroupsNamespace(private val clientConfig: ClientConfig) {
         idOrName: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return dev.octri.showcase.vercel.methods.AccessGroups.deleteAccessGroup(
             clientConfig,
             idOrName,
             teamId,
             slug,
-            options
+            options,
         )
     }
 
     /**
-     * Lists members of an access group, with optional search and cursor-based pagination. Use `search` to match members
-     * by name, username, or email, and `next` to retrieve the next page.
+     * Lists members of an access group, with optional search and cursor-based pagination. Use
+     * `search` to match members by name, username, or email, and `next` to retrieve the next page.
      *
      * List members of an access group
      */
@@ -92,7 +95,7 @@ class AccessGroupsNamespace(private val clientConfig: ClientConfig) {
         search: String? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.vercel.methods.AccessGroups.ListAccessGroupMembersResponse {
         return dev.octri.showcase.vercel.methods.AccessGroups.listAccessGroupMembers(
             clientConfig,
@@ -102,13 +105,14 @@ class AccessGroupsNamespace(private val clientConfig: ClientConfig) {
             search,
             teamId,
             slug,
-            options
+            options,
         )
     }
 
     /**
-     * Lists access groups, with optional filters for project and group name. Use `membersLimit` and `projectsLimit` to
-     * control how many associated members and projects are included, and `next` to continue through paginated results.
+     * Lists access groups, with optional filters for project and group name. Use `membersLimit` and
+     * `projectsLimit` to control how many associated members and projects are included, and `next`
+     * to continue through paginated results.
      *
      * List access groups
      */
@@ -121,7 +125,7 @@ class AccessGroupsNamespace(private val clientConfig: ClientConfig) {
         next: String? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ListAccessGroupsResponse {
         return dev.octri.showcase.vercel.methods.AccessGroups.listAccessGroups(
             clientConfig,
@@ -133,13 +137,13 @@ class AccessGroupsNamespace(private val clientConfig: ClientConfig) {
             next,
             teamId,
             slug,
-            options
+            options,
         )
     }
 
     /**
-     * Creates an access group for a team, optionally assigning projects and adding members. Provide a `name` that
-     * matches the allowed character pattern and is no longer than 50 characters.
+     * Creates an access group for a team, optionally assigning projects and adding members. Provide
+     * a `name` that matches the allowed character pattern and is no longer than 50 characters.
      *
      * Allows to create an access group
      */
@@ -147,9 +151,11 @@ class AccessGroupsNamespace(private val clientConfig: ClientConfig) {
         name: String,
         teamId: String? = null,
         slug: String? = null,
-        projects: List<dev.octri.showcase.vercel.methods.AccessGroups.CreateAccessGroupProjectsItem>? = null,
+        projects:
+            List<dev.octri.showcase.vercel.methods.AccessGroups.CreateAccessGroupProjectsItem>? =
+            null,
         membersToAdd: List<String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.vercel.methods.AccessGroups.CreateAccessGroupResponse {
         return dev.octri.showcase.vercel.methods.AccessGroups.createAccessGroup(
             clientConfig,
@@ -158,13 +164,13 @@ class AccessGroupsNamespace(private val clientConfig: ClientConfig) {
             slug,
             projects,
             membersToAdd,
-            options
+            options,
         )
     }
 
     /**
-     * Lists the projects associated with an access group. Use `limit` to control the number of project assignments
-     * returned and `next` to continue through the cursor-based results.
+     * Lists the projects associated with an access group. Use `limit` to control the number of
+     * project assignments returned and `next` to continue through the cursor-based results.
      *
      * List projects of an access group
      */
@@ -174,7 +180,7 @@ class AccessGroupsNamespace(private val clientConfig: ClientConfig) {
         next: String? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.vercel.methods.AccessGroups.ListAccessGroupProjectsResponse {
         return dev.octri.showcase.vercel.methods.AccessGroups.listAccessGroupProjects(
             clientConfig,
@@ -183,13 +189,13 @@ class AccessGroupsNamespace(private val clientConfig: ClientConfig) {
             next,
             teamId,
             slug,
-            options
+            options,
         )
     }
 
     /**
-     * Adds a project and its role to an access group. Provide both `projectId` and `role`; the role must be one of the
-     * supported project roles.
+     * Adds a project and its role to an access group. Provide both `projectId` and `role`; the role
+     * must be one of the supported project roles.
      *
      * Allows creation of an access group project
      */
@@ -199,7 +205,7 @@ class AccessGroupsNamespace(private val clientConfig: ClientConfig) {
         role: CreateAccessGroupProjectRoleEnum,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.vercel.methods.AccessGroups.CreateAccessGroupProjectResponse {
         return dev.octri.showcase.vercel.methods.AccessGroups.createAccessGroupProject(
             clientConfig,
@@ -208,13 +214,13 @@ class AccessGroupsNamespace(private val clientConfig: ClientConfig) {
             role,
             teamId,
             slug,
-            options
+            options,
         )
     }
 
     /**
-     * Retrieves a project's assignment in an access group. Use both `accessGroupIdOrName` and `projectId` to identify
-     * the association you want to read.
+     * Retrieves a project's assignment in an access group. Use both `accessGroupIdOrName` and
+     * `projectId` to identify the association you want to read.
      *
      * Allows reading an access group project
      */
@@ -223,7 +229,7 @@ class AccessGroupsNamespace(private val clientConfig: ClientConfig) {
         projectId: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.vercel.methods.AccessGroups.ReadAccessGroupProjectResponse {
         return dev.octri.showcase.vercel.methods.AccessGroups.readAccessGroupProject(
             clientConfig,
@@ -231,13 +237,13 @@ class AccessGroupsNamespace(private val clientConfig: ClientConfig) {
             projectId,
             teamId,
             slug,
-            options
+            options,
         )
     }
 
     /**
-     * Updates the role assigned to a project in an access group. Supply `role` with a supported project role, or null
-     * to remove the project-level role.
+     * Updates the role assigned to a project in an access group. Supply `role` with a supported
+     * project role, or null to remove the project-level role.
      *
      * Allows update of an access group project
      */
@@ -247,7 +253,7 @@ class AccessGroupsNamespace(private val clientConfig: ClientConfig) {
         role: UpdateAccessGroupProjectRoleEnum,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.vercel.methods.AccessGroups.UpdateAccessGroupProjectResponse {
         return dev.octri.showcase.vercel.methods.AccessGroups.updateAccessGroupProject(
             clientConfig,
@@ -256,13 +262,13 @@ class AccessGroupsNamespace(private val clientConfig: ClientConfig) {
             role,
             teamId,
             slug,
-            options
+            options,
         )
     }
 
     /**
-     * Deletes a project association from an access group. Use `accessGroupIdOrName` and `projectId` to identify the
-     * association, and optionally specify the team context with `teamId` or `slug`.
+     * Deletes a project association from an access group. Use `accessGroupIdOrName` and `projectId`
+     * to identify the association, and optionally specify the team context with `teamId` or `slug`.
      *
      * Allows deletion of an access group project
      */
@@ -271,7 +277,7 @@ class AccessGroupsNamespace(private val clientConfig: ClientConfig) {
         projectId: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return dev.octri.showcase.vercel.methods.AccessGroups.deleteAccessGroupProject(
             clientConfig,
@@ -279,18 +285,24 @@ class AccessGroupsNamespace(private val clientConfig: ClientConfig) {
             projectId,
             teamId,
             slug,
-            options
+            options,
         )
     }
 
-    /** These operations, each returning its [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * These operations, each returning its [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun withRawResponse(): WithRawResponse = WithRawResponse(clientConfig)
 
-    /** The operations of [AccessGroupsNamespace], returning the [SdkResponse] envelope around each result. */
+    /**
+     * The operations of [AccessGroupsNamespace], returning the [SdkResponse] envelope around each
+     * result.
+     */
     class WithRawResponse internal constructor(private val clientConfig: ClientConfig) {
         /**
-         * Retrieves an access group by its ID or name. Use `idOrName` to identify the group and `teamId` or `slug` to
-         * select the team for the request.
+         * Retrieves an access group by its ID or name. Use `idOrName` to identify the group and
+         * `teamId` or `slug` to select the team for the request.
          *
          * Allows to read an access group
          */
@@ -298,20 +310,21 @@ class AccessGroupsNamespace(private val clientConfig: ClientConfig) {
             idOrName: String,
             teamId: String? = null,
             slug: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<dev.octri.showcase.vercel.methods.AccessGroups.ReadAccessGroupResponse> {
             return dev.octri.showcase.vercel.methods.AccessGroups.readAccessGroupWithRawResponse(
                 clientConfig,
                 idOrName,
                 teamId,
                 slug,
-                options
+                options,
             )
         }
 
         /**
-         * Updates an access group's metadata, members, or project roles. Supply only the fields you want to change;
-         * `name` is limited to 50 characters and `projects` associates projects with roles.
+         * Updates an access group's metadata, members, or project roles. Supply only the fields you
+         * want to change; `name` is limited to 50 characters and `projects` associates projects
+         * with roles.
          *
          * Allows to update an access group metadata
          */
@@ -320,10 +333,14 @@ class AccessGroupsNamespace(private val clientConfig: ClientConfig) {
             teamId: String? = null,
             slug: String? = null,
             name: String? = null,
-            projects: List<dev.octri.showcase.vercel.methods.AccessGroups.UpdateAccessGroupProjectsItem>? = null,
+            projects:
+                List<
+                    dev.octri.showcase.vercel.methods.AccessGroups.UpdateAccessGroupProjectsItem
+                >? =
+                null,
             membersToAdd: List<String>? = null,
             membersToRemove: List<String>? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<dev.octri.showcase.vercel.methods.AccessGroups.UpdateAccessGroupResponse> {
             return dev.octri.showcase.vercel.methods.AccessGroups.updateAccessGroupWithRawResponse(
                 clientConfig,
@@ -334,13 +351,13 @@ class AccessGroupsNamespace(private val clientConfig: ClientConfig) {
                 projects,
                 membersToAdd,
                 membersToRemove,
-                options
+                options,
             )
         }
 
         /**
-         * Deletes an access group. Use `idOrName` to identify the group and `teamId` or `slug` to select the team for
-         * the request.
+         * Deletes an access group. Use `idOrName` to identify the group and `teamId` or `slug` to
+         * select the team for the request.
          *
          * Allows to delete an access group
          */
@@ -348,20 +365,21 @@ class AccessGroupsNamespace(private val clientConfig: ClientConfig) {
             idOrName: String,
             teamId: String? = null,
             slug: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Unit> {
             return dev.octri.showcase.vercel.methods.AccessGroups.deleteAccessGroupWithRawResponse(
                 clientConfig,
                 idOrName,
                 teamId,
                 slug,
-                options
+                options,
             )
         }
 
         /**
-         * Lists members of an access group, with optional search and cursor-based pagination. Use `search` to match
-         * members by name, username, or email, and `next` to retrieve the next page.
+         * Lists members of an access group, with optional search and cursor-based pagination. Use
+         * `search` to match members by name, username, or email, and `next` to retrieve the next
+         * page.
          *
          * List members of an access group
          */
@@ -372,24 +390,27 @@ class AccessGroupsNamespace(private val clientConfig: ClientConfig) {
             search: String? = null,
             teamId: String? = null,
             slug: String? = null,
-            options: RequestOptions? = null
-        ): SdkResponse<dev.octri.showcase.vercel.methods.AccessGroups.ListAccessGroupMembersResponse> {
-            return dev.octri.showcase.vercel.methods.AccessGroups.listAccessGroupMembersWithRawResponse(
-                clientConfig,
-                idOrName,
-                limit,
-                next,
-                search,
-                teamId,
-                slug,
-                options
-            )
+            options: RequestOptions? = null,
+        ): SdkResponse<
+            dev.octri.showcase.vercel.methods.AccessGroups.ListAccessGroupMembersResponse
+        > {
+            return dev.octri.showcase.vercel.methods.AccessGroups
+                .listAccessGroupMembersWithRawResponse(
+                    clientConfig,
+                    idOrName,
+                    limit,
+                    next,
+                    search,
+                    teamId,
+                    slug,
+                    options,
+                )
         }
 
         /**
-         * Lists access groups, with optional filters for project and group name. Use `membersLimit` and `projectsLimit`
-         * to control how many associated members and projects are included, and `next` to continue through paginated
-         * results.
+         * Lists access groups, with optional filters for project and group name. Use `membersLimit`
+         * and `projectsLimit` to control how many associated members and projects are included, and
+         * `next` to continue through paginated results.
          *
          * List access groups
          */
@@ -402,7 +423,7 @@ class AccessGroupsNamespace(private val clientConfig: ClientConfig) {
             next: String? = null,
             teamId: String? = null,
             slug: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ListAccessGroupsResponse> {
             return dev.octri.showcase.vercel.methods.AccessGroups.listAccessGroupsWithRawResponse(
                 clientConfig,
@@ -414,13 +435,14 @@ class AccessGroupsNamespace(private val clientConfig: ClientConfig) {
                 next,
                 teamId,
                 slug,
-                options
+                options,
             )
         }
 
         /**
-         * Creates an access group for a team, optionally assigning projects and adding members. Provide a `name` that
-         * matches the allowed character pattern and is no longer than 50 characters.
+         * Creates an access group for a team, optionally assigning projects and adding members.
+         * Provide a `name` that matches the allowed character pattern and is no longer than 50
+         * characters.
          *
          * Allows to create an access group
          */
@@ -428,9 +450,13 @@ class AccessGroupsNamespace(private val clientConfig: ClientConfig) {
             name: String,
             teamId: String? = null,
             slug: String? = null,
-            projects: List<dev.octri.showcase.vercel.methods.AccessGroups.CreateAccessGroupProjectsItem>? = null,
+            projects:
+                List<
+                    dev.octri.showcase.vercel.methods.AccessGroups.CreateAccessGroupProjectsItem
+                >? =
+                null,
             membersToAdd: List<String>? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<dev.octri.showcase.vercel.methods.AccessGroups.CreateAccessGroupResponse> {
             return dev.octri.showcase.vercel.methods.AccessGroups.createAccessGroupWithRawResponse(
                 clientConfig,
@@ -439,13 +465,13 @@ class AccessGroupsNamespace(private val clientConfig: ClientConfig) {
                 slug,
                 projects,
                 membersToAdd,
-                options
+                options,
             )
         }
 
         /**
-         * Lists the projects associated with an access group. Use `limit` to control the number of project assignments
-         * returned and `next` to continue through the cursor-based results.
+         * Lists the projects associated with an access group. Use `limit` to control the number of
+         * project assignments returned and `next` to continue through the cursor-based results.
          *
          * List projects of an access group
          */
@@ -455,22 +481,25 @@ class AccessGroupsNamespace(private val clientConfig: ClientConfig) {
             next: String? = null,
             teamId: String? = null,
             slug: String? = null,
-            options: RequestOptions? = null
-        ): SdkResponse<dev.octri.showcase.vercel.methods.AccessGroups.ListAccessGroupProjectsResponse> {
-            return dev.octri.showcase.vercel.methods.AccessGroups.listAccessGroupProjectsWithRawResponse(
-                clientConfig,
-                idOrName,
-                limit,
-                next,
-                teamId,
-                slug,
-                options
-            )
+            options: RequestOptions? = null,
+        ): SdkResponse<
+            dev.octri.showcase.vercel.methods.AccessGroups.ListAccessGroupProjectsResponse
+        > {
+            return dev.octri.showcase.vercel.methods.AccessGroups
+                .listAccessGroupProjectsWithRawResponse(
+                    clientConfig,
+                    idOrName,
+                    limit,
+                    next,
+                    teamId,
+                    slug,
+                    options,
+                )
         }
 
         /**
-         * Adds a project and its role to an access group. Provide both `projectId` and `role`; the role must be one of
-         * the supported project roles.
+         * Adds a project and its role to an access group. Provide both `projectId` and `role`; the
+         * role must be one of the supported project roles.
          *
          * Allows creation of an access group project
          */
@@ -480,22 +509,25 @@ class AccessGroupsNamespace(private val clientConfig: ClientConfig) {
             role: CreateAccessGroupProjectRoleEnum,
             teamId: String? = null,
             slug: String? = null,
-            options: RequestOptions? = null
-        ): SdkResponse<dev.octri.showcase.vercel.methods.AccessGroups.CreateAccessGroupProjectResponse> {
-            return dev.octri.showcase.vercel.methods.AccessGroups.createAccessGroupProjectWithRawResponse(
-                clientConfig,
-                accessGroupIdOrName,
-                projectId,
-                role,
-                teamId,
-                slug,
-                options
-            )
+            options: RequestOptions? = null,
+        ): SdkResponse<
+            dev.octri.showcase.vercel.methods.AccessGroups.CreateAccessGroupProjectResponse
+        > {
+            return dev.octri.showcase.vercel.methods.AccessGroups
+                .createAccessGroupProjectWithRawResponse(
+                    clientConfig,
+                    accessGroupIdOrName,
+                    projectId,
+                    role,
+                    teamId,
+                    slug,
+                    options,
+                )
         }
 
         /**
-         * Retrieves a project's assignment in an access group. Use both `accessGroupIdOrName` and `projectId` to
-         * identify the association you want to read.
+         * Retrieves a project's assignment in an access group. Use both `accessGroupIdOrName` and
+         * `projectId` to identify the association you want to read.
          *
          * Allows reading an access group project
          */
@@ -504,21 +536,24 @@ class AccessGroupsNamespace(private val clientConfig: ClientConfig) {
             projectId: String,
             teamId: String? = null,
             slug: String? = null,
-            options: RequestOptions? = null
-        ): SdkResponse<dev.octri.showcase.vercel.methods.AccessGroups.ReadAccessGroupProjectResponse> {
-            return dev.octri.showcase.vercel.methods.AccessGroups.readAccessGroupProjectWithRawResponse(
-                clientConfig,
-                accessGroupIdOrName,
-                projectId,
-                teamId,
-                slug,
-                options
-            )
+            options: RequestOptions? = null,
+        ): SdkResponse<
+            dev.octri.showcase.vercel.methods.AccessGroups.ReadAccessGroupProjectResponse
+        > {
+            return dev.octri.showcase.vercel.methods.AccessGroups
+                .readAccessGroupProjectWithRawResponse(
+                    clientConfig,
+                    accessGroupIdOrName,
+                    projectId,
+                    teamId,
+                    slug,
+                    options,
+                )
         }
 
         /**
-         * Updates the role assigned to a project in an access group. Supply `role` with a supported project role, or
-         * null to remove the project-level role.
+         * Updates the role assigned to a project in an access group. Supply `role` with a supported
+         * project role, or null to remove the project-level role.
          *
          * Allows update of an access group project
          */
@@ -528,22 +563,26 @@ class AccessGroupsNamespace(private val clientConfig: ClientConfig) {
             role: UpdateAccessGroupProjectRoleEnum,
             teamId: String? = null,
             slug: String? = null,
-            options: RequestOptions? = null
-        ): SdkResponse<dev.octri.showcase.vercel.methods.AccessGroups.UpdateAccessGroupProjectResponse> {
-            return dev.octri.showcase.vercel.methods.AccessGroups.updateAccessGroupProjectWithRawResponse(
-                clientConfig,
-                accessGroupIdOrName,
-                projectId,
-                role,
-                teamId,
-                slug,
-                options
-            )
+            options: RequestOptions? = null,
+        ): SdkResponse<
+            dev.octri.showcase.vercel.methods.AccessGroups.UpdateAccessGroupProjectResponse
+        > {
+            return dev.octri.showcase.vercel.methods.AccessGroups
+                .updateAccessGroupProjectWithRawResponse(
+                    clientConfig,
+                    accessGroupIdOrName,
+                    projectId,
+                    role,
+                    teamId,
+                    slug,
+                    options,
+                )
         }
 
         /**
-         * Deletes a project association from an access group. Use `accessGroupIdOrName` and `projectId` to identify the
-         * association, and optionally specify the team context with `teamId` or `slug`.
+         * Deletes a project association from an access group. Use `accessGroupIdOrName` and
+         * `projectId` to identify the association, and optionally specify the team context with
+         * `teamId` or `slug`.
          *
          * Allows deletion of an access group project
          */
@@ -552,17 +591,17 @@ class AccessGroupsNamespace(private val clientConfig: ClientConfig) {
             projectId: String,
             teamId: String? = null,
             slug: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Unit> {
-            return dev.octri.showcase.vercel.methods.AccessGroups.deleteAccessGroupProjectWithRawResponse(
-                clientConfig,
-                accessGroupIdOrName,
-                projectId,
-                teamId,
-                slug,
-                options
-            )
+            return dev.octri.showcase.vercel.methods.AccessGroups
+                .deleteAccessGroupProjectWithRawResponse(
+                    clientConfig,
+                    accessGroupIdOrName,
+                    projectId,
+                    teamId,
+                    slug,
+                    options,
+                )
         }
-
     }
 }

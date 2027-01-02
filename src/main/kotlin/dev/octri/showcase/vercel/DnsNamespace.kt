@@ -10,11 +10,11 @@ import dev.octri.showcase.vercel.models.UpdateRecordTypeEnum
 
 class DnsNamespace(private val clientConfig: ClientConfig) {
     /**
-     * Lists DNS records created for a domain. Use `limit` to control the number of records returned and `since` or
-     * `until` to filter by JavaScript timestamps. The default limit is 20 records.
+     * Lists DNS records created for a domain. Use `limit` to control the number of records returned
+     * and `since` or `until` to filter by JavaScript timestamps. The default limit is 20 records.
      *
-     * Retrieves a list of DNS records created for a domain name. By default it returns 20 records if no limit is
-     * provided. The rest can be retrieved using the pagination options.
+     * Retrieves a list of DNS records created for a domain name. By default it returns 20 records
+     * if no limit is provided. The rest can be retrieved using the pagination options.
      */
     suspend fun getRecords(
         domain: String,
@@ -23,7 +23,7 @@ class DnsNamespace(private val clientConfig: ClientConfig) {
         until: String? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): GetRecordsResponse {
         return dev.octri.showcase.vercel.methods.Dns.getRecords(
             clientConfig,
@@ -33,13 +33,14 @@ class DnsNamespace(private val clientConfig: ClientConfig) {
             until,
             teamId,
             slug,
-            options
+            options,
         )
     }
 
     /**
-     * Creates a DNS record for a domain. Provide the record `type`, `name`, and `value`; the accepted fields and value
-     * format depend on the record type. The response includes the identifier of the newly created record.
+     * Creates a DNS record for a domain. Provide the record `type`, `name`, and `value`; the
+     * accepted fields and value format depend on the record type. The response includes the
+     * identifier of the newly created record.
      *
      * Creates a DNS record for a domain.
      */
@@ -48,15 +49,22 @@ class DnsNamespace(private val clientConfig: ClientConfig) {
         type: CreateRecordTypeEnum,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CreateRecordResponse {
-        return dev.octri.showcase.vercel.methods.Dns.createRecord(clientConfig, domain, type, teamId, slug, options)
+        return dev.octri.showcase.vercel.methods.Dns.createRecord(
+            clientConfig,
+            domain,
+            type,
+            teamId,
+            slug,
+            options,
+        )
     }
 
     /**
-     * Updates an existing DNS record for a domain. Supply only the record properties you want to change, such as its
-     * `name`, `value`, or `ttl`; record-specific data can be provided through `srv` or `https`. The response contains
-     * the updated DNS record.
+     * Updates an existing DNS record for a domain. Supply only the record properties you want to
+     * change, such as its `name`, `value`, or `ttl`; record-specific data can be provided through
+     * `srv` or `https`. The response contains the updated DNS record.
      *
      * Updates an existing DNS record for a domain name.
      */
@@ -72,7 +80,7 @@ class DnsNamespace(private val clientConfig: ClientConfig) {
         srv: dev.octri.showcase.vercel.methods.Dns.UpdateRecordSrv? = null,
         https: dev.octri.showcase.vercel.methods.Dns.UpdateRecordHttps? = null,
         comment: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.vercel.methods.Dns.UpdateRecordResponse {
         return dev.octri.showcase.vercel.methods.Dns.updateRecord(
             clientConfig,
@@ -87,13 +95,13 @@ class DnsNamespace(private val clientConfig: ClientConfig) {
             srv,
             https,
             comment,
-            options
+            options,
         )
     }
 
     /**
-     * Deletes an existing DNS record from a domain. Supply the domain and record identifiers to select the record to
-     * remove. The response confirms removal of the specified record.
+     * Deletes an existing DNS record from a domain. Supply the domain and record identifiers to
+     * select the record to remove. The response confirms removal of the specified record.
      *
      * Removes an existing DNS record from a domain name.
      */
@@ -102,22 +110,35 @@ class DnsNamespace(private val clientConfig: ClientConfig) {
         recordId: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Map<String, Any> {
-        return dev.octri.showcase.vercel.methods.Dns.removeRecord(clientConfig, domain, recordId, teamId, slug, options)
+        return dev.octri.showcase.vercel.methods.Dns.removeRecord(
+            clientConfig,
+            domain,
+            recordId,
+            teamId,
+            slug,
+            options,
+        )
     }
 
-    /** These operations, each returning its [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * These operations, each returning its [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun withRawResponse(): WithRawResponse = WithRawResponse(clientConfig)
 
-    /** The operations of [DnsNamespace], returning the [SdkResponse] envelope around each result. */
+    /**
+     * The operations of [DnsNamespace], returning the [SdkResponse] envelope around each result.
+     */
     class WithRawResponse internal constructor(private val clientConfig: ClientConfig) {
         /**
-         * Lists DNS records created for a domain. Use `limit` to control the number of records returned and `since` or
-         * `until` to filter by JavaScript timestamps. The default limit is 20 records.
+         * Lists DNS records created for a domain. Use `limit` to control the number of records
+         * returned and `since` or `until` to filter by JavaScript timestamps. The default limit is
+         * 20 records.
          *
-         * Retrieves a list of DNS records created for a domain name. By default it returns 20 records if no limit is
-         * provided. The rest can be retrieved using the pagination options.
+         * Retrieves a list of DNS records created for a domain name. By default it returns 20
+         * records if no limit is provided. The rest can be retrieved using the pagination options.
          */
         suspend fun getRecords(
             domain: String,
@@ -126,7 +147,7 @@ class DnsNamespace(private val clientConfig: ClientConfig) {
             until: String? = null,
             teamId: String? = null,
             slug: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<GetRecordsResponse> {
             return dev.octri.showcase.vercel.methods.Dns.getRecordsWithRawResponse(
                 clientConfig,
@@ -136,13 +157,14 @@ class DnsNamespace(private val clientConfig: ClientConfig) {
                 until,
                 teamId,
                 slug,
-                options
+                options,
             )
         }
 
         /**
-         * Creates a DNS record for a domain. Provide the record `type`, `name`, and `value`; the accepted fields and
-         * value format depend on the record type. The response includes the identifier of the newly created record.
+         * Creates a DNS record for a domain. Provide the record `type`, `name`, and `value`; the
+         * accepted fields and value format depend on the record type. The response includes the
+         * identifier of the newly created record.
          *
          * Creates a DNS record for a domain.
          */
@@ -151,7 +173,7 @@ class DnsNamespace(private val clientConfig: ClientConfig) {
             type: CreateRecordTypeEnum,
             teamId: String? = null,
             slug: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<CreateRecordResponse> {
             return dev.octri.showcase.vercel.methods.Dns.createRecordWithRawResponse(
                 clientConfig,
@@ -159,14 +181,14 @@ class DnsNamespace(private val clientConfig: ClientConfig) {
                 type,
                 teamId,
                 slug,
-                options
+                options,
             )
         }
 
         /**
-         * Updates an existing DNS record for a domain. Supply only the record properties you want to change, such as
-         * its `name`, `value`, or `ttl`; record-specific data can be provided through `srv` or `https`. The response
-         * contains the updated DNS record.
+         * Updates an existing DNS record for a domain. Supply only the record properties you want
+         * to change, such as its `name`, `value`, or `ttl`; record-specific data can be provided
+         * through `srv` or `https`. The response contains the updated DNS record.
          *
          * Updates an existing DNS record for a domain name.
          */
@@ -182,7 +204,7 @@ class DnsNamespace(private val clientConfig: ClientConfig) {
             srv: dev.octri.showcase.vercel.methods.Dns.UpdateRecordSrv? = null,
             https: dev.octri.showcase.vercel.methods.Dns.UpdateRecordHttps? = null,
             comment: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<dev.octri.showcase.vercel.methods.Dns.UpdateRecordResponse> {
             return dev.octri.showcase.vercel.methods.Dns.updateRecordWithRawResponse(
                 clientConfig,
@@ -197,13 +219,13 @@ class DnsNamespace(private val clientConfig: ClientConfig) {
                 srv,
                 https,
                 comment,
-                options
+                options,
             )
         }
 
         /**
-         * Deletes an existing DNS record from a domain. Supply the domain and record identifiers to select the record
-         * to remove. The response confirms removal of the specified record.
+         * Deletes an existing DNS record from a domain. Supply the domain and record identifiers to
+         * select the record to remove. The response confirms removal of the specified record.
          *
          * Removes an existing DNS record from a domain name.
          */
@@ -212,7 +234,7 @@ class DnsNamespace(private val clientConfig: ClientConfig) {
             recordId: String,
             teamId: String? = null,
             slug: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Map<String, Any>> {
             return dev.octri.showcase.vercel.methods.Dns.removeRecordWithRawResponse(
                 clientConfig,
@@ -220,9 +242,8 @@ class DnsNamespace(private val clientConfig: ClientConfig) {
                 recordId,
                 teamId,
                 slug,
-                options
+                options,
             )
         }
-
     }
 }

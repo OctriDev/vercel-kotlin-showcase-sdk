@@ -12,65 +12,49 @@ import com.fasterxml.jackson.databind.JsonDeserializer
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import dev.octri.showcase.vercel.SdkResource
 
-/**
- * A single image with its tags, status and resolved Dockerfile layer history.
- */
+/** A single image with its tags, status and resolved Dockerfile layer history. */
 data class VcrImageDetail(
-    /**
-     * ISO 8601 timestamp of when the image was created.
-     */
+    /** ISO 8601 timestamp of when the image was created. */
     val createdAt: String,
-    /**
-     * Internal identifier of the image.
-     */
+    /** Internal identifier of the image. */
     val id: String,
     /**
-     * Whether the manifest is a multi-platform image index, a single-platform image manifest or an attestation.
+     * Whether the manifest is a multi-platform image index, a single-platform image manifest or an
+     * attestation.
      */
     val kind: VcrImageDetailKindEnum,
     val layers: List<VcrImageLayer>,
-    /**
-     * SHA-256 digest of the image manifest.
-     */
+    /** SHA-256 digest of the image manifest. */
     val manifestDigest: String,
-    /**
-     * Identifier of the repository the image belongs to.
-     */
+    /** Identifier of the repository the image belongs to. */
     val repositoryId: String,
     /**
-     * Total size in bytes of the image's resources (manifest, config and layer blobs) stored by the registry.
+     * Total size in bytes of the image's resources (manifest, config and layer blobs) stored by the
+     * registry.
      */
     val sizeInBytes: Double,
-    /**
-     * VHS-readiness status, or `null` for a multi-platform index.
-     */
+    /** VHS-readiness status, or `null` for a multi-platform index. */
     @get:JsonInclude val status: VcrImageDetailStatusEnum?,
-    /**
-     * Tags pointing at this image's manifest.
-     */
+    /** Tags pointing at this image's manifest. */
     val tags: List<String>,
-    /**
-     * CPU architecture the manifest targets. Only present for single-platform manifests.
-     */
+    /** CPU architecture the manifest targets. Only present for single-platform manifests. */
     val arch: String? = null,
-    /**
-     * Operating system the manifest targets. Only present for single-platform manifests.
-     */
+    /** Operating system the manifest targets. Only present for single-platform manifests. */
     val platform: String? = null,
-    /**
-     * Identifier of the actor that pushed the image.
-     */
-    val pushedBy: String? = null
+    /** Identifier of the actor that pushed the image. */
+    val pushedBy: String? = null,
 ) : SdkResource()
 
 /**
- * Whether the manifest is a multi-platform image index, a single-platform image manifest or an attestation.
+ * Whether the manifest is a multi-platform image index, a single-platform image manifest or an
+ * attestation.
  */
-class VcrImageDetailKindEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is VcrImageDetailKindEnum && value == other.value
+class VcrImageDetailKindEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is VcrImageDetailKindEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -80,18 +64,18 @@ class VcrImageDetailKindEnum private constructor(
         @JvmField val MANIFEST = VcrImageDetailKindEnum("manifest")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = VcrImageDetailKindEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = VcrImageDetailKindEnum(value)
     }
 }
 
-/**
- * VHS-readiness status, or `null` for a multi-platform index.
- */
-class VcrImageDetailStatusEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is VcrImageDetailStatusEnum && value == other.value
+/** VHS-readiness status, or `null` for a multi-platform index. */
+class VcrImageDetailStatusEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is VcrImageDetailStatusEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -102,33 +86,32 @@ class VcrImageDetailStatusEnum private constructor(
         @JvmField val UNOPTIMIZED = VcrImageDetailStatusEnum("unoptimized")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = VcrImageDetailStatusEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = VcrImageDetailStatusEnum(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class VcrImageLayerFrom(
     @get:JsonInclude val createdBy: String?,
     @get:JsonInclude val digest: String?,
-    /**
-     * Docker/OCI build instruction associated with an image layer.
-     */
+    /** Docker/OCI build instruction associated with an image layer. */
     val operation: VcrImageLayerFromOperationEnum,
     @get:JsonInclude val sizeBytes: Double?,
     @get:JsonInclude val baseImage: String?,
     val collapsedDigests: List<String>,
     val collapsedLayerCount: Double,
-    val type: VcrImageLayerFromTypeEnum
+    val type: VcrImageLayerFromTypeEnum,
 ) : SdkResource(), VcrImageLayer
 
-/**
- * Docker/OCI build instruction associated with an image layer.
- */
-class VcrImageLayerFromOperationEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is VcrImageLayerFromOperationEnum && value == other.value
+/** Docker/OCI build instruction associated with an image layer. */
+class VcrImageLayerFromOperationEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is VcrImageLayerFromOperationEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -153,15 +136,17 @@ class VcrImageLayerFromOperationEnum private constructor(
         @JvmField val WORKDIR = VcrImageLayerFromOperationEnum("WORKDIR")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = VcrImageLayerFromOperationEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = VcrImageLayerFromOperationEnum(value)
     }
 }
 
-class VcrImageLayerFromTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is VcrImageLayerFromTypeEnum && value == other.value
+class VcrImageLayerFromTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is VcrImageLayerFromTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -169,31 +154,30 @@ class VcrImageLayerFromTypeEnum private constructor(
         @JvmField val FROM = VcrImageLayerFromTypeEnum("FROM")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = VcrImageLayerFromTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = VcrImageLayerFromTypeEnum(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class VcrImageLayerRun(
     @get:JsonInclude val createdBy: String?,
     @get:JsonInclude val digest: String?,
-    /**
-     * Docker/OCI build instruction associated with an image layer.
-     */
+    /** Docker/OCI build instruction associated with an image layer. */
     val operation: VcrImageLayerRunOperationEnum,
     @get:JsonInclude val sizeBytes: Double?,
     @get:JsonInclude val command: String?,
-    val type: VcrImageLayerRunTypeEnum
+    val type: VcrImageLayerRunTypeEnum,
 ) : SdkResource(), VcrImageLayer
 
-/**
- * Docker/OCI build instruction associated with an image layer.
- */
-class VcrImageLayerRunOperationEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is VcrImageLayerRunOperationEnum && value == other.value
+/** Docker/OCI build instruction associated with an image layer. */
+class VcrImageLayerRunOperationEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is VcrImageLayerRunOperationEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -218,15 +202,17 @@ class VcrImageLayerRunOperationEnum private constructor(
         @JvmField val WORKDIR = VcrImageLayerRunOperationEnum("WORKDIR")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = VcrImageLayerRunOperationEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = VcrImageLayerRunOperationEnum(value)
     }
 }
 
-class VcrImageLayerRunTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is VcrImageLayerRunTypeEnum && value == other.value
+class VcrImageLayerRunTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is VcrImageLayerRunTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -234,31 +220,30 @@ class VcrImageLayerRunTypeEnum private constructor(
         @JvmField val RUN = VcrImageLayerRunTypeEnum("RUN")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = VcrImageLayerRunTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = VcrImageLayerRunTypeEnum(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class VcrImageLayerEnv(
     @get:JsonInclude val createdBy: String?,
     @get:JsonInclude val digest: String?,
-    /**
-     * Docker/OCI build instruction associated with an image layer.
-     */
+    /** Docker/OCI build instruction associated with an image layer. */
     val operation: VcrImageLayerEnvOperationEnum,
     @get:JsonInclude val sizeBytes: Double?,
     @get:JsonInclude val env: String?,
-    val type: VcrImageLayerEnvTypeEnum
+    val type: VcrImageLayerEnvTypeEnum,
 ) : SdkResource(), VcrImageLayer
 
-/**
- * Docker/OCI build instruction associated with an image layer.
- */
-class VcrImageLayerEnvOperationEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is VcrImageLayerEnvOperationEnum && value == other.value
+/** Docker/OCI build instruction associated with an image layer. */
+class VcrImageLayerEnvOperationEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is VcrImageLayerEnvOperationEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -283,15 +268,17 @@ class VcrImageLayerEnvOperationEnum private constructor(
         @JvmField val WORKDIR = VcrImageLayerEnvOperationEnum("WORKDIR")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = VcrImageLayerEnvOperationEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = VcrImageLayerEnvOperationEnum(value)
     }
 }
 
-class VcrImageLayerEnvTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is VcrImageLayerEnvTypeEnum && value == other.value
+class VcrImageLayerEnvTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is VcrImageLayerEnvTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -299,31 +286,30 @@ class VcrImageLayerEnvTypeEnum private constructor(
         @JvmField val ENV = VcrImageLayerEnvTypeEnum("ENV")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = VcrImageLayerEnvTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = VcrImageLayerEnvTypeEnum(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class VcrImageLayerWithValue(
     @get:JsonInclude val createdBy: String?,
     @get:JsonInclude val digest: String?,
-    /**
-     * Docker/OCI build instruction associated with an image layer.
-     */
+    /** Docker/OCI build instruction associated with an image layer. */
     val operation: VcrImageLayerWithValueOperationEnum,
     @get:JsonInclude val sizeBytes: Double?,
     val type: VcrImageLayerWithValueTypeEnum,
-    @get:JsonInclude val value: String?
+    @get:JsonInclude val value: String?,
 ) : SdkResource(), VcrImageLayer
 
-/**
- * Docker/OCI build instruction associated with an image layer.
- */
-class VcrImageLayerWithValueOperationEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is VcrImageLayerWithValueOperationEnum && value == other.value
+/** Docker/OCI build instruction associated with an image layer. */
+class VcrImageLayerWithValueOperationEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is VcrImageLayerWithValueOperationEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -348,15 +334,17 @@ class VcrImageLayerWithValueOperationEnum private constructor(
         @JvmField val WORKDIR = VcrImageLayerWithValueOperationEnum("WORKDIR")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = VcrImageLayerWithValueOperationEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = VcrImageLayerWithValueOperationEnum(value)
     }
 }
 
-class VcrImageLayerWithValueTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is VcrImageLayerWithValueTypeEnum && value == other.value
+class VcrImageLayerWithValueTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is VcrImageLayerWithValueTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -378,7 +366,8 @@ class VcrImageLayerWithValueTypeEnum private constructor(
         @JvmField val WORKDIR = VcrImageLayerWithValueTypeEnum("WORKDIR")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = VcrImageLayerWithValueTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = VcrImageLayerWithValueTypeEnum(value)
     }
 }
 
@@ -387,6 +376,6 @@ class VcrImageLayerWithValueTypeEnum private constructor(
     JsonSubTypes.Type(value = VcrImageLayerFrom::class),
     JsonSubTypes.Type(value = VcrImageLayerRun::class),
     JsonSubTypes.Type(value = VcrImageLayerEnv::class),
-    JsonSubTypes.Type(value = VcrImageLayerWithValue::class)
+    JsonSubTypes.Type(value = VcrImageLayerWithValue::class),
 )
 sealed interface VcrImageLayer

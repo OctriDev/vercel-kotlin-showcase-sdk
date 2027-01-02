@@ -8,58 +8,52 @@ import com.fasterxml.jackson.annotation.JsonProperty
 import com.fasterxml.jackson.annotation.JsonValue
 import dev.octri.showcase.vercel.SdkResource
 
-/**
- * HTTP header injection rules for outgoing requests matching specific domains.
- */
+/** HTTP header injection rules for outgoing requests matching specific domains. */
 data class SandboxInjectionRule(
     /**
-     * The domain (or pattern) that this injection rule applies to. Supports wildcards like *.vercel.com.
+     * The domain (or pattern) that this injection rule applies to. Supports wildcards like
+     * *.vercel.com.
      */
     val domain: String,
     /**
      * The names of HTTP headers that have value that will be injected for requests to this domain.
      */
-    val headerNames: List<String>? = null
+    val headerNames: List<String>? = null,
 ) : SdkResource()
 
-/**
- * The network policy applied to this sandbox, if any.
- */
+/** The network policy applied to this sandbox, if any. */
 data class SandboxNetworkPolicy(
     /**
-     * The network policy mode. - 'allow-all': All traffic is allowed. - 'deny-all': All traffic is blocked. - 'custom':
-     * Traffic is controlled by explicit allow/deny rules.
+     * The network policy mode. - 'allow-all': All traffic is allowed. - 'deny-all': All traffic is
+     * blocked. - 'custom': Traffic is controlled by explicit allow/deny rules.
      */
     val mode: SandboxNetworkPolicyModeEnum,
-    /**
-     * List of IP address ranges (in CIDR notation) the sandbox is allowed to connect to.
-     */
+    /** List of IP address ranges (in CIDR notation) the sandbox is allowed to connect to. */
     @JsonProperty("allowedCIDRs") val allowedCidrs: List<String>? = null,
     /**
-     * List of domain names the sandbox is allowed to connect to. Supports wildcard patterns (e.g., "*.vercel.com"
-     * matches all subdomains).
+     * List of domain names the sandbox is allowed to connect to. Supports wildcard patterns (e.g.,
+     * "*.vercel.com" matches all subdomains).
      */
     val allowedDomains: List<String>? = null,
     /**
-     * List of IP address ranges (in CIDR notation) the sandbox is blocked from connecting to. These rules take
-     * precedence over all allowed rules.
+     * List of IP address ranges (in CIDR notation) the sandbox is blocked from connecting to. These
+     * rules take precedence over all allowed rules.
      */
     @JsonProperty("deniedCIDRs") val deniedCidrs: List<String>? = null,
-    /**
-     * HTTP header injection rules for outgoing requests matching specific domains.
-     */
-    val injectionRules: List<SandboxInjectionRule>? = null
+    /** HTTP header injection rules for outgoing requests matching specific domains. */
+    val injectionRules: List<SandboxInjectionRule>? = null,
 ) : SdkResource()
 
 /**
- * The network policy mode. - 'allow-all': All traffic is allowed. - 'deny-all': All traffic is blocked. - 'custom':
- * Traffic is controlled by explicit allow/deny rules.
+ * The network policy mode. - 'allow-all': All traffic is allowed. - 'deny-all': All traffic is
+ * blocked. - 'custom': Traffic is controlled by explicit allow/deny rules.
  */
-class SandboxNetworkPolicyModeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is SandboxNetworkPolicyModeEnum && value == other.value
+class SandboxNetworkPolicyModeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is SandboxNetworkPolicyModeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -69,28 +63,19 @@ class SandboxNetworkPolicyModeEnum private constructor(
         @JvmField val DENY_ALL = SandboxNetworkPolicyModeEnum("deny-all")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = SandboxNetworkPolicyModeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = SandboxNetworkPolicyModeEnum(value)
     }
 }
 
-/**
- * This object represents a public route in a Vercel Sandbox.
- */
+/** This object represents a public route in a Vercel Sandbox. */
 data class SandboxPublicRoute(
-    /**
-     * The user port number that the route is mapped to.
-     */
+    /** The user port number that the route is mapped to. */
     val port: Double,
-    /**
-     * The subdomain assigned to this route.
-     */
+    /** The subdomain assigned to this route. */
     val subdomain: String,
-    /**
-     * A public URL to access the corresponding port in the Sandbox.
-     */
+    /** A public URL to access the corresponding port in the Sandbox. */
     val url: String,
-    /**
-     * Whether the route is reserved by the system (e.g. for internal use).
-     */
-    val system: Boolean? = null
+    /** Whether the route is reserved by the system (e.g. for internal use). */
+    val system: Boolean? = null,
 ) : SdkResource()

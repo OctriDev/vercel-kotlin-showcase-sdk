@@ -18,7 +18,8 @@ import com.fasterxml.jackson.databind.exc.MismatchedInputException
 import dev.octri.showcase.vercel.SdkOpenBranch
 import dev.octri.showcase.vercel.SdkResource
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class CreateConnectorAuthorizationRequestRequestSubjectTypeApp(
     val type: CreateConnectorAuthorizationRequestRequestSubjectTypeAppTypeEnum
 ) : SdkResource(), SdkOpenBranch, CreateConnectorAuthorizationRequestRequestSubject {
@@ -27,12 +28,14 @@ data class CreateConnectorAuthorizationRequestRequestSubjectTypeApp(
     override val additionalProperties: MutableMap<String, Any?> = linkedMapOf()
 }
 
-class CreateConnectorAuthorizationRequestRequestSubjectTypeAppTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class CreateConnectorAuthorizationRequestRequestSubjectTypeAppTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is CreateConnectorAuthorizationRequestRequestSubjectTypeAppTypeEnum && value == other.value
+        other is CreateConnectorAuthorizationRequestRequestSubjectTypeAppTypeEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -41,98 +44,115 @@ class CreateConnectorAuthorizationRequestRequestSubjectTypeAppTypeEnum private c
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = CreateConnectorAuthorizationRequestRequestSubjectTypeAppTypeEnum(value)
+        fun fromValue(value: String) =
+            CreateConnectorAuthorizationRequestRequestSubjectTypeAppTypeEnum(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class CreateConnectorAuthorizationRequestRequestSubjectTypeUser(
     val type: CreateConnectorAuthorizationRequestRequestSubjectTypeUserTypeEnum,
     val id: String? = null,
-    val issuer: String? = null
+    val issuer: String? = null,
 ) : SdkResource(), SdkOpenBranch, CreateConnectorAuthorizationRequestRequestSubject {
     @field:JsonAnySetter
     @get:JsonAnyGetter
     override val additionalProperties: MutableMap<String, Any?> = linkedMapOf()
 }
 
-class CreateConnectorAuthorizationRequestRequestSubjectTypeUserTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class CreateConnectorAuthorizationRequestRequestSubjectTypeUserTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is CreateConnectorAuthorizationRequestRequestSubjectTypeUserTypeEnum && value == other.value
+        other is CreateConnectorAuthorizationRequestRequestSubjectTypeUserTypeEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val USER = CreateConnectorAuthorizationRequestRequestSubjectTypeUserTypeEnum("user")
+        @JvmField
+        val USER = CreateConnectorAuthorizationRequestRequestSubjectTypeUserTypeEnum("user")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = CreateConnectorAuthorizationRequestRequestSubjectTypeUserTypeEnum(value)
+        fun fromValue(value: String) =
+            CreateConnectorAuthorizationRequestRequestSubjectTypeUserTypeEnum(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class CreateConnectorAuthorizationRequestRequestSubjectTypeJwtBearer(
     val type: CreateConnectorAuthorizationRequestRequestSubjectTypeJwtBearerTypeEnum,
     val sub: String? = null,
     val iss: String? = null,
     val aud: String? = null,
-    val additionalClaims: Map<String, Any>? = null
+    val additionalClaims: Map<String, Any>? = null,
 ) : SdkResource(), SdkOpenBranch, CreateConnectorAuthorizationRequestRequestSubject {
     @field:JsonAnySetter
     @get:JsonAnyGetter
     override val additionalProperties: MutableMap<String, Any?> = linkedMapOf()
 }
 
-class CreateConnectorAuthorizationRequestRequestSubjectTypeJwtBearerTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class CreateConnectorAuthorizationRequestRequestSubjectTypeJwtBearerTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is CreateConnectorAuthorizationRequestRequestSubjectTypeJwtBearerTypeEnum && value == other.value
+        other is CreateConnectorAuthorizationRequestRequestSubjectTypeJwtBearerTypeEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val JWT_BEARER = CreateConnectorAuthorizationRequestRequestSubjectTypeJwtBearerTypeEnum("jwt-bearer")
+        @JvmField
+        val JWT_BEARER =
+            CreateConnectorAuthorizationRequestRequestSubjectTypeJwtBearerTypeEnum("jwt-bearer")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = CreateConnectorAuthorizationRequestRequestSubjectTypeJwtBearerTypeEnum(value)
+        fun fromValue(value: String) =
+            CreateConnectorAuthorizationRequestRequestSubjectTypeJwtBearerTypeEnum(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class CreateConnectorAuthorizationRequestRequestSubjectTypeToken(
     val type: CreateConnectorAuthorizationRequestRequestSubjectTypeTokenTypeEnum,
-    val token: String
+    val token: String,
 ) : SdkResource(), CreateConnectorAuthorizationRequestRequestSubject
 
-class CreateConnectorAuthorizationRequestRequestSubjectTypeTokenTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class CreateConnectorAuthorizationRequestRequestSubjectTypeTokenTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is CreateConnectorAuthorizationRequestRequestSubjectTypeTokenTypeEnum && value == other.value
+        other is CreateConnectorAuthorizationRequestRequestSubjectTypeTokenTypeEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val TOKEN = CreateConnectorAuthorizationRequestRequestSubjectTypeTokenTypeEnum("token")
+        @JvmField
+        val TOKEN = CreateConnectorAuthorizationRequestRequestSubjectTypeTokenTypeEnum("token")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = CreateConnectorAuthorizationRequestRequestSubjectTypeTokenTypeEnum(value)
+        fun fromValue(value: String) =
+            CreateConnectorAuthorizationRequestRequestSubjectTypeTokenTypeEnum(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-data class CreateConnectorAuthorizationRequestRequestSubjectTypeOther(
-    val type: String
-) : SdkResource(), SdkOpenBranch, CreateConnectorAuthorizationRequestRequestSubject {
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+data class CreateConnectorAuthorizationRequestRequestSubjectTypeOther(val type: String) :
+    SdkResource(), SdkOpenBranch, CreateConnectorAuthorizationRequestRequestSubject {
     @field:JsonAnySetter
     @get:JsonAnyGetter
     override val additionalProperties: MutableMap<String, Any?> = linkedMapOf()
@@ -148,39 +168,51 @@ sealed interface CreateConnectorAuthorizationRequestRequestSubject {
         ): CreateConnectorAuthorizationRequestRequestSubject {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val ownedType = CreateConnectorAuthorizationRequestRequestSubjectOwnedTypes.firstOrNull {
-                (keys, _) -> keys.any(node::has)
-            }?.second
-            val objectTypes: List<Class<out CreateConnectorAuthorizationRequestRequestSubject>> = listOf(
-                CreateConnectorAuthorizationRequestRequestSubjectTypeApp::class.java,
-                CreateConnectorAuthorizationRequestRequestSubjectTypeUser::class.java,
-                CreateConnectorAuthorizationRequestRequestSubjectTypeJwtBearer::class.java,
-                CreateConnectorAuthorizationRequestRequestSubjectTypeToken::class.java,
-                CreateConnectorAuthorizationRequestRequestSubjectTypeOther::class.java
-            )
-            dev.octri.showcase.vercel.sdkObjectBranch(
-                mapper,
-                node,
-                listOfNotNull(ownedType) + objectTypes
-            )?.let { return it }
+            val ownedType =
+                CreateConnectorAuthorizationRequestRequestSubjectOwnedTypes.firstOrNull { (keys, _)
+                        ->
+                        keys.any(node::has)
+                    }
+                    ?.second
+            val objectTypes: List<Class<out CreateConnectorAuthorizationRequestRequestSubject>> =
+                listOf(
+                    CreateConnectorAuthorizationRequestRequestSubjectTypeApp::class.java,
+                    CreateConnectorAuthorizationRequestRequestSubjectTypeUser::class.java,
+                    CreateConnectorAuthorizationRequestRequestSubjectTypeJwtBearer::class.java,
+                    CreateConnectorAuthorizationRequestRequestSubjectTypeToken::class.java,
+                    CreateConnectorAuthorizationRequestRequestSubjectTypeOther::class.java,
+                )
+            dev.octri.showcase.vercel
+                .sdkObjectBranch(
+                    mapper,
+                    node,
+                    listOfNotNull(ownedType) + objectTypes,
+                )
+                ?.let {
+                    return it
+                }
             return when {
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    CreateConnectorAuthorizationRequestRequestSubject::class.java,
-                    "no CreateConnectorAuthorizationRequestRequestSubject branch accepts this payload")
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        CreateConnectorAuthorizationRequestRequestSubject::class.java,
+                        "no CreateConnectorAuthorizationRequestRequestSubject branch accepts this payload",
+                    )
             }
         }
     }
 }
 
-internal val CreateConnectorAuthorizationRequestRequestSubjectOwnedTypes: List<Pair<List<String>, Class<out CreateConnectorAuthorizationRequestRequestSubject>>> =
+internal val CreateConnectorAuthorizationRequestRequestSubjectOwnedTypes:
+    List<Pair<List<String>, Class<out CreateConnectorAuthorizationRequestRequestSubject>>> =
     listOf(
-    listOf("id", "issuer") to CreateConnectorAuthorizationRequestRequestSubjectTypeUser::class.java,
-    listOf(
-        "sub",
-        "iss",
-        "aud",
-        "additionalClaims"
-    ) to CreateConnectorAuthorizationRequestRequestSubjectTypeJwtBearer::class.java,
-    listOf("token") to CreateConnectorAuthorizationRequestRequestSubjectTypeToken::class.java,
-)
+        listOf("id", "issuer") to
+            CreateConnectorAuthorizationRequestRequestSubjectTypeUser::class.java,
+        listOf(
+            "sub",
+            "iss",
+            "aud",
+            "additionalClaims",
+        ) to CreateConnectorAuthorizationRequestRequestSubjectTypeJwtBearer::class.java,
+        listOf("token") to CreateConnectorAuthorizationRequestRequestSubjectTypeToken::class.java,
+    )

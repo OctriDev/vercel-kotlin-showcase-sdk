@@ -17,8 +17,9 @@ import dev.octri.showcase.vercel.models.UpdateProjectCheckRequiresEnum
 
 class ChecksV2Namespace(private val clientConfig: ClientConfig) {
     /**
-     * Lists the checks configured for a project, with an optional filter for the deployment target that a check blocks.
-     * Use `blocks` to select a target, or omit it to retrieve checks without that filter.
+     * Lists the checks configured for a project, with an optional filter for the deployment target
+     * that a check blocks. Use `blocks` to select a target, or omit it to retrieve checks without
+     * that filter.
      *
      * List all checks for a project, optionally filtered by target.
      */
@@ -27,7 +28,7 @@ class ChecksV2Namespace(private val clientConfig: ClientConfig) {
         blocks: ListProjectChecksBlocks? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.vercel.methods.ChecksV2.ListProjectChecksResponse {
         return dev.octri.showcase.vercel.methods.ChecksV2.listProjectChecks(
             clientConfig,
@@ -35,14 +36,15 @@ class ChecksV2Namespace(private val clientConfig: ClientConfig) {
             blocks,
             teamId,
             slug,
-            options
+            options,
         )
     }
 
     /**
-     * Creates a check for a project. Provide `name` and `requires`, and configure its targets, source, blocking
-     * behavior, and timeout as needed. The check uses `deployment-url` for `requires`, `deployment-alias` for `blocks`,
-     * and 300 seconds for `timeout` when those fields are omitted.
+     * Creates a check for a project. Provide `name` and `requires`, and configure its targets,
+     * source, blocking behavior, and timeout as needed. The check uses `deployment-url` for
+     * `requires`, `deployment-alias` for `blocks`, and 300 seconds for `timeout` when those fields
+     * are omitted.
      *
      * Creates a new check for a project.
      */
@@ -57,7 +59,7 @@ class ChecksV2Namespace(private val clientConfig: ClientConfig) {
         blocks: CreateProjectCheckBlocksEnum? = null,
         source: CreateProjectCheckRequestSource? = null,
         timeout: Double? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.vercel.methods.ChecksV2.CreateProjectCheckResponse {
         return dev.octri.showcase.vercel.methods.ChecksV2.createProjectCheck(
             clientConfig,
@@ -71,13 +73,13 @@ class ChecksV2Namespace(private val clientConfig: ClientConfig) {
             blocks,
             source,
             timeout,
-            options
+            options,
         )
     }
 
     /**
-     * Retrieves the details of a single check configured for a project. Provide the project identifier or name and the
-     * check identifier to select the check you want to inspect.
+     * Retrieves the details of a single check configured for a project. Provide the project
+     * identifier or name and the check identifier to select the check you want to inspect.
      *
      * Return a detailed response for a single check.
      */
@@ -86,7 +88,7 @@ class ChecksV2Namespace(private val clientConfig: ClientConfig) {
         checkId: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.vercel.methods.ChecksV2.GetProjectCheckResponse {
         return dev.octri.showcase.vercel.methods.ChecksV2.getProjectCheck(
             clientConfig,
@@ -94,14 +96,15 @@ class ChecksV2Namespace(private val clientConfig: ClientConfig) {
             checkId,
             teamId,
             slug,
-            options
+            options,
         )
     }
 
     /**
-     * Updates a project check's configuration, including its name, targets, and deployment behavior. Supply only the
-     * properties you want to change; `requires`, `blocks`, and `timeout` have defaults when omitted. Use the project
-     * and check identifiers to select the check to update.
+     * Updates a project check's configuration, including its name, targets, and deployment
+     * behavior. Supply only the properties you want to change; `requires`, `blocks`, and `timeout`
+     * have defaults when omitted. Use the project and check identifiers to select the check to
+     * update.
      *
      * Update an existing check.
      */
@@ -116,7 +119,7 @@ class ChecksV2Namespace(private val clientConfig: ClientConfig) {
         targets: List<String>? = null,
         blocks: UpdateProjectCheckBlocksEnum? = null,
         timeout: Double? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.vercel.methods.ChecksV2.UpdateProjectCheckResponse {
         return dev.octri.showcase.vercel.methods.ChecksV2.updateProjectCheck(
             clientConfig,
@@ -130,13 +133,13 @@ class ChecksV2Namespace(private val clientConfig: ClientConfig) {
             targets,
             blocks,
             timeout,
-            options
+            options,
         )
     }
 
     /**
-     * Deletes a project check and all of its runs. Use the project and check identifiers to select the check to remove.
-     * The response confirms whether the deletion succeeded.
+     * Deletes a project check and all of its runs. Use the project and check identifiers to select
+     * the check to remove. The response confirms whether the deletion succeeded.
      *
      * Delete an existing check and all of its runs.
      */
@@ -145,7 +148,7 @@ class ChecksV2Namespace(private val clientConfig: ClientConfig) {
         checkId: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.vercel.methods.ChecksV2.DeleteProjectCheckResponse {
         return dev.octri.showcase.vercel.methods.ChecksV2.deleteProjectCheck(
             clientConfig,
@@ -153,13 +156,14 @@ class ChecksV2Namespace(private val clientConfig: ClientConfig) {
             checkId,
             teamId,
             slug,
-            options
+            options,
         )
     }
 
     /**
-     * Lists all runs associated with a project check. Use the project and check identifiers to select the check whose
-     * run history you need. The response groups the results in a `runs` array.
+     * Lists all runs associated with a project check. Use the project and check identifiers to
+     * select the check whose run history you need. The response groups the results in a `runs`
+     * array.
      *
      * List all runs associated with a given check.
      */
@@ -168,7 +172,7 @@ class ChecksV2Namespace(private val clientConfig: ClientConfig) {
         checkId: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.vercel.methods.ChecksV2.ListCheckRunsResponse {
         return dev.octri.showcase.vercel.methods.ChecksV2.listCheckRuns(
             clientConfig,
@@ -176,13 +180,14 @@ class ChecksV2Namespace(private val clientConfig: ClientConfig) {
             checkId,
             teamId,
             slug,
-            options
+            options,
         )
     }
 
     /**
-     * Lists all check runs associated with a deployment. Use `deploymentId` to select the deployment whose check runs
-     * you want to inspect. The response groups the results in a `runs` array.
+     * Lists all check runs associated with a deployment. Use `deploymentId` to select the
+     * deployment whose check runs you want to inspect. The response groups the results in a `runs`
+     * array.
      *
      * List all check runs for a deployment.
      */
@@ -190,21 +195,22 @@ class ChecksV2Namespace(private val clientConfig: ClientConfig) {
         deploymentId: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.vercel.methods.ChecksV2.ListDeploymentCheckRunsResponse {
         return dev.octri.showcase.vercel.methods.ChecksV2.listDeploymentCheckRuns(
             clientConfig,
             deploymentId,
             teamId,
             slug,
-            options
+            options,
         )
     }
 
     /**
-     * Creates a check run for a deployment. Supply `checkId` to associate the run with a project-level check; the
-     * request body is optional in the operation definition, but `checkId` is required when you provide a body. Use the
-     * deployment identifier to select the deployment for the new run.
+     * Creates a check run for a deployment. Supply `checkId` to associate the run with a
+     * project-level check; the request body is optional in the operation definition, but `checkId`
+     * is required when you provide a body. Use the deployment identifier to select the deployment
+     * for the new run.
      *
      * Creates a new check run for a deployment.
      */
@@ -213,7 +219,7 @@ class ChecksV2Namespace(private val clientConfig: ClientConfig) {
         checkId: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CreateDeploymentCheckRunResponse {
         return dev.octri.showcase.vercel.methods.ChecksV2.createDeploymentCheckRun(
             clientConfig,
@@ -221,14 +227,14 @@ class ChecksV2Namespace(private val clientConfig: ClientConfig) {
             checkId,
             teamId,
             slug,
-            options
+            options,
         )
     }
 
     /**
-     * Retrieves a single check run for a deployment. Use the deployment and check run identifiers to select the record.
-     * The response includes the run details and supports both runs backed by a project-level check and Vercel CI runs
-     * without a parent check.
+     * Retrieves a single check run for a deployment. Use the deployment and check run identifiers
+     * to select the record. The response includes the run details and supports both runs backed by
+     * a project-level check and Vercel CI runs without a parent check.
      *
      * Return a detailed response for a single check run.
      */
@@ -237,7 +243,7 @@ class ChecksV2Namespace(private val clientConfig: ClientConfig) {
         checkRunId: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): GetDeploymentCheckRunResponse {
         return dev.octri.showcase.vercel.methods.ChecksV2.getDeploymentCheckRun(
             clientConfig,
@@ -245,14 +251,14 @@ class ChecksV2Namespace(private val clientConfig: ClientConfig) {
             checkRunId,
             teamId,
             slug,
-            options
+            options,
         )
     }
 
     /**
-     * Updates a check run's status and related metadata for a deployment. Supply only the fields you want to change;
-     * `status` and `conclusion` are limited to their documented values, and `externalUrl` accepts the specified URL
-     * formats. The response returns the updated check run.
+     * Updates a check run's status and related metadata for a deployment. Supply only the fields
+     * you want to change; `status` and `conclusion` are limited to their documented values, and
+     * `externalUrl` accepts the specified URL formats. The response returns the updated check run.
      *
      * Update an existing check run for a deployment.
      */
@@ -268,7 +274,7 @@ class ChecksV2Namespace(private val clientConfig: ClientConfig) {
         completedAt: Double? = null,
         conclusion: UpdateDeploymentCheckRunConclusionEnum? = null,
         conclusionText: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): UpdateDeploymentCheckRunResponse {
         return dev.octri.showcase.vercel.methods.ChecksV2.updateDeploymentCheckRun(
             clientConfig,
@@ -283,18 +289,25 @@ class ChecksV2Namespace(private val clientConfig: ClientConfig) {
             completedAt,
             conclusion,
             conclusionText,
-            options
+            options,
         )
     }
 
-    /** These operations, each returning its [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * These operations, each returning its [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun withRawResponse(): WithRawResponse = WithRawResponse(clientConfig)
 
-    /** The operations of [ChecksV2Namespace], returning the [SdkResponse] envelope around each result. */
+    /**
+     * The operations of [ChecksV2Namespace], returning the [SdkResponse] envelope around each
+     * result.
+     */
     class WithRawResponse internal constructor(private val clientConfig: ClientConfig) {
         /**
-         * Lists the checks configured for a project, with an optional filter for the deployment target that a check
-         * blocks. Use `blocks` to select a target, or omit it to retrieve checks without that filter.
+         * Lists the checks configured for a project, with an optional filter for the deployment
+         * target that a check blocks. Use `blocks` to select a target, or omit it to retrieve
+         * checks without that filter.
          *
          * List all checks for a project, optionally filtered by target.
          */
@@ -303,7 +316,7 @@ class ChecksV2Namespace(private val clientConfig: ClientConfig) {
             blocks: ListProjectChecksBlocks? = null,
             teamId: String? = null,
             slug: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<dev.octri.showcase.vercel.methods.ChecksV2.ListProjectChecksResponse> {
             return dev.octri.showcase.vercel.methods.ChecksV2.listProjectChecksWithRawResponse(
                 clientConfig,
@@ -311,14 +324,15 @@ class ChecksV2Namespace(private val clientConfig: ClientConfig) {
                 blocks,
                 teamId,
                 slug,
-                options
+                options,
             )
         }
 
         /**
-         * Creates a check for a project. Provide `name` and `requires`, and configure its targets, source, blocking
-         * behavior, and timeout as needed. The check uses `deployment-url` for `requires`, `deployment-alias` for
-         * `blocks`, and 300 seconds for `timeout` when those fields are omitted.
+         * Creates a check for a project. Provide `name` and `requires`, and configure its targets,
+         * source, blocking behavior, and timeout as needed. The check uses `deployment-url` for
+         * `requires`, `deployment-alias` for `blocks`, and 300 seconds for `timeout` when those
+         * fields are omitted.
          *
          * Creates a new check for a project.
          */
@@ -333,7 +347,7 @@ class ChecksV2Namespace(private val clientConfig: ClientConfig) {
             blocks: CreateProjectCheckBlocksEnum? = null,
             source: CreateProjectCheckRequestSource? = null,
             timeout: Double? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<dev.octri.showcase.vercel.methods.ChecksV2.CreateProjectCheckResponse> {
             return dev.octri.showcase.vercel.methods.ChecksV2.createProjectCheckWithRawResponse(
                 clientConfig,
@@ -347,13 +361,13 @@ class ChecksV2Namespace(private val clientConfig: ClientConfig) {
                 blocks,
                 source,
                 timeout,
-                options
+                options,
             )
         }
 
         /**
-         * Retrieves the details of a single check configured for a project. Provide the project identifier or name and
-         * the check identifier to select the check you want to inspect.
+         * Retrieves the details of a single check configured for a project. Provide the project
+         * identifier or name and the check identifier to select the check you want to inspect.
          *
          * Return a detailed response for a single check.
          */
@@ -362,7 +376,7 @@ class ChecksV2Namespace(private val clientConfig: ClientConfig) {
             checkId: String,
             teamId: String? = null,
             slug: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<dev.octri.showcase.vercel.methods.ChecksV2.GetProjectCheckResponse> {
             return dev.octri.showcase.vercel.methods.ChecksV2.getProjectCheckWithRawResponse(
                 clientConfig,
@@ -370,14 +384,15 @@ class ChecksV2Namespace(private val clientConfig: ClientConfig) {
                 checkId,
                 teamId,
                 slug,
-                options
+                options,
             )
         }
 
         /**
-         * Updates a project check's configuration, including its name, targets, and deployment behavior. Supply only
-         * the properties you want to change; `requires`, `blocks`, and `timeout` have defaults when omitted. Use the
-         * project and check identifiers to select the check to update.
+         * Updates a project check's configuration, including its name, targets, and deployment
+         * behavior. Supply only the properties you want to change; `requires`, `blocks`, and
+         * `timeout` have defaults when omitted. Use the project and check identifiers to select the
+         * check to update.
          *
          * Update an existing check.
          */
@@ -392,7 +407,7 @@ class ChecksV2Namespace(private val clientConfig: ClientConfig) {
             targets: List<String>? = null,
             blocks: UpdateProjectCheckBlocksEnum? = null,
             timeout: Double? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<dev.octri.showcase.vercel.methods.ChecksV2.UpdateProjectCheckResponse> {
             return dev.octri.showcase.vercel.methods.ChecksV2.updateProjectCheckWithRawResponse(
                 clientConfig,
@@ -406,13 +421,13 @@ class ChecksV2Namespace(private val clientConfig: ClientConfig) {
                 targets,
                 blocks,
                 timeout,
-                options
+                options,
             )
         }
 
         /**
-         * Deletes a project check and all of its runs. Use the project and check identifiers to select the check to
-         * remove. The response confirms whether the deletion succeeded.
+         * Deletes a project check and all of its runs. Use the project and check identifiers to
+         * select the check to remove. The response confirms whether the deletion succeeded.
          *
          * Delete an existing check and all of its runs.
          */
@@ -421,7 +436,7 @@ class ChecksV2Namespace(private val clientConfig: ClientConfig) {
             checkId: String,
             teamId: String? = null,
             slug: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<dev.octri.showcase.vercel.methods.ChecksV2.DeleteProjectCheckResponse> {
             return dev.octri.showcase.vercel.methods.ChecksV2.deleteProjectCheckWithRawResponse(
                 clientConfig,
@@ -429,13 +444,14 @@ class ChecksV2Namespace(private val clientConfig: ClientConfig) {
                 checkId,
                 teamId,
                 slug,
-                options
+                options,
             )
         }
 
         /**
-         * Lists all runs associated with a project check. Use the project and check identifiers to select the check
-         * whose run history you need. The response groups the results in a `runs` array.
+         * Lists all runs associated with a project check. Use the project and check identifiers to
+         * select the check whose run history you need. The response groups the results in a `runs`
+         * array.
          *
          * List all runs associated with a given check.
          */
@@ -444,7 +460,7 @@ class ChecksV2Namespace(private val clientConfig: ClientConfig) {
             checkId: String,
             teamId: String? = null,
             slug: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<dev.octri.showcase.vercel.methods.ChecksV2.ListCheckRunsResponse> {
             return dev.octri.showcase.vercel.methods.ChecksV2.listCheckRunsWithRawResponse(
                 clientConfig,
@@ -452,13 +468,14 @@ class ChecksV2Namespace(private val clientConfig: ClientConfig) {
                 checkId,
                 teamId,
                 slug,
-                options
+                options,
             )
         }
 
         /**
-         * Lists all check runs associated with a deployment. Use `deploymentId` to select the deployment whose check
-         * runs you want to inspect. The response groups the results in a `runs` array.
+         * Lists all check runs associated with a deployment. Use `deploymentId` to select the
+         * deployment whose check runs you want to inspect. The response groups the results in a
+         * `runs` array.
          *
          * List all check runs for a deployment.
          */
@@ -466,21 +483,23 @@ class ChecksV2Namespace(private val clientConfig: ClientConfig) {
             deploymentId: String,
             teamId: String? = null,
             slug: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<dev.octri.showcase.vercel.methods.ChecksV2.ListDeploymentCheckRunsResponse> {
-            return dev.octri.showcase.vercel.methods.ChecksV2.listDeploymentCheckRunsWithRawResponse(
-                clientConfig,
-                deploymentId,
-                teamId,
-                slug,
-                options
-            )
+            return dev.octri.showcase.vercel.methods.ChecksV2
+                .listDeploymentCheckRunsWithRawResponse(
+                    clientConfig,
+                    deploymentId,
+                    teamId,
+                    slug,
+                    options,
+                )
         }
 
         /**
-         * Creates a check run for a deployment. Supply `checkId` to associate the run with a project-level check; the
-         * request body is optional in the operation definition, but `checkId` is required when you provide a body. Use
-         * the deployment identifier to select the deployment for the new run.
+         * Creates a check run for a deployment. Supply `checkId` to associate the run with a
+         * project-level check; the request body is optional in the operation definition, but
+         * `checkId` is required when you provide a body. Use the deployment identifier to select
+         * the deployment for the new run.
          *
          * Creates a new check run for a deployment.
          */
@@ -489,22 +508,23 @@ class ChecksV2Namespace(private val clientConfig: ClientConfig) {
             checkId: String,
             teamId: String? = null,
             slug: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<CreateDeploymentCheckRunResponse> {
-            return dev.octri.showcase.vercel.methods.ChecksV2.createDeploymentCheckRunWithRawResponse(
-                clientConfig,
-                deploymentId,
-                checkId,
-                teamId,
-                slug,
-                options
-            )
+            return dev.octri.showcase.vercel.methods.ChecksV2
+                .createDeploymentCheckRunWithRawResponse(
+                    clientConfig,
+                    deploymentId,
+                    checkId,
+                    teamId,
+                    slug,
+                    options,
+                )
         }
 
         /**
-         * Retrieves a single check run for a deployment. Use the deployment and check run identifiers to select the
-         * record. The response includes the run details and supports both runs backed by a project-level check and
-         * Vercel CI runs without a parent check.
+         * Retrieves a single check run for a deployment. Use the deployment and check run
+         * identifiers to select the record. The response includes the run details and supports both
+         * runs backed by a project-level check and Vercel CI runs without a parent check.
          *
          * Return a detailed response for a single check run.
          */
@@ -513,7 +533,7 @@ class ChecksV2Namespace(private val clientConfig: ClientConfig) {
             checkRunId: String,
             teamId: String? = null,
             slug: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<GetDeploymentCheckRunResponse> {
             return dev.octri.showcase.vercel.methods.ChecksV2.getDeploymentCheckRunWithRawResponse(
                 clientConfig,
@@ -521,14 +541,15 @@ class ChecksV2Namespace(private val clientConfig: ClientConfig) {
                 checkRunId,
                 teamId,
                 slug,
-                options
+                options,
             )
         }
 
         /**
-         * Updates a check run's status and related metadata for a deployment. Supply only the fields you want to
-         * change; `status` and `conclusion` are limited to their documented values, and `externalUrl` accepts the
-         * specified URL formats. The response returns the updated check run.
+         * Updates a check run's status and related metadata for a deployment. Supply only the
+         * fields you want to change; `status` and `conclusion` are limited to their documented
+         * values, and `externalUrl` accepts the specified URL formats. The response returns the
+         * updated check run.
          *
          * Update an existing check run for a deployment.
          */
@@ -544,24 +565,24 @@ class ChecksV2Namespace(private val clientConfig: ClientConfig) {
             completedAt: Double? = null,
             conclusion: UpdateDeploymentCheckRunConclusionEnum? = null,
             conclusionText: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<UpdateDeploymentCheckRunResponse> {
-            return dev.octri.showcase.vercel.methods.ChecksV2.updateDeploymentCheckRunWithRawResponse(
-                clientConfig,
-                deploymentId,
-                checkRunId,
-                teamId,
-                slug,
-                externalId,
-                externalUrl,
-                status,
-                output,
-                completedAt,
-                conclusion,
-                conclusionText,
-                options
-            )
+            return dev.octri.showcase.vercel.methods.ChecksV2
+                .updateDeploymentCheckRunWithRawResponse(
+                    clientConfig,
+                    deploymentId,
+                    checkRunId,
+                    teamId,
+                    slug,
+                    externalId,
+                    externalUrl,
+                    status,
+                    output,
+                    completedAt,
+                    conclusion,
+                    conclusionText,
+                    options,
+                )
         }
-
     }
 }

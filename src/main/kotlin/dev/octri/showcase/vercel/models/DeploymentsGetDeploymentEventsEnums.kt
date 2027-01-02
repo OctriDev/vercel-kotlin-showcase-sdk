@@ -6,14 +6,13 @@ package dev.octri.showcase.vercel.models
 import com.fasterxml.jackson.annotation.JsonCreator
 import com.fasterxml.jackson.annotation.JsonValue
 
-/**
- * When enabled, this endpoint will return live events as they happen.
- */
-class GetDeploymentEventsFollowEnum private constructor(
-    @get:JsonValue val value: Long,
-) {
-    override fun equals(other: Any?): Boolean = other is GetDeploymentEventsFollowEnum && value == other.value
+/** When enabled, this endpoint will return live events as they happen. */
+class GetDeploymentEventsFollowEnum private constructor(@get:JsonValue val value: Long) {
+    override fun equals(other: Any?): Boolean =
+        other is GetDeploymentEventsFollowEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value.toString()
 
     companion object {
@@ -22,15 +21,17 @@ class GetDeploymentEventsFollowEnum private constructor(
         @JvmField val V1 = GetDeploymentEventsFollowEnum(1)
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: Long) = GetDeploymentEventsFollowEnum(value)
+        @JvmStatic
+        fun fromValue(value: Long) = GetDeploymentEventsFollowEnum(value)
     }
 }
 
-class GetDeploymentEventsDelimiterEnum private constructor(
-    @get:JsonValue val value: Long,
-) {
-    override fun equals(other: Any?): Boolean = other is GetDeploymentEventsDelimiterEnum && value == other.value
+class GetDeploymentEventsDelimiterEnum private constructor(@get:JsonValue val value: Long) {
+    override fun equals(other: Any?): Boolean =
+        other is GetDeploymentEventsDelimiterEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value.toString()
 
     companion object {
@@ -39,15 +40,17 @@ class GetDeploymentEventsDelimiterEnum private constructor(
         @JvmField val V1 = GetDeploymentEventsDelimiterEnum(1)
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: Long) = GetDeploymentEventsDelimiterEnum(value)
+        @JvmStatic
+        fun fromValue(value: Long) = GetDeploymentEventsDelimiterEnum(value)
     }
 }
 
-class GetDeploymentEventsBuildsEnum private constructor(
-    @get:JsonValue val value: Long,
-) {
-    override fun equals(other: Any?): Boolean = other is GetDeploymentEventsBuildsEnum && value == other.value
+class GetDeploymentEventsBuildsEnum private constructor(@get:JsonValue val value: Long) {
+    override fun equals(other: Any?): Boolean =
+        other is GetDeploymentEventsBuildsEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value.toString()
 
     companion object {
@@ -56,6 +59,7 @@ class GetDeploymentEventsBuildsEnum private constructor(
         @JvmField val V1 = GetDeploymentEventsBuildsEnum(1)
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: Long) = GetDeploymentEventsBuildsEnum(value)
+        @JvmStatic
+        fun fromValue(value: Long) = GetDeploymentEventsBuildsEnum(value)
     }
 }

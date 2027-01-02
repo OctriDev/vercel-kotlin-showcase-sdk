@@ -8,8 +8,9 @@ import dev.octri.showcase.vercel.models.GetProjectMembersResponse
 
 class ProjectMembersNamespace(private val clientConfig: ClientConfig) {
     /**
-     * Lists members of a project, with pagination and optional filtering by addition time or member details. Use
-     * `limit` to control the number of members returned and `search` to match names, usernames, or email addresses.
+     * Lists members of a project, with pagination and optional filtering by addition time or member
+     * details. Use `limit` to control the number of members returned and `search` to match names,
+     * usernames, or email addresses.
      *
      * Lists all members of a project.
      */
@@ -21,7 +22,7 @@ class ProjectMembersNamespace(private val clientConfig: ClientConfig) {
         search: String? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): GetProjectMembersResponse {
         return dev.octri.showcase.vercel.methods.ProjectMembers.getProjectMembers(
             clientConfig,
@@ -32,13 +33,13 @@ class ProjectMembersNamespace(private val clientConfig: ClientConfig) {
             search,
             teamId,
             slug,
-            options
+            options,
         )
     }
 
     /**
-     * Adds a member to a project with a specified project role. Identify the member by `uid`, `username`, or `email`,
-     * and choose one of the supported roles.
+     * Adds a member to a project with a specified project role. Identify the member by `uid`,
+     * `username`, or `email`, and choose one of the supported roles.
      *
      * Adds a new member to the project.
      */
@@ -50,7 +51,7 @@ class ProjectMembersNamespace(private val clientConfig: ClientConfig) {
         uid: String? = null,
         username: String? = null,
         email: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.vercel.methods.ProjectMembers.AddProjectMemberResponse {
         return dev.octri.showcase.vercel.methods.ProjectMembers.addProjectMember(
             clientConfig,
@@ -61,13 +62,13 @@ class ProjectMembersNamespace(private val clientConfig: ClientConfig) {
             uid,
             username,
             email,
-            options
+            options,
         )
     }
 
     /**
-     * Removes a member from a specific project. Use `idOrName` to identify the project and `uid` to identify the member
-     * to remove. The response includes the project identifier.
+     * Removes a member from a specific project. Use `idOrName` to identify the project and `uid` to
+     * identify the member to remove. The response includes the project identifier.
      *
      * Remove a member from a specific project
      */
@@ -76,7 +77,7 @@ class ProjectMembersNamespace(private val clientConfig: ClientConfig) {
         uid: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.vercel.methods.ProjectMembers.RemoveProjectMemberResponse {
         return dev.octri.showcase.vercel.methods.ProjectMembers.removeProjectMember(
             clientConfig,
@@ -84,18 +85,25 @@ class ProjectMembersNamespace(private val clientConfig: ClientConfig) {
             uid,
             teamId,
             slug,
-            options
+            options,
         )
     }
 
-    /** These operations, each returning its [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * These operations, each returning its [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun withRawResponse(): WithRawResponse = WithRawResponse(clientConfig)
 
-    /** The operations of [ProjectMembersNamespace], returning the [SdkResponse] envelope around each result. */
+    /**
+     * The operations of [ProjectMembersNamespace], returning the [SdkResponse] envelope around each
+     * result.
+     */
     class WithRawResponse internal constructor(private val clientConfig: ClientConfig) {
         /**
-         * Lists members of a project, with pagination and optional filtering by addition time or member details. Use
-         * `limit` to control the number of members returned and `search` to match names, usernames, or email addresses.
+         * Lists members of a project, with pagination and optional filtering by addition time or
+         * member details. Use `limit` to control the number of members returned and `search` to
+         * match names, usernames, or email addresses.
          *
          * Lists all members of a project.
          */
@@ -107,24 +115,25 @@ class ProjectMembersNamespace(private val clientConfig: ClientConfig) {
             search: String? = null,
             teamId: String? = null,
             slug: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<GetProjectMembersResponse> {
-            return dev.octri.showcase.vercel.methods.ProjectMembers.getProjectMembersWithRawResponse(
-                clientConfig,
-                idOrName,
-                limit,
-                since,
-                until,
-                search,
-                teamId,
-                slug,
-                options
-            )
+            return dev.octri.showcase.vercel.methods.ProjectMembers
+                .getProjectMembersWithRawResponse(
+                    clientConfig,
+                    idOrName,
+                    limit,
+                    since,
+                    until,
+                    search,
+                    teamId,
+                    slug,
+                    options,
+                )
         }
 
         /**
-         * Adds a member to a project with a specified project role. Identify the member by `uid`, `username`, or
-         * `email`, and choose one of the supported roles.
+         * Adds a member to a project with a specified project role. Identify the member by `uid`,
+         * `username`, or `email`, and choose one of the supported roles.
          *
          * Adds a new member to the project.
          */
@@ -136,7 +145,7 @@ class ProjectMembersNamespace(private val clientConfig: ClientConfig) {
             uid: String? = null,
             username: String? = null,
             email: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<dev.octri.showcase.vercel.methods.ProjectMembers.AddProjectMemberResponse> {
             return dev.octri.showcase.vercel.methods.ProjectMembers.addProjectMemberWithRawResponse(
                 clientConfig,
@@ -147,13 +156,13 @@ class ProjectMembersNamespace(private val clientConfig: ClientConfig) {
                 uid,
                 username,
                 email,
-                options
+                options,
             )
         }
 
         /**
-         * Removes a member from a specific project. Use `idOrName` to identify the project and `uid` to identify the
-         * member to remove. The response includes the project identifier.
+         * Removes a member from a specific project. Use `idOrName` to identify the project and
+         * `uid` to identify the member to remove. The response includes the project identifier.
          *
          * Remove a member from a specific project
          */
@@ -162,17 +171,19 @@ class ProjectMembersNamespace(private val clientConfig: ClientConfig) {
             uid: String,
             teamId: String? = null,
             slug: String? = null,
-            options: RequestOptions? = null
-        ): SdkResponse<dev.octri.showcase.vercel.methods.ProjectMembers.RemoveProjectMemberResponse> {
-            return dev.octri.showcase.vercel.methods.ProjectMembers.removeProjectMemberWithRawResponse(
-                clientConfig,
-                idOrName,
-                uid,
-                teamId,
-                slug,
-                options
-            )
+            options: RequestOptions? = null,
+        ): SdkResponse<
+            dev.octri.showcase.vercel.methods.ProjectMembers.RemoveProjectMemberResponse
+        > {
+            return dev.octri.showcase.vercel.methods.ProjectMembers
+                .removeProjectMemberWithRawResponse(
+                    clientConfig,
+                    idOrName,
+                    uid,
+                    teamId,
+                    slug,
+                    options,
+                )
         }
-
     }
 }

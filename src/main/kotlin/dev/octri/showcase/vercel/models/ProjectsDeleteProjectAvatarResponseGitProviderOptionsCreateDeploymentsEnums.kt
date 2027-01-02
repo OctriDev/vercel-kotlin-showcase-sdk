@@ -7,55 +7,67 @@ import com.fasterxml.jackson.annotation.JsonCreator
 import com.fasterxml.jackson.annotation.JsonValue
 
 /**
- * Whether the Vercel bot should automatically create GitHub deployments docs.github.com NOTE: repository-dispatch
- * events should be used instead
+ * Whether the Vercel bot should automatically create GitHub deployments docs.github.com NOTE:
+ * repository-dispatch events should be used instead
  */
-class DeleteProjectAvatarResponseGitProviderOptionsCreateDeploymentsEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class DeleteProjectAvatarResponseGitProviderOptionsCreateDeploymentsEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is DeleteProjectAvatarResponseGitProviderOptionsCreateDeploymentsEnum && value == other.value
+        other is DeleteProjectAvatarResponseGitProviderOptionsCreateDeploymentsEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val DISABLED = DeleteProjectAvatarResponseGitProviderOptionsCreateDeploymentsEnum("disabled")
-        @JvmField val ENABLED = DeleteProjectAvatarResponseGitProviderOptionsCreateDeploymentsEnum("enabled")
+        @JvmField
+        val DISABLED =
+            DeleteProjectAvatarResponseGitProviderOptionsCreateDeploymentsEnum("disabled")
+        @JvmField
+        val ENABLED = DeleteProjectAvatarResponseGitProviderOptionsCreateDeploymentsEnum("enabled")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = DeleteProjectAvatarResponseGitProviderOptionsCreateDeploymentsEnum(value)
+        fun fromValue(value: String) =
+            DeleteProjectAvatarResponseGitProviderOptionsCreateDeploymentsEnum(value)
     }
 }
 
-class DeleteProjectAvatarResponseLastAliasRequestJobStatusEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class DeleteProjectAvatarResponseLastAliasRequestJobStatusEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is DeleteProjectAvatarResponseLastAliasRequestJobStatusEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField val FAILED = DeleteProjectAvatarResponseLastAliasRequestJobStatusEnum("failed")
-        @JvmField val IN_PROGRESS = DeleteProjectAvatarResponseLastAliasRequestJobStatusEnum("in-progress")
+        @JvmField
+        val IN_PROGRESS = DeleteProjectAvatarResponseLastAliasRequestJobStatusEnum("in-progress")
         @JvmField val PENDING = DeleteProjectAvatarResponseLastAliasRequestJobStatusEnum("pending")
         @JvmField val SKIPPED = DeleteProjectAvatarResponseLastAliasRequestJobStatusEnum("skipped")
-        @JvmField val SUCCEEDED = DeleteProjectAvatarResponseLastAliasRequestJobStatusEnum("succeeded")
+        @JvmField
+        val SUCCEEDED = DeleteProjectAvatarResponseLastAliasRequestJobStatusEnum("succeeded")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = DeleteProjectAvatarResponseLastAliasRequestJobStatusEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            DeleteProjectAvatarResponseLastAliasRequestJobStatusEnum(value)
     }
 }
 
-class DeleteProjectAvatarResponseLastAliasRequestTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class DeleteProjectAvatarResponseLastAliasRequestTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is DeleteProjectAvatarResponseLastAliasRequestTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -64,141 +76,189 @@ class DeleteProjectAvatarResponseLastAliasRequestTypeEnum private constructor(
         @JvmField val ROLLBACK = DeleteProjectAvatarResponseLastAliasRequestTypeEnum("rollback")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = DeleteProjectAvatarResponseLastAliasRequestTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = DeleteProjectAvatarResponseLastAliasRequestTypeEnum(value)
     }
 }
 
-/**
- * The type of matching to perform
- */
-class DeleteProjectAvatarResponseLatestDeploymentsItemBranchMatcherTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The type of matching to perform */
+class DeleteProjectAvatarResponseLatestDeploymentsItemBranchMatcherTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is DeleteProjectAvatarResponseLatestDeploymentsItemBranchMatcherTypeEnum && value == other.value
+        other is DeleteProjectAvatarResponseLatestDeploymentsItemBranchMatcherTypeEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val ENDSWITH = DeleteProjectAvatarResponseLatestDeploymentsItemBranchMatcherTypeEnum("endsWith")
-        @JvmField val EQUALS = DeleteProjectAvatarResponseLatestDeploymentsItemBranchMatcherTypeEnum("equals")
-        @JvmField val STARTSWITH = DeleteProjectAvatarResponseLatestDeploymentsItemBranchMatcherTypeEnum("startsWith")
+        @JvmField
+        val ENDSWITH =
+            DeleteProjectAvatarResponseLatestDeploymentsItemBranchMatcherTypeEnum("endsWith")
+        @JvmField
+        val EQUALS = DeleteProjectAvatarResponseLatestDeploymentsItemBranchMatcherTypeEnum("equals")
+        @JvmField
+        val STARTSWITH =
+            DeleteProjectAvatarResponseLatestDeploymentsItemBranchMatcherTypeEnum("startsWith")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = DeleteProjectAvatarResponseLatestDeploymentsItemBranchMatcherTypeEnum(value)
+        fun fromValue(value: String) =
+            DeleteProjectAvatarResponseLatestDeploymentsItemBranchMatcherTypeEnum(value)
     }
 }
 
-class DeleteProjectAvatarResponseLatestDeploymentsItemChecksConclusionEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class DeleteProjectAvatarResponseLatestDeploymentsItemChecksConclusionEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is DeleteProjectAvatarResponseLatestDeploymentsItemChecksConclusionEnum && value == other.value
+        other is DeleteProjectAvatarResponseLatestDeploymentsItemChecksConclusionEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val CANCELED = DeleteProjectAvatarResponseLatestDeploymentsItemChecksConclusionEnum("canceled")
-        @JvmField val FAILED = DeleteProjectAvatarResponseLatestDeploymentsItemChecksConclusionEnum("failed")
-        @JvmField val SKIPPED = DeleteProjectAvatarResponseLatestDeploymentsItemChecksConclusionEnum("skipped")
-        @JvmField val SUCCEEDED = DeleteProjectAvatarResponseLatestDeploymentsItemChecksConclusionEnum("succeeded")
+        @JvmField
+        val CANCELED =
+            DeleteProjectAvatarResponseLatestDeploymentsItemChecksConclusionEnum("canceled")
+        @JvmField
+        val FAILED = DeleteProjectAvatarResponseLatestDeploymentsItemChecksConclusionEnum("failed")
+        @JvmField
+        val SKIPPED =
+            DeleteProjectAvatarResponseLatestDeploymentsItemChecksConclusionEnum("skipped")
+        @JvmField
+        val SUCCEEDED =
+            DeleteProjectAvatarResponseLatestDeploymentsItemChecksConclusionEnum("succeeded")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = DeleteProjectAvatarResponseLatestDeploymentsItemChecksConclusionEnum(value)
+        fun fromValue(value: String) =
+            DeleteProjectAvatarResponseLatestDeploymentsItemChecksConclusionEnum(value)
     }
 }
 
-class DeleteProjectAvatarResponseLatestDeploymentsItemChecksStateEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class DeleteProjectAvatarResponseLatestDeploymentsItemChecksStateEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is DeleteProjectAvatarResponseLatestDeploymentsItemChecksStateEnum && value == other.value
+        other is DeleteProjectAvatarResponseLatestDeploymentsItemChecksStateEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val COMPLETED = DeleteProjectAvatarResponseLatestDeploymentsItemChecksStateEnum("completed")
-        @JvmField val REGISTERED = DeleteProjectAvatarResponseLatestDeploymentsItemChecksStateEnum("registered")
-        @JvmField val RUNNING = DeleteProjectAvatarResponseLatestDeploymentsItemChecksStateEnum("running")
+        @JvmField
+        val COMPLETED = DeleteProjectAvatarResponseLatestDeploymentsItemChecksStateEnum("completed")
+        @JvmField
+        val REGISTERED =
+            DeleteProjectAvatarResponseLatestDeploymentsItemChecksStateEnum("registered")
+        @JvmField
+        val RUNNING = DeleteProjectAvatarResponseLatestDeploymentsItemChecksStateEnum("running")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = DeleteProjectAvatarResponseLatestDeploymentsItemChecksStateEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            DeleteProjectAvatarResponseLatestDeploymentsItemChecksStateEnum(value)
     }
 }
 
-class DeleteProjectAvatarResponseLatestDeploymentsItemPlanEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class DeleteProjectAvatarResponseLatestDeploymentsItemPlanEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is DeleteProjectAvatarResponseLatestDeploymentsItemPlanEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val ENTERPRISE = DeleteProjectAvatarResponseLatestDeploymentsItemPlanEnum("enterprise")
+        @JvmField
+        val ENTERPRISE = DeleteProjectAvatarResponseLatestDeploymentsItemPlanEnum("enterprise")
         @JvmField val HOBBY = DeleteProjectAvatarResponseLatestDeploymentsItemPlanEnum("hobby")
         @JvmField val PRO = DeleteProjectAvatarResponseLatestDeploymentsItemPlanEnum("pro")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = DeleteProjectAvatarResponseLatestDeploymentsItemPlanEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            DeleteProjectAvatarResponseLatestDeploymentsItemPlanEnum(value)
     }
 }
 
-class DeleteProjectAvatarResponseLatestDeploymentsItemReadyStateEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class DeleteProjectAvatarResponseLatestDeploymentsItemReadyStateEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is DeleteProjectAvatarResponseLatestDeploymentsItemReadyStateEnum && value == other.value
+        other is DeleteProjectAvatarResponseLatestDeploymentsItemReadyStateEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val BLOCKED = DeleteProjectAvatarResponseLatestDeploymentsItemReadyStateEnum("BLOCKED")
-        @JvmField val BUILDING = DeleteProjectAvatarResponseLatestDeploymentsItemReadyStateEnum("BUILDING")
-        @JvmField val CANCELED = DeleteProjectAvatarResponseLatestDeploymentsItemReadyStateEnum("CANCELED")
-        @JvmField val ERROR = DeleteProjectAvatarResponseLatestDeploymentsItemReadyStateEnum("ERROR")
-        @JvmField val INITIALIZING = DeleteProjectAvatarResponseLatestDeploymentsItemReadyStateEnum("INITIALIZING")
-        @JvmField val QUEUED = DeleteProjectAvatarResponseLatestDeploymentsItemReadyStateEnum("QUEUED")
-        @JvmField val READY = DeleteProjectAvatarResponseLatestDeploymentsItemReadyStateEnum("READY")
-
-        @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = DeleteProjectAvatarResponseLatestDeploymentsItemReadyStateEnum(value)
-    }
-}
-
-class DeleteProjectAvatarResponseLatestDeploymentsItemReadySubstateEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean =
-        other is DeleteProjectAvatarResponseLatestDeploymentsItemReadySubstateEnum && value == other.value
-    override fun hashCode(): Int = value.hashCode()
-    override fun toString(): String = value
-
-    companion object {
-
-        @JvmField val PROMOTED = DeleteProjectAvatarResponseLatestDeploymentsItemReadySubstateEnum("PROMOTED")
-        @JvmField val ROLLING = DeleteProjectAvatarResponseLatestDeploymentsItemReadySubstateEnum("ROLLING")
-        @JvmField val STAGED = DeleteProjectAvatarResponseLatestDeploymentsItemReadySubstateEnum("STAGED")
+        @JvmField
+        val BLOCKED = DeleteProjectAvatarResponseLatestDeploymentsItemReadyStateEnum("BLOCKED")
+        @JvmField
+        val BUILDING = DeleteProjectAvatarResponseLatestDeploymentsItemReadyStateEnum("BUILDING")
+        @JvmField
+        val CANCELED = DeleteProjectAvatarResponseLatestDeploymentsItemReadyStateEnum("CANCELED")
+        @JvmField
+        val ERROR = DeleteProjectAvatarResponseLatestDeploymentsItemReadyStateEnum("ERROR")
+        @JvmField
+        val INITIALIZING =
+            DeleteProjectAvatarResponseLatestDeploymentsItemReadyStateEnum("INITIALIZING")
+        @JvmField
+        val QUEUED = DeleteProjectAvatarResponseLatestDeploymentsItemReadyStateEnum("QUEUED")
+        @JvmField
+        val READY = DeleteProjectAvatarResponseLatestDeploymentsItemReadyStateEnum("READY")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = DeleteProjectAvatarResponseLatestDeploymentsItemReadySubstateEnum(value)
+        fun fromValue(value: String) =
+            DeleteProjectAvatarResponseLatestDeploymentsItemReadyStateEnum(value)
     }
 }
 
-class DeleteProjectAvatarResponseLatestDeploymentsItemTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class DeleteProjectAvatarResponseLatestDeploymentsItemReadySubstateEnum
+private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is DeleteProjectAvatarResponseLatestDeploymentsItemReadySubstateEnum &&
+            value == other.value
+
+    override fun hashCode(): Int = value.hashCode()
+
+    override fun toString(): String = value
+
+    companion object {
+
+        @JvmField
+        val PROMOTED = DeleteProjectAvatarResponseLatestDeploymentsItemReadySubstateEnum("PROMOTED")
+        @JvmField
+        val ROLLING = DeleteProjectAvatarResponseLatestDeploymentsItemReadySubstateEnum("ROLLING")
+        @JvmField
+        val STAGED = DeleteProjectAvatarResponseLatestDeploymentsItemReadySubstateEnum("STAGED")
+
+        @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+        @JvmStatic
+        fun fromValue(value: String) =
+            DeleteProjectAvatarResponseLatestDeploymentsItemReadySubstateEnum(value)
+    }
+}
+
+class DeleteProjectAvatarResponseLatestDeploymentsItemTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is DeleteProjectAvatarResponseLatestDeploymentsItemTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -206,16 +266,19 @@ class DeleteProjectAvatarResponseLatestDeploymentsItemTypeEnum private construct
         @JvmField val LAMBDAS = DeleteProjectAvatarResponseLatestDeploymentsItemTypeEnum("LAMBDAS")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = DeleteProjectAvatarResponseLatestDeploymentsItemTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            DeleteProjectAvatarResponseLatestDeploymentsItemTypeEnum(value)
     }
 }
 
-class DeleteProjectAvatarResponseNodeVersionEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class DeleteProjectAvatarResponseNodeVersionEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is DeleteProjectAvatarResponseNodeVersionEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -232,19 +295,19 @@ class DeleteProjectAvatarResponseNodeVersionEnum private constructor(
         @JvmField val V8_10_X = DeleteProjectAvatarResponseNodeVersionEnum("8.10.x")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = DeleteProjectAvatarResponseNodeVersionEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = DeleteProjectAvatarResponseNodeVersionEnum(value)
     }
 }
 
-/**
- * - team: `oidc.vercel.com - global: `oidc.vercel.com`
- */
-class DeleteProjectAvatarResponseOidcTokenConfigIssuerModeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** - team: `oidc.vercel.com - global: `oidc.vercel.com` */
+class DeleteProjectAvatarResponseOidcTokenConfigIssuerModeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is DeleteProjectAvatarResponseOidcTokenConfigIssuerModeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -253,232 +316,322 @@ class DeleteProjectAvatarResponseOidcTokenConfigIssuerModeEnum private construct
         @JvmField val TEAM = DeleteProjectAvatarResponseOidcTokenConfigIssuerModeEnum("team")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = DeleteProjectAvatarResponseOidcTokenConfigIssuerModeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            DeleteProjectAvatarResponseOidcTokenConfigIssuerModeEnum(value)
     }
 }
 
-class DeleteProjectAvatarResponsePassportDeploymentTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class DeleteProjectAvatarResponsePassportDeploymentTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is DeleteProjectAvatarResponsePassportDeploymentTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField val ALL = DeleteProjectAvatarResponsePassportDeploymentTypeEnum("all")
         @JvmField
-        val ALL_EXCEPT_CUSTOM_DOMAINS = DeleteProjectAvatarResponsePassportDeploymentTypeEnum("all_except_custom_domains")
+        val ALL_EXCEPT_CUSTOM_DOMAINS =
+            DeleteProjectAvatarResponsePassportDeploymentTypeEnum("all_except_custom_domains")
         @JvmField val PREVIEW = DeleteProjectAvatarResponsePassportDeploymentTypeEnum("preview")
         @JvmField
         val PROD_DEPLOYMENT_URLS_AND_ALL_PREVIEWS =
-            DeleteProjectAvatarResponsePassportDeploymentTypeEnum("prod_deployment_urls_and_all_previews")
+            DeleteProjectAvatarResponsePassportDeploymentTypeEnum(
+                "prod_deployment_urls_and_all_previews"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = DeleteProjectAvatarResponsePassportDeploymentTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = DeleteProjectAvatarResponsePassportDeploymentTypeEnum(value)
     }
 }
 
-class DeleteProjectAvatarResponsePasswordProtectionDeploymentTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class DeleteProjectAvatarResponsePasswordProtectionDeploymentTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is DeleteProjectAvatarResponsePasswordProtectionDeploymentTypeEnum && value == other.value
+        other is DeleteProjectAvatarResponsePasswordProtectionDeploymentTypeEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField val ALL = DeleteProjectAvatarResponsePasswordProtectionDeploymentTypeEnum("all")
         @JvmField
-        val ALL_EXCEPT_CUSTOM_DOMAINS = DeleteProjectAvatarResponsePasswordProtectionDeploymentTypeEnum("all_except_custom_domains")
-        @JvmField val PREVIEW = DeleteProjectAvatarResponsePasswordProtectionDeploymentTypeEnum("preview")
+        val ALL_EXCEPT_CUSTOM_DOMAINS =
+            DeleteProjectAvatarResponsePasswordProtectionDeploymentTypeEnum(
+                "all_except_custom_domains"
+            )
+        @JvmField
+        val PREVIEW = DeleteProjectAvatarResponsePasswordProtectionDeploymentTypeEnum("preview")
         @JvmField
         val PROD_DEPLOYMENT_URLS_AND_ALL_PREVIEWS =
-            DeleteProjectAvatarResponsePasswordProtectionDeploymentTypeEnum("prod_deployment_urls_and_all_previews")
-
-        @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = DeleteProjectAvatarResponsePasswordProtectionDeploymentTypeEnum(value)
-    }
-}
-
-class DeleteProjectAvatarResponseResourceConfigBuildMachineElasticReasonEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean =
-        other is DeleteProjectAvatarResponseResourceConfigBuildMachineElasticReasonEnum && value == other.value
-    override fun hashCode(): Int = value.hashCode()
-    override fun toString(): String = value
-
-    companion object {
-
-        @JvmField
-        val BASIC_FLOOR = DeleteProjectAvatarResponseResourceConfigBuildMachineElasticReasonEnum("basic-floor")
-        @JvmField
-        val BUILD_TIMEOUT_FAILURE = DeleteProjectAvatarResponseResourceConfigBuildMachineElasticReasonEnum("build-timeout-failure")
-        @JvmField
-        val ENOSPC_FAILURE = DeleteProjectAvatarResponseResourceConfigBuildMachineElasticReasonEnum("enospc-failure")
-        @JvmField
-        val ENTERPRISE_FLOOR = DeleteProjectAvatarResponseResourceConfigBuildMachineElasticReasonEnum("enterprise-floor")
-        @JvmField
-        val HIGH_PEAK_DISK = DeleteProjectAvatarResponseResourceConfigBuildMachineElasticReasonEnum("high-peak-disk")
-        @JvmField
-        val HIGH_PEAK_MEMORY = DeleteProjectAvatarResponseResourceConfigBuildMachineElasticReasonEnum("high-peak-memory")
-        @JvmField
-        val LONG_BUILD_DURATION = DeleteProjectAvatarResponseResourceConfigBuildMachineElasticReasonEnum("long-build-duration")
-        @JvmField
-        val OOM_FAILURE = DeleteProjectAvatarResponseResourceConfigBuildMachineElasticReasonEnum("oom-failure")
-        @JvmField
-        val SHORT_BUILD_DURATION = DeleteProjectAvatarResponseResourceConfigBuildMachineElasticReasonEnum("short-build-duration")
-        @JvmField
-        val SUSTAINED_HIGH_CPU = DeleteProjectAvatarResponseResourceConfigBuildMachineElasticReasonEnum("sustained-high-cpu")
+            DeleteProjectAvatarResponsePasswordProtectionDeploymentTypeEnum(
+                "prod_deployment_urls_and_all_previews"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = DeleteProjectAvatarResponseResourceConfigBuildMachineElasticReasonEnum(value)
+        fun fromValue(value: String) =
+            DeleteProjectAvatarResponsePasswordProtectionDeploymentTypeEnum(value)
     }
 }
 
-class DeleteProjectAvatarResponseResourceConfigBuildMachineElasticTransitionDirectionEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class DeleteProjectAvatarResponseResourceConfigBuildMachineElasticReasonEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is DeleteProjectAvatarResponseResourceConfigBuildMachineElasticTransitionDirectionEnum &&
+        other is DeleteProjectAvatarResponseResourceConfigBuildMachineElasticReasonEnum &&
             value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val DOWNGRADE = DeleteProjectAvatarResponseResourceConfigBuildMachineElasticTransitionDirectionEnum("downgrade")
+        val BASIC_FLOOR =
+            DeleteProjectAvatarResponseResourceConfigBuildMachineElasticReasonEnum("basic-floor")
         @JvmField
-        val UPGRADE = DeleteProjectAvatarResponseResourceConfigBuildMachineElasticTransitionDirectionEnum("upgrade")
+        val BUILD_TIMEOUT_FAILURE =
+            DeleteProjectAvatarResponseResourceConfigBuildMachineElasticReasonEnum(
+                "build-timeout-failure"
+            )
+        @JvmField
+        val ENOSPC_FAILURE =
+            DeleteProjectAvatarResponseResourceConfigBuildMachineElasticReasonEnum("enospc-failure")
+        @JvmField
+        val ENTERPRISE_FLOOR =
+            DeleteProjectAvatarResponseResourceConfigBuildMachineElasticReasonEnum(
+                "enterprise-floor"
+            )
+        @JvmField
+        val HIGH_PEAK_DISK =
+            DeleteProjectAvatarResponseResourceConfigBuildMachineElasticReasonEnum("high-peak-disk")
+        @JvmField
+        val HIGH_PEAK_MEMORY =
+            DeleteProjectAvatarResponseResourceConfigBuildMachineElasticReasonEnum(
+                "high-peak-memory"
+            )
+        @JvmField
+        val LONG_BUILD_DURATION =
+            DeleteProjectAvatarResponseResourceConfigBuildMachineElasticReasonEnum(
+                "long-build-duration"
+            )
+        @JvmField
+        val OOM_FAILURE =
+            DeleteProjectAvatarResponseResourceConfigBuildMachineElasticReasonEnum("oom-failure")
+        @JvmField
+        val SHORT_BUILD_DURATION =
+            DeleteProjectAvatarResponseResourceConfigBuildMachineElasticReasonEnum(
+                "short-build-duration"
+            )
+        @JvmField
+        val SUSTAINED_HIGH_CPU =
+            DeleteProjectAvatarResponseResourceConfigBuildMachineElasticReasonEnum(
+                "sustained-high-cpu"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = DeleteProjectAvatarResponseResourceConfigBuildMachineElasticTransitionDirectionEnum(value)
+        fun fromValue(value: String) =
+            DeleteProjectAvatarResponseResourceConfigBuildMachineElasticReasonEnum(value)
     }
 }
 
-class DeleteProjectAvatarResponseResourceConfigBuildMachineSelectionEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class DeleteProjectAvatarResponseResourceConfigBuildMachineElasticTransitionDirectionEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is DeleteProjectAvatarResponseResourceConfigBuildMachineSelectionEnum && value == other.value
+        other is
+            DeleteProjectAvatarResponseResourceConfigBuildMachineElasticTransitionDirectionEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val ELASTIC = DeleteProjectAvatarResponseResourceConfigBuildMachineSelectionEnum("elastic")
-        @JvmField val FIXED = DeleteProjectAvatarResponseResourceConfigBuildMachineSelectionEnum("fixed")
+        @JvmField
+        val DOWNGRADE =
+            DeleteProjectAvatarResponseResourceConfigBuildMachineElasticTransitionDirectionEnum(
+                "downgrade"
+            )
+        @JvmField
+        val UPGRADE =
+            DeleteProjectAvatarResponseResourceConfigBuildMachineElasticTransitionDirectionEnum(
+                "upgrade"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = DeleteProjectAvatarResponseResourceConfigBuildMachineSelectionEnum(value)
+        fun fromValue(value: String) =
+            DeleteProjectAvatarResponseResourceConfigBuildMachineElasticTransitionDirectionEnum(
+                value
+            )
     }
 }
 
-class DeleteProjectAvatarResponseResourceConfigBuildMachineTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class DeleteProjectAvatarResponseResourceConfigBuildMachineSelectionEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is DeleteProjectAvatarResponseResourceConfigBuildMachineTypeEnum && value == other.value
+        other is DeleteProjectAvatarResponseResourceConfigBuildMachineSelectionEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
+    override fun toString(): String = value
+
+    companion object {
+
+        @JvmField
+        val ELASTIC = DeleteProjectAvatarResponseResourceConfigBuildMachineSelectionEnum("elastic")
+        @JvmField
+        val FIXED = DeleteProjectAvatarResponseResourceConfigBuildMachineSelectionEnum("fixed")
+
+        @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+        @JvmStatic
+        fun fromValue(value: String) =
+            DeleteProjectAvatarResponseResourceConfigBuildMachineSelectionEnum(value)
+    }
+}
+
+class DeleteProjectAvatarResponseResourceConfigBuildMachineTypeEnum
+private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is DeleteProjectAvatarResponseResourceConfigBuildMachineTypeEnum &&
+            value == other.value
+
+    override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField val BASIC = DeleteProjectAvatarResponseResourceConfigBuildMachineTypeEnum("basic")
-        @JvmField val ENHANCED = DeleteProjectAvatarResponseResourceConfigBuildMachineTypeEnum("enhanced")
-        @JvmField val STANDARD = DeleteProjectAvatarResponseResourceConfigBuildMachineTypeEnum("standard")
+        @JvmField
+        val ENHANCED = DeleteProjectAvatarResponseResourceConfigBuildMachineTypeEnum("enhanced")
+        @JvmField
+        val STANDARD = DeleteProjectAvatarResponseResourceConfigBuildMachineTypeEnum("standard")
         @JvmField val TURBO = DeleteProjectAvatarResponseResourceConfigBuildMachineTypeEnum("turbo")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = DeleteProjectAvatarResponseResourceConfigBuildMachineTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            DeleteProjectAvatarResponseResourceConfigBuildMachineTypeEnum(value)
     }
 }
 
-class DeleteProjectAvatarResponseResourceConfigBuildQueueConfigurationEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class DeleteProjectAvatarResponseResourceConfigBuildQueueConfigurationEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is DeleteProjectAvatarResponseResourceConfigBuildQueueConfigurationEnum && value == other.value
+        other is DeleteProjectAvatarResponseResourceConfigBuildQueueConfigurationEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val SKIP_NAMESPACE_QUEUE = DeleteProjectAvatarResponseResourceConfigBuildQueueConfigurationEnum("SKIP_NAMESPACE_QUEUE")
+        val SKIP_NAMESPACE_QUEUE =
+            DeleteProjectAvatarResponseResourceConfigBuildQueueConfigurationEnum(
+                "SKIP_NAMESPACE_QUEUE"
+            )
         @JvmField
-        val WAIT_FOR_NAMESPACE_QUEUE = DeleteProjectAvatarResponseResourceConfigBuildQueueConfigurationEnum("WAIT_FOR_NAMESPACE_QUEUE")
+        val WAIT_FOR_NAMESPACE_QUEUE =
+            DeleteProjectAvatarResponseResourceConfigBuildQueueConfigurationEnum(
+                "WAIT_FOR_NAMESPACE_QUEUE"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = DeleteProjectAvatarResponseResourceConfigBuildQueueConfigurationEnum(value)
+        fun fromValue(value: String) =
+            DeleteProjectAvatarResponseResourceConfigBuildQueueConfigurationEnum(value)
     }
 }
 
 /**
- * Machine types an elastic decision can effectively apply or persist. The algorithm may consider Basic, but Basic is
- * normalized to standard before an elastic decision becomes effective.
+ * Machine types an elastic decision can effectively apply or persist. The algorithm may consider
+ * Basic, but Basic is normalized to standard before an elastic decision becomes effective.
  */
-class DeleteProjectAvatarResponseResourceConfigElasticBuildMachineLabelEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class DeleteProjectAvatarResponseResourceConfigElasticBuildMachineLabelEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is DeleteProjectAvatarResponseResourceConfigElasticBuildMachineLabelEnum && value == other.value
+        other is DeleteProjectAvatarResponseResourceConfigElasticBuildMachineLabelEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
-    override fun toString(): String = value
 
-    companion object {
-
-        @JvmField val ENHANCED = DeleteProjectAvatarResponseResourceConfigElasticBuildMachineLabelEnum("enhanced")
-        @JvmField val STANDARD = DeleteProjectAvatarResponseResourceConfigElasticBuildMachineLabelEnum("standard")
-        @JvmField val TURBO = DeleteProjectAvatarResponseResourceConfigElasticBuildMachineLabelEnum("turbo")
-
-        @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic
-        fun fromValue(value: String) = DeleteProjectAvatarResponseResourceConfigElasticBuildMachineLabelEnum(value)
-    }
-}
-
-class DeleteProjectAvatarResponseResourceConfigFunctionDefaultMemoryTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean =
-        other is DeleteProjectAvatarResponseResourceConfigFunctionDefaultMemoryTypeEnum && value == other.value
-    override fun hashCode(): Int = value.hashCode()
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val PERFORMANCE = DeleteProjectAvatarResponseResourceConfigFunctionDefaultMemoryTypeEnum("performance")
+        val ENHANCED =
+            DeleteProjectAvatarResponseResourceConfigElasticBuildMachineLabelEnum("enhanced")
         @JvmField
-        val PERFORMANCE_XL = DeleteProjectAvatarResponseResourceConfigFunctionDefaultMemoryTypeEnum("performance_xl")
-        @JvmField val STANDARD = DeleteProjectAvatarResponseResourceConfigFunctionDefaultMemoryTypeEnum("standard")
+        val STANDARD =
+            DeleteProjectAvatarResponseResourceConfigElasticBuildMachineLabelEnum("standard")
         @JvmField
-        val STANDARD_LEGACY = DeleteProjectAvatarResponseResourceConfigFunctionDefaultMemoryTypeEnum("standard_legacy")
+        val TURBO = DeleteProjectAvatarResponseResourceConfigElasticBuildMachineLabelEnum("turbo")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = DeleteProjectAvatarResponseResourceConfigFunctionDefaultMemoryTypeEnum(value)
+        fun fromValue(value: String) =
+            DeleteProjectAvatarResponseResourceConfigElasticBuildMachineLabelEnum(value)
     }
 }
 
-/**
- * What to do when the gate trips: pause the rollout, or roll it back.
- */
-class DeleteProjectAvatarResponseRollingReleaseGateActionEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class DeleteProjectAvatarResponseResourceConfigFunctionDefaultMemoryTypeEnum
+private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is DeleteProjectAvatarResponseResourceConfigFunctionDefaultMemoryTypeEnum &&
+            value == other.value
+
+    override fun hashCode(): Int = value.hashCode()
+
+    override fun toString(): String = value
+
+    companion object {
+
+        @JvmField
+        val PERFORMANCE =
+            DeleteProjectAvatarResponseResourceConfigFunctionDefaultMemoryTypeEnum("performance")
+        @JvmField
+        val PERFORMANCE_XL =
+            DeleteProjectAvatarResponseResourceConfigFunctionDefaultMemoryTypeEnum("performance_xl")
+        @JvmField
+        val STANDARD =
+            DeleteProjectAvatarResponseResourceConfigFunctionDefaultMemoryTypeEnum("standard")
+        @JvmField
+        val STANDARD_LEGACY =
+            DeleteProjectAvatarResponseResourceConfigFunctionDefaultMemoryTypeEnum(
+                "standard_legacy"
+            )
+
+        @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+        @JvmStatic
+        fun fromValue(value: String) =
+            DeleteProjectAvatarResponseResourceConfigFunctionDefaultMemoryTypeEnum(value)
+    }
+}
+
+/** What to do when the gate trips: pause the rollout, or roll it back. */
+class DeleteProjectAvatarResponseRollingReleaseGateActionEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is DeleteProjectAvatarResponseRollingReleaseGateActionEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -487,36 +640,43 @@ class DeleteProjectAvatarResponseRollingReleaseGateActionEnum private constructo
         @JvmField val ROLLBACK = DeleteProjectAvatarResponseRollingReleaseGateActionEnum("rollback")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = DeleteProjectAvatarResponseRollingReleaseGateActionEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            DeleteProjectAvatarResponseRollingReleaseGateActionEnum(value)
     }
 }
 
-/**
- * The metric this check evaluates.
- */
-class DeleteProjectAvatarResponseRollingReleaseGateChecksItemTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The metric this check evaluates. */
+class DeleteProjectAvatarResponseRollingReleaseGateChecksItemTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is DeleteProjectAvatarResponseRollingReleaseGateChecksItemTypeEnum && value == other.value
+        other is DeleteProjectAvatarResponseRollingReleaseGateChecksItemTypeEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val ERROR_RATE_5XX = DeleteProjectAvatarResponseRollingReleaseGateChecksItemTypeEnum("error-rate-5xx")
+        @JvmField
+        val ERROR_RATE_5XX =
+            DeleteProjectAvatarResponseRollingReleaseGateChecksItemTypeEnum("error-rate-5xx")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = DeleteProjectAvatarResponseRollingReleaseGateChecksItemTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            DeleteProjectAvatarResponseRollingReleaseGateChecksItemTypeEnum(value)
     }
 }
 
-class DeleteProjectAvatarResponseSandboxFailoverRegionsItemEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class DeleteProjectAvatarResponseSandboxFailoverRegionsItemEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is DeleteProjectAvatarResponseSandboxFailoverRegionsItemEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -542,16 +702,19 @@ class DeleteProjectAvatarResponseSandboxFailoverRegionsItemEnum private construc
         @JvmField val YUL1 = DeleteProjectAvatarResponseSandboxFailoverRegionsItemEnum("yul1")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = DeleteProjectAvatarResponseSandboxFailoverRegionsItemEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            DeleteProjectAvatarResponseSandboxFailoverRegionsItemEnum(value)
     }
 }
 
-class DeleteProjectAvatarResponseSandboxRegionEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class DeleteProjectAvatarResponseSandboxRegionEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is DeleteProjectAvatarResponseSandboxRegionEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -577,84 +740,109 @@ class DeleteProjectAvatarResponseSandboxRegionEnum private constructor(
         @JvmField val YUL1 = DeleteProjectAvatarResponseSandboxRegionEnum("yul1")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = DeleteProjectAvatarResponseSandboxRegionEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = DeleteProjectAvatarResponseSandboxRegionEnum(value)
     }
 }
 
-class DeleteProjectAvatarResponseSecurityManagedRulesAiBotsActionEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class DeleteProjectAvatarResponseSecurityManagedRulesAiBotsActionEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is DeleteProjectAvatarResponseSecurityManagedRulesAiBotsActionEnum && value == other.value
+        other is DeleteProjectAvatarResponseSecurityManagedRulesAiBotsActionEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val CHALLENGE = DeleteProjectAvatarResponseSecurityManagedRulesAiBotsActionEnum("challenge")
+        @JvmField
+        val CHALLENGE = DeleteProjectAvatarResponseSecurityManagedRulesAiBotsActionEnum("challenge")
         @JvmField val DENY = DeleteProjectAvatarResponseSecurityManagedRulesAiBotsActionEnum("deny")
         @JvmField val LOG = DeleteProjectAvatarResponseSecurityManagedRulesAiBotsActionEnum("log")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = DeleteProjectAvatarResponseSecurityManagedRulesAiBotsActionEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            DeleteProjectAvatarResponseSecurityManagedRulesAiBotsActionEnum(value)
     }
 }
 
-class DeleteProjectAvatarResponseSecurityManagedRulesBotFilterActionEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class DeleteProjectAvatarResponseSecurityManagedRulesBotFilterActionEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is DeleteProjectAvatarResponseSecurityManagedRulesBotFilterActionEnum && value == other.value
+        other is DeleteProjectAvatarResponseSecurityManagedRulesBotFilterActionEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val CHALLENGE = DeleteProjectAvatarResponseSecurityManagedRulesBotFilterActionEnum("challenge")
-        @JvmField val DENY = DeleteProjectAvatarResponseSecurityManagedRulesBotFilterActionEnum("deny")
-        @JvmField val LOG = DeleteProjectAvatarResponseSecurityManagedRulesBotFilterActionEnum("log")
+        @JvmField
+        val CHALLENGE =
+            DeleteProjectAvatarResponseSecurityManagedRulesBotFilterActionEnum("challenge")
+        @JvmField
+        val DENY = DeleteProjectAvatarResponseSecurityManagedRulesBotFilterActionEnum("deny")
+        @JvmField
+        val LOG = DeleteProjectAvatarResponseSecurityManagedRulesBotFilterActionEnum("log")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = DeleteProjectAvatarResponseSecurityManagedRulesBotFilterActionEnum(value)
+        fun fromValue(value: String) =
+            DeleteProjectAvatarResponseSecurityManagedRulesBotFilterActionEnum(value)
     }
 }
 
-class DeleteProjectAvatarResponseSecurityManagedRulesOwaspActionEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class DeleteProjectAvatarResponseSecurityManagedRulesOwaspActionEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is DeleteProjectAvatarResponseSecurityManagedRulesOwaspActionEnum && value == other.value
+        other is DeleteProjectAvatarResponseSecurityManagedRulesOwaspActionEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val CHALLENGE = DeleteProjectAvatarResponseSecurityManagedRulesOwaspActionEnum("challenge")
+        @JvmField
+        val CHALLENGE = DeleteProjectAvatarResponseSecurityManagedRulesOwaspActionEnum("challenge")
         @JvmField val DENY = DeleteProjectAvatarResponseSecurityManagedRulesOwaspActionEnum("deny")
         @JvmField val LOG = DeleteProjectAvatarResponseSecurityManagedRulesOwaspActionEnum("log")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = DeleteProjectAvatarResponseSecurityManagedRulesOwaspActionEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            DeleteProjectAvatarResponseSecurityManagedRulesOwaspActionEnum(value)
     }
 }
 
-class DeleteProjectAvatarResponseSecurityManagedRulesTrafficSourcesActionEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class DeleteProjectAvatarResponseSecurityManagedRulesTrafficSourcesActionEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is DeleteProjectAvatarResponseSecurityManagedRulesTrafficSourcesActionEnum && value == other.value
+        other is DeleteProjectAvatarResponseSecurityManagedRulesTrafficSourcesActionEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val CHALLENGE = DeleteProjectAvatarResponseSecurityManagedRulesTrafficSourcesActionEnum("challenge")
-        @JvmField val DENY = DeleteProjectAvatarResponseSecurityManagedRulesTrafficSourcesActionEnum("deny")
-        @JvmField val LOG = DeleteProjectAvatarResponseSecurityManagedRulesTrafficSourcesActionEnum("log")
+        @JvmField
+        val CHALLENGE =
+            DeleteProjectAvatarResponseSecurityManagedRulesTrafficSourcesActionEnum("challenge")
+        @JvmField
+        val DENY = DeleteProjectAvatarResponseSecurityManagedRulesTrafficSourcesActionEnum("deny")
+        @JvmField
+        val LOG = DeleteProjectAvatarResponseSecurityManagedRulesTrafficSourcesActionEnum("log")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = DeleteProjectAvatarResponseSecurityManagedRulesTrafficSourcesActionEnum(value)
+        fun fromValue(value: String) =
+            DeleteProjectAvatarResponseSecurityManagedRulesTrafficSourcesActionEnum(value)
     }
 }

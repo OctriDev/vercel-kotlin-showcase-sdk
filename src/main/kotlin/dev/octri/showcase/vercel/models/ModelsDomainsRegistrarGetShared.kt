@@ -10,23 +10,25 @@ import com.fasterxml.jackson.databind.JsonDeserializer
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import dev.octri.showcase.vercel.SdkResource
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BadRequest(
     val status: Long,
     val code: BadRequestCodeEnum,
-    val message: String
-) : SdkResource(),
-GetDomainPriceBadRequestError,
-GetBulkPriceBadRequestError,
-GetContactInfoSchemaBadRequestError,
-TransferInDomainBadRequestError,
-RenewDomainBadRequestError
+    val message: String,
+) :
+    SdkResource(),
+    GetDomainPriceBadRequestError,
+    GetBulkPriceBadRequestError,
+    GetContactInfoSchemaBadRequestError,
+    TransferInDomainBadRequestError,
+    RenewDomainBadRequestError
 
-class BadRequestCodeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class BadRequestCodeEnum private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean = other is BadRequestCodeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -34,30 +36,32 @@ class BadRequestCodeEnum private constructor(
         @JvmField val BAD_REQUEST = BadRequestCodeEnum("bad_request")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = BadRequestCodeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = BadRequestCodeEnum(value)
     }
 }
 
-/**
- * The domain is not registered with Vercel.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** The domain is not registered with Vercel. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class DomainNotRegistered(
     val status: Long,
     val code: DomainNotRegisteredCodeEnum,
-    val message: String
-) : SdkResource(),
-GetDomainAuthCodeBadRequestError,
-RenewDomainBadRequestError,
-UpdateDomainAutoRenewBadRequestError,
-UpdateDomainNameserversBadRequestError,
-GetDomainContactVerificationBadRequestError
+    val message: String,
+) :
+    SdkResource(),
+    GetDomainAuthCodeBadRequestError,
+    RenewDomainBadRequestError,
+    UpdateDomainAutoRenewBadRequestError,
+    UpdateDomainNameserversBadRequestError,
+    GetDomainContactVerificationBadRequestError
 
-class DomainNotRegisteredCodeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is DomainNotRegisteredCodeEnum && value == other.value
+class DomainNotRegisteredCodeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is DomainNotRegisteredCodeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -65,6 +69,7 @@ class DomainNotRegisteredCodeEnum private constructor(
         @JvmField val DOMAIN_NOT_REGISTERED = DomainNotRegisteredCodeEnum("domain_not_registered")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = DomainNotRegisteredCodeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = DomainNotRegisteredCodeEnum(value)
     }
 }

@@ -25,55 +25,68 @@ sealed interface RenewDomainBadRequestError : dev.octri.showcase.vercel.ErrorBod
         ): RenewDomainBadRequestError {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val ownedType = RenewDomainBadRequestErrorOwnedTypes.firstOrNull {
-                (keys, _) -> keys.any(node::has)
-            }?.second
-            val objectTypes: List<Class<out RenewDomainBadRequestError>> = listOf(
-                BadRequest::class.java,
-                DomainTooShort::class.java,
-                DomainNotRegistered::class.java,
-                ExpectedPriceMismatch::class.java,
-                DomainNotAvailable::class.java,
-                TldNotSupported::class.java,
-                HttpApiDecodeError::class.java
-            )
-            dev.octri.showcase.vercel.sdkObjectBranch(
-                mapper,
-                node,
-                listOfNotNull(ownedType) + objectTypes
-            )?.let { return it }
+            val ownedType =
+                RenewDomainBadRequestErrorOwnedTypes.firstOrNull { (keys, _) ->
+                        keys.any(node::has)
+                    }
+                    ?.second
+            val objectTypes: List<Class<out RenewDomainBadRequestError>> =
+                listOf(
+                    BadRequest::class.java,
+                    DomainTooShort::class.java,
+                    DomainNotRegistered::class.java,
+                    ExpectedPriceMismatch::class.java,
+                    DomainNotAvailable::class.java,
+                    TldNotSupported::class.java,
+                    HttpApiDecodeError::class.java,
+                )
+            dev.octri.showcase.vercel
+                .sdkObjectBranch(
+                    mapper,
+                    node,
+                    listOfNotNull(ownedType) + objectTypes,
+                )
+                ?.let {
+                    return it
+                }
             return when {
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    RenewDomainBadRequestError::class.java,
-                    "no RenewDomainBadRequestError branch accepts this payload")
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        RenewDomainBadRequestError::class.java,
+                        "no RenewDomainBadRequestError branch accepts this payload",
+                    )
             }
         }
     }
 }
 
-internal val RenewDomainBadRequestErrorOwnedTypes: List<Pair<List<String>, Class<out RenewDomainBadRequestError>>> =
-    listOf(
-    listOf("issues") to HttpApiDecodeError::class.java,
-)
+internal val RenewDomainBadRequestErrorOwnedTypes:
+    List<Pair<List<String>, Class<out RenewDomainBadRequestError>>> =
+    listOf(listOf("issues") to HttpApiDecodeError::class.java)
 
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "code",
     visible = true,
-    defaultImpl = RenewDomainPermissionDeniedError.Unknown::class
+    defaultImpl = RenewDomainPermissionDeniedError.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = Forbidden::class, name = "forbidden"),
-    JsonSubTypes.Type(value = NotAuthorizedForScope::class, name = "not_authorized_for_scope")
+    JsonSubTypes.Type(value = NotAuthorizedForScope::class, name = "not_authorized_for_scope"),
 )
 sealed interface RenewDomainPermissionDeniedError : dev.octri.showcase.vercel.ErrorBody {
-    /** A [RenewDomainPermissionDeniedError] whose `code` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : RenewDomainPermissionDeniedError {
+    /**
+     * A [RenewDomainPermissionDeniedError] whose `code` names no branch this SDK knows, kept as
+     * received.
+     */
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : RenewDomainPermissionDeniedError {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("code").asText()
+        val tag: String
+            get() = raw.path("code").asText()
     }
 }

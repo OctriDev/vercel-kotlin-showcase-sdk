@@ -6,109 +6,224 @@ package dev.octri.showcase.vercel.models
 import com.fasterxml.jackson.annotation.JsonCreator
 import com.fasterxml.jackson.annotation.JsonValue
 
-class CreateConditionalBypassResponseResultConditionGroupItemConditionsItemOpEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class CreateConditionalBypassResponseResultConditionGroupItemConditionsItemOpEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is CreateConditionalBypassResponseResultConditionGroupItemConditionsItemOpEnum && value == other.value
+        other is CreateConditionalBypassResponseResultConditionGroupItemConditionsItemOpEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val EQ = CreateConditionalBypassResponseResultConditionGroupItemConditionsItemOpEnum("eq")
-        @JvmField val EX = CreateConditionalBypassResponseResultConditionGroupItemConditionsItemOpEnum("ex")
-        @JvmField val GT = CreateConditionalBypassResponseResultConditionGroupItemConditionsItemOpEnum("gt")
-        @JvmField val GTE = CreateConditionalBypassResponseResultConditionGroupItemConditionsItemOpEnum("gte")
-        @JvmField val INC = CreateConditionalBypassResponseResultConditionGroupItemConditionsItemOpEnum("inc")
-        @JvmField val LIST = CreateConditionalBypassResponseResultConditionGroupItemConditionsItemOpEnum("list")
-        @JvmField val LT = CreateConditionalBypassResponseResultConditionGroupItemConditionsItemOpEnum("lt")
-        @JvmField val LTE = CreateConditionalBypassResponseResultConditionGroupItemConditionsItemOpEnum("lte")
-        @JvmField val NEQ = CreateConditionalBypassResponseResultConditionGroupItemConditionsItemOpEnum("neq")
-        @JvmField val NEX = CreateConditionalBypassResponseResultConditionGroupItemConditionsItemOpEnum("nex")
-        @JvmField val NINC = CreateConditionalBypassResponseResultConditionGroupItemConditionsItemOpEnum("ninc")
-        @JvmField val PRE = CreateConditionalBypassResponseResultConditionGroupItemConditionsItemOpEnum("pre")
-        @JvmField val RE = CreateConditionalBypassResponseResultConditionGroupItemConditionsItemOpEnum("re")
-        @JvmField val SUB = CreateConditionalBypassResponseResultConditionGroupItemConditionsItemOpEnum("sub")
-        @JvmField val SUF = CreateConditionalBypassResponseResultConditionGroupItemConditionsItemOpEnum("suf")
+        @JvmField
+        val EQ = CreateConditionalBypassResponseResultConditionGroupItemConditionsItemOpEnum("eq")
+        @JvmField
+        val EX = CreateConditionalBypassResponseResultConditionGroupItemConditionsItemOpEnum("ex")
+        @JvmField
+        val GT = CreateConditionalBypassResponseResultConditionGroupItemConditionsItemOpEnum("gt")
+        @JvmField
+        val GTE = CreateConditionalBypassResponseResultConditionGroupItemConditionsItemOpEnum("gte")
+        @JvmField
+        val INC = CreateConditionalBypassResponseResultConditionGroupItemConditionsItemOpEnum("inc")
+        @JvmField
+        val LIST =
+            CreateConditionalBypassResponseResultConditionGroupItemConditionsItemOpEnum("list")
+        @JvmField
+        val LT = CreateConditionalBypassResponseResultConditionGroupItemConditionsItemOpEnum("lt")
+        @JvmField
+        val LTE = CreateConditionalBypassResponseResultConditionGroupItemConditionsItemOpEnum("lte")
+        @JvmField
+        val NEQ = CreateConditionalBypassResponseResultConditionGroupItemConditionsItemOpEnum("neq")
+        @JvmField
+        val NEX = CreateConditionalBypassResponseResultConditionGroupItemConditionsItemOpEnum("nex")
+        @JvmField
+        val NINC =
+            CreateConditionalBypassResponseResultConditionGroupItemConditionsItemOpEnum("ninc")
+        @JvmField
+        val PRE = CreateConditionalBypassResponseResultConditionGroupItemConditionsItemOpEnum("pre")
+        @JvmField
+        val RE = CreateConditionalBypassResponseResultConditionGroupItemConditionsItemOpEnum("re")
+        @JvmField
+        val SUB = CreateConditionalBypassResponseResultConditionGroupItemConditionsItemOpEnum("sub")
+        @JvmField
+        val SUF = CreateConditionalBypassResponseResultConditionGroupItemConditionsItemOpEnum("suf")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = CreateConditionalBypassResponseResultConditionGroupItemConditionsItemOpEnum(value)
+        fun fromValue(value: String) =
+            CreateConditionalBypassResponseResultConditionGroupItemConditionsItemOpEnum(value)
     }
 }
 
-class CreateConditionalBypassResponseResultConditionGroupItemConditionsItemTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class CreateConditionalBypassResponseResultConditionGroupItemConditionsItemTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is CreateConditionalBypassResponseResultConditionGroupItemConditionsItemTypeEnum && value == other.value
+        other is CreateConditionalBypassResponseResultConditionGroupItemConditionsItemTypeEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val BOT_CATEGORY = CreateConditionalBypassResponseResultConditionGroupItemConditionsItemTypeEnum("bot_category")
+        val BOT_CATEGORY =
+            CreateConditionalBypassResponseResultConditionGroupItemConditionsItemTypeEnum(
+                "bot_category"
+            )
         @JvmField
-        val BOT_NAME = CreateConditionalBypassResponseResultConditionGroupItemConditionsItemTypeEnum("bot_name")
+        val BOT_NAME =
+            CreateConditionalBypassResponseResultConditionGroupItemConditionsItemTypeEnum(
+                "bot_name"
+            )
         @JvmField
-        val BOT_PROTECTION = CreateConditionalBypassResponseResultConditionGroupItemConditionsItemTypeEnum("bot_protection")
+        val BOT_PROTECTION =
+            CreateConditionalBypassResponseResultConditionGroupItemConditionsItemTypeEnum(
+                "bot_protection"
+            )
         @JvmField
-        val BOT_STATUS = CreateConditionalBypassResponseResultConditionGroupItemConditionsItemTypeEnum("bot_status")
-        @JvmField val COOKIE = CreateConditionalBypassResponseResultConditionGroupItemConditionsItemTypeEnum("cookie")
+        val BOT_STATUS =
+            CreateConditionalBypassResponseResultConditionGroupItemConditionsItemTypeEnum(
+                "bot_status"
+            )
         @JvmField
-        val DOMAIN_ENVIRONMENT = CreateConditionalBypassResponseResultConditionGroupItemConditionsItemTypeEnum("domain_environment")
+        val COOKIE =
+            CreateConditionalBypassResponseResultConditionGroupItemConditionsItemTypeEnum("cookie")
         @JvmField
-        val ENVIRONMENT = CreateConditionalBypassResponseResultConditionGroupItemConditionsItemTypeEnum("environment")
+        val DOMAIN_ENVIRONMENT =
+            CreateConditionalBypassResponseResultConditionGroupItemConditionsItemTypeEnum(
+                "domain_environment"
+            )
         @JvmField
-        val GEO_AS_NUMBER = CreateConditionalBypassResponseResultConditionGroupItemConditionsItemTypeEnum("geo_as_number")
+        val ENVIRONMENT =
+            CreateConditionalBypassResponseResultConditionGroupItemConditionsItemTypeEnum(
+                "environment"
+            )
         @JvmField
-        val GEO_CITY = CreateConditionalBypassResponseResultConditionGroupItemConditionsItemTypeEnum("geo_city")
+        val GEO_AS_NUMBER =
+            CreateConditionalBypassResponseResultConditionGroupItemConditionsItemTypeEnum(
+                "geo_as_number"
+            )
         @JvmField
-        val GEO_CONTINENT = CreateConditionalBypassResponseResultConditionGroupItemConditionsItemTypeEnum("geo_continent")
+        val GEO_CITY =
+            CreateConditionalBypassResponseResultConditionGroupItemConditionsItemTypeEnum(
+                "geo_city"
+            )
         @JvmField
-        val GEO_COUNTRY = CreateConditionalBypassResponseResultConditionGroupItemConditionsItemTypeEnum("geo_country")
+        val GEO_CONTINENT =
+            CreateConditionalBypassResponseResultConditionGroupItemConditionsItemTypeEnum(
+                "geo_continent"
+            )
         @JvmField
-        val GEO_COUNTRY_REGION = CreateConditionalBypassResponseResultConditionGroupItemConditionsItemTypeEnum("geo_country_region")
-        @JvmField val HEADER = CreateConditionalBypassResponseResultConditionGroupItemConditionsItemTypeEnum("header")
-        @JvmField val HOST = CreateConditionalBypassResponseResultConditionGroupItemConditionsItemTypeEnum("host")
+        val GEO_COUNTRY =
+            CreateConditionalBypassResponseResultConditionGroupItemConditionsItemTypeEnum(
+                "geo_country"
+            )
         @JvmField
-        val IP_ADDRESS = CreateConditionalBypassResponseResultConditionGroupItemConditionsItemTypeEnum("ip_address")
+        val GEO_COUNTRY_REGION =
+            CreateConditionalBypassResponseResultConditionGroupItemConditionsItemTypeEnum(
+                "geo_country_region"
+            )
         @JvmField
-        val JA3_DIGEST = CreateConditionalBypassResponseResultConditionGroupItemConditionsItemTypeEnum("ja3_digest")
+        val HEADER =
+            CreateConditionalBypassResponseResultConditionGroupItemConditionsItemTypeEnum("header")
         @JvmField
-        val JA4_DIGEST = CreateConditionalBypassResponseResultConditionGroupItemConditionsItemTypeEnum("ja4_digest")
-        @JvmField val METHOD = CreateConditionalBypassResponseResultConditionGroupItemConditionsItemTypeEnum("method")
-        @JvmField val PATH = CreateConditionalBypassResponseResultConditionGroupItemConditionsItemTypeEnum("path")
+        val HOST =
+            CreateConditionalBypassResponseResultConditionGroupItemConditionsItemTypeEnum("host")
         @JvmField
-        val PROTOCOL = CreateConditionalBypassResponseResultConditionGroupItemConditionsItemTypeEnum("protocol")
-        @JvmField val QUERY = CreateConditionalBypassResponseResultConditionGroupItemConditionsItemTypeEnum("query")
+        val IP_ADDRESS =
+            CreateConditionalBypassResponseResultConditionGroupItemConditionsItemTypeEnum(
+                "ip_address"
+            )
         @JvmField
-        val RATE_LIMIT_API_ID = CreateConditionalBypassResponseResultConditionGroupItemConditionsItemTypeEnum("rate_limit_api_id")
+        val JA3_DIGEST =
+            CreateConditionalBypassResponseResultConditionGroupItemConditionsItemTypeEnum(
+                "ja3_digest"
+            )
         @JvmField
-        val RAW_PATH = CreateConditionalBypassResponseResultConditionGroupItemConditionsItemTypeEnum("raw_path")
-        @JvmField val REGION = CreateConditionalBypassResponseResultConditionGroupItemConditionsItemTypeEnum("region")
+        val JA4_DIGEST =
+            CreateConditionalBypassResponseResultConditionGroupItemConditionsItemTypeEnum(
+                "ja4_digest"
+            )
         @JvmField
-        val RESPONSE_CODE = CreateConditionalBypassResponseResultConditionGroupItemConditionsItemTypeEnum("response_code")
-        @JvmField val ROUTE = CreateConditionalBypassResponseResultConditionGroupItemConditionsItemTypeEnum("route")
-        @JvmField val RULESET = CreateConditionalBypassResponseResultConditionGroupItemConditionsItemTypeEnum("ruleset")
-        @JvmField val SCHEME = CreateConditionalBypassResponseResultConditionGroupItemConditionsItemTypeEnum("scheme")
+        val METHOD =
+            CreateConditionalBypassResponseResultConditionGroupItemConditionsItemTypeEnum("method")
         @JvmField
-        val SERVER_ACTION = CreateConditionalBypassResponseResultConditionGroupItemConditionsItemTypeEnum("server_action")
+        val PATH =
+            CreateConditionalBypassResponseResultConditionGroupItemConditionsItemTypeEnum("path")
         @JvmField
-        val SHARED_CONDITION = CreateConditionalBypassResponseResultConditionGroupItemConditionsItemTypeEnum("shared_condition")
+        val PROTOCOL =
+            CreateConditionalBypassResponseResultConditionGroupItemConditionsItemTypeEnum(
+                "protocol"
+            )
         @JvmField
-        val TARGET_PATH = CreateConditionalBypassResponseResultConditionGroupItemConditionsItemTypeEnum("target_path")
+        val QUERY =
+            CreateConditionalBypassResponseResultConditionGroupItemConditionsItemTypeEnum("query")
         @JvmField
-        val TRAFFIC_SOURCE = CreateConditionalBypassResponseResultConditionGroupItemConditionsItemTypeEnum("traffic_source")
+        val RATE_LIMIT_API_ID =
+            CreateConditionalBypassResponseResultConditionGroupItemConditionsItemTypeEnum(
+                "rate_limit_api_id"
+            )
         @JvmField
-        val TRUSTED_SOURCE = CreateConditionalBypassResponseResultConditionGroupItemConditionsItemTypeEnum("trusted_source")
+        val RAW_PATH =
+            CreateConditionalBypassResponseResultConditionGroupItemConditionsItemTypeEnum(
+                "raw_path"
+            )
         @JvmField
-        val USER_AGENT = CreateConditionalBypassResponseResultConditionGroupItemConditionsItemTypeEnum("user_agent")
+        val REGION =
+            CreateConditionalBypassResponseResultConditionGroupItemConditionsItemTypeEnum("region")
+        @JvmField
+        val RESPONSE_CODE =
+            CreateConditionalBypassResponseResultConditionGroupItemConditionsItemTypeEnum(
+                "response_code"
+            )
+        @JvmField
+        val ROUTE =
+            CreateConditionalBypassResponseResultConditionGroupItemConditionsItemTypeEnum("route")
+        @JvmField
+        val RULESET =
+            CreateConditionalBypassResponseResultConditionGroupItemConditionsItemTypeEnum("ruleset")
+        @JvmField
+        val SCHEME =
+            CreateConditionalBypassResponseResultConditionGroupItemConditionsItemTypeEnum("scheme")
+        @JvmField
+        val SERVER_ACTION =
+            CreateConditionalBypassResponseResultConditionGroupItemConditionsItemTypeEnum(
+                "server_action"
+            )
+        @JvmField
+        val SHARED_CONDITION =
+            CreateConditionalBypassResponseResultConditionGroupItemConditionsItemTypeEnum(
+                "shared_condition"
+            )
+        @JvmField
+        val TARGET_PATH =
+            CreateConditionalBypassResponseResultConditionGroupItemConditionsItemTypeEnum(
+                "target_path"
+            )
+        @JvmField
+        val TRAFFIC_SOURCE =
+            CreateConditionalBypassResponseResultConditionGroupItemConditionsItemTypeEnum(
+                "traffic_source"
+            )
+        @JvmField
+        val TRUSTED_SOURCE =
+            CreateConditionalBypassResponseResultConditionGroupItemConditionsItemTypeEnum(
+                "trusted_source"
+            )
+        @JvmField
+        val USER_AGENT =
+            CreateConditionalBypassResponseResultConditionGroupItemConditionsItemTypeEnum(
+                "user_agent"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = CreateConditionalBypassResponseResultConditionGroupItemConditionsItemTypeEnum(value)
+        fun fromValue(value: String) =
+            CreateConditionalBypassResponseResultConditionGroupItemConditionsItemTypeEnum(value)
     }
 }

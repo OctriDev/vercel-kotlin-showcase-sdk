@@ -6,261 +6,368 @@ package dev.octri.showcase.vercel.models
 import com.fasterxml.jackson.annotation.JsonCreator
 import com.fasterxml.jackson.annotation.JsonValue
 
-class ListVercelCiInvocationAttemptsResponseAttemptsItemCompletedConclusionEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class ListVercelCiInvocationAttemptsResponseAttemptsItemCompletedConclusionEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is ListVercelCiInvocationAttemptsResponseAttemptsItemCompletedConclusionEnum && value == other.value
-    override fun hashCode(): Int = value.hashCode()
-    override fun toString(): String = value
-
-    companion object {
-
-        @JvmField val SUCCEEDED = ListVercelCiInvocationAttemptsResponseAttemptsItemCompletedConclusionEnum("succeeded")
-        @JvmField val FAILED = ListVercelCiInvocationAttemptsResponseAttemptsItemCompletedConclusionEnum("failed")
-        @JvmField val SKIPPED = ListVercelCiInvocationAttemptsResponseAttemptsItemCompletedConclusionEnum("skipped")
-
-        @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic
-        fun fromValue(value: String) = ListVercelCiInvocationAttemptsResponseAttemptsItemCompletedConclusionEnum(value)
-    }
-}
-
-class ListVercelCiInvocationAttemptsResponseAttemptsItemJobDefinitionsCreatedSourceEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean =
-        other is ListVercelCiInvocationAttemptsResponseAttemptsItemJobDefinitionsCreatedSourceEnum &&
+        other is ListVercelCiInvocationAttemptsResponseAttemptsItemCompletedConclusionEnum &&
             value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val TURBO_JSON = ListVercelCiInvocationAttemptsResponseAttemptsItemJobDefinitionsCreatedSourceEnum("turbo-json")
+        val SUCCEEDED =
+            ListVercelCiInvocationAttemptsResponseAttemptsItemCompletedConclusionEnum("succeeded")
         @JvmField
-        val VERCEL_CI_CONFIG = ListVercelCiInvocationAttemptsResponseAttemptsItemJobDefinitionsCreatedSourceEnum("vercel-ci-config")
+        val FAILED =
+            ListVercelCiInvocationAttemptsResponseAttemptsItemCompletedConclusionEnum("failed")
         @JvmField
-        val PROJECT_SETTINGS = ListVercelCiInvocationAttemptsResponseAttemptsItemJobDefinitionsCreatedSourceEnum("project-settings")
+        val SKIPPED =
+            ListVercelCiInvocationAttemptsResponseAttemptsItemCompletedConclusionEnum("skipped")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = ListVercelCiInvocationAttemptsResponseAttemptsItemJobDefinitionsCreatedSourceEnum(value)
+        fun fromValue(value: String) =
+            ListVercelCiInvocationAttemptsResponseAttemptsItemCompletedConclusionEnum(value)
     }
 }
 
-class ListVercelCiInvocationAttemptsResponseAttemptsItemRunConclusionResultEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class ListVercelCiInvocationAttemptsResponseAttemptsItemJobDefinitionsCreatedSourceEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is ListVercelCiInvocationAttemptsResponseAttemptsItemRunConclusionResultEnum && value == other.value
+        other is
+            ListVercelCiInvocationAttemptsResponseAttemptsItemJobDefinitionsCreatedSourceEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
-    override fun toString(): String = value
 
-    companion object {
-
-        @JvmField val SUCCEEDED = ListVercelCiInvocationAttemptsResponseAttemptsItemRunConclusionResultEnum("succeeded")
-        @JvmField val FAILED = ListVercelCiInvocationAttemptsResponseAttemptsItemRunConclusionResultEnum("failed")
-        @JvmField val SKIPPED = ListVercelCiInvocationAttemptsResponseAttemptsItemRunConclusionResultEnum("skipped")
-
-        @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic
-        fun fromValue(value: String) = ListVercelCiInvocationAttemptsResponseAttemptsItemRunConclusionResultEnum(value)
-    }
-}
-
-class ListVercelCiInvocationAttemptsResponseAttemptsItemSetupConclusionResultEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean =
-        other is ListVercelCiInvocationAttemptsResponseAttemptsItemSetupConclusionResultEnum && value == other.value
-    override fun hashCode(): Int = value.hashCode()
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val SUCCEEDED = ListVercelCiInvocationAttemptsResponseAttemptsItemSetupConclusionResultEnum("succeeded")
-        @JvmField val FAILED = ListVercelCiInvocationAttemptsResponseAttemptsItemSetupConclusionResultEnum("failed")
-        @JvmField val SKIPPED = ListVercelCiInvocationAttemptsResponseAttemptsItemSetupConclusionResultEnum("skipped")
+        val TURBO_JSON =
+            ListVercelCiInvocationAttemptsResponseAttemptsItemJobDefinitionsCreatedSourceEnum(
+                "turbo-json"
+            )
+        @JvmField
+        val VERCEL_CI_CONFIG =
+            ListVercelCiInvocationAttemptsResponseAttemptsItemJobDefinitionsCreatedSourceEnum(
+                "vercel-ci-config"
+            )
+        @JvmField
+        val PROJECT_SETTINGS =
+            ListVercelCiInvocationAttemptsResponseAttemptsItemJobDefinitionsCreatedSourceEnum(
+                "project-settings"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = ListVercelCiInvocationAttemptsResponseAttemptsItemSetupConclusionResultEnum(value)
+        fun fromValue(value: String) =
+            ListVercelCiInvocationAttemptsResponseAttemptsItemJobDefinitionsCreatedSourceEnum(value)
     }
 }
 
-class ListVercelCiInvocationAttemptsResponseAttemptsItemStatusEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class ListVercelCiInvocationAttemptsResponseAttemptsItemRunConclusionResultEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is ListVercelCiInvocationAttemptsResponseAttemptsItemStatusEnum && value == other.value
+        other is ListVercelCiInvocationAttemptsResponseAttemptsItemRunConclusionResultEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
+    override fun toString(): String = value
+
+    companion object {
+
+        @JvmField
+        val SUCCEEDED =
+            ListVercelCiInvocationAttemptsResponseAttemptsItemRunConclusionResultEnum("succeeded")
+        @JvmField
+        val FAILED =
+            ListVercelCiInvocationAttemptsResponseAttemptsItemRunConclusionResultEnum("failed")
+        @JvmField
+        val SKIPPED =
+            ListVercelCiInvocationAttemptsResponseAttemptsItemRunConclusionResultEnum("skipped")
+
+        @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+        @JvmStatic
+        fun fromValue(value: String) =
+            ListVercelCiInvocationAttemptsResponseAttemptsItemRunConclusionResultEnum(value)
+    }
+}
+
+class ListVercelCiInvocationAttemptsResponseAttemptsItemSetupConclusionResultEnum
+private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is ListVercelCiInvocationAttemptsResponseAttemptsItemSetupConclusionResultEnum &&
+            value == other.value
+
+    override fun hashCode(): Int = value.hashCode()
+
+    override fun toString(): String = value
+
+    companion object {
+
+        @JvmField
+        val SUCCEEDED =
+            ListVercelCiInvocationAttemptsResponseAttemptsItemSetupConclusionResultEnum("succeeded")
+        @JvmField
+        val FAILED =
+            ListVercelCiInvocationAttemptsResponseAttemptsItemSetupConclusionResultEnum("failed")
+        @JvmField
+        val SKIPPED =
+            ListVercelCiInvocationAttemptsResponseAttemptsItemSetupConclusionResultEnum("skipped")
+
+        @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+        @JvmStatic
+        fun fromValue(value: String) =
+            ListVercelCiInvocationAttemptsResponseAttemptsItemSetupConclusionResultEnum(value)
+    }
+}
+
+class ListVercelCiInvocationAttemptsResponseAttemptsItemStatusEnum
+private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is ListVercelCiInvocationAttemptsResponseAttemptsItemStatusEnum &&
+            value == other.value
+
+    override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField val NEW = ListVercelCiInvocationAttemptsResponseAttemptsItemStatusEnum("new")
-        @JvmField val SKIPPED = ListVercelCiInvocationAttemptsResponseAttemptsItemStatusEnum("skipped")
-        @JvmField val BOOTSTRAPPING = ListVercelCiInvocationAttemptsResponseAttemptsItemStatusEnum("bootstrapping")
         @JvmField
-        val BOOTSTRAPPING_FAILED = ListVercelCiInvocationAttemptsResponseAttemptsItemStatusEnum("bootstrapping_failed")
-        @JvmField val SNAPSHOTTED = ListVercelCiInvocationAttemptsResponseAttemptsItemStatusEnum("snapshotted")
-        @JvmField val SANDBOX_NAMED = ListVercelCiInvocationAttemptsResponseAttemptsItemStatusEnum("sandbox_named")
+        val SKIPPED = ListVercelCiInvocationAttemptsResponseAttemptsItemStatusEnum("skipped")
+        @JvmField
+        val BOOTSTRAPPING =
+            ListVercelCiInvocationAttemptsResponseAttemptsItemStatusEnum("bootstrapping")
+        @JvmField
+        val BOOTSTRAPPING_FAILED =
+            ListVercelCiInvocationAttemptsResponseAttemptsItemStatusEnum("bootstrapping_failed")
+        @JvmField
+        val SNAPSHOTTED =
+            ListVercelCiInvocationAttemptsResponseAttemptsItemStatusEnum("snapshotted")
+        @JvmField
+        val SANDBOX_NAMED =
+            ListVercelCiInvocationAttemptsResponseAttemptsItemStatusEnum("sandbox_named")
         @JvmField
         val JOBS_ON_HIVE_CLONE_DISPATCHED =
-            ListVercelCiInvocationAttemptsResponseAttemptsItemStatusEnum("jobs_on_hive_clone_dispatched")
+            ListVercelCiInvocationAttemptsResponseAttemptsItemStatusEnum(
+                "jobs_on_hive_clone_dispatched"
+            )
         @JvmField
-        val JOBS_ON_HIVE_DISPATCHED = ListVercelCiInvocationAttemptsResponseAttemptsItemStatusEnum("jobs_on_hive_dispatched")
+        val JOBS_ON_HIVE_DISPATCHED =
+            ListVercelCiInvocationAttemptsResponseAttemptsItemStatusEnum("jobs_on_hive_dispatched")
         @JvmField
-        val JOBS_ON_HIVE_COMPLETED = ListVercelCiInvocationAttemptsResponseAttemptsItemStatusEnum("jobs_on_hive_completed")
+        val JOBS_ON_HIVE_COMPLETED =
+            ListVercelCiInvocationAttemptsResponseAttemptsItemStatusEnum("jobs_on_hive_completed")
         @JvmField
-        val JOBS_ON_HIVE_FAILED = ListVercelCiInvocationAttemptsResponseAttemptsItemStatusEnum("jobs_on_hive_failed")
-        @JvmField val AWAITING_JOBS = ListVercelCiInvocationAttemptsResponseAttemptsItemStatusEnum("awaiting_jobs")
-        @JvmField val COMPLETED = ListVercelCiInvocationAttemptsResponseAttemptsItemStatusEnum("completed")
-
-        @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ListVercelCiInvocationAttemptsResponseAttemptsItemStatusEnum(value)
-    }
-}
-
-class GetVercelCiInvocationResponseInvocationCompletedConclusionEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean =
-        other is GetVercelCiInvocationResponseInvocationCompletedConclusionEnum && value == other.value
-    override fun hashCode(): Int = value.hashCode()
-    override fun toString(): String = value
-
-    companion object {
-
-        @JvmField val SUCCEEDED = GetVercelCiInvocationResponseInvocationCompletedConclusionEnum("succeeded")
-        @JvmField val FAILED = GetVercelCiInvocationResponseInvocationCompletedConclusionEnum("failed")
-        @JvmField val SKIPPED = GetVercelCiInvocationResponseInvocationCompletedConclusionEnum("skipped")
-
-        @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = GetVercelCiInvocationResponseInvocationCompletedConclusionEnum(value)
-    }
-}
-
-class GetVercelCiInvocationResponseInvocationJobDefinitionsCreatedSourceEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean =
-        other is GetVercelCiInvocationResponseInvocationJobDefinitionsCreatedSourceEnum && value == other.value
-    override fun hashCode(): Int = value.hashCode()
-    override fun toString(): String = value
-
-    companion object {
-
-        @JvmField val TURBO_JSON = GetVercelCiInvocationResponseInvocationJobDefinitionsCreatedSourceEnum("turbo-json")
+        val JOBS_ON_HIVE_FAILED =
+            ListVercelCiInvocationAttemptsResponseAttemptsItemStatusEnum("jobs_on_hive_failed")
         @JvmField
-        val VERCEL_CI_CONFIG = GetVercelCiInvocationResponseInvocationJobDefinitionsCreatedSourceEnum("vercel-ci-config")
+        val AWAITING_JOBS =
+            ListVercelCiInvocationAttemptsResponseAttemptsItemStatusEnum("awaiting_jobs")
         @JvmField
-        val PROJECT_SETTINGS = GetVercelCiInvocationResponseInvocationJobDefinitionsCreatedSourceEnum("project-settings")
+        val COMPLETED = ListVercelCiInvocationAttemptsResponseAttemptsItemStatusEnum("completed")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = GetVercelCiInvocationResponseInvocationJobDefinitionsCreatedSourceEnum(value)
+        fun fromValue(value: String) =
+            ListVercelCiInvocationAttemptsResponseAttemptsItemStatusEnum(value)
     }
 }
 
-class GetVercelCiInvocationResponseInvocationRunConclusionResultEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class GetVercelCiInvocationResponseInvocationCompletedConclusionEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is GetVercelCiInvocationResponseInvocationRunConclusionResultEnum && value == other.value
+        other is GetVercelCiInvocationResponseInvocationCompletedConclusionEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val SUCCEEDED = GetVercelCiInvocationResponseInvocationRunConclusionResultEnum("succeeded")
-        @JvmField val FAILED = GetVercelCiInvocationResponseInvocationRunConclusionResultEnum("failed")
-        @JvmField val SKIPPED = GetVercelCiInvocationResponseInvocationRunConclusionResultEnum("skipped")
-
-        @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = GetVercelCiInvocationResponseInvocationRunConclusionResultEnum(value)
-    }
-}
-
-class GetVercelCiInvocationResponseInvocationSetupConclusionResultEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean =
-        other is GetVercelCiInvocationResponseInvocationSetupConclusionResultEnum && value == other.value
-    override fun hashCode(): Int = value.hashCode()
-    override fun toString(): String = value
-
-    companion object {
-
-        @JvmField val SUCCEEDED = GetVercelCiInvocationResponseInvocationSetupConclusionResultEnum("succeeded")
-        @JvmField val FAILED = GetVercelCiInvocationResponseInvocationSetupConclusionResultEnum("failed")
-        @JvmField val SKIPPED = GetVercelCiInvocationResponseInvocationSetupConclusionResultEnum("skipped")
+        @JvmField
+        val SUCCEEDED = GetVercelCiInvocationResponseInvocationCompletedConclusionEnum("succeeded")
+        @JvmField
+        val FAILED = GetVercelCiInvocationResponseInvocationCompletedConclusionEnum("failed")
+        @JvmField
+        val SKIPPED = GetVercelCiInvocationResponseInvocationCompletedConclusionEnum("skipped")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = GetVercelCiInvocationResponseInvocationSetupConclusionResultEnum(value)
+        fun fromValue(value: String) =
+            GetVercelCiInvocationResponseInvocationCompletedConclusionEnum(value)
     }
 }
 
-class GetVercelCiInvocationResponseInvocationStatusEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class GetVercelCiInvocationResponseInvocationJobDefinitionsCreatedSourceEnum
+private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is GetVercelCiInvocationResponseInvocationJobDefinitionsCreatedSourceEnum &&
+            value == other.value
+
+    override fun hashCode(): Int = value.hashCode()
+
+    override fun toString(): String = value
+
+    companion object {
+
+        @JvmField
+        val TURBO_JSON =
+            GetVercelCiInvocationResponseInvocationJobDefinitionsCreatedSourceEnum("turbo-json")
+        @JvmField
+        val VERCEL_CI_CONFIG =
+            GetVercelCiInvocationResponseInvocationJobDefinitionsCreatedSourceEnum(
+                "vercel-ci-config"
+            )
+        @JvmField
+        val PROJECT_SETTINGS =
+            GetVercelCiInvocationResponseInvocationJobDefinitionsCreatedSourceEnum(
+                "project-settings"
+            )
+
+        @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+        @JvmStatic
+        fun fromValue(value: String) =
+            GetVercelCiInvocationResponseInvocationJobDefinitionsCreatedSourceEnum(value)
+    }
+}
+
+class GetVercelCiInvocationResponseInvocationRunConclusionResultEnum
+private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is GetVercelCiInvocationResponseInvocationRunConclusionResultEnum &&
+            value == other.value
+
+    override fun hashCode(): Int = value.hashCode()
+
+    override fun toString(): String = value
+
+    companion object {
+
+        @JvmField
+        val SUCCEEDED = GetVercelCiInvocationResponseInvocationRunConclusionResultEnum("succeeded")
+        @JvmField
+        val FAILED = GetVercelCiInvocationResponseInvocationRunConclusionResultEnum("failed")
+        @JvmField
+        val SKIPPED = GetVercelCiInvocationResponseInvocationRunConclusionResultEnum("skipped")
+
+        @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+        @JvmStatic
+        fun fromValue(value: String) =
+            GetVercelCiInvocationResponseInvocationRunConclusionResultEnum(value)
+    }
+}
+
+class GetVercelCiInvocationResponseInvocationSetupConclusionResultEnum
+private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is GetVercelCiInvocationResponseInvocationSetupConclusionResultEnum &&
+            value == other.value
+
+    override fun hashCode(): Int = value.hashCode()
+
+    override fun toString(): String = value
+
+    companion object {
+
+        @JvmField
+        val SUCCEEDED =
+            GetVercelCiInvocationResponseInvocationSetupConclusionResultEnum("succeeded")
+        @JvmField
+        val FAILED = GetVercelCiInvocationResponseInvocationSetupConclusionResultEnum("failed")
+        @JvmField
+        val SKIPPED = GetVercelCiInvocationResponseInvocationSetupConclusionResultEnum("skipped")
+
+        @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+        @JvmStatic
+        fun fromValue(value: String) =
+            GetVercelCiInvocationResponseInvocationSetupConclusionResultEnum(value)
+    }
+}
+
+class GetVercelCiInvocationResponseInvocationStatusEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is GetVercelCiInvocationResponseInvocationStatusEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField val NEW = GetVercelCiInvocationResponseInvocationStatusEnum("new")
         @JvmField val SKIPPED = GetVercelCiInvocationResponseInvocationStatusEnum("skipped")
-        @JvmField val BOOTSTRAPPING = GetVercelCiInvocationResponseInvocationStatusEnum("bootstrapping")
-        @JvmField val BOOTSTRAPPING_FAILED = GetVercelCiInvocationResponseInvocationStatusEnum("bootstrapping_failed")
+        @JvmField
+        val BOOTSTRAPPING = GetVercelCiInvocationResponseInvocationStatusEnum("bootstrapping")
+        @JvmField
+        val BOOTSTRAPPING_FAILED =
+            GetVercelCiInvocationResponseInvocationStatusEnum("bootstrapping_failed")
         @JvmField val SNAPSHOTTED = GetVercelCiInvocationResponseInvocationStatusEnum("snapshotted")
-        @JvmField val SANDBOX_NAMED = GetVercelCiInvocationResponseInvocationStatusEnum("sandbox_named")
+        @JvmField
+        val SANDBOX_NAMED = GetVercelCiInvocationResponseInvocationStatusEnum("sandbox_named")
         @JvmField
         val JOBS_ON_HIVE_CLONE_DISPATCHED =
             GetVercelCiInvocationResponseInvocationStatusEnum("jobs_on_hive_clone_dispatched")
         @JvmField
-        val JOBS_ON_HIVE_DISPATCHED = GetVercelCiInvocationResponseInvocationStatusEnum("jobs_on_hive_dispatched")
+        val JOBS_ON_HIVE_DISPATCHED =
+            GetVercelCiInvocationResponseInvocationStatusEnum("jobs_on_hive_dispatched")
         @JvmField
-        val JOBS_ON_HIVE_COMPLETED = GetVercelCiInvocationResponseInvocationStatusEnum("jobs_on_hive_completed")
-        @JvmField val JOBS_ON_HIVE_FAILED = GetVercelCiInvocationResponseInvocationStatusEnum("jobs_on_hive_failed")
-        @JvmField val AWAITING_JOBS = GetVercelCiInvocationResponseInvocationStatusEnum("awaiting_jobs")
+        val JOBS_ON_HIVE_COMPLETED =
+            GetVercelCiInvocationResponseInvocationStatusEnum("jobs_on_hive_completed")
+        @JvmField
+        val JOBS_ON_HIVE_FAILED =
+            GetVercelCiInvocationResponseInvocationStatusEnum("jobs_on_hive_failed")
+        @JvmField
+        val AWAITING_JOBS = GetVercelCiInvocationResponseInvocationStatusEnum("awaiting_jobs")
         @JvmField val COMPLETED = GetVercelCiInvocationResponseInvocationStatusEnum("completed")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = GetVercelCiInvocationResponseInvocationStatusEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = GetVercelCiInvocationResponseInvocationStatusEnum(value)
     }
 }
 
-class ListVercelCiJobDefinitionsResponseJobDefinitionsItemKindEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class ListVercelCiJobDefinitionsResponseJobDefinitionsItemKindEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is ListVercelCiJobDefinitionsResponseJobDefinitionsItemKindEnum && value == other.value
+        other is ListVercelCiJobDefinitionsResponseJobDefinitionsItemKindEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val COMMAND = ListVercelCiJobDefinitionsResponseJobDefinitionsItemKindEnum("command")
+        @JvmField
+        val COMMAND = ListVercelCiJobDefinitionsResponseJobDefinitionsItemKindEnum("command")
         @JvmField val TURBO = ListVercelCiJobDefinitionsResponseJobDefinitionsItemKindEnum("turbo")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ListVercelCiJobDefinitionsResponseJobDefinitionsItemKindEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            ListVercelCiJobDefinitionsResponseJobDefinitionsItemKindEnum(value)
     }
 }
 
-class GetVercelCiJobDefinitionResponseJobDefinitionKindEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class GetVercelCiJobDefinitionResponseJobDefinitionKindEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is GetVercelCiJobDefinitionResponseJobDefinitionKindEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -269,15 +376,17 @@ class GetVercelCiJobDefinitionResponseJobDefinitionKindEnum private constructor(
         @JvmField val TURBO = GetVercelCiJobDefinitionResponseJobDefinitionKindEnum("turbo")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = GetVercelCiJobDefinitionResponseJobDefinitionKindEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = GetVercelCiJobDefinitionResponseJobDefinitionKindEnum(value)
     }
 }
 
-class GetVercelCiJobRunLogsFollowEnum private constructor(
-    @get:JsonValue val value: Long,
-) {
-    override fun equals(other: Any?): Boolean = other is GetVercelCiJobRunLogsFollowEnum && value == other.value
+class GetVercelCiJobRunLogsFollowEnum private constructor(@get:JsonValue val value: Long) {
+    override fun equals(other: Any?): Boolean =
+        other is GetVercelCiJobRunLogsFollowEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value.toString()
 
     companion object {
@@ -286,18 +395,18 @@ class GetVercelCiJobRunLogsFollowEnum private constructor(
         @JvmField val V1 = GetVercelCiJobRunLogsFollowEnum(1)
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: Long) = GetVercelCiJobRunLogsFollowEnum(value)
+        @JvmStatic
+        fun fromValue(value: Long) = GetVercelCiJobRunLogsFollowEnum(value)
     }
 }
 
-/**
- * When 1, stream log lines as newline-delimited JSON until the task run finishes.
- */
-class GetVercelCiTaskRunLogsFollowEnum private constructor(
-    @get:JsonValue val value: Long,
-) {
-    override fun equals(other: Any?): Boolean = other is GetVercelCiTaskRunLogsFollowEnum && value == other.value
+/** When 1, stream log lines as newline-delimited JSON until the task run finishes. */
+class GetVercelCiTaskRunLogsFollowEnum private constructor(@get:JsonValue val value: Long) {
+    override fun equals(other: Any?): Boolean =
+        other is GetVercelCiTaskRunLogsFollowEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value.toString()
 
     companion object {
@@ -306,18 +415,18 @@ class GetVercelCiTaskRunLogsFollowEnum private constructor(
         @JvmField val V1 = GetVercelCiTaskRunLogsFollowEnum(1)
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: Long) = GetVercelCiTaskRunLogsFollowEnum(value)
+        @JvmStatic
+        fun fromValue(value: Long) = GetVercelCiTaskRunLogsFollowEnum(value)
     }
 }
 
-/**
- * When 1, stream the tree as newline-delimited JSON until the attempt finishes.
- */
-class GetVercelCiInvocationTreeFollowEnum private constructor(
-    @get:JsonValue val value: Long,
-) {
-    override fun equals(other: Any?): Boolean = other is GetVercelCiInvocationTreeFollowEnum && value == other.value
+/** When 1, stream the tree as newline-delimited JSON until the attempt finishes. */
+class GetVercelCiInvocationTreeFollowEnum private constructor(@get:JsonValue val value: Long) {
+    override fun equals(other: Any?): Boolean =
+        other is GetVercelCiInvocationTreeFollowEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value.toString()
 
     companion object {
@@ -326,192 +435,247 @@ class GetVercelCiInvocationTreeFollowEnum private constructor(
         @JvmField val V1 = GetVercelCiInvocationTreeFollowEnum(1)
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: Long) = GetVercelCiInvocationTreeFollowEnum(value)
-    }
-}
-
-class GetVercelCiInvocationTreeResponseInvocationCompletedConclusionEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean =
-        other is GetVercelCiInvocationTreeResponseInvocationCompletedConclusionEnum && value == other.value
-    override fun hashCode(): Int = value.hashCode()
-    override fun toString(): String = value
-
-    companion object {
-
-        @JvmField val SUCCEEDED = GetVercelCiInvocationTreeResponseInvocationCompletedConclusionEnum("succeeded")
-        @JvmField val FAILED = GetVercelCiInvocationTreeResponseInvocationCompletedConclusionEnum("failed")
-        @JvmField val SKIPPED = GetVercelCiInvocationTreeResponseInvocationCompletedConclusionEnum("skipped")
-
-        @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = GetVercelCiInvocationTreeResponseInvocationCompletedConclusionEnum(value)
+        fun fromValue(value: Long) = GetVercelCiInvocationTreeFollowEnum(value)
     }
 }
 
-class GetVercelCiInvocationTreeResponseInvocationJobDefinitionsCreatedSourceEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class GetVercelCiInvocationTreeResponseInvocationCompletedConclusionEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is GetVercelCiInvocationTreeResponseInvocationJobDefinitionsCreatedSourceEnum && value == other.value
+        other is GetVercelCiInvocationTreeResponseInvocationCompletedConclusionEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val TURBO_JSON = GetVercelCiInvocationTreeResponseInvocationJobDefinitionsCreatedSourceEnum("turbo-json")
+        val SUCCEEDED =
+            GetVercelCiInvocationTreeResponseInvocationCompletedConclusionEnum("succeeded")
         @JvmField
-        val VERCEL_CI_CONFIG = GetVercelCiInvocationTreeResponseInvocationJobDefinitionsCreatedSourceEnum("vercel-ci-config")
+        val FAILED = GetVercelCiInvocationTreeResponseInvocationCompletedConclusionEnum("failed")
         @JvmField
-        val PROJECT_SETTINGS = GetVercelCiInvocationTreeResponseInvocationJobDefinitionsCreatedSourceEnum("project-settings")
+        val SKIPPED = GetVercelCiInvocationTreeResponseInvocationCompletedConclusionEnum("skipped")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = GetVercelCiInvocationTreeResponseInvocationJobDefinitionsCreatedSourceEnum(value)
+        fun fromValue(value: String) =
+            GetVercelCiInvocationTreeResponseInvocationCompletedConclusionEnum(value)
     }
 }
 
-class GetVercelCiInvocationTreeResponseInvocationRunConclusionResultEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class GetVercelCiInvocationTreeResponseInvocationJobDefinitionsCreatedSourceEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is GetVercelCiInvocationTreeResponseInvocationRunConclusionResultEnum && value == other.value
+        other is GetVercelCiInvocationTreeResponseInvocationJobDefinitionsCreatedSourceEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val SUCCEEDED = GetVercelCiInvocationTreeResponseInvocationRunConclusionResultEnum("succeeded")
-        @JvmField val FAILED = GetVercelCiInvocationTreeResponseInvocationRunConclusionResultEnum("failed")
-        @JvmField val SKIPPED = GetVercelCiInvocationTreeResponseInvocationRunConclusionResultEnum("skipped")
+        @JvmField
+        val TURBO_JSON =
+            GetVercelCiInvocationTreeResponseInvocationJobDefinitionsCreatedSourceEnum("turbo-json")
+        @JvmField
+        val VERCEL_CI_CONFIG =
+            GetVercelCiInvocationTreeResponseInvocationJobDefinitionsCreatedSourceEnum(
+                "vercel-ci-config"
+            )
+        @JvmField
+        val PROJECT_SETTINGS =
+            GetVercelCiInvocationTreeResponseInvocationJobDefinitionsCreatedSourceEnum(
+                "project-settings"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = GetVercelCiInvocationTreeResponseInvocationRunConclusionResultEnum(value)
+        fun fromValue(value: String) =
+            GetVercelCiInvocationTreeResponseInvocationJobDefinitionsCreatedSourceEnum(value)
     }
 }
 
-class GetVercelCiInvocationTreeResponseInvocationSetupConclusionResultEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class GetVercelCiInvocationTreeResponseInvocationRunConclusionResultEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is GetVercelCiInvocationTreeResponseInvocationSetupConclusionResultEnum && value == other.value
+        other is GetVercelCiInvocationTreeResponseInvocationRunConclusionResultEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val SUCCEEDED = GetVercelCiInvocationTreeResponseInvocationSetupConclusionResultEnum("succeeded")
-        @JvmField val FAILED = GetVercelCiInvocationTreeResponseInvocationSetupConclusionResultEnum("failed")
-        @JvmField val SKIPPED = GetVercelCiInvocationTreeResponseInvocationSetupConclusionResultEnum("skipped")
+        @JvmField
+        val SUCCEEDED =
+            GetVercelCiInvocationTreeResponseInvocationRunConclusionResultEnum("succeeded")
+        @JvmField
+        val FAILED = GetVercelCiInvocationTreeResponseInvocationRunConclusionResultEnum("failed")
+        @JvmField
+        val SKIPPED = GetVercelCiInvocationTreeResponseInvocationRunConclusionResultEnum("skipped")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = GetVercelCiInvocationTreeResponseInvocationSetupConclusionResultEnum(value)
+        fun fromValue(value: String) =
+            GetVercelCiInvocationTreeResponseInvocationRunConclusionResultEnum(value)
     }
 }
 
-class GetVercelCiInvocationTreeResponseInvocationStatusEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class GetVercelCiInvocationTreeResponseInvocationSetupConclusionResultEnum
+private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is GetVercelCiInvocationTreeResponseInvocationSetupConclusionResultEnum &&
+            value == other.value
+
+    override fun hashCode(): Int = value.hashCode()
+
+    override fun toString(): String = value
+
+    companion object {
+
+        @JvmField
+        val SUCCEEDED =
+            GetVercelCiInvocationTreeResponseInvocationSetupConclusionResultEnum("succeeded")
+        @JvmField
+        val FAILED = GetVercelCiInvocationTreeResponseInvocationSetupConclusionResultEnum("failed")
+        @JvmField
+        val SKIPPED =
+            GetVercelCiInvocationTreeResponseInvocationSetupConclusionResultEnum("skipped")
+
+        @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+        @JvmStatic
+        fun fromValue(value: String) =
+            GetVercelCiInvocationTreeResponseInvocationSetupConclusionResultEnum(value)
+    }
+}
+
+class GetVercelCiInvocationTreeResponseInvocationStatusEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is GetVercelCiInvocationTreeResponseInvocationStatusEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField val NEW = GetVercelCiInvocationTreeResponseInvocationStatusEnum("new")
         @JvmField val SKIPPED = GetVercelCiInvocationTreeResponseInvocationStatusEnum("skipped")
-        @JvmField val BOOTSTRAPPING = GetVercelCiInvocationTreeResponseInvocationStatusEnum("bootstrapping")
         @JvmField
-        val BOOTSTRAPPING_FAILED = GetVercelCiInvocationTreeResponseInvocationStatusEnum("bootstrapping_failed")
-        @JvmField val SNAPSHOTTED = GetVercelCiInvocationTreeResponseInvocationStatusEnum("snapshotted")
-        @JvmField val SANDBOX_NAMED = GetVercelCiInvocationTreeResponseInvocationStatusEnum("sandbox_named")
+        val BOOTSTRAPPING = GetVercelCiInvocationTreeResponseInvocationStatusEnum("bootstrapping")
+        @JvmField
+        val BOOTSTRAPPING_FAILED =
+            GetVercelCiInvocationTreeResponseInvocationStatusEnum("bootstrapping_failed")
+        @JvmField
+        val SNAPSHOTTED = GetVercelCiInvocationTreeResponseInvocationStatusEnum("snapshotted")
+        @JvmField
+        val SANDBOX_NAMED = GetVercelCiInvocationTreeResponseInvocationStatusEnum("sandbox_named")
         @JvmField
         val JOBS_ON_HIVE_CLONE_DISPATCHED =
             GetVercelCiInvocationTreeResponseInvocationStatusEnum("jobs_on_hive_clone_dispatched")
         @JvmField
-        val JOBS_ON_HIVE_DISPATCHED = GetVercelCiInvocationTreeResponseInvocationStatusEnum("jobs_on_hive_dispatched")
+        val JOBS_ON_HIVE_DISPATCHED =
+            GetVercelCiInvocationTreeResponseInvocationStatusEnum("jobs_on_hive_dispatched")
         @JvmField
-        val JOBS_ON_HIVE_COMPLETED = GetVercelCiInvocationTreeResponseInvocationStatusEnum("jobs_on_hive_completed")
-        @JvmField val JOBS_ON_HIVE_FAILED = GetVercelCiInvocationTreeResponseInvocationStatusEnum("jobs_on_hive_failed")
-        @JvmField val AWAITING_JOBS = GetVercelCiInvocationTreeResponseInvocationStatusEnum("awaiting_jobs")
+        val JOBS_ON_HIVE_COMPLETED =
+            GetVercelCiInvocationTreeResponseInvocationStatusEnum("jobs_on_hive_completed")
+        @JvmField
+        val JOBS_ON_HIVE_FAILED =
+            GetVercelCiInvocationTreeResponseInvocationStatusEnum("jobs_on_hive_failed")
+        @JvmField
+        val AWAITING_JOBS = GetVercelCiInvocationTreeResponseInvocationStatusEnum("awaiting_jobs")
         @JvmField val COMPLETED = GetVercelCiInvocationTreeResponseInvocationStatusEnum("completed")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = GetVercelCiInvocationTreeResponseInvocationStatusEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = GetVercelCiInvocationTreeResponseInvocationStatusEnum(value)
     }
 }
 
-class GetVercelCiInvocationTreeResponseJobsItemDefinitionKindEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class GetVercelCiInvocationTreeResponseJobsItemDefinitionKindEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is GetVercelCiInvocationTreeResponseJobsItemDefinitionKindEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val COMMAND = GetVercelCiInvocationTreeResponseJobsItemDefinitionKindEnum("command")
+        @JvmField
+        val COMMAND = GetVercelCiInvocationTreeResponseJobsItemDefinitionKindEnum("command")
         @JvmField val TURBO = GetVercelCiInvocationTreeResponseJobsItemDefinitionKindEnum("turbo")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = GetVercelCiInvocationTreeResponseJobsItemDefinitionKindEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            GetVercelCiInvocationTreeResponseJobsItemDefinitionKindEnum(value)
     }
 }
 
-class GetVercelCiRepositorySettingsResponseProviderEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class GetVercelCiRepositorySettingsResponseProviderEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is GetVercelCiRepositorySettingsResponseProviderEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField val BITBUCKET = GetVercelCiRepositorySettingsResponseProviderEnum("bitbucket")
-        @JvmField val CURSOR_ORIGIN = GetVercelCiRepositorySettingsResponseProviderEnum("cursor-origin")
+        @JvmField
+        val CURSOR_ORIGIN = GetVercelCiRepositorySettingsResponseProviderEnum("cursor-origin")
         @JvmField val GITHUB = GetVercelCiRepositorySettingsResponseProviderEnum("github")
         @JvmField val GITLAB = GetVercelCiRepositorySettingsResponseProviderEnum("gitlab")
         @JvmField val VERCEL = GetVercelCiRepositorySettingsResponseProviderEnum("vercel")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = GetVercelCiRepositorySettingsResponseProviderEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = GetVercelCiRepositorySettingsResponseProviderEnum(value)
     }
 }
 
-class UpdateVercelCiRepositorySettingsResponseProviderEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class UpdateVercelCiRepositorySettingsResponseProviderEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is UpdateVercelCiRepositorySettingsResponseProviderEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField val BITBUCKET = UpdateVercelCiRepositorySettingsResponseProviderEnum("bitbucket")
-        @JvmField val CURSOR_ORIGIN = UpdateVercelCiRepositorySettingsResponseProviderEnum("cursor-origin")
+        @JvmField
+        val CURSOR_ORIGIN = UpdateVercelCiRepositorySettingsResponseProviderEnum("cursor-origin")
         @JvmField val GITHUB = UpdateVercelCiRepositorySettingsResponseProviderEnum("github")
         @JvmField val GITLAB = UpdateVercelCiRepositorySettingsResponseProviderEnum("gitlab")
         @JvmField val VERCEL = UpdateVercelCiRepositorySettingsResponseProviderEnum("vercel")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = UpdateVercelCiRepositorySettingsResponseProviderEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = UpdateVercelCiRepositorySettingsResponseProviderEnum(value)
     }
 }
 
-class CreateVercelCiTaskAnalysisResponseStatusEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class CreateVercelCiTaskAnalysisResponseStatusEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is CreateVercelCiTaskAnalysisResponseStatusEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -521,16 +685,18 @@ class CreateVercelCiTaskAnalysisResponseStatusEnum private constructor(
         @JvmField val FAILED = CreateVercelCiTaskAnalysisResponseStatusEnum("failed")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CreateVercelCiTaskAnalysisResponseStatusEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CreateVercelCiTaskAnalysisResponseStatusEnum(value)
     }
 }
 
-class GetVercelCiTaskAnalysisResponseStatusEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class GetVercelCiTaskAnalysisResponseStatusEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is GetVercelCiTaskAnalysisResponseStatusEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -540,123 +706,178 @@ class GetVercelCiTaskAnalysisResponseStatusEnum private constructor(
         @JvmField val FAILED = GetVercelCiTaskAnalysisResponseStatusEnum("failed")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = GetVercelCiTaskAnalysisResponseStatusEnum(value)
-    }
-}
-
-class ListVercelCiInvocationsResponseInvocationsItemCompletedConclusionEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean =
-        other is ListVercelCiInvocationsResponseInvocationsItemCompletedConclusionEnum && value == other.value
-    override fun hashCode(): Int = value.hashCode()
-    override fun toString(): String = value
-
-    companion object {
-
-        @JvmField val SUCCEEDED = ListVercelCiInvocationsResponseInvocationsItemCompletedConclusionEnum("succeeded")
-        @JvmField val FAILED = ListVercelCiInvocationsResponseInvocationsItemCompletedConclusionEnum("failed")
-        @JvmField val SKIPPED = ListVercelCiInvocationsResponseInvocationsItemCompletedConclusionEnum("skipped")
-
-        @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = ListVercelCiInvocationsResponseInvocationsItemCompletedConclusionEnum(value)
+        fun fromValue(value: String) = GetVercelCiTaskAnalysisResponseStatusEnum(value)
     }
 }
 
-class ListVercelCiInvocationsResponseInvocationsItemJobDefinitionsCreatedSourceEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class ListVercelCiInvocationsResponseInvocationsItemCompletedConclusionEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is ListVercelCiInvocationsResponseInvocationsItemJobDefinitionsCreatedSourceEnum && value == other.value
+        other is ListVercelCiInvocationsResponseInvocationsItemCompletedConclusionEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val TURBO_JSON = ListVercelCiInvocationsResponseInvocationsItemJobDefinitionsCreatedSourceEnum("turbo-json")
+        val SUCCEEDED =
+            ListVercelCiInvocationsResponseInvocationsItemCompletedConclusionEnum("succeeded")
         @JvmField
-        val VERCEL_CI_CONFIG = ListVercelCiInvocationsResponseInvocationsItemJobDefinitionsCreatedSourceEnum("vercel-ci-config")
+        val FAILED = ListVercelCiInvocationsResponseInvocationsItemCompletedConclusionEnum("failed")
         @JvmField
-        val PROJECT_SETTINGS = ListVercelCiInvocationsResponseInvocationsItemJobDefinitionsCreatedSourceEnum("project-settings")
+        val SKIPPED =
+            ListVercelCiInvocationsResponseInvocationsItemCompletedConclusionEnum("skipped")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = ListVercelCiInvocationsResponseInvocationsItemJobDefinitionsCreatedSourceEnum(value)
+        fun fromValue(value: String) =
+            ListVercelCiInvocationsResponseInvocationsItemCompletedConclusionEnum(value)
     }
 }
 
-class ListVercelCiInvocationsResponseInvocationsItemRunConclusionResultEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class ListVercelCiInvocationsResponseInvocationsItemJobDefinitionsCreatedSourceEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is ListVercelCiInvocationsResponseInvocationsItemRunConclusionResultEnum && value == other.value
+        other is ListVercelCiInvocationsResponseInvocationsItemJobDefinitionsCreatedSourceEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val SUCCEEDED = ListVercelCiInvocationsResponseInvocationsItemRunConclusionResultEnum("succeeded")
-        @JvmField val FAILED = ListVercelCiInvocationsResponseInvocationsItemRunConclusionResultEnum("failed")
-        @JvmField val SKIPPED = ListVercelCiInvocationsResponseInvocationsItemRunConclusionResultEnum("skipped")
+        @JvmField
+        val TURBO_JSON =
+            ListVercelCiInvocationsResponseInvocationsItemJobDefinitionsCreatedSourceEnum(
+                "turbo-json"
+            )
+        @JvmField
+        val VERCEL_CI_CONFIG =
+            ListVercelCiInvocationsResponseInvocationsItemJobDefinitionsCreatedSourceEnum(
+                "vercel-ci-config"
+            )
+        @JvmField
+        val PROJECT_SETTINGS =
+            ListVercelCiInvocationsResponseInvocationsItemJobDefinitionsCreatedSourceEnum(
+                "project-settings"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = ListVercelCiInvocationsResponseInvocationsItemRunConclusionResultEnum(value)
+        fun fromValue(value: String) =
+            ListVercelCiInvocationsResponseInvocationsItemJobDefinitionsCreatedSourceEnum(value)
     }
 }
 
-class ListVercelCiInvocationsResponseInvocationsItemSetupConclusionResultEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class ListVercelCiInvocationsResponseInvocationsItemRunConclusionResultEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is ListVercelCiInvocationsResponseInvocationsItemSetupConclusionResultEnum && value == other.value
+        other is ListVercelCiInvocationsResponseInvocationsItemRunConclusionResultEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val SUCCEEDED = ListVercelCiInvocationsResponseInvocationsItemSetupConclusionResultEnum("succeeded")
-        @JvmField val FAILED = ListVercelCiInvocationsResponseInvocationsItemSetupConclusionResultEnum("failed")
-        @JvmField val SKIPPED = ListVercelCiInvocationsResponseInvocationsItemSetupConclusionResultEnum("skipped")
+        @JvmField
+        val SUCCEEDED =
+            ListVercelCiInvocationsResponseInvocationsItemRunConclusionResultEnum("succeeded")
+        @JvmField
+        val FAILED = ListVercelCiInvocationsResponseInvocationsItemRunConclusionResultEnum("failed")
+        @JvmField
+        val SKIPPED =
+            ListVercelCiInvocationsResponseInvocationsItemRunConclusionResultEnum("skipped")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = ListVercelCiInvocationsResponseInvocationsItemSetupConclusionResultEnum(value)
+        fun fromValue(value: String) =
+            ListVercelCiInvocationsResponseInvocationsItemRunConclusionResultEnum(value)
     }
 }
 
-class ListVercelCiInvocationsResponseInvocationsItemStatusEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class ListVercelCiInvocationsResponseInvocationsItemSetupConclusionResultEnum
+private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is ListVercelCiInvocationsResponseInvocationsItemSetupConclusionResultEnum &&
+            value == other.value
+
+    override fun hashCode(): Int = value.hashCode()
+
+    override fun toString(): String = value
+
+    companion object {
+
+        @JvmField
+        val SUCCEEDED =
+            ListVercelCiInvocationsResponseInvocationsItemSetupConclusionResultEnum("succeeded")
+        @JvmField
+        val FAILED =
+            ListVercelCiInvocationsResponseInvocationsItemSetupConclusionResultEnum("failed")
+        @JvmField
+        val SKIPPED =
+            ListVercelCiInvocationsResponseInvocationsItemSetupConclusionResultEnum("skipped")
+
+        @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+        @JvmStatic
+        fun fromValue(value: String) =
+            ListVercelCiInvocationsResponseInvocationsItemSetupConclusionResultEnum(value)
+    }
+}
+
+class ListVercelCiInvocationsResponseInvocationsItemStatusEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is ListVercelCiInvocationsResponseInvocationsItemStatusEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField val NEW = ListVercelCiInvocationsResponseInvocationsItemStatusEnum("new")
         @JvmField val SKIPPED = ListVercelCiInvocationsResponseInvocationsItemStatusEnum("skipped")
-        @JvmField val BOOTSTRAPPING = ListVercelCiInvocationsResponseInvocationsItemStatusEnum("bootstrapping")
         @JvmField
-        val BOOTSTRAPPING_FAILED = ListVercelCiInvocationsResponseInvocationsItemStatusEnum("bootstrapping_failed")
-        @JvmField val SNAPSHOTTED = ListVercelCiInvocationsResponseInvocationsItemStatusEnum("snapshotted")
-        @JvmField val SANDBOX_NAMED = ListVercelCiInvocationsResponseInvocationsItemStatusEnum("sandbox_named")
+        val BOOTSTRAPPING =
+            ListVercelCiInvocationsResponseInvocationsItemStatusEnum("bootstrapping")
+        @JvmField
+        val BOOTSTRAPPING_FAILED =
+            ListVercelCiInvocationsResponseInvocationsItemStatusEnum("bootstrapping_failed")
+        @JvmField
+        val SNAPSHOTTED = ListVercelCiInvocationsResponseInvocationsItemStatusEnum("snapshotted")
+        @JvmField
+        val SANDBOX_NAMED =
+            ListVercelCiInvocationsResponseInvocationsItemStatusEnum("sandbox_named")
         @JvmField
         val JOBS_ON_HIVE_CLONE_DISPATCHED =
-            ListVercelCiInvocationsResponseInvocationsItemStatusEnum("jobs_on_hive_clone_dispatched")
+            ListVercelCiInvocationsResponseInvocationsItemStatusEnum(
+                "jobs_on_hive_clone_dispatched"
+            )
         @JvmField
-        val JOBS_ON_HIVE_DISPATCHED = ListVercelCiInvocationsResponseInvocationsItemStatusEnum("jobs_on_hive_dispatched")
+        val JOBS_ON_HIVE_DISPATCHED =
+            ListVercelCiInvocationsResponseInvocationsItemStatusEnum("jobs_on_hive_dispatched")
         @JvmField
-        val JOBS_ON_HIVE_COMPLETED = ListVercelCiInvocationsResponseInvocationsItemStatusEnum("jobs_on_hive_completed")
+        val JOBS_ON_HIVE_COMPLETED =
+            ListVercelCiInvocationsResponseInvocationsItemStatusEnum("jobs_on_hive_completed")
         @JvmField
-        val JOBS_ON_HIVE_FAILED = ListVercelCiInvocationsResponseInvocationsItemStatusEnum("jobs_on_hive_failed")
-        @JvmField val AWAITING_JOBS = ListVercelCiInvocationsResponseInvocationsItemStatusEnum("awaiting_jobs")
-        @JvmField val COMPLETED = ListVercelCiInvocationsResponseInvocationsItemStatusEnum("completed")
+        val JOBS_ON_HIVE_FAILED =
+            ListVercelCiInvocationsResponseInvocationsItemStatusEnum("jobs_on_hive_failed")
+        @JvmField
+        val AWAITING_JOBS =
+            ListVercelCiInvocationsResponseInvocationsItemStatusEnum("awaiting_jobs")
+        @JvmField
+        val COMPLETED = ListVercelCiInvocationsResponseInvocationsItemStatusEnum("completed")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ListVercelCiInvocationsResponseInvocationsItemStatusEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            ListVercelCiInvocationsResponseInvocationsItemStatusEnum(value)
     }
 }

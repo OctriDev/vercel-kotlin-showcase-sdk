@@ -17,10 +17,13 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import com.fasterxml.jackson.databind.exc.MismatchedInputException
 import dev.octri.showcase.vercel.SdkResource
 
-@JsonDeserialize(using = UserEventPayloadWithUpdateDiffAndCustomEnvironmentSlugsTarget.Deserializer::class)
+@JsonDeserialize(
+    using = UserEventPayloadWithUpdateDiffAndCustomEnvironmentSlugsTarget.Deserializer::class
+)
 sealed interface UserEventPayloadWithUpdateDiffAndCustomEnvironmentSlugsTarget {
     /** Chooses the branch this payload is shaped like. */
-    class Deserializer : JsonDeserializer<UserEventPayloadWithUpdateDiffAndCustomEnvironmentSlugsTarget>() {
+    class Deserializer :
+        JsonDeserializer<UserEventPayloadWithUpdateDiffAndCustomEnvironmentSlugsTarget>() {
         override fun deserialize(
             parser: JsonParser,
             context: DeserializationContext,
@@ -28,36 +31,48 @@ sealed interface UserEventPayloadWithUpdateDiffAndCustomEnvironmentSlugsTarget {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                node.isArray -> ListValue(mapper.convertValue(node, object : TypeReference<List<String>>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    UserEventPayloadWithUpdateDiffAndCustomEnvironmentSlugsTarget::class.java,
-                    "no UserEventPayloadWithUpdateDiffAndCustomEnvironmentSlugsTarget branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                node.isArray ->
+                    ListValue(mapper.convertValue(node, object : TypeReference<List<String>>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        UserEventPayloadWithUpdateDiffAndCustomEnvironmentSlugsTarget::class.java,
+                        "no UserEventPayloadWithUpdateDiffAndCustomEnvironmentSlugsTarget branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class StringValue(@get:JsonValue val value: String) : UserEventPayloadWithUpdateDiffAndCustomEnvironmentSlugsTarget
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class StringValue(@get:JsonValue val value: String) :
+        UserEventPayloadWithUpdateDiffAndCustomEnvironmentSlugsTarget
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class ListValue(@get:JsonValue val value: List<String>) : UserEventPayloadWithUpdateDiffAndCustomEnvironmentSlugsTarget
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class ListValue(@get:JsonValue val value: List<String>) :
+        UserEventPayloadWithUpdateDiffAndCustomEnvironmentSlugsTarget
 
     companion object {
-        fun of(value: String): UserEventPayloadWithUpdateDiffAndCustomEnvironmentSlugsTarget = StringValue(value)
-        fun of(value: List<String>): UserEventPayloadWithUpdateDiffAndCustomEnvironmentSlugsTarget = ListValue(value)
+        fun of(value: String): UserEventPayloadWithUpdateDiffAndCustomEnvironmentSlugsTarget =
+            StringValue(value)
+
+        fun of(value: List<String>): UserEventPayloadWithUpdateDiffAndCustomEnvironmentSlugsTarget =
+            ListValue(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class UserEventPrincipalUser(
     val avatar: String,
     val email: String,
     val uid: String,
     val username: String,
     val slug: String? = null,
-    val type: UserEventPrincipalUserTypeEnum? = null
+    val type: UserEventPrincipalUserTypeEnum? = null,
 ) : SdkResource(), UserEventPrincipal
 
 enum class UserEventPrincipalUserTypeEnum(@JsonValue val value: String) {
@@ -68,23 +83,21 @@ enum class UserEventPrincipalUserTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class UserEventPrincipalApp(
-    /**
-     * The OAuth 2.0 client ID, which may be a CIMD URL.
-     */
+    /** The OAuth 2.0 client ID, which may be a CIMD URL. */
     val clientId: String,
     val name: String,
     val type: UserEventPrincipalAppTypeEnum,
-    /**
-     * The backing Vercel App ID. When absent, defaults to `clientId`.
-     */
-    val id: String? = null
+    /** The backing Vercel App ID. When absent, defaults to `clientId`. */
+    val id: String? = null,
 ) : SdkResource(), UserEventPrincipal
 
 enum class UserEventPrincipalAppTypeEnum(@JsonValue val value: String) {
@@ -95,17 +108,19 @@ enum class UserEventPrincipalAppTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class UserEventPrincipalExternal(
     val id: String,
     val name: String,
     val type: UserEventPrincipalExternalTypeEnum,
-    val email: String? = null
+    val email: String? = null,
 ) : SdkResource(), UserEventPrincipal
 
 enum class UserEventPrincipalExternalTypeEnum(@JsonValue val value: String) {
@@ -116,15 +131,16 @@ enum class UserEventPrincipalExternalTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-data class UserEventPrincipalSystem(
-    val type: UserEventPrincipalSystemTypeEnum
-) : SdkResource(), UserEventPrincipal
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+data class UserEventPrincipalSystem(val type: UserEventPrincipalSystemTypeEnum) :
+    SdkResource(), UserEventPrincipal
 
 enum class UserEventPrincipalSystemTypeEnum(@JsonValue val value: String) {
     SYSTEM("system");
@@ -134,8 +150,9 @@ enum class UserEventPrincipalSystemTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
@@ -144,18 +161,19 @@ enum class UserEventPrincipalSystemTypeEnum(@JsonValue val value: String) {
     JsonSubTypes.Type(value = UserEventPrincipalUser::class, name = "user"),
     JsonSubTypes.Type(value = UserEventPrincipalApp::class, name = "app"),
     JsonSubTypes.Type(value = UserEventPrincipalExternal::class, name = "external"),
-    JsonSubTypes.Type(value = UserEventPrincipalSystem::class, name = "system")
+    JsonSubTypes.Type(value = UserEventPrincipalSystem::class, name = "system"),
 )
 sealed interface UserEventPrincipal
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class UserEventViaItemUser(
     val avatar: String,
     val email: String,
     val uid: String,
     val username: String,
     val slug: String? = null,
-    val type: UserEventViaItemUserTypeEnum? = null
+    val type: UserEventViaItemUserTypeEnum? = null,
 ) : SdkResource(), UserEventViaItem
 
 enum class UserEventViaItemUserTypeEnum(@JsonValue val value: String) {
@@ -166,23 +184,21 @@ enum class UserEventViaItemUserTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class UserEventViaItemApp(
-    /**
-     * The OAuth 2.0 client ID, which may be a CIMD URL.
-     */
+    /** The OAuth 2.0 client ID, which may be a CIMD URL. */
     val clientId: String,
     val name: String,
     val type: UserEventViaItemAppTypeEnum,
-    /**
-     * The backing Vercel App ID. When absent, defaults to `clientId`.
-     */
-    val id: String? = null
+    /** The backing Vercel App ID. When absent, defaults to `clientId`. */
+    val id: String? = null,
 ) : SdkResource(), UserEventViaItem
 
 enum class UserEventViaItemAppTypeEnum(@JsonValue val value: String) {
@@ -193,17 +209,19 @@ enum class UserEventViaItemAppTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class UserEventViaItemExternal(
     val id: String,
     val name: String,
     val type: UserEventViaItemExternalTypeEnum,
-    val email: String? = null
+    val email: String? = null,
 ) : SdkResource(), UserEventViaItem
 
 enum class UserEventViaItemExternalTypeEnum(@JsonValue val value: String) {
@@ -214,15 +232,16 @@ enum class UserEventViaItemExternalTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-data class UserEventViaItemSystem(
-    val type: UserEventViaItemSystemTypeEnum
-) : SdkResource(), UserEventViaItem
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+data class UserEventViaItemSystem(val type: UserEventViaItemSystemTypeEnum) :
+    SdkResource(), UserEventViaItem
 
 enum class UserEventViaItemSystemTypeEnum(@JsonValue val value: String) {
     SYSTEM("system");
@@ -232,8 +251,9 @@ enum class UserEventViaItemSystemTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
@@ -242,6 +262,6 @@ enum class UserEventViaItemSystemTypeEnum(@JsonValue val value: String) {
     JsonSubTypes.Type(value = UserEventViaItemUser::class, name = "user"),
     JsonSubTypes.Type(value = UserEventViaItemApp::class, name = "app"),
     JsonSubTypes.Type(value = UserEventViaItemExternal::class, name = "external"),
-    JsonSubTypes.Type(value = UserEventViaItemSystem::class, name = "system")
+    JsonSubTypes.Type(value = UserEventViaItemSystem::class, name = "system"),
 )
 sealed interface UserEventViaItem

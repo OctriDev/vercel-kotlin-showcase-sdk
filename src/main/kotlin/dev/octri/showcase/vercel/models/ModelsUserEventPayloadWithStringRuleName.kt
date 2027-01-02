@@ -12,115 +12,122 @@ import com.fasterxml.jackson.databind.JsonDeserializer
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import dev.octri.showcase.vercel.SdkResource
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-data class UserEventPayloadWithStringRuleName(
-    val ruleName: String
-) : SdkResource(), UserEventPayload
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+data class UserEventPayloadWithStringRuleName(val ruleName: String) :
+    SdkResource(), UserEventPayload
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class UserEventPayloadWithNextProjectCount(
     @get:JsonInclude val nextProjectCount: Double?,
-    @get:JsonInclude val previousProjectCount: Double?
+    @get:JsonInclude val previousProjectCount: Double?,
 ) : SdkResource(), UserEventPayload
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-data class UserEventPayloadWithCustomAlertTitle(
-    val customAlertTitle: String
-) : SdkResource(), UserEventPayload
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+data class UserEventPayloadWithCustomAlertTitle(val customAlertTitle: String) :
+    SdkResource(), UserEventPayload
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class UserEventPayloadWithCiEnabled(
     val ciEnabled: Boolean,
     val organizationId: String,
-    val repository: String
+    val repository: String,
 ) : SdkResource(), UserEventPayload
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class UserEventPayloadWithProtectedProjectCount(
     val protectedProjectCount: Double,
     val protectionEnabled: Boolean,
-    val vulnerabilities: List<String>
+    val vulnerabilities: List<String>,
 ) : SdkResource(), UserEventPayload
 
 data class UserEventPayloadWithPeeringAccountIdConfiguration(
     val id: String,
-    val name: String? = null
+    val name: String? = null,
 ) : SdkResource()
 
 data class UserEventPayloadWithPeeringAccountIdPeering(
     val accountId: String,
     val id: String,
     val region: String,
-    val vpcId: String
+    val vpcId: String,
 ) : SdkResource()
 
 data class UserEventPayloadWithPeeringAccountIdTeam(
     val id: String,
-    val name: String
+    val name: String,
 ) : SdkResource()
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class UserEventPayloadWithPeeringAccountId(
     val configuration: UserEventPayloadWithPeeringAccountIdConfiguration,
     val peering: UserEventPayloadWithPeeringAccountIdPeering,
-    val team: UserEventPayloadWithPeeringAccountIdTeam
+    val team: UserEventPayloadWithPeeringAccountIdTeam,
 ) : SdkResource(), UserEventPayload
 
 data class UserEventPayloadWithPeeringNameWithoutNewNameConfiguration(
     val id: String,
-    val name: String? = null
+    val name: String? = null,
 ) : SdkResource()
 
 data class UserEventPayloadWithPeeringNameWithoutNewNamePeering(
     val id: String,
-    val name: String? = null
+    val name: String? = null,
 ) : SdkResource()
 
 data class UserEventPayloadWithPeeringNameWithoutNewNameTeam(
     val id: String,
-    val name: String
+    val name: String,
 ) : SdkResource()
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class UserEventPayloadWithPeeringNameWithoutNewName(
     val configuration: UserEventPayloadWithPeeringNameWithoutNewNameConfiguration,
     val peering: UserEventPayloadWithPeeringNameWithoutNewNamePeering,
-    val team: UserEventPayloadWithPeeringNameWithoutNewNameTeam
+    val team: UserEventPayloadWithPeeringNameWithoutNewNameTeam,
 ) : SdkResource(), UserEventPayload
 
 data class UserEventPayloadWithOptionalNewNameConfiguration(
     val id: String,
-    val name: String? = null
+    val name: String? = null,
 ) : SdkResource()
 
 data class UserEventPayloadWithOptionalNewNamePeering(
     val id: String,
-    val name: String? = null
+    val name: String? = null,
 ) : SdkResource()
 
 data class UserEventPayloadWithOptionalNewNameTeam(
     val id: String,
-    val name: String
+    val name: String,
 ) : SdkResource()
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class UserEventPayloadWithOptionalNewName(
     val configuration: UserEventPayloadWithOptionalNewNameConfiguration,
     val peering: UserEventPayloadWithOptionalNewNamePeering,
     val team: UserEventPayloadWithOptionalNewNameTeam,
-    val newName: String? = null
+    val newName: String? = null,
 ) : SdkResource(), UserEventPayload
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-data class UserEventPayloadWithTier(
-    val tier: UserEventPayloadWithTierTierEnum
-) : SdkResource(), UserEventPayload
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+data class UserEventPayloadWithTier(val tier: UserEventPayloadWithTierTierEnum) :
+    SdkResource(), UserEventPayload
 
-class UserEventPayloadWithTierTierEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is UserEventPayloadWithTierTierEnum && value == other.value
+class UserEventPayloadWithTierTierEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is UserEventPayloadWithTierTierEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -129,20 +136,23 @@ class UserEventPayloadWithTierTierEnum private constructor(
         @JvmField val PRO = UserEventPayloadWithTierTierEnum("pro")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = UserEventPayloadWithTierTierEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = UserEventPayloadWithTierTierEnum(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class UserEventPayloadWithOnlyIdAndUrl(
     val id: String,
-    val url: String
+    val url: String,
 ) : SdkResource(), UserEventPayload
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class UserEventPayloadWithOnlyChatIdAndChatTitle(
     val chatId: String,
-    val chatTitle: String? = null
+    val chatTitle: String? = null,
 ) : SdkResource(), UserEventPayload
 
 data class UserEventPayloadWithEventsEventsItem(
@@ -153,10 +163,11 @@ data class UserEventPayloadWithEventsEventsItem(
     val modelId: String,
     val outputTokens: Double,
     val timestamp: String,
-    val totalTokens: Double
+    val totalTokens: Double,
 ) : SdkResource()
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class UserEventPayloadWithEvents(
     val chatId: String,
     val events: List<UserEventPayloadWithEventsEventsItem>,
@@ -165,132 +176,122 @@ data class UserEventPayloadWithEvents(
     val model: String,
     val outputTokens: Double,
     val timestamp: Double,
-    val useCase: String
+    val useCase: String,
 ) : SdkResource(), UserEventPayload
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class UserEventPayloadWithMessageIdAndChatTitle(
     val chatId: String,
     val messageId: String,
-    val chatTitle: String? = null
+    val chatTitle: String? = null,
 ) : SdkResource(), UserEventPayload
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class UserEventPayloadWithRunId(
     val deploymentId: String,
     val projectId: String,
     val runId: String,
-    val projectName: String? = null
+    val projectName: String? = null,
 ) : SdkResource(), UserEventPayload
 
 data class UserEventPayloadVcrAppClientAuthenticationUsed(
     val method: UserEventPayloadVcrAppClientAuthenticationUsedMethodEnum,
-    val secretId: String? = null
+    val secretId: String? = null,
 ) : SdkResource()
 
-class UserEventPayloadVcrAppClientAuthenticationUsedMethodEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class UserEventPayloadVcrAppClientAuthenticationUsedMethodEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is UserEventPayloadVcrAppClientAuthenticationUsedMethodEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val CLIENT_SECRET_BASIC = UserEventPayloadVcrAppClientAuthenticationUsedMethodEnum("client_secret_basic")
-        @JvmField val CLIENT_SECRET_JWT = UserEventPayloadVcrAppClientAuthenticationUsedMethodEnum("client_secret_jwt")
+        val CLIENT_SECRET_BASIC =
+            UserEventPayloadVcrAppClientAuthenticationUsedMethodEnum("client_secret_basic")
         @JvmField
-        val CLIENT_SECRET_POST = UserEventPayloadVcrAppClientAuthenticationUsedMethodEnum("client_secret_post")
+        val CLIENT_SECRET_JWT =
+            UserEventPayloadVcrAppClientAuthenticationUsedMethodEnum("client_secret_jwt")
+        @JvmField
+        val CLIENT_SECRET_POST =
+            UserEventPayloadVcrAppClientAuthenticationUsedMethodEnum("client_secret_post")
         @JvmField val NONE = UserEventPayloadVcrAppClientAuthenticationUsedMethodEnum("none")
-        @JvmField val OIDC_TOKEN = UserEventPayloadVcrAppClientAuthenticationUsedMethodEnum("oidc_token")
-        @JvmField val PRIVATE_KEY_JWT = UserEventPayloadVcrAppClientAuthenticationUsedMethodEnum("private_key_jwt")
+        @JvmField
+        val OIDC_TOKEN = UserEventPayloadVcrAppClientAuthenticationUsedMethodEnum("oidc_token")
+        @JvmField
+        val PRIVATE_KEY_JWT =
+            UserEventPayloadVcrAppClientAuthenticationUsedMethodEnum("private_key_jwt")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = UserEventPayloadVcrAppClientAuthenticationUsedMethodEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            UserEventPayloadVcrAppClientAuthenticationUsedMethodEnum(value)
     }
 }
 
-/**
- * optional since entries prior to 2025-10-13 do not contain app information
- */
+/** optional since entries prior to 2025-10-13 do not contain app information */
 data class UserEventPayloadVcrApp(
     val clientAuthenticationUsed: UserEventPayloadVcrAppClientAuthenticationUsed,
     val clientId: String,
-    /**
-     * the app's name at the time the event was published (it could have changed since then)
-     */
-    val name: String
+    /** the app's name at the time the event was published (it could have changed since then) */
+    val name: String,
 ) : SdkResource()
 
-data class UserEventPayloadVcrGeolocationCountryNames(
-    val en: String
-) : SdkResource()
+data class UserEventPayloadVcrGeolocationCountryNames(val en: String) : SdkResource()
 
 data class UserEventPayloadVcrGeolocationCountry(
     val names: UserEventPayloadVcrGeolocationCountryNames
 ) : SdkResource()
 
-data class UserEventPayloadVcrGeolocationCityNames(
-    val en: String
-) : SdkResource()
+data class UserEventPayloadVcrGeolocationCityNames(val en: String) : SdkResource()
 
-data class UserEventPayloadVcrGeolocationCity(
-    val names: UserEventPayloadVcrGeolocationCityNames
-) : SdkResource()
+data class UserEventPayloadVcrGeolocationCity(val names: UserEventPayloadVcrGeolocationCityNames) :
+    SdkResource()
 
-data class UserEventPayloadVcrGeolocationMostSpecificSubdivisionNames(
-    val en: String
-) : SdkResource()
+data class UserEventPayloadVcrGeolocationMostSpecificSubdivisionNames(val en: String) :
+    SdkResource()
 
 data class UserEventPayloadVcrGeolocationMostSpecificSubdivision(
     val names: UserEventPayloadVcrGeolocationMostSpecificSubdivisionNames
 ) : SdkResource()
 
-/**
- * optional since entries prior to 2026-04-23 do not contain this field
- */
+/** optional since entries prior to 2026-04-23 do not contain this field */
 data class UserEventPayloadVcrGeolocation(
     val country: UserEventPayloadVcrGeolocationCountry,
     val city: UserEventPayloadVcrGeolocationCity? = null,
     @JsonProperty("most_specific_subdivision")
     val mostSpecificSubdivision: UserEventPayloadVcrGeolocationMostSpecificSubdivision? = null,
-    val regionName: String? = null
+    val regionName: String? = null,
 ) : SdkResource()
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class UserEventPayloadVcr(
-    /**
-     * the app's name at the time the event was published (it could have changed since then)
-     */
+    /** the app's name at the time the event was published (it could have changed since then) */
     val appName: String,
-    /**
-     * access_token TTL
-     */
+    /** access_token TTL */
     @JsonProperty("atTTL") val atTtl: Double,
     val authMethod: UserEventPayloadVcrAuthMethodEnum,
     val grantType: UserEventPayloadVcrGrantTypeEnum,
     val scope: String,
-    /**
-     * optional since entries prior to 2025-10-13 do not contain app information
-     */
+    /** optional since entries prior to 2025-10-13 do not contain app information */
     val app: UserEventPayloadVcrApp? = null,
-    /**
-     * optional since entries prior to 2026-04-23 do not contain this field
-     */
+    /** optional since entries prior to 2026-04-23 do not contain this field */
     val geolocation: UserEventPayloadVcrGeolocation? = null,
-    /**
-     * optional since entries prior to 2025-10-13 do not contain this field
-     */
+    /** optional since entries prior to 2025-10-13 do not contain this field */
     val includesRefreshToken: Boolean? = null,
-    /**
-     * optional since entries prior to 2026-04-23 do not contain this field
-     */
+    /** optional since entries prior to 2026-04-23 do not contain this field */
     val ip: String? = null,
     /**
-     * OIDC issuer (`iss`) of the token that authenticated the request. Present for OIDC-authenticated flows: the
-     * token-exchange grant, or `client_credentials` with the `oidc_token` client-authentication method.
+     * OIDC issuer (`iss`) of the token that authenticated the request. Present for
+     * OIDC-authenticated flows: the token-exchange grant, or `client_credentials` with the
+     * `oidc_token` client-authentication method.
      */
     val issuerUrl: String? = null,
     /**
@@ -298,53 +299,37 @@ data class UserEventPayloadVcr(
      */
     val oidcSubject: String? = null,
     /**
-     * ID of the OIDC-exchange policy that authorized a token-exchange grant. Absent for the `client_credentials` +
-     * `oidc_token` flow, which matches an app `oidcProviders` entry rather than a policy.
+     * ID of the OIDC-exchange policy that authorized a token-exchange grant. Absent for the
+     * `client_credentials` + `oidc_token` flow, which matches an app `oidcProviders` entry rather
+     * than a policy.
      */
     val policyId: String? = null,
-    /**
-     * optional since entries prior to 2025-10-13 do not contain this field
-     */
+    /** optional since entries prior to 2025-10-13 do not contain this field */
     val publicId: String? = null,
-    /**
-     * optional; only present when a refresh token was issued (offline_access).
-     */
+    /** optional; only present when a refresh token was issued (offline_access). */
     val refreshTokenPrefix: UserEventPayloadVcrRefreshTokenPrefixEnum? = null,
-    /**
-     * optional; only present when a refresh token was issued (offline_access).
-     */
+    /** optional; only present when a refresh token was issued (offline_access). */
     val refreshTokenPublicId: String? = null,
-    /**
-     * optional; only present when a refresh token was issued (offline_access).
-     */
+    /** optional; only present when a refresh token was issued (offline_access). */
     val refreshTokenSuffix: String? = null,
-    /**
-     * refresh_token TTL
-     */
+    /** refresh_token TTL */
     @JsonProperty("rtTTL") val rtTtl: Double? = null,
-    /**
-     * optional since entries prior to 2025-10-13 do not contain this field
-     */
+    /** optional since entries prior to 2025-10-13 do not contain this field */
     val sessionId: String? = null,
-    /**
-     * optional since entries prior to 2026-04-23 do not contain this field
-     */
+    /** optional since entries prior to 2026-04-23 do not contain this field */
     val tokenPrefix: UserEventPayloadVcrTokenPrefixEnum? = null,
-    /**
-     * optional since entries prior to 2026-04-23 do not contain this field
-     */
+    /** optional since entries prior to 2026-04-23 do not contain this field */
     val tokenSuffix: String? = null,
-    /**
-     * optional since entries prior to 2026-04-23 do not contain this field
-     */
-    val userAgent: String? = null
+    /** optional since entries prior to 2026-04-23 do not contain this field */
+    val userAgent: String? = null,
 ) : SdkResource(), UserEventPayload
 
-class UserEventPayloadVcrAuthMethodEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is UserEventPayloadVcrAuthMethodEnum && value == other.value
+class UserEventPayloadVcrAuthMethodEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is UserEventPayloadVcrAuthMethodEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -368,43 +353,43 @@ class UserEventPayloadVcrAuthMethodEnum private constructor(
         @JvmField val TOKEN_EXCHANGE_OIDC = UserEventPayloadVcrAuthMethodEnum("token-exchange-oidc")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = UserEventPayloadVcrAuthMethodEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = UserEventPayloadVcrAuthMethodEnum(value)
     }
 }
 
-class UserEventPayloadVcrGrantTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is UserEventPayloadVcrGrantTypeEnum && value == other.value
+class UserEventPayloadVcrGrantTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is UserEventPayloadVcrGrantTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField val AUTHORIZATION_CODE = UserEventPayloadVcrGrantTypeEnum("authorization_code")
         @JvmField
-        val URN_IETF_PARAMS_OAUTH_GRANT_TYPE_DEVICE_CODE = UserEventPayloadVcrGrantTypeEnum(
-            "urn:ietf:params:oauth:grant-type:device_code"
-        )
+        val URN_IETF_PARAMS_OAUTH_GRANT_TYPE_DEVICE_CODE =
+            UserEventPayloadVcrGrantTypeEnum("urn:ietf:params:oauth:grant-type:device_code")
         @JvmField
-        val URN_IETF_PARAMS_OAUTH_GRANT_TYPE_TOKEN_EXCHANGE = UserEventPayloadVcrGrantTypeEnum(
-            "urn:ietf:params:oauth:grant-type:token-exchange"
-        )
+        val URN_IETF_PARAMS_OAUTH_GRANT_TYPE_TOKEN_EXCHANGE =
+            UserEventPayloadVcrGrantTypeEnum("urn:ietf:params:oauth:grant-type:token-exchange")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = UserEventPayloadVcrGrantTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = UserEventPayloadVcrGrantTypeEnum(value)
     }
 }
 
-/**
- * optional; only present when a refresh token was issued (offline_access).
- */
-class UserEventPayloadVcrRefreshTokenPrefixEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** optional; only present when a refresh token was issued (offline_access). */
+class UserEventPayloadVcrRefreshTokenPrefixEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is UserEventPayloadVcrRefreshTokenPrefixEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -412,18 +397,18 @@ class UserEventPayloadVcrRefreshTokenPrefixEnum private constructor(
         @JvmField val VCR = UserEventPayloadVcrRefreshTokenPrefixEnum("vcr_")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = UserEventPayloadVcrRefreshTokenPrefixEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = UserEventPayloadVcrRefreshTokenPrefixEnum(value)
     }
 }
 
-/**
- * optional since entries prior to 2026-04-23 do not contain this field
- */
-class UserEventPayloadVcrTokenPrefixEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is UserEventPayloadVcrTokenPrefixEnum && value == other.value
+/** optional since entries prior to 2026-04-23 do not contain this field */
+class UserEventPayloadVcrTokenPrefixEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is UserEventPayloadVcrTokenPrefixEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -431,187 +416,140 @@ class UserEventPayloadVcrTokenPrefixEnum private constructor(
         @JvmField val VCA = UserEventPayloadVcrTokenPrefixEnum("vca_")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = UserEventPayloadVcrTokenPrefixEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = UserEventPayloadVcrTokenPrefixEnum(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class UserEventPayloadWithOnlyDomainAndProjectId(
     val domain: String,
-    val projectId: String
+    val projectId: String,
 ) : SdkResource(), UserEventPayload
 
 data class UserEventPayloadWithPolicyPolicyClaimsItemValuesItem(
     val value: String,
-    val wildcards: Boolean
+    val wildcards: Boolean,
 ) : SdkResource()
 
-/**
- * Claim matchers an OIDC token must satisfy to use the policy.
- */
+/** Claim matchers an OIDC token must satisfy to use the policy. */
 data class UserEventPayloadWithPolicyPolicyClaimsItem(
     val name: String,
-    val values: List<UserEventPayloadWithPolicyPolicyClaimsItemValuesItem>
+    val values: List<UserEventPayloadWithPolicyPolicyClaimsItemValuesItem>,
 ) : SdkResource()
 
-/**
- * Resource boundary, or `null` when the policy has none.
- */
-data class UserEventPayloadWithPolicyPolicyResources(
-    val projectIds: List<String>
-) : SdkResource()
+/** Resource boundary, or `null` when the policy has none. */
+data class UserEventPayloadWithPolicyPolicyResources(val projectIds: List<String>) : SdkResource()
 
 /**
- * A full point-in-time snapshot of an OIDC exchange policy, captured on every lifecycle event so the audit trail
- * records exactly what the policy looked like. Mirrors the management endpoints' public response shape.
+ * A full point-in-time snapshot of an OIDC exchange policy, captured on every lifecycle event so
+ * the audit trail records exactly what the policy looked like. Mirrors the management endpoints'
+ * public response shape.
  */
 data class UserEventPayloadWithPolicyPolicy(
-    /**
-     * Claim matchers an OIDC token must satisfy to use the policy.
-     */
+    /** Claim matchers an OIDC token must satisfy to use the policy. */
     val claims: List<UserEventPayloadWithPolicyPolicyClaimsItem>,
     val clientId: String,
-    /**
-     * Creation time (epoch ms).
-     */
+    /** Creation time (epoch ms). */
     val createdAt: Double,
     val issuerUrl: String,
-    /**
-     * Human-readable policy name, or `null` when unnamed.
-     */
+    /** Human-readable policy name, or `null` when unnamed. */
     @get:JsonInclude val name: String?,
-    /**
-     * Permission boundary (`['*']` = the app's full declared permissions).
-     */
+    /** Permission boundary (`['*']` = the app's full declared permissions). */
     val permissions: List<String>,
     val policyId: String,
-    /**
-     * Resource boundary, or `null` when the policy has none.
-     */
+    /** Resource boundary, or `null` when the policy has none. */
     @get:JsonInclude val resources: UserEventPayloadWithPolicyPolicyResources?,
     val teamId: String,
-    /**
-     * Last-update time (epoch ms).
-     */
-    val updatedAt: Double
+    /** Last-update time (epoch ms). */
+    val updatedAt: Double,
 ) : SdkResource()
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class UserEventPayloadWithPolicy(
     /**
-     * A full point-in-time snapshot of an OIDC exchange policy, captured on every lifecycle event so the audit trail
-     * records exactly what the policy looked like. Mirrors the management endpoints' public response shape.
+     * A full point-in-time snapshot of an OIDC exchange policy, captured on every lifecycle event
+     * so the audit trail records exactly what the policy looked like. Mirrors the management
+     * endpoints' public response shape.
      */
     val policy: UserEventPayloadWithPolicyPolicy,
-    val appName: String? = null
+    val appName: String? = null,
 ) : SdkResource(), UserEventPayload
 
 data class UserEventPayloadWithAfterAfterClaimsItemValuesItem(
     val value: String,
-    val wildcards: Boolean
+    val wildcards: Boolean,
 ) : SdkResource()
 
-/**
- * Claim matchers an OIDC token must satisfy to use the policy.
- */
+/** Claim matchers an OIDC token must satisfy to use the policy. */
 data class UserEventPayloadWithAfterAfterClaimsItem(
     val name: String,
-    val values: List<UserEventPayloadWithAfterAfterClaimsItemValuesItem>
+    val values: List<UserEventPayloadWithAfterAfterClaimsItemValuesItem>,
 ) : SdkResource()
 
-/**
- * Resource boundary, or `null` when the policy has none.
- */
-data class UserEventPayloadWithAfterAfterResources(
-    val projectIds: List<String>
-) : SdkResource()
+/** Resource boundary, or `null` when the policy has none. */
+data class UserEventPayloadWithAfterAfterResources(val projectIds: List<String>) : SdkResource()
 
 /**
- * A full point-in-time snapshot of an OIDC exchange policy, captured on every lifecycle event so the audit trail
- * records exactly what the policy looked like. Mirrors the management endpoints' public response shape.
+ * A full point-in-time snapshot of an OIDC exchange policy, captured on every lifecycle event so
+ * the audit trail records exactly what the policy looked like. Mirrors the management endpoints'
+ * public response shape.
  */
 data class UserEventPayloadWithAfterAfter(
-    /**
-     * Claim matchers an OIDC token must satisfy to use the policy.
-     */
+    /** Claim matchers an OIDC token must satisfy to use the policy. */
     val claims: List<UserEventPayloadWithAfterAfterClaimsItem>,
     val clientId: String,
-    /**
-     * Creation time (epoch ms).
-     */
+    /** Creation time (epoch ms). */
     val createdAt: Double,
     val issuerUrl: String,
-    /**
-     * Human-readable policy name, or `null` when unnamed.
-     */
+    /** Human-readable policy name, or `null` when unnamed. */
     @get:JsonInclude val name: String?,
-    /**
-     * Permission boundary (`['*']` = the app's full declared permissions).
-     */
+    /** Permission boundary (`['*']` = the app's full declared permissions). */
     val permissions: List<String>,
     val policyId: String,
-    /**
-     * Resource boundary, or `null` when the policy has none.
-     */
+    /** Resource boundary, or `null` when the policy has none. */
     @get:JsonInclude val resources: UserEventPayloadWithAfterAfterResources?,
     val teamId: String,
-    /**
-     * Last-update time (epoch ms).
-     */
-    val updatedAt: Double
+    /** Last-update time (epoch ms). */
+    val updatedAt: Double,
 ) : SdkResource()
 
 data class UserEventPayloadWithAfterBeforeClaimsItemValuesItem(
     val value: String,
-    val wildcards: Boolean
+    val wildcards: Boolean,
 ) : SdkResource()
 
-/**
- * Claim matchers an OIDC token must satisfy to use the policy.
- */
+/** Claim matchers an OIDC token must satisfy to use the policy. */
 data class UserEventPayloadWithAfterBeforeClaimsItem(
     val name: String,
-    val values: List<UserEventPayloadWithAfterBeforeClaimsItemValuesItem>
+    val values: List<UserEventPayloadWithAfterBeforeClaimsItemValuesItem>,
 ) : SdkResource()
 
-/**
- * Resource boundary, or `null` when the policy has none.
- */
-data class UserEventPayloadWithAfterBeforeResources(
-    val projectIds: List<String>
-) : SdkResource()
+/** Resource boundary, or `null` when the policy has none. */
+data class UserEventPayloadWithAfterBeforeResources(val projectIds: List<String>) : SdkResource()
 
 /**
- * A full point-in-time snapshot of an OIDC exchange policy, captured on every lifecycle event so the audit trail
- * records exactly what the policy looked like. Mirrors the management endpoints' public response shape.
+ * A full point-in-time snapshot of an OIDC exchange policy, captured on every lifecycle event so
+ * the audit trail records exactly what the policy looked like. Mirrors the management endpoints'
+ * public response shape.
  */
 data class UserEventPayloadWithAfterBefore(
-    /**
-     * Claim matchers an OIDC token must satisfy to use the policy.
-     */
+    /** Claim matchers an OIDC token must satisfy to use the policy. */
     val claims: List<UserEventPayloadWithAfterBeforeClaimsItem>,
     val clientId: String,
-    /**
-     * Creation time (epoch ms).
-     */
+    /** Creation time (epoch ms). */
     val createdAt: Double,
     val issuerUrl: String,
-    /**
-     * Human-readable policy name, or `null` when unnamed.
-     */
+    /** Human-readable policy name, or `null` when unnamed. */
     @get:JsonInclude val name: String?,
-    /**
-     * Permission boundary (`['*']` = the app's full declared permissions).
-     */
+    /** Permission boundary (`['*']` = the app's full declared permissions). */
     val permissions: List<String>,
     val policyId: String,
-    /**
-     * Resource boundary, or `null` when the policy has none.
-     */
+    /** Resource boundary, or `null` when the policy has none. */
     @get:JsonInclude val resources: UserEventPayloadWithAfterBeforeResources?,
     val teamId: String,
-    /**
-     * Last-update time (epoch ms).
-     */
-    val updatedAt: Double
+    /** Last-update time (epoch ms). */
+    val updatedAt: Double,
 ) : SdkResource()

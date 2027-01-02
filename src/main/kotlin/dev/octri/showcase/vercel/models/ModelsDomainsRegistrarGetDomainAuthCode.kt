@@ -25,51 +25,66 @@ sealed interface GetDomainAuthCodeBadRequestError : dev.octri.showcase.vercel.Er
         ): GetDomainAuthCodeBadRequestError {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val ownedType = GetDomainAuthCodeBadRequestErrorOwnedTypes.firstOrNull {
-                (keys, _) -> keys.any(node::has)
-            }?.second
-            val objectTypes: List<Class<out GetDomainAuthCodeBadRequestError>> = listOf(
-                DomainNotRegistered::class.java,
-                HttpApiDecodeError::class.java
-            )
-            dev.octri.showcase.vercel.sdkObjectBranch(
-                mapper,
-                node,
-                listOfNotNull(ownedType) + objectTypes
-            )?.let { return it }
+            val ownedType =
+                GetDomainAuthCodeBadRequestErrorOwnedTypes.firstOrNull { (keys, _) ->
+                        keys.any(node::has)
+                    }
+                    ?.second
+            val objectTypes: List<Class<out GetDomainAuthCodeBadRequestError>> =
+                listOf(
+                    DomainNotRegistered::class.java,
+                    HttpApiDecodeError::class.java,
+                )
+            dev.octri.showcase.vercel
+                .sdkObjectBranch(
+                    mapper,
+                    node,
+                    listOfNotNull(ownedType) + objectTypes,
+                )
+                ?.let {
+                    return it
+                }
             return when {
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    GetDomainAuthCodeBadRequestError::class.java,
-                    "no GetDomainAuthCodeBadRequestError branch accepts this payload")
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        GetDomainAuthCodeBadRequestError::class.java,
+                        "no GetDomainAuthCodeBadRequestError branch accepts this payload",
+                    )
             }
         }
     }
 }
 
-internal val GetDomainAuthCodeBadRequestErrorOwnedTypes: List<Pair<List<String>, Class<out GetDomainAuthCodeBadRequestError>>> =
+internal val GetDomainAuthCodeBadRequestErrorOwnedTypes:
+    List<Pair<List<String>, Class<out GetDomainAuthCodeBadRequestError>>> =
     listOf(
-    listOf("status", "code") to DomainNotRegistered::class.java,
-    listOf("issues") to HttpApiDecodeError::class.java,
-)
+        listOf("status", "code") to DomainNotRegistered::class.java,
+        listOf("issues") to HttpApiDecodeError::class.java,
+    )
 
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "code",
     visible = true,
-    defaultImpl = GetDomainAuthCodePermissionDeniedError.Unknown::class
+    defaultImpl = GetDomainAuthCodePermissionDeniedError.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = Forbidden::class, name = "forbidden"),
-    JsonSubTypes.Type(value = NotAuthorizedForScope::class, name = "not_authorized_for_scope")
+    JsonSubTypes.Type(value = NotAuthorizedForScope::class, name = "not_authorized_for_scope"),
 )
 sealed interface GetDomainAuthCodePermissionDeniedError : dev.octri.showcase.vercel.ErrorBody {
-    /** A [GetDomainAuthCodePermissionDeniedError] whose `code` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : GetDomainAuthCodePermissionDeniedError {
+    /**
+     * A [GetDomainAuthCodePermissionDeniedError] whose `code` names no branch this SDK knows, kept
+     * as received.
+     */
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : GetDomainAuthCodePermissionDeniedError {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("code").asText()
+        val tag: String
+            get() = raw.path("code").asText()
     }
 }

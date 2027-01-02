@@ -16,102 +16,162 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import com.fasterxml.jackson.databind.exc.MismatchedInputException
 import dev.octri.showcase.vercel.SdkResource
 
-class GetDeploymentResponseLambdasServicesItemExperimentalServicesV2RoutesItemWithCaseSensitiveHasItemHostTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class GetDeploymentResponseLambdasServicesItemExperimentalServicesV2RoutesItemWithCaseSensitiveHasItemHostTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is GetDeploymentResponseLambdasServicesItemExperimentalServicesV2RoutesItemWithCaseSensitiveHasItemHostTypeEnum &&
+        other is
+            GetDeploymentResponseLambdasServicesItemExperimentalServicesV2RoutesItemWithCaseSensitiveHasItemHostTypeEnum &&
             value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val HOST = GetDeploymentResponseLambdasServicesItemExperimentalServicesV2RoutesItemWithCaseSensitiveHasItemHostTypeEnum("host")
+        val HOST =
+            GetDeploymentResponseLambdasServicesItemExperimentalServicesV2RoutesItemWithCaseSensitiveHasItemHostTypeEnum(
+                "host"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = GetDeploymentResponseLambdasServicesItemExperimentalServicesV2RoutesItemWithCaseSensitiveHasItemHostTypeEnum(value)
+        fun fromValue(value: String) =
+            GetDeploymentResponseLambdasServicesItemExperimentalServicesV2RoutesItemWithCaseSensitiveHasItemHostTypeEnum(
+                value
+            )
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class GetDeploymentResponseLambdasServicesItemExperimentalServicesV2RoutesItemWithCaseSensitiveHasItemWithKey(
     val key: String,
-    val type: GetDeploymentResponseLambdasServicesExperimentalServicesV2RoutesItemWithCaseSensitiveHasItemWithKeyTypeEnum,
-    val value: GetDeploymentResponseLambdasServicesItemExperimentalServicesV2RoutesItemWithCaseSensitiveHasItemWithKeyValue? =
-        null
-) : SdkResource(), GetDeploymentResponseLambdasServicesItemExperimentalServicesV2RoutesItemWithCaseSensitiveHasItem
+    val type:
+        GetDeploymentResponseLambdasServicesExperimentalServicesV2RoutesItemWithCaseSensitiveHasItemWithKeyTypeEnum,
+    val value:
+        GetDeploymentResponseLambdasServicesItemExperimentalServicesV2RoutesItemWithCaseSensitiveHasItemWithKeyValue? =
+        null,
+) :
+    SdkResource(),
+    GetDeploymentResponseLambdasServicesItemExperimentalServicesV2RoutesItemWithCaseSensitiveHasItem
 
-class GetDeploymentResponseLambdasServicesExperimentalServicesV2RoutesItemWithCaseSensitiveHasItemWithKeyTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class GetDeploymentResponseLambdasServicesExperimentalServicesV2RoutesItemWithCaseSensitiveHasItemWithKeyTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is GetDeploymentResponseLambdasServicesExperimentalServicesV2RoutesItemWithCaseSensitiveHasItemWithKeyTypeEnum &&
+        other is
+            GetDeploymentResponseLambdasServicesExperimentalServicesV2RoutesItemWithCaseSensitiveHasItemWithKeyTypeEnum &&
             value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val COOKIE = GetDeploymentResponseLambdasServicesExperimentalServicesV2RoutesItemWithCaseSensitiveHasItemWithKeyTypeEnum("cookie")
+        val COOKIE =
+            GetDeploymentResponseLambdasServicesExperimentalServicesV2RoutesItemWithCaseSensitiveHasItemWithKeyTypeEnum(
+                "cookie"
+            )
         @JvmField
-        val HEADER = GetDeploymentResponseLambdasServicesExperimentalServicesV2RoutesItemWithCaseSensitiveHasItemWithKeyTypeEnum("header")
+        val HEADER =
+            GetDeploymentResponseLambdasServicesExperimentalServicesV2RoutesItemWithCaseSensitiveHasItemWithKeyTypeEnum(
+                "header"
+            )
         @JvmField
-        val QUERY = GetDeploymentResponseLambdasServicesExperimentalServicesV2RoutesItemWithCaseSensitiveHasItemWithKeyTypeEnum("query")
+        val QUERY =
+            GetDeploymentResponseLambdasServicesExperimentalServicesV2RoutesItemWithCaseSensitiveHasItemWithKeyTypeEnum(
+                "query"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = GetDeploymentResponseLambdasServicesExperimentalServicesV2RoutesItemWithCaseSensitiveHasItemWithKeyTypeEnum(value)
+        fun fromValue(value: String) =
+            GetDeploymentResponseLambdasServicesExperimentalServicesV2RoutesItemWithCaseSensitiveHasItemWithKeyTypeEnum(
+                value
+            )
     }
 }
 
 @JsonDeserialize(
-    using = GetDeploymentResponseLambdasServicesItemExperimentalServicesV2RoutesItemWithCaseSensitiveHasItem.Deserializer::class
+    using =
+        GetDeploymentResponseLambdasServicesItemExperimentalServicesV2RoutesItemWithCaseSensitiveHasItem
+            .Deserializer::class
 )
 sealed interface GetDeploymentResponseLambdasServicesItemExperimentalServicesV2RoutesItemWithCaseSensitiveHasItem {
     /** Chooses the branch this payload is shaped like. */
-    class Deserializer : JsonDeserializer<GetDeploymentResponseLambdasServicesItemExperimentalServicesV2RoutesItemWithCaseSensitiveHasItem>() {
+    class Deserializer :
+        JsonDeserializer<
+            GetDeploymentResponseLambdasServicesItemExperimentalServicesV2RoutesItemWithCaseSensitiveHasItem
+        >() {
         override fun deserialize(
             parser: JsonParser,
             context: DeserializationContext,
         ): GetDeploymentResponseLambdasServicesItemExperimentalServicesV2RoutesItemWithCaseSensitiveHasItem {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val ownedType = GetDeploymentResponseLambdasServicesItemExperimentalServicesV2RoutesItemWithCaseSensitiveHasItemOwnedTypes.firstOrNull {
-                (keys, _) -> keys.any(node::has)
-            }?.second
-            val objectTypes: List<Class<out GetDeploymentResponseLambdasServicesItemExperimentalServicesV2RoutesItemWithCaseSensitiveHasItem>> =
+            val ownedType =
+                GetDeploymentResponseLambdasServicesItemExperimentalServicesV2RoutesItemWithCaseSensitiveHasItemOwnedTypes
+                    .firstOrNull { (keys, _) ->
+                        keys.any(node::has)
+                    }
+                    ?.second
+            val objectTypes:
+                List<
+                    Class<
+                        out GetDeploymentResponseLambdasServicesItemExperimentalServicesV2RoutesItemWithCaseSensitiveHasItem
+                    >
+                > =
                 listOf(
-                GetDeploymentResponseLambdasServicesItemExperimentalServicesV2RoutesItemWithCaseSensitiveHasItemHost::class.java,
-                GetDeploymentResponseLambdasServicesItemExperimentalServicesV2RoutesItemWithCaseSensitiveHasItemWithKey::class.java
-            )
-            dev.octri.showcase.vercel.sdkObjectBranch(
-                mapper,
-                node,
-                listOfNotNull(ownedType) + objectTypes
-            )?.let { return it }
+                    GetDeploymentResponseLambdasServicesItemExperimentalServicesV2RoutesItemWithCaseSensitiveHasItemHost::class
+                        .java,
+                    GetDeploymentResponseLambdasServicesItemExperimentalServicesV2RoutesItemWithCaseSensitiveHasItemWithKey::class
+                        .java,
+                )
+            dev.octri.showcase.vercel
+                .sdkObjectBranch(
+                    mapper,
+                    node,
+                    listOfNotNull(ownedType) + objectTypes,
+                )
+                ?.let {
+                    return it
+                }
             return when {
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    GetDeploymentResponseLambdasServicesItemExperimentalServicesV2RoutesItemWithCaseSensitiveHasItem::class.java,
-                    "no GetDeploymentResponseLambdasServicesItemExperimentalServicesV2RoutesItemWithCaseSensitiveHasItem branch accepts this payload")
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        GetDeploymentResponseLambdasServicesItemExperimentalServicesV2RoutesItemWithCaseSensitiveHasItem::class
+                            .java,
+                        "no GetDeploymentResponseLambdasServicesItemExperimentalServicesV2RoutesItemWithCaseSensitiveHasItem branch accepts this payload",
+                    )
             }
         }
     }
 }
 
 internal val GetDeploymentResponseLambdasServicesItemExperimentalServicesV2RoutesItemWithCaseSensitiveHasItemOwnedTypes:
-    List<Pair<List<String>, Class<out GetDeploymentResponseLambdasServicesItemExperimentalServicesV2RoutesItemWithCaseSensitiveHasItem>>> =
+    List<
+        Pair<
+            List<String>,
+            Class<
+                out GetDeploymentResponseLambdasServicesItemExperimentalServicesV2RoutesItemWithCaseSensitiveHasItem
+            >,
+        >
+    > =
     listOf(
-    listOf("key") to GetDeploymentResponseLambdasServicesItemExperimentalServicesV2RoutesItemWithCaseSensitiveHasItemWithKey::class.java,
-)
+        listOf("key") to
+            GetDeploymentResponseLambdasServicesItemExperimentalServicesV2RoutesItemWithCaseSensitiveHasItemWithKey::class
+                .java
+    )
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class GetDeploymentResponseLambdasServicesExperimentalServicesV2RoutesItemWithCaseSensitiveHasItemHostValueObject(
-    val eq: GetDeploymentResponseLambdasServicesExperimentalServicesV2RoutesItemWithCaseSensitiveHasItemHostValueObjectEq? =
+    val eq:
+        GetDeploymentResponseLambdasServicesExperimentalServicesV2RoutesItemWithCaseSensitiveHasItemHostValueObjectEq? =
         null,
     val gt: Double? = null,
     val gte: Double? = null,
@@ -122,26 +182,38 @@ data class GetDeploymentResponseLambdasServicesExperimentalServicesV2RoutesItemW
     val ninc: List<String>? = null,
     val pre: String? = null,
     val re: String? = null,
-    val suf: String? = null
-) : SdkResource(),
-GetDeploymentResponseLambdasServicesItemExperimentalServicesV2RoutesItemWithCaseSensitiveHasItemHostValue
+    val suf: String? = null,
+) :
+    SdkResource(),
+    GetDeploymentResponseLambdasServicesItemExperimentalServicesV2RoutesItemWithCaseSensitiveHasItemHostValue
 
 @JsonDeserialize(
-    using = GetDeploymentResponseLambdasServicesItemExperimentalServicesV2RoutesItemWithCaseSensitiveHasItemHostValue.Deserializer::class
+    using =
+        GetDeploymentResponseLambdasServicesItemExperimentalServicesV2RoutesItemWithCaseSensitiveHasItemHostValue
+            .Deserializer::class
 )
 sealed interface GetDeploymentResponseLambdasServicesItemExperimentalServicesV2RoutesItemWithCaseSensitiveHasItemHostValue {
     /** Chooses the branch this payload is shaped like. */
-    class Deserializer : JsonDeserializer<GetDeploymentResponseLambdasServicesItemExperimentalServicesV2RoutesItemWithCaseSensitiveHasItemHostValue>() {
+    class Deserializer :
+        JsonDeserializer<
+            GetDeploymentResponseLambdasServicesItemExperimentalServicesV2RoutesItemWithCaseSensitiveHasItemHostValue
+        >() {
         override fun deserialize(
             parser: JsonParser,
             context: DeserializationContext,
         ): GetDeploymentResponseLambdasServicesItemExperimentalServicesV2RoutesItemWithCaseSensitiveHasItemHostValue {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val objectTypes: List<Class<out GetDeploymentResponseLambdasServicesItemExperimentalServicesV2RoutesItemWithCaseSensitiveHasItemHostValue>> =
+            val objectTypes:
+                List<
+                    Class<
+                        out GetDeploymentResponseLambdasServicesItemExperimentalServicesV2RoutesItemWithCaseSensitiveHasItemHostValue
+                    >
+                > =
                 listOf(
-                GetDeploymentResponseLambdasServicesExperimentalServicesV2RoutesItemWithCaseSensitiveHasItemHostValueObject::class.java
-            )
+                    GetDeploymentResponseLambdasServicesExperimentalServicesV2RoutesItemWithCaseSensitiveHasItemHostValueObject::class
+                        .java
+                )
             for (objectType in objectTypes) {
                 try {
                     return mapper.convertValue(node, objectType)
@@ -150,30 +222,43 @@ sealed interface GetDeploymentResponseLambdasServicesItemExperimentalServicesV2R
                 }
             }
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    GetDeploymentResponseLambdasServicesItemExperimentalServicesV2RoutesItemWithCaseSensitiveHasItemHostValue::class.java,
-                    "no GetDeploymentResponseLambdasServicesItemExperimentalServicesV2RoutesItemWithCaseSensitiveHasItemHostValue branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        GetDeploymentResponseLambdasServicesItemExperimentalServicesV2RoutesItemWithCaseSensitiveHasItemHostValue::class
+                            .java,
+                        "no GetDeploymentResponseLambdasServicesItemExperimentalServicesV2RoutesItemWithCaseSensitiveHasItemHostValue branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class StringValue(@get:JsonValue val value: String) : GetDeploymentResponseLambdasServicesItemExperimentalServicesV2RoutesItemWithCaseSensitiveHasItemHostValue
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class StringValue(@get:JsonValue val value: String) :
+        GetDeploymentResponseLambdasServicesItemExperimentalServicesV2RoutesItemWithCaseSensitiveHasItemHostValue
 
     companion object {
-        fun of(value: String): GetDeploymentResponseLambdasServicesItemExperimentalServicesV2RoutesItemWithCaseSensitiveHasItemHostValue =
+        fun of(
+            value: String
+        ): GetDeploymentResponseLambdasServicesItemExperimentalServicesV2RoutesItemWithCaseSensitiveHasItemHostValue =
             StringValue(value)
     }
 }
 
 @JsonDeserialize(
-    using = GetDeploymentResponseLambdasServicesExperimentalServicesV2RoutesItemWithCaseSensitiveHasItemHostValueObjectEq.Deserializer::class
+    using =
+        GetDeploymentResponseLambdasServicesExperimentalServicesV2RoutesItemWithCaseSensitiveHasItemHostValueObjectEq
+            .Deserializer::class
 )
 sealed interface GetDeploymentResponseLambdasServicesExperimentalServicesV2RoutesItemWithCaseSensitiveHasItemHostValueObjectEq {
     /** Chooses the branch this payload is shaped like. */
-    class Deserializer : JsonDeserializer<GetDeploymentResponseLambdasServicesExperimentalServicesV2RoutesItemWithCaseSensitiveHasItemHostValueObjectEq>() {
+    class Deserializer :
+        JsonDeserializer<
+            GetDeploymentResponseLambdasServicesExperimentalServicesV2RoutesItemWithCaseSensitiveHasItemHostValueObjectEq
+        >() {
         override fun deserialize(
             parser: JsonParser,
             context: DeserializationContext,
@@ -181,33 +266,49 @@ sealed interface GetDeploymentResponseLambdasServicesExperimentalServicesV2Route
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                node.isNumber -> DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    GetDeploymentResponseLambdasServicesExperimentalServicesV2RoutesItemWithCaseSensitiveHasItemHostValueObjectEq::class.java,
-                    "no GetDeploymentResponseLambdasServicesExperimentalServicesV2RoutesItemWithCaseSensitiveHasItemHostValueObjectEq branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                node.isNumber ->
+                    DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        GetDeploymentResponseLambdasServicesExperimentalServicesV2RoutesItemWithCaseSensitiveHasItemHostValueObjectEq::class
+                            .java,
+                        "no GetDeploymentResponseLambdasServicesExperimentalServicesV2RoutesItemWithCaseSensitiveHasItemHostValueObjectEq branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class StringValue(@get:JsonValue val value: String) : GetDeploymentResponseLambdasServicesExperimentalServicesV2RoutesItemWithCaseSensitiveHasItemHostValueObjectEq
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class StringValue(@get:JsonValue val value: String) :
+        GetDeploymentResponseLambdasServicesExperimentalServicesV2RoutesItemWithCaseSensitiveHasItemHostValueObjectEq
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class DoubleValue(@get:JsonValue val value: Double) : GetDeploymentResponseLambdasServicesExperimentalServicesV2RoutesItemWithCaseSensitiveHasItemHostValueObjectEq
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class DoubleValue(@get:JsonValue val value: Double) :
+        GetDeploymentResponseLambdasServicesExperimentalServicesV2RoutesItemWithCaseSensitiveHasItemHostValueObjectEq
 
     companion object {
-        fun of(value: String): GetDeploymentResponseLambdasServicesExperimentalServicesV2RoutesItemWithCaseSensitiveHasItemHostValueObjectEq =
+        fun of(
+            value: String
+        ): GetDeploymentResponseLambdasServicesExperimentalServicesV2RoutesItemWithCaseSensitiveHasItemHostValueObjectEq =
             StringValue(value)
-        fun of(value: Double): GetDeploymentResponseLambdasServicesExperimentalServicesV2RoutesItemWithCaseSensitiveHasItemHostValueObjectEq =
+
+        fun of(
+            value: Double
+        ): GetDeploymentResponseLambdasServicesExperimentalServicesV2RoutesItemWithCaseSensitiveHasItemHostValueObjectEq =
             DoubleValue(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class GetDeploymentResponseLambdasServicesExperimentalServicesV2RoutesItemWithCaseSensitiveHasItemWithKeyValueObject(
-    val eq: GetDeploymentResponseLambdasServicesExperimentalServicesV2RoutesWithCaseSensitiveHasItemWithKeyValueObjectEq? =
+    val eq:
+        GetDeploymentResponseLambdasServicesExperimentalServicesV2RoutesWithCaseSensitiveHasItemWithKeyValueObjectEq? =
         null,
     val gt: Double? = null,
     val gte: Double? = null,
@@ -218,26 +319,38 @@ data class GetDeploymentResponseLambdasServicesExperimentalServicesV2RoutesItemW
     val ninc: List<String>? = null,
     val pre: String? = null,
     val re: String? = null,
-    val suf: String? = null
-) : SdkResource(),
-GetDeploymentResponseLambdasServicesItemExperimentalServicesV2RoutesItemWithCaseSensitiveHasItemWithKeyValue
+    val suf: String? = null,
+) :
+    SdkResource(),
+    GetDeploymentResponseLambdasServicesItemExperimentalServicesV2RoutesItemWithCaseSensitiveHasItemWithKeyValue
 
 @JsonDeserialize(
-    using = GetDeploymentResponseLambdasServicesItemExperimentalServicesV2RoutesItemWithCaseSensitiveHasItemWithKeyValue.Deserializer::class
+    using =
+        GetDeploymentResponseLambdasServicesItemExperimentalServicesV2RoutesItemWithCaseSensitiveHasItemWithKeyValue
+            .Deserializer::class
 )
 sealed interface GetDeploymentResponseLambdasServicesItemExperimentalServicesV2RoutesItemWithCaseSensitiveHasItemWithKeyValue {
     /** Chooses the branch this payload is shaped like. */
-    class Deserializer : JsonDeserializer<GetDeploymentResponseLambdasServicesItemExperimentalServicesV2RoutesItemWithCaseSensitiveHasItemWithKeyValue>() {
+    class Deserializer :
+        JsonDeserializer<
+            GetDeploymentResponseLambdasServicesItemExperimentalServicesV2RoutesItemWithCaseSensitiveHasItemWithKeyValue
+        >() {
         override fun deserialize(
             parser: JsonParser,
             context: DeserializationContext,
         ): GetDeploymentResponseLambdasServicesItemExperimentalServicesV2RoutesItemWithCaseSensitiveHasItemWithKeyValue {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val objectTypes: List<Class<out GetDeploymentResponseLambdasServicesItemExperimentalServicesV2RoutesItemWithCaseSensitiveHasItemWithKeyValue>> =
+            val objectTypes:
+                List<
+                    Class<
+                        out GetDeploymentResponseLambdasServicesItemExperimentalServicesV2RoutesItemWithCaseSensitiveHasItemWithKeyValue
+                    >
+                > =
                 listOf(
-                GetDeploymentResponseLambdasServicesExperimentalServicesV2RoutesItemWithCaseSensitiveHasItemWithKeyValueObject::class.java
-            )
+                    GetDeploymentResponseLambdasServicesExperimentalServicesV2RoutesItemWithCaseSensitiveHasItemWithKeyValueObject::class
+                        .java
+                )
             for (objectType in objectTypes) {
                 try {
                     return mapper.convertValue(node, objectType)
@@ -246,30 +359,43 @@ sealed interface GetDeploymentResponseLambdasServicesItemExperimentalServicesV2R
                 }
             }
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    GetDeploymentResponseLambdasServicesItemExperimentalServicesV2RoutesItemWithCaseSensitiveHasItemWithKeyValue::class.java,
-                    "no GetDeploymentResponseLambdasServicesItemExperimentalServicesV2RoutesItemWithCaseSensitiveHasItemWithKeyValue branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        GetDeploymentResponseLambdasServicesItemExperimentalServicesV2RoutesItemWithCaseSensitiveHasItemWithKeyValue::class
+                            .java,
+                        "no GetDeploymentResponseLambdasServicesItemExperimentalServicesV2RoutesItemWithCaseSensitiveHasItemWithKeyValue branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class StringValue(@get:JsonValue val value: String) : GetDeploymentResponseLambdasServicesItemExperimentalServicesV2RoutesItemWithCaseSensitiveHasItemWithKeyValue
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class StringValue(@get:JsonValue val value: String) :
+        GetDeploymentResponseLambdasServicesItemExperimentalServicesV2RoutesItemWithCaseSensitiveHasItemWithKeyValue
 
     companion object {
-        fun of(value: String): GetDeploymentResponseLambdasServicesItemExperimentalServicesV2RoutesItemWithCaseSensitiveHasItemWithKeyValue =
+        fun of(
+            value: String
+        ): GetDeploymentResponseLambdasServicesItemExperimentalServicesV2RoutesItemWithCaseSensitiveHasItemWithKeyValue =
             StringValue(value)
     }
 }
 
 @JsonDeserialize(
-    using = GetDeploymentResponseLambdasServicesExperimentalServicesV2RoutesWithCaseSensitiveHasItemWithKeyValueObjectEq.Deserializer::class
+    using =
+        GetDeploymentResponseLambdasServicesExperimentalServicesV2RoutesWithCaseSensitiveHasItemWithKeyValueObjectEq
+            .Deserializer::class
 )
 sealed interface GetDeploymentResponseLambdasServicesExperimentalServicesV2RoutesWithCaseSensitiveHasItemWithKeyValueObjectEq {
     /** Chooses the branch this payload is shaped like. */
-    class Deserializer : JsonDeserializer<GetDeploymentResponseLambdasServicesExperimentalServicesV2RoutesWithCaseSensitiveHasItemWithKeyValueObjectEq>() {
+    class Deserializer :
+        JsonDeserializer<
+            GetDeploymentResponseLambdasServicesExperimentalServicesV2RoutesWithCaseSensitiveHasItemWithKeyValueObjectEq
+        >() {
         override fun deserialize(
             parser: JsonParser,
             context: DeserializationContext,
@@ -277,132 +403,211 @@ sealed interface GetDeploymentResponseLambdasServicesExperimentalServicesV2Route
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                node.isNumber -> DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    GetDeploymentResponseLambdasServicesExperimentalServicesV2RoutesWithCaseSensitiveHasItemWithKeyValueObjectEq::class.java,
-                    "no GetDeploymentResponseLambdasServicesExperimentalServicesV2RoutesWithCaseSensitiveHasItemWithKeyValueObjectEq branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                node.isNumber ->
+                    DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        GetDeploymentResponseLambdasServicesExperimentalServicesV2RoutesWithCaseSensitiveHasItemWithKeyValueObjectEq::class
+                            .java,
+                        "no GetDeploymentResponseLambdasServicesExperimentalServicesV2RoutesWithCaseSensitiveHasItemWithKeyValueObjectEq branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class StringValue(@get:JsonValue val value: String) : GetDeploymentResponseLambdasServicesExperimentalServicesV2RoutesWithCaseSensitiveHasItemWithKeyValueObjectEq
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class StringValue(@get:JsonValue val value: String) :
+        GetDeploymentResponseLambdasServicesExperimentalServicesV2RoutesWithCaseSensitiveHasItemWithKeyValueObjectEq
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class DoubleValue(@get:JsonValue val value: Double) : GetDeploymentResponseLambdasServicesExperimentalServicesV2RoutesWithCaseSensitiveHasItemWithKeyValueObjectEq
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class DoubleValue(@get:JsonValue val value: Double) :
+        GetDeploymentResponseLambdasServicesExperimentalServicesV2RoutesWithCaseSensitiveHasItemWithKeyValueObjectEq
 
     companion object {
-        fun of(value: String): GetDeploymentResponseLambdasServicesExperimentalServicesV2RoutesWithCaseSensitiveHasItemWithKeyValueObjectEq =
+        fun of(
+            value: String
+        ): GetDeploymentResponseLambdasServicesExperimentalServicesV2RoutesWithCaseSensitiveHasItemWithKeyValueObjectEq =
             StringValue(value)
-        fun of(value: Double): GetDeploymentResponseLambdasServicesExperimentalServicesV2RoutesWithCaseSensitiveHasItemWithKeyValueObjectEq =
+
+        fun of(
+            value: Double
+        ): GetDeploymentResponseLambdasServicesExperimentalServicesV2RoutesWithCaseSensitiveHasItemWithKeyValueObjectEq =
             DoubleValue(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class GetDeploymentResponseLambdasServicesItemExperimentalServicesV2RoutesItemWithCaseSensitiveMissingItemHost(
-    val type: GetDeploymentResponseLambdasServicesExperimentalServicesV2RoutesItemWithCaseSensitiveMissingItemHostTypeEnum,
-    val value: GetDeploymentResponseLambdasServicesItemExperimentalServicesV2RoutesItemWithCaseSensitiveMissingItemHostValue
-) : SdkResource(), GetDeploymentResponseLambdasServicesItemExperimentalServicesV2RoutesItemWithCaseSensitiveMissingItem
+    val type:
+        GetDeploymentResponseLambdasServicesExperimentalServicesV2RoutesItemWithCaseSensitiveMissingItemHostTypeEnum,
+    val value:
+        GetDeploymentResponseLambdasServicesItemExperimentalServicesV2RoutesItemWithCaseSensitiveMissingItemHostValue,
+) :
+    SdkResource(),
+    GetDeploymentResponseLambdasServicesItemExperimentalServicesV2RoutesItemWithCaseSensitiveMissingItem
 
-class GetDeploymentResponseLambdasServicesExperimentalServicesV2RoutesItemWithCaseSensitiveMissingItemHostTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class GetDeploymentResponseLambdasServicesExperimentalServicesV2RoutesItemWithCaseSensitiveMissingItemHostTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is GetDeploymentResponseLambdasServicesExperimentalServicesV2RoutesItemWithCaseSensitiveMissingItemHostTypeEnum &&
+        other is
+            GetDeploymentResponseLambdasServicesExperimentalServicesV2RoutesItemWithCaseSensitiveMissingItemHostTypeEnum &&
             value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val HOST = GetDeploymentResponseLambdasServicesExperimentalServicesV2RoutesItemWithCaseSensitiveMissingItemHostTypeEnum("host")
+        val HOST =
+            GetDeploymentResponseLambdasServicesExperimentalServicesV2RoutesItemWithCaseSensitiveMissingItemHostTypeEnum(
+                "host"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = GetDeploymentResponseLambdasServicesExperimentalServicesV2RoutesItemWithCaseSensitiveMissingItemHostTypeEnum(value)
+        fun fromValue(value: String) =
+            GetDeploymentResponseLambdasServicesExperimentalServicesV2RoutesItemWithCaseSensitiveMissingItemHostTypeEnum(
+                value
+            )
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class GetDeploymentResponseLambdasServicesItemExperimentalServicesV2RoutesItemWithCaseSensitiveMissingItemWithKey(
     val key: String,
-    val type: GetDeploymentResponseLambdasServicesExperimentalServicesV2RoutesWithCaseSensitiveMissingItemWithKeyTypeEnum,
-    val value: GetDeploymentResponseLambdasServicesExperimentalServicesV2RoutesItemWithCaseSensitiveMissingItemWithKeyValue? =
-        null
-) : SdkResource(), GetDeploymentResponseLambdasServicesItemExperimentalServicesV2RoutesItemWithCaseSensitiveMissingItem
+    val type:
+        GetDeploymentResponseLambdasServicesExperimentalServicesV2RoutesWithCaseSensitiveMissingItemWithKeyTypeEnum,
+    val value:
+        GetDeploymentResponseLambdasServicesExperimentalServicesV2RoutesItemWithCaseSensitiveMissingItemWithKeyValue? =
+        null,
+) :
+    SdkResource(),
+    GetDeploymentResponseLambdasServicesItemExperimentalServicesV2RoutesItemWithCaseSensitiveMissingItem
 
-class GetDeploymentResponseLambdasServicesExperimentalServicesV2RoutesWithCaseSensitiveMissingItemWithKeyTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class GetDeploymentResponseLambdasServicesExperimentalServicesV2RoutesWithCaseSensitiveMissingItemWithKeyTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is GetDeploymentResponseLambdasServicesExperimentalServicesV2RoutesWithCaseSensitiveMissingItemWithKeyTypeEnum &&
+        other is
+            GetDeploymentResponseLambdasServicesExperimentalServicesV2RoutesWithCaseSensitiveMissingItemWithKeyTypeEnum &&
             value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val COOKIE = GetDeploymentResponseLambdasServicesExperimentalServicesV2RoutesWithCaseSensitiveMissingItemWithKeyTypeEnum("cookie")
+        val COOKIE =
+            GetDeploymentResponseLambdasServicesExperimentalServicesV2RoutesWithCaseSensitiveMissingItemWithKeyTypeEnum(
+                "cookie"
+            )
         @JvmField
-        val HEADER = GetDeploymentResponseLambdasServicesExperimentalServicesV2RoutesWithCaseSensitiveMissingItemWithKeyTypeEnum("header")
+        val HEADER =
+            GetDeploymentResponseLambdasServicesExperimentalServicesV2RoutesWithCaseSensitiveMissingItemWithKeyTypeEnum(
+                "header"
+            )
         @JvmField
-        val QUERY = GetDeploymentResponseLambdasServicesExperimentalServicesV2RoutesWithCaseSensitiveMissingItemWithKeyTypeEnum("query")
+        val QUERY =
+            GetDeploymentResponseLambdasServicesExperimentalServicesV2RoutesWithCaseSensitiveMissingItemWithKeyTypeEnum(
+                "query"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = GetDeploymentResponseLambdasServicesExperimentalServicesV2RoutesWithCaseSensitiveMissingItemWithKeyTypeEnum(value)
+        fun fromValue(value: String) =
+            GetDeploymentResponseLambdasServicesExperimentalServicesV2RoutesWithCaseSensitiveMissingItemWithKeyTypeEnum(
+                value
+            )
     }
 }
 
 @JsonDeserialize(
-    using = GetDeploymentResponseLambdasServicesItemExperimentalServicesV2RoutesItemWithCaseSensitiveMissingItem.Deserializer::class
+    using =
+        GetDeploymentResponseLambdasServicesItemExperimentalServicesV2RoutesItemWithCaseSensitiveMissingItem
+            .Deserializer::class
 )
 sealed interface GetDeploymentResponseLambdasServicesItemExperimentalServicesV2RoutesItemWithCaseSensitiveMissingItem {
     /** Chooses the branch this payload is shaped like. */
-    class Deserializer : JsonDeserializer<GetDeploymentResponseLambdasServicesItemExperimentalServicesV2RoutesItemWithCaseSensitiveMissingItem>() {
+    class Deserializer :
+        JsonDeserializer<
+            GetDeploymentResponseLambdasServicesItemExperimentalServicesV2RoutesItemWithCaseSensitiveMissingItem
+        >() {
         override fun deserialize(
             parser: JsonParser,
             context: DeserializationContext,
         ): GetDeploymentResponseLambdasServicesItemExperimentalServicesV2RoutesItemWithCaseSensitiveMissingItem {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val ownedType = GetDeploymentResponseLambdasServicesItemExperimentalServicesV2RoutesItemWithCaseSensitiveMissingItemOwnedTypes.firstOrNull {
-                (keys, _) -> keys.any(node::has)
-            }?.second
-            val objectTypes: List<Class<out GetDeploymentResponseLambdasServicesItemExperimentalServicesV2RoutesItemWithCaseSensitiveMissingItem>> =
+            val ownedType =
+                GetDeploymentResponseLambdasServicesItemExperimentalServicesV2RoutesItemWithCaseSensitiveMissingItemOwnedTypes
+                    .firstOrNull { (keys, _) ->
+                        keys.any(node::has)
+                    }
+                    ?.second
+            val objectTypes:
+                List<
+                    Class<
+                        out GetDeploymentResponseLambdasServicesItemExperimentalServicesV2RoutesItemWithCaseSensitiveMissingItem
+                    >
+                > =
                 listOf(
-                GetDeploymentResponseLambdasServicesItemExperimentalServicesV2RoutesItemWithCaseSensitiveMissingItemHost::class.java,
-                GetDeploymentResponseLambdasServicesItemExperimentalServicesV2RoutesItemWithCaseSensitiveMissingItemWithKey::class.java
-            )
-            dev.octri.showcase.vercel.sdkObjectBranch(
-                mapper,
-                node,
-                listOfNotNull(ownedType) + objectTypes
-            )?.let { return it }
+                    GetDeploymentResponseLambdasServicesItemExperimentalServicesV2RoutesItemWithCaseSensitiveMissingItemHost::class
+                        .java,
+                    GetDeploymentResponseLambdasServicesItemExperimentalServicesV2RoutesItemWithCaseSensitiveMissingItemWithKey::class
+                        .java,
+                )
+            dev.octri.showcase.vercel
+                .sdkObjectBranch(
+                    mapper,
+                    node,
+                    listOfNotNull(ownedType) + objectTypes,
+                )
+                ?.let {
+                    return it
+                }
             return when {
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    GetDeploymentResponseLambdasServicesItemExperimentalServicesV2RoutesItemWithCaseSensitiveMissingItem::class.java,
-                    "no GetDeploymentResponseLambdasServicesItemExperimentalServicesV2RoutesItemWithCaseSensitiveMissingItem branch accepts this payload")
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        GetDeploymentResponseLambdasServicesItemExperimentalServicesV2RoutesItemWithCaseSensitiveMissingItem::class
+                            .java,
+                        "no GetDeploymentResponseLambdasServicesItemExperimentalServicesV2RoutesItemWithCaseSensitiveMissingItem branch accepts this payload",
+                    )
             }
         }
     }
 }
 
 internal val GetDeploymentResponseLambdasServicesItemExperimentalServicesV2RoutesItemWithCaseSensitiveMissingItemOwnedTypes:
-    List<Pair<List<String>, Class<out GetDeploymentResponseLambdasServicesItemExperimentalServicesV2RoutesItemWithCaseSensitiveMissingItem>>> =
+    List<
+        Pair<
+            List<String>,
+            Class<
+                out GetDeploymentResponseLambdasServicesItemExperimentalServicesV2RoutesItemWithCaseSensitiveMissingItem
+            >,
+        >
+    > =
     listOf(
-    listOf("key") to GetDeploymentResponseLambdasServicesItemExperimentalServicesV2RoutesItemWithCaseSensitiveMissingItemWithKey::class.java,
-)
+        listOf("key") to
+            GetDeploymentResponseLambdasServicesItemExperimentalServicesV2RoutesItemWithCaseSensitiveMissingItemWithKey::class
+                .java
+    )
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class GetDeploymentResponseLambdasServicesExperimentalServicesV2RoutesWithCaseSensitiveMissingItemHostValueObject(
-    val eq: GetDeploymentResponseLambdasServicesExperimentalServicesV2RoutesWithCaseSensitiveMissingItemHostValueObjectEq? =
+    val eq:
+        GetDeploymentResponseLambdasServicesExperimentalServicesV2RoutesWithCaseSensitiveMissingItemHostValueObjectEq? =
         null,
     val gt: Double? = null,
     val gte: Double? = null,
@@ -413,26 +618,38 @@ data class GetDeploymentResponseLambdasServicesExperimentalServicesV2RoutesWithC
     val ninc: List<String>? = null,
     val pre: String? = null,
     val re: String? = null,
-    val suf: String? = null
-) : SdkResource(),
-GetDeploymentResponseLambdasServicesItemExperimentalServicesV2RoutesItemWithCaseSensitiveMissingItemHostValue
+    val suf: String? = null,
+) :
+    SdkResource(),
+    GetDeploymentResponseLambdasServicesItemExperimentalServicesV2RoutesItemWithCaseSensitiveMissingItemHostValue
 
 @JsonDeserialize(
-    using = GetDeploymentResponseLambdasServicesItemExperimentalServicesV2RoutesItemWithCaseSensitiveMissingItemHostValue.Deserializer::class
+    using =
+        GetDeploymentResponseLambdasServicesItemExperimentalServicesV2RoutesItemWithCaseSensitiveMissingItemHostValue
+            .Deserializer::class
 )
 sealed interface GetDeploymentResponseLambdasServicesItemExperimentalServicesV2RoutesItemWithCaseSensitiveMissingItemHostValue {
     /** Chooses the branch this payload is shaped like. */
-    class Deserializer : JsonDeserializer<GetDeploymentResponseLambdasServicesItemExperimentalServicesV2RoutesItemWithCaseSensitiveMissingItemHostValue>() {
+    class Deserializer :
+        JsonDeserializer<
+            GetDeploymentResponseLambdasServicesItemExperimentalServicesV2RoutesItemWithCaseSensitiveMissingItemHostValue
+        >() {
         override fun deserialize(
             parser: JsonParser,
             context: DeserializationContext,
         ): GetDeploymentResponseLambdasServicesItemExperimentalServicesV2RoutesItemWithCaseSensitiveMissingItemHostValue {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val objectTypes: List<Class<out GetDeploymentResponseLambdasServicesItemExperimentalServicesV2RoutesItemWithCaseSensitiveMissingItemHostValue>> =
+            val objectTypes:
+                List<
+                    Class<
+                        out GetDeploymentResponseLambdasServicesItemExperimentalServicesV2RoutesItemWithCaseSensitiveMissingItemHostValue
+                    >
+                > =
                 listOf(
-                GetDeploymentResponseLambdasServicesExperimentalServicesV2RoutesWithCaseSensitiveMissingItemHostValueObject::class.java
-            )
+                    GetDeploymentResponseLambdasServicesExperimentalServicesV2RoutesWithCaseSensitiveMissingItemHostValueObject::class
+                        .java
+                )
             for (objectType in objectTypes) {
                 try {
                     return mapper.convertValue(node, objectType)
@@ -441,30 +658,43 @@ sealed interface GetDeploymentResponseLambdasServicesItemExperimentalServicesV2R
                 }
             }
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    GetDeploymentResponseLambdasServicesItemExperimentalServicesV2RoutesItemWithCaseSensitiveMissingItemHostValue::class.java,
-                    "no GetDeploymentResponseLambdasServicesItemExperimentalServicesV2RoutesItemWithCaseSensitiveMissingItemHostValue branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        GetDeploymentResponseLambdasServicesItemExperimentalServicesV2RoutesItemWithCaseSensitiveMissingItemHostValue::class
+                            .java,
+                        "no GetDeploymentResponseLambdasServicesItemExperimentalServicesV2RoutesItemWithCaseSensitiveMissingItemHostValue branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class StringValue(@get:JsonValue val value: String) : GetDeploymentResponseLambdasServicesItemExperimentalServicesV2RoutesItemWithCaseSensitiveMissingItemHostValue
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class StringValue(@get:JsonValue val value: String) :
+        GetDeploymentResponseLambdasServicesItemExperimentalServicesV2RoutesItemWithCaseSensitiveMissingItemHostValue
 
     companion object {
-        fun of(value: String): GetDeploymentResponseLambdasServicesItemExperimentalServicesV2RoutesItemWithCaseSensitiveMissingItemHostValue =
+        fun of(
+            value: String
+        ): GetDeploymentResponseLambdasServicesItemExperimentalServicesV2RoutesItemWithCaseSensitiveMissingItemHostValue =
             StringValue(value)
     }
 }
 
 @JsonDeserialize(
-    using = GetDeploymentResponseLambdasServicesExperimentalServicesV2RoutesWithCaseSensitiveMissingItemHostValueObjectEq.Deserializer::class
+    using =
+        GetDeploymentResponseLambdasServicesExperimentalServicesV2RoutesWithCaseSensitiveMissingItemHostValueObjectEq
+            .Deserializer::class
 )
 sealed interface GetDeploymentResponseLambdasServicesExperimentalServicesV2RoutesWithCaseSensitiveMissingItemHostValueObjectEq {
     /** Chooses the branch this payload is shaped like. */
-    class Deserializer : JsonDeserializer<GetDeploymentResponseLambdasServicesExperimentalServicesV2RoutesWithCaseSensitiveMissingItemHostValueObjectEq>() {
+    class Deserializer :
+        JsonDeserializer<
+            GetDeploymentResponseLambdasServicesExperimentalServicesV2RoutesWithCaseSensitiveMissingItemHostValueObjectEq
+        >() {
         override fun deserialize(
             parser: JsonParser,
             context: DeserializationContext,
@@ -472,33 +702,49 @@ sealed interface GetDeploymentResponseLambdasServicesExperimentalServicesV2Route
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                node.isNumber -> DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    GetDeploymentResponseLambdasServicesExperimentalServicesV2RoutesWithCaseSensitiveMissingItemHostValueObjectEq::class.java,
-                    "no GetDeploymentResponseLambdasServicesExperimentalServicesV2RoutesWithCaseSensitiveMissingItemHostValueObjectEq branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                node.isNumber ->
+                    DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        GetDeploymentResponseLambdasServicesExperimentalServicesV2RoutesWithCaseSensitiveMissingItemHostValueObjectEq::class
+                            .java,
+                        "no GetDeploymentResponseLambdasServicesExperimentalServicesV2RoutesWithCaseSensitiveMissingItemHostValueObjectEq branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class StringValue(@get:JsonValue val value: String) : GetDeploymentResponseLambdasServicesExperimentalServicesV2RoutesWithCaseSensitiveMissingItemHostValueObjectEq
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class StringValue(@get:JsonValue val value: String) :
+        GetDeploymentResponseLambdasServicesExperimentalServicesV2RoutesWithCaseSensitiveMissingItemHostValueObjectEq
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class DoubleValue(@get:JsonValue val value: Double) : GetDeploymentResponseLambdasServicesExperimentalServicesV2RoutesWithCaseSensitiveMissingItemHostValueObjectEq
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class DoubleValue(@get:JsonValue val value: Double) :
+        GetDeploymentResponseLambdasServicesExperimentalServicesV2RoutesWithCaseSensitiveMissingItemHostValueObjectEq
 
     companion object {
-        fun of(value: String): GetDeploymentResponseLambdasServicesExperimentalServicesV2RoutesWithCaseSensitiveMissingItemHostValueObjectEq =
+        fun of(
+            value: String
+        ): GetDeploymentResponseLambdasServicesExperimentalServicesV2RoutesWithCaseSensitiveMissingItemHostValueObjectEq =
             StringValue(value)
-        fun of(value: Double): GetDeploymentResponseLambdasServicesExperimentalServicesV2RoutesWithCaseSensitiveMissingItemHostValueObjectEq =
+
+        fun of(
+            value: Double
+        ): GetDeploymentResponseLambdasServicesExperimentalServicesV2RoutesWithCaseSensitiveMissingItemHostValueObjectEq =
             DoubleValue(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class GetDeploymentResponseLambdasServicesExperimentalServicesV2RoutesWithCaseSensitiveMissingItemWithKeyValueObject(
-    val eq: GetDeploymentResponseLambdasServicesExperimentalServicesV2RoutesWithCaseSensitiveMissingWithKeyValueObjectEq? =
+    val eq:
+        GetDeploymentResponseLambdasServicesExperimentalServicesV2RoutesWithCaseSensitiveMissingWithKeyValueObjectEq? =
         null,
     val gt: Double? = null,
     val gte: Double? = null,
@@ -509,26 +755,38 @@ data class GetDeploymentResponseLambdasServicesExperimentalServicesV2RoutesWithC
     val ninc: List<String>? = null,
     val pre: String? = null,
     val re: String? = null,
-    val suf: String? = null
-) : SdkResource(),
-GetDeploymentResponseLambdasServicesExperimentalServicesV2RoutesItemWithCaseSensitiveMissingItemWithKeyValue
+    val suf: String? = null,
+) :
+    SdkResource(),
+    GetDeploymentResponseLambdasServicesExperimentalServicesV2RoutesItemWithCaseSensitiveMissingItemWithKeyValue
 
 @JsonDeserialize(
-    using = GetDeploymentResponseLambdasServicesExperimentalServicesV2RoutesItemWithCaseSensitiveMissingItemWithKeyValue.Deserializer::class
+    using =
+        GetDeploymentResponseLambdasServicesExperimentalServicesV2RoutesItemWithCaseSensitiveMissingItemWithKeyValue
+            .Deserializer::class
 )
 sealed interface GetDeploymentResponseLambdasServicesExperimentalServicesV2RoutesItemWithCaseSensitiveMissingItemWithKeyValue {
     /** Chooses the branch this payload is shaped like. */
-    class Deserializer : JsonDeserializer<GetDeploymentResponseLambdasServicesExperimentalServicesV2RoutesItemWithCaseSensitiveMissingItemWithKeyValue>() {
+    class Deserializer :
+        JsonDeserializer<
+            GetDeploymentResponseLambdasServicesExperimentalServicesV2RoutesItemWithCaseSensitiveMissingItemWithKeyValue
+        >() {
         override fun deserialize(
             parser: JsonParser,
             context: DeserializationContext,
         ): GetDeploymentResponseLambdasServicesExperimentalServicesV2RoutesItemWithCaseSensitiveMissingItemWithKeyValue {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val objectTypes: List<Class<out GetDeploymentResponseLambdasServicesExperimentalServicesV2RoutesItemWithCaseSensitiveMissingItemWithKeyValue>> =
+            val objectTypes:
+                List<
+                    Class<
+                        out GetDeploymentResponseLambdasServicesExperimentalServicesV2RoutesItemWithCaseSensitiveMissingItemWithKeyValue
+                    >
+                > =
                 listOf(
-                GetDeploymentResponseLambdasServicesExperimentalServicesV2RoutesWithCaseSensitiveMissingItemWithKeyValueObject::class.java
-            )
+                    GetDeploymentResponseLambdasServicesExperimentalServicesV2RoutesWithCaseSensitiveMissingItemWithKeyValueObject::class
+                        .java
+                )
             for (objectType in objectTypes) {
                 try {
                     return mapper.convertValue(node, objectType)
@@ -537,30 +795,43 @@ sealed interface GetDeploymentResponseLambdasServicesExperimentalServicesV2Route
                 }
             }
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    GetDeploymentResponseLambdasServicesExperimentalServicesV2RoutesItemWithCaseSensitiveMissingItemWithKeyValue::class.java,
-                    "no GetDeploymentResponseLambdasServicesExperimentalServicesV2RoutesItemWithCaseSensitiveMissingItemWithKeyValue branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        GetDeploymentResponseLambdasServicesExperimentalServicesV2RoutesItemWithCaseSensitiveMissingItemWithKeyValue::class
+                            .java,
+                        "no GetDeploymentResponseLambdasServicesExperimentalServicesV2RoutesItemWithCaseSensitiveMissingItemWithKeyValue branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class StringValue(@get:JsonValue val value: String) : GetDeploymentResponseLambdasServicesExperimentalServicesV2RoutesItemWithCaseSensitiveMissingItemWithKeyValue
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class StringValue(@get:JsonValue val value: String) :
+        GetDeploymentResponseLambdasServicesExperimentalServicesV2RoutesItemWithCaseSensitiveMissingItemWithKeyValue
 
     companion object {
-        fun of(value: String): GetDeploymentResponseLambdasServicesExperimentalServicesV2RoutesItemWithCaseSensitiveMissingItemWithKeyValue =
+        fun of(
+            value: String
+        ): GetDeploymentResponseLambdasServicesExperimentalServicesV2RoutesItemWithCaseSensitiveMissingItemWithKeyValue =
             StringValue(value)
     }
 }
 
 @JsonDeserialize(
-    using = GetDeploymentResponseLambdasServicesExperimentalServicesV2RoutesWithCaseSensitiveMissingWithKeyValueObjectEq.Deserializer::class
+    using =
+        GetDeploymentResponseLambdasServicesExperimentalServicesV2RoutesWithCaseSensitiveMissingWithKeyValueObjectEq
+            .Deserializer::class
 )
 sealed interface GetDeploymentResponseLambdasServicesExperimentalServicesV2RoutesWithCaseSensitiveMissingWithKeyValueObjectEq {
     /** Chooses the branch this payload is shaped like. */
-    class Deserializer : JsonDeserializer<GetDeploymentResponseLambdasServicesExperimentalServicesV2RoutesWithCaseSensitiveMissingWithKeyValueObjectEq>() {
+    class Deserializer :
+        JsonDeserializer<
+            GetDeploymentResponseLambdasServicesExperimentalServicesV2RoutesWithCaseSensitiveMissingWithKeyValueObjectEq
+        >() {
         override fun deserialize(
             parser: JsonParser,
             context: DeserializationContext,
@@ -568,189 +839,294 @@ sealed interface GetDeploymentResponseLambdasServicesExperimentalServicesV2Route
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                node.isNumber -> DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    GetDeploymentResponseLambdasServicesExperimentalServicesV2RoutesWithCaseSensitiveMissingWithKeyValueObjectEq::class.java,
-                    "no GetDeploymentResponseLambdasServicesExperimentalServicesV2RoutesWithCaseSensitiveMissingWithKeyValueObjectEq branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                node.isNumber ->
+                    DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        GetDeploymentResponseLambdasServicesExperimentalServicesV2RoutesWithCaseSensitiveMissingWithKeyValueObjectEq::class
+                            .java,
+                        "no GetDeploymentResponseLambdasServicesExperimentalServicesV2RoutesWithCaseSensitiveMissingWithKeyValueObjectEq branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class StringValue(@get:JsonValue val value: String) : GetDeploymentResponseLambdasServicesExperimentalServicesV2RoutesWithCaseSensitiveMissingWithKeyValueObjectEq
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class StringValue(@get:JsonValue val value: String) :
+        GetDeploymentResponseLambdasServicesExperimentalServicesV2RoutesWithCaseSensitiveMissingWithKeyValueObjectEq
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class DoubleValue(@get:JsonValue val value: Double) : GetDeploymentResponseLambdasServicesExperimentalServicesV2RoutesWithCaseSensitiveMissingWithKeyValueObjectEq
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class DoubleValue(@get:JsonValue val value: Double) :
+        GetDeploymentResponseLambdasServicesExperimentalServicesV2RoutesWithCaseSensitiveMissingWithKeyValueObjectEq
 
     companion object {
-        fun of(value: String): GetDeploymentResponseLambdasServicesExperimentalServicesV2RoutesWithCaseSensitiveMissingWithKeyValueObjectEq =
+        fun of(
+            value: String
+        ): GetDeploymentResponseLambdasServicesExperimentalServicesV2RoutesWithCaseSensitiveMissingWithKeyValueObjectEq =
             StringValue(value)
-        fun of(value: Double): GetDeploymentResponseLambdasServicesExperimentalServicesV2RoutesWithCaseSensitiveMissingWithKeyValueObjectEq =
+
+        fun of(
+            value: Double
+        ): GetDeploymentResponseLambdasServicesExperimentalServicesV2RoutesWithCaseSensitiveMissingWithKeyValueObjectEq =
             DoubleValue(value)
     }
 }
 
 data class GetDeploymentResponseLambdasServicesExperimentalServicesV2RoutesWithCaseSensitiveTransformsWithTargetTarget(
-    val key: GetDeploymentResponseLambdasServicesExperimentalServicesV2RoutesWithCaseSensitiveTransformsWithTargetTargetKey
+    val key:
+        GetDeploymentResponseLambdasServicesExperimentalServicesV2RoutesWithCaseSensitiveTransformsWithTargetTargetKey
 ) : SdkResource()
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class GetDeploymentResponseLambdasServicesExperimentalServicesV2RoutesItemWithCaseSensitiveTransformsItemWithTarget(
-    val op: GetDeploymentResponseLambdasServicesExperimentalServicesV2RoutesWithCaseSensitiveTransformsWithTargetOpEnum,
-    val target: GetDeploymentResponseLambdasServicesExperimentalServicesV2RoutesWithCaseSensitiveTransformsWithTargetTarget,
-    val type: GetDeploymentResponseLambdasServicesExperimentalServicesV2RoutesWithCaseSensitiveTransformsWithTargetTypeEnum,
-    val args: GetDeploymentResponseLambdasServicesExperimentalServicesV2RoutesWithCaseSensitiveTransformsItemWithTargetArgs? =
+    val op:
+        GetDeploymentResponseLambdasServicesExperimentalServicesV2RoutesWithCaseSensitiveTransformsWithTargetOpEnum,
+    val target:
+        GetDeploymentResponseLambdasServicesExperimentalServicesV2RoutesWithCaseSensitiveTransformsWithTargetTarget,
+    val type:
+        GetDeploymentResponseLambdasServicesExperimentalServicesV2RoutesWithCaseSensitiveTransformsWithTargetTypeEnum,
+    val args:
+        GetDeploymentResponseLambdasServicesExperimentalServicesV2RoutesWithCaseSensitiveTransformsItemWithTargetArgs? =
         null,
-    val env: List<String>? = null
-) : SdkResource(),
-GetDeploymentResponseLambdasServicesItemExperimentalServicesV2RoutesItemWithCaseSensitiveTransformsItem
+    val env: List<String>? = null,
+) :
+    SdkResource(),
+    GetDeploymentResponseLambdasServicesItemExperimentalServicesV2RoutesItemWithCaseSensitiveTransformsItem
 
-class GetDeploymentResponseLambdasServicesExperimentalServicesV2RoutesWithCaseSensitiveTransformsWithTargetOpEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class GetDeploymentResponseLambdasServicesExperimentalServicesV2RoutesWithCaseSensitiveTransformsWithTargetOpEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is GetDeploymentResponseLambdasServicesExperimentalServicesV2RoutesWithCaseSensitiveTransformsWithTargetOpEnum &&
+        other is
+            GetDeploymentResponseLambdasServicesExperimentalServicesV2RoutesWithCaseSensitiveTransformsWithTargetOpEnum &&
             value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val APPEND = GetDeploymentResponseLambdasServicesExperimentalServicesV2RoutesWithCaseSensitiveTransformsWithTargetOpEnum("append")
+        val APPEND =
+            GetDeploymentResponseLambdasServicesExperimentalServicesV2RoutesWithCaseSensitiveTransformsWithTargetOpEnum(
+                "append"
+            )
         @JvmField
-        val DELETE = GetDeploymentResponseLambdasServicesExperimentalServicesV2RoutesWithCaseSensitiveTransformsWithTargetOpEnum("delete")
+        val DELETE =
+            GetDeploymentResponseLambdasServicesExperimentalServicesV2RoutesWithCaseSensitiveTransformsWithTargetOpEnum(
+                "delete"
+            )
         @JvmField
-        val SET = GetDeploymentResponseLambdasServicesExperimentalServicesV2RoutesWithCaseSensitiveTransformsWithTargetOpEnum("set")
+        val SET =
+            GetDeploymentResponseLambdasServicesExperimentalServicesV2RoutesWithCaseSensitiveTransformsWithTargetOpEnum(
+                "set"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = GetDeploymentResponseLambdasServicesExperimentalServicesV2RoutesWithCaseSensitiveTransformsWithTargetOpEnum(value)
+        fun fromValue(value: String) =
+            GetDeploymentResponseLambdasServicesExperimentalServicesV2RoutesWithCaseSensitiveTransformsWithTargetOpEnum(
+                value
+            )
     }
 }
 
-class GetDeploymentResponseLambdasServicesExperimentalServicesV2RoutesWithCaseSensitiveTransformsWithTargetTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class GetDeploymentResponseLambdasServicesExperimentalServicesV2RoutesWithCaseSensitiveTransformsWithTargetTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is GetDeploymentResponseLambdasServicesExperimentalServicesV2RoutesWithCaseSensitiveTransformsWithTargetTypeEnum &&
+        other is
+            GetDeploymentResponseLambdasServicesExperimentalServicesV2RoutesWithCaseSensitiveTransformsWithTargetTypeEnum &&
             value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val REQUEST_HEADERS = GetDeploymentResponseLambdasServicesExperimentalServicesV2RoutesWithCaseSensitiveTransformsWithTargetTypeEnum("request.headers")
+        val REQUEST_HEADERS =
+            GetDeploymentResponseLambdasServicesExperimentalServicesV2RoutesWithCaseSensitiveTransformsWithTargetTypeEnum(
+                "request.headers"
+            )
         @JvmField
-        val REQUEST_QUERY = GetDeploymentResponseLambdasServicesExperimentalServicesV2RoutesWithCaseSensitiveTransformsWithTargetTypeEnum("request.query")
+        val REQUEST_QUERY =
+            GetDeploymentResponseLambdasServicesExperimentalServicesV2RoutesWithCaseSensitiveTransformsWithTargetTypeEnum(
+                "request.query"
+            )
         @JvmField
-        val RESPONSE_HEADERS = GetDeploymentResponseLambdasServicesExperimentalServicesV2RoutesWithCaseSensitiveTransformsWithTargetTypeEnum("response.headers")
+        val RESPONSE_HEADERS =
+            GetDeploymentResponseLambdasServicesExperimentalServicesV2RoutesWithCaseSensitiveTransformsWithTargetTypeEnum(
+                "response.headers"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = GetDeploymentResponseLambdasServicesExperimentalServicesV2RoutesWithCaseSensitiveTransformsWithTargetTypeEnum(value)
+        fun fromValue(value: String) =
+            GetDeploymentResponseLambdasServicesExperimentalServicesV2RoutesWithCaseSensitiveTransformsWithTargetTypeEnum(
+                value
+            )
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class GetDeploymentResponseLambdasServicesExperimentalServicesV2RoutesItemWithCaseSensitiveTransformsItemRequestPath(
     val args: String,
-    val op: GetDeploymentResponseLambdasServicesExperimentalServicesV2RoutesWithCaseSensitiveTransformsRequestPathOpEnum,
-    val type: GetDeploymentResponseLambdasServicesExperimentalServicesV2RoutesWithCaseSensitiveTransformsRequestPathTypeEnum,
-    val env: List<String>? = null
-) : SdkResource(),
-GetDeploymentResponseLambdasServicesItemExperimentalServicesV2RoutesItemWithCaseSensitiveTransformsItem
+    val op:
+        GetDeploymentResponseLambdasServicesExperimentalServicesV2RoutesWithCaseSensitiveTransformsRequestPathOpEnum,
+    val type:
+        GetDeploymentResponseLambdasServicesExperimentalServicesV2RoutesWithCaseSensitiveTransformsRequestPathTypeEnum,
+    val env: List<String>? = null,
+) :
+    SdkResource(),
+    GetDeploymentResponseLambdasServicesItemExperimentalServicesV2RoutesItemWithCaseSensitiveTransformsItem
 
-class GetDeploymentResponseLambdasServicesExperimentalServicesV2RoutesWithCaseSensitiveTransformsRequestPathOpEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class GetDeploymentResponseLambdasServicesExperimentalServicesV2RoutesWithCaseSensitiveTransformsRequestPathOpEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is GetDeploymentResponseLambdasServicesExperimentalServicesV2RoutesWithCaseSensitiveTransformsRequestPathOpEnum &&
+        other is
+            GetDeploymentResponseLambdasServicesExperimentalServicesV2RoutesWithCaseSensitiveTransformsRequestPathOpEnum &&
             value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val SET = GetDeploymentResponseLambdasServicesExperimentalServicesV2RoutesWithCaseSensitiveTransformsRequestPathOpEnum("set")
+        val SET =
+            GetDeploymentResponseLambdasServicesExperimentalServicesV2RoutesWithCaseSensitiveTransformsRequestPathOpEnum(
+                "set"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = GetDeploymentResponseLambdasServicesExperimentalServicesV2RoutesWithCaseSensitiveTransformsRequestPathOpEnum(value)
+        fun fromValue(value: String) =
+            GetDeploymentResponseLambdasServicesExperimentalServicesV2RoutesWithCaseSensitiveTransformsRequestPathOpEnum(
+                value
+            )
     }
 }
 
-class GetDeploymentResponseLambdasServicesExperimentalServicesV2RoutesWithCaseSensitiveTransformsRequestPathTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class GetDeploymentResponseLambdasServicesExperimentalServicesV2RoutesWithCaseSensitiveTransformsRequestPathTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is GetDeploymentResponseLambdasServicesExperimentalServicesV2RoutesWithCaseSensitiveTransformsRequestPathTypeEnum &&
+        other is
+            GetDeploymentResponseLambdasServicesExperimentalServicesV2RoutesWithCaseSensitiveTransformsRequestPathTypeEnum &&
             value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val REQUEST_PATH = GetDeploymentResponseLambdasServicesExperimentalServicesV2RoutesWithCaseSensitiveTransformsRequestPathTypeEnum("request.path")
+        val REQUEST_PATH =
+            GetDeploymentResponseLambdasServicesExperimentalServicesV2RoutesWithCaseSensitiveTransformsRequestPathTypeEnum(
+                "request.path"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = GetDeploymentResponseLambdasServicesExperimentalServicesV2RoutesWithCaseSensitiveTransformsRequestPathTypeEnum(value)
+        fun fromValue(value: String) =
+            GetDeploymentResponseLambdasServicesExperimentalServicesV2RoutesWithCaseSensitiveTransformsRequestPathTypeEnum(
+                value
+            )
     }
 }
 
 @JsonDeserialize(
-    using = GetDeploymentResponseLambdasServicesItemExperimentalServicesV2RoutesItemWithCaseSensitiveTransformsItem.Deserializer::class
+    using =
+        GetDeploymentResponseLambdasServicesItemExperimentalServicesV2RoutesItemWithCaseSensitiveTransformsItem
+            .Deserializer::class
 )
 sealed interface GetDeploymentResponseLambdasServicesItemExperimentalServicesV2RoutesItemWithCaseSensitiveTransformsItem {
     /** Chooses the branch this payload is shaped like. */
-    class Deserializer : JsonDeserializer<GetDeploymentResponseLambdasServicesItemExperimentalServicesV2RoutesItemWithCaseSensitiveTransformsItem>() {
+    class Deserializer :
+        JsonDeserializer<
+            GetDeploymentResponseLambdasServicesItemExperimentalServicesV2RoutesItemWithCaseSensitiveTransformsItem
+        >() {
         override fun deserialize(
             parser: JsonParser,
             context: DeserializationContext,
         ): GetDeploymentResponseLambdasServicesItemExperimentalServicesV2RoutesItemWithCaseSensitiveTransformsItem {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val ownedType = GetDeploymentResponseLambdasServicesItemExperimentalServicesV2RoutesItemWithCaseSensitiveTransformsItemOwnedTypes.firstOrNull {
-                (keys, _) -> keys.any(node::has)
-            }?.second
-            val objectTypes: List<Class<out GetDeploymentResponseLambdasServicesItemExperimentalServicesV2RoutesItemWithCaseSensitiveTransformsItem>> =
+            val ownedType =
+                GetDeploymentResponseLambdasServicesItemExperimentalServicesV2RoutesItemWithCaseSensitiveTransformsItemOwnedTypes
+                    .firstOrNull { (keys, _) ->
+                        keys.any(node::has)
+                    }
+                    ?.second
+            val objectTypes:
+                List<
+                    Class<
+                        out GetDeploymentResponseLambdasServicesItemExperimentalServicesV2RoutesItemWithCaseSensitiveTransformsItem
+                    >
+                > =
                 listOf(
-                GetDeploymentResponseLambdasServicesExperimentalServicesV2RoutesItemWithCaseSensitiveTransformsItemWithTarget::class.java,
-                GetDeploymentResponseLambdasServicesExperimentalServicesV2RoutesItemWithCaseSensitiveTransformsItemRequestPath::class.java
-            )
-            dev.octri.showcase.vercel.sdkObjectBranch(
-                mapper,
-                node,
-                listOfNotNull(ownedType) + objectTypes
-            )?.let { return it }
+                    GetDeploymentResponseLambdasServicesExperimentalServicesV2RoutesItemWithCaseSensitiveTransformsItemWithTarget::class
+                        .java,
+                    GetDeploymentResponseLambdasServicesExperimentalServicesV2RoutesItemWithCaseSensitiveTransformsItemRequestPath::class
+                        .java,
+                )
+            dev.octri.showcase.vercel
+                .sdkObjectBranch(
+                    mapper,
+                    node,
+                    listOfNotNull(ownedType) + objectTypes,
+                )
+                ?.let {
+                    return it
+                }
             return when {
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    GetDeploymentResponseLambdasServicesItemExperimentalServicesV2RoutesItemWithCaseSensitiveTransformsItem::class.java,
-                    "no GetDeploymentResponseLambdasServicesItemExperimentalServicesV2RoutesItemWithCaseSensitiveTransformsItem branch accepts this payload")
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        GetDeploymentResponseLambdasServicesItemExperimentalServicesV2RoutesItemWithCaseSensitiveTransformsItem::class
+                            .java,
+                        "no GetDeploymentResponseLambdasServicesItemExperimentalServicesV2RoutesItemWithCaseSensitiveTransformsItem branch accepts this payload",
+                    )
             }
         }
     }
 }
 
 internal val GetDeploymentResponseLambdasServicesItemExperimentalServicesV2RoutesItemWithCaseSensitiveTransformsItemOwnedTypes:
-    List<Pair<List<String>, Class<out GetDeploymentResponseLambdasServicesItemExperimentalServicesV2RoutesItemWithCaseSensitiveTransformsItem>>> =
+    List<
+        Pair<
+            List<String>,
+            Class<
+                out GetDeploymentResponseLambdasServicesItemExperimentalServicesV2RoutesItemWithCaseSensitiveTransformsItem
+            >,
+        >
+    > =
     listOf(
-    listOf("target") to GetDeploymentResponseLambdasServicesExperimentalServicesV2RoutesItemWithCaseSensitiveTransformsItemWithTarget::class.java,
-)
+        listOf("target") to
+            GetDeploymentResponseLambdasServicesExperimentalServicesV2RoutesItemWithCaseSensitiveTransformsItemWithTarget::class
+                .java
+    )
 
 @JsonDeserialize(
-    using = GetDeploymentResponseLambdasServicesExperimentalServicesV2RoutesWithCaseSensitiveTransformsItemWithTargetArgs.Deserializer::class
+    using =
+        GetDeploymentResponseLambdasServicesExperimentalServicesV2RoutesWithCaseSensitiveTransformsItemWithTargetArgs
+            .Deserializer::class
 )
 sealed interface GetDeploymentResponseLambdasServicesExperimentalServicesV2RoutesWithCaseSensitiveTransformsItemWithTargetArgs {
     /** Chooses the branch this payload is shaped like. */
-    class Deserializer : JsonDeserializer<GetDeploymentResponseLambdasServicesExperimentalServicesV2RoutesWithCaseSensitiveTransformsItemWithTargetArgs>() {
+    class Deserializer :
+        JsonDeserializer<
+            GetDeploymentResponseLambdasServicesExperimentalServicesV2RoutesWithCaseSensitiveTransformsItemWithTargetArgs
+        >() {
         override fun deserialize(
             parser: JsonParser,
             context: DeserializationContext,
@@ -758,26 +1134,40 @@ sealed interface GetDeploymentResponseLambdasServicesExperimentalServicesV2Route
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                node.isArray -> ListValue(mapper.convertValue(node, object : TypeReference<List<String>>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    GetDeploymentResponseLambdasServicesExperimentalServicesV2RoutesWithCaseSensitiveTransformsItemWithTargetArgs::class.java,
-                    "no GetDeploymentResponseLambdasServicesExperimentalServicesV2RoutesWithCaseSensitiveTransformsItemWithTargetArgs branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                node.isArray ->
+                    ListValue(mapper.convertValue(node, object : TypeReference<List<String>>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        GetDeploymentResponseLambdasServicesExperimentalServicesV2RoutesWithCaseSensitiveTransformsItemWithTargetArgs::class
+                            .java,
+                        "no GetDeploymentResponseLambdasServicesExperimentalServicesV2RoutesWithCaseSensitiveTransformsItemWithTargetArgs branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class StringValue(@get:JsonValue val value: String) : GetDeploymentResponseLambdasServicesExperimentalServicesV2RoutesWithCaseSensitiveTransformsItemWithTargetArgs
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class StringValue(@get:JsonValue val value: String) :
+        GetDeploymentResponseLambdasServicesExperimentalServicesV2RoutesWithCaseSensitiveTransformsItemWithTargetArgs
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class ListValue(@get:JsonValue val value: List<String>) : GetDeploymentResponseLambdasServicesExperimentalServicesV2RoutesWithCaseSensitiveTransformsItemWithTargetArgs
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class ListValue(@get:JsonValue val value: List<String>) :
+        GetDeploymentResponseLambdasServicesExperimentalServicesV2RoutesWithCaseSensitiveTransformsItemWithTargetArgs
 
     companion object {
-        fun of(value: String): GetDeploymentResponseLambdasServicesExperimentalServicesV2RoutesWithCaseSensitiveTransformsItemWithTargetArgs =
+        fun of(
+            value: String
+        ): GetDeploymentResponseLambdasServicesExperimentalServicesV2RoutesWithCaseSensitiveTransformsItemWithTargetArgs =
             StringValue(value)
-        fun of(value: List<String>): GetDeploymentResponseLambdasServicesExperimentalServicesV2RoutesWithCaseSensitiveTransformsItemWithTargetArgs =
+
+        fun of(
+            value: List<String>
+        ): GetDeploymentResponseLambdasServicesExperimentalServicesV2RoutesWithCaseSensitiveTransformsItemWithTargetArgs =
             ListValue(value)
     }
 }

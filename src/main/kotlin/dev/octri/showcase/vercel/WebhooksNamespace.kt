@@ -8,9 +8,9 @@ import dev.octri.showcase.vercel.models.GetWebhooksResponse
 
 class WebhooksNamespace(private val clientConfig: ClientConfig) {
     /**
-     * Creates a webhook that sends selected events to a URL. Provide an HTTP or HTTPS `url` and at least one event in
-     * `events`; you can optionally associate the webhook with 1 to 50 `projectIds`. The response includes the webhook
-     * ID and secret used to sign payloads.
+     * Creates a webhook that sends selected events to a URL. Provide an HTTP or HTTPS `url` and at
+     * least one event in `events`; you can optionally associate the webhook with 1 to 50
+     * `projectIds`. The response includes the webhook ID and secret used to sign payloads.
      *
      * Creates a webhook
      */
@@ -20,7 +20,7 @@ class WebhooksNamespace(private val clientConfig: ClientConfig) {
         teamId: String? = null,
         slug: String? = null,
         projectIds: List<String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.vercel.methods.Webhooks.CreateWebhookResponse {
         return dev.octri.showcase.vercel.methods.Webhooks.createWebhook(
             clientConfig,
@@ -29,14 +29,14 @@ class WebhooksNamespace(private val clientConfig: ClientConfig) {
             teamId,
             slug,
             projectIds,
-            options
+            options,
         )
     }
 
     /**
-     * Lists webhooks, optionally scoped to a project. Use `projectId` to retrieve webhooks associated with a specific
-     * project; omit it to list webhooks without that project filter. The project identifier must match the documented
-     * character pattern.
+     * Lists webhooks, optionally scoped to a project. Use `projectId` to retrieve webhooks
+     * associated with a specific project; omit it to list webhooks without that project filter. The
+     * project identifier must match the documented character pattern.
      *
      * Get a list of webhooks
      */
@@ -44,14 +44,21 @@ class WebhooksNamespace(private val clientConfig: ClientConfig) {
         projectId: String? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): GetWebhooksResponse {
-        return dev.octri.showcase.vercel.methods.Webhooks.getWebhooks(clientConfig, projectId, teamId, slug, options)
+        return dev.octri.showcase.vercel.methods.Webhooks.getWebhooks(
+            clientConfig,
+            projectId,
+            teamId,
+            slug,
+            options,
+        )
     }
 
     /**
-     * Retrieves a webhook by its identifier. Use `teamId` or `slug` to specify the team context for the request. The
-     * response includes the webhook URL, subscribed events, associated project IDs, and timestamps.
+     * Retrieves a webhook by its identifier. Use `teamId` or `slug` to specify the team context for
+     * the request. The response includes the webhook URL, subscribed events, associated project
+     * IDs, and timestamps.
      *
      * Get a webhook
      */
@@ -59,14 +66,20 @@ class WebhooksNamespace(private val clientConfig: ClientConfig) {
         id: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.vercel.methods.Webhooks.GetWebhookResponse {
-        return dev.octri.showcase.vercel.methods.Webhooks.getWebhook(clientConfig, id, teamId, slug, options)
+        return dev.octri.showcase.vercel.methods.Webhooks.getWebhook(
+            clientConfig,
+            id,
+            teamId,
+            slug,
+            options,
+        )
     }
 
     /**
-     * Deletes a webhook by its identifier. Use `teamId` or `slug` to specify the team context for the request. The
-     * operation returns no response body when the deletion succeeds.
+     * Deletes a webhook by its identifier. Use `teamId` or `slug` to specify the team context for
+     * the request. The operation returns no response body when the deletion succeeds.
      *
      * Deletes a webhook
      */
@@ -74,20 +87,32 @@ class WebhooksNamespace(private val clientConfig: ClientConfig) {
         id: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
-        return dev.octri.showcase.vercel.methods.Webhooks.deleteWebhook(clientConfig, id, teamId, slug, options)
+        return dev.octri.showcase.vercel.methods.Webhooks.deleteWebhook(
+            clientConfig,
+            id,
+            teamId,
+            slug,
+            options,
+        )
     }
 
-    /** These operations, each returning its [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * These operations, each returning its [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun withRawResponse(): WithRawResponse = WithRawResponse(clientConfig)
 
-    /** The operations of [WebhooksNamespace], returning the [SdkResponse] envelope around each result. */
+    /**
+     * The operations of [WebhooksNamespace], returning the [SdkResponse] envelope around each
+     * result.
+     */
     class WithRawResponse internal constructor(private val clientConfig: ClientConfig) {
         /**
-         * Creates a webhook that sends selected events to a URL. Provide an HTTP or HTTPS `url` and at least one event
-         * in `events`; you can optionally associate the webhook with 1 to 50 `projectIds`. The response includes the
-         * webhook ID and secret used to sign payloads.
+         * Creates a webhook that sends selected events to a URL. Provide an HTTP or HTTPS `url` and
+         * at least one event in `events`; you can optionally associate the webhook with 1 to 50
+         * `projectIds`. The response includes the webhook ID and secret used to sign payloads.
          *
          * Creates a webhook
          */
@@ -97,7 +122,7 @@ class WebhooksNamespace(private val clientConfig: ClientConfig) {
             teamId: String? = null,
             slug: String? = null,
             projectIds: List<String>? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<dev.octri.showcase.vercel.methods.Webhooks.CreateWebhookResponse> {
             return dev.octri.showcase.vercel.methods.Webhooks.createWebhookWithRawResponse(
                 clientConfig,
@@ -106,14 +131,14 @@ class WebhooksNamespace(private val clientConfig: ClientConfig) {
                 teamId,
                 slug,
                 projectIds,
-                options
+                options,
             )
         }
 
         /**
-         * Lists webhooks, optionally scoped to a project. Use `projectId` to retrieve webhooks associated with a
-         * specific project; omit it to list webhooks without that project filter. The project identifier must match the
-         * documented character pattern.
+         * Lists webhooks, optionally scoped to a project. Use `projectId` to retrieve webhooks
+         * associated with a specific project; omit it to list webhooks without that project filter.
+         * The project identifier must match the documented character pattern.
          *
          * Get a list of webhooks
          */
@@ -121,20 +146,21 @@ class WebhooksNamespace(private val clientConfig: ClientConfig) {
             projectId: String? = null,
             teamId: String? = null,
             slug: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<GetWebhooksResponse> {
             return dev.octri.showcase.vercel.methods.Webhooks.getWebhooksWithRawResponse(
                 clientConfig,
                 projectId,
                 teamId,
                 slug,
-                options
+                options,
             )
         }
 
         /**
-         * Retrieves a webhook by its identifier. Use `teamId` or `slug` to specify the team context for the request.
-         * The response includes the webhook URL, subscribed events, associated project IDs, and timestamps.
+         * Retrieves a webhook by its identifier. Use `teamId` or `slug` to specify the team context
+         * for the request. The response includes the webhook URL, subscribed events, associated
+         * project IDs, and timestamps.
          *
          * Get a webhook
          */
@@ -142,20 +168,20 @@ class WebhooksNamespace(private val clientConfig: ClientConfig) {
             id: String,
             teamId: String? = null,
             slug: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<dev.octri.showcase.vercel.methods.Webhooks.GetWebhookResponse> {
             return dev.octri.showcase.vercel.methods.Webhooks.getWebhookWithRawResponse(
                 clientConfig,
                 id,
                 teamId,
                 slug,
-                options
+                options,
             )
         }
 
         /**
-         * Deletes a webhook by its identifier. Use `teamId` or `slug` to specify the team context for the request. The
-         * operation returns no response body when the deletion succeeds.
+         * Deletes a webhook by its identifier. Use `teamId` or `slug` to specify the team context
+         * for the request. The operation returns no response body when the deletion succeeds.
          *
          * Deletes a webhook
          */
@@ -163,16 +189,15 @@ class WebhooksNamespace(private val clientConfig: ClientConfig) {
             id: String,
             teamId: String? = null,
             slug: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Unit> {
             return dev.octri.showcase.vercel.methods.Webhooks.deleteWebhookWithRawResponse(
                 clientConfig,
                 id,
                 teamId,
                 slug,
-                options
+                options,
             )
         }
-
     }
 }

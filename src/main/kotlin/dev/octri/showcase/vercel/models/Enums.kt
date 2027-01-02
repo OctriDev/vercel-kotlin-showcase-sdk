@@ -6,14 +6,13 @@ package dev.octri.showcase.vercel.models
 import com.fasterxml.jackson.annotation.JsonCreator
 import com.fasterxml.jackson.annotation.JsonValue
 
-/**
- * The budget default scope to delete.
- */
-class ArchiveAiGatewayBudgetDefaultScopeType private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is ArchiveAiGatewayBudgetDefaultScopeType && value == other.value
+/** The budget default scope to delete. */
+class ArchiveAiGatewayBudgetDefaultScopeType private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is ArchiveAiGatewayBudgetDefaultScopeType && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -24,18 +23,18 @@ class ArchiveAiGatewayBudgetDefaultScopeType private constructor(
         @JvmField val USER = ArchiveAiGatewayBudgetDefaultScopeType("user")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ArchiveAiGatewayBudgetDefaultScopeType(value)
+        @JvmStatic
+        fun fromValue(value: String) = ArchiveAiGatewayBudgetDefaultScopeType(value)
     }
 }
 
-/**
- * The budget scope to archive.
- */
-class ArchiveAiGatewayBudgetScopeType private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is ArchiveAiGatewayBudgetScopeType && value == other.value
+/** The budget scope to archive. */
+class ArchiveAiGatewayBudgetScopeType private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is ArchiveAiGatewayBudgetScopeType && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -45,19 +44,21 @@ class ArchiveAiGatewayBudgetScopeType private constructor(
         @JvmField val USER = ArchiveAiGatewayBudgetScopeType("user")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ArchiveAiGatewayBudgetScopeType(value)
+        @JvmStatic
+        fun fromValue(value: String) = ArchiveAiGatewayBudgetScopeType(value)
     }
 }
 
 /**
- * Forces a new deployment even if there is a previous similar deployment. Set to `1` to bypass deployment deduplication
- * and always trigger a fresh build.
+ * Forces a new deployment even if there is a previous similar deployment. Set to `1` to bypass
+ * deployment deduplication and always trigger a fresh build.
  */
-class CreateDeploymentForceNew private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is CreateDeploymentForceNew && value == other.value
+class CreateDeploymentForceNew private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is CreateDeploymentForceNew && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -66,21 +67,23 @@ class CreateDeploymentForceNew private constructor(
         @JvmField val V1 = CreateDeploymentForceNew("1")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CreateDeploymentForceNew(value)
+        @JvmStatic
+        fun fromValue(value: String) = CreateDeploymentForceNew(value)
     }
 }
 
 /**
- * Set to `1` to skip framework auto-detection and proceed without confirmation. By default, if Vercel detects a
- * framework that differs from the project setting, the API returns a `400` asking you to confirm. Use this to suppress
- * that check in automated pipelines.
+ * Set to `1` to skip framework auto-detection and proceed without confirmation. By default, if
+ * Vercel detects a framework that differs from the project setting, the API returns a `400` asking
+ * you to confirm. Use this to suppress that check in automated pipelines.
  */
-class CreateDeploymentSkipAutoDetectionConfirmation private constructor(
-    @get:JsonValue val value: String,
-) {
+class CreateDeploymentSkipAutoDetectionConfirmation
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is CreateDeploymentSkipAutoDetectionConfirmation && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -89,18 +92,21 @@ class CreateDeploymentSkipAutoDetectionConfirmation private constructor(
         @JvmField val V1 = CreateDeploymentSkipAutoDetectionConfirmation("1")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CreateDeploymentSkipAutoDetectionConfirmation(value)
+        @JvmStatic
+        fun fromValue(value: String) = CreateDeploymentSkipAutoDetectionConfirmation(value)
     }
 }
 
 /**
- * The product the caller is logging out of. Only applies when reason is logout and tokenId is current.
+ * The product the caller is logging out of. Only applies when reason is logout and tokenId is
+ * current.
  */
-class DeleteAuthTokenLogoutSource private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is DeleteAuthTokenLogoutSource && value == other.value
+class DeleteAuthTokenLogoutSource private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is DeleteAuthTokenLogoutSource && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -109,18 +115,18 @@ class DeleteAuthTokenLogoutSource private constructor(
         @JvmField val VERCEL = DeleteAuthTokenLogoutSource("vercel")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = DeleteAuthTokenLogoutSource(value)
+        @JvmStatic
+        fun fromValue(value: String) = DeleteAuthTokenLogoutSource(value)
     }
 }
 
-/**
- * Identifies an explicit logout for the deletion event. Only applies when tokenId is current.
- */
-class DeleteAuthTokenReason private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is DeleteAuthTokenReason && value == other.value
+/** Identifies an explicit logout for the deletion event. Only applies when tokenId is current. */
+class DeleteAuthTokenReason private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is DeleteAuthTokenReason && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -128,18 +134,18 @@ class DeleteAuthTokenReason private constructor(
         @JvmField val LOGOUT = DeleteAuthTokenReason("logout")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = DeleteAuthTokenReason(value)
+        @JvmStatic
+        fun fromValue(value: String) = DeleteAuthTokenReason(value)
     }
 }
 
-/**
- * The issuer policy kind.
- */
-class DeleteKmsIssuerPolicyKind private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is DeleteKmsIssuerPolicyKind && value == other.value
+/** The issuer policy kind. */
+class DeleteKmsIssuerPolicyKind private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is DeleteKmsIssuerPolicyKind && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -148,18 +154,18 @@ class DeleteKmsIssuerPolicyKind private constructor(
         @JvmField val CONNEX_GRANT = DeleteKmsIssuerPolicyKind("connex-grant")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = DeleteKmsIssuerPolicyKind(value)
+        @JvmStatic
+        fun fromValue(value: String) = DeleteKmsIssuerPolicyKind(value)
     }
 }
 
-/**
- * If true, the environment variable value will be decrypted
- */
-class FilterProjectEnvsDecrypt private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is FilterProjectEnvsDecrypt && value == other.value
+/** If true, the environment variable value will be decrypted */
+class FilterProjectEnvsDecrypt private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is FilterProjectEnvsDecrypt && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -168,15 +174,17 @@ class FilterProjectEnvsDecrypt private constructor(
         @JvmField val FALSE = FilterProjectEnvsDecrypt("false")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = FilterProjectEnvsDecrypt(value)
+        @JvmStatic
+        fun fromValue(value: String) = FilterProjectEnvsDecrypt(value)
     }
 }
 
-class GetBillingPlansSource private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is GetBillingPlansSource && value == other.value
+class GetBillingPlansSource private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is GetBillingPlansSource && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -189,19 +197,23 @@ class GetBillingPlansSource private constructor(
         @JvmField val CLI = GetBillingPlansSource("cli")
         @JvmField val OAUTH = GetBillingPlansSource("oauth")
         @JvmField val BACKOFFICE = GetBillingPlansSource("backoffice")
-        @JvmField val IMPORT_RECOMMENDED_INTEGRATIONS = GetBillingPlansSource("import-recommended-integrations")
+        @JvmField
+        val IMPORT_RECOMMENDED_INTEGRATIONS =
+            GetBillingPlansSource("import-recommended-integrations")
         @JvmField val ORGANIZATION = GetBillingPlansSource("organization")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = GetBillingPlansSource(value)
+        @JvmStatic
+        fun fromValue(value: String) = GetBillingPlansSource(value)
     }
 }
 
-class GetConfigurationsInstallationType private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is GetConfigurationsInstallationType && value == other.value
+class GetConfigurationsInstallationType private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is GetConfigurationsInstallationType && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -211,15 +223,17 @@ class GetConfigurationsInstallationType private constructor(
         @JvmField val PROVISIONING = GetConfigurationsInstallationType("provisioning")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = GetConfigurationsInstallationType(value)
+        @JvmStatic
+        fun fromValue(value: String) = GetConfigurationsInstallationType(value)
     }
 }
 
-class GetConfigurationsView private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is GetConfigurationsView && value == other.value
+class GetConfigurationsView private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is GetConfigurationsView && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -228,18 +242,18 @@ class GetConfigurationsView private constructor(
         @JvmField val PROJECT = GetConfigurationsView("project")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = GetConfigurationsView(value)
+        @JvmStatic
+        fun fromValue(value: String) = GetConfigurationsView(value)
     }
 }
 
-/**
- * Order of the returned events based on the timestamp.
- */
-class GetDeploymentEventsDirection private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is GetDeploymentEventsDirection && value == other.value
+/** Order of the returned events based on the timestamp. */
+class GetDeploymentEventsDirection private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is GetDeploymentEventsDirection && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -248,20 +262,22 @@ class GetDeploymentEventsDirection private constructor(
         @JvmField val FORWARD = GetDeploymentEventsDirection("forward")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = GetDeploymentEventsDirection(value)
+        @JvmStatic
+        fun fromValue(value: String) = GetDeploymentEventsDirection(value)
     }
 }
 
 /**
- * When true, the response will only include the nameservers assigned directly to the specified domain. When false and
- * there are no nameservers assigned directly to the specified domain, the response will include the nameservers of the
- * domain's parent zone.
+ * When true, the response will only include the nameservers assigned directly to the specified
+ * domain. When false and there are no nameservers assigned directly to the specified domain, the
+ * response will include the nameservers of the domain's parent zone.
  */
-class GetDomainConfigStrict private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is GetDomainConfigStrict && value == other.value
+class GetDomainConfigStrict private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is GetDomainConfigStrict && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -270,15 +286,16 @@ class GetDomainConfigStrict private constructor(
         @JvmField val FALSE = GetDomainConfigStrict("false")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = GetDomainConfigStrict(value)
+        @JvmStatic
+        fun fromValue(value: String) = GetDomainConfigStrict(value)
     }
 }
 
-class GetRedirectsSortBy private constructor(
-    @get:JsonValue val value: String,
-) {
+class GetRedirectsSortBy private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean = other is GetRedirectsSortBy && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -288,15 +305,17 @@ class GetRedirectsSortBy private constructor(
         @JvmField val STATUSCODE = GetRedirectsSortBy("statusCode")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = GetRedirectsSortBy(value)
+        @JvmStatic
+        fun fromValue(value: String) = GetRedirectsSortBy(value)
     }
 }
 
-class GetRedirectsSortOrder private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is GetRedirectsSortOrder && value == other.value
+class GetRedirectsSortOrder private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is GetRedirectsSortOrder && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -305,18 +324,18 @@ class GetRedirectsSortOrder private constructor(
         @JvmField val DESC = GetRedirectsSortOrder("desc")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = GetRedirectsSortOrder(value)
+        @JvmStatic
+        fun fromValue(value: String) = GetRedirectsSortOrder(value)
     }
 }
 
-/**
- * Filter by rolling release state
- */
-class GetRollingReleaseState private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is GetRollingReleaseState && value == other.value
+/** Filter by rolling release state */
+class GetRollingReleaseState private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is GetRollingReleaseState && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -326,15 +345,16 @@ class GetRollingReleaseState private constructor(
         @JvmField val ABORTED = GetRollingReleaseState("ABORTED")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = GetRollingReleaseState(value)
+        @JvmStatic
+        fun fromValue(value: String) = GetRollingReleaseState(value)
     }
 }
 
-class GetRoutesFilter private constructor(
-    @get:JsonValue val value: String,
-) {
+class GetRoutesFilter private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean = other is GetRoutesFilter && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -345,15 +365,17 @@ class GetRoutesFilter private constructor(
         @JvmField val TRANSFORM = GetRoutesFilter("transform")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = GetRoutesFilter(value)
+        @JvmStatic
+        fun fromValue(value: String) = GetRoutesFilter(value)
     }
 }
 
-class GetSecurityFirewallEventsAction private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is GetSecurityFirewallEventsAction && value == other.value
+class GetSecurityFirewallEventsAction private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is GetSecurityFirewallEventsAction && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -365,15 +387,17 @@ class GetSecurityFirewallEventsAction private constructor(
         @JvmField val BYPASS = GetSecurityFirewallEventsAction("bypass")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = GetSecurityFirewallEventsAction(value)
+        @JvmStatic
+        fun fromValue(value: String) = GetSecurityFirewallEventsAction(value)
     }
 }
 
-class GetSecurityFirewallEventsActionType private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is GetSecurityFirewallEventsActionType && value == other.value
+class GetSecurityFirewallEventsActionType private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is GetSecurityFirewallEventsActionType && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -382,15 +406,17 @@ class GetSecurityFirewallEventsActionType private constructor(
         @JvmField val CUSTOMER_ACTION = GetSecurityFirewallEventsActionType("customer-action")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = GetSecurityFirewallEventsActionType(value)
+        @JvmStatic
+        fun fromValue(value: String) = GetSecurityFirewallEventsActionType(value)
     }
 }
 
-class GetSecurityFirewallEventsRuleKind private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is GetSecurityFirewallEventsRuleKind && value == other.value
+class GetSecurityFirewallEventsRuleKind private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is GetSecurityFirewallEventsRuleKind && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -399,15 +425,17 @@ class GetSecurityFirewallEventsRuleKind private constructor(
         @JvmField val CUSTOM = GetSecurityFirewallEventsRuleKind("custom")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = GetSecurityFirewallEventsRuleKind(value)
+        @JvmStatic
+        fun fromValue(value: String) = GetSecurityFirewallEventsRuleKind(value)
     }
 }
 
-class GetSecurityFirewallEventsSort private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is GetSecurityFirewallEventsSort && value == other.value
+class GetSecurityFirewallEventsSort private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is GetSecurityFirewallEventsSort && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -416,15 +444,17 @@ class GetSecurityFirewallEventsSort private constructor(
         @JvmField val STARTTIME_ASC = GetSecurityFirewallEventsSort("startTime:asc")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = GetSecurityFirewallEventsSort(value)
+        @JvmStatic
+        fun fromValue(value: String) = GetSecurityFirewallEventsSort(value)
     }
 }
 
-class GetSecurityFirewallEventsSummaryAction private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is GetSecurityFirewallEventsSummaryAction && value == other.value
+class GetSecurityFirewallEventsSummaryAction private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is GetSecurityFirewallEventsSummaryAction && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -436,34 +466,39 @@ class GetSecurityFirewallEventsSummaryAction private constructor(
         @JvmField val BYPASS = GetSecurityFirewallEventsSummaryAction("bypass")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = GetSecurityFirewallEventsSummaryAction(value)
+        @JvmStatic
+        fun fromValue(value: String) = GetSecurityFirewallEventsSummaryAction(value)
     }
 }
 
-class GetSecurityFirewallEventsSummaryActionType private constructor(
-    @get:JsonValue val value: String,
-) {
+class GetSecurityFirewallEventsSummaryActionType
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is GetSecurityFirewallEventsSummaryActionType && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField val SYSTEM_ACTION = GetSecurityFirewallEventsSummaryActionType("system-action")
-        @JvmField val CUSTOMER_ACTION = GetSecurityFirewallEventsSummaryActionType("customer-action")
+        @JvmField
+        val CUSTOMER_ACTION = GetSecurityFirewallEventsSummaryActionType("customer-action")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = GetSecurityFirewallEventsSummaryActionType(value)
+        @JvmStatic
+        fun fromValue(value: String) = GetSecurityFirewallEventsSummaryActionType(value)
     }
 }
 
-class GetSecurityFirewallEventsSummaryRuleKind private constructor(
-    @get:JsonValue val value: String,
-) {
+class GetSecurityFirewallEventsSummaryRuleKind
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is GetSecurityFirewallEventsSummaryRuleKind && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -472,19 +507,21 @@ class GetSecurityFirewallEventsSummaryRuleKind private constructor(
         @JvmField val CUSTOM = GetSecurityFirewallEventsSummaryRuleKind("custom")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = GetSecurityFirewallEventsSummaryRuleKind(value)
+        @JvmStatic
+        fun fromValue(value: String) = GetSecurityFirewallEventsSummaryRuleKind(value)
     }
 }
 
 /**
- * If set to "true", the request will block until the command finishes execution. Useful for synchronously waiting for
- * command completion.
+ * If set to "true", the request will block until the command finishes execution. Useful for
+ * synchronously waiting for command completion.
  */
-class GetSessionCommandWait private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is GetSessionCommandWait && value == other.value
+class GetSessionCommandWait private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is GetSessionCommandWait && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -493,18 +530,17 @@ class GetSessionCommandWait private constructor(
         @JvmField val FALSE = GetSessionCommandWait("false")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = GetSessionCommandWait(value)
+        @JvmStatic
+        fun fromValue(value: String) = GetSessionCommandWait(value)
     }
 }
 
-/**
- * Only return members with the specified team role.
- */
-class GetTeamMembersRole private constructor(
-    @get:JsonValue val value: String,
-) {
+/** Only return members with the specified team role. */
+class GetTeamMembersRole private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean = other is GetTeamMembersRole && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -519,15 +555,17 @@ class GetTeamMembersRole private constructor(
         @JvmField val CONTRIBUTOR = GetTeamMembersRole("CONTRIBUTOR")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = GetTeamMembersRole(value)
+        @JvmStatic
+        fun fromValue(value: String) = GetTeamMembersRole(value)
     }
 }
 
-class GetVercelCiInvocationLogsLevel private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is GetVercelCiInvocationLogsLevel && value == other.value
+class GetVercelCiInvocationLogsLevel private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is GetVercelCiInvocationLogsLevel && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -542,15 +580,17 @@ class GetVercelCiInvocationLogsLevel private constructor(
         @JvmField val FATAL = GetVercelCiInvocationLogsLevel("fatal")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = GetVercelCiInvocationLogsLevel(value)
+        @JvmStatic
+        fun fromValue(value: String) = GetVercelCiInvocationLogsLevel(value)
     }
 }
 
-class GetVercelCiJobRunLogsLevel private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is GetVercelCiJobRunLogsLevel && value == other.value
+class GetVercelCiJobRunLogsLevel private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is GetVercelCiJobRunLogsLevel && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -565,15 +605,17 @@ class GetVercelCiJobRunLogsLevel private constructor(
         @JvmField val FATAL = GetVercelCiJobRunLogsLevel("fatal")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = GetVercelCiJobRunLogsLevel(value)
+        @JvmStatic
+        fun fromValue(value: String) = GetVercelCiJobRunLogsLevel(value)
     }
 }
 
-class GetVercelCiRepositorySettingsProvider private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is GetVercelCiRepositorySettingsProvider && value == other.value
+class GetVercelCiRepositorySettingsProvider private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is GetVercelCiRepositorySettingsProvider && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -585,6 +627,7 @@ class GetVercelCiRepositorySettingsProvider private constructor(
         @JvmField val VERCEL = GetVercelCiRepositorySettingsProvider("vercel")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = GetVercelCiRepositorySettingsProvider(value)
+        @JvmStatic
+        fun fromValue(value: String) = GetVercelCiRepositorySettingsProvider(value)
     }
 }

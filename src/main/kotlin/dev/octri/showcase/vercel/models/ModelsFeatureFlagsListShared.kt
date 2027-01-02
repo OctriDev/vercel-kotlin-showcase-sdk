@@ -13,15 +13,16 @@ import dev.octri.showcase.vercel.SdkResource
 
 data class FlagEnvironmentsValuePausedOutcome(
     val type: FlagEnvironmentsValuePausedOutcomeTypeEnum,
-    val variantId: String
+    val variantId: String,
 ) : SdkResource()
 
-class FlagEnvironmentsValuePausedOutcomeTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class FlagEnvironmentsValuePausedOutcomeTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is FlagEnvironmentsValuePausedOutcomeTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -29,27 +30,28 @@ class FlagEnvironmentsValuePausedOutcomeTypeEnum private constructor(
         @JvmField val VARIANT = FlagEnvironmentsValuePausedOutcomeTypeEnum("variant")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = FlagEnvironmentsValuePausedOutcomeTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = FlagEnvironmentsValuePausedOutcomeTypeEnum(value)
     }
 }
 
-data class FlagEnvironmentsValueRulesItemConditionsItemCmpOptions(
-    val ignoreCase: Boolean? = null
-) : SdkResource()
+data class FlagEnvironmentsValueRulesItemConditionsItemCmpOptions(val ignoreCase: Boolean? = null) :
+    SdkResource()
 
 data class FlagEnvironmentsValueRulesItemConditionsItem(
     val cmp: FlagEnvironmentsValueRulesItemConditionsItemCmpEnum,
     val lhs: FlagEnvironmentsValueRulesItemConditionsItemLhs,
     val cmpOptions: FlagEnvironmentsValueRulesItemConditionsItemCmpOptions? = null,
-    val rhs: FlagEnvironmentsValueRulesItemConditionsItemRhs? = null
+    val rhs: FlagEnvironmentsValueRulesItemConditionsItemRhs? = null,
 ) : SdkResource()
 
-class FlagEnvironmentsValueRulesItemConditionsItemCmpEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class FlagEnvironmentsValueRulesItemConditionsItemCmpEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is FlagEnvironmentsValueRulesItemConditionsItemCmpEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -60,13 +62,17 @@ class FlagEnvironmentsValueRulesItemConditionsItemCmpEnum private constructor(
         @JvmField val EX = FlagEnvironmentsValueRulesItemConditionsItemCmpEnum("!ex")
         @JvmField val ONEOF = FlagEnvironmentsValueRulesItemConditionsItemCmpEnum("!oneOf")
         @JvmField val REGEX = FlagEnvironmentsValueRulesItemConditionsItemCmpEnum("!regex")
-        @JvmField val STARTSWITH = FlagEnvironmentsValueRulesItemConditionsItemCmpEnum("!startsWith")
+        @JvmField
+        val STARTSWITH = FlagEnvironmentsValueRulesItemConditionsItemCmpEnum("!startsWith")
         @JvmField val AFTER = FlagEnvironmentsValueRulesItemConditionsItemCmpEnum("after")
         @JvmField val BEFORE = FlagEnvironmentsValueRulesItemConditionsItemCmpEnum("before")
         @JvmField val CONTAINS_2 = FlagEnvironmentsValueRulesItemConditionsItemCmpEnum("contains")
-        @JvmField val CONTAINSALLOF = FlagEnvironmentsValueRulesItemConditionsItemCmpEnum("containsAllOf")
-        @JvmField val CONTAINSANYOF = FlagEnvironmentsValueRulesItemConditionsItemCmpEnum("containsAnyOf")
-        @JvmField val CONTAINSNONEOF = FlagEnvironmentsValueRulesItemConditionsItemCmpEnum("containsNoneOf")
+        @JvmField
+        val CONTAINSALLOF = FlagEnvironmentsValueRulesItemConditionsItemCmpEnum("containsAllOf")
+        @JvmField
+        val CONTAINSANYOF = FlagEnvironmentsValueRulesItemConditionsItemCmpEnum("containsAnyOf")
+        @JvmField
+        val CONTAINSNONEOF = FlagEnvironmentsValueRulesItemConditionsItemCmpEnum("containsNoneOf")
         @JvmField val ENDSWITH_2 = FlagEnvironmentsValueRulesItemConditionsItemCmpEnum("endsWith")
         @JvmField val EQ_2 = FlagEnvironmentsValueRulesItemConditionsItemCmpEnum("eq")
         @JvmField val EX_2 = FlagEnvironmentsValueRulesItemConditionsItemCmpEnum("ex")
@@ -76,27 +82,29 @@ class FlagEnvironmentsValueRulesItemConditionsItemCmpEnum private constructor(
         @JvmField val LTE = FlagEnvironmentsValueRulesItemConditionsItemCmpEnum("lte")
         @JvmField val ONEOF_2 = FlagEnvironmentsValueRulesItemConditionsItemCmpEnum("oneOf")
         @JvmField val REGEX_2 = FlagEnvironmentsValueRulesItemConditionsItemCmpEnum("regex")
-        @JvmField val STARTSWITH_2 = FlagEnvironmentsValueRulesItemConditionsItemCmpEnum("startsWith")
+        @JvmField
+        val STARTSWITH_2 = FlagEnvironmentsValueRulesItemConditionsItemCmpEnum("startsWith")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = FlagEnvironmentsValueRulesItemConditionsItemCmpEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = FlagEnvironmentsValueRulesItemConditionsItemCmpEnum(value)
     }
 }
 
 data class FlagEnvironmentsValueRulesItem(
     val conditions: List<FlagEnvironmentsValueRulesItemConditionsItem>,
     val id: String,
-    val outcome: FlagEnvironmentsValueRulesItemOutcome
+    val outcome: FlagEnvironmentsValueRulesItemOutcome,
 ) : SdkResource()
 
 data class FlagEnvironmentsValueReuse(
     val active: Boolean,
-    val environment: String
+    val environment: String,
 ) : SdkResource()
 
 data class FlagEnvironmentsValueTargetsValueValueValueItem(
     val value: String,
-    val note: String? = null
+    val note: String? = null,
 ) : SdkResource()
 
 data class FlagEnvironmentsValue(
@@ -106,26 +114,30 @@ data class FlagEnvironmentsValue(
     val rules: List<FlagEnvironmentsValueRulesItem>,
     val reuse: FlagEnvironmentsValueReuse? = null,
     val revision: Double? = null,
-    val targets: Map<String, Map<String, Map<String, List<FlagEnvironmentsValueTargetsValueValueValueItem>>>>? = null
+    val targets:
+        Map<
+            String,
+            Map<String, Map<String, List<FlagEnvironmentsValueTargetsValueValueValueItem>>>,
+        >? =
+        null,
 ) : SdkResource()
 
 data class FlagVariantsItem(
     val id: String,
     @get:JsonInclude val value: FlagVariantsItemValue?,
     val description: String? = null,
-    val label: String? = null
+    val label: String? = null,
 ) : SdkResource()
 
 data class FlagMetadataCreator(
     val id: String,
-    val name: String
+    val name: String,
 ) : SdkResource()
 
-data class FlagMetadata(
-    val creator: FlagMetadataCreator? = null
-) : SdkResource()
+data class FlagMetadata(val creator: FlagMetadataCreator? = null) : SdkResource()
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class Flag(
     val createdAt: Double,
     val createdBy: String,
@@ -147,14 +159,14 @@ data class Flag(
     val seenInProduction: Boolean? = null,
     val tags: List<String>? = null,
     val updatedBy: String? = null,
-    val metadata: FlagMetadata? = null
+    val metadata: FlagMetadata? = null,
 ) : SdkResource(), ListFlagsV2ResponseDataItem, ListTeamFlagsV2ResponseDataItem
 
-class FlagKindEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class FlagKindEnum private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean = other is FlagKindEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -165,15 +177,16 @@ class FlagKindEnum private constructor(
         @JvmField val STRING = FlagKindEnum("string")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = FlagKindEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = FlagKindEnum(value)
     }
 }
 
-class FlagStateEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class FlagStateEnum private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean = other is FlagStateEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -182,7 +195,8 @@ class FlagStateEnum private constructor(
         @JvmField val ARCHIVED = FlagStateEnum("archived")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = FlagStateEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = FlagStateEnum(value)
     }
 }
 
@@ -194,12 +208,14 @@ enum class FlagTypeNameEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class MarketplaceFlag(
     val externalId: String,
     val id: String,
@@ -215,14 +231,15 @@ data class MarketplaceFlag(
     val createdAt: Double? = null,
     val description: String? = null,
     val name: String? = null,
-    val updatedAt: Double? = null
+    val updatedAt: Double? = null,
 ) : SdkResource(), ListFlagsV2ResponseDataItem, ListTeamFlagsV2ResponseDataItem
 
-class MarketplaceFlagStateEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is MarketplaceFlagStateEnum && value == other.value
+class MarketplaceFlagStateEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is MarketplaceFlagStateEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -231,7 +248,8 @@ class MarketplaceFlagStateEnum private constructor(
         @JvmField val ARCHIVED = MarketplaceFlagStateEnum("archived")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = MarketplaceFlagStateEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = MarketplaceFlagStateEnum(value)
     }
 }
 
@@ -243,16 +261,18 @@ enum class MarketplaceFlagTypeNameEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-class MarketplaceFlagCategoryEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is MarketplaceFlagCategoryEnum && value == other.value
+class MarketplaceFlagCategoryEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is MarketplaceFlagCategoryEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -261,6 +281,7 @@ class MarketplaceFlagCategoryEnum private constructor(
         @JvmField val FLAG = MarketplaceFlagCategoryEnum("flag")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = MarketplaceFlagCategoryEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = MarketplaceFlagCategoryEnum(value)
     }
 }

@@ -6,11 +6,13 @@ package dev.octri.showcase.vercel.models
 import com.fasterxml.jackson.annotation.JsonCreator
 import com.fasterxml.jackson.annotation.JsonValue
 
-class GetBypassIpResponseResultItemActionEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is GetBypassIpResponseResultItemActionEnum && value == other.value
+class GetBypassIpResponseResultItemActionEnum
+private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is GetBypassIpResponseResultItemActionEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -19,6 +21,7 @@ class GetBypassIpResponseResultItemActionEnum private constructor(
         @JvmField val BYPASS = GetBypassIpResponseResultItemActionEnum("bypass")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = GetBypassIpResponseResultItemActionEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = GetBypassIpResponseResultItemActionEnum(value)
     }
 }

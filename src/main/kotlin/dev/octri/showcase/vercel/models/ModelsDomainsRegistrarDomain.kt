@@ -7,21 +7,20 @@ import com.fasterxml.jackson.annotation.JsonCreator
 import com.fasterxml.jackson.annotation.JsonValue
 import dev.octri.showcase.vercel.SdkResource
 
-/**
- * The domain cannot be transfered out until the specified date.
- */
+/** The domain cannot be transfered out until the specified date. */
 data class DomainCannotBeTransferedOutUntil(
     val status: Long,
     val code: DomainCannotBeTransferedOutUntilCodeEnum,
-    val message: String
+    val message: String,
 ) : SdkResource(), dev.octri.showcase.vercel.ErrorBody
 
-class DomainCannotBeTransferedOutUntilCodeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class DomainCannotBeTransferedOutUntilCodeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is DomainCannotBeTransferedOutUntilCodeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -31,26 +30,26 @@ class DomainCannotBeTransferedOutUntilCodeEnum private constructor(
             DomainCannotBeTransferedOutUntilCodeEnum("domain_cannot_be_transfered_out_until")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = DomainCannotBeTransferedOutUntilCodeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = DomainCannotBeTransferedOutUntilCodeEnum(value)
     }
 }
 
 typealias DomainName = String
 
-/**
- * The domain was not found in our system.
- */
+/** The domain was not found in our system. */
 data class DomainNotFound(
     val status: Long,
     val code: DomainNotFoundCodeEnum,
-    val message: String
+    val message: String,
 ) : SdkResource(), dev.octri.showcase.vercel.ErrorBody
 
-class DomainNotFoundCodeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is DomainNotFoundCodeEnum && value == other.value
+class DomainNotFoundCodeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is DomainNotFoundCodeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -58,6 +57,7 @@ class DomainNotFoundCodeEnum private constructor(
         @JvmField val DOMAIN_NOT_FOUND = DomainNotFoundCodeEnum("domain_not_found")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = DomainNotFoundCodeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = DomainNotFoundCodeEnum(value)
     }
 }

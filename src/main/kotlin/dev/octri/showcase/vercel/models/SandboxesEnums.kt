@@ -7,14 +7,16 @@ import com.fasterxml.jackson.annotation.JsonCreator
 import com.fasterxml.jackson.annotation.JsonValue
 
 /**
- * CPU architecture. Inherits a snapshot or single image manifest when omitted. Image indexes default to amd64. Must
- * match the source. ARM64 creation requires API v3 or v4 without runtime and team access.
+ * CPU architecture. Inherits a snapshot or single image manifest when omitted. Image indexes
+ * default to amd64. Must match the source. ARM64 creation requires API v3 or v4 without runtime and
+ * team access.
  */
-class CreateSandboxesV2ArchitectureEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is CreateSandboxesV2ArchitectureEnum && value == other.value
+class CreateSandboxesV2ArchitectureEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is CreateSandboxesV2ArchitectureEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -23,16 +25,18 @@ class CreateSandboxesV2ArchitectureEnum private constructor(
         @JvmField val ARM64 = CreateSandboxesV2ArchitectureEnum("arm64")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CreateSandboxesV2ArchitectureEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CreateSandboxesV2ArchitectureEnum(value)
     }
 }
 
-class CreateSandboxesV2FailoverRegionsItemEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class CreateSandboxesV2FailoverRegionsItemEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is CreateSandboxesV2FailoverRegionsItemEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -58,18 +62,18 @@ class CreateSandboxesV2FailoverRegionsItemEnum private constructor(
         @JvmField val KIX1 = CreateSandboxesV2FailoverRegionsItemEnum("kix1")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CreateSandboxesV2FailoverRegionsItemEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CreateSandboxesV2FailoverRegionsItemEnum(value)
     }
 }
 
-/**
- * The Vercel region in which to create the sandbox.
- */
-class CreateSandboxesV2RegionEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is CreateSandboxesV2RegionEnum && value == other.value
+/** The Vercel region in which to create the sandbox. */
+class CreateSandboxesV2RegionEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is CreateSandboxesV2RegionEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -95,18 +99,21 @@ class CreateSandboxesV2RegionEnum private constructor(
         @JvmField val KIX1 = CreateSandboxesV2RegionEnum("kix1")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CreateSandboxesV2RegionEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CreateSandboxesV2RegionEnum(value)
     }
 }
 
 /**
- * The runtime environment for the sandbox. Determines the pre-installed language runtimes and tools available.
+ * The runtime environment for the sandbox. Determines the pre-installed language runtimes and tools
+ * available.
  */
-class CreateSandboxesV2RuntimeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is CreateSandboxesV2RuntimeEnum && value == other.value
+class CreateSandboxesV2RuntimeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is CreateSandboxesV2RuntimeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -117,15 +124,17 @@ class CreateSandboxesV2RuntimeEnum private constructor(
         @JvmField val PYTHON3_13 = CreateSandboxesV2RuntimeEnum("python3.13")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CreateSandboxesV2RuntimeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CreateSandboxesV2RuntimeEnum(value)
     }
 }
 
-class UpdateSandboxFailoverRegionsItemEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is UpdateSandboxFailoverRegionsItemEnum && value == other.value
+class UpdateSandboxFailoverRegionsItemEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is UpdateSandboxFailoverRegionsItemEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -151,18 +160,18 @@ class UpdateSandboxFailoverRegionsItemEnum private constructor(
         @JvmField val KIX1 = UpdateSandboxFailoverRegionsItemEnum("kix1")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = UpdateSandboxFailoverRegionsItemEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = UpdateSandboxFailoverRegionsItemEnum(value)
     }
 }
 
-/**
- * The Vercel region in which to create the sandbox.
- */
-class UpdateSandboxRegionEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is UpdateSandboxRegionEnum && value == other.value
+/** The Vercel region in which to create the sandbox. */
+class UpdateSandboxRegionEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is UpdateSandboxRegionEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -188,18 +197,21 @@ class UpdateSandboxRegionEnum private constructor(
         @JvmField val KIX1 = UpdateSandboxRegionEnum("kix1")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = UpdateSandboxRegionEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = UpdateSandboxRegionEnum(value)
     }
 }
 
 /**
- * The runtime environment for the sandbox. Determines the pre-installed language runtimes and tools available.
+ * The runtime environment for the sandbox. Determines the pre-installed language runtimes and tools
+ * available.
  */
-class UpdateSandboxRuntimeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is UpdateSandboxRuntimeEnum && value == other.value
+class UpdateSandboxRuntimeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is UpdateSandboxRuntimeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -210,16 +222,18 @@ class UpdateSandboxRuntimeEnum private constructor(
         @JvmField val PYTHON3_13 = UpdateSandboxRuntimeEnum("python3.13")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = UpdateSandboxRuntimeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = UpdateSandboxRuntimeEnum(value)
     }
 }
 
-class CreateSandboxesByNameForkV2FailoverRegionsItemEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class CreateSandboxesByNameForkV2FailoverRegionsItemEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is CreateSandboxesByNameForkV2FailoverRegionsItemEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -245,18 +259,18 @@ class CreateSandboxesByNameForkV2FailoverRegionsItemEnum private constructor(
         @JvmField val KIX1 = CreateSandboxesByNameForkV2FailoverRegionsItemEnum("kix1")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CreateSandboxesByNameForkV2FailoverRegionsItemEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CreateSandboxesByNameForkV2FailoverRegionsItemEnum(value)
     }
 }
 
-/**
- * The Vercel region in which to create the sandbox.
- */
-class CreateSandboxesByNameForkV2RegionEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is CreateSandboxesByNameForkV2RegionEnum && value == other.value
+/** The Vercel region in which to create the sandbox. */
+class CreateSandboxesByNameForkV2RegionEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is CreateSandboxesByNameForkV2RegionEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -282,18 +296,18 @@ class CreateSandboxesByNameForkV2RegionEnum private constructor(
         @JvmField val KIX1 = CreateSandboxesByNameForkV2RegionEnum("kix1")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CreateSandboxesByNameForkV2RegionEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CreateSandboxesByNameForkV2RegionEnum(value)
     }
 }
 
-/**
- * Region where the drive is stored. Defaults to iad1.
- */
-class GetOrCreateDriveRegionEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is GetOrCreateDriveRegionEnum && value == other.value
+/** Region where the drive is stored. Defaults to iad1. */
+class GetOrCreateDriveRegionEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is GetOrCreateDriveRegionEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -319,19 +333,22 @@ class GetOrCreateDriveRegionEnum private constructor(
         @JvmField val KIX1 = GetOrCreateDriveRegionEnum("kix1")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = GetOrCreateDriveRegionEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = GetOrCreateDriveRegionEnum(value)
     }
 }
 
 /**
- * CPU architecture. Inherits a snapshot or single image manifest when omitted. Image indexes default to amd64. Must
- * match the source. ARM64 creation requires API v3 or v4 without runtime and team access.
+ * CPU architecture. Inherits a snapshot or single image manifest when omitted. Image indexes
+ * default to amd64. Must match the source. ARM64 creation requires API v3 or v4 without runtime and
+ * team access.
  */
-class CreateSandboxesV3ArchitectureEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is CreateSandboxesV3ArchitectureEnum && value == other.value
+class CreateSandboxesV3ArchitectureEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is CreateSandboxesV3ArchitectureEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -340,16 +357,18 @@ class CreateSandboxesV3ArchitectureEnum private constructor(
         @JvmField val ARM64 = CreateSandboxesV3ArchitectureEnum("arm64")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CreateSandboxesV3ArchitectureEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CreateSandboxesV3ArchitectureEnum(value)
     }
 }
 
-class CreateSandboxesV3FailoverRegionsItemEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class CreateSandboxesV3FailoverRegionsItemEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is CreateSandboxesV3FailoverRegionsItemEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -375,18 +394,18 @@ class CreateSandboxesV3FailoverRegionsItemEnum private constructor(
         @JvmField val KIX1 = CreateSandboxesV3FailoverRegionsItemEnum("kix1")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CreateSandboxesV3FailoverRegionsItemEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CreateSandboxesV3FailoverRegionsItemEnum(value)
     }
 }
 
-/**
- * The Vercel region in which to create the sandbox.
- */
-class CreateSandboxesV3RegionEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is CreateSandboxesV3RegionEnum && value == other.value
+/** The Vercel region in which to create the sandbox. */
+class CreateSandboxesV3RegionEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is CreateSandboxesV3RegionEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -412,16 +431,18 @@ class CreateSandboxesV3RegionEnum private constructor(
         @JvmField val KIX1 = CreateSandboxesV3RegionEnum("kix1")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CreateSandboxesV3RegionEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CreateSandboxesV3RegionEnum(value)
     }
 }
 
-class CreateSandboxesByNameForkV3FailoverRegionsItemEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class CreateSandboxesByNameForkV3FailoverRegionsItemEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is CreateSandboxesByNameForkV3FailoverRegionsItemEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -447,18 +468,18 @@ class CreateSandboxesByNameForkV3FailoverRegionsItemEnum private constructor(
         @JvmField val KIX1 = CreateSandboxesByNameForkV3FailoverRegionsItemEnum("kix1")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CreateSandboxesByNameForkV3FailoverRegionsItemEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CreateSandboxesByNameForkV3FailoverRegionsItemEnum(value)
     }
 }
 
-/**
- * The Vercel region in which to create the sandbox.
- */
-class CreateSandboxesByNameForkV3RegionEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is CreateSandboxesByNameForkV3RegionEnum && value == other.value
+/** The Vercel region in which to create the sandbox. */
+class CreateSandboxesByNameForkV3RegionEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is CreateSandboxesByNameForkV3RegionEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -484,19 +505,22 @@ class CreateSandboxesByNameForkV3RegionEnum private constructor(
         @JvmField val KIX1 = CreateSandboxesByNameForkV3RegionEnum("kix1")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CreateSandboxesByNameForkV3RegionEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CreateSandboxesByNameForkV3RegionEnum(value)
     }
 }
 
 /**
- * CPU architecture. Inherits a snapshot or single image manifest when omitted. Image indexes default to amd64. Must
- * match the source. ARM64 creation requires API v3 or v4 without runtime and team access.
+ * CPU architecture. Inherits a snapshot or single image manifest when omitted. Image indexes
+ * default to amd64. Must match the source. ARM64 creation requires API v3 or v4 without runtime and
+ * team access.
  */
-class CreateSandboxesV4ArchitectureEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is CreateSandboxesV4ArchitectureEnum && value == other.value
+class CreateSandboxesV4ArchitectureEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is CreateSandboxesV4ArchitectureEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -505,16 +529,18 @@ class CreateSandboxesV4ArchitectureEnum private constructor(
         @JvmField val ARM64 = CreateSandboxesV4ArchitectureEnum("arm64")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CreateSandboxesV4ArchitectureEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CreateSandboxesV4ArchitectureEnum(value)
     }
 }
 
-class CreateSandboxesV4FailoverRegionsItemEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class CreateSandboxesV4FailoverRegionsItemEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is CreateSandboxesV4FailoverRegionsItemEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -540,18 +566,18 @@ class CreateSandboxesV4FailoverRegionsItemEnum private constructor(
         @JvmField val KIX1 = CreateSandboxesV4FailoverRegionsItemEnum("kix1")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CreateSandboxesV4FailoverRegionsItemEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CreateSandboxesV4FailoverRegionsItemEnum(value)
     }
 }
 
-/**
- * The Vercel region in which to create the sandbox.
- */
-class CreateSandboxesV4RegionEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is CreateSandboxesV4RegionEnum && value == other.value
+/** The Vercel region in which to create the sandbox. */
+class CreateSandboxesV4RegionEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is CreateSandboxesV4RegionEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -577,6 +603,7 @@ class CreateSandboxesV4RegionEnum private constructor(
         @JvmField val KIX1 = CreateSandboxesV4RegionEnum("kix1")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CreateSandboxesV4RegionEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CreateSandboxesV4RegionEnum(value)
     }
 }

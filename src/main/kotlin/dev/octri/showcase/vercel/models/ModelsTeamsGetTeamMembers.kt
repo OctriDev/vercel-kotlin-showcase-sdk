@@ -25,24 +25,35 @@ sealed interface GetTeamMembersResponseMembersItemJoinedFromGitUserId {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                node.isNumber -> DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    GetTeamMembersResponseMembersItemJoinedFromGitUserId::class.java,
-                    "no GetTeamMembersResponseMembersItemJoinedFromGitUserId branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                node.isNumber ->
+                    DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        GetTeamMembersResponseMembersItemJoinedFromGitUserId::class.java,
+                        "no GetTeamMembersResponseMembersItemJoinedFromGitUserId branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class StringValue(@get:JsonValue val value: String) : GetTeamMembersResponseMembersItemJoinedFromGitUserId
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class StringValue(@get:JsonValue val value: String) :
+        GetTeamMembersResponseMembersItemJoinedFromGitUserId
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class DoubleValue(@get:JsonValue val value: Double) : GetTeamMembersResponseMembersItemJoinedFromGitUserId
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class DoubleValue(@get:JsonValue val value: Double) :
+        GetTeamMembersResponseMembersItemJoinedFromGitUserId
 
     companion object {
-        fun of(value: String): GetTeamMembersResponseMembersItemJoinedFromGitUserId = StringValue(value)
-        fun of(value: Double): GetTeamMembersResponseMembersItemJoinedFromGitUserId = DoubleValue(value)
+        fun of(value: String): GetTeamMembersResponseMembersItemJoinedFromGitUserId =
+            StringValue(value)
+
+        fun of(value: Double): GetTeamMembersResponseMembersItemJoinedFromGitUserId =
+            DoubleValue(value)
     }
 }

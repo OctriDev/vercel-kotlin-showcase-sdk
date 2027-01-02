@@ -8,12 +8,13 @@ import dev.octri.showcase.vercel.models.InvalidateByTagsTargetEnum
 
 class EdgeCacheNamespace(private val clientConfig: ClientConfig) {
     /**
-     * Invalidates cache entries associated with the specified tags, marking them stale for background revalidation on
-     * the next request. Supply `projectIdOrName` to scope the operation and `tags` in the body. You can target
-     * `production` or `preview` with the optional `target` field.
+     * Invalidates cache entries associated with the specified tags, marking them stale for
+     * background revalidation on the next request. Supply `projectIdOrName` to scope the operation
+     * and `tags` in the body. You can target `production` or `preview` with the optional `target`
+     * field.
      *
-     * Marks a cache tag as stale, causing cache entries associated with that tag to be revalidated in the background on
-     * the next request.
+     * Marks a cache tag as stale, causing cache entries associated with that tag to be revalidated
+     * in the background on the next request.
      */
     suspend fun invalidateByTags(
         projectIdOrName: String,
@@ -21,7 +22,7 @@ class EdgeCacheNamespace(private val clientConfig: ClientConfig) {
         teamId: String? = null,
         slug: String? = null,
         target: InvalidateByTagsTargetEnum? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return dev.octri.showcase.vercel.methods.EdgeCache.invalidateByTags(
             clientConfig,
@@ -30,20 +31,22 @@ class EdgeCacheNamespace(private val clientConfig: ClientConfig) {
             teamId,
             slug,
             target,
-            options
+            options,
         )
     }
 
     /**
-     * Marks cache entries associated with the specified tags as deleted so they are revalidated in the foreground on
-     * the next request. Supply `projectIdOrName` and `tags`, and optionally set `revalidationDeadlineSeconds` or
-     * `target`. Use this operation cautiously: deleting cached entries can send many concurrent requests to the origin;
-     * prefer tag invalidation for routine use.
+     * Marks cache entries associated with the specified tags as deleted so they are revalidated in
+     * the foreground on the next request. Supply `projectIdOrName` and `tags`, and optionally set
+     * `revalidationDeadlineSeconds` or `target`. Use this operation cautiously: deleting cached
+     * entries can send many concurrent requests to the origin; prefer tag invalidation for routine
+     * use.
      *
-     * Marks a cache tag as deleted, causing cache entries associated with that tag to be revalidated in the foreground
-     * on the next request. Use this method with caution because one tag can be associated with many paths and deleting
-     * the cache can cause many concurrent requests to the origin leading to cache stampede problem. This method is for
-     * advanced use cases and is not recommended; prefer using `invalidateByTag` instead.
+     * Marks a cache tag as deleted, causing cache entries associated with that tag to be
+     * revalidated in the foreground on the next request. Use this method with caution because one
+     * tag can be associated with many paths and deleting the cache can cause many concurrent
+     * requests to the origin leading to cache stampede problem. This method is for advanced use
+     * cases and is not recommended; prefer using `invalidateByTag` instead.
      */
     suspend fun dangerouslyDeleteByTags(
         projectIdOrName: String,
@@ -52,7 +55,7 @@ class EdgeCacheNamespace(private val clientConfig: ClientConfig) {
         slug: String? = null,
         revalidationDeadlineSeconds: Long? = null,
         target: DangerouslyDeleteByTagsTargetEnum? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return dev.octri.showcase.vercel.methods.EdgeCache.dangerouslyDeleteByTags(
             clientConfig,
@@ -62,24 +65,24 @@ class EdgeCacheNamespace(private val clientConfig: ClientConfig) {
             slug,
             revalidationDeadlineSeconds,
             target,
-            options
+            options,
         )
     }
 
     /**
-     * Invalidates source images, marking them stale so their transformed images are revalidated in the background on
-     * the next request. Use `projectIdOrName` to scope the operation and supply the image sources in `srcImages`. The
-     * request can include between 1 and 8 source images.
+     * Invalidates source images, marking them stale so their transformed images are revalidated in
+     * the background on the next request. Use `projectIdOrName` to scope the operation and supply
+     * the image sources in `srcImages`. The request can include between 1 and 8 source images.
      *
-     * Marks a source image as stale, causing its corresponding transformed images to be revalidated in the background
-     * on the next request.
+     * Marks a source image as stale, causing its corresponding transformed images to be revalidated
+     * in the background on the next request.
      */
     suspend fun invalidateBySrcImages(
         projectIdOrName: String,
         srcImages: List<String>,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return dev.octri.showcase.vercel.methods.EdgeCache.invalidateBySrcImages(
             clientConfig,
@@ -87,20 +90,22 @@ class EdgeCacheNamespace(private val clientConfig: ClientConfig) {
             srcImages,
             teamId,
             slug,
-            options
+            options,
         )
     }
 
     /**
-     * Marks cache entries associated with source images as deleted so they are revalidated in the foreground on the
-     * next request. Provide `projectIdOrName` and between 1 and 8 entries in `srcImages`; you can optionally set
-     * `revalidationDeadlineSeconds`. Use this operation cautiously because foreground revalidation can send many
-     * concurrent requests to the origin; prefer source image invalidation for routine use.
+     * Marks cache entries associated with source images as deleted so they are revalidated in the
+     * foreground on the next request. Provide `projectIdOrName` and between 1 and 8 entries in
+     * `srcImages`; you can optionally set `revalidationDeadlineSeconds`. Use this operation
+     * cautiously because foreground revalidation can send many concurrent requests to the origin;
+     * prefer source image invalidation for routine use.
      *
-     * Marks a source image as deleted, causing cache entries associated with that source image to be revalidated in the
-     * foreground on the next request. Use this method with caution because one source image can be associated with many
-     * paths and deleting the cache can cause many concurrent requests to the origin leading to cache stampede problem.
-     * This method is for advanced use cases and is not recommended; prefer using `invalidateBySrcImage` instead.
+     * Marks a source image as deleted, causing cache entries associated with that source image to
+     * be revalidated in the foreground on the next request. Use this method with caution because
+     * one source image can be associated with many paths and deleting the cache can cause many
+     * concurrent requests to the origin leading to cache stampede problem. This method is for
+     * advanced use cases and is not recommended; prefer using `invalidateBySrcImage` instead.
      */
     suspend fun dangerouslyDeleteBySrcImages(
         projectIdOrName: String,
@@ -108,7 +113,7 @@ class EdgeCacheNamespace(private val clientConfig: ClientConfig) {
         teamId: String? = null,
         slug: String? = null,
         revalidationDeadlineSeconds: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return dev.octri.showcase.vercel.methods.EdgeCache.dangerouslyDeleteBySrcImages(
             clientConfig,
@@ -117,22 +122,29 @@ class EdgeCacheNamespace(private val clientConfig: ClientConfig) {
             teamId,
             slug,
             revalidationDeadlineSeconds,
-            options
+            options,
         )
     }
 
-    /** These operations, each returning its [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * These operations, each returning its [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun withRawResponse(): WithRawResponse = WithRawResponse(clientConfig)
 
-    /** The operations of [EdgeCacheNamespace], returning the [SdkResponse] envelope around each result. */
+    /**
+     * The operations of [EdgeCacheNamespace], returning the [SdkResponse] envelope around each
+     * result.
+     */
     class WithRawResponse internal constructor(private val clientConfig: ClientConfig) {
         /**
-         * Invalidates cache entries associated with the specified tags, marking them stale for background revalidation
-         * on the next request. Supply `projectIdOrName` to scope the operation and `tags` in the body. You can target
-         * `production` or `preview` with the optional `target` field.
+         * Invalidates cache entries associated with the specified tags, marking them stale for
+         * background revalidation on the next request. Supply `projectIdOrName` to scope the
+         * operation and `tags` in the body. You can target `production` or `preview` with the
+         * optional `target` field.
          *
-         * Marks a cache tag as stale, causing cache entries associated with that tag to be revalidated in the
-         * background on the next request.
+         * Marks a cache tag as stale, causing cache entries associated with that tag to be
+         * revalidated in the background on the next request.
          */
         suspend fun invalidateByTags(
             projectIdOrName: String,
@@ -140,7 +152,7 @@ class EdgeCacheNamespace(private val clientConfig: ClientConfig) {
             teamId: String? = null,
             slug: String? = null,
             target: InvalidateByTagsTargetEnum? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Unit> {
             return dev.octri.showcase.vercel.methods.EdgeCache.invalidateByTagsWithRawResponse(
                 clientConfig,
@@ -149,21 +161,22 @@ class EdgeCacheNamespace(private val clientConfig: ClientConfig) {
                 teamId,
                 slug,
                 target,
-                options
+                options,
             )
         }
 
         /**
-         * Marks cache entries associated with the specified tags as deleted so they are revalidated in the foreground
-         * on the next request. Supply `projectIdOrName` and `tags`, and optionally set `revalidationDeadlineSeconds` or
-         * `target`. Use this operation cautiously: deleting cached entries can send many concurrent requests to the
-         * origin; prefer tag invalidation for routine use.
+         * Marks cache entries associated with the specified tags as deleted so they are revalidated
+         * in the foreground on the next request. Supply `projectIdOrName` and `tags`, and
+         * optionally set `revalidationDeadlineSeconds` or `target`. Use this operation cautiously:
+         * deleting cached entries can send many concurrent requests to the origin; prefer tag
+         * invalidation for routine use.
          *
-         * Marks a cache tag as deleted, causing cache entries associated with that tag to be revalidated in the
-         * foreground on the next request. Use this method with caution because one tag can be associated with many
-         * paths and deleting the cache can cause many concurrent requests to the origin leading to cache stampede
-         * problem. This method is for advanced use cases and is not recommended; prefer using `invalidateByTag`
-         * instead.
+         * Marks a cache tag as deleted, causing cache entries associated with that tag to be
+         * revalidated in the foreground on the next request. Use this method with caution because
+         * one tag can be associated with many paths and deleting the cache can cause many
+         * concurrent requests to the origin leading to cache stampede problem. This method is for
+         * advanced use cases and is not recommended; prefer using `invalidateByTag` instead.
          */
         suspend fun dangerouslyDeleteByTags(
             projectIdOrName: String,
@@ -172,34 +185,36 @@ class EdgeCacheNamespace(private val clientConfig: ClientConfig) {
             slug: String? = null,
             revalidationDeadlineSeconds: Long? = null,
             target: DangerouslyDeleteByTagsTargetEnum? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Unit> {
-            return dev.octri.showcase.vercel.methods.EdgeCache.dangerouslyDeleteByTagsWithRawResponse(
-                clientConfig,
-                projectIdOrName,
-                tags,
-                teamId,
-                slug,
-                revalidationDeadlineSeconds,
-                target,
-                options
-            )
+            return dev.octri.showcase.vercel.methods.EdgeCache
+                .dangerouslyDeleteByTagsWithRawResponse(
+                    clientConfig,
+                    projectIdOrName,
+                    tags,
+                    teamId,
+                    slug,
+                    revalidationDeadlineSeconds,
+                    target,
+                    options,
+                )
         }
 
         /**
-         * Invalidates source images, marking them stale so their transformed images are revalidated in the background
-         * on the next request. Use `projectIdOrName` to scope the operation and supply the image sources in
-         * `srcImages`. The request can include between 1 and 8 source images.
+         * Invalidates source images, marking them stale so their transformed images are revalidated
+         * in the background on the next request. Use `projectIdOrName` to scope the operation and
+         * supply the image sources in `srcImages`. The request can include between 1 and 8 source
+         * images.
          *
-         * Marks a source image as stale, causing its corresponding transformed images to be revalidated in the
-         * background on the next request.
+         * Marks a source image as stale, causing its corresponding transformed images to be
+         * revalidated in the background on the next request.
          */
         suspend fun invalidateBySrcImages(
             projectIdOrName: String,
             srcImages: List<String>,
             teamId: String? = null,
             slug: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Unit> {
             return dev.octri.showcase.vercel.methods.EdgeCache.invalidateBySrcImagesWithRawResponse(
                 clientConfig,
@@ -207,20 +222,22 @@ class EdgeCacheNamespace(private val clientConfig: ClientConfig) {
                 srcImages,
                 teamId,
                 slug,
-                options
+                options,
             )
         }
 
         /**
-         * Marks cache entries associated with source images as deleted so they are revalidated in the foreground on the
-         * next request. Provide `projectIdOrName` and between 1 and 8 entries in `srcImages`; you can optionally set
-         * `revalidationDeadlineSeconds`. Use this operation cautiously because foreground revalidation can send many
-         * concurrent requests to the origin; prefer source image invalidation for routine use.
+         * Marks cache entries associated with source images as deleted so they are revalidated in
+         * the foreground on the next request. Provide `projectIdOrName` and between 1 and 8 entries
+         * in `srcImages`; you can optionally set `revalidationDeadlineSeconds`. Use this operation
+         * cautiously because foreground revalidation can send many concurrent requests to the
+         * origin; prefer source image invalidation for routine use.
          *
-         * Marks a source image as deleted, causing cache entries associated with that source image to be revalidated in
-         * the foreground on the next request. Use this method with caution because one source image can be associated
-         * with many paths and deleting the cache can cause many concurrent requests to the origin leading to cache
-         * stampede problem. This method is for advanced use cases and is not recommended; prefer using
+         * Marks a source image as deleted, causing cache entries associated with that source image
+         * to be revalidated in the foreground on the next request. Use this method with caution
+         * because one source image can be associated with many paths and deleting the cache can
+         * cause many concurrent requests to the origin leading to cache stampede problem. This
+         * method is for advanced use cases and is not recommended; prefer using
          * `invalidateBySrcImage` instead.
          */
         suspend fun dangerouslyDeleteBySrcImages(
@@ -229,18 +246,18 @@ class EdgeCacheNamespace(private val clientConfig: ClientConfig) {
             teamId: String? = null,
             slug: String? = null,
             revalidationDeadlineSeconds: Long? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Unit> {
-            return dev.octri.showcase.vercel.methods.EdgeCache.dangerouslyDeleteBySrcImagesWithRawResponse(
-                clientConfig,
-                projectIdOrName,
-                srcImages,
-                teamId,
-                slug,
-                revalidationDeadlineSeconds,
-                options
-            )
+            return dev.octri.showcase.vercel.methods.EdgeCache
+                .dangerouslyDeleteBySrcImagesWithRawResponse(
+                    clientConfig,
+                    projectIdOrName,
+                    srcImages,
+                    teamId,
+                    slug,
+                    revalidationDeadlineSeconds,
+                    options,
+                )
         }
-
     }
 }

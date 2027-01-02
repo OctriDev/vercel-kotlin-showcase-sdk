@@ -8,9 +8,9 @@ import dev.octri.showcase.vercel.models.CreateSharedEnvVariableTypeEnum
 
 class EnvironmentNamespace(private val clientConfig: ClientConfig) {
     /**
-     * Creates one or more shared environment variables for a team. Provide between 1 and 50 entries in `evs`, each with
-     * a `key` and `value`, and specify at least one target or custom-environment scope. A 201 response reports which
-     * entries were created and which failed.
+     * Creates one or more shared environment variables for a team. Provide between 1 and 50 entries
+     * in `evs`, each with a `key` and `value`, and specify at least one target or
+     * custom-environment scope. A 201 response reports which entries were created and which failed.
      *
      * Creates shared environment variable(s) for a team.
      */
@@ -21,7 +21,7 @@ class EnvironmentNamespace(private val clientConfig: ClientConfig) {
         type: CreateSharedEnvVariableTypeEnum? = null,
         target: List<CreateSharedEnvVariableTargetItemEnum>? = null,
         projectId: List<String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.vercel.methods.Environment.CreateSharedEnvVariableResponse {
         return dev.octri.showcase.vercel.methods.Environment.createSharedEnvVariable(
             clientConfig,
@@ -31,14 +31,15 @@ class EnvironmentNamespace(private val clientConfig: ClientConfig) {
             type,
             target,
             projectId,
-            options
+            options,
         )
     }
 
     /**
-     * Lists shared environment variables for a team, with optional filters for search terms, projects, and variable
-     * IDs. Use the exclusion filters to omit specified IDs or project associations from the results. The response
-     * includes variable records and pagination information.
+     * Lists shared environment variables for a team, with optional filters for search terms,
+     * projects, and variable IDs. Use the exclusion filters to omit specified IDs or project
+     * associations from the results. The response includes variable records and pagination
+     * information.
      *
      * Lists all Shared Environment Variables for a team, taking into account optional filters.
      */
@@ -52,7 +53,7 @@ class EnvironmentNamespace(private val clientConfig: ClientConfig) {
         excludeProjectId2: String? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.vercel.methods.Environment.ListSharedEnvVariableResponse {
         return dev.octri.showcase.vercel.methods.Environment.listSharedEnvVariable(
             clientConfig,
@@ -65,14 +66,14 @@ class EnvironmentNamespace(private val clientConfig: ClientConfig) {
             excludeProjectId2,
             teamId,
             slug,
-            options
+            options,
         )
     }
 
     /**
-     * Updates one or more shared environment variables for a team. Provide an `updates` object keyed by environment
-     * variable IDs, with each value containing the changes to apply. The response separates updated variables from
-     * entries that failed.
+     * Updates one or more shared environment variables for a team. Provide an `updates` object
+     * keyed by environment variable IDs, with each value containing the changes to apply. The
+     * response separates updated variables from entries that failed.
      *
      * Updates a given Shared Environment Variable for a Team.
      */
@@ -80,21 +81,21 @@ class EnvironmentNamespace(private val clientConfig: ClientConfig) {
         updates: Map<String, Map<String, Any>>,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.vercel.methods.Environment.UpdateSharedEnvVariableResponse {
         return dev.octri.showcase.vercel.methods.Environment.updateSharedEnvVariable(
             clientConfig,
             updates,
             teamId,
             slug,
-            options
+            options,
         )
     }
 
     /**
-     * Deletes one or more shared environment variables for a team. Supply their identifiers in the `ids` array and use
-     * `teamId` or `slug` to select the team context. The response reports which identifiers were deleted and which
-     * failed.
+     * Deletes one or more shared environment variables for a team. Supply their identifiers in the
+     * `ids` array and use `teamId` or `slug` to select the team context. The response reports which
+     * identifiers were deleted and which failed.
      *
      * Deletes one or many Shared Environment Variables for a given team.
      */
@@ -102,21 +103,21 @@ class EnvironmentNamespace(private val clientConfig: ClientConfig) {
         ids: List<String>,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.vercel.methods.Environment.DeleteSharedEnvVariableResponse {
         return dev.octri.showcase.vercel.methods.Environment.deleteSharedEnvVariable(
             clientConfig,
             ids,
             teamId,
             slug,
-            options
+            options,
         )
     }
 
     /**
-     * Retrieves the decrypted value and metadata for a shared environment variable. Supply its `id` and, when needed,
-     * `teamId` or `slug` to select the team context. The response includes whether the value is decrypted and the
-     * projects and custom environments associated with it.
+     * Retrieves the decrypted value and metadata for a shared environment variable. Supply its `id`
+     * and, when needed, `teamId` or `slug` to select the team context. The response includes
+     * whether the value is decrypted and the projects and custom environments associated with it.
      *
      * Retrieve the decrypted value of a Shared Environment Variable by id.
      */
@@ -124,15 +125,21 @@ class EnvironmentNamespace(private val clientConfig: ClientConfig) {
         id: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.vercel.methods.Environment.GetSharedEnvVarResponse {
-        return dev.octri.showcase.vercel.methods.Environment.getSharedEnvVar(clientConfig, id, teamId, slug, options)
+        return dev.octri.showcase.vercel.methods.Environment.getSharedEnvVar(
+            clientConfig,
+            id,
+            teamId,
+            slug,
+            options,
+        )
     }
 
     /**
-     * Disconnects a shared environment variable from a project without deleting the variable. Supply the variable's
-     * `id` and the target `projectId`, and use `teamId` or `slug` to select the team context. The response identifies
-     * the shared environment variable that was unlinked.
+     * Disconnects a shared environment variable from a project without deleting the variable.
+     * Supply the variable's `id` and the target `projectId`, and use `teamId` or `slug` to select
+     * the team context. The response identifies the shared environment variable that was unlinked.
      *
      * Disconnects a shared environment variable for a given project
      */
@@ -141,7 +148,7 @@ class EnvironmentNamespace(private val clientConfig: ClientConfig) {
         projectId: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.vercel.methods.Environment.UnlinkSharedEnvVariableResponse {
         return dev.octri.showcase.vercel.methods.Environment.unlinkSharedEnvVariable(
             clientConfig,
@@ -149,15 +156,17 @@ class EnvironmentNamespace(private val clientConfig: ClientConfig) {
             projectId,
             teamId,
             slug,
-            options
+            options,
         )
     }
 
     /**
-     * Creates a custom environment for a project. Provide a `slug` and, if needed, a `description`, branch-matching
-     * configuration, or source for copied environment variables. The environment cannot be named Production or Preview.
+     * Creates a custom environment for a project. Provide a `slug` and, if needed, a `description`,
+     * branch-matching configuration, or source for copied environment variables. The environment
+     * cannot be named Production or Preview.
      *
-     * Creates a custom environment for the current project. Cannot be named 'Production' or 'Preview'.
+     * Creates a custom environment for the current project. Cannot be named 'Production' or
+     * 'Preview'.
      */
     suspend fun createCustom(
         idOrName: String,
@@ -165,9 +174,11 @@ class EnvironmentNamespace(private val clientConfig: ClientConfig) {
         slug: String? = null,
         slug2: String? = null,
         description: String? = null,
-        branchMatcher: dev.octri.showcase.vercel.methods.Environment.CreateCustomEnvironmentBranchMatcher? = null,
+        branchMatcher:
+            dev.octri.showcase.vercel.methods.Environment.CreateCustomEnvironmentBranchMatcher? =
+            null,
         copyEnvVarsFrom: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.vercel.methods.Environment.CreateCustomEnvironmentResponse {
         return dev.octri.showcase.vercel.methods.Environment.createCustomEnvironment(
             clientConfig,
@@ -178,13 +189,13 @@ class EnvironmentNamespace(private val clientConfig: ClientConfig) {
             description,
             branchMatcher,
             copyEnvVarsFrom,
-            options
+            options,
         )
     }
 
     /**
-     * Lists custom environments configured for a project. Use `gitBranch` to filter the results to environments
-     * associated with a specific Git branch.
+     * Lists custom environments configured for a project. Use `gitBranch` to filter the results to
+     * environments associated with a specific Git branch.
      *
      * Retrieve custom environments for the project. Must not be named 'Production' or 'Preview'.
      */
@@ -193,7 +204,7 @@ class EnvironmentNamespace(private val clientConfig: ClientConfig) {
         gitBranch: String? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.vercel.methods.Environment.ListEnvironmentCustomResponse {
         return dev.octri.showcase.vercel.methods.Environment.listEnvironmentCustom(
             clientConfig,
@@ -201,13 +212,13 @@ class EnvironmentNamespace(private val clientConfig: ClientConfig) {
             gitBranch,
             teamId,
             slug,
-            options
+            options,
         )
     }
 
     /**
-     * Retrieves a custom environment from a project by its identifier or slug. Use the project identifier or name
-     * together with `environmentSlugOrId` to select the environment.
+     * Retrieves a custom environment from a project by its identifier or slug. Use the project
+     * identifier or name together with `environmentSlugOrId` to select the environment.
      *
      * Retrieve a custom environment for the project. Must not be named 'Production' or 'Preview'.
      */
@@ -216,7 +227,7 @@ class EnvironmentNamespace(private val clientConfig: ClientConfig) {
         environmentSlugOrId: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.vercel.methods.Environment.GetCustomEnvironmentResponse {
         return dev.octri.showcase.vercel.methods.Environment.getCustomEnvironment(
             clientConfig,
@@ -224,13 +235,14 @@ class EnvironmentNamespace(private val clientConfig: ClientConfig) {
             environmentSlugOrId,
             teamId,
             slug,
-            options
+            options,
         )
     }
 
     /**
-     * Updates a custom environment’s slug, description, or branch-matching configuration. Supply only the properties
-     * you want to change; the environment cannot be named Production or Preview.
+     * Updates a custom environment’s slug, description, or branch-matching configuration. Supply
+     * only the properties you want to change; the environment cannot be named Production or
+     * Preview.
      *
      * Update a custom environment for the project. Must not be named 'Production' or 'Preview'.
      */
@@ -241,8 +253,10 @@ class EnvironmentNamespace(private val clientConfig: ClientConfig) {
         slug: String? = null,
         slug2: String? = null,
         description: String? = null,
-        branchMatcher: dev.octri.showcase.vercel.methods.Environment.UpdateCustomEnvironmentBranchMatcher? = null,
-        options: RequestOptions? = null
+        branchMatcher:
+            dev.octri.showcase.vercel.methods.Environment.UpdateCustomEnvironmentBranchMatcher? =
+            null,
+        options: RequestOptions? = null,
     ): dev.octri.showcase.vercel.methods.Environment.UpdateCustomEnvironmentResponse {
         return dev.octri.showcase.vercel.methods.Environment.updateCustomEnvironment(
             clientConfig,
@@ -253,13 +267,14 @@ class EnvironmentNamespace(private val clientConfig: ClientConfig) {
             slug2,
             description,
             branchMatcher,
-            options
+            options,
         )
     }
 
     /**
-     * Deletes a custom environment from a project. You can set `deleteUnassignedEnvironmentVariables` in the request
-     * body to also delete environment variables that are not assigned to any environments.
+     * Deletes a custom environment from a project. You can set
+     * `deleteUnassignedEnvironmentVariables` in the request body to also delete environment
+     * variables that are not assigned to any environments.
      *
      * Remove a custom environment for the project. Must not be named 'Production' or 'Preview'.
      */
@@ -269,7 +284,7 @@ class EnvironmentNamespace(private val clientConfig: ClientConfig) {
         teamId: String? = null,
         slug: String? = null,
         deleteUnassignedEnvironmentVariables: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.vercel.methods.Environment.RemoveCustomEnvironmentResponse {
         return dev.octri.showcase.vercel.methods.Environment.removeCustomEnvironment(
             clientConfig,
@@ -278,19 +293,26 @@ class EnvironmentNamespace(private val clientConfig: ClientConfig) {
             teamId,
             slug,
             deleteUnassignedEnvironmentVariables,
-            options
+            options,
         )
     }
 
-    /** These operations, each returning its [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * These operations, each returning its [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun withRawResponse(): WithRawResponse = WithRawResponse(clientConfig)
 
-    /** The operations of [EnvironmentNamespace], returning the [SdkResponse] envelope around each result. */
+    /**
+     * The operations of [EnvironmentNamespace], returning the [SdkResponse] envelope around each
+     * result.
+     */
     class WithRawResponse internal constructor(private val clientConfig: ClientConfig) {
         /**
-         * Creates one or more shared environment variables for a team. Provide between 1 and 50 entries in `evs`, each
-         * with a `key` and `value`, and specify at least one target or custom-environment scope. A 201 response reports
-         * which entries were created and which failed.
+         * Creates one or more shared environment variables for a team. Provide between 1 and 50
+         * entries in `evs`, each with a `key` and `value`, and specify at least one target or
+         * custom-environment scope. A 201 response reports which entries were created and which
+         * failed.
          *
          * Creates shared environment variable(s) for a team.
          */
@@ -301,24 +323,28 @@ class EnvironmentNamespace(private val clientConfig: ClientConfig) {
             type: CreateSharedEnvVariableTypeEnum? = null,
             target: List<CreateSharedEnvVariableTargetItemEnum>? = null,
             projectId: List<String>? = null,
-            options: RequestOptions? = null
-        ): SdkResponse<dev.octri.showcase.vercel.methods.Environment.CreateSharedEnvVariableResponse> {
-            return dev.octri.showcase.vercel.methods.Environment.createSharedEnvVariableWithRawResponse(
-                clientConfig,
-                evs,
-                teamId,
-                slug,
-                type,
-                target,
-                projectId,
-                options
-            )
+            options: RequestOptions? = null,
+        ): SdkResponse<
+            dev.octri.showcase.vercel.methods.Environment.CreateSharedEnvVariableResponse
+        > {
+            return dev.octri.showcase.vercel.methods.Environment
+                .createSharedEnvVariableWithRawResponse(
+                    clientConfig,
+                    evs,
+                    teamId,
+                    slug,
+                    type,
+                    target,
+                    projectId,
+                    options,
+                )
         }
 
         /**
-         * Lists shared environment variables for a team, with optional filters for search terms, projects, and variable
-         * IDs. Use the exclusion filters to omit specified IDs or project associations from the results. The response
-         * includes variable records and pagination information.
+         * Lists shared environment variables for a team, with optional filters for search terms,
+         * projects, and variable IDs. Use the exclusion filters to omit specified IDs or project
+         * associations from the results. The response includes variable records and pagination
+         * information.
          *
          * Lists all Shared Environment Variables for a team, taking into account optional filters.
          */
@@ -332,27 +358,30 @@ class EnvironmentNamespace(private val clientConfig: ClientConfig) {
             excludeProjectId2: String? = null,
             teamId: String? = null,
             slug: String? = null,
-            options: RequestOptions? = null
-        ): SdkResponse<dev.octri.showcase.vercel.methods.Environment.ListSharedEnvVariableResponse> {
-            return dev.octri.showcase.vercel.methods.Environment.listSharedEnvVariableWithRawResponse(
-                clientConfig,
-                search,
-                projectId,
-                ids,
-                excludeIds,
-                excludeIds2,
-                excludeProjectId,
-                excludeProjectId2,
-                teamId,
-                slug,
-                options
-            )
+            options: RequestOptions? = null,
+        ): SdkResponse<
+            dev.octri.showcase.vercel.methods.Environment.ListSharedEnvVariableResponse
+        > {
+            return dev.octri.showcase.vercel.methods.Environment
+                .listSharedEnvVariableWithRawResponse(
+                    clientConfig,
+                    search,
+                    projectId,
+                    ids,
+                    excludeIds,
+                    excludeIds2,
+                    excludeProjectId,
+                    excludeProjectId2,
+                    teamId,
+                    slug,
+                    options,
+                )
         }
 
         /**
-         * Updates one or more shared environment variables for a team. Provide an `updates` object keyed by environment
-         * variable IDs, with each value containing the changes to apply. The response separates updated variables from
-         * entries that failed.
+         * Updates one or more shared environment variables for a team. Provide an `updates` object
+         * keyed by environment variable IDs, with each value containing the changes to apply. The
+         * response separates updated variables from entries that failed.
          *
          * Updates a given Shared Environment Variable for a Team.
          */
@@ -360,21 +389,24 @@ class EnvironmentNamespace(private val clientConfig: ClientConfig) {
             updates: Map<String, Map<String, Any>>,
             teamId: String? = null,
             slug: String? = null,
-            options: RequestOptions? = null
-        ): SdkResponse<dev.octri.showcase.vercel.methods.Environment.UpdateSharedEnvVariableResponse> {
-            return dev.octri.showcase.vercel.methods.Environment.updateSharedEnvVariableWithRawResponse(
-                clientConfig,
-                updates,
-                teamId,
-                slug,
-                options
-            )
+            options: RequestOptions? = null,
+        ): SdkResponse<
+            dev.octri.showcase.vercel.methods.Environment.UpdateSharedEnvVariableResponse
+        > {
+            return dev.octri.showcase.vercel.methods.Environment
+                .updateSharedEnvVariableWithRawResponse(
+                    clientConfig,
+                    updates,
+                    teamId,
+                    slug,
+                    options,
+                )
         }
 
         /**
-         * Deletes one or more shared environment variables for a team. Supply their identifiers in the `ids` array and
-         * use `teamId` or `slug` to select the team context. The response reports which identifiers were deleted and
-         * which failed.
+         * Deletes one or more shared environment variables for a team. Supply their identifiers in
+         * the `ids` array and use `teamId` or `slug` to select the team context. The response
+         * reports which identifiers were deleted and which failed.
          *
          * Deletes one or many Shared Environment Variables for a given team.
          */
@@ -382,21 +414,25 @@ class EnvironmentNamespace(private val clientConfig: ClientConfig) {
             ids: List<String>,
             teamId: String? = null,
             slug: String? = null,
-            options: RequestOptions? = null
-        ): SdkResponse<dev.octri.showcase.vercel.methods.Environment.DeleteSharedEnvVariableResponse> {
-            return dev.octri.showcase.vercel.methods.Environment.deleteSharedEnvVariableWithRawResponse(
-                clientConfig,
-                ids,
-                teamId,
-                slug,
-                options
-            )
+            options: RequestOptions? = null,
+        ): SdkResponse<
+            dev.octri.showcase.vercel.methods.Environment.DeleteSharedEnvVariableResponse
+        > {
+            return dev.octri.showcase.vercel.methods.Environment
+                .deleteSharedEnvVariableWithRawResponse(
+                    clientConfig,
+                    ids,
+                    teamId,
+                    slug,
+                    options,
+                )
         }
 
         /**
-         * Retrieves the decrypted value and metadata for a shared environment variable. Supply its `id` and, when
-         * needed, `teamId` or `slug` to select the team context. The response includes whether the value is decrypted
-         * and the projects and custom environments associated with it.
+         * Retrieves the decrypted value and metadata for a shared environment variable. Supply its
+         * `id` and, when needed, `teamId` or `slug` to select the team context. The response
+         * includes whether the value is decrypted and the projects and custom environments
+         * associated with it.
          *
          * Retrieve the decrypted value of a Shared Environment Variable by id.
          */
@@ -404,21 +440,22 @@ class EnvironmentNamespace(private val clientConfig: ClientConfig) {
             id: String,
             teamId: String? = null,
             slug: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<dev.octri.showcase.vercel.methods.Environment.GetSharedEnvVarResponse> {
             return dev.octri.showcase.vercel.methods.Environment.getSharedEnvVarWithRawResponse(
                 clientConfig,
                 id,
                 teamId,
                 slug,
-                options
+                options,
             )
         }
 
         /**
-         * Disconnects a shared environment variable from a project without deleting the variable. Supply the variable's
-         * `id` and the target `projectId`, and use `teamId` or `slug` to select the team context. The response
-         * identifies the shared environment variable that was unlinked.
+         * Disconnects a shared environment variable from a project without deleting the variable.
+         * Supply the variable's `id` and the target `projectId`, and use `teamId` or `slug` to
+         * select the team context. The response identifies the shared environment variable that was
+         * unlinked.
          *
          * Disconnects a shared environment variable for a given project
          */
@@ -427,24 +464,28 @@ class EnvironmentNamespace(private val clientConfig: ClientConfig) {
             projectId: String,
             teamId: String? = null,
             slug: String? = null,
-            options: RequestOptions? = null
-        ): SdkResponse<dev.octri.showcase.vercel.methods.Environment.UnlinkSharedEnvVariableResponse> {
-            return dev.octri.showcase.vercel.methods.Environment.unlinkSharedEnvVariableWithRawResponse(
-                clientConfig,
-                id,
-                projectId,
-                teamId,
-                slug,
-                options
-            )
+            options: RequestOptions? = null,
+        ): SdkResponse<
+            dev.octri.showcase.vercel.methods.Environment.UnlinkSharedEnvVariableResponse
+        > {
+            return dev.octri.showcase.vercel.methods.Environment
+                .unlinkSharedEnvVariableWithRawResponse(
+                    clientConfig,
+                    id,
+                    projectId,
+                    teamId,
+                    slug,
+                    options,
+                )
         }
 
         /**
-         * Creates a custom environment for a project. Provide a `slug` and, if needed, a `description`, branch-matching
-         * configuration, or source for copied environment variables. The environment cannot be named Production or
-         * Preview.
+         * Creates a custom environment for a project. Provide a `slug` and, if needed, a
+         * `description`, branch-matching configuration, or source for copied environment variables.
+         * The environment cannot be named Production or Preview.
          *
-         * Creates a custom environment for the current project. Cannot be named 'Production' or 'Preview'.
+         * Creates a custom environment for the current project. Cannot be named 'Production' or
+         * 'Preview'.
          */
         suspend fun createCustom(
             idOrName: String,
@@ -452,72 +493,84 @@ class EnvironmentNamespace(private val clientConfig: ClientConfig) {
             slug: String? = null,
             slug2: String? = null,
             description: String? = null,
-            branchMatcher: dev.octri.showcase.vercel.methods.Environment.CreateCustomEnvironmentBranchMatcher? = null,
+            branchMatcher:
+                dev.octri.showcase.vercel.methods.Environment.CreateCustomEnvironmentBranchMatcher? =
+                null,
             copyEnvVarsFrom: String? = null,
-            options: RequestOptions? = null
-        ): SdkResponse<dev.octri.showcase.vercel.methods.Environment.CreateCustomEnvironmentResponse> {
-            return dev.octri.showcase.vercel.methods.Environment.createCustomEnvironmentWithRawResponse(
-                clientConfig,
-                idOrName,
-                teamId,
-                slug,
-                slug2,
-                description,
-                branchMatcher,
-                copyEnvVarsFrom,
-                options
-            )
+            options: RequestOptions? = null,
+        ): SdkResponse<
+            dev.octri.showcase.vercel.methods.Environment.CreateCustomEnvironmentResponse
+        > {
+            return dev.octri.showcase.vercel.methods.Environment
+                .createCustomEnvironmentWithRawResponse(
+                    clientConfig,
+                    idOrName,
+                    teamId,
+                    slug,
+                    slug2,
+                    description,
+                    branchMatcher,
+                    copyEnvVarsFrom,
+                    options,
+                )
         }
 
         /**
-         * Lists custom environments configured for a project. Use `gitBranch` to filter the results to environments
-         * associated with a specific Git branch.
+         * Lists custom environments configured for a project. Use `gitBranch` to filter the results
+         * to environments associated with a specific Git branch.
          *
-         * Retrieve custom environments for the project. Must not be named 'Production' or 'Preview'.
+         * Retrieve custom environments for the project. Must not be named 'Production' or
+         * 'Preview'.
          */
         suspend fun listCustom(
             idOrName: String,
             gitBranch: String? = null,
             teamId: String? = null,
             slug: String? = null,
-            options: RequestOptions? = null
-        ): SdkResponse<dev.octri.showcase.vercel.methods.Environment.ListEnvironmentCustomResponse> {
-            return dev.octri.showcase.vercel.methods.Environment.listEnvironmentCustomWithRawResponse(
-                clientConfig,
-                idOrName,
-                gitBranch,
-                teamId,
-                slug,
-                options
-            )
+            options: RequestOptions? = null,
+        ): SdkResponse<
+            dev.octri.showcase.vercel.methods.Environment.ListEnvironmentCustomResponse
+        > {
+            return dev.octri.showcase.vercel.methods.Environment
+                .listEnvironmentCustomWithRawResponse(
+                    clientConfig,
+                    idOrName,
+                    gitBranch,
+                    teamId,
+                    slug,
+                    options,
+                )
         }
 
         /**
-         * Retrieves a custom environment from a project by its identifier or slug. Use the project identifier or name
-         * together with `environmentSlugOrId` to select the environment.
+         * Retrieves a custom environment from a project by its identifier or slug. Use the project
+         * identifier or name together with `environmentSlugOrId` to select the environment.
          *
-         * Retrieve a custom environment for the project. Must not be named 'Production' or 'Preview'.
+         * Retrieve a custom environment for the project. Must not be named 'Production' or
+         * 'Preview'.
          */
         suspend fun getCustom(
             idOrName: String,
             environmentSlugOrId: String,
             teamId: String? = null,
             slug: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<dev.octri.showcase.vercel.methods.Environment.GetCustomEnvironmentResponse> {
-            return dev.octri.showcase.vercel.methods.Environment.getCustomEnvironmentWithRawResponse(
-                clientConfig,
-                idOrName,
-                environmentSlugOrId,
-                teamId,
-                slug,
-                options
-            )
+            return dev.octri.showcase.vercel.methods.Environment
+                .getCustomEnvironmentWithRawResponse(
+                    clientConfig,
+                    idOrName,
+                    environmentSlugOrId,
+                    teamId,
+                    slug,
+                    options,
+                )
         }
 
         /**
-         * Updates a custom environment’s slug, description, or branch-matching configuration. Supply only the
-         * properties you want to change; the environment cannot be named Production or Preview.
+         * Updates a custom environment’s slug, description, or branch-matching configuration.
+         * Supply only the properties you want to change; the environment cannot be named Production
+         * or Preview.
          *
          * Update a custom environment for the project. Must not be named 'Production' or 'Preview'.
          */
@@ -528,25 +581,31 @@ class EnvironmentNamespace(private val clientConfig: ClientConfig) {
             slug: String? = null,
             slug2: String? = null,
             description: String? = null,
-            branchMatcher: dev.octri.showcase.vercel.methods.Environment.UpdateCustomEnvironmentBranchMatcher? = null,
-            options: RequestOptions? = null
-        ): SdkResponse<dev.octri.showcase.vercel.methods.Environment.UpdateCustomEnvironmentResponse> {
-            return dev.octri.showcase.vercel.methods.Environment.updateCustomEnvironmentWithRawResponse(
-                clientConfig,
-                idOrName,
-                environmentSlugOrId,
-                teamId,
-                slug,
-                slug2,
-                description,
-                branchMatcher,
-                options
-            )
+            branchMatcher:
+                dev.octri.showcase.vercel.methods.Environment.UpdateCustomEnvironmentBranchMatcher? =
+                null,
+            options: RequestOptions? = null,
+        ): SdkResponse<
+            dev.octri.showcase.vercel.methods.Environment.UpdateCustomEnvironmentResponse
+        > {
+            return dev.octri.showcase.vercel.methods.Environment
+                .updateCustomEnvironmentWithRawResponse(
+                    clientConfig,
+                    idOrName,
+                    environmentSlugOrId,
+                    teamId,
+                    slug,
+                    slug2,
+                    description,
+                    branchMatcher,
+                    options,
+                )
         }
 
         /**
-         * Deletes a custom environment from a project. You can set `deleteUnassignedEnvironmentVariables` in the
-         * request body to also delete environment variables that are not assigned to any environments.
+         * Deletes a custom environment from a project. You can set
+         * `deleteUnassignedEnvironmentVariables` in the request body to also delete environment
+         * variables that are not assigned to any environments.
          *
          * Remove a custom environment for the project. Must not be named 'Production' or 'Preview'.
          */
@@ -556,18 +615,20 @@ class EnvironmentNamespace(private val clientConfig: ClientConfig) {
             teamId: String? = null,
             slug: String? = null,
             deleteUnassignedEnvironmentVariables: Boolean? = null,
-            options: RequestOptions? = null
-        ): SdkResponse<dev.octri.showcase.vercel.methods.Environment.RemoveCustomEnvironmentResponse> {
-            return dev.octri.showcase.vercel.methods.Environment.removeCustomEnvironmentWithRawResponse(
-                clientConfig,
-                idOrName,
-                environmentSlugOrId,
-                teamId,
-                slug,
-                deleteUnassignedEnvironmentVariables,
-                options
-            )
+            options: RequestOptions? = null,
+        ): SdkResponse<
+            dev.octri.showcase.vercel.methods.Environment.RemoveCustomEnvironmentResponse
+        > {
+            return dev.octri.showcase.vercel.methods.Environment
+                .removeCustomEnvironmentWithRawResponse(
+                    clientConfig,
+                    idOrName,
+                    environmentSlugOrId,
+                    teamId,
+                    slug,
+                    deleteUnassignedEnvironmentVariables,
+                    options,
+                )
         }
-
     }
 }

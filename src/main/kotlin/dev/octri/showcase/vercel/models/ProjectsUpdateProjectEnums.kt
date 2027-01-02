@@ -7,14 +7,16 @@ import com.fasterxml.jackson.annotation.JsonCreator
 import com.fasterxml.jackson.annotation.JsonValue
 
 /**
- * Whether the toast was dismissed, the action was accepted, or the dismissal with this key should be removed
+ * Whether the toast was dismissed, the action was accepted, or the dismissal with this key should
+ * be removed
  */
-class UpdateProjectDismissedToastsItemActionEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class UpdateProjectDismissedToastsItemActionEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is UpdateProjectDismissedToastsItemActionEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -24,18 +26,20 @@ class UpdateProjectDismissedToastsItemActionEnum private constructor(
         @JvmField val DELETE = UpdateProjectDismissedToastsItemActionEnum("delete")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = UpdateProjectDismissedToastsItemActionEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = UpdateProjectDismissedToastsItemActionEnum(value)
     }
 }
 
 /**
  * The framework that is being used for this project. When `null` is used no framework is selected
  */
-class UpdateProjectFrameworkEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is UpdateProjectFrameworkEnum && value == other.value
+class UpdateProjectFrameworkEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is UpdateProjectFrameworkEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -116,15 +120,17 @@ class UpdateProjectFrameworkEnum private constructor(
         @JvmField val MASTRA = UpdateProjectFrameworkEnum("mastra")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = UpdateProjectFrameworkEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = UpdateProjectFrameworkEnum(value)
     }
 }
 
-class UpdateProjectNodeVersionEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is UpdateProjectNodeVersionEnum && value == other.value
+class UpdateProjectNodeVersionEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is UpdateProjectNodeVersionEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -140,19 +146,19 @@ class UpdateProjectNodeVersionEnum private constructor(
         @JvmField val V10_X = UpdateProjectNodeVersionEnum("10.x")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = UpdateProjectNodeVersionEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = UpdateProjectNodeVersionEnum(value)
     }
 }
 
-/**
- * team: `oidc.vercel.com global: `oidc.vercel.com`
- */
-class UpdateProjectOidcTokenConfigIssuerModeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** team: `oidc.vercel.com global: `oidc.vercel.com` */
+class UpdateProjectOidcTokenConfigIssuerModeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is UpdateProjectOidcTokenConfigIssuerModeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -161,15 +167,18 @@ class UpdateProjectOidcTokenConfigIssuerModeEnum private constructor(
         @JvmField val GLOBAL = UpdateProjectOidcTokenConfigIssuerModeEnum("global")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = UpdateProjectOidcTokenConfigIssuerModeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = UpdateProjectOidcTokenConfigIssuerModeEnum(value)
     }
 }
 
-class UpdateProjectPassportDeploymentTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is UpdateProjectPassportDeploymentTypeEnum && value == other.value
+class UpdateProjectPassportDeploymentTypeEnum
+private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is UpdateProjectPassportDeploymentTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -179,22 +188,24 @@ class UpdateProjectPassportDeploymentTypeEnum private constructor(
         @JvmField
         val PROD_DEPLOYMENT_URLS_AND_ALL_PREVIEWS =
             UpdateProjectPassportDeploymentTypeEnum("prod_deployment_urls_and_all_previews")
-        @JvmField val ALL_EXCEPT_CUSTOM_DOMAINS = UpdateProjectPassportDeploymentTypeEnum("all_except_custom_domains")
+        @JvmField
+        val ALL_EXCEPT_CUSTOM_DOMAINS =
+            UpdateProjectPassportDeploymentTypeEnum("all_except_custom_domains")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = UpdateProjectPassportDeploymentTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = UpdateProjectPassportDeploymentTypeEnum(value)
     }
 }
 
-/**
- * Specify if the password will apply to every Deployment Target or just Preview
- */
-class UpdateProjectPasswordProtectionDeploymentTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** Specify if the password will apply to every Deployment Target or just Preview */
+class UpdateProjectPasswordProtectionDeploymentTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is UpdateProjectPasswordProtectionDeploymentTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -203,70 +214,99 @@ class UpdateProjectPasswordProtectionDeploymentTypeEnum private constructor(
         @JvmField val PREVIEW = UpdateProjectPasswordProtectionDeploymentTypeEnum("preview")
         @JvmField
         val PROD_DEPLOYMENT_URLS_AND_ALL_PREVIEWS =
-            UpdateProjectPasswordProtectionDeploymentTypeEnum("prod_deployment_urls_and_all_previews")
+            UpdateProjectPasswordProtectionDeploymentTypeEnum(
+                "prod_deployment_urls_and_all_previews"
+            )
         @JvmField
-        val ALL_EXCEPT_CUSTOM_DOMAINS = UpdateProjectPasswordProtectionDeploymentTypeEnum("all_except_custom_domains")
-
-        @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = UpdateProjectPasswordProtectionDeploymentTypeEnum(value)
-    }
-}
-
-class UpdateProjectResourceConfigBuildMachineElasticReasonEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean =
-        other is UpdateProjectResourceConfigBuildMachineElasticReasonEnum && value == other.value
-    override fun hashCode(): Int = value.hashCode()
-    override fun toString(): String = value
-
-    companion object {
-
-        @JvmField val OOM_FAILURE = UpdateProjectResourceConfigBuildMachineElasticReasonEnum("oom-failure")
-        @JvmField val ENOSPC_FAILURE = UpdateProjectResourceConfigBuildMachineElasticReasonEnum("enospc-failure")
-        @JvmField
-        val BUILD_TIMEOUT_FAILURE = UpdateProjectResourceConfigBuildMachineElasticReasonEnum("build-timeout-failure")
-        @JvmField val BASIC_FLOOR = UpdateProjectResourceConfigBuildMachineElasticReasonEnum("basic-floor")
-        @JvmField val HIGH_PEAK_MEMORY = UpdateProjectResourceConfigBuildMachineElasticReasonEnum("high-peak-memory")
-        @JvmField
-        val SUSTAINED_HIGH_CPU = UpdateProjectResourceConfigBuildMachineElasticReasonEnum("sustained-high-cpu")
-        @JvmField val HIGH_PEAK_DISK = UpdateProjectResourceConfigBuildMachineElasticReasonEnum("high-peak-disk")
-        @JvmField
-        val LONG_BUILD_DURATION = UpdateProjectResourceConfigBuildMachineElasticReasonEnum("long-build-duration")
-        @JvmField
-        val SHORT_BUILD_DURATION = UpdateProjectResourceConfigBuildMachineElasticReasonEnum("short-build-duration")
-        @JvmField val ENTERPRISE_FLOOR = UpdateProjectResourceConfigBuildMachineElasticReasonEnum("enterprise-floor")
-
-        @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = UpdateProjectResourceConfigBuildMachineElasticReasonEnum(value)
-    }
-}
-
-class UpdateProjectResourceConfigBuildMachineElasticTransitionDirectionEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean =
-        other is UpdateProjectResourceConfigBuildMachineElasticTransitionDirectionEnum && value == other.value
-    override fun hashCode(): Int = value.hashCode()
-    override fun toString(): String = value
-
-    companion object {
-
-        @JvmField val UPGRADE = UpdateProjectResourceConfigBuildMachineElasticTransitionDirectionEnum("upgrade")
-        @JvmField val DOWNGRADE = UpdateProjectResourceConfigBuildMachineElasticTransitionDirectionEnum("downgrade")
+        val ALL_EXCEPT_CUSTOM_DOMAINS =
+            UpdateProjectPasswordProtectionDeploymentTypeEnum("all_except_custom_domains")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = UpdateProjectResourceConfigBuildMachineElasticTransitionDirectionEnum(value)
+        fun fromValue(value: String) = UpdateProjectPasswordProtectionDeploymentTypeEnum(value)
     }
 }
 
-class UpdateProjectResourceConfigBuildMachineSelectionEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class UpdateProjectResourceConfigBuildMachineElasticReasonEnum
+private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is UpdateProjectResourceConfigBuildMachineElasticReasonEnum && value == other.value
+
+    override fun hashCode(): Int = value.hashCode()
+
+    override fun toString(): String = value
+
+    companion object {
+
+        @JvmField
+        val OOM_FAILURE = UpdateProjectResourceConfigBuildMachineElasticReasonEnum("oom-failure")
+        @JvmField
+        val ENOSPC_FAILURE =
+            UpdateProjectResourceConfigBuildMachineElasticReasonEnum("enospc-failure")
+        @JvmField
+        val BUILD_TIMEOUT_FAILURE =
+            UpdateProjectResourceConfigBuildMachineElasticReasonEnum("build-timeout-failure")
+        @JvmField
+        val BASIC_FLOOR = UpdateProjectResourceConfigBuildMachineElasticReasonEnum("basic-floor")
+        @JvmField
+        val HIGH_PEAK_MEMORY =
+            UpdateProjectResourceConfigBuildMachineElasticReasonEnum("high-peak-memory")
+        @JvmField
+        val SUSTAINED_HIGH_CPU =
+            UpdateProjectResourceConfigBuildMachineElasticReasonEnum("sustained-high-cpu")
+        @JvmField
+        val HIGH_PEAK_DISK =
+            UpdateProjectResourceConfigBuildMachineElasticReasonEnum("high-peak-disk")
+        @JvmField
+        val LONG_BUILD_DURATION =
+            UpdateProjectResourceConfigBuildMachineElasticReasonEnum("long-build-duration")
+        @JvmField
+        val SHORT_BUILD_DURATION =
+            UpdateProjectResourceConfigBuildMachineElasticReasonEnum("short-build-duration")
+        @JvmField
+        val ENTERPRISE_FLOOR =
+            UpdateProjectResourceConfigBuildMachineElasticReasonEnum("enterprise-floor")
+
+        @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+        @JvmStatic
+        fun fromValue(value: String) =
+            UpdateProjectResourceConfigBuildMachineElasticReasonEnum(value)
+    }
+}
+
+class UpdateProjectResourceConfigBuildMachineElasticTransitionDirectionEnum
+private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is UpdateProjectResourceConfigBuildMachineElasticTransitionDirectionEnum &&
+            value == other.value
+
+    override fun hashCode(): Int = value.hashCode()
+
+    override fun toString(): String = value
+
+    companion object {
+
+        @JvmField
+        val UPGRADE =
+            UpdateProjectResourceConfigBuildMachineElasticTransitionDirectionEnum("upgrade")
+        @JvmField
+        val DOWNGRADE =
+            UpdateProjectResourceConfigBuildMachineElasticTransitionDirectionEnum("downgrade")
+
+        @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+        @JvmStatic
+        fun fromValue(value: String) =
+            UpdateProjectResourceConfigBuildMachineElasticTransitionDirectionEnum(value)
+    }
+}
+
+class UpdateProjectResourceConfigBuildMachineSelectionEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is UpdateProjectResourceConfigBuildMachineSelectionEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -275,56 +315,71 @@ class UpdateProjectResourceConfigBuildMachineSelectionEnum private constructor(
         @JvmField val FIXED = UpdateProjectResourceConfigBuildMachineSelectionEnum("fixed")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = UpdateProjectResourceConfigBuildMachineSelectionEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = UpdateProjectResourceConfigBuildMachineSelectionEnum(value)
     }
 }
 
-class UpdateProjectResourceConfigBuildQueueConfigurationEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class UpdateProjectResourceConfigBuildQueueConfigurationEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is UpdateProjectResourceConfigBuildQueueConfigurationEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val SKIP_NAMESPACE_QUEUE = UpdateProjectResourceConfigBuildQueueConfigurationEnum("SKIP_NAMESPACE_QUEUE")
+        val SKIP_NAMESPACE_QUEUE =
+            UpdateProjectResourceConfigBuildQueueConfigurationEnum("SKIP_NAMESPACE_QUEUE")
         @JvmField
-        val WAIT_FOR_NAMESPACE_QUEUE = UpdateProjectResourceConfigBuildQueueConfigurationEnum("WAIT_FOR_NAMESPACE_QUEUE")
+        val WAIT_FOR_NAMESPACE_QUEUE =
+            UpdateProjectResourceConfigBuildQueueConfigurationEnum("WAIT_FOR_NAMESPACE_QUEUE")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = UpdateProjectResourceConfigBuildQueueConfigurationEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = UpdateProjectResourceConfigBuildQueueConfigurationEnum(value)
     }
 }
 
-class UpdateProjectResourceConfigFunctionDefaultMemoryTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class UpdateProjectResourceConfigFunctionDefaultMemoryTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is UpdateProjectResourceConfigFunctionDefaultMemoryTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val STANDARD_LEGACY = UpdateProjectResourceConfigFunctionDefaultMemoryTypeEnum("standard_legacy")
-        @JvmField val STANDARD = UpdateProjectResourceConfigFunctionDefaultMemoryTypeEnum("standard")
-        @JvmField val PERFORMANCE = UpdateProjectResourceConfigFunctionDefaultMemoryTypeEnum("performance")
-        @JvmField val PERFORMANCE_XL = UpdateProjectResourceConfigFunctionDefaultMemoryTypeEnum("performance_xl")
+        @JvmField
+        val STANDARD_LEGACY =
+            UpdateProjectResourceConfigFunctionDefaultMemoryTypeEnum("standard_legacy")
+        @JvmField
+        val STANDARD = UpdateProjectResourceConfigFunctionDefaultMemoryTypeEnum("standard")
+        @JvmField
+        val PERFORMANCE = UpdateProjectResourceConfigFunctionDefaultMemoryTypeEnum("performance")
+        @JvmField
+        val PERFORMANCE_XL =
+            UpdateProjectResourceConfigFunctionDefaultMemoryTypeEnum("performance_xl")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = UpdateProjectResourceConfigFunctionDefaultMemoryTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            UpdateProjectResourceConfigFunctionDefaultMemoryTypeEnum(value)
     }
 }
 
-class UpdateProjectSandboxFailoverRegionsItemEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class UpdateProjectSandboxFailoverRegionsItemEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is UpdateProjectSandboxFailoverRegionsItemEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -350,18 +405,18 @@ class UpdateProjectSandboxFailoverRegionsItemEnum private constructor(
         @JvmField val KIX1 = UpdateProjectSandboxFailoverRegionsItemEnum("kix1")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = UpdateProjectSandboxFailoverRegionsItemEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = UpdateProjectSandboxFailoverRegionsItemEnum(value)
     }
 }
 
-/**
- * The Vercel region sandboxes in this project are created in by default.
- */
-class UpdateProjectSandboxRegionEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is UpdateProjectSandboxRegionEnum && value == other.value
+/** The Vercel region sandboxes in this project are created in by default. */
+class UpdateProjectSandboxRegionEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is UpdateProjectSandboxRegionEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -387,19 +442,22 @@ class UpdateProjectSandboxRegionEnum private constructor(
         @JvmField val KIX1 = UpdateProjectSandboxRegionEnum("kix1")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = UpdateProjectSandboxRegionEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = UpdateProjectSandboxRegionEnum(value)
     }
 }
 
 /**
- * Specify if the Vercel Authentication (SSO Protection) will apply to every Deployment Target or just Preview
+ * Specify if the Vercel Authentication (SSO Protection) will apply to every Deployment Target or
+ * just Preview
  */
-class UpdateProjectSsoProtectionDeploymentTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class UpdateProjectSsoProtectionDeploymentTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is UpdateProjectSsoProtectionDeploymentTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -410,23 +468,26 @@ class UpdateProjectSsoProtectionDeploymentTypeEnum private constructor(
         val PROD_DEPLOYMENT_URLS_AND_ALL_PREVIEWS =
             UpdateProjectSsoProtectionDeploymentTypeEnum("prod_deployment_urls_and_all_previews")
         @JvmField
-        val ALL_EXCEPT_CUSTOM_DOMAINS = UpdateProjectSsoProtectionDeploymentTypeEnum("all_except_custom_domains")
+        val ALL_EXCEPT_CUSTOM_DOMAINS =
+            UpdateProjectSsoProtectionDeploymentTypeEnum("all_except_custom_domains")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = UpdateProjectSsoProtectionDeploymentTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = UpdateProjectSsoProtectionDeploymentTypeEnum(value)
     }
 }
 
 /**
- * Tracing destination this rule applies to. Derived server-side when project tracing is computed; accepted here so a
- * computed config can round-trip through this endpoint.
+ * Tracing destination this rule applies to. Derived server-side when project tracing is computed;
+ * accepted here so a computed config can round-trip through this endpoint.
  */
-class UpdateProjectTracingSamplingRulesItemDestinationEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class UpdateProjectTracingSamplingRulesItemDestinationEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is UpdateProjectTracingSamplingRulesItemDestinationEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -435,19 +496,19 @@ class UpdateProjectTracingSamplingRulesItemDestinationEnum private constructor(
         @JvmField val EXTERNAL = UpdateProjectTracingSamplingRulesItemDestinationEnum("external")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = UpdateProjectTracingSamplingRulesItemDestinationEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = UpdateProjectTracingSamplingRulesItemDestinationEnum(value)
     }
 }
 
-/**
- * Environment to apply sampling to
- */
-class UpdateProjectTracingSamplingRulesItemEnvEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** Environment to apply sampling to */
+class UpdateProjectTracingSamplingRulesItemEnvEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is UpdateProjectTracingSamplingRulesItemEnvEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -456,19 +517,19 @@ class UpdateProjectTracingSamplingRulesItemEnvEnum private constructor(
         @JvmField val PREVIEW = UpdateProjectTracingSamplingRulesItemEnvEnum("preview")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = UpdateProjectTracingSamplingRulesItemEnvEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = UpdateProjectTracingSamplingRulesItemEnvEnum(value)
     }
 }
 
-/**
- * Specify if the Trusted IPs will apply to every Deployment Target or just Preview
- */
-class UpdateProjectTrustedIpsDeploymentTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** Specify if the Trusted IPs will apply to every Deployment Target or just Preview */
+class UpdateProjectTrustedIpsDeploymentTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is UpdateProjectTrustedIpsDeploymentTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -479,72 +540,91 @@ class UpdateProjectTrustedIpsDeploymentTypeEnum private constructor(
         @JvmField
         val PROD_DEPLOYMENT_URLS_AND_ALL_PREVIEWS =
             UpdateProjectTrustedIpsDeploymentTypeEnum("prod_deployment_urls_and_all_previews")
-        @JvmField val ALL_EXCEPT_CUSTOM_DOMAINS = UpdateProjectTrustedIpsDeploymentTypeEnum("all_except_custom_domains")
-
-        @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = UpdateProjectTrustedIpsDeploymentTypeEnum(value)
-    }
-}
-
-class UpdateProjectTrustedSourcesOidcProvidersValueItemToPresetEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean =
-        other is UpdateProjectTrustedSourcesOidcProvidersValueItemToPresetEnum && value == other.value
-    override fun hashCode(): Int = value.hashCode()
-    override fun toString(): String = value
-
-    companion object {
-
-        @JvmField val ALL_CUSTOM = UpdateProjectTrustedSourcesOidcProvidersValueItemToPresetEnum("all-custom")
-
-        @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = UpdateProjectTrustedSourcesOidcProvidersValueItemToPresetEnum(value)
-    }
-}
-
-class UpdateProjectTrustedSourcesProjectsValueCustomAllowItemFromPresetEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean =
-        other is UpdateProjectTrustedSourcesProjectsValueCustomAllowItemFromPresetEnum && value == other.value
-    override fun hashCode(): Int = value.hashCode()
-    override fun toString(): String = value
-
-    companion object {
-
-        @JvmField val ALL_CUSTOM = UpdateProjectTrustedSourcesProjectsValueCustomAllowItemFromPresetEnum("all-custom")
+        @JvmField
+        val ALL_EXCEPT_CUSTOM_DOMAINS =
+            UpdateProjectTrustedIpsDeploymentTypeEnum("all_except_custom_domains")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = UpdateProjectTrustedSourcesProjectsValueCustomAllowItemFromPresetEnum(value)
+        fun fromValue(value: String) = UpdateProjectTrustedIpsDeploymentTypeEnum(value)
     }
 }
 
-class UpdateProjectTrustedSourcesProjectsValueCustomAllowItemToPresetEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class UpdateProjectTrustedSourcesOidcProvidersValueItemToPresetEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is UpdateProjectTrustedSourcesProjectsValueCustomAllowItemToPresetEnum && value == other.value
+        other is UpdateProjectTrustedSourcesOidcProvidersValueItemToPresetEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val ALL_CUSTOM = UpdateProjectTrustedSourcesProjectsValueCustomAllowItemToPresetEnum("all-custom")
+        @JvmField
+        val ALL_CUSTOM = UpdateProjectTrustedSourcesOidcProvidersValueItemToPresetEnum("all-custom")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = UpdateProjectTrustedSourcesProjectsValueCustomAllowItemToPresetEnum(value)
+        fun fromValue(value: String) =
+            UpdateProjectTrustedSourcesOidcProvidersValueItemToPresetEnum(value)
     }
 }
 
-class UpdateProjectResponseAliasItemConfiguredByEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class UpdateProjectTrustedSourcesProjectsValueCustomAllowItemFromPresetEnum
+private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is UpdateProjectTrustedSourcesProjectsValueCustomAllowItemFromPresetEnum &&
+            value == other.value
+
+    override fun hashCode(): Int = value.hashCode()
+
+    override fun toString(): String = value
+
+    companion object {
+
+        @JvmField
+        val ALL_CUSTOM =
+            UpdateProjectTrustedSourcesProjectsValueCustomAllowItemFromPresetEnum("all-custom")
+
+        @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+        @JvmStatic
+        fun fromValue(value: String) =
+            UpdateProjectTrustedSourcesProjectsValueCustomAllowItemFromPresetEnum(value)
+    }
+}
+
+class UpdateProjectTrustedSourcesProjectsValueCustomAllowItemToPresetEnum
+private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is UpdateProjectTrustedSourcesProjectsValueCustomAllowItemToPresetEnum &&
+            value == other.value
+
+    override fun hashCode(): Int = value.hashCode()
+
+    override fun toString(): String = value
+
+    companion object {
+
+        @JvmField
+        val ALL_CUSTOM =
+            UpdateProjectTrustedSourcesProjectsValueCustomAllowItemToPresetEnum("all-custom")
+
+        @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+        @JvmStatic
+        fun fromValue(value: String) =
+            UpdateProjectTrustedSourcesProjectsValueCustomAllowItemToPresetEnum(value)
+    }
+}
+
+class UpdateProjectResponseAliasItemConfiguredByEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is UpdateProjectResponseAliasItemConfiguredByEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -555,77 +635,97 @@ class UpdateProjectResponseAliasItemConfiguredByEnum private constructor(
         @JvmField val HTTP = UpdateProjectResponseAliasItemConfiguredByEnum("http")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = UpdateProjectResponseAliasItemConfiguredByEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = UpdateProjectResponseAliasItemConfiguredByEnum(value)
     }
 }
 
-/**
- * The type of matching to perform
- */
-class UpdateProjectResponseAliasItemDeploymentBranchMatcherTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The type of matching to perform */
+class UpdateProjectResponseAliasItemDeploymentBranchMatcherTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is UpdateProjectResponseAliasItemDeploymentBranchMatcherTypeEnum && value == other.value
+        other is UpdateProjectResponseAliasItemDeploymentBranchMatcherTypeEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val ENDSWITH = UpdateProjectResponseAliasItemDeploymentBranchMatcherTypeEnum("endsWith")
-        @JvmField val EQUALS = UpdateProjectResponseAliasItemDeploymentBranchMatcherTypeEnum("equals")
-        @JvmField val STARTSWITH = UpdateProjectResponseAliasItemDeploymentBranchMatcherTypeEnum("startsWith")
+        @JvmField
+        val ENDSWITH = UpdateProjectResponseAliasItemDeploymentBranchMatcherTypeEnum("endsWith")
+        @JvmField
+        val EQUALS = UpdateProjectResponseAliasItemDeploymentBranchMatcherTypeEnum("equals")
+        @JvmField
+        val STARTSWITH = UpdateProjectResponseAliasItemDeploymentBranchMatcherTypeEnum("startsWith")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = UpdateProjectResponseAliasItemDeploymentBranchMatcherTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            UpdateProjectResponseAliasItemDeploymentBranchMatcherTypeEnum(value)
     }
 }
 
-class UpdateProjectResponseAliasItemDeploymentChecksConclusionEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class UpdateProjectResponseAliasItemDeploymentChecksConclusionEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is UpdateProjectResponseAliasItemDeploymentChecksConclusionEnum && value == other.value
+        other is UpdateProjectResponseAliasItemDeploymentChecksConclusionEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val CANCELED = UpdateProjectResponseAliasItemDeploymentChecksConclusionEnum("canceled")
-        @JvmField val FAILED = UpdateProjectResponseAliasItemDeploymentChecksConclusionEnum("failed")
-        @JvmField val SKIPPED = UpdateProjectResponseAliasItemDeploymentChecksConclusionEnum("skipped")
-        @JvmField val SUCCEEDED = UpdateProjectResponseAliasItemDeploymentChecksConclusionEnum("succeeded")
+        @JvmField
+        val CANCELED = UpdateProjectResponseAliasItemDeploymentChecksConclusionEnum("canceled")
+        @JvmField
+        val FAILED = UpdateProjectResponseAliasItemDeploymentChecksConclusionEnum("failed")
+        @JvmField
+        val SKIPPED = UpdateProjectResponseAliasItemDeploymentChecksConclusionEnum("skipped")
+        @JvmField
+        val SUCCEEDED = UpdateProjectResponseAliasItemDeploymentChecksConclusionEnum("succeeded")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = UpdateProjectResponseAliasItemDeploymentChecksConclusionEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            UpdateProjectResponseAliasItemDeploymentChecksConclusionEnum(value)
     }
 }
 
-class UpdateProjectResponseAliasItemDeploymentChecksStateEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class UpdateProjectResponseAliasItemDeploymentChecksStateEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is UpdateProjectResponseAliasItemDeploymentChecksStateEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val COMPLETED = UpdateProjectResponseAliasItemDeploymentChecksStateEnum("completed")
-        @JvmField val REGISTERED = UpdateProjectResponseAliasItemDeploymentChecksStateEnum("registered")
+        @JvmField
+        val COMPLETED = UpdateProjectResponseAliasItemDeploymentChecksStateEnum("completed")
+        @JvmField
+        val REGISTERED = UpdateProjectResponseAliasItemDeploymentChecksStateEnum("registered")
         @JvmField val RUNNING = UpdateProjectResponseAliasItemDeploymentChecksStateEnum("running")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = UpdateProjectResponseAliasItemDeploymentChecksStateEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            UpdateProjectResponseAliasItemDeploymentChecksStateEnum(value)
     }
 }
 
-class UpdateProjectResponseAliasItemDeploymentPlanEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class UpdateProjectResponseAliasItemDeploymentPlanEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is UpdateProjectResponseAliasItemDeploymentPlanEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -635,6 +735,7 @@ class UpdateProjectResponseAliasItemDeploymentPlanEnum private constructor(
         @JvmField val PRO = UpdateProjectResponseAliasItemDeploymentPlanEnum("pro")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = UpdateProjectResponseAliasItemDeploymentPlanEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = UpdateProjectResponseAliasItemDeploymentPlanEnum(value)
     }
 }

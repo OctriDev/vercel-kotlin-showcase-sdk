@@ -16,120 +16,150 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import com.fasterxml.jackson.databind.exc.MismatchedInputException
 import dev.octri.showcase.vercel.SdkResource
 
-class UpdateFirewallConfigBodyWithIdAiBotsAndObjectValueValueActionEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class UpdateFirewallConfigBodyWithIdAiBotsAndObjectValueValueActionEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is UpdateFirewallConfigBodyWithIdAiBotsAndObjectValueValueActionEnum && value == other.value
+        other is UpdateFirewallConfigBodyWithIdAiBotsAndObjectValueValueActionEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField val LOG = UpdateFirewallConfigBodyWithIdAiBotsAndObjectValueValueActionEnum("log")
-        @JvmField val CHALLENGE = UpdateFirewallConfigBodyWithIdAiBotsAndObjectValueValueActionEnum("challenge")
-        @JvmField val DENY = UpdateFirewallConfigBodyWithIdAiBotsAndObjectValueValueActionEnum("deny")
+        @JvmField
+        val CHALLENGE =
+            UpdateFirewallConfigBodyWithIdAiBotsAndObjectValueValueActionEnum("challenge")
+        @JvmField
+        val DENY = UpdateFirewallConfigBodyWithIdAiBotsAndObjectValueValueActionEnum("deny")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = UpdateFirewallConfigBodyWithIdAiBotsAndObjectValueValueActionEnum(value)
+        fun fromValue(value: String) =
+            UpdateFirewallConfigBodyWithIdAiBotsAndObjectValueValueActionEnum(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class UpdateFirewallConfigBodyWithIdAiBotsAndObjectValue(
     val action: String,
     val id: UpdateFirewallConfigBodyWithIdAiBotsAndObjectValueIdEnum,
-    val value: UpdateFirewallConfigBodyWithIdAiBotsAndObjectValueValue
+    val value: UpdateFirewallConfigBodyWithIdAiBotsAndObjectValueValue,
 ) : SdkResource(), UpdateFirewallConfigBody
 
-class UpdateFirewallConfigBodyWithIdAiBotsAndObjectValueIdEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class UpdateFirewallConfigBodyWithIdAiBotsAndObjectValueIdEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is UpdateFirewallConfigBodyWithIdAiBotsAndObjectValueIdEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField val AI_BOTS = UpdateFirewallConfigBodyWithIdAiBotsAndObjectValueIdEnum("ai_bots")
-        @JvmField val BOT_FILTER = UpdateFirewallConfigBodyWithIdAiBotsAndObjectValueIdEnum("bot_filter")
-        @JvmField val BOT_PROTECTION = UpdateFirewallConfigBodyWithIdAiBotsAndObjectValueIdEnum("bot_protection")
-        @JvmField val TRAFFIC_SOURCES = UpdateFirewallConfigBodyWithIdAiBotsAndObjectValueIdEnum("traffic_sources")
-        @JvmField val VERCEL_RULESET = UpdateFirewallConfigBodyWithIdAiBotsAndObjectValueIdEnum("vercel_ruleset")
+        @JvmField
+        val BOT_FILTER = UpdateFirewallConfigBodyWithIdAiBotsAndObjectValueIdEnum("bot_filter")
+        @JvmField
+        val BOT_PROTECTION =
+            UpdateFirewallConfigBodyWithIdAiBotsAndObjectValueIdEnum("bot_protection")
+        @JvmField
+        val TRAFFIC_SOURCES =
+            UpdateFirewallConfigBodyWithIdAiBotsAndObjectValueIdEnum("traffic_sources")
+        @JvmField
+        val VERCEL_RULESET =
+            UpdateFirewallConfigBodyWithIdAiBotsAndObjectValueIdEnum("vercel_ruleset")
         @JvmField val OWASP = UpdateFirewallConfigBodyWithIdAiBotsAndObjectValueIdEnum("owasp")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = UpdateFirewallConfigBodyWithIdAiBotsAndObjectValueIdEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            UpdateFirewallConfigBodyWithIdAiBotsAndObjectValueIdEnum(value)
     }
 }
 
 data class UpdateFirewallConfigBodyWithObjectMapValueValueValue(
     val active: Boolean,
-    val action: UpdateFirewallConfigBodyWithObjectMapValueValueValueActionEnum? = null
+    val action: UpdateFirewallConfigBodyWithObjectMapValueValueValueActionEnum? = null,
 ) : SdkResource()
 
-class UpdateFirewallConfigBodyWithObjectMapValueValueValueActionEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class UpdateFirewallConfigBodyWithObjectMapValueValueValueActionEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is UpdateFirewallConfigBodyWithObjectMapValueValueValueActionEnum && value == other.value
+        other is UpdateFirewallConfigBodyWithObjectMapValueValueValueActionEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField val LOG = UpdateFirewallConfigBodyWithObjectMapValueValueValueActionEnum("log")
-        @JvmField val CHALLENGE = UpdateFirewallConfigBodyWithObjectMapValueValueValueActionEnum("challenge")
+        @JvmField
+        val CHALLENGE = UpdateFirewallConfigBodyWithObjectMapValueValueValueActionEnum("challenge")
         @JvmField val DENY = UpdateFirewallConfigBodyWithObjectMapValueValueValueActionEnum("deny")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = UpdateFirewallConfigBodyWithObjectMapValueValueValueActionEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            UpdateFirewallConfigBodyWithObjectMapValueValueValueActionEnum(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class UpdateFirewallConfigBodyWithObjectMapValue(
     val action: String,
     val id: UpdateFirewallConfigBodyWithObjectMapValueIdEnum,
-    val value: Map<String, UpdateFirewallConfigBodyWithObjectMapValueValueValue>
+    val value: Map<String, UpdateFirewallConfigBodyWithObjectMapValueValueValue>,
 ) : SdkResource(), UpdateFirewallConfigBody
 
-class UpdateFirewallConfigBodyWithObjectMapValueIdEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class UpdateFirewallConfigBodyWithObjectMapValueIdEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is UpdateFirewallConfigBodyWithObjectMapValueIdEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField val AI_BOTS = UpdateFirewallConfigBodyWithObjectMapValueIdEnum("ai_bots")
         @JvmField val BOT_FILTER = UpdateFirewallConfigBodyWithObjectMapValueIdEnum("bot_filter")
-        @JvmField val BOT_PROTECTION = UpdateFirewallConfigBodyWithObjectMapValueIdEnum("bot_protection")
-        @JvmField val TRAFFIC_SOURCES = UpdateFirewallConfigBodyWithObjectMapValueIdEnum("traffic_sources")
-        @JvmField val VERCEL_RULESET = UpdateFirewallConfigBodyWithObjectMapValueIdEnum("vercel_ruleset")
+        @JvmField
+        val BOT_PROTECTION = UpdateFirewallConfigBodyWithObjectMapValueIdEnum("bot_protection")
+        @JvmField
+        val TRAFFIC_SOURCES = UpdateFirewallConfigBodyWithObjectMapValueIdEnum("traffic_sources")
+        @JvmField
+        val VERCEL_RULESET = UpdateFirewallConfigBodyWithObjectMapValueIdEnum("vercel_ruleset")
         @JvmField val OWASP = UpdateFirewallConfigBodyWithObjectMapValueIdEnum("owasp")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = UpdateFirewallConfigBodyWithObjectMapValueIdEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = UpdateFirewallConfigBodyWithObjectMapValueIdEnum(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class UpdateFirewallConfigBodyWithBooleanValue(
     val action: String,
     val value: Boolean,
-    val id: String? = null
+    val id: String? = null,
 ) : SdkResource(), UpdateFirewallConfigBody
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class UpdateFirewallConfigBodyWithStringListValue(
     val action: String,
     val value: List<String>,
-    val id: String? = null
+    val id: String? = null,
 ) : SdkResource(), UpdateFirewallConfigBody
 
 @JsonDeserialize(using = UpdateFirewallConfigBody.Deserializer::class)
@@ -142,47 +172,57 @@ sealed interface UpdateFirewallConfigBody {
         ): UpdateFirewallConfigBody {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val objectTypes: List<Class<out UpdateFirewallConfigBody>> = listOf(
-                UpdateFirewallConfigBodyFirewallEnabled::class.java,
-                UpdateFirewallConfigBodyRulesInsert::class.java,
-                UpdateFirewallConfigBodyRulesUpdate::class.java,
-                UpdateFirewallConfigBodyRulesRemove::class.java,
-                UpdateFirewallConfigBodyRulesPriority::class.java,
-                UpdateFirewallConfigBodyCrsUpdate::class.java,
-                UpdateFirewallConfigBodyCrsDisable::class.java,
-                UpdateFirewallConfigBodyIpInsert::class.java,
-                UpdateFirewallConfigBodyIpUpdate::class.java,
-                UpdateFirewallConfigBodyIpRemove::class.java,
-                UpdateFirewallConfigBodyManagedRulesUpdate::class.java,
-                UpdateFirewallConfigBodyWithActionMitigateRateLimitAndId::class.java,
-                UpdateFirewallConfigBodyWithStringValueAndStringActionAndId::class.java,
-                UpdateFirewallConfigBodyWithNumberValue::class.java,
-                UpdateFirewallConfigBodyWithIdSd::class.java,
-                UpdateFirewallConfigBodyWithStringValueAndOptionalId::class.java,
-                UpdateFirewallConfigBodyWithValueHostnameAndOptionalId::class.java,
-                UpdateFirewallConfigBodyWithValueHostnameAndId::class.java,
-                UpdateFirewallConfigBodyWithIdAiBotsAndObjectValue::class.java,
-                UpdateFirewallConfigBodyWithObjectMapValue::class.java,
-                UpdateFirewallConfigBodyWithBooleanValue::class.java,
-                UpdateFirewallConfigBodyWithStringListValue::class.java
-            )
-            dev.octri.showcase.vercel.sdkObjectBranch(mapper, node, objectTypes)?.let { return it }
+            val objectTypes: List<Class<out UpdateFirewallConfigBody>> =
+                listOf(
+                    UpdateFirewallConfigBodyFirewallEnabled::class.java,
+                    UpdateFirewallConfigBodyRulesInsert::class.java,
+                    UpdateFirewallConfigBodyRulesUpdate::class.java,
+                    UpdateFirewallConfigBodyRulesRemove::class.java,
+                    UpdateFirewallConfigBodyRulesPriority::class.java,
+                    UpdateFirewallConfigBodyCrsUpdate::class.java,
+                    UpdateFirewallConfigBodyCrsDisable::class.java,
+                    UpdateFirewallConfigBodyIpInsert::class.java,
+                    UpdateFirewallConfigBodyIpUpdate::class.java,
+                    UpdateFirewallConfigBodyIpRemove::class.java,
+                    UpdateFirewallConfigBodyManagedRulesUpdate::class.java,
+                    UpdateFirewallConfigBodyWithActionMitigateRateLimitAndId::class.java,
+                    UpdateFirewallConfigBodyWithStringValueAndStringActionAndId::class.java,
+                    UpdateFirewallConfigBodyWithNumberValue::class.java,
+                    UpdateFirewallConfigBodyWithIdSd::class.java,
+                    UpdateFirewallConfigBodyWithStringValueAndOptionalId::class.java,
+                    UpdateFirewallConfigBodyWithValueHostnameAndOptionalId::class.java,
+                    UpdateFirewallConfigBodyWithValueHostnameAndId::class.java,
+                    UpdateFirewallConfigBodyWithIdAiBotsAndObjectValue::class.java,
+                    UpdateFirewallConfigBodyWithObjectMapValue::class.java,
+                    UpdateFirewallConfigBodyWithBooleanValue::class.java,
+                    UpdateFirewallConfigBodyWithStringListValue::class.java,
+                )
+            dev.octri.showcase.vercel.sdkObjectBranch(mapper, node, objectTypes)?.let {
+                return it
+            }
             return when {
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    UpdateFirewallConfigBody::class.java,
-                    "no UpdateFirewallConfigBody branch accepts this payload")
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        UpdateFirewallConfigBody::class.java,
+                        "no UpdateFirewallConfigBody branch accepts this payload",
+                    )
             }
         }
     }
 }
 
 @JsonDeserialize(
-    using = UpdateFirewallConfigBodyCrsUpdateValueConditionGroupItemConditionsItemValue.Deserializer::class
+    using =
+        UpdateFirewallConfigBodyCrsUpdateValueConditionGroupItemConditionsItemValue
+            .Deserializer::class
 )
 sealed interface UpdateFirewallConfigBodyCrsUpdateValueConditionGroupItemConditionsItemValue {
     /** Chooses the branch this payload is shaped like. */
-    class Deserializer : JsonDeserializer<UpdateFirewallConfigBodyCrsUpdateValueConditionGroupItemConditionsItemValue>() {
+    class Deserializer :
+        JsonDeserializer<
+            UpdateFirewallConfigBodyCrsUpdateValueConditionGroupItemConditionsItemValue
+        >() {
         override fun deserialize(
             parser: JsonParser,
             context: DeserializationContext,
@@ -190,42 +230,67 @@ sealed interface UpdateFirewallConfigBodyCrsUpdateValueConditionGroupItemConditi
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                node.isArray -> ListValue(mapper.convertValue(node, object : TypeReference<List<String>>() {}))
-                node.isNumber -> DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    UpdateFirewallConfigBodyCrsUpdateValueConditionGroupItemConditionsItemValue::class.java,
-                    "no UpdateFirewallConfigBodyCrsUpdateValueConditionGroupItemConditionsItemValue branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                node.isArray ->
+                    ListValue(mapper.convertValue(node, object : TypeReference<List<String>>() {}))
+                node.isNumber ->
+                    DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        UpdateFirewallConfigBodyCrsUpdateValueConditionGroupItemConditionsItemValue::class
+                            .java,
+                        "no UpdateFirewallConfigBodyCrsUpdateValueConditionGroupItemConditionsItemValue branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class StringValue(@get:JsonValue val value: String) : UpdateFirewallConfigBodyCrsUpdateValueConditionGroupItemConditionsItemValue
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class StringValue(@get:JsonValue val value: String) :
+        UpdateFirewallConfigBodyCrsUpdateValueConditionGroupItemConditionsItemValue
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class ListValue(@get:JsonValue val value: List<String>) : UpdateFirewallConfigBodyCrsUpdateValueConditionGroupItemConditionsItemValue
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class ListValue(@get:JsonValue val value: List<String>) :
+        UpdateFirewallConfigBodyCrsUpdateValueConditionGroupItemConditionsItemValue
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class DoubleValue(@get:JsonValue val value: Double) : UpdateFirewallConfigBodyCrsUpdateValueConditionGroupItemConditionsItemValue
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class DoubleValue(@get:JsonValue val value: Double) :
+        UpdateFirewallConfigBodyCrsUpdateValueConditionGroupItemConditionsItemValue
 
     companion object {
-        fun of(value: String): UpdateFirewallConfigBodyCrsUpdateValueConditionGroupItemConditionsItemValue =
+        fun of(
+            value: String
+        ): UpdateFirewallConfigBodyCrsUpdateValueConditionGroupItemConditionsItemValue =
             StringValue(value)
-        fun of(value: List<String>): UpdateFirewallConfigBodyCrsUpdateValueConditionGroupItemConditionsItemValue =
+
+        fun of(
+            value: List<String>
+        ): UpdateFirewallConfigBodyCrsUpdateValueConditionGroupItemConditionsItemValue =
             ListValue(value)
-        fun of(value: Double): UpdateFirewallConfigBodyCrsUpdateValueConditionGroupItemConditionsItemValue =
+
+        fun of(
+            value: Double
+        ): UpdateFirewallConfigBodyCrsUpdateValueConditionGroupItemConditionsItemValue =
             DoubleValue(value)
     }
 }
 
 @JsonDeserialize(
-    using = UpdateFirewallConfigBodyFirewallEnabledValueConditionGroupItemConditionsItemValue.Deserializer::class
+    using =
+        UpdateFirewallConfigBodyFirewallEnabledValueConditionGroupItemConditionsItemValue
+            .Deserializer::class
 )
 sealed interface UpdateFirewallConfigBodyFirewallEnabledValueConditionGroupItemConditionsItemValue {
     /** Chooses the branch this payload is shaped like. */
-    class Deserializer : JsonDeserializer<UpdateFirewallConfigBodyFirewallEnabledValueConditionGroupItemConditionsItemValue>() {
+    class Deserializer :
+        JsonDeserializer<
+            UpdateFirewallConfigBodyFirewallEnabledValueConditionGroupItemConditionsItemValue
+        >() {
         override fun deserialize(
             parser: JsonParser,
             context: DeserializationContext,
@@ -233,81 +298,123 @@ sealed interface UpdateFirewallConfigBodyFirewallEnabledValueConditionGroupItemC
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                node.isArray -> ListValue(mapper.convertValue(node, object : TypeReference<List<String>>() {}))
-                node.isNumber -> DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    UpdateFirewallConfigBodyFirewallEnabledValueConditionGroupItemConditionsItemValue::class.java,
-                    "no UpdateFirewallConfigBodyFirewallEnabledValueConditionGroupItemConditionsItemValue branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                node.isArray ->
+                    ListValue(mapper.convertValue(node, object : TypeReference<List<String>>() {}))
+                node.isNumber ->
+                    DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        UpdateFirewallConfigBodyFirewallEnabledValueConditionGroupItemConditionsItemValue::class
+                            .java,
+                        "no UpdateFirewallConfigBodyFirewallEnabledValueConditionGroupItemConditionsItemValue branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class StringValue(@get:JsonValue val value: String) : UpdateFirewallConfigBodyFirewallEnabledValueConditionGroupItemConditionsItemValue
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class StringValue(@get:JsonValue val value: String) :
+        UpdateFirewallConfigBodyFirewallEnabledValueConditionGroupItemConditionsItemValue
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class ListValue(@get:JsonValue val value: List<String>) : UpdateFirewallConfigBodyFirewallEnabledValueConditionGroupItemConditionsItemValue
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class ListValue(@get:JsonValue val value: List<String>) :
+        UpdateFirewallConfigBodyFirewallEnabledValueConditionGroupItemConditionsItemValue
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class DoubleValue(@get:JsonValue val value: Double) : UpdateFirewallConfigBodyFirewallEnabledValueConditionGroupItemConditionsItemValue
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class DoubleValue(@get:JsonValue val value: Double) :
+        UpdateFirewallConfigBodyFirewallEnabledValueConditionGroupItemConditionsItemValue
 
     companion object {
-        fun of(value: String): UpdateFirewallConfigBodyFirewallEnabledValueConditionGroupItemConditionsItemValue =
+        fun of(
+            value: String
+        ): UpdateFirewallConfigBodyFirewallEnabledValueConditionGroupItemConditionsItemValue =
             StringValue(value)
-        fun of(value: List<String>): UpdateFirewallConfigBodyFirewallEnabledValueConditionGroupItemConditionsItemValue =
+
+        fun of(
+            value: List<String>
+        ): UpdateFirewallConfigBodyFirewallEnabledValueConditionGroupItemConditionsItemValue =
             ListValue(value)
-        fun of(value: Double): UpdateFirewallConfigBodyFirewallEnabledValueConditionGroupItemConditionsItemValue =
+
+        fun of(
+            value: Double
+        ): UpdateFirewallConfigBodyFirewallEnabledValueConditionGroupItemConditionsItemValue =
             DoubleValue(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class UpdateFirewallConfigBodyManagedRulesUpdateValueActionMitigateRateLimitObject(
     val algo: UpdateFirewallConfigBodyManagedRulesUpdateValueActionMitigateRateLimitObjectAlgoEnum,
     val window: Double,
     val limit: Double,
     val keys: List<String>,
-    val action: String? = null
+    val action: String? = null,
 ) : SdkResource(), UpdateFirewallConfigBodyManagedRulesUpdateValueActionMitigateRateLimit
 
-class UpdateFirewallConfigBodyManagedRulesUpdateValueActionMitigateRateLimitObjectAlgoEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class UpdateFirewallConfigBodyManagedRulesUpdateValueActionMitigateRateLimitObjectAlgoEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is UpdateFirewallConfigBodyManagedRulesUpdateValueActionMitigateRateLimitObjectAlgoEnum &&
+        other is
+            UpdateFirewallConfigBodyManagedRulesUpdateValueActionMitigateRateLimitObjectAlgoEnum &&
             value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val FIXED_WINDOW = UpdateFirewallConfigBodyManagedRulesUpdateValueActionMitigateRateLimitObjectAlgoEnum("fixed_window")
+        val FIXED_WINDOW =
+            UpdateFirewallConfigBodyManagedRulesUpdateValueActionMitigateRateLimitObjectAlgoEnum(
+                "fixed_window"
+            )
         @JvmField
-        val TOKEN_BUCKET = UpdateFirewallConfigBodyManagedRulesUpdateValueActionMitigateRateLimitObjectAlgoEnum("token_bucket")
+        val TOKEN_BUCKET =
+            UpdateFirewallConfigBodyManagedRulesUpdateValueActionMitigateRateLimitObjectAlgoEnum(
+                "token_bucket"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = UpdateFirewallConfigBodyManagedRulesUpdateValueActionMitigateRateLimitObjectAlgoEnum(value)
+        fun fromValue(value: String) =
+            UpdateFirewallConfigBodyManagedRulesUpdateValueActionMitigateRateLimitObjectAlgoEnum(
+                value
+            )
     }
 }
 
-@JsonDeserialize(using = UpdateFirewallConfigBodyManagedRulesUpdateValueActionMitigateRateLimit.Deserializer::class)
+@JsonDeserialize(
+    using =
+        UpdateFirewallConfigBodyManagedRulesUpdateValueActionMitigateRateLimit.Deserializer::class
+)
 sealed interface UpdateFirewallConfigBodyManagedRulesUpdateValueActionMitigateRateLimit {
     /** Chooses the branch this payload is shaped like. */
-    class Deserializer : JsonDeserializer<UpdateFirewallConfigBodyManagedRulesUpdateValueActionMitigateRateLimit>() {
+    class Deserializer :
+        JsonDeserializer<UpdateFirewallConfigBodyManagedRulesUpdateValueActionMitigateRateLimit>() {
         override fun deserialize(
             parser: JsonParser,
             context: DeserializationContext,
         ): UpdateFirewallConfigBodyManagedRulesUpdateValueActionMitigateRateLimit {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val objectTypes: List<Class<out UpdateFirewallConfigBodyManagedRulesUpdateValueActionMitigateRateLimit>> =
+            val objectTypes:
+                List<
+                    Class<
+                        out UpdateFirewallConfigBodyManagedRulesUpdateValueActionMitigateRateLimit
+                    >
+                > =
                 listOf(
-                UpdateFirewallConfigBodyManagedRulesUpdateValueActionMitigateRateLimitObject::class.java
-            )
+                    UpdateFirewallConfigBodyManagedRulesUpdateValueActionMitigateRateLimitObject::class
+                        .java
+                )
             for (objectType in objectTypes) {
                 try {
                     return mapper.convertValue(node, objectType)
@@ -316,44 +423,61 @@ sealed interface UpdateFirewallConfigBodyManagedRulesUpdateValueActionMitigateRa
                 }
             }
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    UpdateFirewallConfigBodyManagedRulesUpdateValueActionMitigateRateLimit::class.java,
-                    "no UpdateFirewallConfigBodyManagedRulesUpdateValueActionMitigateRateLimit branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        UpdateFirewallConfigBodyManagedRulesUpdateValueActionMitigateRateLimit::class
+                            .java,
+                        "no UpdateFirewallConfigBodyManagedRulesUpdateValueActionMitigateRateLimit branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class StringValue(@get:JsonValue val value: String) : UpdateFirewallConfigBodyManagedRulesUpdateValueActionMitigateRateLimit
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class StringValue(@get:JsonValue val value: String) :
+        UpdateFirewallConfigBodyManagedRulesUpdateValueActionMitigateRateLimit
 
     companion object {
-        fun of(value: String): UpdateFirewallConfigBodyManagedRulesUpdateValueActionMitigateRateLimit =
+        fun of(
+            value: String
+        ): UpdateFirewallConfigBodyManagedRulesUpdateValueActionMitigateRateLimit =
             StringValue(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class UpdateFirewallConfigBodyManagedRulesUpdateValueActionMitigateRedirectObject(
     val location: String,
-    val permanent: Boolean
+    val permanent: Boolean,
 ) : SdkResource(), UpdateFirewallConfigBodyManagedRulesUpdateValueActionMitigateRedirect
 
-@JsonDeserialize(using = UpdateFirewallConfigBodyManagedRulesUpdateValueActionMitigateRedirect.Deserializer::class)
+@JsonDeserialize(
+    using =
+        UpdateFirewallConfigBodyManagedRulesUpdateValueActionMitigateRedirect.Deserializer::class
+)
 sealed interface UpdateFirewallConfigBodyManagedRulesUpdateValueActionMitigateRedirect {
     /** Chooses the branch this payload is shaped like. */
-    class Deserializer : JsonDeserializer<UpdateFirewallConfigBodyManagedRulesUpdateValueActionMitigateRedirect>() {
+    class Deserializer :
+        JsonDeserializer<UpdateFirewallConfigBodyManagedRulesUpdateValueActionMitigateRedirect>() {
         override fun deserialize(
             parser: JsonParser,
             context: DeserializationContext,
         ): UpdateFirewallConfigBodyManagedRulesUpdateValueActionMitigateRedirect {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val objectTypes: List<Class<out UpdateFirewallConfigBodyManagedRulesUpdateValueActionMitigateRedirect>> =
+            val objectTypes:
+                List<
+                    Class<out UpdateFirewallConfigBodyManagedRulesUpdateValueActionMitigateRedirect>
+                > =
                 listOf(
-                UpdateFirewallConfigBodyManagedRulesUpdateValueActionMitigateRedirectObject::class.java
-            )
+                    UpdateFirewallConfigBodyManagedRulesUpdateValueActionMitigateRedirectObject::class
+                        .java
+                )
             for (objectType in objectTypes) {
                 try {
                     return mapper.convertValue(node, objectType)
@@ -362,30 +486,43 @@ sealed interface UpdateFirewallConfigBodyManagedRulesUpdateValueActionMitigateRe
                 }
             }
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    UpdateFirewallConfigBodyManagedRulesUpdateValueActionMitigateRedirect::class.java,
-                    "no UpdateFirewallConfigBodyManagedRulesUpdateValueActionMitigateRedirect branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        UpdateFirewallConfigBodyManagedRulesUpdateValueActionMitigateRedirect::class
+                            .java,
+                        "no UpdateFirewallConfigBodyManagedRulesUpdateValueActionMitigateRedirect branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class StringValue(@get:JsonValue val value: String) : UpdateFirewallConfigBodyManagedRulesUpdateValueActionMitigateRedirect
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class StringValue(@get:JsonValue val value: String) :
+        UpdateFirewallConfigBodyManagedRulesUpdateValueActionMitigateRedirect
 
     companion object {
-        fun of(value: String): UpdateFirewallConfigBodyManagedRulesUpdateValueActionMitigateRedirect =
+        fun of(
+            value: String
+        ): UpdateFirewallConfigBodyManagedRulesUpdateValueActionMitigateRedirect =
             StringValue(value)
     }
 }
 
 @JsonDeserialize(
-    using = UpdateFirewallConfigBodyManagedRulesUpdateValueConditionGroupItemConditionsItemValue.Deserializer::class
+    using =
+        UpdateFirewallConfigBodyManagedRulesUpdateValueConditionGroupItemConditionsItemValue
+            .Deserializer::class
 )
 sealed interface UpdateFirewallConfigBodyManagedRulesUpdateValueConditionGroupItemConditionsItemValue {
     /** Chooses the branch this payload is shaped like. */
-    class Deserializer : JsonDeserializer<UpdateFirewallConfigBodyManagedRulesUpdateValueConditionGroupItemConditionsItemValue>() {
+    class Deserializer :
+        JsonDeserializer<
+            UpdateFirewallConfigBodyManagedRulesUpdateValueConditionGroupItemConditionsItemValue
+        >() {
         override fun deserialize(
             parser: JsonParser,
             context: DeserializationContext,
@@ -393,42 +530,67 @@ sealed interface UpdateFirewallConfigBodyManagedRulesUpdateValueConditionGroupIt
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                node.isArray -> ListValue(mapper.convertValue(node, object : TypeReference<List<String>>() {}))
-                node.isNumber -> DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    UpdateFirewallConfigBodyManagedRulesUpdateValueConditionGroupItemConditionsItemValue::class.java,
-                    "no UpdateFirewallConfigBodyManagedRulesUpdateValueConditionGroupItemConditionsItemValue branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                node.isArray ->
+                    ListValue(mapper.convertValue(node, object : TypeReference<List<String>>() {}))
+                node.isNumber ->
+                    DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        UpdateFirewallConfigBodyManagedRulesUpdateValueConditionGroupItemConditionsItemValue::class
+                            .java,
+                        "no UpdateFirewallConfigBodyManagedRulesUpdateValueConditionGroupItemConditionsItemValue branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class StringValue(@get:JsonValue val value: String) : UpdateFirewallConfigBodyManagedRulesUpdateValueConditionGroupItemConditionsItemValue
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class StringValue(@get:JsonValue val value: String) :
+        UpdateFirewallConfigBodyManagedRulesUpdateValueConditionGroupItemConditionsItemValue
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class ListValue(@get:JsonValue val value: List<String>) : UpdateFirewallConfigBodyManagedRulesUpdateValueConditionGroupItemConditionsItemValue
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class ListValue(@get:JsonValue val value: List<String>) :
+        UpdateFirewallConfigBodyManagedRulesUpdateValueConditionGroupItemConditionsItemValue
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class DoubleValue(@get:JsonValue val value: Double) : UpdateFirewallConfigBodyManagedRulesUpdateValueConditionGroupItemConditionsItemValue
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class DoubleValue(@get:JsonValue val value: Double) :
+        UpdateFirewallConfigBodyManagedRulesUpdateValueConditionGroupItemConditionsItemValue
 
     companion object {
-        fun of(value: String): UpdateFirewallConfigBodyManagedRulesUpdateValueConditionGroupItemConditionsItemValue =
+        fun of(
+            value: String
+        ): UpdateFirewallConfigBodyManagedRulesUpdateValueConditionGroupItemConditionsItemValue =
             StringValue(value)
-        fun of(value: List<String>): UpdateFirewallConfigBodyManagedRulesUpdateValueConditionGroupItemConditionsItemValue =
+
+        fun of(
+            value: List<String>
+        ): UpdateFirewallConfigBodyManagedRulesUpdateValueConditionGroupItemConditionsItemValue =
             ListValue(value)
-        fun of(value: Double): UpdateFirewallConfigBodyManagedRulesUpdateValueConditionGroupItemConditionsItemValue =
+
+        fun of(
+            value: Double
+        ): UpdateFirewallConfigBodyManagedRulesUpdateValueConditionGroupItemConditionsItemValue =
             DoubleValue(value)
     }
 }
 
 @JsonDeserialize(
-    using = UpdateFirewallConfigBodyRulesInsertValueConditionGroupItemConditionsItemValue.Deserializer::class
+    using =
+        UpdateFirewallConfigBodyRulesInsertValueConditionGroupItemConditionsItemValue
+            .Deserializer::class
 )
 sealed interface UpdateFirewallConfigBodyRulesInsertValueConditionGroupItemConditionsItemValue {
     /** Chooses the branch this payload is shaped like. */
-    class Deserializer : JsonDeserializer<UpdateFirewallConfigBodyRulesInsertValueConditionGroupItemConditionsItemValue>() {
+    class Deserializer :
+        JsonDeserializer<
+            UpdateFirewallConfigBodyRulesInsertValueConditionGroupItemConditionsItemValue
+        >() {
         override fun deserialize(
             parser: JsonParser,
             context: DeserializationContext,
@@ -436,42 +598,67 @@ sealed interface UpdateFirewallConfigBodyRulesInsertValueConditionGroupItemCondi
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                node.isArray -> ListValue(mapper.convertValue(node, object : TypeReference<List<String>>() {}))
-                node.isNumber -> DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    UpdateFirewallConfigBodyRulesInsertValueConditionGroupItemConditionsItemValue::class.java,
-                    "no UpdateFirewallConfigBodyRulesInsertValueConditionGroupItemConditionsItemValue branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                node.isArray ->
+                    ListValue(mapper.convertValue(node, object : TypeReference<List<String>>() {}))
+                node.isNumber ->
+                    DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        UpdateFirewallConfigBodyRulesInsertValueConditionGroupItemConditionsItemValue::class
+                            .java,
+                        "no UpdateFirewallConfigBodyRulesInsertValueConditionGroupItemConditionsItemValue branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class StringValue(@get:JsonValue val value: String) : UpdateFirewallConfigBodyRulesInsertValueConditionGroupItemConditionsItemValue
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class StringValue(@get:JsonValue val value: String) :
+        UpdateFirewallConfigBodyRulesInsertValueConditionGroupItemConditionsItemValue
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class ListValue(@get:JsonValue val value: List<String>) : UpdateFirewallConfigBodyRulesInsertValueConditionGroupItemConditionsItemValue
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class ListValue(@get:JsonValue val value: List<String>) :
+        UpdateFirewallConfigBodyRulesInsertValueConditionGroupItemConditionsItemValue
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class DoubleValue(@get:JsonValue val value: Double) : UpdateFirewallConfigBodyRulesInsertValueConditionGroupItemConditionsItemValue
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class DoubleValue(@get:JsonValue val value: Double) :
+        UpdateFirewallConfigBodyRulesInsertValueConditionGroupItemConditionsItemValue
 
     companion object {
-        fun of(value: String): UpdateFirewallConfigBodyRulesInsertValueConditionGroupItemConditionsItemValue =
+        fun of(
+            value: String
+        ): UpdateFirewallConfigBodyRulesInsertValueConditionGroupItemConditionsItemValue =
             StringValue(value)
-        fun of(value: List<String>): UpdateFirewallConfigBodyRulesInsertValueConditionGroupItemConditionsItemValue =
+
+        fun of(
+            value: List<String>
+        ): UpdateFirewallConfigBodyRulesInsertValueConditionGroupItemConditionsItemValue =
             ListValue(value)
-        fun of(value: Double): UpdateFirewallConfigBodyRulesInsertValueConditionGroupItemConditionsItemValue =
+
+        fun of(
+            value: Double
+        ): UpdateFirewallConfigBodyRulesInsertValueConditionGroupItemConditionsItemValue =
             DoubleValue(value)
     }
 }
 
 @JsonDeserialize(
-    using = UpdateFirewallConfigBodyRulesPriorityValueConditionGroupItemConditionsItemValue.Deserializer::class
+    using =
+        UpdateFirewallConfigBodyRulesPriorityValueConditionGroupItemConditionsItemValue
+            .Deserializer::class
 )
 sealed interface UpdateFirewallConfigBodyRulesPriorityValueConditionGroupItemConditionsItemValue {
     /** Chooses the branch this payload is shaped like. */
-    class Deserializer : JsonDeserializer<UpdateFirewallConfigBodyRulesPriorityValueConditionGroupItemConditionsItemValue>() {
+    class Deserializer :
+        JsonDeserializer<
+            UpdateFirewallConfigBodyRulesPriorityValueConditionGroupItemConditionsItemValue
+        >() {
         override fun deserialize(
             parser: JsonParser,
             context: DeserializationContext,
@@ -479,83 +666,129 @@ sealed interface UpdateFirewallConfigBodyRulesPriorityValueConditionGroupItemCon
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                node.isArray -> ListValue(mapper.convertValue(node, object : TypeReference<List<String>>() {}))
-                node.isNumber -> DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    UpdateFirewallConfigBodyRulesPriorityValueConditionGroupItemConditionsItemValue::class.java,
-                    "no UpdateFirewallConfigBodyRulesPriorityValueConditionGroupItemConditionsItemValue branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                node.isArray ->
+                    ListValue(mapper.convertValue(node, object : TypeReference<List<String>>() {}))
+                node.isNumber ->
+                    DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        UpdateFirewallConfigBodyRulesPriorityValueConditionGroupItemConditionsItemValue::class
+                            .java,
+                        "no UpdateFirewallConfigBodyRulesPriorityValueConditionGroupItemConditionsItemValue branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class StringValue(@get:JsonValue val value: String) : UpdateFirewallConfigBodyRulesPriorityValueConditionGroupItemConditionsItemValue
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class StringValue(@get:JsonValue val value: String) :
+        UpdateFirewallConfigBodyRulesPriorityValueConditionGroupItemConditionsItemValue
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class ListValue(@get:JsonValue val value: List<String>) : UpdateFirewallConfigBodyRulesPriorityValueConditionGroupItemConditionsItemValue
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class ListValue(@get:JsonValue val value: List<String>) :
+        UpdateFirewallConfigBodyRulesPriorityValueConditionGroupItemConditionsItemValue
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class DoubleValue(@get:JsonValue val value: Double) : UpdateFirewallConfigBodyRulesPriorityValueConditionGroupItemConditionsItemValue
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class DoubleValue(@get:JsonValue val value: Double) :
+        UpdateFirewallConfigBodyRulesPriorityValueConditionGroupItemConditionsItemValue
 
     companion object {
-        fun of(value: String): UpdateFirewallConfigBodyRulesPriorityValueConditionGroupItemConditionsItemValue =
+        fun of(
+            value: String
+        ): UpdateFirewallConfigBodyRulesPriorityValueConditionGroupItemConditionsItemValue =
             StringValue(value)
-        fun of(value: List<String>): UpdateFirewallConfigBodyRulesPriorityValueConditionGroupItemConditionsItemValue =
+
+        fun of(
+            value: List<String>
+        ): UpdateFirewallConfigBodyRulesPriorityValueConditionGroupItemConditionsItemValue =
             ListValue(value)
-        fun of(value: Double): UpdateFirewallConfigBodyRulesPriorityValueConditionGroupItemConditionsItemValue =
+
+        fun of(
+            value: Double
+        ): UpdateFirewallConfigBodyRulesPriorityValueConditionGroupItemConditionsItemValue =
             DoubleValue(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class UpdateFirewallConfigBodyWithActionMitigateRateLimitAndIdValueActionMitigateRateLimitObject(
-    val algo: UpdateFirewallConfigBodyWithActionMitigateRateLimitAndIdValueActionMitigateRateLimitObjectAlgoEnum,
+    val algo:
+        UpdateFirewallConfigBodyWithActionMitigateRateLimitAndIdValueActionMitigateRateLimitObjectAlgoEnum,
     val window: Double,
     val limit: Double,
     val keys: List<String>,
-    val action: String? = null
-) : SdkResource(), UpdateFirewallConfigBodyWithActionMitigateRateLimitAndIdValueActionMitigateRateLimit
+    val action: String? = null,
+) :
+    SdkResource(),
+    UpdateFirewallConfigBodyWithActionMitigateRateLimitAndIdValueActionMitigateRateLimit
 
-class UpdateFirewallConfigBodyWithActionMitigateRateLimitAndIdValueActionMitigateRateLimitObjectAlgoEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class UpdateFirewallConfigBodyWithActionMitigateRateLimitAndIdValueActionMitigateRateLimitObjectAlgoEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is UpdateFirewallConfigBodyWithActionMitigateRateLimitAndIdValueActionMitigateRateLimitObjectAlgoEnum &&
+        other is
+            UpdateFirewallConfigBodyWithActionMitigateRateLimitAndIdValueActionMitigateRateLimitObjectAlgoEnum &&
             value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val FIXED_WINDOW = UpdateFirewallConfigBodyWithActionMitigateRateLimitAndIdValueActionMitigateRateLimitObjectAlgoEnum("fixed_window")
+        val FIXED_WINDOW =
+            UpdateFirewallConfigBodyWithActionMitigateRateLimitAndIdValueActionMitigateRateLimitObjectAlgoEnum(
+                "fixed_window"
+            )
         @JvmField
-        val TOKEN_BUCKET = UpdateFirewallConfigBodyWithActionMitigateRateLimitAndIdValueActionMitigateRateLimitObjectAlgoEnum("token_bucket")
+        val TOKEN_BUCKET =
+            UpdateFirewallConfigBodyWithActionMitigateRateLimitAndIdValueActionMitigateRateLimitObjectAlgoEnum(
+                "token_bucket"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = UpdateFirewallConfigBodyWithActionMitigateRateLimitAndIdValueActionMitigateRateLimitObjectAlgoEnum(value)
+        fun fromValue(value: String) =
+            UpdateFirewallConfigBodyWithActionMitigateRateLimitAndIdValueActionMitigateRateLimitObjectAlgoEnum(
+                value
+            )
     }
 }
 
 @JsonDeserialize(
-    using = UpdateFirewallConfigBodyWithActionMitigateRateLimitAndIdValueActionMitigateRateLimit.Deserializer::class
+    using =
+        UpdateFirewallConfigBodyWithActionMitigateRateLimitAndIdValueActionMitigateRateLimit
+            .Deserializer::class
 )
 sealed interface UpdateFirewallConfigBodyWithActionMitigateRateLimitAndIdValueActionMitigateRateLimit {
     /** Chooses the branch this payload is shaped like. */
-    class Deserializer : JsonDeserializer<UpdateFirewallConfigBodyWithActionMitigateRateLimitAndIdValueActionMitigateRateLimit>() {
+    class Deserializer :
+        JsonDeserializer<
+            UpdateFirewallConfigBodyWithActionMitigateRateLimitAndIdValueActionMitigateRateLimit
+        >() {
         override fun deserialize(
             parser: JsonParser,
             context: DeserializationContext,
         ): UpdateFirewallConfigBodyWithActionMitigateRateLimitAndIdValueActionMitigateRateLimit {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val objectTypes: List<Class<out UpdateFirewallConfigBodyWithActionMitigateRateLimitAndIdValueActionMitigateRateLimit>> =
+            val objectTypes:
+                List<
+                    Class<
+                        out UpdateFirewallConfigBodyWithActionMitigateRateLimitAndIdValueActionMitigateRateLimit
+                    >
+                > =
                 listOf(
-                UpdateFirewallConfigBodyWithActionMitigateRateLimitAndIdValueActionMitigateRateLimitObject::class.java
-            )
+                    UpdateFirewallConfigBodyWithActionMitigateRateLimitAndIdValueActionMitigateRateLimitObject::class
+                        .java
+                )
             for (objectType in objectTypes) {
                 try {
                     return mapper.convertValue(node, objectType)
@@ -564,46 +797,68 @@ sealed interface UpdateFirewallConfigBodyWithActionMitigateRateLimitAndIdValueAc
                 }
             }
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    UpdateFirewallConfigBodyWithActionMitigateRateLimitAndIdValueActionMitigateRateLimit::class.java,
-                    "no UpdateFirewallConfigBodyWithActionMitigateRateLimitAndIdValueActionMitigateRateLimit branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        UpdateFirewallConfigBodyWithActionMitigateRateLimitAndIdValueActionMitigateRateLimit::class
+                            .java,
+                        "no UpdateFirewallConfigBodyWithActionMitigateRateLimitAndIdValueActionMitigateRateLimit branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class StringValue(@get:JsonValue val value: String) : UpdateFirewallConfigBodyWithActionMitigateRateLimitAndIdValueActionMitigateRateLimit
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class StringValue(@get:JsonValue val value: String) :
+        UpdateFirewallConfigBodyWithActionMitigateRateLimitAndIdValueActionMitigateRateLimit
 
     companion object {
-        fun of(value: String): UpdateFirewallConfigBodyWithActionMitigateRateLimitAndIdValueActionMitigateRateLimit =
+        fun of(
+            value: String
+        ): UpdateFirewallConfigBodyWithActionMitigateRateLimitAndIdValueActionMitigateRateLimit =
             StringValue(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class UpdateFirewallConfigBodyWithActionMitigateRateLimitAndIdValueActionMitigateRedirectObject(
     val location: String,
-    val permanent: Boolean
-) : SdkResource(), UpdateFirewallConfigBodyWithActionMitigateRateLimitAndIdValueActionMitigateRedirect
+    val permanent: Boolean,
+) :
+    SdkResource(),
+    UpdateFirewallConfigBodyWithActionMitigateRateLimitAndIdValueActionMitigateRedirect
 
 @JsonDeserialize(
-    using = UpdateFirewallConfigBodyWithActionMitigateRateLimitAndIdValueActionMitigateRedirect.Deserializer::class
+    using =
+        UpdateFirewallConfigBodyWithActionMitigateRateLimitAndIdValueActionMitigateRedirect
+            .Deserializer::class
 )
 sealed interface UpdateFirewallConfigBodyWithActionMitigateRateLimitAndIdValueActionMitigateRedirect {
     /** Chooses the branch this payload is shaped like. */
-    class Deserializer : JsonDeserializer<UpdateFirewallConfigBodyWithActionMitigateRateLimitAndIdValueActionMitigateRedirect>() {
+    class Deserializer :
+        JsonDeserializer<
+            UpdateFirewallConfigBodyWithActionMitigateRateLimitAndIdValueActionMitigateRedirect
+        >() {
         override fun deserialize(
             parser: JsonParser,
             context: DeserializationContext,
         ): UpdateFirewallConfigBodyWithActionMitigateRateLimitAndIdValueActionMitigateRedirect {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val objectTypes: List<Class<out UpdateFirewallConfigBodyWithActionMitigateRateLimitAndIdValueActionMitigateRedirect>> =
+            val objectTypes:
+                List<
+                    Class<
+                        out UpdateFirewallConfigBodyWithActionMitigateRateLimitAndIdValueActionMitigateRedirect
+                    >
+                > =
                 listOf(
-                UpdateFirewallConfigBodyWithActionMitigateRateLimitAndIdValueActionMitigateRedirectObject::class.java
-            )
+                    UpdateFirewallConfigBodyWithActionMitigateRateLimitAndIdValueActionMitigateRedirectObject::class
+                        .java
+                )
             for (objectType in objectTypes) {
                 try {
                     return mapper.convertValue(node, objectType)
@@ -612,30 +867,43 @@ sealed interface UpdateFirewallConfigBodyWithActionMitigateRateLimitAndIdValueAc
                 }
             }
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    UpdateFirewallConfigBodyWithActionMitigateRateLimitAndIdValueActionMitigateRedirect::class.java,
-                    "no UpdateFirewallConfigBodyWithActionMitigateRateLimitAndIdValueActionMitigateRedirect branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        UpdateFirewallConfigBodyWithActionMitigateRateLimitAndIdValueActionMitigateRedirect::class
+                            .java,
+                        "no UpdateFirewallConfigBodyWithActionMitigateRateLimitAndIdValueActionMitigateRedirect branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class StringValue(@get:JsonValue val value: String) : UpdateFirewallConfigBodyWithActionMitigateRateLimitAndIdValueActionMitigateRedirect
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class StringValue(@get:JsonValue val value: String) :
+        UpdateFirewallConfigBodyWithActionMitigateRateLimitAndIdValueActionMitigateRedirect
 
     companion object {
-        fun of(value: String): UpdateFirewallConfigBodyWithActionMitigateRateLimitAndIdValueActionMitigateRedirect =
+        fun of(
+            value: String
+        ): UpdateFirewallConfigBodyWithActionMitigateRateLimitAndIdValueActionMitigateRedirect =
             StringValue(value)
     }
 }
 
 @JsonDeserialize(
-    using = UpdateFirewallConfigBodyWithActionMitigateRateLimitAndIdValueConditionGroupItemConditionsItemValue.Deserializer::class
+    using =
+        UpdateFirewallConfigBodyWithActionMitigateRateLimitAndIdValueConditionGroupItemConditionsItemValue
+            .Deserializer::class
 )
 sealed interface UpdateFirewallConfigBodyWithActionMitigateRateLimitAndIdValueConditionGroupItemConditionsItemValue {
     /** Chooses the branch this payload is shaped like. */
-    class Deserializer : JsonDeserializer<UpdateFirewallConfigBodyWithActionMitigateRateLimitAndIdValueConditionGroupItemConditionsItemValue>() {
+    class Deserializer :
+        JsonDeserializer<
+            UpdateFirewallConfigBodyWithActionMitigateRateLimitAndIdValueConditionGroupItemConditionsItemValue
+        >() {
         override fun deserialize(
             parser: JsonParser,
             context: DeserializationContext,
@@ -643,32 +911,52 @@ sealed interface UpdateFirewallConfigBodyWithActionMitigateRateLimitAndIdValueCo
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                node.isArray -> ListValue(mapper.convertValue(node, object : TypeReference<List<String>>() {}))
-                node.isNumber -> DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    UpdateFirewallConfigBodyWithActionMitigateRateLimitAndIdValueConditionGroupItemConditionsItemValue::class.java,
-                    "no UpdateFirewallConfigBodyWithActionMitigateRateLimitAndIdValueConditionGroupItemConditionsItemValue branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                node.isArray ->
+                    ListValue(mapper.convertValue(node, object : TypeReference<List<String>>() {}))
+                node.isNumber ->
+                    DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        UpdateFirewallConfigBodyWithActionMitigateRateLimitAndIdValueConditionGroupItemConditionsItemValue::class
+                            .java,
+                        "no UpdateFirewallConfigBodyWithActionMitigateRateLimitAndIdValueConditionGroupItemConditionsItemValue branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class StringValue(@get:JsonValue val value: String) : UpdateFirewallConfigBodyWithActionMitigateRateLimitAndIdValueConditionGroupItemConditionsItemValue
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class StringValue(@get:JsonValue val value: String) :
+        UpdateFirewallConfigBodyWithActionMitigateRateLimitAndIdValueConditionGroupItemConditionsItemValue
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class ListValue(@get:JsonValue val value: List<String>) : UpdateFirewallConfigBodyWithActionMitigateRateLimitAndIdValueConditionGroupItemConditionsItemValue
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class ListValue(@get:JsonValue val value: List<String>) :
+        UpdateFirewallConfigBodyWithActionMitigateRateLimitAndIdValueConditionGroupItemConditionsItemValue
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class DoubleValue(@get:JsonValue val value: Double) : UpdateFirewallConfigBodyWithActionMitigateRateLimitAndIdValueConditionGroupItemConditionsItemValue
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class DoubleValue(@get:JsonValue val value: Double) :
+        UpdateFirewallConfigBodyWithActionMitigateRateLimitAndIdValueConditionGroupItemConditionsItemValue
 
     companion object {
-        fun of(value: String): UpdateFirewallConfigBodyWithActionMitigateRateLimitAndIdValueConditionGroupItemConditionsItemValue =
+        fun of(
+            value: String
+        ): UpdateFirewallConfigBodyWithActionMitigateRateLimitAndIdValueConditionGroupItemConditionsItemValue =
             StringValue(value)
-        fun of(value: List<String>): UpdateFirewallConfigBodyWithActionMitigateRateLimitAndIdValueConditionGroupItemConditionsItemValue =
+
+        fun of(
+            value: List<String>
+        ): UpdateFirewallConfigBodyWithActionMitigateRateLimitAndIdValueConditionGroupItemConditionsItemValue =
             ListValue(value)
-        fun of(value: Double): UpdateFirewallConfigBodyWithActionMitigateRateLimitAndIdValueConditionGroupItemConditionsItemValue =
+
+        fun of(
+            value: Double
+        ): UpdateFirewallConfigBodyWithActionMitigateRateLimitAndIdValueConditionGroupItemConditionsItemValue =
             DoubleValue(value)
     }
 }

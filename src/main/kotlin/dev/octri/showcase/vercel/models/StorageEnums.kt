@@ -6,107 +6,207 @@ package dev.octri.showcase.vercel.models
 import com.fasterxml.jackson.annotation.JsonCreator
 import com.fasterxml.jackson.annotation.JsonValue
 
-class GetStorageStoresByIdResponseStoreProjectsMetadataItemFrameworkEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class GetStorageStoresByIdResponseStoreProjectsMetadataItemFrameworkEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is GetStorageStoresByIdResponseStoreProjectsMetadataItemFrameworkEnum && value == other.value
+        other is GetStorageStoresByIdResponseStoreProjectsMetadataItemFrameworkEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val ACTIX_WEB = GetStorageStoresByIdResponseStoreProjectsMetadataItemFrameworkEnum("actix-web")
-        @JvmField val ANGULAR = GetStorageStoresByIdResponseStoreProjectsMetadataItemFrameworkEnum("angular")
-        @JvmField val ASH = GetStorageStoresByIdResponseStoreProjectsMetadataItemFrameworkEnum("ash")
-        @JvmField val ASTRO = GetStorageStoresByIdResponseStoreProjectsMetadataItemFrameworkEnum("astro")
-        @JvmField val AXUM = GetStorageStoresByIdResponseStoreProjectsMetadataItemFrameworkEnum("axum")
-        @JvmField val BLITZJS = GetStorageStoresByIdResponseStoreProjectsMetadataItemFrameworkEnum("blitzjs")
-        @JvmField val BRUNCH = GetStorageStoresByIdResponseStoreProjectsMetadataItemFrameworkEnum("brunch")
-        @JvmField val BUN = GetStorageStoresByIdResponseStoreProjectsMetadataItemFrameworkEnum("bun")
-        @JvmField val CONTAINER = GetStorageStoresByIdResponseStoreProjectsMetadataItemFrameworkEnum("container")
         @JvmField
-        val CREATE_REACT_APP = GetStorageStoresByIdResponseStoreProjectsMetadataItemFrameworkEnum("create-react-app")
-        @JvmField val DJANGO = GetStorageStoresByIdResponseStoreProjectsMetadataItemFrameworkEnum("django")
-        @JvmField val DOCUSAURUS = GetStorageStoresByIdResponseStoreProjectsMetadataItemFrameworkEnum("docusaurus")
-        @JvmField val DOCUSAURUS_2 = GetStorageStoresByIdResponseStoreProjectsMetadataItemFrameworkEnum("docusaurus-2")
-        @JvmField val DOJO = GetStorageStoresByIdResponseStoreProjectsMetadataItemFrameworkEnum("dojo")
-        @JvmField val ELEVENTY = GetStorageStoresByIdResponseStoreProjectsMetadataItemFrameworkEnum("eleventy")
-        @JvmField val ELYSIA = GetStorageStoresByIdResponseStoreProjectsMetadataItemFrameworkEnum("elysia")
-        @JvmField val EMBER = GetStorageStoresByIdResponseStoreProjectsMetadataItemFrameworkEnum("ember")
-        @JvmField val EVE = GetStorageStoresByIdResponseStoreProjectsMetadataItemFrameworkEnum("eve")
-        @JvmField val EXPRESS = GetStorageStoresByIdResponseStoreProjectsMetadataItemFrameworkEnum("express")
-        @JvmField val FACTORY_EVE = GetStorageStoresByIdResponseStoreProjectsMetadataItemFrameworkEnum("factory-eve")
-        @JvmField val FASTAPI = GetStorageStoresByIdResponseStoreProjectsMetadataItemFrameworkEnum("fastapi")
-        @JvmField val FASTHTML = GetStorageStoresByIdResponseStoreProjectsMetadataItemFrameworkEnum("fasthtml")
-        @JvmField val FASTIFY = GetStorageStoresByIdResponseStoreProjectsMetadataItemFrameworkEnum("fastify")
-        @JvmField val FLASK = GetStorageStoresByIdResponseStoreProjectsMetadataItemFrameworkEnum("flask")
-        @JvmField val GATSBY = GetStorageStoresByIdResponseStoreProjectsMetadataItemFrameworkEnum("gatsby")
+        val ACTIX_WEB =
+            GetStorageStoresByIdResponseStoreProjectsMetadataItemFrameworkEnum("actix-web")
+        @JvmField
+        val ANGULAR = GetStorageStoresByIdResponseStoreProjectsMetadataItemFrameworkEnum("angular")
+        @JvmField
+        val ASH = GetStorageStoresByIdResponseStoreProjectsMetadataItemFrameworkEnum("ash")
+        @JvmField
+        val ASTRO = GetStorageStoresByIdResponseStoreProjectsMetadataItemFrameworkEnum("astro")
+        @JvmField
+        val AXUM = GetStorageStoresByIdResponseStoreProjectsMetadataItemFrameworkEnum("axum")
+        @JvmField
+        val BLITZJS = GetStorageStoresByIdResponseStoreProjectsMetadataItemFrameworkEnum("blitzjs")
+        @JvmField
+        val BRUNCH = GetStorageStoresByIdResponseStoreProjectsMetadataItemFrameworkEnum("brunch")
+        @JvmField
+        val BUN = GetStorageStoresByIdResponseStoreProjectsMetadataItemFrameworkEnum("bun")
+        @JvmField
+        val CONTAINER =
+            GetStorageStoresByIdResponseStoreProjectsMetadataItemFrameworkEnum("container")
+        @JvmField
+        val CREATE_REACT_APP =
+            GetStorageStoresByIdResponseStoreProjectsMetadataItemFrameworkEnum("create-react-app")
+        @JvmField
+        val DJANGO = GetStorageStoresByIdResponseStoreProjectsMetadataItemFrameworkEnum("django")
+        @JvmField
+        val DOCUSAURUS =
+            GetStorageStoresByIdResponseStoreProjectsMetadataItemFrameworkEnum("docusaurus")
+        @JvmField
+        val DOCUSAURUS_2 =
+            GetStorageStoresByIdResponseStoreProjectsMetadataItemFrameworkEnum("docusaurus-2")
+        @JvmField
+        val DOJO = GetStorageStoresByIdResponseStoreProjectsMetadataItemFrameworkEnum("dojo")
+        @JvmField
+        val ELEVENTY =
+            GetStorageStoresByIdResponseStoreProjectsMetadataItemFrameworkEnum("eleventy")
+        @JvmField
+        val ELYSIA = GetStorageStoresByIdResponseStoreProjectsMetadataItemFrameworkEnum("elysia")
+        @JvmField
+        val EMBER = GetStorageStoresByIdResponseStoreProjectsMetadataItemFrameworkEnum("ember")
+        @JvmField
+        val EVE = GetStorageStoresByIdResponseStoreProjectsMetadataItemFrameworkEnum("eve")
+        @JvmField
+        val EXPRESS = GetStorageStoresByIdResponseStoreProjectsMetadataItemFrameworkEnum("express")
+        @JvmField
+        val FACTORY_EVE =
+            GetStorageStoresByIdResponseStoreProjectsMetadataItemFrameworkEnum("factory-eve")
+        @JvmField
+        val FASTAPI = GetStorageStoresByIdResponseStoreProjectsMetadataItemFrameworkEnum("fastapi")
+        @JvmField
+        val FASTHTML =
+            GetStorageStoresByIdResponseStoreProjectsMetadataItemFrameworkEnum("fasthtml")
+        @JvmField
+        val FASTIFY = GetStorageStoresByIdResponseStoreProjectsMetadataItemFrameworkEnum("fastify")
+        @JvmField
+        val FLASK = GetStorageStoresByIdResponseStoreProjectsMetadataItemFrameworkEnum("flask")
+        @JvmField
+        val GATSBY = GetStorageStoresByIdResponseStoreProjectsMetadataItemFrameworkEnum("gatsby")
         @JvmField val GO = GetStorageStoresByIdResponseStoreProjectsMetadataItemFrameworkEnum("go")
-        @JvmField val GRIDSOME = GetStorageStoresByIdResponseStoreProjectsMetadataItemFrameworkEnum("gridsome")
+        @JvmField
+        val GRIDSOME =
+            GetStorageStoresByIdResponseStoreProjectsMetadataItemFrameworkEnum("gridsome")
         @JvmField val H3 = GetStorageStoresByIdResponseStoreProjectsMetadataItemFrameworkEnum("h3")
-        @JvmField val HEXO = GetStorageStoresByIdResponseStoreProjectsMetadataItemFrameworkEnum("hexo")
-        @JvmField val HONO = GetStorageStoresByIdResponseStoreProjectsMetadataItemFrameworkEnum("hono")
-        @JvmField val HUGO = GetStorageStoresByIdResponseStoreProjectsMetadataItemFrameworkEnum("hugo")
-        @JvmField val HYDROGEN = GetStorageStoresByIdResponseStoreProjectsMetadataItemFrameworkEnum("hydrogen")
         @JvmField
-        val IONIC_ANGULAR = GetStorageStoresByIdResponseStoreProjectsMetadataItemFrameworkEnum("ionic-angular")
-        @JvmField val IONIC_REACT = GetStorageStoresByIdResponseStoreProjectsMetadataItemFrameworkEnum("ionic-react")
-        @JvmField val JEKYLL = GetStorageStoresByIdResponseStoreProjectsMetadataItemFrameworkEnum("jekyll")
-        @JvmField val KOA = GetStorageStoresByIdResponseStoreProjectsMetadataItemFrameworkEnum("koa")
-        @JvmField val MASTRA = GetStorageStoresByIdResponseStoreProjectsMetadataItemFrameworkEnum("mastra")
-        @JvmField val MIDDLEMAN = GetStorageStoresByIdResponseStoreProjectsMetadataItemFrameworkEnum("middleman")
-        @JvmField val NESTJS = GetStorageStoresByIdResponseStoreProjectsMetadataItemFrameworkEnum("nestjs")
-        @JvmField val NEXTJS = GetStorageStoresByIdResponseStoreProjectsMetadataItemFrameworkEnum("nextjs")
-        @JvmField val NITRO = GetStorageStoresByIdResponseStoreProjectsMetadataItemFrameworkEnum("nitro")
-        @JvmField val NODE = GetStorageStoresByIdResponseStoreProjectsMetadataItemFrameworkEnum("node")
-        @JvmField val NUXTJS = GetStorageStoresByIdResponseStoreProjectsMetadataItemFrameworkEnum("nuxtjs")
-        @JvmField val PARCEL = GetStorageStoresByIdResponseStoreProjectsMetadataItemFrameworkEnum("parcel")
-        @JvmField val POLYMER = GetStorageStoresByIdResponseStoreProjectsMetadataItemFrameworkEnum("polymer")
-        @JvmField val PREACT = GetStorageStoresByIdResponseStoreProjectsMetadataItemFrameworkEnum("preact")
-        @JvmField val PYTHON = GetStorageStoresByIdResponseStoreProjectsMetadataItemFrameworkEnum("python")
-        @JvmField val REACT_ROUTER = GetStorageStoresByIdResponseStoreProjectsMetadataItemFrameworkEnum("react-router")
-        @JvmField val REDWOODJS = GetStorageStoresByIdResponseStoreProjectsMetadataItemFrameworkEnum("redwoodjs")
-        @JvmField val REMIX = GetStorageStoresByIdResponseStoreProjectsMetadataItemFrameworkEnum("remix")
-        @JvmField val RUBY = GetStorageStoresByIdResponseStoreProjectsMetadataItemFrameworkEnum("ruby")
-        @JvmField val RUST = GetStorageStoresByIdResponseStoreProjectsMetadataItemFrameworkEnum("rust")
-        @JvmField val SABER = GetStorageStoresByIdResponseStoreProjectsMetadataItemFrameworkEnum("saber")
-        @JvmField val SANITY = GetStorageStoresByIdResponseStoreProjectsMetadataItemFrameworkEnum("sanity")
-        @JvmField val SANITY_V2 = GetStorageStoresByIdResponseStoreProjectsMetadataItemFrameworkEnum("sanity-v2")
-        @JvmField val SAPPER = GetStorageStoresByIdResponseStoreProjectsMetadataItemFrameworkEnum("sapper")
-        @JvmField val SCULLY = GetStorageStoresByIdResponseStoreProjectsMetadataItemFrameworkEnum("scully")
-        @JvmField val SERVICES = GetStorageStoresByIdResponseStoreProjectsMetadataItemFrameworkEnum("services")
-        @JvmField val SOLIDSTART = GetStorageStoresByIdResponseStoreProjectsMetadataItemFrameworkEnum("solidstart")
-        @JvmField val SOLIDSTART_1 = GetStorageStoresByIdResponseStoreProjectsMetadataItemFrameworkEnum("solidstart-1")
-        @JvmField val STENCIL = GetStorageStoresByIdResponseStoreProjectsMetadataItemFrameworkEnum("stencil")
-        @JvmField val STORYBOOK = GetStorageStoresByIdResponseStoreProjectsMetadataItemFrameworkEnum("storybook")
-        @JvmField val SVELTE = GetStorageStoresByIdResponseStoreProjectsMetadataItemFrameworkEnum("svelte")
-        @JvmField val SVELTEKIT = GetStorageStoresByIdResponseStoreProjectsMetadataItemFrameworkEnum("sveltekit")
-        @JvmField val SVELTEKIT_1 = GetStorageStoresByIdResponseStoreProjectsMetadataItemFrameworkEnum("sveltekit-1")
+        val HEXO = GetStorageStoresByIdResponseStoreProjectsMetadataItemFrameworkEnum("hexo")
         @JvmField
-        val TANSTACK_START = GetStorageStoresByIdResponseStoreProjectsMetadataItemFrameworkEnum("tanstack-start")
+        val HONO = GetStorageStoresByIdResponseStoreProjectsMetadataItemFrameworkEnum("hono")
         @JvmField
-        val TANSTACK_START_LOVABLE = GetStorageStoresByIdResponseStoreProjectsMetadataItemFrameworkEnum("tanstack-start-lovable")
-        @JvmField val UMIJS = GetStorageStoresByIdResponseStoreProjectsMetadataItemFrameworkEnum("umijs")
-        @JvmField val VITE = GetStorageStoresByIdResponseStoreProjectsMetadataItemFrameworkEnum("vite")
-        @JvmField val VITEPRESS = GetStorageStoresByIdResponseStoreProjectsMetadataItemFrameworkEnum("vitepress")
-        @JvmField val VUE = GetStorageStoresByIdResponseStoreProjectsMetadataItemFrameworkEnum("vue")
-        @JvmField val VUEPRESS = GetStorageStoresByIdResponseStoreProjectsMetadataItemFrameworkEnum("vuepress")
-        @JvmField val XMCP = GetStorageStoresByIdResponseStoreProjectsMetadataItemFrameworkEnum("xmcp")
-        @JvmField val ZOLA = GetStorageStoresByIdResponseStoreProjectsMetadataItemFrameworkEnum("zola")
+        val HUGO = GetStorageStoresByIdResponseStoreProjectsMetadataItemFrameworkEnum("hugo")
+        @JvmField
+        val HYDROGEN =
+            GetStorageStoresByIdResponseStoreProjectsMetadataItemFrameworkEnum("hydrogen")
+        @JvmField
+        val IONIC_ANGULAR =
+            GetStorageStoresByIdResponseStoreProjectsMetadataItemFrameworkEnum("ionic-angular")
+        @JvmField
+        val IONIC_REACT =
+            GetStorageStoresByIdResponseStoreProjectsMetadataItemFrameworkEnum("ionic-react")
+        @JvmField
+        val JEKYLL = GetStorageStoresByIdResponseStoreProjectsMetadataItemFrameworkEnum("jekyll")
+        @JvmField
+        val KOA = GetStorageStoresByIdResponseStoreProjectsMetadataItemFrameworkEnum("koa")
+        @JvmField
+        val MASTRA = GetStorageStoresByIdResponseStoreProjectsMetadataItemFrameworkEnum("mastra")
+        @JvmField
+        val MIDDLEMAN =
+            GetStorageStoresByIdResponseStoreProjectsMetadataItemFrameworkEnum("middleman")
+        @JvmField
+        val NESTJS = GetStorageStoresByIdResponseStoreProjectsMetadataItemFrameworkEnum("nestjs")
+        @JvmField
+        val NEXTJS = GetStorageStoresByIdResponseStoreProjectsMetadataItemFrameworkEnum("nextjs")
+        @JvmField
+        val NITRO = GetStorageStoresByIdResponseStoreProjectsMetadataItemFrameworkEnum("nitro")
+        @JvmField
+        val NODE = GetStorageStoresByIdResponseStoreProjectsMetadataItemFrameworkEnum("node")
+        @JvmField
+        val NUXTJS = GetStorageStoresByIdResponseStoreProjectsMetadataItemFrameworkEnum("nuxtjs")
+        @JvmField
+        val PARCEL = GetStorageStoresByIdResponseStoreProjectsMetadataItemFrameworkEnum("parcel")
+        @JvmField
+        val POLYMER = GetStorageStoresByIdResponseStoreProjectsMetadataItemFrameworkEnum("polymer")
+        @JvmField
+        val PREACT = GetStorageStoresByIdResponseStoreProjectsMetadataItemFrameworkEnum("preact")
+        @JvmField
+        val PYTHON = GetStorageStoresByIdResponseStoreProjectsMetadataItemFrameworkEnum("python")
+        @JvmField
+        val REACT_ROUTER =
+            GetStorageStoresByIdResponseStoreProjectsMetadataItemFrameworkEnum("react-router")
+        @JvmField
+        val REDWOODJS =
+            GetStorageStoresByIdResponseStoreProjectsMetadataItemFrameworkEnum("redwoodjs")
+        @JvmField
+        val REMIX = GetStorageStoresByIdResponseStoreProjectsMetadataItemFrameworkEnum("remix")
+        @JvmField
+        val RUBY = GetStorageStoresByIdResponseStoreProjectsMetadataItemFrameworkEnum("ruby")
+        @JvmField
+        val RUST = GetStorageStoresByIdResponseStoreProjectsMetadataItemFrameworkEnum("rust")
+        @JvmField
+        val SABER = GetStorageStoresByIdResponseStoreProjectsMetadataItemFrameworkEnum("saber")
+        @JvmField
+        val SANITY = GetStorageStoresByIdResponseStoreProjectsMetadataItemFrameworkEnum("sanity")
+        @JvmField
+        val SANITY_V2 =
+            GetStorageStoresByIdResponseStoreProjectsMetadataItemFrameworkEnum("sanity-v2")
+        @JvmField
+        val SAPPER = GetStorageStoresByIdResponseStoreProjectsMetadataItemFrameworkEnum("sapper")
+        @JvmField
+        val SCULLY = GetStorageStoresByIdResponseStoreProjectsMetadataItemFrameworkEnum("scully")
+        @JvmField
+        val SERVICES =
+            GetStorageStoresByIdResponseStoreProjectsMetadataItemFrameworkEnum("services")
+        @JvmField
+        val SOLIDSTART =
+            GetStorageStoresByIdResponseStoreProjectsMetadataItemFrameworkEnum("solidstart")
+        @JvmField
+        val SOLIDSTART_1 =
+            GetStorageStoresByIdResponseStoreProjectsMetadataItemFrameworkEnum("solidstart-1")
+        @JvmField
+        val STENCIL = GetStorageStoresByIdResponseStoreProjectsMetadataItemFrameworkEnum("stencil")
+        @JvmField
+        val STORYBOOK =
+            GetStorageStoresByIdResponseStoreProjectsMetadataItemFrameworkEnum("storybook")
+        @JvmField
+        val SVELTE = GetStorageStoresByIdResponseStoreProjectsMetadataItemFrameworkEnum("svelte")
+        @JvmField
+        val SVELTEKIT =
+            GetStorageStoresByIdResponseStoreProjectsMetadataItemFrameworkEnum("sveltekit")
+        @JvmField
+        val SVELTEKIT_1 =
+            GetStorageStoresByIdResponseStoreProjectsMetadataItemFrameworkEnum("sveltekit-1")
+        @JvmField
+        val TANSTACK_START =
+            GetStorageStoresByIdResponseStoreProjectsMetadataItemFrameworkEnum("tanstack-start")
+        @JvmField
+        val TANSTACK_START_LOVABLE =
+            GetStorageStoresByIdResponseStoreProjectsMetadataItemFrameworkEnum(
+                "tanstack-start-lovable"
+            )
+        @JvmField
+        val UMIJS = GetStorageStoresByIdResponseStoreProjectsMetadataItemFrameworkEnum("umijs")
+        @JvmField
+        val VITE = GetStorageStoresByIdResponseStoreProjectsMetadataItemFrameworkEnum("vite")
+        @JvmField
+        val VITEPRESS =
+            GetStorageStoresByIdResponseStoreProjectsMetadataItemFrameworkEnum("vitepress")
+        @JvmField
+        val VUE = GetStorageStoresByIdResponseStoreProjectsMetadataItemFrameworkEnum("vue")
+        @JvmField
+        val VUEPRESS =
+            GetStorageStoresByIdResponseStoreProjectsMetadataItemFrameworkEnum("vuepress")
+        @JvmField
+        val XMCP = GetStorageStoresByIdResponseStoreProjectsMetadataItemFrameworkEnum("xmcp")
+        @JvmField
+        val ZOLA = GetStorageStoresByIdResponseStoreProjectsMetadataItemFrameworkEnum("zola")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = GetStorageStoresByIdResponseStoreProjectsMetadataItemFrameworkEnum(value)
+        fun fromValue(value: String) =
+            GetStorageStoresByIdResponseStoreProjectsMetadataItemFrameworkEnum(value)
     }
 }
 
-class GetStorageStoresByIdResponseStoreStatusEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class GetStorageStoresByIdResponseStoreStatusEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is GetStorageStoresByIdResponseStoreStatusEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -115,7 +215,8 @@ class GetStorageStoresByIdResponseStoreStatusEnum private constructor(
         @JvmField val ERROR = GetStorageStoresByIdResponseStoreStatusEnum("error")
         @JvmField val INITIALIZING = GetStorageStoresByIdResponseStoreStatusEnum("initializing")
         @JvmField
-        val LIMITS_EXCEEDED_SUSPENDED = GetStorageStoresByIdResponseStoreStatusEnum("limits-exceeded-suspended")
+        val LIMITS_EXCEEDED_SUSPENDED =
+            GetStorageStoresByIdResponseStoreStatusEnum("limits-exceeded-suspended")
         @JvmField
         val LIMITS_EXCEEDED_SUSPENDED_STORE_COUNT =
             GetStorageStoresByIdResponseStoreStatusEnum("limits-exceeded-suspended-store-count")
@@ -124,15 +225,17 @@ class GetStorageStoresByIdResponseStoreStatusEnum private constructor(
         @JvmField val UNINSTALLED = GetStorageStoresByIdResponseStoreStatusEnum("uninstalled")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = GetStorageStoresByIdResponseStoreStatusEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = GetStorageStoresByIdResponseStoreStatusEnum(value)
     }
 }
 
-class CreateStorageStoresBlobAccessEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is CreateStorageStoresBlobAccessEnum && value == other.value
+class CreateStorageStoresBlobAccessEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is CreateStorageStoresBlobAccessEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -141,15 +244,17 @@ class CreateStorageStoresBlobAccessEnum private constructor(
         @JvmField val PRIVATE = CreateStorageStoresBlobAccessEnum("private")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CreateStorageStoresBlobAccessEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CreateStorageStoresBlobAccessEnum(value)
     }
 }
 
-class CreateStorageStoresBlobRegionEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is CreateStorageStoresBlobRegionEnum && value == other.value
+class CreateStorageStoresBlobRegionEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is CreateStorageStoresBlobRegionEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -176,16 +281,18 @@ class CreateStorageStoresBlobRegionEnum private constructor(
         @JvmField val YUL1 = CreateStorageStoresBlobRegionEnum("yul1")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CreateStorageStoresBlobRegionEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CreateStorageStoresBlobRegionEnum(value)
     }
 }
 
-class CreateStorageStoresBlobResponseStoreAccessEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class CreateStorageStoresBlobResponseStoreAccessEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is CreateStorageStoresBlobResponseStoreAccessEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -194,136 +301,249 @@ class CreateStorageStoresBlobResponseStoreAccessEnum private constructor(
         @JvmField val PUBLIC = CreateStorageStoresBlobResponseStoreAccessEnum("public")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CreateStorageStoresBlobResponseStoreAccessEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CreateStorageStoresBlobResponseStoreAccessEnum(value)
     }
 }
 
 /**
- * A project-default store is a private blob store that is lazily created per-project, uses OIDC auth instead of
- * read-write tokens, and cannot be modified through standard store mutation APIs. Undefined for legacy stores.
+ * A project-default store is a private blob store that is lazily created per-project, uses OIDC
+ * auth instead of read-write tokens, and cannot be modified through standard store mutation APIs.
+ * Undefined for legacy stores.
  */
-class CreateStorageStoresBlobResponseStoreKindEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class CreateStorageStoresBlobResponseStoreKindEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is CreateStorageStoresBlobResponseStoreKindEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val PROJECT_DEFAULT = CreateStorageStoresBlobResponseStoreKindEnum("project-default")
+        @JvmField
+        val PROJECT_DEFAULT = CreateStorageStoresBlobResponseStoreKindEnum("project-default")
         @JvmField val USER_CREATED = CreateStorageStoresBlobResponseStoreKindEnum("user-created")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CreateStorageStoresBlobResponseStoreKindEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CreateStorageStoresBlobResponseStoreKindEnum(value)
     }
 }
 
-class CreateStorageStoresBlobResponseStoreProjectsMetadataItemFrameworkEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class CreateStorageStoresBlobResponseStoreProjectsMetadataItemFrameworkEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is CreateStorageStoresBlobResponseStoreProjectsMetadataItemFrameworkEnum && value == other.value
+        other is CreateStorageStoresBlobResponseStoreProjectsMetadataItemFrameworkEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val ACTIX_WEB = CreateStorageStoresBlobResponseStoreProjectsMetadataItemFrameworkEnum("actix-web")
-        @JvmField val ANGULAR = CreateStorageStoresBlobResponseStoreProjectsMetadataItemFrameworkEnum("angular")
-        @JvmField val ASH = CreateStorageStoresBlobResponseStoreProjectsMetadataItemFrameworkEnum("ash")
-        @JvmField val ASTRO = CreateStorageStoresBlobResponseStoreProjectsMetadataItemFrameworkEnum("astro")
-        @JvmField val AXUM = CreateStorageStoresBlobResponseStoreProjectsMetadataItemFrameworkEnum("axum")
-        @JvmField val BLITZJS = CreateStorageStoresBlobResponseStoreProjectsMetadataItemFrameworkEnum("blitzjs")
-        @JvmField val BRUNCH = CreateStorageStoresBlobResponseStoreProjectsMetadataItemFrameworkEnum("brunch")
-        @JvmField val BUN = CreateStorageStoresBlobResponseStoreProjectsMetadataItemFrameworkEnum("bun")
-        @JvmField val CONTAINER = CreateStorageStoresBlobResponseStoreProjectsMetadataItemFrameworkEnum("container")
         @JvmField
-        val CREATE_REACT_APP = CreateStorageStoresBlobResponseStoreProjectsMetadataItemFrameworkEnum("create-react-app")
-        @JvmField val DJANGO = CreateStorageStoresBlobResponseStoreProjectsMetadataItemFrameworkEnum("django")
-        @JvmField val DOCUSAURUS = CreateStorageStoresBlobResponseStoreProjectsMetadataItemFrameworkEnum("docusaurus")
+        val ACTIX_WEB =
+            CreateStorageStoresBlobResponseStoreProjectsMetadataItemFrameworkEnum("actix-web")
         @JvmField
-        val DOCUSAURUS_2 = CreateStorageStoresBlobResponseStoreProjectsMetadataItemFrameworkEnum("docusaurus-2")
-        @JvmField val DOJO = CreateStorageStoresBlobResponseStoreProjectsMetadataItemFrameworkEnum("dojo")
-        @JvmField val ELEVENTY = CreateStorageStoresBlobResponseStoreProjectsMetadataItemFrameworkEnum("eleventy")
-        @JvmField val ELYSIA = CreateStorageStoresBlobResponseStoreProjectsMetadataItemFrameworkEnum("elysia")
-        @JvmField val EMBER = CreateStorageStoresBlobResponseStoreProjectsMetadataItemFrameworkEnum("ember")
-        @JvmField val EVE = CreateStorageStoresBlobResponseStoreProjectsMetadataItemFrameworkEnum("eve")
-        @JvmField val EXPRESS = CreateStorageStoresBlobResponseStoreProjectsMetadataItemFrameworkEnum("express")
-        @JvmField val FACTORY_EVE = CreateStorageStoresBlobResponseStoreProjectsMetadataItemFrameworkEnum("factory-eve")
-        @JvmField val FASTAPI = CreateStorageStoresBlobResponseStoreProjectsMetadataItemFrameworkEnum("fastapi")
-        @JvmField val FASTHTML = CreateStorageStoresBlobResponseStoreProjectsMetadataItemFrameworkEnum("fasthtml")
-        @JvmField val FASTIFY = CreateStorageStoresBlobResponseStoreProjectsMetadataItemFrameworkEnum("fastify")
-        @JvmField val FLASK = CreateStorageStoresBlobResponseStoreProjectsMetadataItemFrameworkEnum("flask")
-        @JvmField val GATSBY = CreateStorageStoresBlobResponseStoreProjectsMetadataItemFrameworkEnum("gatsby")
-        @JvmField val GO = CreateStorageStoresBlobResponseStoreProjectsMetadataItemFrameworkEnum("go")
-        @JvmField val GRIDSOME = CreateStorageStoresBlobResponseStoreProjectsMetadataItemFrameworkEnum("gridsome")
-        @JvmField val H3 = CreateStorageStoresBlobResponseStoreProjectsMetadataItemFrameworkEnum("h3")
-        @JvmField val HEXO = CreateStorageStoresBlobResponseStoreProjectsMetadataItemFrameworkEnum("hexo")
-        @JvmField val HONO = CreateStorageStoresBlobResponseStoreProjectsMetadataItemFrameworkEnum("hono")
-        @JvmField val HUGO = CreateStorageStoresBlobResponseStoreProjectsMetadataItemFrameworkEnum("hugo")
-        @JvmField val HYDROGEN = CreateStorageStoresBlobResponseStoreProjectsMetadataItemFrameworkEnum("hydrogen")
+        val ANGULAR =
+            CreateStorageStoresBlobResponseStoreProjectsMetadataItemFrameworkEnum("angular")
         @JvmField
-        val IONIC_ANGULAR = CreateStorageStoresBlobResponseStoreProjectsMetadataItemFrameworkEnum("ionic-angular")
-        @JvmField val IONIC_REACT = CreateStorageStoresBlobResponseStoreProjectsMetadataItemFrameworkEnum("ionic-react")
-        @JvmField val JEKYLL = CreateStorageStoresBlobResponseStoreProjectsMetadataItemFrameworkEnum("jekyll")
-        @JvmField val KOA = CreateStorageStoresBlobResponseStoreProjectsMetadataItemFrameworkEnum("koa")
-        @JvmField val MASTRA = CreateStorageStoresBlobResponseStoreProjectsMetadataItemFrameworkEnum("mastra")
-        @JvmField val MIDDLEMAN = CreateStorageStoresBlobResponseStoreProjectsMetadataItemFrameworkEnum("middleman")
-        @JvmField val NESTJS = CreateStorageStoresBlobResponseStoreProjectsMetadataItemFrameworkEnum("nestjs")
-        @JvmField val NEXTJS = CreateStorageStoresBlobResponseStoreProjectsMetadataItemFrameworkEnum("nextjs")
-        @JvmField val NITRO = CreateStorageStoresBlobResponseStoreProjectsMetadataItemFrameworkEnum("nitro")
-        @JvmField val NODE = CreateStorageStoresBlobResponseStoreProjectsMetadataItemFrameworkEnum("node")
-        @JvmField val NUXTJS = CreateStorageStoresBlobResponseStoreProjectsMetadataItemFrameworkEnum("nuxtjs")
-        @JvmField val PARCEL = CreateStorageStoresBlobResponseStoreProjectsMetadataItemFrameworkEnum("parcel")
-        @JvmField val POLYMER = CreateStorageStoresBlobResponseStoreProjectsMetadataItemFrameworkEnum("polymer")
-        @JvmField val PREACT = CreateStorageStoresBlobResponseStoreProjectsMetadataItemFrameworkEnum("preact")
-        @JvmField val PYTHON = CreateStorageStoresBlobResponseStoreProjectsMetadataItemFrameworkEnum("python")
+        val ASH = CreateStorageStoresBlobResponseStoreProjectsMetadataItemFrameworkEnum("ash")
         @JvmField
-        val REACT_ROUTER = CreateStorageStoresBlobResponseStoreProjectsMetadataItemFrameworkEnum("react-router")
-        @JvmField val REDWOODJS = CreateStorageStoresBlobResponseStoreProjectsMetadataItemFrameworkEnum("redwoodjs")
-        @JvmField val REMIX = CreateStorageStoresBlobResponseStoreProjectsMetadataItemFrameworkEnum("remix")
-        @JvmField val RUBY = CreateStorageStoresBlobResponseStoreProjectsMetadataItemFrameworkEnum("ruby")
-        @JvmField val RUST = CreateStorageStoresBlobResponseStoreProjectsMetadataItemFrameworkEnum("rust")
-        @JvmField val SABER = CreateStorageStoresBlobResponseStoreProjectsMetadataItemFrameworkEnum("saber")
-        @JvmField val SANITY = CreateStorageStoresBlobResponseStoreProjectsMetadataItemFrameworkEnum("sanity")
-        @JvmField val SANITY_V2 = CreateStorageStoresBlobResponseStoreProjectsMetadataItemFrameworkEnum("sanity-v2")
-        @JvmField val SAPPER = CreateStorageStoresBlobResponseStoreProjectsMetadataItemFrameworkEnum("sapper")
-        @JvmField val SCULLY = CreateStorageStoresBlobResponseStoreProjectsMetadataItemFrameworkEnum("scully")
-        @JvmField val SERVICES = CreateStorageStoresBlobResponseStoreProjectsMetadataItemFrameworkEnum("services")
-        @JvmField val SOLIDSTART = CreateStorageStoresBlobResponseStoreProjectsMetadataItemFrameworkEnum("solidstart")
+        val ASTRO = CreateStorageStoresBlobResponseStoreProjectsMetadataItemFrameworkEnum("astro")
         @JvmField
-        val SOLIDSTART_1 = CreateStorageStoresBlobResponseStoreProjectsMetadataItemFrameworkEnum("solidstart-1")
-        @JvmField val STENCIL = CreateStorageStoresBlobResponseStoreProjectsMetadataItemFrameworkEnum("stencil")
-        @JvmField val STORYBOOK = CreateStorageStoresBlobResponseStoreProjectsMetadataItemFrameworkEnum("storybook")
-        @JvmField val SVELTE = CreateStorageStoresBlobResponseStoreProjectsMetadataItemFrameworkEnum("svelte")
-        @JvmField val SVELTEKIT = CreateStorageStoresBlobResponseStoreProjectsMetadataItemFrameworkEnum("sveltekit")
-        @JvmField val SVELTEKIT_1 = CreateStorageStoresBlobResponseStoreProjectsMetadataItemFrameworkEnum("sveltekit-1")
+        val AXUM = CreateStorageStoresBlobResponseStoreProjectsMetadataItemFrameworkEnum("axum")
         @JvmField
-        val TANSTACK_START = CreateStorageStoresBlobResponseStoreProjectsMetadataItemFrameworkEnum("tanstack-start")
+        val BLITZJS =
+            CreateStorageStoresBlobResponseStoreProjectsMetadataItemFrameworkEnum("blitzjs")
         @JvmField
-        val TANSTACK_START_LOVABLE = CreateStorageStoresBlobResponseStoreProjectsMetadataItemFrameworkEnum("tanstack-start-lovable")
-        @JvmField val UMIJS = CreateStorageStoresBlobResponseStoreProjectsMetadataItemFrameworkEnum("umijs")
-        @JvmField val VITE = CreateStorageStoresBlobResponseStoreProjectsMetadataItemFrameworkEnum("vite")
-        @JvmField val VITEPRESS = CreateStorageStoresBlobResponseStoreProjectsMetadataItemFrameworkEnum("vitepress")
-        @JvmField val VUE = CreateStorageStoresBlobResponseStoreProjectsMetadataItemFrameworkEnum("vue")
-        @JvmField val VUEPRESS = CreateStorageStoresBlobResponseStoreProjectsMetadataItemFrameworkEnum("vuepress")
-        @JvmField val XMCP = CreateStorageStoresBlobResponseStoreProjectsMetadataItemFrameworkEnum("xmcp")
-        @JvmField val ZOLA = CreateStorageStoresBlobResponseStoreProjectsMetadataItemFrameworkEnum("zola")
+        val BRUNCH = CreateStorageStoresBlobResponseStoreProjectsMetadataItemFrameworkEnum("brunch")
+        @JvmField
+        val BUN = CreateStorageStoresBlobResponseStoreProjectsMetadataItemFrameworkEnum("bun")
+        @JvmField
+        val CONTAINER =
+            CreateStorageStoresBlobResponseStoreProjectsMetadataItemFrameworkEnum("container")
+        @JvmField
+        val CREATE_REACT_APP =
+            CreateStorageStoresBlobResponseStoreProjectsMetadataItemFrameworkEnum(
+                "create-react-app"
+            )
+        @JvmField
+        val DJANGO = CreateStorageStoresBlobResponseStoreProjectsMetadataItemFrameworkEnum("django")
+        @JvmField
+        val DOCUSAURUS =
+            CreateStorageStoresBlobResponseStoreProjectsMetadataItemFrameworkEnum("docusaurus")
+        @JvmField
+        val DOCUSAURUS_2 =
+            CreateStorageStoresBlobResponseStoreProjectsMetadataItemFrameworkEnum("docusaurus-2")
+        @JvmField
+        val DOJO = CreateStorageStoresBlobResponseStoreProjectsMetadataItemFrameworkEnum("dojo")
+        @JvmField
+        val ELEVENTY =
+            CreateStorageStoresBlobResponseStoreProjectsMetadataItemFrameworkEnum("eleventy")
+        @JvmField
+        val ELYSIA = CreateStorageStoresBlobResponseStoreProjectsMetadataItemFrameworkEnum("elysia")
+        @JvmField
+        val EMBER = CreateStorageStoresBlobResponseStoreProjectsMetadataItemFrameworkEnum("ember")
+        @JvmField
+        val EVE = CreateStorageStoresBlobResponseStoreProjectsMetadataItemFrameworkEnum("eve")
+        @JvmField
+        val EXPRESS =
+            CreateStorageStoresBlobResponseStoreProjectsMetadataItemFrameworkEnum("express")
+        @JvmField
+        val FACTORY_EVE =
+            CreateStorageStoresBlobResponseStoreProjectsMetadataItemFrameworkEnum("factory-eve")
+        @JvmField
+        val FASTAPI =
+            CreateStorageStoresBlobResponseStoreProjectsMetadataItemFrameworkEnum("fastapi")
+        @JvmField
+        val FASTHTML =
+            CreateStorageStoresBlobResponseStoreProjectsMetadataItemFrameworkEnum("fasthtml")
+        @JvmField
+        val FASTIFY =
+            CreateStorageStoresBlobResponseStoreProjectsMetadataItemFrameworkEnum("fastify")
+        @JvmField
+        val FLASK = CreateStorageStoresBlobResponseStoreProjectsMetadataItemFrameworkEnum("flask")
+        @JvmField
+        val GATSBY = CreateStorageStoresBlobResponseStoreProjectsMetadataItemFrameworkEnum("gatsby")
+        @JvmField
+        val GO = CreateStorageStoresBlobResponseStoreProjectsMetadataItemFrameworkEnum("go")
+        @JvmField
+        val GRIDSOME =
+            CreateStorageStoresBlobResponseStoreProjectsMetadataItemFrameworkEnum("gridsome")
+        @JvmField
+        val H3 = CreateStorageStoresBlobResponseStoreProjectsMetadataItemFrameworkEnum("h3")
+        @JvmField
+        val HEXO = CreateStorageStoresBlobResponseStoreProjectsMetadataItemFrameworkEnum("hexo")
+        @JvmField
+        val HONO = CreateStorageStoresBlobResponseStoreProjectsMetadataItemFrameworkEnum("hono")
+        @JvmField
+        val HUGO = CreateStorageStoresBlobResponseStoreProjectsMetadataItemFrameworkEnum("hugo")
+        @JvmField
+        val HYDROGEN =
+            CreateStorageStoresBlobResponseStoreProjectsMetadataItemFrameworkEnum("hydrogen")
+        @JvmField
+        val IONIC_ANGULAR =
+            CreateStorageStoresBlobResponseStoreProjectsMetadataItemFrameworkEnum("ionic-angular")
+        @JvmField
+        val IONIC_REACT =
+            CreateStorageStoresBlobResponseStoreProjectsMetadataItemFrameworkEnum("ionic-react")
+        @JvmField
+        val JEKYLL = CreateStorageStoresBlobResponseStoreProjectsMetadataItemFrameworkEnum("jekyll")
+        @JvmField
+        val KOA = CreateStorageStoresBlobResponseStoreProjectsMetadataItemFrameworkEnum("koa")
+        @JvmField
+        val MASTRA = CreateStorageStoresBlobResponseStoreProjectsMetadataItemFrameworkEnum("mastra")
+        @JvmField
+        val MIDDLEMAN =
+            CreateStorageStoresBlobResponseStoreProjectsMetadataItemFrameworkEnum("middleman")
+        @JvmField
+        val NESTJS = CreateStorageStoresBlobResponseStoreProjectsMetadataItemFrameworkEnum("nestjs")
+        @JvmField
+        val NEXTJS = CreateStorageStoresBlobResponseStoreProjectsMetadataItemFrameworkEnum("nextjs")
+        @JvmField
+        val NITRO = CreateStorageStoresBlobResponseStoreProjectsMetadataItemFrameworkEnum("nitro")
+        @JvmField
+        val NODE = CreateStorageStoresBlobResponseStoreProjectsMetadataItemFrameworkEnum("node")
+        @JvmField
+        val NUXTJS = CreateStorageStoresBlobResponseStoreProjectsMetadataItemFrameworkEnum("nuxtjs")
+        @JvmField
+        val PARCEL = CreateStorageStoresBlobResponseStoreProjectsMetadataItemFrameworkEnum("parcel")
+        @JvmField
+        val POLYMER =
+            CreateStorageStoresBlobResponseStoreProjectsMetadataItemFrameworkEnum("polymer")
+        @JvmField
+        val PREACT = CreateStorageStoresBlobResponseStoreProjectsMetadataItemFrameworkEnum("preact")
+        @JvmField
+        val PYTHON = CreateStorageStoresBlobResponseStoreProjectsMetadataItemFrameworkEnum("python")
+        @JvmField
+        val REACT_ROUTER =
+            CreateStorageStoresBlobResponseStoreProjectsMetadataItemFrameworkEnum("react-router")
+        @JvmField
+        val REDWOODJS =
+            CreateStorageStoresBlobResponseStoreProjectsMetadataItemFrameworkEnum("redwoodjs")
+        @JvmField
+        val REMIX = CreateStorageStoresBlobResponseStoreProjectsMetadataItemFrameworkEnum("remix")
+        @JvmField
+        val RUBY = CreateStorageStoresBlobResponseStoreProjectsMetadataItemFrameworkEnum("ruby")
+        @JvmField
+        val RUST = CreateStorageStoresBlobResponseStoreProjectsMetadataItemFrameworkEnum("rust")
+        @JvmField
+        val SABER = CreateStorageStoresBlobResponseStoreProjectsMetadataItemFrameworkEnum("saber")
+        @JvmField
+        val SANITY = CreateStorageStoresBlobResponseStoreProjectsMetadataItemFrameworkEnum("sanity")
+        @JvmField
+        val SANITY_V2 =
+            CreateStorageStoresBlobResponseStoreProjectsMetadataItemFrameworkEnum("sanity-v2")
+        @JvmField
+        val SAPPER = CreateStorageStoresBlobResponseStoreProjectsMetadataItemFrameworkEnum("sapper")
+        @JvmField
+        val SCULLY = CreateStorageStoresBlobResponseStoreProjectsMetadataItemFrameworkEnum("scully")
+        @JvmField
+        val SERVICES =
+            CreateStorageStoresBlobResponseStoreProjectsMetadataItemFrameworkEnum("services")
+        @JvmField
+        val SOLIDSTART =
+            CreateStorageStoresBlobResponseStoreProjectsMetadataItemFrameworkEnum("solidstart")
+        @JvmField
+        val SOLIDSTART_1 =
+            CreateStorageStoresBlobResponseStoreProjectsMetadataItemFrameworkEnum("solidstart-1")
+        @JvmField
+        val STENCIL =
+            CreateStorageStoresBlobResponseStoreProjectsMetadataItemFrameworkEnum("stencil")
+        @JvmField
+        val STORYBOOK =
+            CreateStorageStoresBlobResponseStoreProjectsMetadataItemFrameworkEnum("storybook")
+        @JvmField
+        val SVELTE = CreateStorageStoresBlobResponseStoreProjectsMetadataItemFrameworkEnum("svelte")
+        @JvmField
+        val SVELTEKIT =
+            CreateStorageStoresBlobResponseStoreProjectsMetadataItemFrameworkEnum("sveltekit")
+        @JvmField
+        val SVELTEKIT_1 =
+            CreateStorageStoresBlobResponseStoreProjectsMetadataItemFrameworkEnum("sveltekit-1")
+        @JvmField
+        val TANSTACK_START =
+            CreateStorageStoresBlobResponseStoreProjectsMetadataItemFrameworkEnum("tanstack-start")
+        @JvmField
+        val TANSTACK_START_LOVABLE =
+            CreateStorageStoresBlobResponseStoreProjectsMetadataItemFrameworkEnum(
+                "tanstack-start-lovable"
+            )
+        @JvmField
+        val UMIJS = CreateStorageStoresBlobResponseStoreProjectsMetadataItemFrameworkEnum("umijs")
+        @JvmField
+        val VITE = CreateStorageStoresBlobResponseStoreProjectsMetadataItemFrameworkEnum("vite")
+        @JvmField
+        val VITEPRESS =
+            CreateStorageStoresBlobResponseStoreProjectsMetadataItemFrameworkEnum("vitepress")
+        @JvmField
+        val VUE = CreateStorageStoresBlobResponseStoreProjectsMetadataItemFrameworkEnum("vue")
+        @JvmField
+        val VUEPRESS =
+            CreateStorageStoresBlobResponseStoreProjectsMetadataItemFrameworkEnum("vuepress")
+        @JvmField
+        val XMCP = CreateStorageStoresBlobResponseStoreProjectsMetadataItemFrameworkEnum("xmcp")
+        @JvmField
+        val ZOLA = CreateStorageStoresBlobResponseStoreProjectsMetadataItemFrameworkEnum("zola")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = CreateStorageStoresBlobResponseStoreProjectsMetadataItemFrameworkEnum(value)
+        fun fromValue(value: String) =
+            CreateStorageStoresBlobResponseStoreProjectsMetadataItemFrameworkEnum(value)
     }
 }
 
-class CreateStorageStoresBlobResponseStoreRegionEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class CreateStorageStoresBlobResponseStoreRegionEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is CreateStorageStoresBlobResponseStoreRegionEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -350,16 +570,18 @@ class CreateStorageStoresBlobResponseStoreRegionEnum private constructor(
         @JvmField val YUL1 = CreateStorageStoresBlobResponseStoreRegionEnum("yul1")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CreateStorageStoresBlobResponseStoreRegionEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CreateStorageStoresBlobResponseStoreRegionEnum(value)
     }
 }
 
-class CreateStorageStoresBlobResponseStoreStatusEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class CreateStorageStoresBlobResponseStoreStatusEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is CreateStorageStoresBlobResponseStoreStatusEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -368,7 +590,8 @@ class CreateStorageStoresBlobResponseStoreStatusEnum private constructor(
         @JvmField val ERROR = CreateStorageStoresBlobResponseStoreStatusEnum("error")
         @JvmField val INITIALIZING = CreateStorageStoresBlobResponseStoreStatusEnum("initializing")
         @JvmField
-        val LIMITS_EXCEEDED_SUSPENDED = CreateStorageStoresBlobResponseStoreStatusEnum("limits-exceeded-suspended")
+        val LIMITS_EXCEEDED_SUSPENDED =
+            CreateStorageStoresBlobResponseStoreStatusEnum("limits-exceeded-suspended")
         @JvmField
         val LIMITS_EXCEEDED_SUSPENDED_STORE_COUNT =
             CreateStorageStoresBlobResponseStoreStatusEnum("limits-exceeded-suspended-store-count")
@@ -377,6 +600,7 @@ class CreateStorageStoresBlobResponseStoreStatusEnum private constructor(
         @JvmField val UNINSTALLED = CreateStorageStoresBlobResponseStoreStatusEnum("uninstalled")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CreateStorageStoresBlobResponseStoreStatusEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CreateStorageStoresBlobResponseStoreStatusEnum(value)
     }
 }

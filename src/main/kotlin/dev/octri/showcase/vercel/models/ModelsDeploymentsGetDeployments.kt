@@ -25,32 +25,46 @@ sealed interface GetDeploymentsResponseDeploymentsItemAliasAssigned {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isNumber -> DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
-                node.isBoolean -> BooleanValue(mapper.convertValue(node, object : TypeReference<Boolean>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    GetDeploymentsResponseDeploymentsItemAliasAssigned::class.java,
-                    "no GetDeploymentsResponseDeploymentsItemAliasAssigned branch accepts this payload")
+                node.isNumber ->
+                    DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
+                node.isBoolean ->
+                    BooleanValue(mapper.convertValue(node, object : TypeReference<Boolean>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        GetDeploymentsResponseDeploymentsItemAliasAssigned::class.java,
+                        "no GetDeploymentsResponseDeploymentsItemAliasAssigned branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class DoubleValue(@get:JsonValue val value: Double) : GetDeploymentsResponseDeploymentsItemAliasAssigned
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class DoubleValue(@get:JsonValue val value: Double) :
+        GetDeploymentsResponseDeploymentsItemAliasAssigned
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class BooleanValue(@get:JsonValue val value: Boolean) : GetDeploymentsResponseDeploymentsItemAliasAssigned
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class BooleanValue(@get:JsonValue val value: Boolean) :
+        GetDeploymentsResponseDeploymentsItemAliasAssigned
 
     companion object {
-        fun of(value: Double): GetDeploymentsResponseDeploymentsItemAliasAssigned = DoubleValue(value)
-        fun of(value: Boolean): GetDeploymentsResponseDeploymentsItemAliasAssigned = BooleanValue(value)
+        fun of(value: Double): GetDeploymentsResponseDeploymentsItemAliasAssigned =
+            DoubleValue(value)
+
+        fun of(value: Boolean): GetDeploymentsResponseDeploymentsItemAliasAssigned =
+            BooleanValue(value)
     }
 }
 
-@JsonDeserialize(using = GetDeploymentsResponseDeploymentsItemAttributionGitUserId.Deserializer::class)
+@JsonDeserialize(
+    using = GetDeploymentsResponseDeploymentsItemAttributionGitUserId.Deserializer::class
+)
 sealed interface GetDeploymentsResponseDeploymentsItemAttributionGitUserId {
     /** Chooses the branch this payload is shaped like. */
-    class Deserializer : JsonDeserializer<GetDeploymentsResponseDeploymentsItemAttributionGitUserId>() {
+    class Deserializer :
+        JsonDeserializer<GetDeploymentsResponseDeploymentsItemAttributionGitUserId>() {
         override fun deserialize(
             parser: JsonParser,
             context: DeserializationContext,
@@ -58,32 +72,46 @@ sealed interface GetDeploymentsResponseDeploymentsItemAttributionGitUserId {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                node.isNumber -> DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    GetDeploymentsResponseDeploymentsItemAttributionGitUserId::class.java,
-                    "no GetDeploymentsResponseDeploymentsItemAttributionGitUserId branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                node.isNumber ->
+                    DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        GetDeploymentsResponseDeploymentsItemAttributionGitUserId::class.java,
+                        "no GetDeploymentsResponseDeploymentsItemAttributionGitUserId branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class StringValue(@get:JsonValue val value: String) : GetDeploymentsResponseDeploymentsItemAttributionGitUserId
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class StringValue(@get:JsonValue val value: String) :
+        GetDeploymentsResponseDeploymentsItemAttributionGitUserId
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class DoubleValue(@get:JsonValue val value: Double) : GetDeploymentsResponseDeploymentsItemAttributionGitUserId
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class DoubleValue(@get:JsonValue val value: Double) :
+        GetDeploymentsResponseDeploymentsItemAttributionGitUserId
 
     companion object {
-        fun of(value: String): GetDeploymentsResponseDeploymentsItemAttributionGitUserId = StringValue(value)
-        fun of(value: Double): GetDeploymentsResponseDeploymentsItemAttributionGitUserId = DoubleValue(value)
+        fun of(value: String): GetDeploymentsResponseDeploymentsItemAttributionGitUserId =
+            StringValue(value)
+
+        fun of(value: Double): GetDeploymentsResponseDeploymentsItemAttributionGitUserId =
+            DoubleValue(value)
     }
 }
 
-@JsonDeserialize(using = GetDeploymentsResponseDeploymentsItemSeatBlockGitUserId.Deserializer::class)
+@JsonDeserialize(
+    using = GetDeploymentsResponseDeploymentsItemSeatBlockGitUserId.Deserializer::class
+)
 sealed interface GetDeploymentsResponseDeploymentsItemSeatBlockGitUserId {
     /** Chooses the branch this payload is shaped like. */
-    class Deserializer : JsonDeserializer<GetDeploymentsResponseDeploymentsItemSeatBlockGitUserId>() {
+    class Deserializer :
+        JsonDeserializer<GetDeploymentsResponseDeploymentsItemSeatBlockGitUserId>() {
         override fun deserialize(
             parser: JsonParser,
             context: DeserializationContext,
@@ -91,24 +119,35 @@ sealed interface GetDeploymentsResponseDeploymentsItemSeatBlockGitUserId {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                node.isNumber -> DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    GetDeploymentsResponseDeploymentsItemSeatBlockGitUserId::class.java,
-                    "no GetDeploymentsResponseDeploymentsItemSeatBlockGitUserId branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                node.isNumber ->
+                    DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        GetDeploymentsResponseDeploymentsItemSeatBlockGitUserId::class.java,
+                        "no GetDeploymentsResponseDeploymentsItemSeatBlockGitUserId branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class StringValue(@get:JsonValue val value: String) : GetDeploymentsResponseDeploymentsItemSeatBlockGitUserId
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class StringValue(@get:JsonValue val value: String) :
+        GetDeploymentsResponseDeploymentsItemSeatBlockGitUserId
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class DoubleValue(@get:JsonValue val value: Double) : GetDeploymentsResponseDeploymentsItemSeatBlockGitUserId
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class DoubleValue(@get:JsonValue val value: Double) :
+        GetDeploymentsResponseDeploymentsItemSeatBlockGitUserId
 
     companion object {
-        fun of(value: String): GetDeploymentsResponseDeploymentsItemSeatBlockGitUserId = StringValue(value)
-        fun of(value: Double): GetDeploymentsResponseDeploymentsItemSeatBlockGitUserId = DoubleValue(value)
+        fun of(value: String): GetDeploymentsResponseDeploymentsItemSeatBlockGitUserId =
+            StringValue(value)
+
+        fun of(value: Double): GetDeploymentsResponseDeploymentsItemSeatBlockGitUserId =
+            DoubleValue(value)
     }
 }

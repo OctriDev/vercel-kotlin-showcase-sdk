@@ -9,131 +9,83 @@ import com.fasterxml.jackson.annotation.JsonValue
 import dev.octri.showcase.vercel.SdkResource
 
 /**
- * The quantity of data transfered to and from the sandbox, in bytes. This value is only available once the sandbox is
- * stopped, and only if it stopped successfully.
+ * The quantity of data transfered to and from the sandbox, in bytes. This value is only available
+ * once the sandbox is stopped, and only if it stopped successfully.
  */
 data class SessionNetworkTransfer(
     val egress: Double,
-    val ingress: Double
+    val ingress: Double,
 ) : SdkResource()
 
 /**
- * This object contains information related to a Vercel Sandbox Session. v2 endpoints return "session" instead of
- * "sandbox" as the response wrapper key.
+ * This object contains information related to a Vercel Sandbox Session. v2 endpoints return
+ * "session" instead of "sandbox" as the response wrapper key.
  */
 data class Session(
-    /**
-     * The time when the sandbox was created, in milliseconds since the epoch.
-     */
+    /** The time when the sandbox was created, in milliseconds since the epoch. */
     val createdAt: Double,
-    /**
-     * The working directory of the sandbox.
-     */
+    /** The working directory of the sandbox. */
     val cwd: String,
-    /**
-     * The unique identifier of the sandbox.
-     */
+    /** The unique identifier of the sandbox. */
     val id: String,
-    /**
-     * Memory allocated to this sandbox in MB.
-     */
+    /** Memory allocated to this sandbox in MB. */
     val memory: Double,
-    /**
-     * The unique identifier of the project associated with this session.
-     */
+    /** The unique identifier of the project associated with this session. */
     val projectId: String,
-    /**
-     * The region where the sandbox is hosted.
-     */
+    /** The region where the sandbox is hosted. */
     val region: String,
-    /**
-     * The time when the sandbox was requested, in milliseconds since the epoch.
-     */
+    /** The time when the sandbox was requested, in milliseconds since the epoch. */
     val requestedAt: Double,
-    /**
-     * The runtime of the sandbox.
-     */
+    /** The runtime of the sandbox. */
     val runtime: String,
-    /**
-     * The name of the source sandbox.
-     */
+    /** The name of the source sandbox. */
     val sourceSandboxName: String,
-    /**
-     * The status of the sandbox.
-     */
+    /** The status of the sandbox. */
     val status: SessionStatusEnum,
-    /**
-     * The maximum amount of time the sandbox will run for in milliseconds.
-     */
+    /** The maximum amount of time the sandbox will run for in milliseconds. */
     val timeout: Double,
-    /**
-     * The last time the sandbox was updated, in milliseconds since the epoch.
-     */
+    /** The last time the sandbox was updated, in milliseconds since the epoch. */
     val updatedAt: Double,
-    /**
-     * Number of vCPUs allocated to this sandbox.
-     */
+    /** Number of vCPUs allocated to this sandbox. */
     val vcpus: Double,
-    /**
-     * The time when the sandbox was aborted, in milliseconds since the epoch.
-     */
+    /** The time when the sandbox was aborted, in milliseconds since the epoch. */
     val abortedAt: Double? = null,
     /**
-     * The amount of CPU time the sandbox consumed, if available, in milliseconds. This value is only available once the
-     * sandbox is stopped, and only if it stopped successfully.
+     * The amount of CPU time the sandbox consumed, if available, in milliseconds. This value is
+     * only available once the sandbox is stopped, and only if it stopped successfully.
      */
     val activeCpuDurationMs: Double? = null,
-    /**
-     * CPU architecture of the sandbox.
-     */
+    /** CPU architecture of the sandbox. */
     val architecture: SessionArchitectureEnum? = null,
-    /**
-     * The duration of the sandbox in milliseconds.
-     */
+    /** The duration of the sandbox in milliseconds. */
     val duration: Double? = null,
-    /**
-     * The network policy applied to this sandbox, if any.
-     */
+    /** The network policy applied to this sandbox, if any. */
     val networkPolicy: SandboxNetworkPolicy? = null,
     /**
-     * The quantity of data transfered to and from the sandbox, in bytes. This value is only available once the sandbox
-     * is stopped, and only if it stopped successfully.
+     * The quantity of data transfered to and from the sandbox, in bytes. This value is only
+     * available once the sandbox is stopped, and only if it stopped successfully.
      */
     val networkTransfer: SessionNetworkTransfer? = null,
-    /**
-     * The time when the sandbox was requested to stop, in milliseconds since the epoch.
-     */
+    /** The time when the sandbox was requested to stop, in milliseconds since the epoch. */
     val requestedStopAt: Double? = null,
-    /**
-     * The time when a snapshot was requested, in milliseconds since the epoch.
-     */
+    /** The time when a snapshot was requested, in milliseconds since the epoch. */
     val snapshottedAt: Double? = null,
-    /**
-     * The unique identifier of the snapshot associated with this sandbox, if any.
-     */
+    /** The unique identifier of the snapshot associated with this sandbox, if any. */
     val sourceSnapshotId: String? = null,
-    /**
-     * The time when the sandbox was started, in milliseconds since the epoch.
-     */
+    /** The time when the sandbox was started, in milliseconds since the epoch. */
     val startedAt: Double? = null,
-    /**
-     * The time when the sandbox was stopped, in milliseconds since the epoch.
-     */
+    /** The time when the sandbox was stopped, in milliseconds since the epoch. */
     val stoppedAt: Double? = null,
-    /**
-     * Whether this sandbox is managed by v0 on the customer's behalf.
-     */
-    val v0: Boolean? = null
+    /** Whether this sandbox is managed by v0 on the customer's behalf. */
+    val v0: Boolean? = null,
 ) : SdkResource()
 
-/**
- * The status of the sandbox.
- */
-class SessionStatusEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The status of the sandbox. */
+class SessionStatusEnum private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean = other is SessionStatusEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -147,18 +99,18 @@ class SessionStatusEnum private constructor(
         @JvmField val STOPPING = SessionStatusEnum("stopping")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = SessionStatusEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = SessionStatusEnum(value)
     }
 }
 
-/**
- * CPU architecture of the sandbox.
- */
-class SessionArchitectureEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is SessionArchitectureEnum && value == other.value
+/** CPU architecture of the sandbox. */
+class SessionArchitectureEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is SessionArchitectureEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -167,44 +119,27 @@ class SessionArchitectureEnum private constructor(
         @JvmField val ARM64 = SessionArchitectureEnum("arm64")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = SessionArchitectureEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = SessionArchitectureEnum(value)
     }
 }
 
-/**
- * This object represents a command run in a Vercel Sandbox session (v2 API).
- */
+/** This object represents a command run in a Vercel Sandbox session (v2 API). */
 data class SessionCommand(
-    /**
-     * The arguments of the command.
-     */
+    /** The arguments of the command. */
     val args: List<String>,
-    /**
-     * The current working directory of the command.
-     */
+    /** The current working directory of the command. */
     val cwd: String,
-    /**
-     * If the command did finish, the exit code.
-     */
+    /** If the command did finish, the exit code. */
     @get:JsonInclude val exitCode: Double?,
-    /**
-     * The ID of the command.
-     */
+    /** The ID of the command. */
     val id: String,
-    /**
-     * The name of the command.
-     */
+    /** The name of the command. */
     val name: String,
-    /**
-     * The ID of the session associated with the command.
-     */
+    /** The ID of the session associated with the command. */
     val sessionId: String,
-    /**
-     * When the command was started, in milliseconds since the epoch.
-     */
+    /** When the command was started, in milliseconds since the epoch. */
     val startedAt: Double,
-    /**
-     * Duration of the command execution in milliseconds.
-     */
-    val durationMs: Double? = null
+    /** Duration of the command execution in milliseconds. */
+    val durationMs: Double? = null,
 ) : SdkResource()

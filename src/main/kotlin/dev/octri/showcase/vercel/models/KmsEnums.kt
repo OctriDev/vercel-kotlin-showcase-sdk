@@ -6,12 +6,13 @@ package dev.octri.showcase.vercel.models
 import com.fasterxml.jackson.annotation.JsonCreator
 import com.fasterxml.jackson.annotation.JsonValue
 
-class ListKmsIssuersResponseIssuersItemAlgorithmEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class ListKmsIssuersResponseIssuersItemAlgorithmEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is ListKmsIssuersResponseIssuersItemAlgorithmEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -27,16 +28,18 @@ class ListKmsIssuersResponseIssuersItemAlgorithmEnum private constructor(
         @JvmField val RS512 = ListKmsIssuersResponseIssuersItemAlgorithmEnum("RS512")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ListKmsIssuersResponseIssuersItemAlgorithmEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = ListKmsIssuersResponseIssuersItemAlgorithmEnum(value)
     }
 }
 
-class ListKmsIssuersResponseIssuersItemOriginEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class ListKmsIssuersResponseIssuersItemOriginEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is ListKmsIssuersResponseIssuersItemOriginEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -45,37 +48,42 @@ class ListKmsIssuersResponseIssuersItemOriginEnum private constructor(
         @JvmField val VERCEL = ListKmsIssuersResponseIssuersItemOriginEnum("vercel")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ListKmsIssuersResponseIssuersItemOriginEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = ListKmsIssuersResponseIssuersItemOriginEnum(value)
     }
 }
 
-class ListKmsIssuersResponseIssuersItemSigningKeysItemStatusEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class ListKmsIssuersResponseIssuersItemSigningKeysItemStatusEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is ListKmsIssuersResponseIssuersItemSigningKeysItemStatusEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField val ACTIVE = ListKmsIssuersResponseIssuersItemSigningKeysItemStatusEnum("active")
-        @JvmField val PENDING = ListKmsIssuersResponseIssuersItemSigningKeysItemStatusEnum("pending")
-        @JvmField val REVOKING = ListKmsIssuersResponseIssuersItemSigningKeysItemStatusEnum("revoking")
+        @JvmField
+        val PENDING = ListKmsIssuersResponseIssuersItemSigningKeysItemStatusEnum("pending")
+        @JvmField
+        val REVOKING = ListKmsIssuersResponseIssuersItemSigningKeysItemStatusEnum("revoking")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ListKmsIssuersResponseIssuersItemSigningKeysItemStatusEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            ListKmsIssuersResponseIssuersItemSigningKeysItemStatusEnum(value)
     }
 }
 
-/**
- * The signing algorithm to use for the issuer.
- */
-class CreateKmsIssuerAlgorithmEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is CreateKmsIssuerAlgorithmEnum && value == other.value
+/** The signing algorithm to use for the issuer. */
+class CreateKmsIssuerAlgorithmEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is CreateKmsIssuerAlgorithmEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -91,15 +99,17 @@ class CreateKmsIssuerAlgorithmEnum private constructor(
         @JvmField val ES512 = CreateKmsIssuerAlgorithmEnum("ES512")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CreateKmsIssuerAlgorithmEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CreateKmsIssuerAlgorithmEnum(value)
     }
 }
 
-class CreateKmsIssuerResponseAlgorithmEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is CreateKmsIssuerResponseAlgorithmEnum && value == other.value
+class CreateKmsIssuerResponseAlgorithmEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is CreateKmsIssuerResponseAlgorithmEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -115,15 +125,17 @@ class CreateKmsIssuerResponseAlgorithmEnum private constructor(
         @JvmField val RS512 = CreateKmsIssuerResponseAlgorithmEnum("RS512")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CreateKmsIssuerResponseAlgorithmEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CreateKmsIssuerResponseAlgorithmEnum(value)
     }
 }
 
-class CreateKmsIssuerResponseOriginEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is CreateKmsIssuerResponseOriginEnum && value == other.value
+class CreateKmsIssuerResponseOriginEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is CreateKmsIssuerResponseOriginEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -132,16 +144,18 @@ class CreateKmsIssuerResponseOriginEnum private constructor(
         @JvmField val VERCEL = CreateKmsIssuerResponseOriginEnum("vercel")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CreateKmsIssuerResponseOriginEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CreateKmsIssuerResponseOriginEnum(value)
     }
 }
 
-class CreateKmsIssuerResponseSigningKeysItemStatusEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class CreateKmsIssuerResponseSigningKeysItemStatusEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is CreateKmsIssuerResponseSigningKeysItemStatusEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -151,15 +165,17 @@ class CreateKmsIssuerResponseSigningKeysItemStatusEnum private constructor(
         @JvmField val REVOKING = CreateKmsIssuerResponseSigningKeysItemStatusEnum("revoking")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CreateKmsIssuerResponseSigningKeysItemStatusEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CreateKmsIssuerResponseSigningKeysItemStatusEnum(value)
     }
 }
 
-class GetKmsIssuerResponseAlgorithmEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is GetKmsIssuerResponseAlgorithmEnum && value == other.value
+class GetKmsIssuerResponseAlgorithmEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is GetKmsIssuerResponseAlgorithmEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -175,15 +191,17 @@ class GetKmsIssuerResponseAlgorithmEnum private constructor(
         @JvmField val RS512 = GetKmsIssuerResponseAlgorithmEnum("RS512")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = GetKmsIssuerResponseAlgorithmEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = GetKmsIssuerResponseAlgorithmEnum(value)
     }
 }
 
-class GetKmsIssuerResponseOriginEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is GetKmsIssuerResponseOriginEnum && value == other.value
+class GetKmsIssuerResponseOriginEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is GetKmsIssuerResponseOriginEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -192,16 +210,18 @@ class GetKmsIssuerResponseOriginEnum private constructor(
         @JvmField val VERCEL = GetKmsIssuerResponseOriginEnum("vercel")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = GetKmsIssuerResponseOriginEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = GetKmsIssuerResponseOriginEnum(value)
     }
 }
 
-class GetKmsIssuerResponseSigningKeysItemStatusEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class GetKmsIssuerResponseSigningKeysItemStatusEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is GetKmsIssuerResponseSigningKeysItemStatusEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -211,15 +231,17 @@ class GetKmsIssuerResponseSigningKeysItemStatusEnum private constructor(
         @JvmField val REVOKING = GetKmsIssuerResponseSigningKeysItemStatusEnum("revoking")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = GetKmsIssuerResponseSigningKeysItemStatusEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = GetKmsIssuerResponseSigningKeysItemStatusEnum(value)
     }
 }
 
-class UpdateKmsIssuerResponseAlgorithmEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is UpdateKmsIssuerResponseAlgorithmEnum && value == other.value
+class UpdateKmsIssuerResponseAlgorithmEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is UpdateKmsIssuerResponseAlgorithmEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -235,15 +257,17 @@ class UpdateKmsIssuerResponseAlgorithmEnum private constructor(
         @JvmField val RS512 = UpdateKmsIssuerResponseAlgorithmEnum("RS512")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = UpdateKmsIssuerResponseAlgorithmEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = UpdateKmsIssuerResponseAlgorithmEnum(value)
     }
 }
 
-class UpdateKmsIssuerResponseOriginEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is UpdateKmsIssuerResponseOriginEnum && value == other.value
+class UpdateKmsIssuerResponseOriginEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is UpdateKmsIssuerResponseOriginEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -252,16 +276,18 @@ class UpdateKmsIssuerResponseOriginEnum private constructor(
         @JvmField val VERCEL = UpdateKmsIssuerResponseOriginEnum("vercel")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = UpdateKmsIssuerResponseOriginEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = UpdateKmsIssuerResponseOriginEnum(value)
     }
 }
 
-class UpdateKmsIssuerResponseSigningKeysItemStatusEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class UpdateKmsIssuerResponseSigningKeysItemStatusEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is UpdateKmsIssuerResponseSigningKeysItemStatusEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -271,19 +297,21 @@ class UpdateKmsIssuerResponseSigningKeysItemStatusEnum private constructor(
         @JvmField val REVOKING = UpdateKmsIssuerResponseSigningKeysItemStatusEnum("revoking")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = UpdateKmsIssuerResponseSigningKeysItemStatusEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = UpdateKmsIssuerResponseSigningKeysItemStatusEnum(value)
     }
 }
 
 /**
- * Whether the new key is activated automatically after its public key has propagated, or manually via the activate
- * endpoint. Defaults to `automatic`.
+ * Whether the new key is activated automatically after its public key has propagated, or manually
+ * via the activate endpoint. Defaults to `automatic`.
  */
-class CreateKmsSigningKeyActivationEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is CreateKmsSigningKeyActivationEnum && value == other.value
+class CreateKmsSigningKeyActivationEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is CreateKmsSigningKeyActivationEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -292,15 +320,17 @@ class CreateKmsSigningKeyActivationEnum private constructor(
         @JvmField val MANUAL = CreateKmsSigningKeyActivationEnum("manual")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CreateKmsSigningKeyActivationEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CreateKmsSigningKeyActivationEnum(value)
     }
 }
 
-class CreateKmsSigningKeyResponseStatusEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is CreateKmsSigningKeyResponseStatusEnum && value == other.value
+class CreateKmsSigningKeyResponseStatusEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is CreateKmsSigningKeyResponseStatusEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -310,15 +340,18 @@ class CreateKmsSigningKeyResponseStatusEnum private constructor(
         @JvmField val REVOKING = CreateKmsSigningKeyResponseStatusEnum("revoking")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CreateKmsSigningKeyResponseStatusEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CreateKmsSigningKeyResponseStatusEnum(value)
     }
 }
 
-class ActivateKmsSigningKeyResponseStatusEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is ActivateKmsSigningKeyResponseStatusEnum && value == other.value
+class ActivateKmsSigningKeyResponseStatusEnum
+private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is ActivateKmsSigningKeyResponseStatusEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -328,16 +361,18 @@ class ActivateKmsSigningKeyResponseStatusEnum private constructor(
         @JvmField val REVOKING = ActivateKmsSigningKeyResponseStatusEnum("revoking")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ActivateKmsSigningKeyResponseStatusEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = ActivateKmsSigningKeyResponseStatusEnum(value)
     }
 }
 
-class RevokeKmsSigningKeyResponseAlgorithmEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class RevokeKmsSigningKeyResponseAlgorithmEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is RevokeKmsSigningKeyResponseAlgorithmEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -353,15 +388,17 @@ class RevokeKmsSigningKeyResponseAlgorithmEnum private constructor(
         @JvmField val RS512 = RevokeKmsSigningKeyResponseAlgorithmEnum("RS512")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = RevokeKmsSigningKeyResponseAlgorithmEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = RevokeKmsSigningKeyResponseAlgorithmEnum(value)
     }
 }
 
-class RevokeKmsSigningKeyResponseOriginEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is RevokeKmsSigningKeyResponseOriginEnum && value == other.value
+class RevokeKmsSigningKeyResponseOriginEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is RevokeKmsSigningKeyResponseOriginEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -370,16 +407,18 @@ class RevokeKmsSigningKeyResponseOriginEnum private constructor(
         @JvmField val VERCEL = RevokeKmsSigningKeyResponseOriginEnum("vercel")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = RevokeKmsSigningKeyResponseOriginEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = RevokeKmsSigningKeyResponseOriginEnum(value)
     }
 }
 
-class RevokeKmsSigningKeyResponseSigningKeysItemStatusEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class RevokeKmsSigningKeyResponseSigningKeysItemStatusEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is RevokeKmsSigningKeyResponseSigningKeysItemStatusEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -389,15 +428,17 @@ class RevokeKmsSigningKeyResponseSigningKeysItemStatusEnum private constructor(
         @JvmField val REVOKING = RevokeKmsSigningKeyResponseSigningKeysItemStatusEnum("revoking")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = RevokeKmsSigningKeyResponseSigningKeysItemStatusEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = RevokeKmsSigningKeyResponseSigningKeysItemStatusEnum(value)
     }
 }
 
-class CreateKmsIssuerPolicyKindEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is CreateKmsIssuerPolicyKindEnum && value == other.value
+class CreateKmsIssuerPolicyKindEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is CreateKmsIssuerPolicyKindEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -405,6 +446,7 @@ class CreateKmsIssuerPolicyKindEnum private constructor(
         @JvmField val PROJECT_GRANT = CreateKmsIssuerPolicyKindEnum("project-grant")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CreateKmsIssuerPolicyKindEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CreateKmsIssuerPolicyKindEnum(value)
     }
 }

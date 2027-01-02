@@ -11,7 +11,9 @@ import com.fasterxml.jackson.databind.JsonDeserializer
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import dev.octri.showcase.vercel.SdkResource
 
-enum class UpdateDrainResponseWithoutIntegrationConfigurationUriFilterV2FilterOdataTypeEnum(@JsonValue val value: String) {
+enum class UpdateDrainResponseWithoutIntegrationConfigurationUriFilterV2FilterOdataTypeEnum(
+    @JsonValue val value: String
+) {
     ODATA("odata");
 
     override fun toString() = value
@@ -19,8 +21,9 @@ enum class UpdateDrainResponseWithoutIntegrationConfigurationUriFilterV2FilterOd
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
@@ -28,25 +31,28 @@ enum class UpdateDrainResponseWithoutIntegrationConfigurationUriFilterV2FilterOd
 @JsonSubTypes(
     JsonSubTypes.Type(
         value = UpdateDrainResponseWithoutIntegrationConfigurationUriFilterV2FilterBasic::class,
-        name = "basic"
+        name = "basic",
     ),
     JsonSubTypes.Type(
         value = UpdateDrainResponseWithoutIntegrationConfigurationUriFilterV2FilterOdata::class,
-        name = "odata"
-    )
+        name = "odata",
+    ),
 )
 sealed interface UpdateDrainResponseWithoutIntegrationConfigurationUriFilterV2Filter
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class UpdateDrainResponseWithoutIntegrationConfigurationUriSourceSelfServed(
     val kind: UpdateDrainResponseWithoutIntegrationConfigurationUriSourceSelfServedKindEnum,
-    /**
-     * Informational marker for a system-owned default drain.
-     */
-    val defaultFor: UpdateDrainResponseWithoutIntegrationConfigurationUriSourceSelfServedDefaultForEnum? = null
+    /** Informational marker for a system-owned default drain. */
+    val defaultFor:
+        UpdateDrainResponseWithoutIntegrationConfigurationUriSourceSelfServedDefaultForEnum? =
+        null,
 ) : SdkResource(), UpdateDrainResponseWithoutIntegrationConfigurationUriSource
 
-enum class UpdateDrainResponseWithoutIntegrationConfigurationUriSourceSelfServedKindEnum(@JsonValue val value: String) {
+enum class UpdateDrainResponseWithoutIntegrationConfigurationUriSourceSelfServedKindEnum(
+    @JsonValue val value: String
+) {
     SELF_SERVED("self-served");
 
     override fun toString() = value
@@ -54,44 +60,54 @@ enum class UpdateDrainResponseWithoutIntegrationConfigurationUriSourceSelfServed
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Informational marker for a system-owned default drain.
- */
-class UpdateDrainResponseWithoutIntegrationConfigurationUriSourceSelfServedDefaultForEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** Informational marker for a system-owned default drain. */
+class UpdateDrainResponseWithoutIntegrationConfigurationUriSourceSelfServedDefaultForEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is UpdateDrainResponseWithoutIntegrationConfigurationUriSourceSelfServedDefaultForEnum &&
+        other is
+            UpdateDrainResponseWithoutIntegrationConfigurationUriSourceSelfServedDefaultForEnum &&
             value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val EVE_TRACING = UpdateDrainResponseWithoutIntegrationConfigurationUriSourceSelfServedDefaultForEnum("eve-tracing")
+        val EVE_TRACING =
+            UpdateDrainResponseWithoutIntegrationConfigurationUriSourceSelfServedDefaultForEnum(
+                "eve-tracing"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = UpdateDrainResponseWithoutIntegrationConfigurationUriSourceSelfServedDefaultForEnum(value)
+        fun fromValue(value: String) =
+            UpdateDrainResponseWithoutIntegrationConfigurationUriSourceSelfServedDefaultForEnum(
+                value
+            )
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class UpdateDrainResponseWithoutIntegrationConfigurationUriSourceIntegration(
     val integrationConfigurationId: String,
     val integrationId: String,
     val kind: UpdateDrainResponseWithoutIntegrationConfigurationUriSourceIntegrationKindEnum,
     val externalResourceId: String? = null,
-    val resourceId: String? = null
+    val resourceId: String? = null,
 ) : SdkResource(), UpdateDrainResponseWithoutIntegrationConfigurationUriSource
 
-enum class UpdateDrainResponseWithoutIntegrationConfigurationUriSourceIntegrationKindEnum(@JsonValue val value: String) {
+enum class UpdateDrainResponseWithoutIntegrationConfigurationUriSourceIntegrationKindEnum(
+    @JsonValue val value: String
+) {
     INTEGRATION("integration");
 
     override fun toString() = value
@@ -99,8 +115,9 @@ enum class UpdateDrainResponseWithoutIntegrationConfigurationUriSourceIntegratio
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
@@ -108,11 +125,11 @@ enum class UpdateDrainResponseWithoutIntegrationConfigurationUriSourceIntegratio
 @JsonSubTypes(
     JsonSubTypes.Type(
         value = UpdateDrainResponseWithoutIntegrationConfigurationUriSourceSelfServed::class,
-        name = "self-served"
+        name = "self-served",
     ),
     JsonSubTypes.Type(
         value = UpdateDrainResponseWithoutIntegrationConfigurationUriSourceIntegration::class,
-        name = "integration"
-    )
+        name = "integration",
+    ),
 )
 sealed interface UpdateDrainResponseWithoutIntegrationConfigurationUriSource

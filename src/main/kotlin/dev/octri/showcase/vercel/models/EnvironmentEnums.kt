@@ -6,56 +6,62 @@ package dev.octri.showcase.vercel.models
 import com.fasterxml.jackson.annotation.JsonCreator
 import com.fasterxml.jackson.annotation.JsonValue
 
-class ListSharedEnvVariableResponseDataItemSecurityIssuesItemEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class ListSharedEnvVariableResponseDataItemSecurityIssuesItemEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is ListSharedEnvVariableResponseDataItemSecurityIssuesItemEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val FLAGS_SECRET_NEEDS_SPLIT = ListSharedEnvVariableResponseDataItemSecurityIssuesItemEnum("flags-secret-needs-split")
-        @JvmField val READABLE_SECRET = ListSharedEnvVariableResponseDataItemSecurityIssuesItemEnum("readable-secret")
+        val FLAGS_SECRET_NEEDS_SPLIT =
+            ListSharedEnvVariableResponseDataItemSecurityIssuesItemEnum("flags-secret-needs-split")
+        @JvmField
+        val READABLE_SECRET =
+            ListSharedEnvVariableResponseDataItemSecurityIssuesItemEnum("readable-secret")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ListSharedEnvVariableResponseDataItemSecurityIssuesItemEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            ListSharedEnvVariableResponseDataItemSecurityIssuesItemEnum(value)
     }
 }
 
-/**
- * environments this env variable targets
- */
-class ListSharedEnvVariableResponseDataItemTargetItemEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** environments this env variable targets */
+class ListSharedEnvVariableResponseDataItemTargetItemEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is ListSharedEnvVariableResponseDataItemTargetItemEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val DEVELOPMENT = ListSharedEnvVariableResponseDataItemTargetItemEnum("development")
+        @JvmField
+        val DEVELOPMENT = ListSharedEnvVariableResponseDataItemTargetItemEnum("development")
         @JvmField val PREVIEW = ListSharedEnvVariableResponseDataItemTargetItemEnum("preview")
         @JvmField val PRODUCTION = ListSharedEnvVariableResponseDataItemTargetItemEnum("production")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ListSharedEnvVariableResponseDataItemTargetItemEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = ListSharedEnvVariableResponseDataItemTargetItemEnum(value)
     }
 }
 
-/**
- * The type of this cosmos doc instance, if blank, assume secret.
- */
-class ListSharedEnvVariableResponseDataItemTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The type of this cosmos doc instance, if blank, assume secret. */
+class ListSharedEnvVariableResponseDataItemTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is ListSharedEnvVariableResponseDataItemTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -66,41 +72,44 @@ class ListSharedEnvVariableResponseDataItemTypeEnum private constructor(
         @JvmField val SYSTEM = ListSharedEnvVariableResponseDataItemTypeEnum("system")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ListSharedEnvVariableResponseDataItemTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = ListSharedEnvVariableResponseDataItemTypeEnum(value)
     }
 }
 
-/**
- * environments this env variable targets
- */
-class UpdateSharedEnvVariableResponseUpdatedItemTargetItemEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** environments this env variable targets */
+class UpdateSharedEnvVariableResponseUpdatedItemTargetItemEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is UpdateSharedEnvVariableResponseUpdatedItemTargetItemEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val DEVELOPMENT = UpdateSharedEnvVariableResponseUpdatedItemTargetItemEnum("development")
+        @JvmField
+        val DEVELOPMENT = UpdateSharedEnvVariableResponseUpdatedItemTargetItemEnum("development")
         @JvmField val PREVIEW = UpdateSharedEnvVariableResponseUpdatedItemTargetItemEnum("preview")
-        @JvmField val PRODUCTION = UpdateSharedEnvVariableResponseUpdatedItemTargetItemEnum("production")
+        @JvmField
+        val PRODUCTION = UpdateSharedEnvVariableResponseUpdatedItemTargetItemEnum("production")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = UpdateSharedEnvVariableResponseUpdatedItemTargetItemEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            UpdateSharedEnvVariableResponseUpdatedItemTargetItemEnum(value)
     }
 }
 
-/**
- * The type of this cosmos doc instance, if blank, assume secret.
- */
-class UpdateSharedEnvVariableResponseUpdatedItemTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The type of this cosmos doc instance, if blank, assume secret. */
+class UpdateSharedEnvVariableResponseUpdatedItemTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is UpdateSharedEnvVariableResponseUpdatedItemTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -111,15 +120,17 @@ class UpdateSharedEnvVariableResponseUpdatedItemTypeEnum private constructor(
         @JvmField val SYSTEM = UpdateSharedEnvVariableResponseUpdatedItemTypeEnum("system")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = UpdateSharedEnvVariableResponseUpdatedItemTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = UpdateSharedEnvVariableResponseUpdatedItemTypeEnum(value)
     }
 }
 
-class CreateSharedEnvVariableTargetItemEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is CreateSharedEnvVariableTargetItemEnum && value == other.value
+class CreateSharedEnvVariableTargetItemEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is CreateSharedEnvVariableTargetItemEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -129,18 +140,18 @@ class CreateSharedEnvVariableTargetItemEnum private constructor(
         @JvmField val DEVELOPMENT = CreateSharedEnvVariableTargetItemEnum("development")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CreateSharedEnvVariableTargetItemEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CreateSharedEnvVariableTargetItemEnum(value)
     }
 }
 
-/**
- * The type of environment variable
- */
-class CreateSharedEnvVariableTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is CreateSharedEnvVariableTypeEnum && value == other.value
+/** The type of environment variable */
+class CreateSharedEnvVariableTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is CreateSharedEnvVariableTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -149,41 +160,44 @@ class CreateSharedEnvVariableTypeEnum private constructor(
         @JvmField val SENSITIVE = CreateSharedEnvVariableTypeEnum("sensitive")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CreateSharedEnvVariableTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CreateSharedEnvVariableTypeEnum(value)
     }
 }
 
-/**
- * environments this env variable targets
- */
-class CreateSharedEnvVariableResponseCreatedItemTargetItemEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** environments this env variable targets */
+class CreateSharedEnvVariableResponseCreatedItemTargetItemEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is CreateSharedEnvVariableResponseCreatedItemTargetItemEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val DEVELOPMENT = CreateSharedEnvVariableResponseCreatedItemTargetItemEnum("development")
+        @JvmField
+        val DEVELOPMENT = CreateSharedEnvVariableResponseCreatedItemTargetItemEnum("development")
         @JvmField val PREVIEW = CreateSharedEnvVariableResponseCreatedItemTargetItemEnum("preview")
-        @JvmField val PRODUCTION = CreateSharedEnvVariableResponseCreatedItemTargetItemEnum("production")
+        @JvmField
+        val PRODUCTION = CreateSharedEnvVariableResponseCreatedItemTargetItemEnum("production")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CreateSharedEnvVariableResponseCreatedItemTargetItemEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            CreateSharedEnvVariableResponseCreatedItemTargetItemEnum(value)
     }
 }
 
-/**
- * The type of this cosmos doc instance, if blank, assume secret.
- */
-class CreateSharedEnvVariableResponseCreatedItemTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The type of this cosmos doc instance, if blank, assume secret. */
+class CreateSharedEnvVariableResponseCreatedItemTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is CreateSharedEnvVariableResponseCreatedItemTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -194,18 +208,18 @@ class CreateSharedEnvVariableResponseCreatedItemTypeEnum private constructor(
         @JvmField val SYSTEM = CreateSharedEnvVariableResponseCreatedItemTypeEnum("system")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CreateSharedEnvVariableResponseCreatedItemTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CreateSharedEnvVariableResponseCreatedItemTypeEnum(value)
     }
 }
 
-/**
- * environments this env variable targets
- */
-class GetSharedEnvVarResponseTargetItemEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is GetSharedEnvVarResponseTargetItemEnum && value == other.value
+/** environments this env variable targets */
+class GetSharedEnvVarResponseTargetItemEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is GetSharedEnvVarResponseTargetItemEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -215,18 +229,18 @@ class GetSharedEnvVarResponseTargetItemEnum private constructor(
         @JvmField val PRODUCTION = GetSharedEnvVarResponseTargetItemEnum("production")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = GetSharedEnvVarResponseTargetItemEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = GetSharedEnvVarResponseTargetItemEnum(value)
     }
 }
 
-/**
- * The type of this cosmos doc instance, if blank, assume secret.
- */
-class GetSharedEnvVarResponseTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is GetSharedEnvVarResponseTypeEnum && value == other.value
+/** The type of this cosmos doc instance, if blank, assume secret. */
+class GetSharedEnvVarResponseTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is GetSharedEnvVarResponseTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -237,64 +251,72 @@ class GetSharedEnvVarResponseTypeEnum private constructor(
         @JvmField val SYSTEM = GetSharedEnvVarResponseTypeEnum("system")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = GetSharedEnvVarResponseTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = GetSharedEnvVarResponseTypeEnum(value)
     }
 }
 
-/**
- * The type of matching to perform
- */
-class ListEnvironmentCustomResponseEnvironmentsItemBranchMatcherTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The type of matching to perform */
+class ListEnvironmentCustomResponseEnvironmentsItemBranchMatcherTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is ListEnvironmentCustomResponseEnvironmentsItemBranchMatcherTypeEnum && value == other.value
+        other is ListEnvironmentCustomResponseEnvironmentsItemBranchMatcherTypeEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val ENDSWITH = ListEnvironmentCustomResponseEnvironmentsItemBranchMatcherTypeEnum("endsWith")
-        @JvmField val EQUALS = ListEnvironmentCustomResponseEnvironmentsItemBranchMatcherTypeEnum("equals")
-        @JvmField val STARTSWITH = ListEnvironmentCustomResponseEnvironmentsItemBranchMatcherTypeEnum("startsWith")
+        @JvmField
+        val ENDSWITH =
+            ListEnvironmentCustomResponseEnvironmentsItemBranchMatcherTypeEnum("endsWith")
+        @JvmField
+        val EQUALS = ListEnvironmentCustomResponseEnvironmentsItemBranchMatcherTypeEnum("equals")
+        @JvmField
+        val STARTSWITH =
+            ListEnvironmentCustomResponseEnvironmentsItemBranchMatcherTypeEnum("startsWith")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = ListEnvironmentCustomResponseEnvironmentsItemBranchMatcherTypeEnum(value)
+        fun fromValue(value: String) =
+            ListEnvironmentCustomResponseEnvironmentsItemBranchMatcherTypeEnum(value)
     }
 }
 
-/**
- * The type of environment (production, preview, or development)
- */
-class ListEnvironmentCustomResponseEnvironmentsItemTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The type of environment (production, preview, or development) */
+class ListEnvironmentCustomResponseEnvironmentsItemTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is ListEnvironmentCustomResponseEnvironmentsItemTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val DEVELOPMENT = ListEnvironmentCustomResponseEnvironmentsItemTypeEnum("development")
+        @JvmField
+        val DEVELOPMENT = ListEnvironmentCustomResponseEnvironmentsItemTypeEnum("development")
         @JvmField val PREVIEW = ListEnvironmentCustomResponseEnvironmentsItemTypeEnum("preview")
-        @JvmField val PRODUCTION = ListEnvironmentCustomResponseEnvironmentsItemTypeEnum("production")
+        @JvmField
+        val PRODUCTION = ListEnvironmentCustomResponseEnvironmentsItemTypeEnum("production")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ListEnvironmentCustomResponseEnvironmentsItemTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = ListEnvironmentCustomResponseEnvironmentsItemTypeEnum(value)
     }
 }
 
-/**
- * Type of matcher. One of "equals", "startsWith", or "endsWith".
- */
-class CreateCustomEnvironmentBranchMatcherTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** Type of matcher. One of "equals", "startsWith", or "endsWith". */
+class CreateCustomEnvironmentBranchMatcherTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is CreateCustomEnvironmentBranchMatcherTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -304,40 +326,42 @@ class CreateCustomEnvironmentBranchMatcherTypeEnum private constructor(
         @JvmField val ENDSWITH = CreateCustomEnvironmentBranchMatcherTypeEnum("endsWith")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CreateCustomEnvironmentBranchMatcherTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CreateCustomEnvironmentBranchMatcherTypeEnum(value)
     }
 }
 
-/**
- * The type of matching to perform
- */
-class CreateCustomEnvironmentResponseBranchMatcherTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The type of matching to perform */
+class CreateCustomEnvironmentResponseBranchMatcherTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is CreateCustomEnvironmentResponseBranchMatcherTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField val ENDSWITH = CreateCustomEnvironmentResponseBranchMatcherTypeEnum("endsWith")
         @JvmField val EQUALS = CreateCustomEnvironmentResponseBranchMatcherTypeEnum("equals")
-        @JvmField val STARTSWITH = CreateCustomEnvironmentResponseBranchMatcherTypeEnum("startsWith")
+        @JvmField
+        val STARTSWITH = CreateCustomEnvironmentResponseBranchMatcherTypeEnum("startsWith")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CreateCustomEnvironmentResponseBranchMatcherTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CreateCustomEnvironmentResponseBranchMatcherTypeEnum(value)
     }
 }
 
-/**
- * The type of environment (production, preview, or development)
- */
-class CreateCustomEnvironmentResponseTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is CreateCustomEnvironmentResponseTypeEnum && value == other.value
+/** The type of environment (production, preview, or development) */
+class CreateCustomEnvironmentResponseTypeEnum
+private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is CreateCustomEnvironmentResponseTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -347,40 +371,42 @@ class CreateCustomEnvironmentResponseTypeEnum private constructor(
         @JvmField val PRODUCTION = CreateCustomEnvironmentResponseTypeEnum("production")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CreateCustomEnvironmentResponseTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CreateCustomEnvironmentResponseTypeEnum(value)
     }
 }
 
-/**
- * The type of matching to perform
- */
-class RemoveCustomEnvironmentResponseBranchMatcherTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The type of matching to perform */
+class RemoveCustomEnvironmentResponseBranchMatcherTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is RemoveCustomEnvironmentResponseBranchMatcherTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField val ENDSWITH = RemoveCustomEnvironmentResponseBranchMatcherTypeEnum("endsWith")
         @JvmField val EQUALS = RemoveCustomEnvironmentResponseBranchMatcherTypeEnum("equals")
-        @JvmField val STARTSWITH = RemoveCustomEnvironmentResponseBranchMatcherTypeEnum("startsWith")
+        @JvmField
+        val STARTSWITH = RemoveCustomEnvironmentResponseBranchMatcherTypeEnum("startsWith")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = RemoveCustomEnvironmentResponseBranchMatcherTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = RemoveCustomEnvironmentResponseBranchMatcherTypeEnum(value)
     }
 }
 
-/**
- * The type of environment (production, preview, or development)
- */
-class RemoveCustomEnvironmentResponseTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is RemoveCustomEnvironmentResponseTypeEnum && value == other.value
+/** The type of environment (production, preview, or development) */
+class RemoveCustomEnvironmentResponseTypeEnum
+private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is RemoveCustomEnvironmentResponseTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -390,19 +416,19 @@ class RemoveCustomEnvironmentResponseTypeEnum private constructor(
         @JvmField val PRODUCTION = RemoveCustomEnvironmentResponseTypeEnum("production")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = RemoveCustomEnvironmentResponseTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = RemoveCustomEnvironmentResponseTypeEnum(value)
     }
 }
 
-/**
- * The type of matching to perform
- */
-class GetCustomEnvironmentResponseBranchMatcherTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The type of matching to perform */
+class GetCustomEnvironmentResponseBranchMatcherTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is GetCustomEnvironmentResponseBranchMatcherTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -412,18 +438,18 @@ class GetCustomEnvironmentResponseBranchMatcherTypeEnum private constructor(
         @JvmField val STARTSWITH = GetCustomEnvironmentResponseBranchMatcherTypeEnum("startsWith")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = GetCustomEnvironmentResponseBranchMatcherTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = GetCustomEnvironmentResponseBranchMatcherTypeEnum(value)
     }
 }
 
-/**
- * The type of environment (production, preview, or development)
- */
-class GetCustomEnvironmentResponseTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is GetCustomEnvironmentResponseTypeEnum && value == other.value
+/** The type of environment (production, preview, or development) */
+class GetCustomEnvironmentResponseTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is GetCustomEnvironmentResponseTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -433,19 +459,19 @@ class GetCustomEnvironmentResponseTypeEnum private constructor(
         @JvmField val PRODUCTION = GetCustomEnvironmentResponseTypeEnum("production")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = GetCustomEnvironmentResponseTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = GetCustomEnvironmentResponseTypeEnum(value)
     }
 }
 
-/**
- * Type of matcher. One of "equals", "startsWith", or "endsWith".
- */
-class UpdateCustomEnvironmentBranchMatcherTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** Type of matcher. One of "equals", "startsWith", or "endsWith". */
+class UpdateCustomEnvironmentBranchMatcherTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is UpdateCustomEnvironmentBranchMatcherTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -455,40 +481,42 @@ class UpdateCustomEnvironmentBranchMatcherTypeEnum private constructor(
         @JvmField val ENDSWITH = UpdateCustomEnvironmentBranchMatcherTypeEnum("endsWith")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = UpdateCustomEnvironmentBranchMatcherTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = UpdateCustomEnvironmentBranchMatcherTypeEnum(value)
     }
 }
 
-/**
- * The type of matching to perform
- */
-class UpdateCustomEnvironmentResponseBranchMatcherTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The type of matching to perform */
+class UpdateCustomEnvironmentResponseBranchMatcherTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is UpdateCustomEnvironmentResponseBranchMatcherTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField val ENDSWITH = UpdateCustomEnvironmentResponseBranchMatcherTypeEnum("endsWith")
         @JvmField val EQUALS = UpdateCustomEnvironmentResponseBranchMatcherTypeEnum("equals")
-        @JvmField val STARTSWITH = UpdateCustomEnvironmentResponseBranchMatcherTypeEnum("startsWith")
+        @JvmField
+        val STARTSWITH = UpdateCustomEnvironmentResponseBranchMatcherTypeEnum("startsWith")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = UpdateCustomEnvironmentResponseBranchMatcherTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = UpdateCustomEnvironmentResponseBranchMatcherTypeEnum(value)
     }
 }
 
-/**
- * The type of environment (production, preview, or development)
- */
-class UpdateCustomEnvironmentResponseTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is UpdateCustomEnvironmentResponseTypeEnum && value == other.value
+/** The type of environment (production, preview, or development) */
+class UpdateCustomEnvironmentResponseTypeEnum
+private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is UpdateCustomEnvironmentResponseTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -498,6 +526,7 @@ class UpdateCustomEnvironmentResponseTypeEnum private constructor(
         @JvmField val PRODUCTION = UpdateCustomEnvironmentResponseTypeEnum("production")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = UpdateCustomEnvironmentResponseTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = UpdateCustomEnvironmentResponseTypeEnum(value)
     }
 }

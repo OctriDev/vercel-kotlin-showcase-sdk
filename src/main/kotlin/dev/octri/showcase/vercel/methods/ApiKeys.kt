@@ -17,54 +17,42 @@ import dev.octri.showcase.vercel.models.CreateApiKeysUnauthorizedError
 
 object ApiKeys {
 
-    /**
-     * Optional AI Gateway quota configuration for the API key.
-     */
+    /** Optional AI Gateway quota configuration for the API key. */
     data class CreateApiKeysAiGatewayQuota(
-        /**
-         * The quota limit amount.
-         */
+        /** The quota limit amount. */
         val limitAmount: Double,
-        /**
-         * Whether to include BYOK (Bring Your Own Key) usage in the quota.
-         */
+        /** Whether to include BYOK (Bring Your Own Key) usage in the quota. */
         val includeByokInQuota: Boolean? = null,
-        /**
-         * How often the quota refreshes.
-         */
+        /** How often the quota refreshes. */
         val refreshPeriod: CreateApiKeysAiGatewayQuotaRefreshPeriodEnum? = null,
-        /**
-         * Spend percentages (a subset of \[50, 75, 100\]) at which to send a spend alert.
-         */
-        val alertThresholds: List<Long>? = null
+        /** Spend percentages (a subset of \[50, 75, 100\]) at which to send a spend alert. */
+        val alertThresholds: List<Long>? = null,
     ) : SdkResource()
 
     data class CreateApiKeysResponse(
         /**
-         * The API key's actual value. This value is only provided in this response, and can never be retrieved again in
-         * the future. Be sure to save it somewhere safe!
+         * The API key's actual value. This value is only provided in this response, and can never
+         * be retrieved again in the future. Be sure to save it somewhere safe!
          */
         val apiKeyString: String,
-        /**
-         * Information about the newly created API key.
-         */
-        val apiKey: APIKey
+        /** Information about the newly created API key. */
+        val apiKey: APIKey,
     ) : SdkResource()
 
     /**
-     * Creates an API key with a purpose that restricts how the key can be used. Set `purpose` and optionally scope the
-     * key to a project, assign a name or expiration, or configure AI Gateway quota settings. Save the returned
-     * `apiKeyString` securely because it is provided only in this response and cannot be retrieved again.
+     * Creates an API key with a purpose that restricts how the key can be used. Set `purpose` and
+     * optionally scope the key to a project, assign a name or expiration, or configure AI Gateway
+     * quota settings. Save the returned `apiKeyString` securely because it is provided only in this
+     * response and cannot be retrieved again.
      *
      * @param purpose The API key's purpose, which restricts how it can be used.
      * @param projectId An optional project to restrict the API key to.
      * @param name An optional name for the API key.
-     * @param expiresAt The API key's expiration, expressed as a UNIX timestamp in
-     *   milliseconds.
+     * @param expiresAt The API key's expiration, expressed as a UNIX timestamp in milliseconds.
      * @param aiGatewayQuota Optional AI Gateway quota configuration for the API key.
-     * @param metadata Optional generic metadata for the API key. The accepted shape
-     *   depends on the key's `purpose` and is validated on creation; for `ai-gateway`
-     *   keys this accepts `environment`.
+     * @param metadata Optional generic metadata for the API key. The accepted shape depends on the
+     *   key's `purpose` and is validated on creation; for `ai-gateway` keys this accepts
+     *   `environment`.
      */
     suspend fun createApiKeys(
         clientConfig: ClientConfig,
@@ -74,21 +62,25 @@ object ApiKeys {
         expiresAt: Double? = null,
         aiGatewayQuota: CreateApiKeysAiGatewayQuota? = null,
         metadata: Map<String, Any>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CreateApiKeysResponse {
         return createApiKeysWithRawResponse(
-            clientConfig,
-            purpose,
-            projectId,
-            name,
-            expiresAt,
-            aiGatewayQuota,
-            metadata,
-            options
-        ).data
+                clientConfig,
+                purpose,
+                projectId,
+                name,
+                expiresAt,
+                aiGatewayQuota,
+                metadata,
+                options,
+            )
+            .data
     }
 
-    /** [createApiKeys], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [createApiKeys], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun createApiKeysWithRawResponse(
         clientConfig: ClientConfig,
         purpose: String,
@@ -97,31 +89,32 @@ object ApiKeys {
         expiresAt: Double? = null,
         aiGatewayQuota: CreateApiKeysAiGatewayQuota? = null,
         metadata: Map<String, Any>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<CreateApiKeysResponse> {
         return SdkClient.request<CreateApiKeysResponse>(
             SdkClient.RequestSpec(
                 "POST",
                 "/api-keys",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "purpose" to purpose,
-                    "projectId" to SdkClient.omitIfNull(projectId),
-                    "name" to SdkClient.omitIfNull(name),
-                    "expiresAt" to SdkClient.omitIfNull(expiresAt),
-                    "aiGatewayQuota" to SdkClient.omitIfNull(aiGatewayQuota),
-                    "metadata" to SdkClient.omitIfNull(metadata)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "purpose" to purpose,
+                        "projectId" to SdkClient.omitIfNull(projectId),
+                        "name" to SdkClient.omitIfNull(name),
+                        "expiresAt" to SdkClient.omitIfNull(expiresAt),
+                        "aiGatewayQuota" to SdkClient.omitIfNull(aiGatewayQuota),
+                        "metadata" to SdkClient.omitIfNull(metadata),
+                    ),
                 operationId = "createApiKeys",
                 options = options,
-                errors = mapOf(
-                    "401" to CreateApiKeysUnauthorizedError::class.java,
-                    "403" to CreateApiKeysPermissionDeniedError::class.java,
-                    "429" to CreateApiKeysRateLimitError::class.java,
-                    "500" to CreateApiKeysInternalServerError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to CreateApiKeysUnauthorizedError::class.java,
+                        "403" to CreateApiKeysPermissionDeniedError::class.java,
+                        "429" to CreateApiKeysRateLimitError::class.java,
+                        "500" to CreateApiKeysInternalServerError::class.java,
+                    ),
             )
         )
     }
-
 }

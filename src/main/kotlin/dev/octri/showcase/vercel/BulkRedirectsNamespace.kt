@@ -12,9 +12,9 @@ import dev.octri.showcase.vercel.models.UpdateVersionActionEnum
 
 class BulkRedirectsNamespace(private val clientConfig: ClientConfig) {
     /**
-     * Stages a new version of bulk redirects for a project. Supply `projectId` and `teamId` in the request body;
-     * `redirects` defaults to an empty array when omitted. A successful response includes the staged version and its
-     * alias.
+     * Stages a new version of bulk redirects for a project. Supply `projectId` and `teamId` in the
+     * request body; `redirects` defaults to an empty array when omitted. A successful response
+     * includes the staged version and its alias.
      *
      * Stages new redirects for a project and returns the new version.
      */
@@ -25,8 +25,10 @@ class BulkRedirectsNamespace(private val clientConfig: ClientConfig) {
         slug: String? = null,
         overwrite: Boolean? = null,
         name: String? = null,
-        redirects: List<dev.octri.showcase.vercel.methods.BulkRedirects.StageRedirectsRedirectsItem>? = null,
-        options: RequestOptions? = null
+        redirects:
+            List<dev.octri.showcase.vercel.methods.BulkRedirects.StageRedirectsRedirectsItem>? =
+            null,
+        options: RequestOptions? = null,
     ): dev.octri.showcase.vercel.methods.BulkRedirects.StageRedirectsResponse {
         return dev.octri.showcase.vercel.methods.BulkRedirects.stageRedirects(
             clientConfig,
@@ -37,13 +39,13 @@ class BulkRedirectsNamespace(private val clientConfig: ClientConfig) {
             overwrite,
             name,
             redirects,
-            options
+            options,
         )
     }
 
     /**
-     * Lists project-level bulk redirects, with optional filtering and sorting. Use `projectId` to identify the project,
-     * and `page` and `per_page` to paginate the results.
+     * Lists project-level bulk redirects, with optional filtering and sorting. Use `projectId` to
+     * identify the project, and `page` and `per_page` to paginate the results.
      *
      * Get the version history for a project's bulk redirects
      */
@@ -58,7 +60,7 @@ class BulkRedirectsNamespace(private val clientConfig: ClientConfig) {
         sortOrder: GetRedirectsSortOrder? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): GetRedirectsResponse {
         return dev.octri.showcase.vercel.methods.BulkRedirects.getRedirects(
             clientConfig,
@@ -72,16 +74,18 @@ class BulkRedirectsNamespace(private val clientConfig: ClientConfig) {
             sortOrder,
             teamId,
             slug,
-            options
+            options,
         )
     }
 
     /**
-     * Deletes specified redirects from the latest staged version for a project and stages the resulting changes.
-     * Provide the redirect source paths in `redirects`; the response includes the alias for the new version.
+     * Deletes specified redirects from the latest staged version for a project and stages the
+     * resulting changes. Provide the redirect source paths in `redirects`; the response includes
+     * the alias for the new version.
      *
-     * Deletes the provided redirects from the latest version of the projects' bulk redirects. Stages a new change with
-     * the new redirects and returns the alias for the new version in the response.
+     * Deletes the provided redirects from the latest version of the projects' bulk redirects.
+     * Stages a new change with the new redirects and returns the alias for the new version in the
+     * response.
      */
     suspend fun deleteRedirects(
         projectId: String,
@@ -89,7 +93,7 @@ class BulkRedirectsNamespace(private val clientConfig: ClientConfig) {
         teamId: String? = null,
         slug: String? = null,
         name: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): DeleteRedirectsResponse {
         return dev.octri.showcase.vercel.methods.BulkRedirects.deleteRedirects(
             clientConfig,
@@ -98,17 +102,17 @@ class BulkRedirectsNamespace(private val clientConfig: ClientConfig) {
             teamId,
             slug,
             name,
-            options
+            options,
         )
     }
 
     /**
-     * Updates a single staged project redirect by matching its source path, then stages a new version. Supply the
-     * redirect's `source` in the body; use `restore` to restore that redirect from the latest production version to
-     * staging.
+     * Updates a single staged project redirect by matching its source path, then stages a new
+     * version. Supply the redirect's `source` in the body; use `restore` to restore that redirect
+     * from the latest production version to staging.
      *
-     * Edits a single redirect identified by its source path. Stages a new change with the modified redirect and returns
-     * the alias for the new version in the response.
+     * Edits a single redirect identified by its source path. Stages a new change with the modified
+     * redirect and returns the alias for the new version in the response.
      */
     suspend fun editRedirect(
         projectId: String,
@@ -117,7 +121,7 @@ class BulkRedirectsNamespace(private val clientConfig: ClientConfig) {
         slug: String? = null,
         name: String? = null,
         restore: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.vercel.methods.BulkRedirects.EditRedirectResponse {
         return dev.octri.showcase.vercel.methods.BulkRedirects.editRedirect(
             clientConfig,
@@ -127,17 +131,17 @@ class BulkRedirectsNamespace(private val clientConfig: ClientConfig) {
             slug,
             name,
             restore,
-            options
+            options,
         )
     }
 
     /**
-     * Restores specified staged redirects to their values in the production version, or removes them from staging if no
-     * production version exists. Provide the redirect source paths in `redirects`; the response reports which paths
-     * were restored and which could not be restored.
+     * Restores specified staged redirects to their values in the production version, or removes
+     * them from staging if no production version exists. Provide the redirect source paths in
+     * `redirects`; the response reports which paths were restored and which could not be restored.
      *
-     * Restores the provided redirects in the staging version to the value in the production version. If no production
-     * version exists, removes the redirects from staging.
+     * Restores the provided redirects in the staging version to the value in the production
+     * version. If no production version exists, removes the redirects from staging.
      */
     suspend fun restoreRedirects(
         projectId: String,
@@ -145,7 +149,7 @@ class BulkRedirectsNamespace(private val clientConfig: ClientConfig) {
         teamId: String? = null,
         slug: String? = null,
         name: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.vercel.methods.BulkRedirects.RestoreRedirectsResponse {
         return dev.octri.showcase.vercel.methods.BulkRedirects.restoreRedirects(
             clientConfig,
@@ -154,13 +158,13 @@ class BulkRedirectsNamespace(private val clientConfig: ClientConfig) {
             teamId,
             slug,
             name,
-            options
+            options,
         )
     }
 
     /**
-     * Lists the version history for a project's bulk redirects. Supply `projectId` to identify the project and use the
-     * Team parameters to perform the request on behalf of a Team.
+     * Lists the version history for a project's bulk redirects. Supply `projectId` to identify the
+     * project and use the Team parameters to perform the request on behalf of a Team.
      *
      * Get the version history for a project's bulk redirects
      */
@@ -168,22 +172,24 @@ class BulkRedirectsNamespace(private val clientConfig: ClientConfig) {
         projectId: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.vercel.methods.BulkRedirects.GetVersionsResponse {
         return dev.octri.showcase.vercel.methods.BulkRedirects.getVersions(
             clientConfig,
             projectId,
             teamId,
             slug,
-            options
+            options,
         )
     }
 
     /**
-     * Changes a bulk redirect version by promoting staging, restoring a previous production version, or discarding a
-     * version. Supply the version `id` and an `action`; the response contains the updated version details.
+     * Changes a bulk redirect version by promoting staging, restoring a previous production
+     * version, or discarding a version. Supply the version `id` and an `action`; the response
+     * contains the updated version details.
      *
-     * Update a version by promoting staging to production or restoring a previous production version
+     * Update a version by promoting staging to production or restoring a previous production
+     * version
      */
     suspend fun updateVersion(
         projectId: String,
@@ -192,7 +198,7 @@ class BulkRedirectsNamespace(private val clientConfig: ClientConfig) {
         teamId: String? = null,
         slug: String? = null,
         name: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.vercel.methods.BulkRedirects.UpdateVersionResponse {
         return dev.octri.showcase.vercel.methods.BulkRedirects.updateVersion(
             clientConfig,
@@ -202,19 +208,25 @@ class BulkRedirectsNamespace(private val clientConfig: ClientConfig) {
             teamId,
             slug,
             name,
-            options
+            options,
         )
     }
 
-    /** These operations, each returning its [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * These operations, each returning its [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun withRawResponse(): WithRawResponse = WithRawResponse(clientConfig)
 
-    /** The operations of [BulkRedirectsNamespace], returning the [SdkResponse] envelope around each result. */
+    /**
+     * The operations of [BulkRedirectsNamespace], returning the [SdkResponse] envelope around each
+     * result.
+     */
     class WithRawResponse internal constructor(private val clientConfig: ClientConfig) {
         /**
-         * Stages a new version of bulk redirects for a project. Supply `projectId` and `teamId` in the request body;
-         * `redirects` defaults to an empty array when omitted. A successful response includes the staged version and
-         * its alias.
+         * Stages a new version of bulk redirects for a project. Supply `projectId` and `teamId` in
+         * the request body; `redirects` defaults to an empty array when omitted. A successful
+         * response includes the staged version and its alias.
          *
          * Stages new redirects for a project and returns the new version.
          */
@@ -225,8 +237,10 @@ class BulkRedirectsNamespace(private val clientConfig: ClientConfig) {
             slug: String? = null,
             overwrite: Boolean? = null,
             name: String? = null,
-            redirects: List<dev.octri.showcase.vercel.methods.BulkRedirects.StageRedirectsRedirectsItem>? = null,
-            options: RequestOptions? = null
+            redirects:
+                List<dev.octri.showcase.vercel.methods.BulkRedirects.StageRedirectsRedirectsItem>? =
+                null,
+            options: RequestOptions? = null,
         ): SdkResponse<dev.octri.showcase.vercel.methods.BulkRedirects.StageRedirectsResponse> {
             return dev.octri.showcase.vercel.methods.BulkRedirects.stageRedirectsWithRawResponse(
                 clientConfig,
@@ -237,13 +251,13 @@ class BulkRedirectsNamespace(private val clientConfig: ClientConfig) {
                 overwrite,
                 name,
                 redirects,
-                options
+                options,
             )
         }
 
         /**
-         * Lists project-level bulk redirects, with optional filtering and sorting. Use `projectId` to identify the
-         * project, and `page` and `per_page` to paginate the results.
+         * Lists project-level bulk redirects, with optional filtering and sorting. Use `projectId`
+         * to identify the project, and `page` and `per_page` to paginate the results.
          *
          * Get the version history for a project's bulk redirects
          */
@@ -258,7 +272,7 @@ class BulkRedirectsNamespace(private val clientConfig: ClientConfig) {
             sortOrder: GetRedirectsSortOrder? = null,
             teamId: String? = null,
             slug: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<GetRedirectsResponse> {
             return dev.octri.showcase.vercel.methods.BulkRedirects.getRedirectsWithRawResponse(
                 clientConfig,
@@ -272,16 +286,18 @@ class BulkRedirectsNamespace(private val clientConfig: ClientConfig) {
                 sortOrder,
                 teamId,
                 slug,
-                options
+                options,
             )
         }
 
         /**
-         * Deletes specified redirects from the latest staged version for a project and stages the resulting changes.
-         * Provide the redirect source paths in `redirects`; the response includes the alias for the new version.
+         * Deletes specified redirects from the latest staged version for a project and stages the
+         * resulting changes. Provide the redirect source paths in `redirects`; the response
+         * includes the alias for the new version.
          *
-         * Deletes the provided redirects from the latest version of the projects' bulk redirects. Stages a new change
-         * with the new redirects and returns the alias for the new version in the response.
+         * Deletes the provided redirects from the latest version of the projects' bulk redirects.
+         * Stages a new change with the new redirects and returns the alias for the new version in
+         * the response.
          */
         suspend fun deleteRedirects(
             projectId: String,
@@ -289,7 +305,7 @@ class BulkRedirectsNamespace(private val clientConfig: ClientConfig) {
             teamId: String? = null,
             slug: String? = null,
             name: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<DeleteRedirectsResponse> {
             return dev.octri.showcase.vercel.methods.BulkRedirects.deleteRedirectsWithRawResponse(
                 clientConfig,
@@ -298,17 +314,17 @@ class BulkRedirectsNamespace(private val clientConfig: ClientConfig) {
                 teamId,
                 slug,
                 name,
-                options
+                options,
             )
         }
 
         /**
-         * Updates a single staged project redirect by matching its source path, then stages a new version. Supply the
-         * redirect's `source` in the body; use `restore` to restore that redirect from the latest production version to
-         * staging.
+         * Updates a single staged project redirect by matching its source path, then stages a new
+         * version. Supply the redirect's `source` in the body; use `restore` to restore that
+         * redirect from the latest production version to staging.
          *
-         * Edits a single redirect identified by its source path. Stages a new change with the modified redirect and
-         * returns the alias for the new version in the response.
+         * Edits a single redirect identified by its source path. Stages a new change with the
+         * modified redirect and returns the alias for the new version in the response.
          */
         suspend fun editRedirect(
             projectId: String,
@@ -317,7 +333,7 @@ class BulkRedirectsNamespace(private val clientConfig: ClientConfig) {
             slug: String? = null,
             name: String? = null,
             restore: Boolean? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<dev.octri.showcase.vercel.methods.BulkRedirects.EditRedirectResponse> {
             return dev.octri.showcase.vercel.methods.BulkRedirects.editRedirectWithRawResponse(
                 clientConfig,
@@ -327,17 +343,18 @@ class BulkRedirectsNamespace(private val clientConfig: ClientConfig) {
                 slug,
                 name,
                 restore,
-                options
+                options,
             )
         }
 
         /**
-         * Restores specified staged redirects to their values in the production version, or removes them from staging
-         * if no production version exists. Provide the redirect source paths in `redirects`; the response reports which
-         * paths were restored and which could not be restored.
+         * Restores specified staged redirects to their values in the production version, or removes
+         * them from staging if no production version exists. Provide the redirect source paths in
+         * `redirects`; the response reports which paths were restored and which could not be
+         * restored.
          *
-         * Restores the provided redirects in the staging version to the value in the production version. If no
-         * production version exists, removes the redirects from staging.
+         * Restores the provided redirects in the staging version to the value in the production
+         * version. If no production version exists, removes the redirects from staging.
          */
         suspend fun restoreRedirects(
             projectId: String,
@@ -345,7 +362,7 @@ class BulkRedirectsNamespace(private val clientConfig: ClientConfig) {
             teamId: String? = null,
             slug: String? = null,
             name: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<dev.octri.showcase.vercel.methods.BulkRedirects.RestoreRedirectsResponse> {
             return dev.octri.showcase.vercel.methods.BulkRedirects.restoreRedirectsWithRawResponse(
                 clientConfig,
@@ -354,13 +371,13 @@ class BulkRedirectsNamespace(private val clientConfig: ClientConfig) {
                 teamId,
                 slug,
                 name,
-                options
+                options,
             )
         }
 
         /**
-         * Lists the version history for a project's bulk redirects. Supply `projectId` to identify the project and use
-         * the Team parameters to perform the request on behalf of a Team.
+         * Lists the version history for a project's bulk redirects. Supply `projectId` to identify
+         * the project and use the Team parameters to perform the request on behalf of a Team.
          *
          * Get the version history for a project's bulk redirects
          */
@@ -368,22 +385,24 @@ class BulkRedirectsNamespace(private val clientConfig: ClientConfig) {
             projectId: String,
             teamId: String? = null,
             slug: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<dev.octri.showcase.vercel.methods.BulkRedirects.GetVersionsResponse> {
             return dev.octri.showcase.vercel.methods.BulkRedirects.getVersionsWithRawResponse(
                 clientConfig,
                 projectId,
                 teamId,
                 slug,
-                options
+                options,
             )
         }
 
         /**
-         * Changes a bulk redirect version by promoting staging, restoring a previous production version, or discarding
-         * a version. Supply the version `id` and an `action`; the response contains the updated version details.
+         * Changes a bulk redirect version by promoting staging, restoring a previous production
+         * version, or discarding a version. Supply the version `id` and an `action`; the response
+         * contains the updated version details.
          *
-         * Update a version by promoting staging to production or restoring a previous production version
+         * Update a version by promoting staging to production or restoring a previous production
+         * version
          */
         suspend fun updateVersion(
             projectId: String,
@@ -392,7 +411,7 @@ class BulkRedirectsNamespace(private val clientConfig: ClientConfig) {
             teamId: String? = null,
             slug: String? = null,
             name: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<dev.octri.showcase.vercel.methods.BulkRedirects.UpdateVersionResponse> {
             return dev.octri.showcase.vercel.methods.BulkRedirects.updateVersionWithRawResponse(
                 clientConfig,
@@ -402,9 +421,8 @@ class BulkRedirectsNamespace(private val clientConfig: ClientConfig) {
                 teamId,
                 slug,
                 name,
-                options
+                options,
             )
         }
-
     }
 }

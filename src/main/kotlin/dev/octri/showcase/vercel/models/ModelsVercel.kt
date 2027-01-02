@@ -7,42 +7,34 @@ import dev.octri.showcase.vercel.SdkResource
 
 data class VercelBadRequestErrorError(
     val code: String,
-    val message: String
+    val message: String,
 ) : SdkResource()
 
-data class VercelBadRequestError(
-    val error: VercelBadRequestErrorError
-) : SdkResource()
+data class VercelBadRequestError(val error: VercelBadRequestErrorError) : SdkResource()
 
 data class VercelBaseError(
     val code: String,
-    val message: String
+    val message: String,
 ) : SdkResource()
 
 data class VercelForbiddenErrorError(
     val code: String,
-    val message: String
+    val message: String,
 ) : SdkResource()
 
-data class VercelForbiddenError(
-    val error: VercelForbiddenErrorError
-) : SdkResource()
+data class VercelForbiddenError(val error: VercelForbiddenErrorError) : SdkResource()
 
 data class VercelNotFoundErrorError(
     val code: String,
-    val message: String
+    val message: String,
 ) : SdkResource()
 
-data class VercelNotFoundError(
-    val error: VercelNotFoundErrorError
-) : SdkResource()
+data class VercelNotFoundError(val error: VercelNotFoundErrorError) : SdkResource()
 
 data class VercelRateLimitErrorError(
     val code: String,
     val message: String,
-    val limit: RateLimitNotice? = null
+    val limit: RateLimitNotice? = null,
 ) : SdkResource()
 
-data class VercelRateLimitError(
-    val error: VercelRateLimitErrorError
-) : SdkResource()
+data class VercelRateLimitError(val error: VercelRateLimitErrorError) : SdkResource()

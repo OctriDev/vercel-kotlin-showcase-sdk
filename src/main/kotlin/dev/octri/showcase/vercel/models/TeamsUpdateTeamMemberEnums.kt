@@ -6,14 +6,13 @@ package dev.octri.showcase.vercel.models
 import com.fasterxml.jackson.annotation.JsonCreator
 import com.fasterxml.jackson.annotation.JsonValue
 
-/**
- * Accept a user who requested access to the team.
- */
-class UpdateTeamMemberConfirmedEnum private constructor(
-    @get:JsonValue val value: Boolean,
-) {
-    override fun equals(other: Any?): Boolean = other is UpdateTeamMemberConfirmedEnum && value == other.value
+/** Accept a user who requested access to the team. */
+class UpdateTeamMemberConfirmedEnum private constructor(@get:JsonValue val value: Boolean) {
+    override fun equals(other: Any?): Boolean =
+        other is UpdateTeamMemberConfirmedEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value.toString()
 
     companion object {
@@ -21,18 +20,20 @@ class UpdateTeamMemberConfirmedEnum private constructor(
         @JvmField val TRUE = UpdateTeamMemberConfirmedEnum(true)
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: Boolean) = UpdateTeamMemberConfirmedEnum(value)
+        @JvmStatic
+        fun fromValue(value: Boolean) = UpdateTeamMemberConfirmedEnum(value)
     }
 }
 
 /**
  * The project role of the member that will be added. \"null\" will remove this project level role.
  */
-class UpdateTeamMemberProjectsItemRoleEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is UpdateTeamMemberProjectsItemRoleEnum && value == other.value
+class UpdateTeamMemberProjectsItemRoleEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is UpdateTeamMemberProjectsItemRoleEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -42,41 +43,57 @@ class UpdateTeamMemberProjectsItemRoleEnum private constructor(
         @JvmField val PROJECT_DEVELOPER = UpdateTeamMemberProjectsItemRoleEnum("PROJECT_DEVELOPER")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = UpdateTeamMemberProjectsItemRoleEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = UpdateTeamMemberProjectsItemRoleEnum(value)
     }
 }
 
-class UpdateTeamMemberTeamPermissionsItemEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is UpdateTeamMemberTeamPermissionsItemEnum && value == other.value
+class UpdateTeamMemberTeamPermissionsItemEnum
+private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is UpdateTeamMemberTeamPermissionsItemEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField val CONNECTORMANAGER = UpdateTeamMemberTeamPermissionsItemEnum("ConnectorManager")
-        @JvmField val INTEGRATIONMANAGER = UpdateTeamMemberTeamPermissionsItemEnum("IntegrationManager")
+        @JvmField
+        val INTEGRATIONMANAGER = UpdateTeamMemberTeamPermissionsItemEnum("IntegrationManager")
         @JvmField val CREATEPROJECT = UpdateTeamMemberTeamPermissionsItemEnum("CreateProject")
-        @JvmField val FULLPRODUCTIONDEPLOYMENT = UpdateTeamMemberTeamPermissionsItemEnum("FullProductionDeployment")
+        @JvmField
+        val FULLPRODUCTIONDEPLOYMENT =
+            UpdateTeamMemberTeamPermissionsItemEnum("FullProductionDeployment")
         @JvmField val USAGEVIEWER = UpdateTeamMemberTeamPermissionsItemEnum("UsageViewer")
-        @JvmField val ENVVARIABLEMANAGER = UpdateTeamMemberTeamPermissionsItemEnum("EnvVariableManager")
-        @JvmField val ENVIRONMENTMANAGER = UpdateTeamMemberTeamPermissionsItemEnum("EnvironmentManager")
-        @JvmField val WORKFLOWDECRYPTOR = UpdateTeamMemberTeamPermissionsItemEnum("WorkflowDecryptor")
+        @JvmField
+        val ENVVARIABLEMANAGER = UpdateTeamMemberTeamPermissionsItemEnum("EnvVariableManager")
+        @JvmField
+        val ENVIRONMENTMANAGER = UpdateTeamMemberTeamPermissionsItemEnum("EnvironmentManager")
+        @JvmField
+        val WORKFLOWDECRYPTOR = UpdateTeamMemberTeamPermissionsItemEnum("WorkflowDecryptor")
         @JvmField val ORGADMIN = UpdateTeamMemberTeamPermissionsItemEnum("OrgAdmin")
         @JvmField val ORGVIEWER = UpdateTeamMemberTeamPermissionsItemEnum("OrgViewer")
-        @JvmField val AIGATEWAYSETTINGS = UpdateTeamMemberTeamPermissionsItemEnum("AiGatewaySettings")
+        @JvmField
+        val AIGATEWAYSETTINGS = UpdateTeamMemberTeamPermissionsItemEnum("AiGatewaySettings")
         @JvmField val AIGATEWAYCREDITS = UpdateTeamMemberTeamPermissionsItemEnum("AiGatewayCredits")
         @JvmField val AIGATEWAYUSER = UpdateTeamMemberTeamPermissionsItemEnum("AiGatewayUser")
-        @JvmField val AIGATEWAYBUDGETMANAGER = UpdateTeamMemberTeamPermissionsItemEnum("AiGatewayBudgetManager")
         @JvmField
-        val AIGATEWAYTRANSCRIPTSMANAGER = UpdateTeamMemberTeamPermissionsItemEnum("AiGatewayTranscriptsManager")
-        @JvmField val AIGATEWAYTRANSCRIPTSVIEWER = UpdateTeamMemberTeamPermissionsItemEnum("AiGatewayTranscriptsViewer")
+        val AIGATEWAYBUDGETMANAGER =
+            UpdateTeamMemberTeamPermissionsItemEnum("AiGatewayBudgetManager")
+        @JvmField
+        val AIGATEWAYTRANSCRIPTSMANAGER =
+            UpdateTeamMemberTeamPermissionsItemEnum("AiGatewayTranscriptsManager")
+        @JvmField
+        val AIGATEWAYTRANSCRIPTSVIEWER =
+            UpdateTeamMemberTeamPermissionsItemEnum("AiGatewayTranscriptsViewer")
         @JvmField val V0BUILDER = UpdateTeamMemberTeamPermissionsItemEnum("V0Builder")
         @JvmField val V0CHATTER = UpdateTeamMemberTeamPermissionsItemEnum("V0Chatter")
         @JvmField val V0VIEWER = UpdateTeamMemberTeamPermissionsItemEnum("V0Viewer")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = UpdateTeamMemberTeamPermissionsItemEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = UpdateTeamMemberTeamPermissionsItemEnum(value)
     }
 }

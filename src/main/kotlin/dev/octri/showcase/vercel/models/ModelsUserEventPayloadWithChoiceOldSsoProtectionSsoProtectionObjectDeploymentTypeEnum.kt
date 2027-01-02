@@ -17,98 +17,146 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import com.fasterxml.jackson.databind.exc.MismatchedInputException
 import dev.octri.showcase.vercel.SdkResource
 
-class UserEventPayloadWithChoiceOldSsoProtectionSsoProtectionObjectDeploymentTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class UserEventPayloadWithChoiceOldSsoProtectionSsoProtectionObjectDeploymentTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is UserEventPayloadWithChoiceOldSsoProtectionSsoProtectionObjectDeploymentTypeEnum && value == other.value
-    override fun hashCode(): Int = value.hashCode()
-    override fun toString(): String = value
-
-    companion object {
-
-        @JvmField val ALL = UserEventPayloadWithChoiceOldSsoProtectionSsoProtectionObjectDeploymentTypeEnum("all")
-        @JvmField
-        val ALL_EXCEPT_CUSTOM_DOMAINS = UserEventPayloadWithChoiceOldSsoProtectionSsoProtectionObjectDeploymentTypeEnum("all_except_custom_domains")
-        @JvmField
-        val PREVIEW = UserEventPayloadWithChoiceOldSsoProtectionSsoProtectionObjectDeploymentTypeEnum("preview")
-        @JvmField
-        val PROD_DEPLOYMENT_URLS_AND_ALL_PREVIEWS =
-            UserEventPayloadWithChoiceOldSsoProtectionSsoProtectionObjectDeploymentTypeEnum("prod_deployment_urls_and_all_previews")
-
-        @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic
-        fun fromValue(value: String) = UserEventPayloadWithChoiceOldSsoProtectionSsoProtectionObjectDeploymentTypeEnum(value)
-    }
-}
-
-class UserEventPayloadWithChoiceOldSsoProtectionSsoProtectionObjectApril2026SecurityIncidentMigrationAppliedFromEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean =
-        other is UserEventPayloadWithChoiceOldSsoProtectionSsoProtectionObjectApril2026SecurityIncidentMigrationAppliedFromEnum &&
+        other is UserEventPayloadWithChoiceOldSsoProtectionSsoProtectionObjectDeploymentTypeEnum &&
             value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val ALL = UserEventPayloadWithChoiceOldSsoProtectionSsoProtectionObjectApril2026SecurityIncidentMigrationAppliedFromEnum("all")
+        val ALL =
+            UserEventPayloadWithChoiceOldSsoProtectionSsoProtectionObjectDeploymentTypeEnum("all")
         @JvmField
-        val ALL_EXCEPT_CUSTOM_DOMAINS = UserEventPayloadWithChoiceOldSsoProtectionSsoProtectionObjectApril2026SecurityIncidentMigrationAppliedFromEnum("all_except_custom_domains")
+        val ALL_EXCEPT_CUSTOM_DOMAINS =
+            UserEventPayloadWithChoiceOldSsoProtectionSsoProtectionObjectDeploymentTypeEnum(
+                "all_except_custom_domains"
+            )
         @JvmField
-        val PREVIEW = UserEventPayloadWithChoiceOldSsoProtectionSsoProtectionObjectApril2026SecurityIncidentMigrationAppliedFromEnum("preview")
+        val PREVIEW =
+            UserEventPayloadWithChoiceOldSsoProtectionSsoProtectionObjectDeploymentTypeEnum(
+                "preview"
+            )
         @JvmField
         val PROD_DEPLOYMENT_URLS_AND_ALL_PREVIEWS =
-            UserEventPayloadWithChoiceOldSsoProtectionSsoProtectionObjectApril2026SecurityIncidentMigrationAppliedFromEnum("prod_deployment_urls_and_all_previews")
+            UserEventPayloadWithChoiceOldSsoProtectionSsoProtectionObjectDeploymentTypeEnum(
+                "prod_deployment_urls_and_all_previews"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = UserEventPayloadWithChoiceOldSsoProtectionSsoProtectionObjectApril2026SecurityIncidentMigrationAppliedFromEnum(value)
+        fun fromValue(value: String) =
+            UserEventPayloadWithChoiceOldSsoProtectionSsoProtectionObjectDeploymentTypeEnum(value)
     }
 }
 
-class UserEventPayloadWithChoiceOldSsoProtectionSsoProtectionObjectCve55182MigrationAppliedFromEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class UserEventPayloadWithChoiceOldSsoProtectionSsoProtectionObjectApril2026SecurityIncidentMigrationAppliedFromEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is UserEventPayloadWithChoiceOldSsoProtectionSsoProtectionObjectCve55182MigrationAppliedFromEnum &&
+        other is
+            UserEventPayloadWithChoiceOldSsoProtectionSsoProtectionObjectApril2026SecurityIncidentMigrationAppliedFromEnum &&
             value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val ALL = UserEventPayloadWithChoiceOldSsoProtectionSsoProtectionObjectCve55182MigrationAppliedFromEnum("all")
+        val ALL =
+            UserEventPayloadWithChoiceOldSsoProtectionSsoProtectionObjectApril2026SecurityIncidentMigrationAppliedFromEnum(
+                "all"
+            )
         @JvmField
-        val ALL_EXCEPT_CUSTOM_DOMAINS = UserEventPayloadWithChoiceOldSsoProtectionSsoProtectionObjectCve55182MigrationAppliedFromEnum("all_except_custom_domains")
+        val ALL_EXCEPT_CUSTOM_DOMAINS =
+            UserEventPayloadWithChoiceOldSsoProtectionSsoProtectionObjectApril2026SecurityIncidentMigrationAppliedFromEnum(
+                "all_except_custom_domains"
+            )
         @JvmField
-        val PREVIEW = UserEventPayloadWithChoiceOldSsoProtectionSsoProtectionObjectCve55182MigrationAppliedFromEnum("preview")
+        val PREVIEW =
+            UserEventPayloadWithChoiceOldSsoProtectionSsoProtectionObjectApril2026SecurityIncidentMigrationAppliedFromEnum(
+                "preview"
+            )
         @JvmField
         val PROD_DEPLOYMENT_URLS_AND_ALL_PREVIEWS =
-            UserEventPayloadWithChoiceOldSsoProtectionSsoProtectionObjectCve55182MigrationAppliedFromEnum("prod_deployment_urls_and_all_previews")
+            UserEventPayloadWithChoiceOldSsoProtectionSsoProtectionObjectApril2026SecurityIncidentMigrationAppliedFromEnum(
+                "prod_deployment_urls_and_all_previews"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = UserEventPayloadWithChoiceOldSsoProtectionSsoProtectionObjectCve55182MigrationAppliedFromEnum(value)
+        fun fromValue(value: String) =
+            UserEventPayloadWithChoiceOldSsoProtectionSsoProtectionObjectApril2026SecurityIncidentMigrationAppliedFromEnum(
+                value
+            )
     }
 }
 
-@JsonDeserialize(using = UserEventPayloadWithChoiceOldSsoProtectionSsoProtection.Deserializer::class)
+class UserEventPayloadWithChoiceOldSsoProtectionSsoProtectionObjectCve55182MigrationAppliedFromEnum
+private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is
+            UserEventPayloadWithChoiceOldSsoProtectionSsoProtectionObjectCve55182MigrationAppliedFromEnum &&
+            value == other.value
+
+    override fun hashCode(): Int = value.hashCode()
+
+    override fun toString(): String = value
+
+    companion object {
+
+        @JvmField
+        val ALL =
+            UserEventPayloadWithChoiceOldSsoProtectionSsoProtectionObjectCve55182MigrationAppliedFromEnum(
+                "all"
+            )
+        @JvmField
+        val ALL_EXCEPT_CUSTOM_DOMAINS =
+            UserEventPayloadWithChoiceOldSsoProtectionSsoProtectionObjectCve55182MigrationAppliedFromEnum(
+                "all_except_custom_domains"
+            )
+        @JvmField
+        val PREVIEW =
+            UserEventPayloadWithChoiceOldSsoProtectionSsoProtectionObjectCve55182MigrationAppliedFromEnum(
+                "preview"
+            )
+        @JvmField
+        val PROD_DEPLOYMENT_URLS_AND_ALL_PREVIEWS =
+            UserEventPayloadWithChoiceOldSsoProtectionSsoProtectionObjectCve55182MigrationAppliedFromEnum(
+                "prod_deployment_urls_and_all_previews"
+            )
+
+        @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+        @JvmStatic
+        fun fromValue(value: String) =
+            UserEventPayloadWithChoiceOldSsoProtectionSsoProtectionObjectCve55182MigrationAppliedFromEnum(
+                value
+            )
+    }
+}
+
+@JsonDeserialize(
+    using = UserEventPayloadWithChoiceOldSsoProtectionSsoProtection.Deserializer::class
+)
 sealed interface UserEventPayloadWithChoiceOldSsoProtectionSsoProtection {
     /** Chooses the branch this payload is shaped like. */
-    class Deserializer : JsonDeserializer<UserEventPayloadWithChoiceOldSsoProtectionSsoProtection>() {
+    class Deserializer :
+        JsonDeserializer<UserEventPayloadWithChoiceOldSsoProtectionSsoProtection>() {
         override fun deserialize(
             parser: JsonParser,
             context: DeserializationContext,
         ): UserEventPayloadWithChoiceOldSsoProtectionSsoProtection {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val objectTypes: List<Class<out UserEventPayloadWithChoiceOldSsoProtectionSsoProtection>> = listOf(
-                UserEventPayloadWithChoiceOldSsoProtectionSsoProtectionObject::class.java
-            )
+            val objectTypes:
+                List<Class<out UserEventPayloadWithChoiceOldSsoProtectionSsoProtection>> =
+                listOf(UserEventPayloadWithChoiceOldSsoProtectionSsoProtectionObject::class.java)
             for (objectType in objectTypes) {
                 try {
                     return mapper.convertValue(node, objectType)
@@ -117,20 +165,26 @@ sealed interface UserEventPayloadWithChoiceOldSsoProtectionSsoProtection {
                 }
             }
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    UserEventPayloadWithChoiceOldSsoProtectionSsoProtection::class.java,
-                    "no UserEventPayloadWithChoiceOldSsoProtectionSsoProtection branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        UserEventPayloadWithChoiceOldSsoProtectionSsoProtection::class.java,
+                        "no UserEventPayloadWithChoiceOldSsoProtectionSsoProtection branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class StringValue(@get:JsonValue val value: String) : UserEventPayloadWithChoiceOldSsoProtectionSsoProtection
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class StringValue(@get:JsonValue val value: String) :
+        UserEventPayloadWithChoiceOldSsoProtectionSsoProtection
 
     companion object {
-        fun of(value: String): UserEventPayloadWithChoiceOldSsoProtectionSsoProtection = StringValue(value)
+        fun of(value: String): UserEventPayloadWithChoiceOldSsoProtectionSsoProtection =
+            StringValue(value)
     }
 }
 
@@ -145,32 +199,45 @@ sealed interface UserEventPayloadWithChoiceProjectIdsProjectIds {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isArray -> ListValue(mapper.convertValue(node, object : TypeReference<List<String>>() {}))
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    UserEventPayloadWithChoiceProjectIdsProjectIds::class.java,
-                    "no UserEventPayloadWithChoiceProjectIdsProjectIds branch accepts this payload")
+                node.isArray ->
+                    ListValue(mapper.convertValue(node, object : TypeReference<List<String>>() {}))
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        UserEventPayloadWithChoiceProjectIdsProjectIds::class.java,
+                        "no UserEventPayloadWithChoiceProjectIdsProjectIds branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class ListValue(@get:JsonValue val value: List<String>) : UserEventPayloadWithChoiceProjectIdsProjectIds
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class ListValue(@get:JsonValue val value: List<String>) :
+        UserEventPayloadWithChoiceProjectIdsProjectIds
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class StringValue(@get:JsonValue val value: String) : UserEventPayloadWithChoiceProjectIdsProjectIds
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class StringValue(@get:JsonValue val value: String) :
+        UserEventPayloadWithChoiceProjectIdsProjectIds
 
     companion object {
-        fun of(value: List<String>): UserEventPayloadWithChoiceProjectIdsProjectIds = ListValue(value)
+        fun of(value: List<String>): UserEventPayloadWithChoiceProjectIdsProjectIds =
+            ListValue(value)
+
         fun of(value: String): UserEventPayloadWithChoiceProjectIdsProjectIds = StringValue(value)
     }
 }
 
-@JsonDeserialize(using = UserEventPayloadWithCustomEnvironmentSlugsAndDeploymentIdTarget.Deserializer::class)
+@JsonDeserialize(
+    using = UserEventPayloadWithCustomEnvironmentSlugsAndDeploymentIdTarget.Deserializer::class
+)
 sealed interface UserEventPayloadWithCustomEnvironmentSlugsAndDeploymentIdTarget {
     /** Chooses the branch this payload is shaped like. */
-    class Deserializer : JsonDeserializer<UserEventPayloadWithCustomEnvironmentSlugsAndDeploymentIdTarget>() {
+    class Deserializer :
+        JsonDeserializer<UserEventPayloadWithCustomEnvironmentSlugsAndDeploymentIdTarget>() {
         override fun deserialize(
             parser: JsonParser,
             context: DeserializationContext,
@@ -178,34 +245,51 @@ sealed interface UserEventPayloadWithCustomEnvironmentSlugsAndDeploymentIdTarget
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                node.isArray -> ListValue(mapper.convertValue(node, object : TypeReference<List<String>>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    UserEventPayloadWithCustomEnvironmentSlugsAndDeploymentIdTarget::class.java,
-                    "no UserEventPayloadWithCustomEnvironmentSlugsAndDeploymentIdTarget branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                node.isArray ->
+                    ListValue(mapper.convertValue(node, object : TypeReference<List<String>>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        UserEventPayloadWithCustomEnvironmentSlugsAndDeploymentIdTarget::class.java,
+                        "no UserEventPayloadWithCustomEnvironmentSlugsAndDeploymentIdTarget branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class StringValue(@get:JsonValue val value: String) : UserEventPayloadWithCustomEnvironmentSlugsAndDeploymentIdTarget
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class StringValue(@get:JsonValue val value: String) :
+        UserEventPayloadWithCustomEnvironmentSlugsAndDeploymentIdTarget
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class ListValue(@get:JsonValue val value: List<String>) : UserEventPayloadWithCustomEnvironmentSlugsAndDeploymentIdTarget
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class ListValue(@get:JsonValue val value: List<String>) :
+        UserEventPayloadWithCustomEnvironmentSlugsAndDeploymentIdTarget
 
     companion object {
-        fun of(value: String): UserEventPayloadWithCustomEnvironmentSlugsAndDeploymentIdTarget = StringValue(value)
-        fun of(value: List<String>): UserEventPayloadWithCustomEnvironmentSlugsAndDeploymentIdTarget = ListValue(value)
+        fun of(value: String): UserEventPayloadWithCustomEnvironmentSlugsAndDeploymentIdTarget =
+            StringValue(value)
+
+        fun of(
+            value: List<String>
+        ): UserEventPayloadWithCustomEnvironmentSlugsAndDeploymentIdTarget = ListValue(value)
     }
 }
 
 @JsonDeserialize(
-    using = UserEventPayloadWithCustomEnvironmentSlugsWithoutUpdateDiffWithoutDeploymentIdTarget.Deserializer::class
+    using =
+        UserEventPayloadWithCustomEnvironmentSlugsWithoutUpdateDiffWithoutDeploymentIdTarget
+            .Deserializer::class
 )
 sealed interface UserEventPayloadWithCustomEnvironmentSlugsWithoutUpdateDiffWithoutDeploymentIdTarget {
     /** Chooses the branch this payload is shaped like. */
-    class Deserializer : JsonDeserializer<UserEventPayloadWithCustomEnvironmentSlugsWithoutUpdateDiffWithoutDeploymentIdTarget>() {
+    class Deserializer :
+        JsonDeserializer<
+            UserEventPayloadWithCustomEnvironmentSlugsWithoutUpdateDiffWithoutDeploymentIdTarget
+        >() {
         override fun deserialize(
             parser: JsonParser,
             context: DeserializationContext,
@@ -213,36 +297,55 @@ sealed interface UserEventPayloadWithCustomEnvironmentSlugsWithoutUpdateDiffWith
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                node.isArray -> ListValue(mapper.convertValue(node, object : TypeReference<List<String>>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    UserEventPayloadWithCustomEnvironmentSlugsWithoutUpdateDiffWithoutDeploymentIdTarget::class.java,
-                    "no UserEventPayloadWithCustomEnvironmentSlugsWithoutUpdateDiffWithoutDeploymentIdTarget branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                node.isArray ->
+                    ListValue(mapper.convertValue(node, object : TypeReference<List<String>>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        UserEventPayloadWithCustomEnvironmentSlugsWithoutUpdateDiffWithoutDeploymentIdTarget::class
+                            .java,
+                        "no UserEventPayloadWithCustomEnvironmentSlugsWithoutUpdateDiffWithoutDeploymentIdTarget branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class StringValue(@get:JsonValue val value: String) : UserEventPayloadWithCustomEnvironmentSlugsWithoutUpdateDiffWithoutDeploymentIdTarget
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class StringValue(@get:JsonValue val value: String) :
+        UserEventPayloadWithCustomEnvironmentSlugsWithoutUpdateDiffWithoutDeploymentIdTarget
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class ListValue(@get:JsonValue val value: List<String>) : UserEventPayloadWithCustomEnvironmentSlugsWithoutUpdateDiffWithoutDeploymentIdTarget
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class ListValue(@get:JsonValue val value: List<String>) :
+        UserEventPayloadWithCustomEnvironmentSlugsWithoutUpdateDiffWithoutDeploymentIdTarget
 
     companion object {
-        fun of(value: String): UserEventPayloadWithCustomEnvironmentSlugsWithoutUpdateDiffWithoutDeploymentIdTarget =
+        fun of(
+            value: String
+        ): UserEventPayloadWithCustomEnvironmentSlugsWithoutUpdateDiffWithoutDeploymentIdTarget =
             StringValue(value)
-        fun of(value: List<String>): UserEventPayloadWithCustomEnvironmentSlugsWithoutUpdateDiffWithoutDeploymentIdTarget =
+
+        fun of(
+            value: List<String>
+        ): UserEventPayloadWithCustomEnvironmentSlugsWithoutUpdateDiffWithoutDeploymentIdTarget =
             ListValue(value)
     }
 }
 
 @JsonDeserialize(
-    using = UserEventPayloadWithIsDowngradeWithoutActorIdRemovedUsersValueJoinedFromGitUserId.Deserializer::class
+    using =
+        UserEventPayloadWithIsDowngradeWithoutActorIdRemovedUsersValueJoinedFromGitUserId
+            .Deserializer::class
 )
 sealed interface UserEventPayloadWithIsDowngradeWithoutActorIdRemovedUsersValueJoinedFromGitUserId {
     /** Chooses the branch this payload is shaped like. */
-    class Deserializer : JsonDeserializer<UserEventPayloadWithIsDowngradeWithoutActorIdRemovedUsersValueJoinedFromGitUserId>() {
+    class Deserializer :
+        JsonDeserializer<
+            UserEventPayloadWithIsDowngradeWithoutActorIdRemovedUsersValueJoinedFromGitUserId
+        >() {
         override fun deserialize(
             parser: JsonParser,
             context: DeserializationContext,
@@ -250,40 +353,57 @@ sealed interface UserEventPayloadWithIsDowngradeWithoutActorIdRemovedUsersValueJ
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                node.isNumber -> DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    UserEventPayloadWithIsDowngradeWithoutActorIdRemovedUsersValueJoinedFromGitUserId::class.java,
-                    "no UserEventPayloadWithIsDowngradeWithoutActorIdRemovedUsersValueJoinedFromGitUserId branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                node.isNumber ->
+                    DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        UserEventPayloadWithIsDowngradeWithoutActorIdRemovedUsersValueJoinedFromGitUserId::class
+                            .java,
+                        "no UserEventPayloadWithIsDowngradeWithoutActorIdRemovedUsersValueJoinedFromGitUserId branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class StringValue(@get:JsonValue val value: String) : UserEventPayloadWithIsDowngradeWithoutActorIdRemovedUsersValueJoinedFromGitUserId
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class StringValue(@get:JsonValue val value: String) :
+        UserEventPayloadWithIsDowngradeWithoutActorIdRemovedUsersValueJoinedFromGitUserId
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class DoubleValue(@get:JsonValue val value: Double) : UserEventPayloadWithIsDowngradeWithoutActorIdRemovedUsersValueJoinedFromGitUserId
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class DoubleValue(@get:JsonValue val value: Double) :
+        UserEventPayloadWithIsDowngradeWithoutActorIdRemovedUsersValueJoinedFromGitUserId
 
     companion object {
-        fun of(value: String): UserEventPayloadWithIsDowngradeWithoutActorIdRemovedUsersValueJoinedFromGitUserId =
+        fun of(
+            value: String
+        ): UserEventPayloadWithIsDowngradeWithoutActorIdRemovedUsersValueJoinedFromGitUserId =
             StringValue(value)
-        fun of(value: Double): UserEventPayloadWithIsDowngradeWithoutActorIdRemovedUsersValueJoinedFromGitUserId =
+
+        fun of(
+            value: Double
+        ): UserEventPayloadWithIsDowngradeWithoutActorIdRemovedUsersValueJoinedFromGitUserId =
             DoubleValue(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class UserEventPayloadWithNewEnvVarNewEnvVarLastEditedByPrincipalUser(
     val id: String,
     val type: UserEventPayloadWithNewEnvVarNewEnvVarLastEditedByPrincipalUserTypeEnum,
     val username: String,
     val avatar: String? = null,
-    val name: String? = null
+    val name: String? = null,
 ) : SdkResource(), UserEventPayloadWithNewEnvVarNewEnvVarLastEditedByPrincipal
 
-enum class UserEventPayloadWithNewEnvVarNewEnvVarLastEditedByPrincipalUserTypeEnum(@JsonValue val value: String) {
+enum class UserEventPayloadWithNewEnvVarNewEnvVarLastEditedByPrincipalUserTypeEnum(
+    @JsonValue val value: String
+) {
     USER("user");
 
     override fun toString() = value
@@ -291,20 +411,24 @@ enum class UserEventPayloadWithNewEnvVarNewEnvVarLastEditedByPrincipalUserTypeEn
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class UserEventPayloadWithNewEnvVarNewEnvVarLastEditedByPrincipalApp(
     val id: String,
     val name: String,
     val type: UserEventPayloadWithNewEnvVarNewEnvVarLastEditedByPrincipalAppTypeEnum,
-    val avatar: String? = null
+    val avatar: String? = null,
 ) : SdkResource(), UserEventPayloadWithNewEnvVarNewEnvVarLastEditedByPrincipal
 
-enum class UserEventPayloadWithNewEnvVarNewEnvVarLastEditedByPrincipalAppTypeEnum(@JsonValue val value: String) {
+enum class UserEventPayloadWithNewEnvVarNewEnvVarLastEditedByPrincipalAppTypeEnum(
+    @JsonValue val value: String
+) {
     APP("app");
 
     override fun toString() = value
@@ -312,28 +436,38 @@ enum class UserEventPayloadWithNewEnvVarNewEnvVarLastEditedByPrincipalAppTypeEnu
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 @JsonTypeInfo(use = JsonTypeInfo.Id.NAME, property = "type", visible = true)
 @JsonSubTypes(
-    JsonSubTypes.Type(value = UserEventPayloadWithNewEnvVarNewEnvVarLastEditedByPrincipalUser::class, name = "user"),
-    JsonSubTypes.Type(value = UserEventPayloadWithNewEnvVarNewEnvVarLastEditedByPrincipalApp::class, name = "app")
+    JsonSubTypes.Type(
+        value = UserEventPayloadWithNewEnvVarNewEnvVarLastEditedByPrincipalUser::class,
+        name = "user",
+    ),
+    JsonSubTypes.Type(
+        value = UserEventPayloadWithNewEnvVarNewEnvVarLastEditedByPrincipalApp::class,
+        name = "app",
+    ),
 )
 sealed interface UserEventPayloadWithNewEnvVarNewEnvVarLastEditedByPrincipal
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class UserEventPayloadWithNewEnvVarOldEnvVarLastEditedByPrincipalUser(
     val id: String,
     val type: UserEventPayloadWithNewEnvVarOldEnvVarLastEditedByPrincipalUserTypeEnum,
     val username: String,
     val avatar: String? = null,
-    val name: String? = null
+    val name: String? = null,
 ) : SdkResource(), UserEventPayloadWithNewEnvVarOldEnvVarLastEditedByPrincipal
 
-enum class UserEventPayloadWithNewEnvVarOldEnvVarLastEditedByPrincipalUserTypeEnum(@JsonValue val value: String) {
+enum class UserEventPayloadWithNewEnvVarOldEnvVarLastEditedByPrincipalUserTypeEnum(
+    @JsonValue val value: String
+) {
     USER("user");
 
     override fun toString() = value
@@ -341,20 +475,24 @@ enum class UserEventPayloadWithNewEnvVarOldEnvVarLastEditedByPrincipalUserTypeEn
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class UserEventPayloadWithNewEnvVarOldEnvVarLastEditedByPrincipalApp(
     val id: String,
     val name: String,
     val type: UserEventPayloadWithNewEnvVarOldEnvVarLastEditedByPrincipalAppTypeEnum,
-    val avatar: String? = null
+    val avatar: String? = null,
 ) : SdkResource(), UserEventPayloadWithNewEnvVarOldEnvVarLastEditedByPrincipal
 
-enum class UserEventPayloadWithNewEnvVarOldEnvVarLastEditedByPrincipalAppTypeEnum(@JsonValue val value: String) {
+enum class UserEventPayloadWithNewEnvVarOldEnvVarLastEditedByPrincipalAppTypeEnum(
+    @JsonValue val value: String
+) {
     APP("app");
 
     override fun toString() = value
@@ -362,15 +500,22 @@ enum class UserEventPayloadWithNewEnvVarOldEnvVarLastEditedByPrincipalAppTypeEnu
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 @JsonTypeInfo(use = JsonTypeInfo.Id.NAME, property = "type", visible = true)
 @JsonSubTypes(
-    JsonSubTypes.Type(value = UserEventPayloadWithNewEnvVarOldEnvVarLastEditedByPrincipalUser::class, name = "user"),
-    JsonSubTypes.Type(value = UserEventPayloadWithNewEnvVarOldEnvVarLastEditedByPrincipalApp::class, name = "app")
+    JsonSubTypes.Type(
+        value = UserEventPayloadWithNewEnvVarOldEnvVarLastEditedByPrincipalUser::class,
+        name = "user",
+    ),
+    JsonSubTypes.Type(
+        value = UserEventPayloadWithNewEnvVarOldEnvVarLastEditedByPrincipalApp::class,
+        name = "app",
+    ),
 )
 sealed interface UserEventPayloadWithNewEnvVarOldEnvVarLastEditedByPrincipal
 
@@ -385,32 +530,46 @@ sealed interface UserEventPayloadWithOnlyConfigVersionConfigVersion {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                node.isNumber -> DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    UserEventPayloadWithOnlyConfigVersionConfigVersion::class.java,
-                    "no UserEventPayloadWithOnlyConfigVersionConfigVersion branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                node.isNumber ->
+                    DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        UserEventPayloadWithOnlyConfigVersionConfigVersion::class.java,
+                        "no UserEventPayloadWithOnlyConfigVersionConfigVersion branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class StringValue(@get:JsonValue val value: String) : UserEventPayloadWithOnlyConfigVersionConfigVersion
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class StringValue(@get:JsonValue val value: String) :
+        UserEventPayloadWithOnlyConfigVersionConfigVersion
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class DoubleValue(@get:JsonValue val value: Double) : UserEventPayloadWithOnlyConfigVersionConfigVersion
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class DoubleValue(@get:JsonValue val value: Double) :
+        UserEventPayloadWithOnlyConfigVersionConfigVersion
 
     companion object {
-        fun of(value: String): UserEventPayloadWithOnlyConfigVersionConfigVersion = StringValue(value)
-        fun of(value: Double): UserEventPayloadWithOnlyConfigVersionConfigVersion = DoubleValue(value)
+        fun of(value: String): UserEventPayloadWithOnlyConfigVersionConfigVersion =
+            StringValue(value)
+
+        fun of(value: Double): UserEventPayloadWithOnlyConfigVersionConfigVersion =
+            DoubleValue(value)
     }
 }
 
-@JsonDeserialize(using = UserEventPayloadWithOptionalConfigChangeCountConfigVersion.Deserializer::class)
+@JsonDeserialize(
+    using = UserEventPayloadWithOptionalConfigChangeCountConfigVersion.Deserializer::class
+)
 sealed interface UserEventPayloadWithOptionalConfigChangeCountConfigVersion {
     /** Chooses the branch this payload is shaped like. */
-    class Deserializer : JsonDeserializer<UserEventPayloadWithOptionalConfigChangeCountConfigVersion>() {
+    class Deserializer :
+        JsonDeserializer<UserEventPayloadWithOptionalConfigChangeCountConfigVersion>() {
         override fun deserialize(
             parser: JsonParser,
             context: DeserializationContext,
@@ -418,133 +577,158 @@ sealed interface UserEventPayloadWithOptionalConfigChangeCountConfigVersion {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                node.isNumber -> DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    UserEventPayloadWithOptionalConfigChangeCountConfigVersion::class.java,
-                    "no UserEventPayloadWithOptionalConfigChangeCountConfigVersion branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                node.isNumber ->
+                    DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        UserEventPayloadWithOptionalConfigChangeCountConfigVersion::class.java,
+                        "no UserEventPayloadWithOptionalConfigChangeCountConfigVersion branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class StringValue(@get:JsonValue val value: String) : UserEventPayloadWithOptionalConfigChangeCountConfigVersion
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class StringValue(@get:JsonValue val value: String) :
+        UserEventPayloadWithOptionalConfigChangeCountConfigVersion
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class DoubleValue(@get:JsonValue val value: Double) : UserEventPayloadWithOptionalConfigChangeCountConfigVersion
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class DoubleValue(@get:JsonValue val value: Double) :
+        UserEventPayloadWithOptionalConfigChangeCountConfigVersion
 
     companion object {
-        fun of(value: String): UserEventPayloadWithOptionalConfigChangeCountConfigVersion = StringValue(value)
-        fun of(value: Double): UserEventPayloadWithOptionalConfigChangeCountConfigVersion = DoubleValue(value)
+        fun of(value: String): UserEventPayloadWithOptionalConfigChangeCountConfigVersion =
+            StringValue(value)
+
+        fun of(value: Double): UserEventPayloadWithOptionalConfigChangeCountConfigVersion =
+            DoubleValue(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class UserEventPayloadWithPrevProjectPrevProjectMicrofrontendsWithIsDefaultApp(
-    /**
-     * Whether microfrontends are enabled for this project.
-     */
+    /** Whether microfrontends are enabled for this project. */
     val enabled: Boolean,
     /**
-     * The group IDs of microfrontends that this project belongs to. Each microfrontend project must belong to a
-     * microfrontends group that is the set of microfrontends that are used together.
+     * The group IDs of microfrontends that this project belongs to. Each microfrontend project must
+     * belong to a microfrontends group that is the set of microfrontends that are used together.
      */
     val groupIds: List<String>,
     val isDefaultApp: Boolean,
-    /**
-     * Timestamp when the microfrontends settings were last updated.
-     */
+    /** Timestamp when the microfrontends settings were last updated. */
     val updatedAt: Double,
     /**
-     * A path that is used to take screenshots and as the default path in preview links when a domain for this
-     * microfrontend is shown in the UI. Includes the leading slash, e.g. `/docs`
+     * A path that is used to take screenshots and as the default path in preview links when a
+     * domain for this microfrontend is shown in the UI. Includes the leading slash, e.g. `/docs`
      */
     val defaultRoute: String? = null,
     /**
-     * Whether the project was part of the legacy limits for hobby and pro-trial before billing was added. This field is
-     * only set when the team is upgraded to a paid plan and we are backfilling the subscription status. We cap the
-     * subscription to 2 projects and set this field for the 3rd project. When this field is set, the project is not
-     * charged for and we do not call any billing APIs for this project.
+     * Whether the project was part of the legacy limits for hobby and pro-trial before billing was
+     * added. This field is only set when the team is upgraded to a paid plan and we are backfilling
+     * the subscription status. We cap the subscription to 2 projects and set this field for the 3rd
+     * project. When this field is set, the project is not charged for and we do not call any
+     * billing APIs for this project.
      */
-    val freeProjectForLegacyLimits: Boolean? = null
+    val freeProjectForLegacyLimits: Boolean? = null,
 ) : SdkResource(), UserEventPayloadWithPrevProjectPrevProjectMicrofrontends
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class UserEventPayloadWithPrevProjectPrevProjectMicrofrontendsWithDoNotRouteWithMicrofrontendsRouting(
-    /**
-     * Whether microfrontends are enabled for this project.
-     */
+    /** Whether microfrontends are enabled for this project. */
     val enabled: Boolean,
     /**
-     * The group IDs of microfrontends that this project belongs to. Each microfrontend project must belong to a
-     * microfrontends group that is the set of microfrontends that are used together.
+     * The group IDs of microfrontends that this project belongs to. Each microfrontend project must
+     * belong to a microfrontends group that is the set of microfrontends that are used together.
      */
     val groupIds: List<String>,
-    /**
-     * Timestamp when the microfrontends settings were last updated.
-     */
+    /** Timestamp when the microfrontends settings were last updated. */
     val updatedAt: Double,
     /**
-     * A path that is used to take screenshots and as the default path in preview links when a domain for this
-     * microfrontend is shown in the UI. Includes the leading slash, e.g. `/docs`
+     * A path that is used to take screenshots and as the default path in preview links when a
+     * domain for this microfrontend is shown in the UI. Includes the leading slash, e.g. `/docs`
      */
     val defaultRoute: String? = null,
     /**
-     * Whether to add microfrontends routing to aliases. This means domains in this project will route as a
-     * microfrontend.
+     * Whether to add microfrontends routing to aliases. This means domains in this project will
+     * route as a microfrontend.
      */
     val doNotRouteWithMicrofrontendsRouting: Boolean? = null,
     /**
-     * Whether the project was part of the legacy limits for hobby and pro-trial before billing was added. This field is
-     * only set when the team is upgraded to a paid plan and we are backfilling the subscription status. We cap the
-     * subscription to 2 projects and set this field for the 3rd project. When this field is set, the project is not
-     * charged for and we do not call any billing APIs for this project.
+     * Whether the project was part of the legacy limits for hobby and pro-trial before billing was
+     * added. This field is only set when the team is upgraded to a paid plan and we are backfilling
+     * the subscription status. We cap the subscription to 2 projects and set this field for the 3rd
+     * project. When this field is set, the project is not charged for and we do not call any
+     * billing APIs for this project.
      */
     val freeProjectForLegacyLimits: Boolean? = null,
     val isDefaultApp: Boolean? = null,
     /**
      * Whether observability data should be routed to this microfrontend project or a root project.
      */
-    val routeObservabilityToThisProject: Boolean? = null
+    val routeObservabilityToThisProject: Boolean? = null,
 ) : SdkResource(), UserEventPayloadWithPrevProjectPrevProjectMicrofrontends
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class UserEventPayloadWithPrevProjectPrevProjectMicrofrontendsWithEnabledFalse(
     val enabled: Boolean,
     val groupIds: List<Any>,
     val updatedAt: Double,
-    val freeProjectForLegacyLimits: Boolean? = null
+    val freeProjectForLegacyLimits: Boolean? = null,
 ) : SdkResource(), UserEventPayloadWithPrevProjectPrevProjectMicrofrontends
 
-@JsonDeserialize(using = UserEventPayloadWithPrevProjectPrevProjectMicrofrontends.Deserializer::class)
+@JsonDeserialize(
+    using = UserEventPayloadWithPrevProjectPrevProjectMicrofrontends.Deserializer::class
+)
 sealed interface UserEventPayloadWithPrevProjectPrevProjectMicrofrontends {
     /** Chooses the branch this payload is shaped like. */
-    class Deserializer : JsonDeserializer<UserEventPayloadWithPrevProjectPrevProjectMicrofrontends>() {
+    class Deserializer :
+        JsonDeserializer<UserEventPayloadWithPrevProjectPrevProjectMicrofrontends>() {
         override fun deserialize(
             parser: JsonParser,
             context: DeserializationContext,
         ): UserEventPayloadWithPrevProjectPrevProjectMicrofrontends {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val ownedType = UserEventPayloadWithPrevProjectPrevProjectMicrofrontendsOwnedTypes.firstOrNull {
-                (keys, _) -> keys.any(node::has)
-            }?.second
-            val objectTypes: List<Class<out UserEventPayloadWithPrevProjectPrevProjectMicrofrontends>> = listOf(
-                UserEventPayloadWithPrevProjectPrevProjectMicrofrontendsWithIsDefaultApp::class.java,
-                UserEventPayloadWithPrevProjectPrevProjectMicrofrontendsWithDoNotRouteWithMicrofrontendsRouting::class.java,
-                UserEventPayloadWithPrevProjectPrevProjectMicrofrontendsWithEnabledFalse::class.java
-            )
-            dev.octri.showcase.vercel.sdkObjectBranch(
-                mapper,
-                node,
-                listOfNotNull(ownedType) + objectTypes
-            )?.let { return it }
+            val ownedType =
+                UserEventPayloadWithPrevProjectPrevProjectMicrofrontendsOwnedTypes.firstOrNull {
+                        (keys, _) ->
+                        keys.any(node::has)
+                    }
+                    ?.second
+            val objectTypes:
+                List<Class<out UserEventPayloadWithPrevProjectPrevProjectMicrofrontends>> =
+                listOf(
+                    UserEventPayloadWithPrevProjectPrevProjectMicrofrontendsWithIsDefaultApp::class
+                        .java,
+                    UserEventPayloadWithPrevProjectPrevProjectMicrofrontendsWithDoNotRouteWithMicrofrontendsRouting::class
+                        .java,
+                    UserEventPayloadWithPrevProjectPrevProjectMicrofrontendsWithEnabledFalse::class
+                        .java,
+                )
+            dev.octri.showcase.vercel
+                .sdkObjectBranch(
+                    mapper,
+                    node,
+                    listOfNotNull(ownedType) + objectTypes,
+                )
+                ?.let {
+                    return it
+                }
             return when {
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    UserEventPayloadWithPrevProjectPrevProjectMicrofrontends::class.java,
-                    "no UserEventPayloadWithPrevProjectPrevProjectMicrofrontends branch accepts this payload")
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        UserEventPayloadWithPrevProjectPrevProjectMicrofrontends::class.java,
+                        "no UserEventPayloadWithPrevProjectPrevProjectMicrofrontends branch accepts this payload",
+                    )
             }
         }
     }
@@ -553,87 +737,86 @@ sealed interface UserEventPayloadWithPrevProjectPrevProjectMicrofrontends {
 internal val UserEventPayloadWithPrevProjectPrevProjectMicrofrontendsOwnedTypes:
     List<Pair<List<String>, Class<out UserEventPayloadWithPrevProjectPrevProjectMicrofrontends>>> =
     listOf(
-    listOf(
-        "doNotRouteWithMicrofrontendsRouting",
-        "routeObservabilityToThisProject"
-    ) to UserEventPayloadWithPrevProjectPrevProjectMicrofrontendsWithDoNotRouteWithMicrofrontendsRouting::class.java,
-)
+        listOf(
+            "doNotRouteWithMicrofrontendsRouting",
+            "routeObservabilityToThisProject",
+        ) to
+            UserEventPayloadWithPrevProjectPrevProjectMicrofrontendsWithDoNotRouteWithMicrofrontendsRouting::class
+                .java
+    )
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class UserEventPayloadWithPrevProjectProjectMicrofrontendsWithIsDefaultApp(
-    /**
-     * Whether microfrontends are enabled for this project.
-     */
+    /** Whether microfrontends are enabled for this project. */
     val enabled: Boolean,
     /**
-     * The group IDs of microfrontends that this project belongs to. Each microfrontend project must belong to a
-     * microfrontends group that is the set of microfrontends that are used together.
+     * The group IDs of microfrontends that this project belongs to. Each microfrontend project must
+     * belong to a microfrontends group that is the set of microfrontends that are used together.
      */
     val groupIds: List<String>,
     val isDefaultApp: Boolean,
-    /**
-     * Timestamp when the microfrontends settings were last updated.
-     */
+    /** Timestamp when the microfrontends settings were last updated. */
     val updatedAt: Double,
     /**
-     * A path that is used to take screenshots and as the default path in preview links when a domain for this
-     * microfrontend is shown in the UI. Includes the leading slash, e.g. `/docs`
+     * A path that is used to take screenshots and as the default path in preview links when a
+     * domain for this microfrontend is shown in the UI. Includes the leading slash, e.g. `/docs`
      */
     val defaultRoute: String? = null,
     /**
-     * Whether the project was part of the legacy limits for hobby and pro-trial before billing was added. This field is
-     * only set when the team is upgraded to a paid plan and we are backfilling the subscription status. We cap the
-     * subscription to 2 projects and set this field for the 3rd project. When this field is set, the project is not
-     * charged for and we do not call any billing APIs for this project.
+     * Whether the project was part of the legacy limits for hobby and pro-trial before billing was
+     * added. This field is only set when the team is upgraded to a paid plan and we are backfilling
+     * the subscription status. We cap the subscription to 2 projects and set this field for the 3rd
+     * project. When this field is set, the project is not charged for and we do not call any
+     * billing APIs for this project.
      */
-    val freeProjectForLegacyLimits: Boolean? = null
+    val freeProjectForLegacyLimits: Boolean? = null,
 ) : SdkResource(), UserEventPayloadWithPrevProjectProjectMicrofrontends
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class UserEventPayloadWithPrevProjectProjectMicrofrontendsWithDoNotRouteWithMicrofrontendsRouting(
-    /**
-     * Whether microfrontends are enabled for this project.
-     */
+    /** Whether microfrontends are enabled for this project. */
     val enabled: Boolean,
     /**
-     * The group IDs of microfrontends that this project belongs to. Each microfrontend project must belong to a
-     * microfrontends group that is the set of microfrontends that are used together.
+     * The group IDs of microfrontends that this project belongs to. Each microfrontend project must
+     * belong to a microfrontends group that is the set of microfrontends that are used together.
      */
     val groupIds: List<String>,
-    /**
-     * Timestamp when the microfrontends settings were last updated.
-     */
+    /** Timestamp when the microfrontends settings were last updated. */
     val updatedAt: Double,
     /**
-     * A path that is used to take screenshots and as the default path in preview links when a domain for this
-     * microfrontend is shown in the UI. Includes the leading slash, e.g. `/docs`
+     * A path that is used to take screenshots and as the default path in preview links when a
+     * domain for this microfrontend is shown in the UI. Includes the leading slash, e.g. `/docs`
      */
     val defaultRoute: String? = null,
     /**
-     * Whether to add microfrontends routing to aliases. This means domains in this project will route as a
-     * microfrontend.
+     * Whether to add microfrontends routing to aliases. This means domains in this project will
+     * route as a microfrontend.
      */
     val doNotRouteWithMicrofrontendsRouting: Boolean? = null,
     /**
-     * Whether the project was part of the legacy limits for hobby and pro-trial before billing was added. This field is
-     * only set when the team is upgraded to a paid plan and we are backfilling the subscription status. We cap the
-     * subscription to 2 projects and set this field for the 3rd project. When this field is set, the project is not
-     * charged for and we do not call any billing APIs for this project.
+     * Whether the project was part of the legacy limits for hobby and pro-trial before billing was
+     * added. This field is only set when the team is upgraded to a paid plan and we are backfilling
+     * the subscription status. We cap the subscription to 2 projects and set this field for the 3rd
+     * project. When this field is set, the project is not charged for and we do not call any
+     * billing APIs for this project.
      */
     val freeProjectForLegacyLimits: Boolean? = null,
     val isDefaultApp: Boolean? = null,
     /**
      * Whether observability data should be routed to this microfrontend project or a root project.
      */
-    val routeObservabilityToThisProject: Boolean? = null
+    val routeObservabilityToThisProject: Boolean? = null,
 ) : SdkResource(), UserEventPayloadWithPrevProjectProjectMicrofrontends
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class UserEventPayloadWithPrevProjectProjectMicrofrontendsWithEnabledFalse(
     val enabled: Boolean,
     val groupIds: List<Any>,
     val updatedAt: Double,
-    val freeProjectForLegacyLimits: Boolean? = null
+    val freeProjectForLegacyLimits: Boolean? = null,
 ) : SdkResource(), UserEventPayloadWithPrevProjectProjectMicrofrontends
 
 @JsonDeserialize(using = UserEventPayloadWithPrevProjectProjectMicrofrontends.Deserializer::class)
@@ -646,24 +829,37 @@ sealed interface UserEventPayloadWithPrevProjectProjectMicrofrontends {
         ): UserEventPayloadWithPrevProjectProjectMicrofrontends {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val ownedType = UserEventPayloadWithPrevProjectProjectMicrofrontendsOwnedTypes.firstOrNull {
-                (keys, _) -> keys.any(node::has)
-            }?.second
-            val objectTypes: List<Class<out UserEventPayloadWithPrevProjectProjectMicrofrontends>> = listOf(
-                UserEventPayloadWithPrevProjectProjectMicrofrontendsWithIsDefaultApp::class.java,
-                UserEventPayloadWithPrevProjectProjectMicrofrontendsWithDoNotRouteWithMicrofrontendsRouting::class.java,
-                UserEventPayloadWithPrevProjectProjectMicrofrontendsWithEnabledFalse::class.java
-            )
-            dev.octri.showcase.vercel.sdkObjectBranch(
-                mapper,
-                node,
-                listOfNotNull(ownedType) + objectTypes
-            )?.let { return it }
+            val ownedType =
+                UserEventPayloadWithPrevProjectProjectMicrofrontendsOwnedTypes.firstOrNull {
+                        (keys, _) ->
+                        keys.any(node::has)
+                    }
+                    ?.second
+            val objectTypes: List<Class<out UserEventPayloadWithPrevProjectProjectMicrofrontends>> =
+                listOf(
+                    UserEventPayloadWithPrevProjectProjectMicrofrontendsWithIsDefaultApp::class
+                        .java,
+                    UserEventPayloadWithPrevProjectProjectMicrofrontendsWithDoNotRouteWithMicrofrontendsRouting::class
+                        .java,
+                    UserEventPayloadWithPrevProjectProjectMicrofrontendsWithEnabledFalse::class
+                        .java,
+                )
+            dev.octri.showcase.vercel
+                .sdkObjectBranch(
+                    mapper,
+                    node,
+                    listOfNotNull(ownedType) + objectTypes,
+                )
+                ?.let {
+                    return it
+                }
             return when {
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    UserEventPayloadWithPrevProjectProjectMicrofrontends::class.java,
-                    "no UserEventPayloadWithPrevProjectProjectMicrofrontends branch accepts this payload")
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        UserEventPayloadWithPrevProjectProjectMicrofrontends::class.java,
+                        "no UserEventPayloadWithPrevProjectProjectMicrofrontends branch accepts this payload",
+                    )
             }
         }
     }
@@ -672,16 +868,18 @@ sealed interface UserEventPayloadWithPrevProjectProjectMicrofrontends {
 internal val UserEventPayloadWithPrevProjectProjectMicrofrontendsOwnedTypes:
     List<Pair<List<String>, Class<out UserEventPayloadWithPrevProjectProjectMicrofrontends>>> =
     listOf(
-    listOf(
-        "doNotRouteWithMicrofrontendsRouting",
-        "routeObservabilityToThisProject"
-    ) to UserEventPayloadWithPrevProjectProjectMicrofrontendsWithDoNotRouteWithMicrofrontendsRouting::class.java,
-)
+        listOf(
+            "doNotRouteWithMicrofrontendsRouting",
+            "routeObservabilityToThisProject",
+        ) to
+            UserEventPayloadWithPrevProjectProjectMicrofrontendsWithDoNotRouteWithMicrofrontendsRouting::class
+                .java
+    )
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-data class UserEventPayloadWithUidNameObject(
-    val name: String
-) : SdkResource(), UserEventPayloadWithUidName
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+data class UserEventPayloadWithUidNameObject(val name: String) :
+    SdkResource(), UserEventPayloadWithUidName
 
 @JsonDeserialize(using = UserEventPayloadWithUidName.Deserializer::class)
 sealed interface UserEventPayloadWithUidName {
@@ -693,9 +891,8 @@ sealed interface UserEventPayloadWithUidName {
         ): UserEventPayloadWithUidName {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val objectTypes: List<Class<out UserEventPayloadWithUidName>> = listOf(
-                UserEventPayloadWithUidNameObject::class.java
-            )
+            val objectTypes: List<Class<out UserEventPayloadWithUidName>> =
+                listOf(UserEventPayloadWithUidNameObject::class.java)
             for (objectType in objectTypes) {
                 try {
                     return mapper.convertValue(node, objectType)
@@ -704,16 +901,20 @@ sealed interface UserEventPayloadWithUidName {
                 }
             }
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    UserEventPayloadWithUidName::class.java,
-                    "no UserEventPayloadWithUidName branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        UserEventPayloadWithUidName::class.java,
+                        "no UserEventPayloadWithUidName branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class StringValue(@get:JsonValue val value: String) : UserEventPayloadWithUidName
 
     companion object {

@@ -47,13 +47,14 @@ import dev.octri.showcase.vercel.models.UpdateDomainNameserversPermissionDeniedE
 
 internal object DomainsRegistrarSearchDomainsOperation {
     /**
-     * Searches for domain registration availability and pricing for a batch of exact domain names. Provide between 1
-     * and 200 valid domain names in `domains`; results are returned in input order and include registration and renewal
-     * prices in USD for available domains. This operation does not require authentication.
+     * Searches for domain registration availability and pricing for a batch of exact domain names.
+     * Provide between 1 and 200 valid domain names in `domains`; results are returned in input
+     * order and include registration and renewal prices in USD for available domains. This
+     * operation does not require authentication.
      *
-     * Start domain research here. Get registration availability and pricing for 1–200 exact domain names. Returns
-     * results in input order, with registration and renewal prices in USD for available domains. No authentication
-     * required.
+     * Start domain research here. Get registration availability and pricing for 1–200 exact domain
+     * names. Returns results in input order, with registration and renewal prices in USD for
+     * available domains. No authentication required.
      *
      * @param domains an array of at most 200 item(s)
      */
@@ -61,17 +62,20 @@ internal object DomainsRegistrarSearchDomainsOperation {
         clientConfig: ClientConfig,
         domains: List<DomainName>,
         teamId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): DomainsRegistrar.SearchDomainsResponse {
         return searchDomainsWithRawResponse(clientConfig, domains, teamId, options).data
     }
 
-    /** [searchDomains], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [searchDomains], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun searchDomainsWithRawResponse(
         clientConfig: ClientConfig,
         domains: List<DomainName>,
         teamId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<DomainsRegistrar.SearchDomainsResponse> {
         Validation.validateItems("domains", domains, Validation.LengthOpts(min = 1, max = 200))
 
@@ -84,13 +88,14 @@ internal object DomainsRegistrarSearchDomainsOperation {
                 body = SdkClient.bodyMap("domains" to domains),
                 operationId = "searchDomains",
                 options = options,
-                errors = mapOf(
-                    "400" to HttpApiDecodeError::class.java,
-                    "401" to Unauthorized::class.java,
-                    "403" to NotAuthorizedForScope::class.java,
-                    "429" to TooManyRequests::class.java,
-                    "500" to InternalServerError::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to HttpApiDecodeError::class.java,
+                        "401" to Unauthorized::class.java,
+                        "403" to NotAuthorizedForScope::class.java,
+                        "429" to TooManyRequests::class.java,
+                        "500" to InternalServerError::class.java,
+                    ),
             )
         )
     }
@@ -98,24 +103,28 @@ internal object DomainsRegistrarSearchDomainsOperation {
 
 internal object DomainsRegistrarGetSupportedTldsOperation {
     /**
-     * Lists the top-level domains supported for domain registration. Use this operation to discover which TLDs are
-     * available before requesting TLD metadata or checking domain availability. The response is an array of TLD names.
+     * Lists the top-level domains supported for domain registration. Use this operation to discover
+     * which TLDs are available before requesting TLD metadata or checking domain availability. The
+     * response is an array of TLD names.
      *
      * Get a list of TLDs supported by Vercel
      */
     suspend fun getSupportedTlds(
         clientConfig: ClientConfig,
         teamId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<TldName> {
         return getSupportedTldsWithRawResponse(clientConfig, teamId, options).data
     }
 
-    /** [getSupportedTlds], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [getSupportedTlds], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun getSupportedTldsWithRawResponse(
         clientConfig: ClientConfig,
         teamId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<TldName>> {
         return SdkClient.request<List<TldName>>(
             SdkClient.RequestSpec(
@@ -125,13 +134,14 @@ internal object DomainsRegistrarGetSupportedTldsOperation {
                 query = mapOf("teamId" to SdkClient.queryValue(teamId)),
                 operationId = "getSupportedTlds",
                 options = options,
-                errors = mapOf(
-                    "400" to HttpApiDecodeError::class.java,
-                    "401" to Unauthorized::class.java,
-                    "403" to NotAuthorizedForScope::class.java,
-                    "429" to TooManyRequests::class.java,
-                    "500" to InternalServerError::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to HttpApiDecodeError::class.java,
+                        "401" to Unauthorized::class.java,
+                        "403" to NotAuthorizedForScope::class.java,
+                        "429" to TooManyRequests::class.java,
+                        "500" to InternalServerError::class.java,
+                    ),
             )
         )
     }
@@ -139,8 +149,9 @@ internal object DomainsRegistrarGetSupportedTldsOperation {
 
 internal object DomainsRegistrarGetTldOperation {
     /**
-     * Retrieves metadata for a specific top-level domain. Use this operation to find the language codes supported for
-     * the TLD and their corresponding language names. The response contains a map of supported language codes.
+     * Retrieves metadata for a specific top-level domain. Use this operation to find the language
+     * codes supported for the TLD and their corresponding language names. The response contains a
+     * map of supported language codes.
      *
      * Get the metadata for a specific TLD.
      */
@@ -148,17 +159,19 @@ internal object DomainsRegistrarGetTldOperation {
         clientConfig: ClientConfig,
         tld: TldName,
         teamId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): DomainsRegistrar.GetTldResponse {
         return getTldWithRawResponse(clientConfig, tld, teamId, options).data
     }
 
-    /** [getTld], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [getTld], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     */
     suspend fun getTldWithRawResponse(
         clientConfig: ClientConfig,
         tld: TldName,
         teamId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<DomainsRegistrar.GetTldResponse> {
         return SdkClient.request<DomainsRegistrar.GetTldResponse>(
             SdkClient.RequestSpec(
@@ -168,13 +181,14 @@ internal object DomainsRegistrarGetTldOperation {
                 query = mapOf("teamId" to SdkClient.queryValue(teamId)),
                 operationId = "getTld",
                 options = options,
-                errors = mapOf(
-                    "400" to GetTldBadRequestError::class.java,
-                    "401" to Unauthorized::class.java,
-                    "403" to NotAuthorizedForScope::class.java,
-                    "429" to TooManyRequests::class.java,
-                    "500" to InternalServerError::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to GetTldBadRequestError::class.java,
+                        "401" to Unauthorized::class.java,
+                        "403" to NotAuthorizedForScope::class.java,
+                        "429" to TooManyRequests::class.java,
+                        "500" to InternalServerError::class.java,
+                    ),
             )
         )
     }
@@ -182,49 +196,58 @@ internal object DomainsRegistrarGetTldOperation {
 
 internal object DomainsRegistrarGetTldPriceOperation {
     /**
-     * Retrieves base price data for a top-level domain (TLD); premium domains may have different prices. Use `years` to
-     * request a registration term, or omit it to use the TLD's minimum term. For premium-domain pricing, use the
-     * endpoint for getting price data for a domain.
+     * Retrieves base price data for a top-level domain (TLD); premium domains may have different
+     * prices. Use `years` to request a registration term, or omit it to use the TLD's minimum term.
+     * For premium-domain pricing, use the endpoint for getting price data for a domain.
      *
-     * Get price data for a specific TLD. This only reflects base prices for the given TLD. Premium domains may have
-     * different prices. Use the Get price data for a domain endpoint to get the price data for a specific domain.
+     * Get price data for a specific TLD. This only reflects base prices for the given TLD. Premium
+     * domains may have different prices. Use the Get price data for a domain endpoint to get the
+     * price data for a specific domain.
      *
-     * @param years The number of years to get the price for. If not provided, the
-     *   minimum number of years for the TLD will be used.
+     * @param years The number of years to get the price for. If not provided, the minimum number of
+     *   years for the TLD will be used.
      */
     suspend fun getTldPrice(
         clientConfig: ClientConfig,
         tld: TldName,
         years: String? = null,
         teamId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): DomainsRegistrar.GetTldPriceResponse {
         return getTldPriceWithRawResponse(clientConfig, tld, years, teamId, options).data
     }
 
-    /** [getTldPrice], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [getTldPrice], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun getTldPriceWithRawResponse(
         clientConfig: ClientConfig,
         tld: TldName,
         years: String? = null,
         teamId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<DomainsRegistrar.GetTldPriceResponse> {
         return SdkClient.request<DomainsRegistrar.GetTldPriceResponse>(
             SdkClient.RequestSpec(
                 "GET",
                 "/v1/registrar/tlds/${SdkClient.encodePathSegment(tld, name = "tld")}/price",
                 config = clientConfig,
-                query = mapOf("years" to SdkClient.queryValue(years), "teamId" to SdkClient.queryValue(teamId)),
+                query =
+                    mapOf(
+                        "years" to SdkClient.queryValue(years),
+                        "teamId" to SdkClient.queryValue(teamId),
+                    ),
                 operationId = "getTldPrice",
                 options = options,
-                errors = mapOf(
-                    "400" to GetTldPriceBadRequestError::class.java,
-                    "401" to Unauthorized::class.java,
-                    "403" to NotAuthorizedForScope::class.java,
-                    "429" to TooManyRequests::class.java,
-                    "500" to InternalServerError::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to GetTldPriceBadRequestError::class.java,
+                        "401" to Unauthorized::class.java,
+                        "403" to NotAuthorizedForScope::class.java,
+                        "429" to TooManyRequests::class.java,
+                        "500" to InternalServerError::class.java,
+                    ),
             )
         )
     }
@@ -232,28 +255,31 @@ internal object DomainsRegistrarGetTldPriceOperation {
 
 internal object DomainsRegistrarGetDomainAvailabilityOperation {
     /**
-     * Retrieves the availability status for a specific domain. Use `domain` to check whether the name is available
-     * before attempting to purchase it. If it is available, you can purchase it through the single-domain or
-     * multiple-domain purchase endpoint.
+     * Retrieves the availability status for a specific domain. Use `domain` to check whether the
+     * name is available before attempting to purchase it. If it is available, you can purchase it
+     * through the single-domain or multiple-domain purchase endpoint.
      *
-     * Get availability for a specific domain. If the domain is available, it can be purchased using the Buy a domain
-     * endpoint or the Buy multiple domains endpoint.
+     * Get availability for a specific domain. If the domain is available, it can be purchased using
+     * the Buy a domain endpoint or the Buy multiple domains endpoint.
      */
     suspend fun getDomainAvailability(
         clientConfig: ClientConfig,
         domain: DomainName,
         teamId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): DomainsRegistrar.GetDomainAvailabilityResponse {
         return getDomainAvailabilityWithRawResponse(clientConfig, domain, teamId, options).data
     }
 
-    /** [getDomainAvailability], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [getDomainAvailability], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun getDomainAvailabilityWithRawResponse(
         clientConfig: ClientConfig,
         domain: DomainName,
         teamId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<DomainsRegistrar.GetDomainAvailabilityResponse> {
         return SdkClient.request<DomainsRegistrar.GetDomainAvailabilityResponse>(
             SdkClient.RequestSpec(
@@ -264,14 +290,15 @@ internal object DomainsRegistrarGetDomainAvailabilityOperation {
                 query = mapOf("teamId" to SdkClient.queryValue(teamId)),
                 operationId = "getDomainAvailability",
                 options = options,
-                errors = mapOf(
-                    "400" to HttpApiDecodeError::class.java,
-                    "401" to Unauthorized::class.java,
-                    "403" to NotAuthorizedForScope::class.java,
-                    "404" to NotFound::class.java,
-                    "429" to TooManyRequests::class.java,
-                    "500" to InternalServerError::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to HttpApiDecodeError::class.java,
+                        "401" to Unauthorized::class.java,
+                        "403" to NotAuthorizedForScope::class.java,
+                        "404" to NotFound::class.java,
+                        "429" to TooManyRequests::class.java,
+                        "500" to InternalServerError::class.java,
+                    ),
             )
         )
     }
@@ -279,31 +306,35 @@ internal object DomainsRegistrarGetDomainAvailabilityOperation {
 
 internal object DomainsRegistrarGetDomainPriceOperation {
     /**
-     * Retrieves price data for a specific domain, including purchase, renewal, and transfer prices. Use `years` to
-     * request pricing for a particular term, or omit it to use the minimum term for the domain's TLD.
+     * Retrieves price data for a specific domain, including purchase, renewal, and transfer prices.
+     * Use `years` to request pricing for a particular term, or omit it to use the minimum term for
+     * the domain's TLD.
      *
      * Get price data for a specific domain
      *
-     * @param years The number of years to get the price for. If not provided, the
-     *   minimum number of years for the TLD will be used.
+     * @param years The number of years to get the price for. If not provided, the minimum number of
+     *   years for the TLD will be used.
      */
     suspend fun getDomainPrice(
         clientConfig: ClientConfig,
         domain: DomainName,
         years: String? = null,
         teamId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): DomainsRegistrar.GetDomainPriceResponse {
         return getDomainPriceWithRawResponse(clientConfig, domain, years, teamId, options).data
     }
 
-    /** [getDomainPrice], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [getDomainPrice], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun getDomainPriceWithRawResponse(
         clientConfig: ClientConfig,
         domain: DomainName,
         years: String? = null,
         teamId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<DomainsRegistrar.GetDomainPriceResponse> {
         return SdkClient.request<DomainsRegistrar.GetDomainPriceResponse>(
             SdkClient.RequestSpec(
@@ -311,16 +342,21 @@ internal object DomainsRegistrarGetDomainPriceOperation {
                 "/v1/registrar/domains/${SdkClient.encodePathSegment(domain, name = "domain")}" +
                     "/price",
                 config = clientConfig,
-                query = mapOf("years" to SdkClient.queryValue(years), "teamId" to SdkClient.queryValue(teamId)),
+                query =
+                    mapOf(
+                        "years" to SdkClient.queryValue(years),
+                        "teamId" to SdkClient.queryValue(teamId),
+                    ),
                 operationId = "getDomainPrice",
                 options = options,
-                errors = mapOf(
-                    "400" to GetDomainPriceBadRequestError::class.java,
-                    "401" to Unauthorized::class.java,
-                    "403" to NotAuthorizedForScope::class.java,
-                    "429" to TooManyRequests::class.java,
-                    "500" to InternalServerError::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to GetDomainPriceBadRequestError::class.java,
+                        "401" to Unauthorized::class.java,
+                        "403" to NotAuthorizedForScope::class.java,
+                        "429" to TooManyRequests::class.java,
+                        "500" to InternalServerError::class.java,
+                    ),
             )
         )
     }
@@ -328,33 +364,36 @@ internal object DomainsRegistrarGetDomainPriceOperation {
 
 internal object DomainsRegistrarGetBulkPriceOperation {
     /**
-     * Retrieves price data for multiple domains in one request. Supply `domains` with the names to price, and
-     * optionally set `years` to request a specific term; omitted terms use the minimum term for each TLD. Use the
-     * returned prices to evaluate domains before purchasing them.
+     * Retrieves price data for multiple domains in one request. Supply `domains` with the names to
+     * price, and optionally set `years` to request a specific term; omitted terms use the minimum
+     * term for each TLD. Use the returned prices to evaluate domains before purchasing them.
      *
      * Get price data for multiple domains in a single request.
      *
      * @param domains an array of at most 50 item(s)
-     * @param years The number of years to get the price for. If not provided, the
-     *   minimum number of years for the TLD will be used.
+     * @param years The number of years to get the price for. If not provided, the minimum number of
+     *   years for the TLD will be used.
      */
     suspend fun getBulkPrice(
         clientConfig: ClientConfig,
         domains: List<DomainName>,
         teamId: String? = null,
         years: Double? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): DomainsRegistrar.GetBulkPriceResponse {
         return getBulkPriceWithRawResponse(clientConfig, domains, teamId, years, options).data
     }
 
-    /** [getBulkPrice], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [getBulkPrice], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun getBulkPriceWithRawResponse(
         clientConfig: ClientConfig,
         domains: List<DomainName>,
         teamId: String? = null,
         years: Double? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<DomainsRegistrar.GetBulkPriceResponse> {
         Validation.validateItems("domains", domains, Validation.LengthOpts(min = 1, max = 50))
 
@@ -364,16 +403,18 @@ internal object DomainsRegistrarGetBulkPriceOperation {
                 "/v1/registrar/domains/price",
                 config = clientConfig,
                 query = mapOf("teamId" to SdkClient.queryValue(teamId)),
-                body = SdkClient.bodyMap("domains" to domains, "years" to SdkClient.omitIfNull(years)),
+                body =
+                    SdkClient.bodyMap("domains" to domains, "years" to SdkClient.omitIfNull(years)),
                 operationId = "getBulkPrice",
                 options = options,
-                errors = mapOf(
-                    "400" to GetBulkPriceBadRequestError::class.java,
-                    "401" to Unauthorized::class.java,
-                    "403" to NotAuthorizedForScope::class.java,
-                    "429" to TooManyRequests::class.java,
-                    "500" to InternalServerError::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to GetBulkPriceBadRequestError::class.java,
+                        "401" to Unauthorized::class.java,
+                        "403" to NotAuthorizedForScope::class.java,
+                        "429" to TooManyRequests::class.java,
+                        "500" to InternalServerError::class.java,
+                    ),
             )
         )
     }
@@ -381,12 +422,12 @@ internal object DomainsRegistrarGetBulkPriceOperation {
 
 internal object DomainsRegistrarGetBulkAvailabilityOperation {
     /**
-     * Checks the availability of multiple domains in one request. Supply `domains` with the names to check, up to 50
-     * per request. If domains are available, you can purchase them through the single-domain or multiple-domain
-     * purchase endpoint.
+     * Checks the availability of multiple domains in one request. Supply `domains` with the names
+     * to check, up to 50 per request. If domains are available, you can purchase them through the
+     * single-domain or multiple-domain purchase endpoint.
      *
-     * Get availability for multiple domains. If the domains are available, they can be purchased using the Buy a domain
-     * endpoint or the Buy multiple domains endpoint.
+     * Get availability for multiple domains. If the domains are available, they can be purchased
+     * using the Buy a domain endpoint or the Buy multiple domains endpoint.
      *
      * @param domains an array of at most 50 item(s)
      */
@@ -394,17 +435,20 @@ internal object DomainsRegistrarGetBulkAvailabilityOperation {
         clientConfig: ClientConfig,
         domains: List<DomainName>,
         teamId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): DomainsRegistrar.GetBulkAvailabilityResponse {
         return getBulkAvailabilityWithRawResponse(clientConfig, domains, teamId, options).data
     }
 
-    /** [getBulkAvailability], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [getBulkAvailability], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun getBulkAvailabilityWithRawResponse(
         clientConfig: ClientConfig,
         domains: List<DomainName>,
         teamId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<DomainsRegistrar.GetBulkAvailabilityResponse> {
         Validation.validateItems("domains", domains, Validation.LengthOpts(min = 1, max = 50))
 
@@ -417,13 +461,14 @@ internal object DomainsRegistrarGetBulkAvailabilityOperation {
                 body = SdkClient.bodyMap("domains" to domains),
                 operationId = "getBulkAvailability",
                 options = options,
-                errors = mapOf(
-                    "400" to HttpApiDecodeError::class.java,
-                    "401" to Unauthorized::class.java,
-                    "403" to NotAuthorizedForScope::class.java,
-                    "429" to TooManyRequests::class.java,
-                    "500" to InternalServerError::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to HttpApiDecodeError::class.java,
+                        "401" to Unauthorized::class.java,
+                        "403" to NotAuthorizedForScope::class.java,
+                        "429" to TooManyRequests::class.java,
+                        "500" to InternalServerError::class.java,
+                    ),
             )
         )
     }
@@ -431,27 +476,31 @@ internal object DomainsRegistrarGetBulkAvailabilityOperation {
 
 internal object DomainsRegistrarGetContactInfoSchemaOperation {
     /**
-     * Retrieves the contact information schema for a domain's TLD. Use the schema to identify any TLD-specific contact
-     * fields you need to supply when registering a domain. The required fields can differ between TLDs.
+     * Retrieves the contact information schema for a domain's TLD. Use the schema to identify any
+     * TLD-specific contact fields you need to supply when registering a domain. The required fields
+     * can differ between TLDs.
      *
-     * Some TLDs require additional contact information. Use this endpoint to get the schema for the tld-specific
-     * contact information for a domain.
+     * Some TLDs require additional contact information. Use this endpoint to get the schema for the
+     * tld-specific contact information for a domain.
      */
     suspend fun getContactInfoSchema(
         clientConfig: ClientConfig,
         domain: DomainName,
         teamId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Map<String, Any> {
         return getContactInfoSchemaWithRawResponse(clientConfig, domain, teamId, options).data
     }
 
-    /** [getContactInfoSchema], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [getContactInfoSchema], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun getContactInfoSchemaWithRawResponse(
         clientConfig: ClientConfig,
         domain: DomainName,
         teamId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Map<String, Any>> {
         return SdkClient.request<Map<String, Any>>(
             SdkClient.RequestSpec(
@@ -462,13 +511,14 @@ internal object DomainsRegistrarGetContactInfoSchemaOperation {
                 query = mapOf("teamId" to SdkClient.queryValue(teamId)),
                 operationId = "getContactInfoSchema",
                 options = options,
-                errors = mapOf(
-                    "400" to GetContactInfoSchemaBadRequestError::class.java,
-                    "401" to Unauthorized::class.java,
-                    "403" to NotAuthorizedForScope::class.java,
-                    "429" to TooManyRequests::class.java,
-                    "500" to InternalServerError::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to GetContactInfoSchemaBadRequestError::class.java,
+                        "401" to Unauthorized::class.java,
+                        "403" to NotAuthorizedForScope::class.java,
+                        "429" to TooManyRequests::class.java,
+                        "500" to InternalServerError::class.java,
+                    ),
             )
         )
     }
@@ -476,27 +526,31 @@ internal object DomainsRegistrarGetContactInfoSchemaOperation {
 
 internal object DomainsRegistrarGetDomainAuthCodeOperation {
     /**
-     * Retrieves the authorization code for a domain registered with the domain registrar. Use this code when
-     * transferring the domain from the registrar to another registrar. The domain must be eligible for transfer out
-     * before its code can be retrieved.
+     * Retrieves the authorization code for a domain registered with the domain registrar. Use this
+     * code when transferring the domain from the registrar to another registrar. The domain must be
+     * eligible for transfer out before its code can be retrieved.
      *
-     * Get the auth code for a domain. This is required to transfer a domain from Vercel to another registrar.
+     * Get the auth code for a domain. This is required to transfer a domain from Vercel to another
+     * registrar.
      */
     suspend fun getDomainAuthCode(
         clientConfig: ClientConfig,
         domain: DomainName,
         teamId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): DomainsRegistrar.GetDomainAuthCodeResponse {
         return getDomainAuthCodeWithRawResponse(clientConfig, domain, teamId, options).data
     }
 
-    /** [getDomainAuthCode], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [getDomainAuthCode], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun getDomainAuthCodeWithRawResponse(
         clientConfig: ClientConfig,
         domain: DomainName,
         teamId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<DomainsRegistrar.GetDomainAuthCodeResponse> {
         return SdkClient.request<DomainsRegistrar.GetDomainAuthCodeResponse>(
             SdkClient.RequestSpec(
@@ -507,15 +561,16 @@ internal object DomainsRegistrarGetDomainAuthCodeOperation {
                 query = mapOf("teamId" to SdkClient.queryValue(teamId)),
                 operationId = "getDomainAuthCode",
                 options = options,
-                errors = mapOf(
-                    "400" to GetDomainAuthCodeBadRequestError::class.java,
-                    "401" to Unauthorized::class.java,
-                    "403" to GetDomainAuthCodePermissionDeniedError::class.java,
-                    "404" to DomainNotFound::class.java,
-                    "409" to DomainCannotBeTransferedOutUntil::class.java,
-                    "429" to TooManyRequests::class.java,
-                    "500" to InternalServerError::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to GetDomainAuthCodeBadRequestError::class.java,
+                        "401" to Unauthorized::class.java,
+                        "403" to GetDomainAuthCodePermissionDeniedError::class.java,
+                        "404" to DomainNotFound::class.java,
+                        "409" to DomainCannotBeTransferedOutUntil::class.java,
+                        "429" to TooManyRequests::class.java,
+                        "500" to InternalServerError::class.java,
+                    ),
             )
         )
     }
@@ -523,22 +578,23 @@ internal object DomainsRegistrarGetDomainAuthCodeOperation {
 
 internal object DomainsRegistrarBuySingleDomainOperation {
     /**
-     * Purchases a domain using the supplied registration term, renewal preference, expected price, and contact
-     * information. Provide `contactInformation` with the required registrant details and use the TLD contact schema to
-     * determine whether additional fields are needed. For a punycode domain, include `languageCode`.
+     * Purchases a domain using the supplied registration term, renewal preference, expected price,
+     * and contact information. Provide `contactInformation` with the required registrant details
+     * and use the TLD contact schema to determine whether additional fields are needed. For a
+     * punycode domain, include `languageCode`.
      *
      * Buy a domain
      *
-     * @param autoRenew Whether the domain should be auto-renewed before it expires.
-     *   This can be configured later through the Vercel Dashboard or the Update
-     *   auto-renew for a domain endpoint.
+     * @param autoRenew Whether the domain should be auto-renewed before it expires. This can be
+     *   configured later through the Vercel Dashboard or the Update auto-renew for a domain
+     *   endpoint.
      * @param years The number of years to purchase the domain for.
-     * @param contactInformation The contact information for the domain. Some TLDs
-     *   require additional contact information. Use the Get contact info schema
-     *   endpoint to retrieve the required fields.
-     * @param languageCode The language code for the domain. For punycode domains,
-     *   this must be provided. The list of supported language codes for a TLD can be
-     *   retrieved from the Get TLD endpoint.
+     * @param contactInformation The contact information for the domain. Some TLDs require
+     *   additional contact information. Use the Get contact info schema endpoint to retrieve the
+     *   required fields.
+     * @param languageCode The language code for the domain. For punycode domains, this must be
+     *   provided. The list of supported language codes for a TLD can be retrieved from the Get TLD
+     *   endpoint.
      */
     suspend fun buySingleDomain(
         clientConfig: ClientConfig,
@@ -549,22 +605,26 @@ internal object DomainsRegistrarBuySingleDomainOperation {
         contactInformation: DomainsRegistrar.BuySingleDomainContactInformation,
         teamId: String? = null,
         languageCode: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): DomainsRegistrar.BuySingleDomainResponse {
         return buySingleDomainWithRawResponse(
-            clientConfig,
-            domain,
-            autoRenew,
-            years,
-            expectedPrice,
-            contactInformation,
-            teamId,
-            languageCode,
-            options
-        ).data
+                clientConfig,
+                domain,
+                autoRenew,
+                years,
+                expectedPrice,
+                contactInformation,
+                teamId,
+                languageCode,
+                options,
+            )
+            .data
     }
 
-    /** [buySingleDomain], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [buySingleDomain], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun buySingleDomainWithRawResponse(
         clientConfig: ClientConfig,
         domain: DomainName,
@@ -574,7 +634,7 @@ internal object DomainsRegistrarBuySingleDomainOperation {
         contactInformation: DomainsRegistrar.BuySingleDomainContactInformation,
         teamId: String? = null,
         languageCode: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<DomainsRegistrar.BuySingleDomainResponse> {
         Validation.validateRange("expectedPrice", expectedPrice, Validation.RangeOpts(min = 0.01))
 
@@ -585,22 +645,24 @@ internal object DomainsRegistrarBuySingleDomainOperation {
                     "/buy",
                 config = clientConfig,
                 query = mapOf("teamId" to SdkClient.queryValue(teamId)),
-                body = SdkClient.bodyMap(
-                    "autoRenew" to autoRenew,
-                    "years" to years,
-                    "expectedPrice" to expectedPrice,
-                    "contactInformation" to contactInformation,
-                    "languageCode" to SdkClient.omitIfNull(languageCode)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "autoRenew" to autoRenew,
+                        "years" to years,
+                        "expectedPrice" to expectedPrice,
+                        "contactInformation" to contactInformation,
+                        "languageCode" to SdkClient.omitIfNull(languageCode),
+                    ),
                 operationId = "buySingleDomain",
                 options = options,
-                errors = mapOf(
-                    "400" to BuySingleDomainBadRequestError::class.java,
-                    "401" to Unauthorized::class.java,
-                    "403" to BuySingleDomainPermissionDeniedError::class.java,
-                    "429" to TooManyRequests::class.java,
-                    "500" to InternalServerError::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to BuySingleDomainBadRequestError::class.java,
+                        "401" to Unauthorized::class.java,
+                        "403" to BuySingleDomainPermissionDeniedError::class.java,
+                        "429" to TooManyRequests::class.java,
+                        "500" to InternalServerError::class.java,
+                    ),
             )
         )
     }
@@ -608,33 +670,37 @@ internal object DomainsRegistrarBuySingleDomainOperation {
 
 internal object DomainsRegistrarBuyDomainsOperation {
     /**
-     * Purchases multiple domains in one order using shared contact information. Supply `domains` with each domain's
-     * renewal preference, term, and expected price, and provide the registrant details in `contactInformation`. Include
-     * `languageCode` for any punycode domain.
+     * Purchases multiple domains in one order using shared contact information. Supply `domains`
+     * with each domain's renewal preference, term, and expected price, and provide the registrant
+     * details in `contactInformation`. Include `languageCode` for any punycode domain.
      *
      * Buy multiple domains at once
      *
-     * @param contactInformation The contact information for the domain. Some TLDs
-     *   require additional contact information. Use the Get contact info schema
-     *   endpoint to retrieve the required fields.
+     * @param contactInformation The contact information for the domain. Some TLDs require
+     *   additional contact information. Use the Get contact info schema endpoint to retrieve the
+     *   required fields.
      */
     suspend fun buyDomains(
         clientConfig: ClientConfig,
         domains: List<DomainsRegistrar.BuyDomainsDomainsItem>,
         contactInformation: DomainsRegistrar.BuyDomainsContactInformation,
         teamId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): DomainsRegistrar.BuyDomainsResponse {
-        return buyDomainsWithRawResponse(clientConfig, domains, contactInformation, teamId, options).data
+        return buyDomainsWithRawResponse(clientConfig, domains, contactInformation, teamId, options)
+            .data
     }
 
-    /** [buyDomains], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [buyDomains], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun buyDomainsWithRawResponse(
         clientConfig: ClientConfig,
         domains: List<DomainsRegistrar.BuyDomainsDomainsItem>,
         contactInformation: DomainsRegistrar.BuyDomainsContactInformation,
         teamId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<DomainsRegistrar.BuyDomainsResponse> {
         Validation.validateItems("domains", domains, Validation.LengthOpts(min = 1))
 
@@ -644,16 +710,21 @@ internal object DomainsRegistrarBuyDomainsOperation {
                 "/v1/registrar/domains/buy",
                 config = clientConfig,
                 query = mapOf("teamId" to SdkClient.queryValue(teamId)),
-                body = SdkClient.bodyMap("domains" to domains, "contactInformation" to contactInformation),
+                body =
+                    SdkClient.bodyMap(
+                        "domains" to domains,
+                        "contactInformation" to contactInformation,
+                    ),
                 operationId = "buyDomains",
                 options = options,
-                errors = mapOf(
-                    "400" to BuyDomainsBadRequestError::class.java,
-                    "401" to Unauthorized::class.java,
-                    "403" to BuyDomainsPermissionDeniedError::class.java,
-                    "429" to TooManyRequests::class.java,
-                    "500" to InternalServerError::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to BuyDomainsBadRequestError::class.java,
+                        "401" to Unauthorized::class.java,
+                        "403" to BuyDomainsPermissionDeniedError::class.java,
+                        "429" to TooManyRequests::class.java,
+                        "500" to InternalServerError::class.java,
+                    ),
             )
         )
     }
@@ -661,19 +732,20 @@ internal object DomainsRegistrarBuyDomainsOperation {
 
 internal object DomainsRegistrarTransferInDomainOperation {
     /**
-     * Transfers a domain to the account from another registrar. Provide the losing registrar's `authCode`, the transfer
-     * term in `years`, the `expectedPrice`, and registrant `contactInformation`; set `autoRenew` to control future
-     * renewals. A 200 response includes the transfer order's `orderId` and links for related actions.
+     * Transfers a domain to the account from another registrar. Provide the losing registrar's
+     * `authCode`, the transfer term in `years`, the `expectedPrice`, and registrant
+     * `contactInformation`; set `autoRenew` to control future renewals. A 200 response includes the
+     * transfer order's `orderId` and links for related actions.
      *
      * Transfer a domain in from another registrar
      *
-     * @param authCode The auth code for the domain. You must obtain this code from
-     *   the losing registrar.
-     * @param autoRenew Whether the domain should be auto-renewed before it expires.
-     *   This can be configured later through the Vercel Dashboard or the Update
-     *   auto-renew for a domain endpoint.
-     * @param years The number of years to renew the domain for once it is
-     *   transferred in. This must be a valid number of transfer years for the TLD.
+     * @param authCode The auth code for the domain. You must obtain this code from the losing
+     *   registrar.
+     * @param autoRenew Whether the domain should be auto-renewed before it expires. This can be
+     *   configured later through the Vercel Dashboard or the Update auto-renew for a domain
+     *   endpoint.
+     * @param years The number of years to renew the domain for once it is transferred in. This must
+     *   be a valid number of transfer years for the TLD.
      */
     suspend fun transferInDomain(
         clientConfig: ClientConfig,
@@ -684,22 +756,26 @@ internal object DomainsRegistrarTransferInDomainOperation {
         expectedPrice: Double,
         contactInformation: DomainsRegistrar.TransferInDomainContactInformation,
         teamId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): DomainsRegistrar.TransferInDomainResponse {
         return transferInDomainWithRawResponse(
-            clientConfig,
-            domain,
-            authCode,
-            autoRenew,
-            years,
-            expectedPrice,
-            contactInformation,
-            teamId,
-            options
-        ).data
+                clientConfig,
+                domain,
+                authCode,
+                autoRenew,
+                years,
+                expectedPrice,
+                contactInformation,
+                teamId,
+                options,
+            )
+            .data
     }
 
-    /** [transferInDomain], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [transferInDomain], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun transferInDomainWithRawResponse(
         clientConfig: ClientConfig,
         domain: DomainName,
@@ -709,7 +785,7 @@ internal object DomainsRegistrarTransferInDomainOperation {
         expectedPrice: Double,
         contactInformation: DomainsRegistrar.TransferInDomainContactInformation,
         teamId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<DomainsRegistrar.TransferInDomainResponse> {
         Validation.validateRange("expectedPrice", expectedPrice, Validation.RangeOpts(min = 0.01))
 
@@ -720,22 +796,24 @@ internal object DomainsRegistrarTransferInDomainOperation {
                     "/transfer",
                 config = clientConfig,
                 query = mapOf("teamId" to SdkClient.queryValue(teamId)),
-                body = SdkClient.bodyMap(
-                    "authCode" to authCode,
-                    "autoRenew" to autoRenew,
-                    "years" to years,
-                    "expectedPrice" to expectedPrice,
-                    "contactInformation" to contactInformation
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "authCode" to authCode,
+                        "autoRenew" to autoRenew,
+                        "years" to years,
+                        "expectedPrice" to expectedPrice,
+                        "contactInformation" to contactInformation,
+                    ),
                 operationId = "transferInDomain",
                 options = options,
-                errors = mapOf(
-                    "400" to TransferInDomainBadRequestError::class.java,
-                    "401" to Unauthorized::class.java,
-                    "403" to TransferInDomainPermissionDeniedError::class.java,
-                    "429" to TooManyRequests::class.java,
-                    "500" to InternalServerError::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to TransferInDomainBadRequestError::class.java,
+                        "401" to Unauthorized::class.java,
+                        "403" to TransferInDomainPermissionDeniedError::class.java,
+                        "429" to TooManyRequests::class.java,
+                        "500" to InternalServerError::class.java,
+                    ),
             )
         )
     }
@@ -743,8 +821,8 @@ internal object DomainsRegistrarTransferInDomainOperation {
 
 internal object DomainsRegistrarGetDomainTransferInOperation {
     /**
-     * Retrieves the transfer status for a domain. Use the status to check the progress or outcome of an incoming domain
-     * transfer. The response reports the transfer's current state.
+     * Retrieves the transfer status for a domain. Use the status to check the progress or outcome
+     * of an incoming domain transfer. The response reports the transfer's current state.
      *
      * Get the transfer status for a domain
      */
@@ -752,17 +830,20 @@ internal object DomainsRegistrarGetDomainTransferInOperation {
         clientConfig: ClientConfig,
         domain: DomainName,
         teamId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): DomainsRegistrar.GetDomainTransferInResponse {
         return getDomainTransferInWithRawResponse(clientConfig, domain, teamId, options).data
     }
 
-    /** [getDomainTransferIn], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [getDomainTransferIn], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun getDomainTransferInWithRawResponse(
         clientConfig: ClientConfig,
         domain: DomainName,
         teamId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<DomainsRegistrar.GetDomainTransferInResponse> {
         return SdkClient.request<DomainsRegistrar.GetDomainTransferInResponse>(
             SdkClient.RequestSpec(
@@ -773,14 +854,15 @@ internal object DomainsRegistrarGetDomainTransferInOperation {
                 query = mapOf("teamId" to SdkClient.queryValue(teamId)),
                 operationId = "getDomainTransferIn",
                 options = options,
-                errors = mapOf(
-                    "400" to HttpApiDecodeError::class.java,
-                    "401" to Unauthorized::class.java,
-                    "403" to GetDomainTransferInPermissionDeniedError::class.java,
-                    "404" to NotFound::class.java,
-                    "429" to TooManyRequests::class.java,
-                    "500" to InternalServerError::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to HttpApiDecodeError::class.java,
+                        "401" to Unauthorized::class.java,
+                        "403" to GetDomainTransferInPermissionDeniedError::class.java,
+                        "404" to NotFound::class.java,
+                        "429" to TooManyRequests::class.java,
+                        "500" to InternalServerError::class.java,
+                    ),
             )
         )
     }
@@ -788,9 +870,10 @@ internal object DomainsRegistrarGetDomainTransferInOperation {
 
 internal object DomainsRegistrarRenewDomainOperation {
     /**
-     * Renews a domain registered with Vercel for the specified number of years. Provide `years` and `expectedPrice`,
-     * and include `contactInformation` when updating the registrant details as part of the renewal. A 200 response
-     * includes the renewal order's `orderId` and links for related actions.
+     * Renews a domain registered with Vercel for the specified number of years. Provide `years` and
+     * `expectedPrice`, and include `contactInformation` when updating the registrant details as
+     * part of the renewal. A 200 response includes the renewal order's `orderId` and links for
+     * related actions.
      *
      * Renew a domain
      *
@@ -803,20 +886,24 @@ internal object DomainsRegistrarRenewDomainOperation {
         expectedPrice: Double,
         teamId: String? = null,
         contactInformation: DomainsRegistrar.RenewDomainContactInformation? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): DomainsRegistrar.RenewDomainResponse {
         return renewDomainWithRawResponse(
-            clientConfig,
-            domain,
-            years,
-            expectedPrice,
-            teamId,
-            contactInformation,
-            options
-        ).data
+                clientConfig,
+                domain,
+                years,
+                expectedPrice,
+                teamId,
+                contactInformation,
+                options,
+            )
+            .data
     }
 
-    /** [renewDomain], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [renewDomain], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun renewDomainWithRawResponse(
         clientConfig: ClientConfig,
         domain: DomainName,
@@ -824,7 +911,7 @@ internal object DomainsRegistrarRenewDomainOperation {
         expectedPrice: Double,
         teamId: String? = null,
         contactInformation: DomainsRegistrar.RenewDomainContactInformation? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<DomainsRegistrar.RenewDomainResponse> {
         Validation.validateRange("expectedPrice", expectedPrice, Validation.RangeOpts(min = 0.01))
 
@@ -835,18 +922,23 @@ internal object DomainsRegistrarRenewDomainOperation {
                     "/renew",
                 config = clientConfig,
                 query = mapOf("teamId" to SdkClient.queryValue(teamId)),
-                body = SdkClient.bodyMap("years" to years, "expectedPrice" to expectedPrice, "contactInformation" to
-                        SdkClient.omitIfNull(contactInformation)),
+                body =
+                    SdkClient.bodyMap(
+                        "years" to years,
+                        "expectedPrice" to expectedPrice,
+                        "contactInformation" to SdkClient.omitIfNull(contactInformation),
+                    ),
                 operationId = "renewDomain",
                 options = options,
-                errors = mapOf(
-                    "400" to RenewDomainBadRequestError::class.java,
-                    "401" to Unauthorized::class.java,
-                    "403" to RenewDomainPermissionDeniedError::class.java,
-                    "404" to DomainNotFound::class.java,
-                    "429" to TooManyRequests::class.java,
-                    "500" to InternalServerError::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to RenewDomainBadRequestError::class.java,
+                        "401" to Unauthorized::class.java,
+                        "403" to RenewDomainPermissionDeniedError::class.java,
+                        "404" to DomainNotFound::class.java,
+                        "429" to TooManyRequests::class.java,
+                        "500" to InternalServerError::class.java,
+                    ),
             )
         )
     }
@@ -854,9 +946,9 @@ internal object DomainsRegistrarRenewDomainOperation {
 
 internal object DomainsRegistrarUpdateDomainAutoRenewOperation {
     /**
-     * Updates whether a domain is set to renew automatically. Set `autoRenew` to `true` or `false` to enable or disable
-     * automatic renewal for the specified domain. A 204 response confirms the setting was updated and contains no
-     * response body.
+     * Updates whether a domain is set to renew automatically. Set `autoRenew` to `true` or `false`
+     * to enable or disable automatic renewal for the specified domain. A 204 response confirms the
+     * setting was updated and contains no response body.
      *
      * Update the auto-renew setting for a domain
      */
@@ -865,18 +957,28 @@ internal object DomainsRegistrarUpdateDomainAutoRenewOperation {
         domain: DomainName,
         autoRenew: Boolean,
         teamId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
-        return updateDomainAutoRenewWithRawResponse(clientConfig, domain, autoRenew, teamId, options).data
+        return updateDomainAutoRenewWithRawResponse(
+                clientConfig,
+                domain,
+                autoRenew,
+                teamId,
+                options,
+            )
+            .data
     }
 
-    /** [updateDomainAutoRenew], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [updateDomainAutoRenew], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun updateDomainAutoRenewWithRawResponse(
         clientConfig: ClientConfig,
         domain: DomainName,
         autoRenew: Boolean,
         teamId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -889,14 +991,15 @@ internal object DomainsRegistrarUpdateDomainAutoRenewOperation {
                 operationId = "updateDomainAutoRenew",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf(
-                    "400" to UpdateDomainAutoRenewBadRequestError::class.java,
-                    "401" to Unauthorized::class.java,
-                    "403" to UpdateDomainAutoRenewPermissionDeniedError::class.java,
-                    "404" to DomainNotFound::class.java,
-                    "429" to TooManyRequests::class.java,
-                    "500" to InternalServerError::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to UpdateDomainAutoRenewBadRequestError::class.java,
+                        "401" to Unauthorized::class.java,
+                        "403" to UpdateDomainAutoRenewPermissionDeniedError::class.java,
+                        "404" to DomainNotFound::class.java,
+                        "429" to TooManyRequests::class.java,
+                        "500" to InternalServerError::class.java,
+                    ),
             )
         )
     }
@@ -904,9 +1007,9 @@ internal object DomainsRegistrarUpdateDomainAutoRenewOperation {
 
 internal object DomainsRegistrarUpdateDomainNameserversOperation {
     /**
-     * Updates the nameservers assigned to a domain. Provide `nameservers` as an array of valid nameserver values, or
-     * pass an empty array to use Vercel's default nameservers. A 204 response confirms the change and contains no
-     * response body.
+     * Updates the nameservers assigned to a domain. Provide `nameservers` as an array of valid
+     * nameserver values, or pass an empty array to use Vercel's default nameservers. A 204 response
+     * confirms the change and contains no response body.
      *
      * Update the nameservers for a domain. Pass an empty array to use Vercel's default nameservers.
      */
@@ -915,20 +1018,28 @@ internal object DomainsRegistrarUpdateDomainNameserversOperation {
         domain: DomainName,
         nameservers: List<Nameserver>,
         teamId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
-        return updateDomainNameserversWithRawResponse(clientConfig, domain, nameservers, teamId, options).data
+        return updateDomainNameserversWithRawResponse(
+                clientConfig,
+                domain,
+                nameservers,
+                teamId,
+                options,
+            )
+            .data
     }
 
     /**
-     * [updateDomainNameservers], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [updateDomainNameservers], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun updateDomainNameserversWithRawResponse(
         clientConfig: ClientConfig,
         domain: DomainName,
         nameservers: List<Nameserver>,
         teamId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -941,14 +1052,15 @@ internal object DomainsRegistrarUpdateDomainNameserversOperation {
                 operationId = "updateDomainNameservers",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf(
-                    "400" to UpdateDomainNameserversBadRequestError::class.java,
-                    "401" to Unauthorized::class.java,
-                    "403" to UpdateDomainNameserversPermissionDeniedError::class.java,
-                    "404" to DomainNotFound::class.java,
-                    "429" to TooManyRequests::class.java,
-                    "500" to InternalServerError::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to UpdateDomainNameserversBadRequestError::class.java,
+                        "401" to Unauthorized::class.java,
+                        "403" to UpdateDomainNameserversPermissionDeniedError::class.java,
+                        "404" to DomainNotFound::class.java,
+                        "429" to TooManyRequests::class.java,
+                        "500" to InternalServerError::class.java,
+                    ),
             )
         )
     }
@@ -956,32 +1068,33 @@ internal object DomainsRegistrarUpdateDomainNameserversOperation {
 
 internal object DomainsRegistrarGetDomainContactVerificationOperation {
     /**
-     * Retrieves the registrant contact verification status for a domain. Use this after purchasing a domain to check
-     * whether its registrant contact has been verified. A 400 is returned if the domain was bought less than 30 minutes
-     * before the request.
+     * Retrieves the registrant contact verification status for a domain. Use this after purchasing
+     * a domain to check whether its registrant contact has been verified. A 400 is returned if the
+     * domain was bought less than 30 minutes before the request.
      *
-     * Get the registrant contact verification status for a domain. Use this after purchasing a domain to determine
-     * whether the contact has been verified. Note that a bought_too_recently error will be returned if the domain was
-     * bought less than 30 minutes before the request.
+     * Get the registrant contact verification status for a domain. Use this after purchasing a
+     * domain to determine whether the contact has been verified. Note that a bought_too_recently
+     * error will be returned if the domain was bought less than 30 minutes before the request.
      */
     suspend fun getDomainContactVerification(
         clientConfig: ClientConfig,
         domain: DomainName,
         teamId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): GetDomainContactVerificationResponse {
-        return getDomainContactVerificationWithRawResponse(clientConfig, domain, teamId, options).data
+        return getDomainContactVerificationWithRawResponse(clientConfig, domain, teamId, options)
+            .data
     }
 
     /**
-     * [getDomainContactVerification], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [getDomainContactVerification], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun getDomainContactVerificationWithRawResponse(
         clientConfig: ClientConfig,
         domain: DomainName,
         teamId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<GetDomainContactVerificationResponse> {
         return SdkClient.request<GetDomainContactVerificationResponse>(
             SdkClient.RequestSpec(
@@ -992,14 +1105,15 @@ internal object DomainsRegistrarGetDomainContactVerificationOperation {
                 query = mapOf("teamId" to SdkClient.queryValue(teamId)),
                 operationId = "getDomainContactVerification",
                 options = options,
-                errors = mapOf(
-                    "400" to GetDomainContactVerificationBadRequestError::class.java,
-                    "401" to Unauthorized::class.java,
-                    "403" to GetDomainContactVerificationPermissionDeniedError::class.java,
-                    "404" to DomainNotFound::class.java,
-                    "429" to TooManyRequests::class.java,
-                    "500" to InternalServerError::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to GetDomainContactVerificationBadRequestError::class.java,
+                        "401" to Unauthorized::class.java,
+                        "403" to GetDomainContactVerificationPermissionDeniedError::class.java,
+                        "404" to DomainNotFound::class.java,
+                        "429" to TooManyRequests::class.java,
+                        "500" to InternalServerError::class.java,
+                    ),
             )
         )
     }
@@ -1007,8 +1121,9 @@ internal object DomainsRegistrarGetDomainContactVerificationOperation {
 
 internal object DomainsRegistrarGetOrderOperation {
     /**
-     * Retrieves information about a domain order using its order ID. Use the response to inspect the domains included
-     * in the order and its current status. The status is one of `draft`, `purchasing`, `completed`, or `failed`.
+     * Retrieves information about a domain order using its order ID. Use the response to inspect
+     * the domains included in the order and its current status. The status is one of `draft`,
+     * `purchasing`, `completed`, or `failed`.
      *
      * Get information about a domain order by its ID
      */
@@ -1016,17 +1131,20 @@ internal object DomainsRegistrarGetOrderOperation {
         clientConfig: ClientConfig,
         orderId: OrderId,
         teamId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): DomainsRegistrar.GetOrderResponse {
         return getOrderWithRawResponse(clientConfig, orderId, teamId, options).data
     }
 
-    /** [getOrder], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [getOrder], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun getOrderWithRawResponse(
         clientConfig: ClientConfig,
         orderId: OrderId,
         teamId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<DomainsRegistrar.GetOrderResponse> {
         return SdkClient.request<DomainsRegistrar.GetOrderResponse>(
             SdkClient.RequestSpec(
@@ -1036,14 +1154,15 @@ internal object DomainsRegistrarGetOrderOperation {
                 query = mapOf("teamId" to SdkClient.queryValue(teamId)),
                 operationId = "getOrder",
                 options = options,
-                errors = mapOf(
-                    "400" to HttpApiDecodeError::class.java,
-                    "401" to Unauthorized::class.java,
-                    "403" to GetOrderPermissionDeniedError::class.java,
-                    "404" to NotFound::class.java,
-                    "429" to TooManyRequests::class.java,
-                    "500" to InternalServerError::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to HttpApiDecodeError::class.java,
+                        "401" to Unauthorized::class.java,
+                        "403" to GetOrderPermissionDeniedError::class.java,
+                        "404" to NotFound::class.java,
+                        "429" to TooManyRequests::class.java,
+                        "500" to InternalServerError::class.java,
+                    ),
             )
         )
     }

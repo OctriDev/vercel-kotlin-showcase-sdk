@@ -23,14 +23,14 @@ import kotlinx.coroutines.flow.Flow
 
 internal object VcrCreateRepositoryOperation {
     /**
-     * Creates a container registry repository for a project. Supply `projectId` and `name` in the request body; the
-     * name must follow the allowed lowercase repository-name format. The `teamId` or `slug` query parameter selects the
-     * team to act on behalf of.
+     * Creates a container registry repository for a project. Supply `projectId` and `name` in the
+     * request body; the name must follow the allowed lowercase repository-name format. The `teamId`
+     * or `slug` query parameter selects the team to act on behalf of.
      *
      * Create a container registry repository for a project.
      *
-     * @param projectId Project ID or name (slug) within the authenticated team. IDs
-     *   take precedence over names. Missing or empty values return HTTP 400.
+     * @param projectId Project ID or name (slug) within the authenticated team. IDs take precedence
+     *   over names. Missing or empty values return HTTP 400.
      * @param name Single Docker repository name component.
      * @param teamId The Team identifier to perform the request on behalf of.
      * @param slug The Team slug to perform the request on behalf of.
@@ -41,19 +41,23 @@ internal object VcrCreateRepositoryOperation {
         name: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Vcr.CreateRepositoryResponse {
-        return createRepositoryWithRawResponse(clientConfig, projectId, name, teamId, slug, options).data
+        return createRepositoryWithRawResponse(clientConfig, projectId, name, teamId, slug, options)
+            .data
     }
 
-    /** [createRepository], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [createRepository], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun createRepositoryWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String,
         name: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Vcr.CreateRepositoryResponse> {
         Validation.validateLength("name", name, Validation.LengthOpts(max = 255))
         Validation.validatePattern("name", name, "^[a-z0-9]+(?:(?:\\\\.|_|__|-+)[a-z0-9]+)*$")
@@ -63,10 +67,14 @@ internal object VcrCreateRepositoryOperation {
                 "POST",
                 "/v1/vcr/repository",
                 config = clientConfig,
-                query = mapOf("teamId" to SdkClient.queryValue(teamId), "slug" to SdkClient.queryValue(slug)),
+                query =
+                    mapOf(
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
                 body = SdkClient.bodyMap("projectId" to projectId, "name" to name),
                 operationId = "createRepository",
-                options = options
+                options = options,
             )
         )
     }
@@ -74,13 +82,14 @@ internal object VcrCreateRepositoryOperation {
 
 internal object VcrListRepositoriesOperation {
     /**
-     * Lists container registry repositories for a project in the authenticated team. Supply `projectId` to select the
-     * project; use `cursor` to continue through paginated results and `limit` to control the page size.
+     * Lists container registry repositories for a project in the authenticated team. Supply
+     * `projectId` to select the project; use `cursor` to continue through paginated results and
+     * `limit` to control the page size.
      *
      * List container registry repositories for a project.
      *
-     * @param projectId Project ID or name (slug) within the authenticated team. IDs
-     *   take precedence over names. Missing or empty values return HTTP 400.
+     * @param projectId Project ID or name (slug) within the authenticated team. IDs take precedence
+     *   over names. Missing or empty values return HTTP 400.
      * @param cursor Opaque pagination cursor returned by a previous list response.
      * @param teamId The Team identifier to perform the request on behalf of.
      * @param slug The Team slug to perform the request on behalf of.
@@ -92,12 +101,24 @@ internal object VcrListRepositoriesOperation {
         cursor: String? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): VcrRepositoryList {
-        return listRepositoriesWithRawResponse(clientConfig, projectId, limit, cursor, teamId, slug, options).data
+        return listRepositoriesWithRawResponse(
+                clientConfig,
+                projectId,
+                limit,
+                cursor,
+                teamId,
+                slug,
+                options,
+            )
+            .data
     }
 
-    /** [listRepositories], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [listRepositories], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun listRepositoriesWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String,
@@ -105,7 +126,7 @@ internal object VcrListRepositoriesOperation {
         cursor: String? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<VcrRepositoryList> {
         if (limit != null) {
             Validation.validateRange("limit", limit, Validation.RangeOpts(min = 1.0, max = 1000.0))
@@ -120,27 +141,29 @@ internal object VcrListRepositoriesOperation {
                 "GET",
                 "/v1/vcr/repository",
                 config = clientConfig,
-                query = mapOf(
-                    "projectId" to SdkClient.queryValue(projectId),
-                    "limit" to SdkClient.queryValue(limit),
-                    "cursor" to SdkClient.queryValue(cursor),
-                    "teamId" to SdkClient.queryValue(teamId),
-                    "slug" to SdkClient.queryValue(slug)
-                ),
+                query =
+                    mapOf(
+                        "projectId" to SdkClient.queryValue(projectId),
+                        "limit" to SdkClient.queryValue(limit),
+                        "cursor" to SdkClient.queryValue(cursor),
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
                 operationId = "listRepositories",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Lists container registry repositories for a project in the authenticated team. Supply `projectId` to select the
-     * project; use `cursor` to continue through paginated results and `limit` to control the page size.
+     * Lists container registry repositories for a project in the authenticated team. Supply
+     * `projectId` to select the project; use `cursor` to continue through paginated results and
+     * `limit` to control the page size.
      *
      * List container registry repositories for a project.
      *
-     * @param projectId Project ID or name (slug) within the authenticated team. IDs
-     *   take precedence over names. Missing or empty values return HTTP 400.
+     * @param projectId Project ID or name (slug) within the authenticated team. IDs take precedence
+     *   over names. Missing or empty values return HTTP 400.
      * @param cursor Opaque pagination cursor returned by a previous list response.
      * @param teamId The Team identifier to perform the request on behalf of.
      * @param slug The Team slug to perform the request on behalf of.
@@ -152,9 +175,11 @@ internal object VcrListRepositoriesOperation {
         cursor: String? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<VcrRepository> =
-        sdkItems(listRepositoriesPages(clientConfig, projectId, limit, cursor, teamId, slug, options))
+        sdkItems(
+            listRepositoriesPages(clientConfig, projectId, limit, cursor, teamId, slug, options)
+        )
 
     /** The pages of [listRepositoriesPaginated], each with the answer it came in. */
     fun listRepositoriesPages(
@@ -164,25 +189,28 @@ internal object VcrListRepositoriesOperation {
         cursor: String? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<VcrRepositoryList, VcrRepository>> = sdkPages(cursor) { position ->
-        val answer = listRepositories(clientConfig, projectId, limit, position, teamId, slug, options)
-        val found = answer.repositories.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next = answer.nextCursor?.takeIf { it.isNotEmpty() }
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<VcrRepositoryList, VcrRepository>> =
+        sdkPages(cursor) { position ->
+            val answer =
+                listRepositories(clientConfig, projectId, limit, position, teamId, slug, options)
+            val found = answer.repositories.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next = answer.nextCursor?.takeIf { it.isNotEmpty() }
+            Triple(answer, found, next)
+        }
 }
 
 internal object VcrGetRepositoryOperation {
     /**
-     * Retrieves a container registry repository for a project by its identifier or name. Supply `projectId` to select
-     * the project; IDs take precedence over names when identifying the project.
+     * Retrieves a container registry repository for a project by its identifier or name. Supply
+     * `projectId` to select the project; IDs take precedence over names when identifying the
+     * project.
      *
      * Fetch a container registry repository for a project by ID or name.
      *
-     * @param projectId Project ID or name (slug) within the authenticated team. IDs
-     *   take precedence over names. Missing or empty values return HTTP 400.
+     * @param projectId Project ID or name (slug) within the authenticated team. IDs take precedence
+     *   over names. Missing or empty values return HTTP 400.
      * @param teamId The Team identifier to perform the request on behalf of.
      * @param slug The Team slug to perform the request on behalf of.
      */
@@ -192,19 +220,30 @@ internal object VcrGetRepositoryOperation {
         projectId: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Vcr.GetRepositoryResponse {
-        return getRepositoryWithRawResponse(clientConfig, idOrName, projectId, teamId, slug, options).data
+        return getRepositoryWithRawResponse(
+                clientConfig,
+                idOrName,
+                projectId,
+                teamId,
+                slug,
+                options,
+            )
+            .data
     }
 
-    /** [getRepository], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [getRepository], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun getRepositoryWithRawResponse(
         clientConfig: ClientConfig,
         idOrName: String,
         projectId: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Vcr.GetRepositoryResponse> {
         Validation.validateLength("idOrName", idOrName, Validation.LengthOpts(max = 255))
 
@@ -213,13 +252,14 @@ internal object VcrGetRepositoryOperation {
                 "GET",
                 "/v1/vcr/repository/${SdkClient.encodePathSegment(idOrName, name = "idOrName")}",
                 config = clientConfig,
-                query = mapOf(
-                    "projectId" to SdkClient.queryValue(projectId),
-                    "teamId" to SdkClient.queryValue(teamId),
-                    "slug" to SdkClient.queryValue(slug)
-                ),
+                query =
+                    mapOf(
+                        "projectId" to SdkClient.queryValue(projectId),
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
                 operationId = "getRepository",
-                options = options
+                options = options,
             )
         )
     }
@@ -227,15 +267,16 @@ internal object VcrGetRepositoryOperation {
 
 internal object VcrDeleteRepositoryOperation {
     /**
-     * Deletes a container registry repository by scheduling it for removal. The repository disappears from list and get
-     * results immediately, while its images and associated data are reclaimed asynchronously.
+     * Deletes a container registry repository by scheduling it for removal. The repository
+     * disappears from list and get results immediately, while its images and associated data are
+     * reclaimed asynchronously.
      *
-     * Schedule a repository for deletion. The repository is marked so it disappears from list/get immediately;
-     * subscriber-vcr reclaims every image (manifests, blobs, tags and rows) and finally deletes the repository row
-     * asynchronously via the VcrRepositoryRemoved event.
+     * Schedule a repository for deletion. The repository is marked so it disappears from list/get
+     * immediately; subscriber-vcr reclaims every image (manifests, blobs, tags and rows) and
+     * finally deletes the repository row asynchronously via the VcrRepositoryRemoved event.
      *
-     * @param projectId Project ID or name (slug) within the authenticated team. IDs
-     *   take precedence over names. Missing or empty values return HTTP 400.
+     * @param projectId Project ID or name (slug) within the authenticated team. IDs take precedence
+     *   over names. Missing or empty values return HTTP 400.
      * @param teamId The Team identifier to perform the request on behalf of.
      * @param slug The Team slug to perform the request on behalf of.
      */
@@ -245,19 +286,30 @@ internal object VcrDeleteRepositoryOperation {
         projectId: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Any {
-        return deleteRepositoryWithRawResponse(clientConfig, idOrName, projectId, teamId, slug, options).data
+        return deleteRepositoryWithRawResponse(
+                clientConfig,
+                idOrName,
+                projectId,
+                teamId,
+                slug,
+                options,
+            )
+            .data
     }
 
-    /** [deleteRepository], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [deleteRepository], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun deleteRepositoryWithRawResponse(
         clientConfig: ClientConfig,
         idOrName: String,
         projectId: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Any> {
         Validation.validateLength("idOrName", idOrName, Validation.LengthOpts(max = 255))
 
@@ -266,13 +318,14 @@ internal object VcrDeleteRepositoryOperation {
                 "DELETE",
                 "/v1/vcr/repository/${SdkClient.encodePathSegment(idOrName, name = "idOrName")}",
                 config = clientConfig,
-                query = mapOf(
-                    "projectId" to SdkClient.queryValue(projectId),
-                    "teamId" to SdkClient.queryValue(teamId),
-                    "slug" to SdkClient.queryValue(slug)
-                ),
+                query =
+                    mapOf(
+                        "projectId" to SdkClient.queryValue(projectId),
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
                 operationId = "deleteRepository",
-                options = options
+                options = options,
             )
         )
     }
@@ -280,14 +333,14 @@ internal object VcrDeleteRepositoryOperation {
 
 internal object VcrListRepositoryImagesOperation {
     /**
-     * Lists images and their tags for a container registry repository. Supply `projectId` and `idOrName` to identify
-     * the repository, and use `untagged` to filter for images without tags. Use `cursor` to continue through paginated
-     * results.
+     * Lists images and their tags for a container registry repository. Supply `projectId` and
+     * `idOrName` to identify the repository, and use `untagged` to filter for images without tags.
+     * Use `cursor` to continue through paginated results.
      *
      * List images for a container registry repository, including their tags.
      *
-     * @param projectId Project ID or name (slug) within the authenticated team. IDs
-     *   take precedence over names. Missing or empty values return HTTP 400.
+     * @param projectId Project ID or name (slug) within the authenticated team. IDs take precedence
+     *   over names. Missing or empty values return HTTP 400.
      * @param cursor Opaque pagination cursor returned by a previous list response.
      * @param teamId The Team identifier to perform the request on behalf of.
      * @param slug The Team slug to perform the request on behalf of.
@@ -301,22 +354,26 @@ internal object VcrListRepositoryImagesOperation {
         untagged: Boolean? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): VcrImageList {
         return listRepositoryImagesWithRawResponse(
-            clientConfig,
-            idOrName,
-            projectId,
-            limit,
-            cursor,
-            untagged,
-            teamId,
-            slug,
-            options
-        ).data
+                clientConfig,
+                idOrName,
+                projectId,
+                limit,
+                cursor,
+                untagged,
+                teamId,
+                slug,
+                options,
+            )
+            .data
     }
 
-    /** [listRepositoryImages], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [listRepositoryImages], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun listRepositoryImagesWithRawResponse(
         clientConfig: ClientConfig,
         idOrName: String,
@@ -326,7 +383,7 @@ internal object VcrListRepositoryImagesOperation {
         untagged: Boolean? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<VcrImageList> {
         Validation.validateLength("idOrName", idOrName, Validation.LengthOpts(max = 255))
 
@@ -344,29 +401,30 @@ internal object VcrListRepositoryImagesOperation {
                 "/v1/vcr/repository/${SdkClient.encodePathSegment(idOrName, name = "idOrName")}" +
                     "/images",
                 config = clientConfig,
-                query = mapOf(
-                    "projectId" to SdkClient.queryValue(projectId),
-                    "limit" to SdkClient.queryValue(limit),
-                    "cursor" to SdkClient.queryValue(cursor),
-                    "untagged" to SdkClient.queryValue(untagged),
-                    "teamId" to SdkClient.queryValue(teamId),
-                    "slug" to SdkClient.queryValue(slug)
-                ),
+                query =
+                    mapOf(
+                        "projectId" to SdkClient.queryValue(projectId),
+                        "limit" to SdkClient.queryValue(limit),
+                        "cursor" to SdkClient.queryValue(cursor),
+                        "untagged" to SdkClient.queryValue(untagged),
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
                 operationId = "listRepositoryImages",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Lists images and their tags for a container registry repository. Supply `projectId` and `idOrName` to identify
-     * the repository, and use `untagged` to filter for images without tags. Use `cursor` to continue through paginated
-     * results.
+     * Lists images and their tags for a container registry repository. Supply `projectId` and
+     * `idOrName` to identify the repository, and use `untagged` to filter for images without tags.
+     * Use `cursor` to continue through paginated results.
      *
      * List images for a container registry repository, including their tags.
      *
-     * @param projectId Project ID or name (slug) within the authenticated team. IDs
-     *   take precedence over names. Missing or empty values return HTTP 400.
+     * @param projectId Project ID or name (slug) within the authenticated team. IDs take precedence
+     *   over names. Missing or empty values return HTTP 400.
      * @param cursor Opaque pagination cursor returned by a previous list response.
      * @param teamId The Team identifier to perform the request on behalf of.
      * @param slug The Team slug to perform the request on behalf of.
@@ -380,10 +438,20 @@ internal object VcrListRepositoryImagesOperation {
         untagged: Boolean? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<VcrImageListItem> =
         sdkItems(
-            listRepositoryImagesPages(clientConfig, idOrName, projectId, limit, cursor, untagged, teamId, slug, options)
+            listRepositoryImagesPages(
+                clientConfig,
+                idOrName,
+                projectId,
+                limit,
+                cursor,
+                untagged,
+                teamId,
+                slug,
+                options,
+            )
         )
 
     /** The pages of [listRepositoryImagesPaginated], each with the answer it came in. */
@@ -396,36 +464,38 @@ internal object VcrListRepositoryImagesOperation {
         untagged: Boolean? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<VcrImageList, VcrImageListItem>> = sdkPages(cursor) { position ->
-        val answer = listRepositoryImages(
-            clientConfig,
-            idOrName,
-            projectId,
-            limit,
-            position,
-            untagged,
-            teamId,
-            slug,
-            options
-        )
-        val found = answer.images.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next = answer.nextCursor?.takeIf { it.isNotEmpty() }
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<VcrImageList, VcrImageListItem>> =
+        sdkPages(cursor) { position ->
+            val answer =
+                listRepositoryImages(
+                    clientConfig,
+                    idOrName,
+                    projectId,
+                    limit,
+                    position,
+                    untagged,
+                    teamId,
+                    slug,
+                    options,
+                )
+            val found = answer.images.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next = answer.nextCursor?.takeIf { it.isNotEmpty() }
+            Triple(answer, found, next)
+        }
 }
 
 internal object VcrAddRepositoryPermissionOperation {
     /**
-     * Grants a team access to a VCR repository, with sharing applied to the entire repository. Supply the repository
-     * and project identifiers, then identify the team using the request body. The response includes the permission
-     * grant and its creation time.
+     * Grants a team access to a VCR repository, with sharing applied to the entire repository.
+     * Supply the repository and project identifiers, then identify the team using the request body.
+     * The response includes the permission grant and its creation time.
      *
      * Grant a team access to a VCR repository. Sharing applies to the whole repository.
      *
-     * @param projectId Project ID or name (slug) within the authenticated team. IDs
-     *   take precedence over names. Missing or empty values return HTTP 400.
+     * @param projectId Project ID or name (slug) within the authenticated team. IDs take precedence
+     *   over names. Missing or empty values return HTTP 400.
      * @param teamId The Team identifier to perform the request on behalf of.
      * @param slug The Team slug to perform the request on behalf of.
      * @param teamId2 ID of a team that is granted access to a repository.
@@ -439,22 +509,24 @@ internal object VcrAddRepositoryPermissionOperation {
         slug: String? = null,
         teamId2: String? = null,
         teamSlug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Vcr.AddRepositoryPermissionResponse {
         return addRepositoryPermissionWithRawResponse(
-            clientConfig,
-            idOrName,
-            projectId,
-            teamId,
-            slug,
-            teamId2,
-            teamSlug,
-            options
-        ).data
+                clientConfig,
+                idOrName,
+                projectId,
+                teamId,
+                slug,
+                teamId2,
+                teamSlug,
+                options,
+            )
+            .data
     }
 
     /**
-     * [addRepositoryPermission], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [addRepositoryPermission], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun addRepositoryPermissionWithRawResponse(
         clientConfig: ClientConfig,
@@ -464,7 +536,7 @@ internal object VcrAddRepositoryPermissionOperation {
         slug: String? = null,
         teamId2: String? = null,
         teamSlug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Vcr.AddRepositoryPermissionResponse> {
         Validation.validateLength("idOrName", idOrName, Validation.LengthOpts(max = 255))
 
@@ -475,7 +547,11 @@ internal object VcrAddRepositoryPermissionOperation {
 
         if (teamSlug != null) {
             Validation.validateLength("teamSlug", teamSlug, Validation.LengthOpts(max = 64))
-            Validation.validatePattern("teamSlug", teamSlug, "^[a-z0-9](?:[a-z0-9-]{0,46}[a-z0-9])?$")
+            Validation.validatePattern(
+                "teamSlug",
+                teamSlug,
+                "^[a-z0-9](?:[a-z0-9-]{0,46}[a-z0-9])?$",
+            )
         }
 
         return SdkClient.request<Vcr.AddRepositoryPermissionResponse>(
@@ -484,17 +560,19 @@ internal object VcrAddRepositoryPermissionOperation {
                 "/v1/vcr/repository/${SdkClient.encodePathSegment(idOrName, name = "idOrName")}" +
                     "/permissions",
                 config = clientConfig,
-                query = mapOf(
-                    "projectId" to SdkClient.queryValue(projectId),
-                    "teamId" to SdkClient.queryValue(teamId),
-                    "slug" to SdkClient.queryValue(slug)
-                ),
-                body = SdkClient.bodyMap(
-                    "teamId" to SdkClient.omitIfNull(teamId2),
-                    "teamSlug" to SdkClient.omitIfNull(teamSlug)
-                ),
+                query =
+                    mapOf(
+                        "projectId" to SdkClient.queryValue(projectId),
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
+                body =
+                    SdkClient.bodyMap(
+                        "teamId" to SdkClient.omitIfNull(teamId2),
+                        "teamSlug" to SdkClient.omitIfNull(teamSlug),
+                    ),
                 operationId = "addRepositoryPermission",
-                options = options
+                options = options,
             )
         )
     }
@@ -502,13 +580,14 @@ internal object VcrAddRepositoryPermissionOperation {
 
 internal object VcrRemoveRepositoryPermissionOperation {
     /**
-     * Revokes a team's access to a VCR repository. Supply the repository and project identifiers, then identify the
-     * team whose permission you want to remove. The operation removes the team's repository-wide access grant.
+     * Revokes a team's access to a VCR repository. Supply the repository and project identifiers,
+     * then identify the team whose permission you want to remove. The operation removes the team's
+     * repository-wide access grant.
      *
      * Revoke a team's access to a VCR repository.
      *
-     * @param projectId Project ID or name (slug) within the authenticated team. IDs
-     *   take precedence over names. Missing or empty values return HTTP 400.
+     * @param projectId Project ID or name (slug) within the authenticated team. IDs take precedence
+     *   over names. Missing or empty values return HTTP 400.
      * @param teamId The Team identifier to perform the request on behalf of.
      * @param slug The Team slug to perform the request on behalf of.
      * @param teamId2 ID of a team that is granted access to a repository.
@@ -522,22 +601,24 @@ internal object VcrRemoveRepositoryPermissionOperation {
         slug: String? = null,
         teamId2: String? = null,
         teamSlug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return removeRepositoryPermissionWithRawResponse(
-            clientConfig,
-            idOrName,
-            projectId,
-            teamId,
-            slug,
-            teamId2,
-            teamSlug,
-            options
-        ).data
+                clientConfig,
+                idOrName,
+                projectId,
+                teamId,
+                slug,
+                teamId2,
+                teamSlug,
+                options,
+            )
+            .data
     }
 
     /**
-     * [removeRepositoryPermission], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [removeRepositoryPermission], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun removeRepositoryPermissionWithRawResponse(
         clientConfig: ClientConfig,
@@ -547,7 +628,7 @@ internal object VcrRemoveRepositoryPermissionOperation {
         slug: String? = null,
         teamId2: String? = null,
         teamSlug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         Validation.validateLength("idOrName", idOrName, Validation.LengthOpts(max = 255))
 
@@ -558,7 +639,11 @@ internal object VcrRemoveRepositoryPermissionOperation {
 
         if (teamSlug != null) {
             Validation.validateLength("teamSlug", teamSlug, Validation.LengthOpts(max = 64))
-            Validation.validatePattern("teamSlug", teamSlug, "^[a-z0-9](?:[a-z0-9-]{0,46}[a-z0-9])?$")
+            Validation.validatePattern(
+                "teamSlug",
+                teamSlug,
+                "^[a-z0-9](?:[a-z0-9-]{0,46}[a-z0-9])?$",
+            )
         }
 
         return SdkClient.request<Unit>(
@@ -567,18 +652,20 @@ internal object VcrRemoveRepositoryPermissionOperation {
                 "/v1/vcr/repository/${SdkClient.encodePathSegment(idOrName, name = "idOrName")}" +
                     "/permissions",
                 config = clientConfig,
-                query = mapOf(
-                    "projectId" to SdkClient.queryValue(projectId),
-                    "teamId" to SdkClient.queryValue(teamId),
-                    "slug" to SdkClient.queryValue(slug)
-                ),
-                body = SdkClient.bodyMap(
-                    "teamId" to SdkClient.omitIfNull(teamId2),
-                    "teamSlug" to SdkClient.omitIfNull(teamSlug)
-                ),
+                query =
+                    mapOf(
+                        "projectId" to SdkClient.queryValue(projectId),
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
+                body =
+                    SdkClient.bodyMap(
+                        "teamId" to SdkClient.omitIfNull(teamId2),
+                        "teamSlug" to SdkClient.omitIfNull(teamSlug),
+                    ),
                 operationId = "removeRepositoryPermission",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
-                options = options
+                options = options,
             )
         )
     }
@@ -586,13 +673,14 @@ internal object VcrRemoveRepositoryPermissionOperation {
 
 internal object VcrListRepositoryPermissionsOperation {
     /**
-     * Lists the teams that a container registry repository is shared with. Supply `projectId` and `idOrName` to
-     * identify the repository, and use `cursor` to continue through paginated results.
+     * Lists the teams that a container registry repository is shared with. Supply `projectId` and
+     * `idOrName` to identify the repository, and use `cursor` to continue through paginated
+     * results.
      *
      * List the teams a VCR repository is shared with.
      *
-     * @param projectId Project ID or name (slug) within the authenticated team. IDs
-     *   take precedence over names. Missing or empty values return HTTP 400.
+     * @param projectId Project ID or name (slug) within the authenticated team. IDs take precedence
+     *   over names. Missing or empty values return HTTP 400.
      * @param cursor Opaque pagination cursor returned by a previous list response.
      * @param teamId The Team identifier to perform the request on behalf of.
      * @param slug The Team slug to perform the request on behalf of.
@@ -605,22 +693,24 @@ internal object VcrListRepositoryPermissionsOperation {
         cursor: String? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): VcrRepositoryPermissionList {
         return listRepositoryPermissionsWithRawResponse(
-            clientConfig,
-            idOrName,
-            projectId,
-            limit,
-            cursor,
-            teamId,
-            slug,
-            options
-        ).data
+                clientConfig,
+                idOrName,
+                projectId,
+                limit,
+                cursor,
+                teamId,
+                slug,
+                options,
+            )
+            .data
     }
 
     /**
-     * [listRepositoryPermissions], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [listRepositoryPermissions], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun listRepositoryPermissionsWithRawResponse(
         clientConfig: ClientConfig,
@@ -630,7 +720,7 @@ internal object VcrListRepositoryPermissionsOperation {
         cursor: String? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<VcrRepositoryPermissionList> {
         Validation.validateLength("idOrName", idOrName, Validation.LengthOpts(max = 255))
 
@@ -648,27 +738,29 @@ internal object VcrListRepositoryPermissionsOperation {
                 "/v1/vcr/repository/${SdkClient.encodePathSegment(idOrName, name = "idOrName")}" +
                     "/permissions",
                 config = clientConfig,
-                query = mapOf(
-                    "projectId" to SdkClient.queryValue(projectId),
-                    "limit" to SdkClient.queryValue(limit),
-                    "cursor" to SdkClient.queryValue(cursor),
-                    "teamId" to SdkClient.queryValue(teamId),
-                    "slug" to SdkClient.queryValue(slug)
-                ),
+                query =
+                    mapOf(
+                        "projectId" to SdkClient.queryValue(projectId),
+                        "limit" to SdkClient.queryValue(limit),
+                        "cursor" to SdkClient.queryValue(cursor),
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
                 operationId = "listRepositoryPermissions",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Lists the teams that a container registry repository is shared with. Supply `projectId` and `idOrName` to
-     * identify the repository, and use `cursor` to continue through paginated results.
+     * Lists the teams that a container registry repository is shared with. Supply `projectId` and
+     * `idOrName` to identify the repository, and use `cursor` to continue through paginated
+     * results.
      *
      * List the teams a VCR repository is shared with.
      *
-     * @param projectId Project ID or name (slug) within the authenticated team. IDs
-     *   take precedence over names. Missing or empty values return HTTP 400.
+     * @param projectId Project ID or name (slug) within the authenticated team. IDs take precedence
+     *   over names. Missing or empty values return HTTP 400.
      * @param cursor Opaque pagination cursor returned by a previous list response.
      * @param teamId The Team identifier to perform the request on behalf of.
      * @param slug The Team slug to perform the request on behalf of.
@@ -681,10 +773,19 @@ internal object VcrListRepositoryPermissionsOperation {
         cursor: String? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<VcrRepositoryPermission> =
         sdkItems(
-            listRepositoryPermissionsPages(clientConfig, idOrName, projectId, limit, cursor, teamId, slug, options)
+            listRepositoryPermissionsPages(
+                clientConfig,
+                idOrName,
+                projectId,
+                limit,
+                cursor,
+                teamId,
+                slug,
+                options,
+            )
         )
 
     /** The pages of [listRepositoryPermissionsPaginated], each with the answer it came in. */
@@ -696,35 +797,37 @@ internal object VcrListRepositoryPermissionsOperation {
         cursor: String? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<VcrRepositoryPermissionList, VcrRepositoryPermission>> = sdkPages(cursor) { position ->
-        val answer = listRepositoryPermissions(
-            clientConfig,
-            idOrName,
-            projectId,
-            limit,
-            position,
-            teamId,
-            slug,
-            options
-        )
-        val found = answer.permissions.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next = answer.nextCursor?.takeIf { it.isNotEmpty() }
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<VcrRepositoryPermissionList, VcrRepositoryPermission>> =
+        sdkPages(cursor) { position ->
+            val answer =
+                listRepositoryPermissions(
+                    clientConfig,
+                    idOrName,
+                    projectId,
+                    limit,
+                    position,
+                    teamId,
+                    slug,
+                    options,
+                )
+            val found = answer.permissions.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next = answer.nextCursor?.takeIf { it.isNotEmpty() }
+            Triple(answer, found, next)
+        }
 }
 
 internal object VcrClearRepositoryPermissionsOperation {
     /**
-     * Revokes every team's access to a VCR repository. Use this operation to clear all repository permissions at once;
-     * clearing a repository with no shared access has no effect. The operation requires the repository and project
-     * identifiers.
+     * Revokes every team's access to a VCR repository. Use this operation to clear all repository
+     * permissions at once; clearing a repository with no shared access has no effect. The operation
+     * requires the repository and project identifiers.
      *
      * Revoke every team's access to a VCR repository. Clearing an unshared repository is a no-op.
      *
-     * @param projectId Project ID or name (slug) within the authenticated team. IDs
-     *   take precedence over names. Missing or empty values return HTTP 400.
+     * @param projectId Project ID or name (slug) within the authenticated team. IDs take precedence
+     *   over names. Missing or empty values return HTTP 400.
      * @param teamId The Team identifier to perform the request on behalf of.
      * @param slug The Team slug to perform the request on behalf of.
      */
@@ -734,13 +837,22 @@ internal object VcrClearRepositoryPermissionsOperation {
         projectId: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
-        return clearRepositoryPermissionsWithRawResponse(clientConfig, idOrName, projectId, teamId, slug, options).data
+        return clearRepositoryPermissionsWithRawResponse(
+                clientConfig,
+                idOrName,
+                projectId,
+                teamId,
+                slug,
+                options,
+            )
+            .data
     }
 
     /**
-     * [clearRepositoryPermissions], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [clearRepositoryPermissions], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun clearRepositoryPermissionsWithRawResponse(
         clientConfig: ClientConfig,
@@ -748,7 +860,7 @@ internal object VcrClearRepositoryPermissionsOperation {
         projectId: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         Validation.validateLength("idOrName", idOrName, Validation.LengthOpts(max = 255))
 
@@ -758,14 +870,15 @@ internal object VcrClearRepositoryPermissionsOperation {
                 "/v1/vcr/repository/${SdkClient.encodePathSegment(idOrName, name = "idOrName")}" +
                     "/permissions/all",
                 config = clientConfig,
-                query = mapOf(
-                    "projectId" to SdkClient.queryValue(projectId),
-                    "teamId" to SdkClient.queryValue(teamId),
-                    "slug" to SdkClient.queryValue(slug)
-                ),
+                query =
+                    mapOf(
+                        "projectId" to SdkClient.queryValue(projectId),
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
                 operationId = "clearRepositoryPermissions",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
-                options = options
+                options = options,
             )
         )
     }
@@ -773,14 +886,14 @@ internal object VcrClearRepositoryPermissionsOperation {
 
 internal object VcrListRepositoryTagsOperation {
     /**
-     * Lists tags in a VCR repository, with optional pagination and sorting for non-pinned tags. Use `cursor` to
-     * continue from a previous page and the sort parameters to control tag ordering. The response includes a
-     * `nextCursor` when another page is available.
+     * Lists tags in a VCR repository, with optional pagination and sorting for non-pinned tags. Use
+     * `cursor` to continue from a previous page and the sort parameters to control tag ordering.
+     * The response includes a `nextCursor` when another page is available.
      *
      * List a repository's tags.
      *
-     * @param projectId Project ID or name (slug) within the authenticated team. IDs
-     *   take precedence over names. Missing or empty values return HTTP 400.
+     * @param projectId Project ID or name (slug) within the authenticated team. IDs take precedence
+     *   over names. Missing or empty values return HTTP 400.
      * @param sortBy Field to sort the non-pinned tags by.
      * @param sortOrder Sort direction. Defaults to desc.
      * @param teamId The Team identifier to perform the request on behalf of.
@@ -796,23 +909,27 @@ internal object VcrListRepositoryTagsOperation {
         sortOrder: ListRepositoryTagsSortOrder? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Vcr.ListRepositoryTagsResponse {
         return listRepositoryTagsWithRawResponse(
-            clientConfig,
-            idOrName,
-            projectId,
-            limit,
-            cursor,
-            sortBy,
-            sortOrder,
-            teamId,
-            slug,
-            options
-        ).data
+                clientConfig,
+                idOrName,
+                projectId,
+                limit,
+                cursor,
+                sortBy,
+                sortOrder,
+                teamId,
+                slug,
+                options,
+            )
+            .data
     }
 
-    /** [listRepositoryTags], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [listRepositoryTags], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun listRepositoryTagsWithRawResponse(
         clientConfig: ClientConfig,
         idOrName: String,
@@ -823,7 +940,7 @@ internal object VcrListRepositoryTagsOperation {
         sortOrder: ListRepositoryTagsSortOrder? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Vcr.ListRepositoryTagsResponse> {
         Validation.validateLength("idOrName", idOrName, Validation.LengthOpts(max = 255))
 
@@ -837,30 +954,31 @@ internal object VcrListRepositoryTagsOperation {
                 "/v1/vcr/repository/${SdkClient.encodePathSegment(idOrName, name = "idOrName")}" +
                     "/tags",
                 config = clientConfig,
-                query = mapOf(
-                    "projectId" to SdkClient.queryValue(projectId),
-                    "limit" to SdkClient.queryValue(limit),
-                    "cursor" to SdkClient.queryValue(cursor),
-                    "sortBy" to SdkClient.queryValue(sortBy),
-                    "sortOrder" to SdkClient.queryValue(sortOrder),
-                    "teamId" to SdkClient.queryValue(teamId),
-                    "slug" to SdkClient.queryValue(slug)
-                ),
+                query =
+                    mapOf(
+                        "projectId" to SdkClient.queryValue(projectId),
+                        "limit" to SdkClient.queryValue(limit),
+                        "cursor" to SdkClient.queryValue(cursor),
+                        "sortBy" to SdkClient.queryValue(sortBy),
+                        "sortOrder" to SdkClient.queryValue(sortOrder),
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
                 operationId = "listRepositoryTags",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Lists tags in a VCR repository, with optional pagination and sorting for non-pinned tags. Use `cursor` to
-     * continue from a previous page and the sort parameters to control tag ordering. The response includes a
-     * `nextCursor` when another page is available.
+     * Lists tags in a VCR repository, with optional pagination and sorting for non-pinned tags. Use
+     * `cursor` to continue from a previous page and the sort parameters to control tag ordering.
+     * The response includes a `nextCursor` when another page is available.
      *
      * List a repository's tags.
      *
-     * @param projectId Project ID or name (slug) within the authenticated team. IDs
-     *   take precedence over names. Missing or empty values return HTTP 400.
+     * @param projectId Project ID or name (slug) within the authenticated team. IDs take precedence
+     *   over names. Missing or empty values return HTTP 400.
      * @param sortBy Field to sort the non-pinned tags by.
      * @param sortOrder Sort direction. Defaults to desc.
      * @param teamId The Team identifier to perform the request on behalf of.
@@ -876,7 +994,7 @@ internal object VcrListRepositoryTagsOperation {
         sortOrder: ListRepositoryTagsSortOrder? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<Vcr.ListRepositoryTagsResponseTagsItem> =
         sdkItems(
             listRepositoryTagsPages(
@@ -889,7 +1007,7 @@ internal object VcrListRepositoryTagsOperation {
                 sortOrder,
                 teamId,
                 slug,
-                options
+                options,
             )
         )
 
@@ -904,38 +1022,40 @@ internal object VcrListRepositoryTagsOperation {
         sortOrder: ListRepositoryTagsSortOrder? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<Vcr.ListRepositoryTagsResponse, Vcr.ListRepositoryTagsResponseTagsItem>> =
         sdkPages(cursor) { position ->
-        val answer = listRepositoryTags(
-            clientConfig,
-            idOrName,
-            projectId,
-            limit,
-            position,
-            sortBy,
-            sortOrder,
-            teamId,
-            slug,
-            options
-        )
-        val found = answer.tags.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next = answer.nextCursor?.takeIf { it.isNotEmpty() }
-        Triple(answer, found, next)
-    }
+            val answer =
+                listRepositoryTags(
+                    clientConfig,
+                    idOrName,
+                    projectId,
+                    limit,
+                    position,
+                    sortBy,
+                    sortOrder,
+                    teamId,
+                    slug,
+                    options,
+                )
+            val found = answer.tags.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next = answer.nextCursor?.takeIf { it.isNotEmpty() }
+            Triple(answer, found, next)
+        }
 }
 
 internal object VcrGetRepositoryTagOperation {
     /**
-     * Retrieves a single tag from a VCR repository, including metadata for its backing image and its VHS-readiness
-     * status. Use the repository and tag identifiers to select the tag you want to inspect. The response contains the
-     * tag and its associated image details.
+     * Retrieves a single tag from a VCR repository, including metadata for its backing image and
+     * its VHS-readiness status. Use the repository and tag identifiers to select the tag you want
+     * to inspect. The response contains the tag and its associated image details.
      *
-     * Fetch a single tag from a repository, including the backing image's metadata and VHS-readiness status.
+     * Fetch a single tag from a repository, including the backing image's metadata and
+     * VHS-readiness status.
      *
-     * @param projectId Project ID or name (slug) within the authenticated team. IDs
-     *   take precedence over names. Missing or empty values return HTTP 400.
+     * @param projectId Project ID or name (slug) within the authenticated team. IDs take precedence
+     *   over names. Missing or empty values return HTTP 400.
      * @param teamId The Team identifier to perform the request on behalf of.
      * @param slug The Team slug to perform the request on behalf of.
      */
@@ -946,12 +1066,24 @@ internal object VcrGetRepositoryTagOperation {
         projectId: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Vcr.GetRepositoryTagResponse {
-        return getRepositoryTagWithRawResponse(clientConfig, idOrName, tag, projectId, teamId, slug, options).data
+        return getRepositoryTagWithRawResponse(
+                clientConfig,
+                idOrName,
+                tag,
+                projectId,
+                teamId,
+                slug,
+                options,
+            )
+            .data
     }
 
-    /** [getRepositoryTag], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [getRepositoryTag], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun getRepositoryTagWithRawResponse(
         clientConfig: ClientConfig,
         idOrName: String,
@@ -959,7 +1091,7 @@ internal object VcrGetRepositoryTagOperation {
         projectId: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Vcr.GetRepositoryTagResponse> {
         Validation.validateLength("idOrName", idOrName, Validation.LengthOpts(max = 255))
 
@@ -971,13 +1103,14 @@ internal object VcrGetRepositoryTagOperation {
                 "/v1/vcr/repository/${SdkClient.encodePathSegment(idOrName, name = "idOrName")}" +
                     "/tags/${SdkClient.encodePathSegment(tag, name = "tag")}",
                 config = clientConfig,
-                query = mapOf(
-                    "projectId" to SdkClient.queryValue(projectId),
-                    "teamId" to SdkClient.queryValue(teamId),
-                    "slug" to SdkClient.queryValue(slug)
-                ),
+                query =
+                    mapOf(
+                        "projectId" to SdkClient.queryValue(projectId),
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
                 operationId = "getRepositoryTag",
-                options = options
+                options = options,
             )
         )
     }
@@ -985,18 +1118,19 @@ internal object VcrGetRepositoryTagOperation {
 
 internal object VcrGetRepositoryImageOperation {
     /**
-     * Retrieves an image from a VCR repository, including its tags and resolved Dockerfile layer history. Identify the
-     * image by its internal ID or manifest digest to inspect its metadata and layer details. The image identifier may
-     * use the `image_` ID form or the `sha256:` digest form.
+     * Retrieves an image from a VCR repository, including its tags and resolved Dockerfile layer
+     * history. Identify the image by its internal ID or manifest digest to inspect its metadata and
+     * layer details. The image identifier may use the `image_` ID form or the `sha256:` digest
+     * form.
      *
-     * Fetch an individual image from a repository, including its tags and Dockerfile history entries with discriminated
-     * layer details for UI rendering. The image may be addressed by its internal id (`image_...`) or by its manifest
-     * digest (`sha256:...`).
+     * Fetch an individual image from a repository, including its tags and Dockerfile history
+     * entries with discriminated layer details for UI rendering. The image may be addressed by its
+     * internal id (`image_...`) or by its manifest digest (`sha256:...`).
      *
-     * @param imageIdOrDigest The internal image id (`image_...`) or the image
-     *   manifest digest (`sha256:...`).
-     * @param projectId Project ID or name (slug) within the authenticated team. IDs
-     *   take precedence over names. Missing or empty values return HTTP 400.
+     * @param imageIdOrDigest The internal image id (`image_...`) or the image manifest digest
+     *   (`sha256:...`).
+     * @param projectId Project ID or name (slug) within the authenticated team. IDs take precedence
+     *   over names. Missing or empty values return HTTP 400.
      * @param teamId The Team identifier to perform the request on behalf of.
      * @param slug The Team slug to perform the request on behalf of.
      */
@@ -1007,20 +1141,24 @@ internal object VcrGetRepositoryImageOperation {
         projectId: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Vcr.GetRepositoryImageResponse {
         return getRepositoryImageWithRawResponse(
-            clientConfig,
-            idOrName,
-            imageIdOrDigest,
-            projectId,
-            teamId,
-            slug,
-            options
-        ).data
+                clientConfig,
+                idOrName,
+                imageIdOrDigest,
+                projectId,
+                teamId,
+                slug,
+                options,
+            )
+            .data
     }
 
-    /** [getRepositoryImage], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [getRepositoryImage], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun getRepositoryImageWithRawResponse(
         clientConfig: ClientConfig,
         idOrName: String,
@@ -1028,11 +1166,15 @@ internal object VcrGetRepositoryImageOperation {
         projectId: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Vcr.GetRepositoryImageResponse> {
         Validation.validateLength("idOrName", idOrName, Validation.LengthOpts(max = 255))
 
-        Validation.validateLength("imageIdOrDigest", imageIdOrDigest, Validation.LengthOpts(max = 255))
+        Validation.validateLength(
+            "imageIdOrDigest",
+            imageIdOrDigest,
+            Validation.LengthOpts(max = 255),
+        )
 
         return SdkClient.request<Vcr.GetRepositoryImageResponse>(
             SdkClient.RequestSpec(
@@ -1041,13 +1183,14 @@ internal object VcrGetRepositoryImageOperation {
                     "/images" +
                     "/${SdkClient.encodePathSegment(imageIdOrDigest, name = "imageIdOrDigest")}",
                 config = clientConfig,
-                query = mapOf(
-                    "projectId" to SdkClient.queryValue(projectId),
-                    "teamId" to SdkClient.queryValue(teamId),
-                    "slug" to SdkClient.queryValue(slug)
-                ),
+                query =
+                    mapOf(
+                        "projectId" to SdkClient.queryValue(projectId),
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
                 operationId = "getRepositoryImage",
-                options = options
+                options = options,
             )
         )
     }
@@ -1055,15 +1198,16 @@ internal object VcrGetRepositoryImageOperation {
 
 internal object VcrDeleteRepositoryImageOperation {
     /**
-     * Schedules a VCR repository image for deletion. The image disappears from list and retrieve results immediately,
-     * while its manifest, blobs, tags, and database record are reclaimed asynchronously. The cleanup is performed
-     * through the `VcrManifestRemoved` event.
+     * Schedules a VCR repository image for deletion. The image disappears from list and retrieve
+     * results immediately, while its manifest, blobs, tags, and database record are reclaimed
+     * asynchronously. The cleanup is performed through the `VcrManifestRemoved` event.
      *
-     * Schedule an image for deletion. The image is marked so it disappears from list/get immediately; subscriber-vcr
-     * reclaims the manifest, blobs, tags and row asynchronously via the VcrManifestRemoved event.
+     * Schedule an image for deletion. The image is marked so it disappears from list/get
+     * immediately; subscriber-vcr reclaims the manifest, blobs, tags and row asynchronously via the
+     * VcrManifestRemoved event.
      *
-     * @param projectId Project ID or name (slug) within the authenticated team. IDs
-     *   take precedence over names. Missing or empty values return HTTP 400.
+     * @param projectId Project ID or name (slug) within the authenticated team. IDs take precedence
+     *   over names. Missing or empty values return HTTP 400.
      * @param teamId The Team identifier to perform the request on behalf of.
      * @param slug The Team slug to perform the request on behalf of.
      */
@@ -1074,20 +1218,24 @@ internal object VcrDeleteRepositoryImageOperation {
         projectId: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Any {
         return deleteRepositoryImageWithRawResponse(
-            clientConfig,
-            idOrName,
-            imageId,
-            projectId,
-            teamId,
-            slug,
-            options
-        ).data
+                clientConfig,
+                idOrName,
+                imageId,
+                projectId,
+                teamId,
+                slug,
+                options,
+            )
+            .data
     }
 
-    /** [deleteRepositoryImage], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [deleteRepositoryImage], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun deleteRepositoryImageWithRawResponse(
         clientConfig: ClientConfig,
         idOrName: String,
@@ -1095,7 +1243,7 @@ internal object VcrDeleteRepositoryImageOperation {
         projectId: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Any> {
         Validation.validateLength("idOrName", idOrName, Validation.LengthOpts(max = 255))
 
@@ -1107,13 +1255,14 @@ internal object VcrDeleteRepositoryImageOperation {
                 "/v1/vcr/repository/${SdkClient.encodePathSegment(idOrName, name = "idOrName")}" +
                     "/images/${SdkClient.encodePathSegment(imageId, name = "imageId")}",
                 config = clientConfig,
-                query = mapOf(
-                    "projectId" to SdkClient.queryValue(projectId),
-                    "teamId" to SdkClient.queryValue(teamId),
-                    "slug" to SdkClient.queryValue(slug)
-                ),
+                query =
+                    mapOf(
+                        "projectId" to SdkClient.queryValue(projectId),
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
                 operationId = "deleteRepositoryImage",
-                options = options
+                options = options,
             )
         )
     }

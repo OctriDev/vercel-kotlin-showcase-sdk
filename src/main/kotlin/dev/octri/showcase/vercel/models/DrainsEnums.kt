@@ -6,11 +6,12 @@ package dev.octri.showcase.vercel.models
 import com.fasterxml.jackson.annotation.JsonCreator
 import com.fasterxml.jackson.annotation.JsonValue
 
-class CreateDrainProjectsEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is CreateDrainProjectsEnum && value == other.value
+class CreateDrainProjectsEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is CreateDrainProjectsEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -19,18 +20,18 @@ class CreateDrainProjectsEnum private constructor(
         @JvmField val ALL = CreateDrainProjectsEnum("all")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CreateDrainProjectsEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CreateDrainProjectsEnum(value)
     }
 }
 
-/**
- * Environment to apply sampling to
- */
-class CreateDrainSamplingItemEnvEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is CreateDrainSamplingItemEnvEnum && value == other.value
+/** Environment to apply sampling to */
+class CreateDrainSamplingItemEnvEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is CreateDrainSamplingItemEnvEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -39,15 +40,17 @@ class CreateDrainSamplingItemEnvEnum private constructor(
         @JvmField val PREVIEW = CreateDrainSamplingItemEnvEnum("preview")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CreateDrainSamplingItemEnvEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CreateDrainSamplingItemEnvEnum(value)
     }
 }
 
-class UpdateDrainProjectsEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is UpdateDrainProjectsEnum && value == other.value
+class UpdateDrainProjectsEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is UpdateDrainProjectsEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -56,18 +59,18 @@ class UpdateDrainProjectsEnum private constructor(
         @JvmField val ALL = UpdateDrainProjectsEnum("all")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = UpdateDrainProjectsEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = UpdateDrainProjectsEnum(value)
     }
 }
 
-/**
- * Environment to apply sampling to
- */
-class UpdateDrainSamplingItemEnvEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is UpdateDrainSamplingItemEnvEnum && value == other.value
+/** Environment to apply sampling to */
+class UpdateDrainSamplingItemEnvEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is UpdateDrainSamplingItemEnvEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -76,15 +79,17 @@ class UpdateDrainSamplingItemEnvEnum private constructor(
         @JvmField val PREVIEW = UpdateDrainSamplingItemEnvEnum("preview")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = UpdateDrainSamplingItemEnvEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = UpdateDrainSamplingItemEnvEnum(value)
     }
 }
 
-class UpdateDrainStatusEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is UpdateDrainStatusEnum && value == other.value
+class UpdateDrainStatusEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is UpdateDrainStatusEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -93,6 +98,7 @@ class UpdateDrainStatusEnum private constructor(
         @JvmField val DISABLED = UpdateDrainStatusEnum("disabled")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = UpdateDrainStatusEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = UpdateDrainStatusEnum(value)
     }
 }

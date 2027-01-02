@@ -17,7 +17,9 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import com.fasterxml.jackson.databind.exc.MismatchedInputException
 import dev.octri.showcase.vercel.SdkResource
 
-enum class FilterProjectEnvsResponseWithPaginationEnvsItemContentHintPostgresUrlTypeEnum(@JsonValue val value: String) {
+enum class FilterProjectEnvsResponseWithPaginationEnvsItemContentHintPostgresUrlTypeEnum(
+    @JsonValue val value: String
+) {
     POSTGRES_URL("postgres-url");
 
     override fun toString() = value
@@ -25,18 +27,23 @@ enum class FilterProjectEnvsResponseWithPaginationEnvsItemContentHintPostgresUrl
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class FilterProjectEnvsResponseWithPaginationEnvsItemContentHintPostgresUrlNonPooling(
     val storeId: String,
-    val type: FilterProjectEnvsResponseWithPaginationEnvsItemContentHintPostgresUrlNonPoolingTypeEnum
+    val type:
+        FilterProjectEnvsResponseWithPaginationEnvsItemContentHintPostgresUrlNonPoolingTypeEnum,
 ) : SdkResource(), FilterProjectEnvsResponseWithPaginationEnvsItemContentHint
 
-enum class FilterProjectEnvsResponseWithPaginationEnvsItemContentHintPostgresUrlNonPoolingTypeEnum(@JsonValue val value: String) {
+enum class FilterProjectEnvsResponseWithPaginationEnvsItemContentHintPostgresUrlNonPoolingTypeEnum(
+    @JsonValue val value: String
+) {
     POSTGRES_URL_NON_POOLING("postgres-url-non-pooling");
 
     override fun toString() = value
@@ -44,18 +51,22 @@ enum class FilterProjectEnvsResponseWithPaginationEnvsItemContentHintPostgresUrl
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class FilterProjectEnvsResponseWithPaginationEnvsItemContentHintPostgresPrismaUrl(
     val storeId: String,
-    val type: FilterProjectEnvsResponseWithPaginationEnvsItemContentHintPostgresPrismaUrlTypeEnum
+    val type: FilterProjectEnvsResponseWithPaginationEnvsItemContentHintPostgresPrismaUrlTypeEnum,
 ) : SdkResource(), FilterProjectEnvsResponseWithPaginationEnvsItemContentHint
 
-enum class FilterProjectEnvsResponseWithPaginationEnvsItemContentHintPostgresPrismaUrlTypeEnum(@JsonValue val value: String) {
+enum class FilterProjectEnvsResponseWithPaginationEnvsItemContentHintPostgresPrismaUrlTypeEnum(
+    @JsonValue val value: String
+) {
     POSTGRES_PRISMA_URL("postgres-prisma-url");
 
     override fun toString() = value
@@ -63,18 +74,22 @@ enum class FilterProjectEnvsResponseWithPaginationEnvsItemContentHintPostgresPri
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class FilterProjectEnvsResponseWithPaginationEnvsItemContentHintPostgresUser(
     val storeId: String,
-    val type: FilterProjectEnvsResponseWithPaginationEnvsItemContentHintPostgresUserTypeEnum
+    val type: FilterProjectEnvsResponseWithPaginationEnvsItemContentHintPostgresUserTypeEnum,
 ) : SdkResource(), FilterProjectEnvsResponseWithPaginationEnvsItemContentHint
 
-enum class FilterProjectEnvsResponseWithPaginationEnvsItemContentHintPostgresUserTypeEnum(@JsonValue val value: String) {
+enum class FilterProjectEnvsResponseWithPaginationEnvsItemContentHintPostgresUserTypeEnum(
+    @JsonValue val value: String
+) {
     POSTGRES_USER("postgres-user");
 
     override fun toString() = value
@@ -82,18 +97,22 @@ enum class FilterProjectEnvsResponseWithPaginationEnvsItemContentHintPostgresUse
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class FilterProjectEnvsResponseWithPaginationEnvsItemContentHintPostgresHost(
     val storeId: String,
-    val type: FilterProjectEnvsResponseWithPaginationEnvsItemContentHintPostgresHostTypeEnum
+    val type: FilterProjectEnvsResponseWithPaginationEnvsItemContentHintPostgresHostTypeEnum,
 ) : SdkResource(), FilterProjectEnvsResponseWithPaginationEnvsItemContentHint
 
-enum class FilterProjectEnvsResponseWithPaginationEnvsItemContentHintPostgresHostTypeEnum(@JsonValue val value: String) {
+enum class FilterProjectEnvsResponseWithPaginationEnvsItemContentHintPostgresHostTypeEnum(
+    @JsonValue val value: String
+) {
     POSTGRES_HOST("postgres-host");
 
     override fun toString() = value
@@ -101,18 +120,22 @@ enum class FilterProjectEnvsResponseWithPaginationEnvsItemContentHintPostgresHos
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class FilterProjectEnvsResponseWithPaginationEnvsItemContentHintPostgresPassword(
     val storeId: String,
-    val type: FilterProjectEnvsResponseWithPaginationEnvsItemContentHintPostgresPasswordTypeEnum
+    val type: FilterProjectEnvsResponseWithPaginationEnvsItemContentHintPostgresPasswordTypeEnum,
 ) : SdkResource(), FilterProjectEnvsResponseWithPaginationEnvsItemContentHint
 
-enum class FilterProjectEnvsResponseWithPaginationEnvsItemContentHintPostgresPasswordTypeEnum(@JsonValue val value: String) {
+enum class FilterProjectEnvsResponseWithPaginationEnvsItemContentHintPostgresPasswordTypeEnum(
+    @JsonValue val value: String
+) {
     POSTGRES_PASSWORD("postgres-password");
 
     override fun toString() = value
@@ -120,18 +143,22 @@ enum class FilterProjectEnvsResponseWithPaginationEnvsItemContentHintPostgresPas
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class FilterProjectEnvsResponseWithPaginationEnvsItemContentHintPostgresDatabase(
     val storeId: String,
-    val type: FilterProjectEnvsResponseWithPaginationEnvsItemContentHintPostgresDatabaseTypeEnum
+    val type: FilterProjectEnvsResponseWithPaginationEnvsItemContentHintPostgresDatabaseTypeEnum,
 ) : SdkResource(), FilterProjectEnvsResponseWithPaginationEnvsItemContentHint
 
-enum class FilterProjectEnvsResponseWithPaginationEnvsItemContentHintPostgresDatabaseTypeEnum(@JsonValue val value: String) {
+enum class FilterProjectEnvsResponseWithPaginationEnvsItemContentHintPostgresDatabaseTypeEnum(
+    @JsonValue val value: String
+) {
     POSTGRES_DATABASE("postgres-database");
 
     override fun toString() = value
@@ -139,18 +166,22 @@ enum class FilterProjectEnvsResponseWithPaginationEnvsItemContentHintPostgresDat
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class FilterProjectEnvsResponseWithPaginationEnvsItemContentHintPostgresUrlNoSsl(
     val storeId: String,
-    val type: FilterProjectEnvsResponseWithPaginationEnvsItemContentHintPostgresUrlNoSslTypeEnum
+    val type: FilterProjectEnvsResponseWithPaginationEnvsItemContentHintPostgresUrlNoSslTypeEnum,
 ) : SdkResource(), FilterProjectEnvsResponseWithPaginationEnvsItemContentHint
 
-enum class FilterProjectEnvsResponseWithPaginationEnvsItemContentHintPostgresUrlNoSslTypeEnum(@JsonValue val value: String) {
+enum class FilterProjectEnvsResponseWithPaginationEnvsItemContentHintPostgresUrlNoSslTypeEnum(
+    @JsonValue val value: String
+) {
     POSTGRES_URL_NO_SSL("postgres-url-no-ssl");
 
     override fun toString() = value
@@ -158,21 +189,26 @@ enum class FilterProjectEnvsResponseWithPaginationEnvsItemContentHintPostgresUrl
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class FilterProjectEnvsResponseWithPaginationEnvsItemContentHintIntegrationStoreSecret(
     val integrationConfigurationId: String,
     val integrationId: String,
     val integrationProductId: String,
     val storeId: String,
-    val type: FilterProjectEnvsResponseWithPaginationEnvsItemContentHintIntegrationStoreSecretTypeEnum
+    val type:
+        FilterProjectEnvsResponseWithPaginationEnvsItemContentHintIntegrationStoreSecretTypeEnum,
 ) : SdkResource(), FilterProjectEnvsResponseWithPaginationEnvsItemContentHint
 
-enum class FilterProjectEnvsResponseWithPaginationEnvsItemContentHintIntegrationStoreSecretTypeEnum(@JsonValue val value: String) {
+enum class FilterProjectEnvsResponseWithPaginationEnvsItemContentHintIntegrationStoreSecretTypeEnum(
+    @JsonValue val value: String
+) {
     INTEGRATION_STORE_SECRET("integration-store-secret");
 
     override fun toString() = value
@@ -180,18 +216,23 @@ enum class FilterProjectEnvsResponseWithPaginationEnvsItemContentHintIntegration
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class FilterProjectEnvsResponseWithPaginationEnvsItemContentHintFlagsConnectionString(
     val projectId: String,
-    val type: FilterProjectEnvsResponseWithPaginationEnvsItemContentHintFlagsConnectionStringTypeEnum
+    val type:
+        FilterProjectEnvsResponseWithPaginationEnvsItemContentHintFlagsConnectionStringTypeEnum,
 ) : SdkResource(), FilterProjectEnvsResponseWithPaginationEnvsItemContentHint
 
-enum class FilterProjectEnvsResponseWithPaginationEnvsItemContentHintFlagsConnectionStringTypeEnum(@JsonValue val value: String) {
+enum class FilterProjectEnvsResponseWithPaginationEnvsItemContentHintFlagsConnectionStringTypeEnum(
+    @JsonValue val value: String
+) {
     FLAGS_CONNECTION_STRING("flags-connection-string");
 
     override fun toString() = value
@@ -199,8 +240,9 @@ enum class FilterProjectEnvsResponseWithPaginationEnvsItemContentHintFlagsConnec
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
@@ -208,72 +250,77 @@ enum class FilterProjectEnvsResponseWithPaginationEnvsItemContentHintFlagsConnec
 @JsonSubTypes(
     JsonSubTypes.Type(
         value = FilterProjectEnvsResponseWithPaginationEnvsItemContentHintRedisUrl::class,
-        name = "redis-url"
+        name = "redis-url",
     ),
     JsonSubTypes.Type(
         value = FilterProjectEnvsResponseWithPaginationEnvsItemContentHintRedisRestApiUrl::class,
-        name = "redis-rest-api-url"
+        name = "redis-rest-api-url",
     ),
     JsonSubTypes.Type(
         value = FilterProjectEnvsResponseWithPaginationEnvsItemContentHintRedisRestApiToken::class,
-        name = "redis-rest-api-token"
+        name = "redis-rest-api-token",
     ),
     JsonSubTypes.Type(
-        value = FilterProjectEnvsResponseWithPaginationEnvsItemContentHintRedisRestApiReadOnlyToken::class,
-        name = "redis-rest-api-read-only-token"
+        value =
+            FilterProjectEnvsResponseWithPaginationEnvsItemContentHintRedisRestApiReadOnlyToken::class,
+        name = "redis-rest-api-read-only-token",
     ),
     JsonSubTypes.Type(
         value = FilterProjectEnvsResponseWithPaginationEnvsItemContentHintBlobReadWriteToken::class,
-        name = "blob-read-write-token"
+        name = "blob-read-write-token",
     ),
     JsonSubTypes.Type(
         value = FilterProjectEnvsResponseWithPaginationEnvsItemContentHintBlobStoreId::class,
-        name = "blob-store-id"
+        name = "blob-store-id",
     ),
     JsonSubTypes.Type(
-        value = FilterProjectEnvsResponseWithPaginationEnvsItemContentHintBlobWebhookPublicKey::class,
-        name = "blob-webhook-public-key"
+        value =
+            FilterProjectEnvsResponseWithPaginationEnvsItemContentHintBlobWebhookPublicKey::class,
+        name = "blob-webhook-public-key",
     ),
     JsonSubTypes.Type(
         value = FilterProjectEnvsResponseWithPaginationEnvsItemContentHintPostgresUrl::class,
-        name = "postgres-url"
+        name = "postgres-url",
     ),
     JsonSubTypes.Type(
-        value = FilterProjectEnvsResponseWithPaginationEnvsItemContentHintPostgresUrlNonPooling::class,
-        name = "postgres-url-non-pooling"
+        value =
+            FilterProjectEnvsResponseWithPaginationEnvsItemContentHintPostgresUrlNonPooling::class,
+        name = "postgres-url-non-pooling",
     ),
     JsonSubTypes.Type(
         value = FilterProjectEnvsResponseWithPaginationEnvsItemContentHintPostgresPrismaUrl::class,
-        name = "postgres-prisma-url"
+        name = "postgres-prisma-url",
     ),
     JsonSubTypes.Type(
         value = FilterProjectEnvsResponseWithPaginationEnvsItemContentHintPostgresUser::class,
-        name = "postgres-user"
+        name = "postgres-user",
     ),
     JsonSubTypes.Type(
         value = FilterProjectEnvsResponseWithPaginationEnvsItemContentHintPostgresHost::class,
-        name = "postgres-host"
+        name = "postgres-host",
     ),
     JsonSubTypes.Type(
         value = FilterProjectEnvsResponseWithPaginationEnvsItemContentHintPostgresPassword::class,
-        name = "postgres-password"
+        name = "postgres-password",
     ),
     JsonSubTypes.Type(
         value = FilterProjectEnvsResponseWithPaginationEnvsItemContentHintPostgresDatabase::class,
-        name = "postgres-database"
+        name = "postgres-database",
     ),
     JsonSubTypes.Type(
         value = FilterProjectEnvsResponseWithPaginationEnvsItemContentHintPostgresUrlNoSsl::class,
-        name = "postgres-url-no-ssl"
+        name = "postgres-url-no-ssl",
     ),
     JsonSubTypes.Type(
-        value = FilterProjectEnvsResponseWithPaginationEnvsItemContentHintIntegrationStoreSecret::class,
-        name = "integration-store-secret"
+        value =
+            FilterProjectEnvsResponseWithPaginationEnvsItemContentHintIntegrationStoreSecret::class,
+        name = "integration-store-secret",
     ),
     JsonSubTypes.Type(
-        value = FilterProjectEnvsResponseWithPaginationEnvsItemContentHintFlagsConnectionString::class,
-        name = "flags-connection-string"
-    )
+        value =
+            FilterProjectEnvsResponseWithPaginationEnvsItemContentHintFlagsConnectionString::class,
+        name = "flags-connection-string",
+    ),
 )
 sealed interface FilterProjectEnvsResponseWithPaginationEnvsItemContentHint
 
@@ -288,24 +335,35 @@ sealed interface FilterProjectEnvsResponseWithPaginationEnvsItemTarget {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isArray -> ListValue(mapper.convertValue(node, object : TypeReference<List<String>>() {}))
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    FilterProjectEnvsResponseWithPaginationEnvsItemTarget::class.java,
-                    "no FilterProjectEnvsResponseWithPaginationEnvsItemTarget branch accepts this payload")
+                node.isArray ->
+                    ListValue(mapper.convertValue(node, object : TypeReference<List<String>>() {}))
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        FilterProjectEnvsResponseWithPaginationEnvsItemTarget::class.java,
+                        "no FilterProjectEnvsResponseWithPaginationEnvsItemTarget branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class ListValue(@get:JsonValue val value: List<String>) : FilterProjectEnvsResponseWithPaginationEnvsItemTarget
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class ListValue(@get:JsonValue val value: List<String>) :
+        FilterProjectEnvsResponseWithPaginationEnvsItemTarget
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class StringValue(@get:JsonValue val value: String) : FilterProjectEnvsResponseWithPaginationEnvsItemTarget
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class StringValue(@get:JsonValue val value: String) :
+        FilterProjectEnvsResponseWithPaginationEnvsItemTarget
 
     companion object {
-        fun of(value: List<String>): FilterProjectEnvsResponseWithPaginationEnvsItemTarget = ListValue(value)
-        fun of(value: String): FilterProjectEnvsResponseWithPaginationEnvsItemTarget = StringValue(value)
+        fun of(value: List<String>): FilterProjectEnvsResponseWithPaginationEnvsItemTarget =
+            ListValue(value)
+
+        fun of(value: String): FilterProjectEnvsResponseWithPaginationEnvsItemTarget =
+            StringValue(value)
     }
 }

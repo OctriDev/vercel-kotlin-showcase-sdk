@@ -6,14 +6,13 @@ package dev.octri.showcase.vercel.models
 import com.fasterxml.jackson.annotation.JsonCreator
 import com.fasterxml.jackson.annotation.JsonValue
 
-/**
- * Sort direction for results by creation time.
- */
-class ListSessionsSortOrder private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is ListSessionsSortOrder && value == other.value
+/** Sort direction for results by creation time. */
+class ListSessionsSortOrder private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is ListSessionsSortOrder && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -22,18 +21,17 @@ class ListSessionsSortOrder private constructor(
         @JvmField val DESC = ListSessionsSortOrder("desc")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ListSessionsSortOrder(value)
+        @JvmStatic
+        fun fromValue(value: String) = ListSessionsSortOrder(value)
     }
 }
 
-/**
- * The kind of flags to retrieve.
- */
-class ListTeamFlagsKind private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The kind of flags to retrieve. */
+class ListTeamFlagsKind private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean = other is ListTeamFlagsKind && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -44,18 +42,17 @@ class ListTeamFlagsKind private constructor(
         @JvmField val JSON = ListTeamFlagsKind("json")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ListTeamFlagsKind(value)
+        @JvmStatic
+        fun fromValue(value: String) = ListTeamFlagsKind(value)
     }
 }
 
-/**
- * The state of the flags to retrieve. Defaults to `active`.
- */
-class ListTeamFlagsState private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The state of the flags to retrieve. Defaults to `active`. */
+class ListTeamFlagsState private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean = other is ListTeamFlagsState && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -64,18 +61,17 @@ class ListTeamFlagsState private constructor(
         @JvmField val ARCHIVED = ListTeamFlagsState("archived")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ListTeamFlagsState(value)
+        @JvmStatic
+        fun fromValue(value: String) = ListTeamFlagsState(value)
     }
 }
 
-/**
- * The kind of flags to retrieve.
- */
-class ListTeamFlagsV2Kind private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The kind of flags to retrieve. */
+class ListTeamFlagsV2Kind private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean = other is ListTeamFlagsV2Kind && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -86,18 +82,18 @@ class ListTeamFlagsV2Kind private constructor(
         @JvmField val JSON = ListTeamFlagsV2Kind("json")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ListTeamFlagsV2Kind(value)
+        @JvmStatic
+        fun fromValue(value: String) = ListTeamFlagsV2Kind(value)
     }
 }
 
-/**
- * The state of the flags to retrieve. Defaults to `active`.
- */
-class ListTeamFlagsV2State private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is ListTeamFlagsV2State && value == other.value
+/** The state of the flags to retrieve. Defaults to `active`. */
+class ListTeamFlagsV2State private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is ListTeamFlagsV2State && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -106,15 +102,17 @@ class ListTeamFlagsV2State private constructor(
         @JvmField val ARCHIVED = ListTeamFlagsV2State("archived")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ListTeamFlagsV2State(value)
+        @JvmStatic
+        fun fromValue(value: String) = ListTeamFlagsV2State(value)
     }
 }
 
-class ListVercelCiInvocationsConclusion private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is ListVercelCiInvocationsConclusion && value == other.value
+class ListVercelCiInvocationsConclusion private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is ListVercelCiInvocationsConclusion && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -124,18 +122,18 @@ class ListVercelCiInvocationsConclusion private constructor(
         @JvmField val SKIPPED = ListVercelCiInvocationsConclusion("skipped")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ListVercelCiInvocationsConclusion(value)
+        @JvmStatic
+        fun fromValue(value: String) = ListVercelCiInvocationsConclusion(value)
     }
 }
 
-/**
- * Repository provider (e.g., \"github\").
- */
-class ListVercelCiInvocationsProvider private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is ListVercelCiInvocationsProvider && value == other.value
+/** Repository provider (e.g., \"github\"). */
+class ListVercelCiInvocationsProvider private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is ListVercelCiInvocationsProvider && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -146,15 +144,17 @@ class ListVercelCiInvocationsProvider private constructor(
         @JvmField val VERCEL = ListVercelCiInvocationsProvider("vercel")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ListVercelCiInvocationsProvider(value)
+        @JvmStatic
+        fun fromValue(value: String) = ListVercelCiInvocationsProvider(value)
     }
 }
 
-class ListVercelCiInvocationsSource private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is ListVercelCiInvocationsSource && value == other.value
+class ListVercelCiInvocationsSource private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is ListVercelCiInvocationsSource && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -163,15 +163,17 @@ class ListVercelCiInvocationsSource private constructor(
         @JvmField val VERCEL_NATIVE_CHECKS = ListVercelCiInvocationsSource("vercel-native-checks")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ListVercelCiInvocationsSource(value)
+        @JvmStatic
+        fun fromValue(value: String) = ListVercelCiInvocationsSource(value)
     }
 }
 
-class ListVercelCiInvocationsStatu private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is ListVercelCiInvocationsStatu && value == other.value
+class ListVercelCiInvocationsStatu private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is ListVercelCiInvocationsStatu && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -182,23 +184,28 @@ class ListVercelCiInvocationsStatu private constructor(
         @JvmField val BOOTSTRAPPING_FAILED = ListVercelCiInvocationsStatu("bootstrapping_failed")
         @JvmField val SNAPSHOTTED = ListVercelCiInvocationsStatu("snapshotted")
         @JvmField val SANDBOX_NAMED = ListVercelCiInvocationsStatu("sandbox_named")
-        @JvmField val JOBS_ON_HIVE_CLONE_DISPATCHED = ListVercelCiInvocationsStatu("jobs_on_hive_clone_dispatched")
-        @JvmField val JOBS_ON_HIVE_DISPATCHED = ListVercelCiInvocationsStatu("jobs_on_hive_dispatched")
-        @JvmField val JOBS_ON_HIVE_COMPLETED = ListVercelCiInvocationsStatu("jobs_on_hive_completed")
+        @JvmField
+        val JOBS_ON_HIVE_CLONE_DISPATCHED =
+            ListVercelCiInvocationsStatu("jobs_on_hive_clone_dispatched")
+        @JvmField
+        val JOBS_ON_HIVE_DISPATCHED = ListVercelCiInvocationsStatu("jobs_on_hive_dispatched")
+        @JvmField
+        val JOBS_ON_HIVE_COMPLETED = ListVercelCiInvocationsStatu("jobs_on_hive_completed")
         @JvmField val JOBS_ON_HIVE_FAILED = ListVercelCiInvocationsStatu("jobs_on_hive_failed")
         @JvmField val AWAITING_JOBS = ListVercelCiInvocationsStatu("awaiting_jobs")
         @JvmField val COMPLETED = ListVercelCiInvocationsStatu("completed")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ListVercelCiInvocationsStatu(value)
+        @JvmStatic
+        fun fromValue(value: String) = ListVercelCiInvocationsStatu(value)
     }
 }
 
-class SearchRepoProvider private constructor(
-    @get:JsonValue val value: String,
-) {
+class SearchRepoProvider private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean = other is SearchRepoProvider && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -211,15 +218,17 @@ class SearchRepoProvider private constructor(
         @JvmField val CURSOR_ORIGIN = SearchRepoProvider("cursor-origin")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = SearchRepoProvider(value)
+        @JvmStatic
+        fun fromValue(value: String) = SearchRepoProvider(value)
     }
 }
 
-class SearchVercelCiLogsLevel private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is SearchVercelCiLogsLevel && value == other.value
+class SearchVercelCiLogsLevel private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is SearchVercelCiLogsLevel && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -234,18 +243,18 @@ class SearchVercelCiLogsLevel private constructor(
         @JvmField val FATAL = SearchVercelCiLogsLevel("fatal")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = SearchVercelCiLogsLevel(value)
+        @JvmStatic
+        fun fromValue(value: String) = SearchVercelCiLogsLevel(value)
     }
 }
 
-/**
- * The issuer policy kind.
- */
-class UpdateKmsIssuerPolicyKind private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is UpdateKmsIssuerPolicyKind && value == other.value
+/** The issuer policy kind. */
+class UpdateKmsIssuerPolicyKind private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is UpdateKmsIssuerPolicyKind && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -253,16 +262,18 @@ class UpdateKmsIssuerPolicyKind private constructor(
         @JvmField val PROJECT_GRANT = UpdateKmsIssuerPolicyKind("project-grant")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = UpdateKmsIssuerPolicyKind(value)
+        @JvmStatic
+        fun fromValue(value: String) = UpdateKmsIssuerPolicyKind(value)
     }
 }
 
-class UpdateVercelCiRepositorySettingsProvider private constructor(
-    @get:JsonValue val value: String,
-) {
+class UpdateVercelCiRepositorySettingsProvider
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is UpdateVercelCiRepositorySettingsProvider && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -274,6 +285,7 @@ class UpdateVercelCiRepositorySettingsProvider private constructor(
         @JvmField val VERCEL = UpdateVercelCiRepositorySettingsProvider("vercel")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = UpdateVercelCiRepositorySettingsProvider(value)
+        @JvmStatic
+        fun fromValue(value: String) = UpdateVercelCiRepositorySettingsProvider(value)
     }
 }

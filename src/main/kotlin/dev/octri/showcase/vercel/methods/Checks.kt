@@ -53,31 +53,31 @@ object Checks {
     data class CreateCheckResponseOutputMetricsCLS(
         val source: CreateCheckResponseOutputMetricsCLSSourceEnum,
         @get:JsonInclude val value: Double?,
-        val previousValue: Double? = null
+        val previousValue: Double? = null,
     ) : SdkResource()
 
     data class CreateCheckResponseOutputMetricsFCP(
         val source: CreateCheckResponseOutputMetricsFCPSourceEnum,
         @get:JsonInclude val value: Double?,
-        val previousValue: Double? = null
+        val previousValue: Double? = null,
     ) : SdkResource()
 
     data class CreateCheckResponseOutputMetricsLCP(
         val source: CreateCheckResponseOutputMetricsLCPSourceEnum,
         @get:JsonInclude val value: Double?,
-        val previousValue: Double? = null
+        val previousValue: Double? = null,
     ) : SdkResource()
 
     data class CreateCheckResponseOutputMetricsTBT(
         val source: CreateCheckResponseOutputMetricsTBTSourceEnum,
         @get:JsonInclude val value: Double?,
-        val previousValue: Double? = null
+        val previousValue: Double? = null,
     ) : SdkResource()
 
     data class CreateCheckResponseOutputMetricsVirtualExperienceScore(
         val source: CreateCheckResponseOutputMetricsVirtualExperienceScoreSourceEnum,
         @get:JsonInclude val value: Double?,
-        val previousValue: Double? = null
+        val previousValue: Double? = null,
     ) : SdkResource()
 
     data class CreateCheckResponseOutputMetrics(
@@ -85,12 +85,11 @@ object Checks {
         @JsonProperty("FCP") val fcp: CreateCheckResponseOutputMetricsFCP,
         @JsonProperty("LCP") val lcp: CreateCheckResponseOutputMetricsLCP,
         @JsonProperty("TBT") val tbt: CreateCheckResponseOutputMetricsTBT,
-        val virtualExperienceScore: CreateCheckResponseOutputMetricsVirtualExperienceScore? = null
+        val virtualExperienceScore: CreateCheckResponseOutputMetricsVirtualExperienceScore? = null,
     ) : SdkResource()
 
-    data class CreateCheckResponseOutput(
-        val metrics: CreateCheckResponseOutputMetrics? = null
-    ) : SdkResource()
+    data class CreateCheckResponseOutput(val metrics: CreateCheckResponseOutputMetrics? = null) :
+        SdkResource()
 
     data class CreateCheckResponse(
         val blocking: Boolean,
@@ -108,37 +107,37 @@ object Checks {
         val output: CreateCheckResponseOutput? = null,
         val path: String? = null,
         val rerequestable: Boolean? = null,
-        val startedAt: Double? = null
+        val startedAt: Double? = null,
     ) : SdkResource()
 
     data class ListChecksResponseChecksItemOutputMetricsCLS(
         val source: ListChecksResponseChecksItemOutputMetricsCLSSourceEnum,
         @get:JsonInclude val value: Double?,
-        val previousValue: Double? = null
+        val previousValue: Double? = null,
     ) : SdkResource()
 
     data class ListChecksResponseChecksItemOutputMetricsFCP(
         val source: ListChecksResponseChecksItemOutputMetricsFCPSourceEnum,
         @get:JsonInclude val value: Double?,
-        val previousValue: Double? = null
+        val previousValue: Double? = null,
     ) : SdkResource()
 
     data class ListChecksResponseChecksItemOutputMetricsLCP(
         val source: ListChecksResponseChecksItemOutputMetricsLCPSourceEnum,
         @get:JsonInclude val value: Double?,
-        val previousValue: Double? = null
+        val previousValue: Double? = null,
     ) : SdkResource()
 
     data class ListChecksResponseChecksItemOutputMetricsTBT(
         val source: ListChecksResponseChecksItemOutputMetricsTBTSourceEnum,
         @get:JsonInclude val value: Double?,
-        val previousValue: Double? = null
+        val previousValue: Double? = null,
     ) : SdkResource()
 
     data class ListChecksResponseChecksItemOutputMetricsVirtualExperienceScore(
         val source: ListChecksResponseChecksItemOutputMetricsVirtualExperienceScoreSourceEnum,
         @get:JsonInclude val value: Double?,
-        val previousValue: Double? = null
+        val previousValue: Double? = null,
     ) : SdkResource()
 
     data class ListChecksResponseChecksItemOutputMetrics(
@@ -146,7 +145,9 @@ object Checks {
         @JsonProperty("FCP") val fcp: ListChecksResponseChecksItemOutputMetricsFCP,
         @JsonProperty("LCP") val lcp: ListChecksResponseChecksItemOutputMetricsLCP,
         @JsonProperty("TBT") val tbt: ListChecksResponseChecksItemOutputMetricsTBT,
-        val virtualExperienceScore: ListChecksResponseChecksItemOutputMetricsVirtualExperienceScore? = null
+        val virtualExperienceScore:
+            ListChecksResponseChecksItemOutputMetricsVirtualExperienceScore? =
+            null,
     ) : SdkResource()
 
     data class ListChecksResponseChecksItemOutput(
@@ -167,41 +168,39 @@ object Checks {
         val detailsUrl: String? = null,
         val output: ListChecksResponseChecksItemOutput? = null,
         val path: String? = null,
-        val startedAt: Double? = null
+        val startedAt: Double? = null,
     ) : SdkResource()
 
-    data class ListChecksResponse(
-        val checks: List<ListChecksResponseChecksItem>
-    ) : SdkResource()
+    data class ListChecksResponse(val checks: List<ListChecksResponseChecksItem>) : SdkResource()
 
     data class GetCheckResponseOutputMetricsCLS(
         val source: GetCheckResponseOutputMetricsCLSSourceEnum,
         @get:JsonInclude val value: Double?,
-        val previousValue: Double? = null
+        val previousValue: Double? = null,
     ) : SdkResource()
 
     data class GetCheckResponseOutputMetricsFCP(
         val source: GetCheckResponseOutputMetricsFCPSourceEnum,
         @get:JsonInclude val value: Double?,
-        val previousValue: Double? = null
+        val previousValue: Double? = null,
     ) : SdkResource()
 
     data class GetCheckResponseOutputMetricsLCP(
         val source: GetCheckResponseOutputMetricsLCPSourceEnum,
         @get:JsonInclude val value: Double?,
-        val previousValue: Double? = null
+        val previousValue: Double? = null,
     ) : SdkResource()
 
     data class GetCheckResponseOutputMetricsTBT(
         val source: GetCheckResponseOutputMetricsTBTSourceEnum,
         @get:JsonInclude val value: Double?,
-        val previousValue: Double? = null
+        val previousValue: Double? = null,
     ) : SdkResource()
 
     data class GetCheckResponseOutputMetricsVirtualExperienceScore(
         val source: GetCheckResponseOutputMetricsVirtualExperienceScoreSourceEnum,
         @get:JsonInclude val value: Double?,
-        val previousValue: Double? = null
+        val previousValue: Double? = null,
     ) : SdkResource()
 
     data class GetCheckResponseOutputMetrics(
@@ -209,12 +208,11 @@ object Checks {
         @JsonProperty("FCP") val fcp: GetCheckResponseOutputMetricsFCP,
         @JsonProperty("LCP") val lcp: GetCheckResponseOutputMetricsLCP,
         @JsonProperty("TBT") val tbt: GetCheckResponseOutputMetricsTBT,
-        val virtualExperienceScore: GetCheckResponseOutputMetricsVirtualExperienceScore? = null
+        val virtualExperienceScore: GetCheckResponseOutputMetricsVirtualExperienceScore? = null,
     ) : SdkResource()
 
-    data class GetCheckResponseOutput(
-        val metrics: GetCheckResponseOutputMetrics? = null
-    ) : SdkResource()
+    data class GetCheckResponseOutput(val metrics: GetCheckResponseOutputMetrics? = null) :
+        SdkResource()
 
     data class GetCheckResponse(
         val blocking: Boolean,
@@ -232,118 +230,92 @@ object Checks {
         val output: GetCheckResponseOutput? = null,
         val path: String? = null,
         val rerequestable: Boolean? = null,
-        val startedAt: Double? = null
+        val startedAt: Double? = null,
     ) : SdkResource()
 
     data class UpdateCheckOutputMetricsFCP(
-        /**
-         * First Contentful Paint value
-         */
+        /** First Contentful Paint value */
         @get:JsonInclude val value: Double?,
         val source: UpdateCheckOutputMetricsFCPSourceEnum,
-        /**
-         * Previous First Contentful Paint value to display a delta
-         */
-        val previousValue: Double? = null
+        /** Previous First Contentful Paint value to display a delta */
+        val previousValue: Double? = null,
     ) : SdkResource()
 
     data class UpdateCheckOutputMetricsLCP(
-        /**
-         * Largest Contentful Paint value
-         */
+        /** Largest Contentful Paint value */
         @get:JsonInclude val value: Double?,
         val source: UpdateCheckOutputMetricsLCPSourceEnum,
-        /**
-         * Previous Largest Contentful Paint value to display a delta
-         */
-        val previousValue: Double? = null
+        /** Previous Largest Contentful Paint value to display a delta */
+        val previousValue: Double? = null,
     ) : SdkResource()
 
     data class UpdateCheckOutputMetricsCLS(
-        /**
-         * Cumulative Layout Shift value
-         */
+        /** Cumulative Layout Shift value */
         @get:JsonInclude val value: Double?,
         val source: UpdateCheckOutputMetricsCLSSourceEnum,
-        /**
-         * Previous Cumulative Layout Shift value to display a delta
-         */
-        val previousValue: Double? = null
+        /** Previous Cumulative Layout Shift value to display a delta */
+        val previousValue: Double? = null,
     ) : SdkResource()
 
     data class UpdateCheckOutputMetricsTBT(
-        /**
-         * Total Blocking Time value
-         */
+        /** Total Blocking Time value */
         @get:JsonInclude val value: Double?,
         val source: UpdateCheckOutputMetricsTBTSourceEnum,
-        /**
-         * Previous Total Blocking Time value to display a delta
-         */
-        val previousValue: Double? = null
+        /** Previous Total Blocking Time value to display a delta */
+        val previousValue: Double? = null,
     ) : SdkResource()
 
     data class UpdateCheckOutputMetricsVirtualExperienceScore(
-        /**
-         * The calculated Virtual Experience Score value, between 0 and 100
-         */
+        /** The calculated Virtual Experience Score value, between 0 and 100 */
         @get:JsonInclude val value: Long?,
         val source: UpdateCheckOutputMetricsVirtualExperienceScoreSourceEnum,
-        /**
-         * A previous Virtual Experience Score value to display a delta, between 0 and 100
-         */
-        val previousValue: Long? = null
+        /** A previous Virtual Experience Score value to display a delta, between 0 and 100 */
+        val previousValue: Long? = null,
     ) : SdkResource()
 
-    /**
-     * Metrics about the page
-     */
+    /** Metrics about the page */
     data class UpdateCheckOutputMetrics(
         @JsonProperty("FCP") val fcp: UpdateCheckOutputMetricsFCP,
         @JsonProperty("LCP") val lcp: UpdateCheckOutputMetricsLCP,
         @JsonProperty("CLS") val cls: UpdateCheckOutputMetricsCLS,
         @JsonProperty("TBT") val tbt: UpdateCheckOutputMetricsTBT,
-        val virtualExperienceScore: UpdateCheckOutputMetricsVirtualExperienceScore? = null
+        val virtualExperienceScore: UpdateCheckOutputMetricsVirtualExperienceScore? = null,
     ) : SdkResource()
 
-    /**
-     * The results of the check Run
-     */
+    /** The results of the check Run */
     data class UpdateCheckOutput(
-        /**
-         * Metrics about the page
-         */
+        /** Metrics about the page */
         val metrics: UpdateCheckOutputMetrics? = null
     ) : SdkResource()
 
     data class UpdateCheckResponseOutputMetricsCLS(
         val source: UpdateCheckResponseOutputMetricsCLSSourceEnum,
         @get:JsonInclude val value: Double?,
-        val previousValue: Double? = null
+        val previousValue: Double? = null,
     ) : SdkResource()
 
     data class UpdateCheckResponseOutputMetricsFCP(
         val source: UpdateCheckResponseOutputMetricsFCPSourceEnum,
         @get:JsonInclude val value: Double?,
-        val previousValue: Double? = null
+        val previousValue: Double? = null,
     ) : SdkResource()
 
     data class UpdateCheckResponseOutputMetricsLCP(
         val source: UpdateCheckResponseOutputMetricsLCPSourceEnum,
         @get:JsonInclude val value: Double?,
-        val previousValue: Double? = null
+        val previousValue: Double? = null,
     ) : SdkResource()
 
     data class UpdateCheckResponseOutputMetricsTBT(
         val source: UpdateCheckResponseOutputMetricsTBTSourceEnum,
         @get:JsonInclude val value: Double?,
-        val previousValue: Double? = null
+        val previousValue: Double? = null,
     ) : SdkResource()
 
     data class UpdateCheckResponseOutputMetricsVirtualExperienceScore(
         val source: UpdateCheckResponseOutputMetricsVirtualExperienceScoreSourceEnum,
         @get:JsonInclude val value: Double?,
-        val previousValue: Double? = null
+        val previousValue: Double? = null,
     ) : SdkResource()
 
     data class UpdateCheckResponseOutputMetrics(
@@ -351,12 +323,11 @@ object Checks {
         @JsonProperty("FCP") val fcp: UpdateCheckResponseOutputMetricsFCP,
         @JsonProperty("LCP") val lcp: UpdateCheckResponseOutputMetricsLCP,
         @JsonProperty("TBT") val tbt: UpdateCheckResponseOutputMetricsTBT,
-        val virtualExperienceScore: UpdateCheckResponseOutputMetricsVirtualExperienceScore? = null
+        val virtualExperienceScore: UpdateCheckResponseOutputMetricsVirtualExperienceScore? = null,
     ) : SdkResource()
 
-    data class UpdateCheckResponseOutput(
-        val metrics: UpdateCheckResponseOutputMetrics? = null
-    ) : SdkResource()
+    data class UpdateCheckResponseOutput(val metrics: UpdateCheckResponseOutputMetrics? = null) :
+        SdkResource()
 
     data class UpdateCheckResponse(
         val blocking: Boolean,
@@ -374,15 +345,16 @@ object Checks {
         val output: UpdateCheckResponseOutput? = null,
         val path: String? = null,
         val rerequestable: Boolean? = null,
-        val startedAt: Double? = null
+        val startedAt: Double? = null,
     ) : SdkResource()
 
     /**
-     * Creates a check for a deployment. Provide `name` and `blocking` in the request body, and use OAuth2
-     * authentication as required by this operation. This operation is closing down and will be removed on a date not
-     * specified in the API definition.
+     * Creates a check for a deployment. Provide `name` and `blocking` in the request body, and use
+     * OAuth2 authentication as required by this operation. This operation is closing down and will
+     * be removed on a date not specified in the API definition.
      *
-     * Creates a new check. This endpoint must be called with an OAuth2 or it will produce a 400 error.
+     * Creates a new check. This endpoint must be called with an OAuth2 or it will produce a 400
+     * error.
      *
      * @param deploymentId The deployment to create the check for.
      * @param name The name of the check being created
@@ -392,10 +364,9 @@ object Checks {
      * @param path Path of the page that is being checked
      * @param detailsUrl URL to display for further details
      * @param externalId An identifier that can be used as an external reference
-     * @param rerequestable Whether a user should be able to request for the check to
-     *   be rerun if it fails
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @param rerequestable Whether a user should be able to request for the check to be rerun if it
+     *   fails
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -410,24 +381,28 @@ object Checks {
         detailsUrl: String? = null,
         externalId: String? = null,
         rerequestable: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CreateCheckResponse {
         return createCheckWithRawResponse(
-            clientConfig,
-            deploymentId,
-            name,
-            blocking,
-            teamId,
-            slug,
-            path,
-            detailsUrl,
-            externalId,
-            rerequestable,
-            options
-        ).data
+                clientConfig,
+                deploymentId,
+                name,
+                blocking,
+                teamId,
+                slug,
+                path,
+                detailsUrl,
+                externalId,
+                rerequestable,
+                options,
+            )
+            .data
     }
 
-    /** [createCheck], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [createCheck], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     suspend fun createCheckWithRawResponse(
         clientConfig: ClientConfig,
@@ -440,7 +415,7 @@ object Checks {
         detailsUrl: String? = null,
         externalId: String? = null,
         rerequestable: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<CreateCheckResponse> {
         Validation.validateLength("name", name, Validation.LengthOpts(max = 100))
 
@@ -454,32 +429,37 @@ object Checks {
                 "/v1/deployments" +
                     "/${SdkClient.encodePathSegment(deploymentId, name = "deploymentId")}/checks",
                 config = clientConfig,
-                query = mapOf("teamId" to SdkClient.queryValue(teamId), "slug" to SdkClient.queryValue(slug)),
-                body = SdkClient.bodyMap(
-                    "name" to name,
-                    "blocking" to blocking,
-                    "path" to SdkClient.omitIfNull(path),
-                    "detailsUrl" to SdkClient.omitIfNull(detailsUrl),
-                    "externalId" to SdkClient.omitIfNull(externalId),
-                    "rerequestable" to SdkClient.omitIfNull(rerequestable)
-                ),
+                query =
+                    mapOf(
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
+                body =
+                    SdkClient.bodyMap(
+                        "name" to name,
+                        "blocking" to blocking,
+                        "path" to SdkClient.omitIfNull(path),
+                        "detailsUrl" to SdkClient.omitIfNull(detailsUrl),
+                        "externalId" to SdkClient.omitIfNull(externalId),
+                        "rerequestable" to SdkClient.omitIfNull(rerequestable),
+                    ),
                 operationId = "createCheck",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Lists the checks created for a deployment. Use `deploymentId` to select the deployment whose checks you want to
-     * inspect. This operation is closing down and will be removed on a date not specified in the API definition.
+     * Lists the checks created for a deployment. Use `deploymentId` to select the deployment whose
+     * checks you want to inspect. This operation is closing down and will be removed on a date not
+     * specified in the API definition.
      *
      * List all of the checks created for a deployment.
      *
      * @param deploymentId The deployment to get all checks for
      * @param teamId The Team identifier to perform the request on behalf of.
      * @param slug The Team slug to perform the request on behalf of.
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -488,19 +468,22 @@ object Checks {
         deploymentId: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ListChecksResponse {
         return listChecksWithRawResponse(clientConfig, deploymentId, teamId, slug, options).data
     }
 
-    /** [listChecks], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [listChecks], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     suspend fun listChecksWithRawResponse(
         clientConfig: ClientConfig,
         deploymentId: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ListChecksResponse> {
         return SdkClient.request<ListChecksResponse>(
             SdkClient.RequestSpec(
@@ -508,17 +491,21 @@ object Checks {
                 "/v1/deployments" +
                     "/${SdkClient.encodePathSegment(deploymentId, name = "deploymentId")}/checks",
                 config = clientConfig,
-                query = mapOf("teamId" to SdkClient.queryValue(teamId), "slug" to SdkClient.queryValue(slug)),
+                query =
+                    mapOf(
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
                 operationId = "listChecks",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Retrieves the details of a single check for a deployment. Use `deploymentId` and `checkId` to identify the
-     * deployment and check. This operation is closing down and will be removed on a date not specified in the API
-     * definition.
+     * Retrieves the details of a single check for a deployment. Use `deploymentId` and `checkId` to
+     * identify the deployment and check. This operation is closing down and will be removed on a
+     * date not specified in the API definition.
      *
      * Return a detailed response for a single check.
      *
@@ -526,8 +513,7 @@ object Checks {
      * @param checkId The check to fetch
      * @param teamId The Team identifier to perform the request on behalf of.
      * @param slug The Team slug to perform the request on behalf of.
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -537,12 +523,16 @@ object Checks {
         checkId: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): GetCheckResponse {
-        return getCheckWithRawResponse(clientConfig, deploymentId, checkId, teamId, slug, options).data
+        return getCheckWithRawResponse(clientConfig, deploymentId, checkId, teamId, slug, options)
+            .data
     }
 
-    /** [getCheck], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [getCheck], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     suspend fun getCheckWithRawResponse(
         clientConfig: ClientConfig,
@@ -550,7 +540,7 @@ object Checks {
         checkId: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<GetCheckResponse> {
         return SdkClient.request<GetCheckResponse>(
             SdkClient.RequestSpec(
@@ -559,19 +549,24 @@ object Checks {
                     "/${SdkClient.encodePathSegment(deploymentId, name = "deploymentId")}/checks" +
                     "/${SdkClient.encodePathSegment(checkId, name = "checkId")}",
                 config = clientConfig,
-                query = mapOf("teamId" to SdkClient.queryValue(teamId), "slug" to SdkClient.queryValue(slug)),
+                query =
+                    mapOf(
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
                 operationId = "getCheck",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Updates an existing check for a deployment. Supply the check fields you want to change, such as `status`,
-     * `conclusion`, or `output`; call the operation with OAuth2 authentication. A 200 response returns the updated
-     * check object.
+     * Updates an existing check for a deployment. Supply the check fields you want to change, such
+     * as `status`, `conclusion`, or `output`; call the operation with OAuth2 authentication. A 200
+     * response returns the updated check object.
      *
-     * Update an existing check. This endpoint must be called with an OAuth2 or it will produce a 400 error.
+     * Update an existing check. This endpoint must be called with an OAuth2 or it will produce a
+     * 400 error.
      *
      * @param deploymentId The deployment to update the check for.
      * @param checkId The check being updated
@@ -581,12 +576,10 @@ object Checks {
      * @param path Path of the page that is being checked
      * @param status The current status of the check
      * @param conclusion The result of the check being run
-     * @param detailsUrl A URL a user may visit to see more information about the
-     *   check
+     * @param detailsUrl A URL a user may visit to see more information about the check
      * @param output The results of the check Run
      * @param externalId An identifier that can be used as an external reference
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -603,26 +596,30 @@ object Checks {
         detailsUrl: String? = null,
         output: UpdateCheckOutput? = null,
         externalId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): UpdateCheckResponse {
         return updateCheckWithRawResponse(
-            clientConfig,
-            deploymentId,
-            checkId,
-            teamId,
-            slug,
-            name,
-            path,
-            status,
-            conclusion,
-            detailsUrl,
-            output,
-            externalId,
-            options
-        ).data
+                clientConfig,
+                deploymentId,
+                checkId,
+                teamId,
+                slug,
+                name,
+                path,
+                status,
+                conclusion,
+                detailsUrl,
+                output,
+                externalId,
+                options,
+            )
+            .data
     }
 
-    /** [updateCheck], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [updateCheck], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     suspend fun updateCheckWithRawResponse(
         clientConfig: ClientConfig,
@@ -637,7 +634,7 @@ object Checks {
         detailsUrl: String? = null,
         output: UpdateCheckOutput? = null,
         externalId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<UpdateCheckResponse> {
         if (name != null) {
             Validation.validateLength("name", name, Validation.LengthOpts(max = 100))
@@ -654,26 +651,31 @@ object Checks {
                     "/${SdkClient.encodePathSegment(deploymentId, name = "deploymentId")}/checks" +
                     "/${SdkClient.encodePathSegment(checkId, name = "checkId")}",
                 config = clientConfig,
-                query = mapOf("teamId" to SdkClient.queryValue(teamId), "slug" to SdkClient.queryValue(slug)),
-                body = SdkClient.bodyMap(
-                    "name" to SdkClient.omitIfNull(name),
-                    "path" to SdkClient.omitIfNull(path),
-                    "status" to SdkClient.omitIfNull(status),
-                    "conclusion" to SdkClient.omitIfNull(conclusion),
-                    "detailsUrl" to SdkClient.omitIfNull(detailsUrl),
-                    "output" to SdkClient.omitIfNull(output),
-                    "externalId" to SdkClient.omitIfNull(externalId)
-                ),
+                query =
+                    mapOf(
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
+                body =
+                    SdkClient.bodyMap(
+                        "name" to SdkClient.omitIfNull(name),
+                        "path" to SdkClient.omitIfNull(path),
+                        "status" to SdkClient.omitIfNull(status),
+                        "conclusion" to SdkClient.omitIfNull(conclusion),
+                        "detailsUrl" to SdkClient.omitIfNull(detailsUrl),
+                        "output" to SdkClient.omitIfNull(output),
+                        "externalId" to SdkClient.omitIfNull(externalId),
+                    ),
                 operationId = "updateCheck",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Triggers another run of a selected check that has failed. Use `deploymentId` and `checkId` to identify the
-     * deployment and check, and set `autoUpdate` to mark the check as running. This operation is closing down and will
-     * be removed on a date not specified in the API definition.
+     * Triggers another run of a selected check that has failed. Use `deploymentId` and `checkId` to
+     * identify the deployment and check, and set `autoUpdate` to mark the check as running. This
+     * operation is closing down and will be removed on a date not specified in the API definition.
      *
      * Rerequest a selected check that has failed.
      *
@@ -682,8 +684,7 @@ object Checks {
      * @param autoUpdate Mark the check as running
      * @param teamId The Team identifier to perform the request on behalf of.
      * @param slug The Team slug to perform the request on behalf of.
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -694,20 +695,24 @@ object Checks {
         autoUpdate: Boolean? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Map<String, Any> {
         return rerequestCheckWithRawResponse(
-            clientConfig,
-            deploymentId,
-            checkId,
-            autoUpdate,
-            teamId,
-            slug,
-            options
-        ).data
+                clientConfig,
+                deploymentId,
+                checkId,
+                autoUpdate,
+                teamId,
+                slug,
+                options,
+            )
+            .data
     }
 
-    /** [rerequestCheck], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [rerequestCheck], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     suspend fun rerequestCheckWithRawResponse(
         clientConfig: ClientConfig,
@@ -716,7 +721,7 @@ object Checks {
         autoUpdate: Boolean? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Map<String, Any>> {
         return SdkClient.request<Map<String, Any>>(
             SdkClient.RequestSpec(
@@ -725,15 +730,15 @@ object Checks {
                     "/${SdkClient.encodePathSegment(deploymentId, name = "deploymentId")}/checks" +
                     "/${SdkClient.encodePathSegment(checkId, name = "checkId")}/rerequest",
                 config = clientConfig,
-                query = mapOf(
-                    "autoUpdate" to SdkClient.queryValue(autoUpdate),
-                    "teamId" to SdkClient.queryValue(teamId),
-                    "slug" to SdkClient.queryValue(slug)
-                ),
+                query =
+                    mapOf(
+                        "autoUpdate" to SdkClient.queryValue(autoUpdate),
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
                 operationId = "rerequestCheck",
-                options = options
+                options = options,
             )
         )
     }
-
 }

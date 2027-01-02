@@ -15,7 +15,8 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import com.fasterxml.jackson.databind.exc.MismatchedInputException
 import dev.octri.showcase.vercel.SdkResource
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class GetProjectEnvResponseWithoutValue(
     val decrypted: Boolean,
     val key: String,
@@ -30,26 +31,25 @@ data class GetProjectEnvResponseWithoutValue(
     val edgeConfigTokenId: String? = null,
     val gitBranch: String? = null,
     val id: String? = null,
-    /**
-     * This is used to identify variables that have been migrated from type secret to sensitive.
-     */
+    /** This is used to identify variables that have been migrated from type secret to sensitive. */
     val sunsetSecretId: String? = null,
     val target: GetProjectEnvResponseWithoutValueTarget? = null,
     val updatedAt: Double? = null,
     val updatedBy: String? = null,
     /**
-     * User-facing config/secret model. When set, authoritative for new code paths. Legacy rows omit this field and
-     * callers fall back to existing `type` behavior.
+     * User-facing config/secret model. When set, authoritative for new code paths. Legacy rows omit
+     * this field and callers fall back to existing `type` behavior.
      */
-    val visibility: GetProjectEnvResponseWithoutValueVisibilityEnum? = null
+    val visibility: GetProjectEnvResponseWithoutValueVisibilityEnum? = null,
 ) : SdkResource(), GetProjectEnvResponse
 
-class GetProjectEnvResponseWithoutValueTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class GetProjectEnvResponseWithoutValueTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is GetProjectEnvResponseWithoutValueTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -61,20 +61,22 @@ class GetProjectEnvResponseWithoutValueTypeEnum private constructor(
         @JvmField val SYSTEM = GetProjectEnvResponseWithoutValueTypeEnum("system")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = GetProjectEnvResponseWithoutValueTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = GetProjectEnvResponseWithoutValueTypeEnum(value)
     }
 }
 
 /**
- * User-facing config/secret model. When set, authoritative for new code paths. Legacy rows omit this field and callers
- * fall back to existing `type` behavior.
+ * User-facing config/secret model. When set, authoritative for new code paths. Legacy rows omit
+ * this field and callers fall back to existing `type` behavior.
  */
-class GetProjectEnvResponseWithoutValueVisibilityEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class GetProjectEnvResponseWithoutValueVisibilityEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is GetProjectEnvResponseWithoutValueVisibilityEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -83,11 +85,13 @@ class GetProjectEnvResponseWithoutValueVisibilityEnum private constructor(
         @JvmField val SECRET = GetProjectEnvResponseWithoutValueVisibilityEnum("secret")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = GetProjectEnvResponseWithoutValueVisibilityEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = GetProjectEnvResponseWithoutValueVisibilityEnum(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class GetProjectEnvResponseWithValueAndDecrypted(
     val decrypted: Boolean,
     val key: String,
@@ -103,26 +107,25 @@ data class GetProjectEnvResponseWithValueAndDecrypted(
     val edgeConfigTokenId: String? = null,
     val gitBranch: String? = null,
     val id: String? = null,
-    /**
-     * This is used to identify variables that have been migrated from type secret to sensitive.
-     */
+    /** This is used to identify variables that have been migrated from type secret to sensitive. */
     val sunsetSecretId: String? = null,
     val target: GetProjectEnvResponseWithValueAndDecryptedTarget? = null,
     val updatedAt: Double? = null,
     val updatedBy: String? = null,
     /**
-     * User-facing config/secret model. When set, authoritative for new code paths. Legacy rows omit this field and
-     * callers fall back to existing `type` behavior.
+     * User-facing config/secret model. When set, authoritative for new code paths. Legacy rows omit
+     * this field and callers fall back to existing `type` behavior.
      */
-    val visibility: GetProjectEnvResponseWithValueAndDecryptedVisibilityEnum? = null
+    val visibility: GetProjectEnvResponseWithValueAndDecryptedVisibilityEnum? = null,
 ) : SdkResource(), GetProjectEnvResponse
 
-class GetProjectEnvResponseWithValueAndDecryptedTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class GetProjectEnvResponseWithValueAndDecryptedTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is GetProjectEnvResponseWithValueAndDecryptedTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -134,20 +137,22 @@ class GetProjectEnvResponseWithValueAndDecryptedTypeEnum private constructor(
         @JvmField val SYSTEM = GetProjectEnvResponseWithValueAndDecryptedTypeEnum("system")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = GetProjectEnvResponseWithValueAndDecryptedTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = GetProjectEnvResponseWithValueAndDecryptedTypeEnum(value)
     }
 }
 
 /**
- * User-facing config/secret model. When set, authoritative for new code paths. Legacy rows omit this field and callers
- * fall back to existing `type` behavior.
+ * User-facing config/secret model. When set, authoritative for new code paths. Legacy rows omit
+ * this field and callers fall back to existing `type` behavior.
  */
-class GetProjectEnvResponseWithValueAndDecryptedVisibilityEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class GetProjectEnvResponseWithValueAndDecryptedVisibilityEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is GetProjectEnvResponseWithValueAndDecryptedVisibilityEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -156,42 +161,47 @@ class GetProjectEnvResponseWithValueAndDecryptedVisibilityEnum private construct
         @JvmField val SECRET = GetProjectEnvResponseWithValueAndDecryptedVisibilityEnum("secret")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = GetProjectEnvResponseWithValueAndDecryptedVisibilityEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            GetProjectEnvResponseWithValueAndDecryptedVisibilityEnum(value)
     }
 }
 
-/**
- * Similar to `contentHints`, but should not be exposed to the user.
- */
+/** Similar to `contentHints`, but should not be exposed to the user. */
 data class GetProjectEnvResponseWithInternalContentHintInternalContentHint(
     /**
-     * Contains the `value` of the env variable, encrypted with a special key to make decryption possible in the
-     * subscriber Lambda.
+     * Contains the `value` of the env variable, encrypted with a special key to make decryption
+     * possible in the subscriber Lambda.
      */
     val encryptedValue: String,
-    val type: GetProjectEnvResponseWithInternalContentHintInternalContentHintTypeEnum
+    val type: GetProjectEnvResponseWithInternalContentHintInternalContentHintTypeEnum,
 ) : SdkResource()
 
-class GetProjectEnvResponseWithInternalContentHintInternalContentHintTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class GetProjectEnvResponseWithInternalContentHintInternalContentHintTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is GetProjectEnvResponseWithInternalContentHintInternalContentHintTypeEnum && value == other.value
+        other is GetProjectEnvResponseWithInternalContentHintInternalContentHintTypeEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val FLAGS_SECRET = GetProjectEnvResponseWithInternalContentHintInternalContentHintTypeEnum("flags-secret")
+        val FLAGS_SECRET =
+            GetProjectEnvResponseWithInternalContentHintInternalContentHintTypeEnum("flags-secret")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = GetProjectEnvResponseWithInternalContentHintInternalContentHintTypeEnum(value)
+        fun fromValue(value: String) =
+            GetProjectEnvResponseWithInternalContentHintInternalContentHintTypeEnum(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class GetProjectEnvResponseWithInternalContentHint(
     val key: String,
     val type: GetProjectEnvResponseWithInternalContentHintTypeEnum,
@@ -207,34 +217,30 @@ data class GetProjectEnvResponseWithInternalContentHint(
     val edgeConfigTokenId: String? = null,
     val gitBranch: String? = null,
     val id: String? = null,
-    /**
-     * Similar to `contentHints`, but should not be exposed to the user.
-     */
-    val internalContentHint: GetProjectEnvResponseWithInternalContentHintInternalContentHint? = null,
-    /**
-     * Legacy now-encryption ciphertext, present after migration swaps value/vsmValue
-     */
+    /** Similar to `contentHints`, but should not be exposed to the user. */
+    val internalContentHint: GetProjectEnvResponseWithInternalContentHintInternalContentHint? =
+        null,
+    /** Legacy now-encryption ciphertext, present after migration swaps value/vsmValue */
     val legacyValue: String? = null,
-    /**
-     * This is used to identify variables that have been migrated from type secret to sensitive.
-     */
+    /** This is used to identify variables that have been migrated from type secret to sensitive. */
     val sunsetSecretId: String? = null,
     val target: GetProjectEnvResponseWithInternalContentHintTarget? = null,
     val updatedAt: Double? = null,
     val updatedBy: String? = null,
     /**
-     * User-facing config/secret model. When set, authoritative for new code paths. Legacy rows omit this field and
-     * callers fall back to existing `type` behavior.
+     * User-facing config/secret model. When set, authoritative for new code paths. Legacy rows omit
+     * this field and callers fall back to existing `type` behavior.
      */
-    val visibility: GetProjectEnvResponseWithInternalContentHintVisibilityEnum? = null
+    val visibility: GetProjectEnvResponseWithInternalContentHintVisibilityEnum? = null,
 ) : SdkResource(), GetProjectEnvResponse
 
-class GetProjectEnvResponseWithInternalContentHintTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class GetProjectEnvResponseWithInternalContentHintTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is GetProjectEnvResponseWithInternalContentHintTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -246,20 +252,22 @@ class GetProjectEnvResponseWithInternalContentHintTypeEnum private constructor(
         @JvmField val SYSTEM = GetProjectEnvResponseWithInternalContentHintTypeEnum("system")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = GetProjectEnvResponseWithInternalContentHintTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = GetProjectEnvResponseWithInternalContentHintTypeEnum(value)
     }
 }
 
 /**
- * User-facing config/secret model. When set, authoritative for new code paths. Legacy rows omit this field and callers
- * fall back to existing `type` behavior.
+ * User-facing config/secret model. When set, authoritative for new code paths. Legacy rows omit
+ * this field and callers fall back to existing `type` behavior.
  */
-class GetProjectEnvResponseWithInternalContentHintVisibilityEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class GetProjectEnvResponseWithInternalContentHintVisibilityEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is GetProjectEnvResponseWithInternalContentHintVisibilityEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -268,7 +276,9 @@ class GetProjectEnvResponseWithInternalContentHintVisibilityEnum private constru
         @JvmField val SECRET = GetProjectEnvResponseWithInternalContentHintVisibilityEnum("secret")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = GetProjectEnvResponseWithInternalContentHintVisibilityEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            GetProjectEnvResponseWithInternalContentHintVisibilityEnum(value)
     }
 }
 
@@ -282,36 +292,53 @@ sealed interface GetProjectEnvResponse {
         ): GetProjectEnvResponse {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val ownedType = GetProjectEnvResponseOwnedTypes.firstOrNull { (keys, _) -> keys.any(node::has) }?.second
-            val objectTypes: List<Class<out GetProjectEnvResponse>> = listOf(
-                GetProjectEnvResponseWithoutValue::class.java,
-                GetProjectEnvResponseWithValueAndDecrypted::class.java,
-                GetProjectEnvResponseWithInternalContentHint::class.java
-            )
-            dev.octri.showcase.vercel.sdkObjectBranch(
-                mapper,
-                node,
-                listOfNotNull(ownedType) + objectTypes
-            )?.let { return it }
+            val ownedType =
+                GetProjectEnvResponseOwnedTypes.firstOrNull { (keys, _) -> keys.any(node::has) }
+                    ?.second
+            val objectTypes: List<Class<out GetProjectEnvResponse>> =
+                listOf(
+                    GetProjectEnvResponseWithoutValue::class.java,
+                    GetProjectEnvResponseWithValueAndDecrypted::class.java,
+                    GetProjectEnvResponseWithInternalContentHint::class.java,
+                )
+            dev.octri.showcase.vercel
+                .sdkObjectBranch(
+                    mapper,
+                    node,
+                    listOfNotNull(ownedType) + objectTypes,
+                )
+                ?.let {
+                    return it
+                }
             return when {
-                else -> throw MismatchedInputException.from(
-                    parser, GetProjectEnvResponse::class.java, "no GetProjectEnvResponse branch accepts this payload")
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        GetProjectEnvResponse::class.java,
+                        "no GetProjectEnvResponse branch accepts this payload",
+                    )
             }
         }
     }
 }
 
-internal val GetProjectEnvResponseOwnedTypes: List<Pair<List<String>, Class<out GetProjectEnvResponse>>> = listOf(
-    listOf("internalContentHint", "legacyValue") to GetProjectEnvResponseWithInternalContentHint::class.java,
-)
+internal val GetProjectEnvResponseOwnedTypes:
+    List<Pair<List<String>, Class<out GetProjectEnvResponse>>> =
+    listOf(
+        listOf("internalContentHint", "legacyValue") to
+            GetProjectEnvResponseWithInternalContentHint::class.java
+    )
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class GetProjectEnvResponseWithInternalContentHintContentHintRedisUrl(
     val storeId: String,
-    val type: GetProjectEnvResponseWithInternalContentHintContentHintRedisUrlTypeEnum
+    val type: GetProjectEnvResponseWithInternalContentHintContentHintRedisUrlTypeEnum,
 ) : SdkResource(), GetProjectEnvResponseWithInternalContentHintContentHint
 
-enum class GetProjectEnvResponseWithInternalContentHintContentHintRedisUrlTypeEnum(@JsonValue val value: String) {
+enum class GetProjectEnvResponseWithInternalContentHintContentHintRedisUrlTypeEnum(
+    @JsonValue val value: String
+) {
     REDIS_URL("redis-url");
 
     override fun toString() = value
@@ -319,18 +346,22 @@ enum class GetProjectEnvResponseWithInternalContentHintContentHintRedisUrlTypeEn
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class GetProjectEnvResponseWithInternalContentHintContentHintRedisRestApiUrl(
     val storeId: String,
-    val type: GetProjectEnvResponseWithInternalContentHintContentHintRedisRestApiUrlTypeEnum
+    val type: GetProjectEnvResponseWithInternalContentHintContentHintRedisRestApiUrlTypeEnum,
 ) : SdkResource(), GetProjectEnvResponseWithInternalContentHintContentHint
 
-enum class GetProjectEnvResponseWithInternalContentHintContentHintRedisRestApiUrlTypeEnum(@JsonValue val value: String) {
+enum class GetProjectEnvResponseWithInternalContentHintContentHintRedisRestApiUrlTypeEnum(
+    @JsonValue val value: String
+) {
     REDIS_REST_API_URL("redis-rest-api-url");
 
     override fun toString() = value
@@ -338,18 +369,22 @@ enum class GetProjectEnvResponseWithInternalContentHintContentHintRedisRestApiUr
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class GetProjectEnvResponseWithInternalContentHintContentHintRedisRestApiToken(
     val storeId: String,
-    val type: GetProjectEnvResponseWithInternalContentHintContentHintRedisRestApiTokenTypeEnum
+    val type: GetProjectEnvResponseWithInternalContentHintContentHintRedisRestApiTokenTypeEnum,
 ) : SdkResource(), GetProjectEnvResponseWithInternalContentHintContentHint
 
-enum class GetProjectEnvResponseWithInternalContentHintContentHintRedisRestApiTokenTypeEnum(@JsonValue val value: String) {
+enum class GetProjectEnvResponseWithInternalContentHintContentHintRedisRestApiTokenTypeEnum(
+    @JsonValue val value: String
+) {
     REDIS_REST_API_TOKEN("redis-rest-api-token");
 
     override fun toString() = value
@@ -357,18 +392,23 @@ enum class GetProjectEnvResponseWithInternalContentHintContentHintRedisRestApiTo
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class GetProjectEnvResponseWithInternalContentHintContentHintRedisRestApiReadOnlyToken(
     val storeId: String,
-    val type: GetProjectEnvResponseWithInternalContentHintContentHintRedisRestApiReadOnlyTokenTypeEnum
+    val type:
+        GetProjectEnvResponseWithInternalContentHintContentHintRedisRestApiReadOnlyTokenTypeEnum,
 ) : SdkResource(), GetProjectEnvResponseWithInternalContentHintContentHint
 
-enum class GetProjectEnvResponseWithInternalContentHintContentHintRedisRestApiReadOnlyTokenTypeEnum(@JsonValue val value: String) {
+enum class GetProjectEnvResponseWithInternalContentHintContentHintRedisRestApiReadOnlyTokenTypeEnum(
+    @JsonValue val value: String
+) {
     REDIS_REST_API_READ_ONLY_TOKEN("redis-rest-api-read-only-token");
 
     override fun toString() = value
@@ -376,18 +416,22 @@ enum class GetProjectEnvResponseWithInternalContentHintContentHintRedisRestApiRe
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class GetProjectEnvResponseWithInternalContentHintContentHintBlobReadWriteToken(
     val storeId: String,
-    val type: GetProjectEnvResponseWithInternalContentHintContentHintBlobReadWriteTokenTypeEnum
+    val type: GetProjectEnvResponseWithInternalContentHintContentHintBlobReadWriteTokenTypeEnum,
 ) : SdkResource(), GetProjectEnvResponseWithInternalContentHintContentHint
 
-enum class GetProjectEnvResponseWithInternalContentHintContentHintBlobReadWriteTokenTypeEnum(@JsonValue val value: String) {
+enum class GetProjectEnvResponseWithInternalContentHintContentHintBlobReadWriteTokenTypeEnum(
+    @JsonValue val value: String
+) {
     BLOB_READ_WRITE_TOKEN("blob-read-write-token");
 
     override fun toString() = value
@@ -395,18 +439,22 @@ enum class GetProjectEnvResponseWithInternalContentHintContentHintBlobReadWriteT
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class GetProjectEnvResponseWithInternalContentHintContentHintBlobStoreId(
     val storeId: String,
-    val type: GetProjectEnvResponseWithInternalContentHintContentHintBlobStoreIdTypeEnum
+    val type: GetProjectEnvResponseWithInternalContentHintContentHintBlobStoreIdTypeEnum,
 ) : SdkResource(), GetProjectEnvResponseWithInternalContentHintContentHint
 
-enum class GetProjectEnvResponseWithInternalContentHintContentHintBlobStoreIdTypeEnum(@JsonValue val value: String) {
+enum class GetProjectEnvResponseWithInternalContentHintContentHintBlobStoreIdTypeEnum(
+    @JsonValue val value: String
+) {
     BLOB_STORE_ID("blob-store-id");
 
     override fun toString() = value
@@ -414,18 +462,22 @@ enum class GetProjectEnvResponseWithInternalContentHintContentHintBlobStoreIdTyp
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class GetProjectEnvResponseWithInternalContentHintContentHintBlobWebhookPublicKey(
     val storeId: String,
-    val type: GetProjectEnvResponseWithInternalContentHintContentHintBlobWebhookPublicKeyTypeEnum
+    val type: GetProjectEnvResponseWithInternalContentHintContentHintBlobWebhookPublicKeyTypeEnum,
 ) : SdkResource(), GetProjectEnvResponseWithInternalContentHintContentHint
 
-enum class GetProjectEnvResponseWithInternalContentHintContentHintBlobWebhookPublicKeyTypeEnum(@JsonValue val value: String) {
+enum class GetProjectEnvResponseWithInternalContentHintContentHintBlobWebhookPublicKeyTypeEnum(
+    @JsonValue val value: String
+) {
     BLOB_WEBHOOK_PUBLIC_KEY("blob-webhook-public-key");
 
     override fun toString() = value
@@ -433,18 +485,22 @@ enum class GetProjectEnvResponseWithInternalContentHintContentHintBlobWebhookPub
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class GetProjectEnvResponseWithInternalContentHintContentHintPostgresUrl(
     val storeId: String,
-    val type: GetProjectEnvResponseWithInternalContentHintContentHintPostgresUrlTypeEnum
+    val type: GetProjectEnvResponseWithInternalContentHintContentHintPostgresUrlTypeEnum,
 ) : SdkResource(), GetProjectEnvResponseWithInternalContentHintContentHint
 
-enum class GetProjectEnvResponseWithInternalContentHintContentHintPostgresUrlTypeEnum(@JsonValue val value: String) {
+enum class GetProjectEnvResponseWithInternalContentHintContentHintPostgresUrlTypeEnum(
+    @JsonValue val value: String
+) {
     POSTGRES_URL("postgres-url");
 
     override fun toString() = value
@@ -452,18 +508,22 @@ enum class GetProjectEnvResponseWithInternalContentHintContentHintPostgresUrlTyp
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class GetProjectEnvResponseWithInternalContentHintContentHintPostgresUrlNonPooling(
     val storeId: String,
-    val type: GetProjectEnvResponseWithInternalContentHintContentHintPostgresUrlNonPoolingTypeEnum
+    val type: GetProjectEnvResponseWithInternalContentHintContentHintPostgresUrlNonPoolingTypeEnum,
 ) : SdkResource(), GetProjectEnvResponseWithInternalContentHintContentHint
 
-enum class GetProjectEnvResponseWithInternalContentHintContentHintPostgresUrlNonPoolingTypeEnum(@JsonValue val value: String) {
+enum class GetProjectEnvResponseWithInternalContentHintContentHintPostgresUrlNonPoolingTypeEnum(
+    @JsonValue val value: String
+) {
     POSTGRES_URL_NON_POOLING("postgres-url-non-pooling");
 
     override fun toString() = value
@@ -471,18 +531,22 @@ enum class GetProjectEnvResponseWithInternalContentHintContentHintPostgresUrlNon
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class GetProjectEnvResponseWithInternalContentHintContentHintPostgresPrismaUrl(
     val storeId: String,
-    val type: GetProjectEnvResponseWithInternalContentHintContentHintPostgresPrismaUrlTypeEnum
+    val type: GetProjectEnvResponseWithInternalContentHintContentHintPostgresPrismaUrlTypeEnum,
 ) : SdkResource(), GetProjectEnvResponseWithInternalContentHintContentHint
 
-enum class GetProjectEnvResponseWithInternalContentHintContentHintPostgresPrismaUrlTypeEnum(@JsonValue val value: String) {
+enum class GetProjectEnvResponseWithInternalContentHintContentHintPostgresPrismaUrlTypeEnum(
+    @JsonValue val value: String
+) {
     POSTGRES_PRISMA_URL("postgres-prisma-url");
 
     override fun toString() = value
@@ -490,18 +554,22 @@ enum class GetProjectEnvResponseWithInternalContentHintContentHintPostgresPrisma
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class GetProjectEnvResponseWithInternalContentHintContentHintPostgresUser(
     val storeId: String,
-    val type: GetProjectEnvResponseWithInternalContentHintContentHintPostgresUserTypeEnum
+    val type: GetProjectEnvResponseWithInternalContentHintContentHintPostgresUserTypeEnum,
 ) : SdkResource(), GetProjectEnvResponseWithInternalContentHintContentHint
 
-enum class GetProjectEnvResponseWithInternalContentHintContentHintPostgresUserTypeEnum(@JsonValue val value: String) {
+enum class GetProjectEnvResponseWithInternalContentHintContentHintPostgresUserTypeEnum(
+    @JsonValue val value: String
+) {
     POSTGRES_USER("postgres-user");
 
     override fun toString() = value
@@ -509,18 +577,22 @@ enum class GetProjectEnvResponseWithInternalContentHintContentHintPostgresUserTy
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class GetProjectEnvResponseWithInternalContentHintContentHintPostgresHost(
     val storeId: String,
-    val type: GetProjectEnvResponseWithInternalContentHintContentHintPostgresHostTypeEnum
+    val type: GetProjectEnvResponseWithInternalContentHintContentHintPostgresHostTypeEnum,
 ) : SdkResource(), GetProjectEnvResponseWithInternalContentHintContentHint
 
-enum class GetProjectEnvResponseWithInternalContentHintContentHintPostgresHostTypeEnum(@JsonValue val value: String) {
+enum class GetProjectEnvResponseWithInternalContentHintContentHintPostgresHostTypeEnum(
+    @JsonValue val value: String
+) {
     POSTGRES_HOST("postgres-host");
 
     override fun toString() = value
@@ -528,18 +600,22 @@ enum class GetProjectEnvResponseWithInternalContentHintContentHintPostgresHostTy
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class GetProjectEnvResponseWithInternalContentHintContentHintPostgresPassword(
     val storeId: String,
-    val type: GetProjectEnvResponseWithInternalContentHintContentHintPostgresPasswordTypeEnum
+    val type: GetProjectEnvResponseWithInternalContentHintContentHintPostgresPasswordTypeEnum,
 ) : SdkResource(), GetProjectEnvResponseWithInternalContentHintContentHint
 
-enum class GetProjectEnvResponseWithInternalContentHintContentHintPostgresPasswordTypeEnum(@JsonValue val value: String) {
+enum class GetProjectEnvResponseWithInternalContentHintContentHintPostgresPasswordTypeEnum(
+    @JsonValue val value: String
+) {
     POSTGRES_PASSWORD("postgres-password");
 
     override fun toString() = value
@@ -547,18 +623,22 @@ enum class GetProjectEnvResponseWithInternalContentHintContentHintPostgresPasswo
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class GetProjectEnvResponseWithInternalContentHintContentHintPostgresDatabase(
     val storeId: String,
-    val type: GetProjectEnvResponseWithInternalContentHintContentHintPostgresDatabaseTypeEnum
+    val type: GetProjectEnvResponseWithInternalContentHintContentHintPostgresDatabaseTypeEnum,
 ) : SdkResource(), GetProjectEnvResponseWithInternalContentHintContentHint
 
-enum class GetProjectEnvResponseWithInternalContentHintContentHintPostgresDatabaseTypeEnum(@JsonValue val value: String) {
+enum class GetProjectEnvResponseWithInternalContentHintContentHintPostgresDatabaseTypeEnum(
+    @JsonValue val value: String
+) {
     POSTGRES_DATABASE("postgres-database");
 
     override fun toString() = value
@@ -566,18 +646,22 @@ enum class GetProjectEnvResponseWithInternalContentHintContentHintPostgresDataba
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class GetProjectEnvResponseWithInternalContentHintContentHintPostgresUrlNoSsl(
     val storeId: String,
-    val type: GetProjectEnvResponseWithInternalContentHintContentHintPostgresUrlNoSslTypeEnum
+    val type: GetProjectEnvResponseWithInternalContentHintContentHintPostgresUrlNoSslTypeEnum,
 ) : SdkResource(), GetProjectEnvResponseWithInternalContentHintContentHint
 
-enum class GetProjectEnvResponseWithInternalContentHintContentHintPostgresUrlNoSslTypeEnum(@JsonValue val value: String) {
+enum class GetProjectEnvResponseWithInternalContentHintContentHintPostgresUrlNoSslTypeEnum(
+    @JsonValue val value: String
+) {
     POSTGRES_URL_NO_SSL("postgres-url-no-ssl");
 
     override fun toString() = value
@@ -585,21 +669,25 @@ enum class GetProjectEnvResponseWithInternalContentHintContentHintPostgresUrlNoS
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class GetProjectEnvResponseWithInternalContentHintContentHintIntegrationStoreSecret(
     val integrationConfigurationId: String,
     val integrationId: String,
     val integrationProductId: String,
     val storeId: String,
-    val type: GetProjectEnvResponseWithInternalContentHintContentHintIntegrationStoreSecretTypeEnum
+    val type: GetProjectEnvResponseWithInternalContentHintContentHintIntegrationStoreSecretTypeEnum,
 ) : SdkResource(), GetProjectEnvResponseWithInternalContentHintContentHint
 
-enum class GetProjectEnvResponseWithInternalContentHintContentHintIntegrationStoreSecretTypeEnum(@JsonValue val value: String) {
+enum class GetProjectEnvResponseWithInternalContentHintContentHintIntegrationStoreSecretTypeEnum(
+    @JsonValue val value: String
+) {
     INTEGRATION_STORE_SECRET("integration-store-secret");
 
     override fun toString() = value
@@ -607,18 +695,22 @@ enum class GetProjectEnvResponseWithInternalContentHintContentHintIntegrationSto
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class GetProjectEnvResponseWithInternalContentHintContentHintFlagsConnectionString(
     val projectId: String,
-    val type: GetProjectEnvResponseWithInternalContentHintContentHintFlagsConnectionStringTypeEnum
+    val type: GetProjectEnvResponseWithInternalContentHintContentHintFlagsConnectionStringTypeEnum,
 ) : SdkResource(), GetProjectEnvResponseWithInternalContentHintContentHint
 
-enum class GetProjectEnvResponseWithInternalContentHintContentHintFlagsConnectionStringTypeEnum(@JsonValue val value: String) {
+enum class GetProjectEnvResponseWithInternalContentHintContentHintFlagsConnectionStringTypeEnum(
+    @JsonValue val value: String
+) {
     FLAGS_CONNECTION_STRING("flags-connection-string");
 
     override fun toString() = value
@@ -626,7 +718,8 @@ enum class GetProjectEnvResponseWithInternalContentHintContentHintFlagsConnectio
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }

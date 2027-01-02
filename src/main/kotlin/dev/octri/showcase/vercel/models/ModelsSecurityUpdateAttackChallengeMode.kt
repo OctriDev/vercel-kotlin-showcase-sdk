@@ -13,17 +13,19 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import com.fasterxml.jackson.databind.exc.MismatchedInputException
 import dev.octri.showcase.vercel.SdkResource
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class UpdateAttackChallengeModeBodyWithAttackModeActiveUntil(
     val projectId: String,
     val attackModeEnabled: Boolean,
-    val attackModeActiveUntil: Double
+    val attackModeActiveUntil: Double,
 ) : SdkResource(), UpdateAttackChallengeModeBody
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class UpdateAttackChallengeModeBodyWithOnlyProjectIdAndAttackModeEnabled(
     val projectId: String,
-    val attackModeEnabled: Boolean
+    val attackModeEnabled: Boolean,
 ) : SdkResource(), UpdateAttackChallengeModeBody
 
 @JsonDeserialize(using = UpdateAttackChallengeModeBody.Deserializer::class)
@@ -36,29 +38,40 @@ sealed interface UpdateAttackChallengeModeBody {
         ): UpdateAttackChallengeModeBody {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val ownedType = UpdateAttackChallengeModeBodyOwnedTypes.firstOrNull {
-                (keys, _) -> keys.any(node::has)
-            }?.second
-            val objectTypes: List<Class<out UpdateAttackChallengeModeBody>> = listOf(
-                UpdateAttackChallengeModeBodyWithAttackModeActiveUntil::class.java,
-                UpdateAttackChallengeModeBodyWithOnlyProjectIdAndAttackModeEnabled::class.java
-            )
-            dev.octri.showcase.vercel.sdkObjectBranch(
-                mapper,
-                node,
-                listOfNotNull(ownedType) + objectTypes
-            )?.let { return it }
+            val ownedType =
+                UpdateAttackChallengeModeBodyOwnedTypes.firstOrNull { (keys, _) ->
+                        keys.any(node::has)
+                    }
+                    ?.second
+            val objectTypes: List<Class<out UpdateAttackChallengeModeBody>> =
+                listOf(
+                    UpdateAttackChallengeModeBodyWithAttackModeActiveUntil::class.java,
+                    UpdateAttackChallengeModeBodyWithOnlyProjectIdAndAttackModeEnabled::class.java,
+                )
+            dev.octri.showcase.vercel
+                .sdkObjectBranch(
+                    mapper,
+                    node,
+                    listOfNotNull(ownedType) + objectTypes,
+                )
+                ?.let {
+                    return it
+                }
             return when {
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    UpdateAttackChallengeModeBody::class.java,
-                    "no UpdateAttackChallengeModeBody branch accepts this payload")
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        UpdateAttackChallengeModeBody::class.java,
+                        "no UpdateAttackChallengeModeBody branch accepts this payload",
+                    )
             }
         }
     }
 }
 
-internal val UpdateAttackChallengeModeBodyOwnedTypes: List<Pair<List<String>, Class<out UpdateAttackChallengeModeBody>>> =
+internal val UpdateAttackChallengeModeBodyOwnedTypes:
+    List<Pair<List<String>, Class<out UpdateAttackChallengeModeBody>>> =
     listOf(
-    listOf("attackModeActiveUntil") to UpdateAttackChallengeModeBodyWithAttackModeActiveUntil::class.java,
-)
+        listOf("attackModeActiveUntil") to
+            UpdateAttackChallengeModeBodyWithAttackModeActiveUntil::class.java
+    )

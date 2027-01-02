@@ -19,19 +19,21 @@ import dev.octri.showcase.vercel.SdkResource
 
 data class ListTeamFlagSettingsResponseObjectDataItemEntitiesItemAttributesItemLabelsItem(
     val label: String,
-    val value: String
+    val value: String,
 ) : SdkResource()
 
 data class ListTeamFlagSettingsResponseObjectDataItemEntitiesItemAttributesItem(
     val key: String,
     val type: String,
-    val labels: List<ListTeamFlagSettingsResponseObjectDataItemEntitiesItemAttributesItemLabelsItem>? = null
+    val labels:
+        List<ListTeamFlagSettingsResponseObjectDataItemEntitiesItemAttributesItemLabelsItem>? =
+        null,
 ) : SdkResource()
 
 data class ListTeamFlagSettingsResponseObjectDataItemEntitiesItem(
     val attributes: List<ListTeamFlagSettingsResponseObjectDataItemEntitiesItemAttributesItem>,
     val kind: String,
-    val label: String
+    val label: String,
 ) : SdkResource()
 
 data class ListTeamFlagSettingsResponseObjectDataItemMetadata(
@@ -40,7 +42,7 @@ data class ListTeamFlagSettingsResponseObjectDataItemMetadata(
     val packSizeInBytes: Double,
     val segmentCount: Double,
     val configUpdatedAt: Double? = null,
-    val packRevision: Double? = null
+    val packRevision: Double? = null,
 ) : SdkResource()
 
 data class ListTeamFlagSettingsResponseObjectDataItem(
@@ -52,15 +54,16 @@ data class ListTeamFlagSettingsResponseObjectDataItem(
     val typeName: ListTeamFlagSettingsResponseObjectDataItemTypeNameEnum,
     val createdAt: Double? = null,
     val ownerId: String? = null,
-    val updatedAt: Double? = null
+    val updatedAt: Double? = null,
 ) : SdkResource()
 
-class ListTeamFlagSettingsResponseObjectDataItemTypeNameEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class ListTeamFlagSettingsResponseObjectDataItemTypeNameEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is ListTeamFlagSettingsResponseObjectDataItemTypeNameEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -68,18 +71,19 @@ class ListTeamFlagSettingsResponseObjectDataItemTypeNameEnum private constructor
         @JvmField val SETTINGS = ListTeamFlagSettingsResponseObjectDataItemTypeNameEnum("settings")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ListTeamFlagSettingsResponseObjectDataItemTypeNameEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = ListTeamFlagSettingsResponseObjectDataItemTypeNameEnum(value)
     }
 }
 
-data class ListTeamFlagSettingsResponseObjectPagination(
-    @get:JsonInclude val next: String?
-) : SdkResource()
+data class ListTeamFlagSettingsResponseObjectPagination(@get:JsonInclude val next: String?) :
+    SdkResource()
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ListTeamFlagSettingsResponseObject(
     val data: List<ListTeamFlagSettingsResponseObjectDataItem>,
-    val pagination: ListTeamFlagSettingsResponseObjectPagination
+    val pagination: ListTeamFlagSettingsResponseObjectPagination,
 ) : SdkResource(), ListTeamFlagSettingsResponse
 
 @JsonDeserialize(using = ListTeamFlagSettingsResponse.Deserializer::class)
@@ -92,9 +96,8 @@ sealed interface ListTeamFlagSettingsResponse {
         ): ListTeamFlagSettingsResponse {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val objectTypes: List<Class<out ListTeamFlagSettingsResponse>> = listOf(
-                ListTeamFlagSettingsResponseObject::class.java
-            )
+            val objectTypes: List<Class<out ListTeamFlagSettingsResponse>> =
+                listOf(ListTeamFlagSettingsResponseObject::class.java)
             for (objectType in objectTypes) {
                 try {
                     return mapper.convertValue(node, objectType)
@@ -103,16 +106,22 @@ sealed interface ListTeamFlagSettingsResponse {
                 }
             }
             return when {
-                node.isObject -> MapValue(mapper.convertValue(node, object : TypeReference<Map<String, Any>>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    ListTeamFlagSettingsResponse::class.java,
-                    "no ListTeamFlagSettingsResponse branch accepts this payload")
+                node.isObject ->
+                    MapValue(
+                        mapper.convertValue(node, object : TypeReference<Map<String, Any>>() {})
+                    )
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        ListTeamFlagSettingsResponse::class.java,
+                        "no ListTeamFlagSettingsResponse branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class MapValue(@get:JsonValue val value: Map<String, Any>) : ListTeamFlagSettingsResponse
 
     companion object {

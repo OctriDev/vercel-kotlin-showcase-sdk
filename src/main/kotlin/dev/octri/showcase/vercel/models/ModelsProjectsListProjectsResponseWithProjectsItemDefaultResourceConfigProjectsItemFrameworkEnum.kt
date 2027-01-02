@@ -18,177 +18,425 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import com.fasterxml.jackson.databind.exc.MismatchedInputException
 import dev.octri.showcase.vercel.SdkResource
 
-class ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemFrameworkEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemFrameworkEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemFrameworkEnum &&
+        other is
+            ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemFrameworkEnum &&
             value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val ACTIX_WEB = ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemFrameworkEnum("actix-web")
+        val ACTIX_WEB =
+            ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemFrameworkEnum(
+                "actix-web"
+            )
         @JvmField
-        val ANGULAR = ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemFrameworkEnum("angular")
-        @JvmField val ASH = ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemFrameworkEnum("ash")
+        val ANGULAR =
+            ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemFrameworkEnum(
+                "angular"
+            )
         @JvmField
-        val ASTRO = ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemFrameworkEnum("astro")
-        @JvmField val AXUM = ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemFrameworkEnum("axum")
+        val ASH =
+            ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemFrameworkEnum(
+                "ash"
+            )
         @JvmField
-        val BLITZJS = ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemFrameworkEnum("blitzjs")
+        val ASTRO =
+            ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemFrameworkEnum(
+                "astro"
+            )
         @JvmField
-        val BRUNCH = ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemFrameworkEnum("brunch")
-        @JvmField val BUN = ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemFrameworkEnum("bun")
+        val AXUM =
+            ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemFrameworkEnum(
+                "axum"
+            )
         @JvmField
-        val CONTAINER = ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemFrameworkEnum("container")
+        val BLITZJS =
+            ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemFrameworkEnum(
+                "blitzjs"
+            )
         @JvmField
-        val CREATE_REACT_APP = ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemFrameworkEnum("create-react-app")
+        val BRUNCH =
+            ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemFrameworkEnum(
+                "brunch"
+            )
         @JvmField
-        val DJANGO = ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemFrameworkEnum("django")
+        val BUN =
+            ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemFrameworkEnum(
+                "bun"
+            )
         @JvmField
-        val DOCUSAURUS = ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemFrameworkEnum("docusaurus")
+        val CONTAINER =
+            ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemFrameworkEnum(
+                "container"
+            )
         @JvmField
-        val DOCUSAURUS_2 = ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemFrameworkEnum("docusaurus-2")
-        @JvmField val DOJO = ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemFrameworkEnum("dojo")
+        val CREATE_REACT_APP =
+            ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemFrameworkEnum(
+                "create-react-app"
+            )
         @JvmField
-        val ELEVENTY = ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemFrameworkEnum("eleventy")
+        val DJANGO =
+            ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemFrameworkEnum(
+                "django"
+            )
         @JvmField
-        val ELYSIA = ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemFrameworkEnum("elysia")
+        val DOCUSAURUS =
+            ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemFrameworkEnum(
+                "docusaurus"
+            )
         @JvmField
-        val EMBER = ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemFrameworkEnum("ember")
-        @JvmField val EVE = ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemFrameworkEnum("eve")
+        val DOCUSAURUS_2 =
+            ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemFrameworkEnum(
+                "docusaurus-2"
+            )
         @JvmField
-        val EXPRESS = ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemFrameworkEnum("express")
+        val DOJO =
+            ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemFrameworkEnum(
+                "dojo"
+            )
         @JvmField
-        val FACTORY_EVE = ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemFrameworkEnum("factory-eve")
+        val ELEVENTY =
+            ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemFrameworkEnum(
+                "eleventy"
+            )
         @JvmField
-        val FASTAPI = ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemFrameworkEnum("fastapi")
+        val ELYSIA =
+            ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemFrameworkEnum(
+                "elysia"
+            )
         @JvmField
-        val FASTHTML = ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemFrameworkEnum("fasthtml")
+        val EMBER =
+            ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemFrameworkEnum(
+                "ember"
+            )
         @JvmField
-        val FASTIFY = ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemFrameworkEnum("fastify")
+        val EVE =
+            ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemFrameworkEnum(
+                "eve"
+            )
         @JvmField
-        val FLASK = ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemFrameworkEnum("flask")
+        val EXPRESS =
+            ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemFrameworkEnum(
+                "express"
+            )
         @JvmField
-        val GATSBY = ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemFrameworkEnum("gatsby")
-        @JvmField val GO = ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemFrameworkEnum("go")
+        val FACTORY_EVE =
+            ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemFrameworkEnum(
+                "factory-eve"
+            )
         @JvmField
-        val GRIDSOME = ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemFrameworkEnum("gridsome")
-        @JvmField val H3 = ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemFrameworkEnum("h3")
-        @JvmField val HEXO = ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemFrameworkEnum("hexo")
-        @JvmField val HONO = ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemFrameworkEnum("hono")
-        @JvmField val HUGO = ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemFrameworkEnum("hugo")
+        val FASTAPI =
+            ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemFrameworkEnum(
+                "fastapi"
+            )
         @JvmField
-        val HYDROGEN = ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemFrameworkEnum("hydrogen")
+        val FASTHTML =
+            ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemFrameworkEnum(
+                "fasthtml"
+            )
         @JvmField
-        val IONIC_ANGULAR = ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemFrameworkEnum("ionic-angular")
+        val FASTIFY =
+            ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemFrameworkEnum(
+                "fastify"
+            )
         @JvmField
-        val IONIC_REACT = ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemFrameworkEnum("ionic-react")
+        val FLASK =
+            ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemFrameworkEnum(
+                "flask"
+            )
         @JvmField
-        val JEKYLL = ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemFrameworkEnum("jekyll")
-        @JvmField val KOA = ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemFrameworkEnum("koa")
+        val GATSBY =
+            ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemFrameworkEnum(
+                "gatsby"
+            )
         @JvmField
-        val MASTRA = ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemFrameworkEnum("mastra")
+        val GO =
+            ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemFrameworkEnum("go")
         @JvmField
-        val MIDDLEMAN = ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemFrameworkEnum("middleman")
+        val GRIDSOME =
+            ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemFrameworkEnum(
+                "gridsome"
+            )
         @JvmField
-        val NESTJS = ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemFrameworkEnum("nestjs")
+        val H3 =
+            ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemFrameworkEnum("h3")
         @JvmField
-        val NEXTJS = ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemFrameworkEnum("nextjs")
+        val HEXO =
+            ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemFrameworkEnum(
+                "hexo"
+            )
         @JvmField
-        val NITRO = ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemFrameworkEnum("nitro")
-        @JvmField val NODE = ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemFrameworkEnum("node")
+        val HONO =
+            ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemFrameworkEnum(
+                "hono"
+            )
         @JvmField
-        val NUXTJS = ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemFrameworkEnum("nuxtjs")
+        val HUGO =
+            ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemFrameworkEnum(
+                "hugo"
+            )
         @JvmField
-        val PARCEL = ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemFrameworkEnum("parcel")
+        val HYDROGEN =
+            ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemFrameworkEnum(
+                "hydrogen"
+            )
         @JvmField
-        val POLYMER = ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemFrameworkEnum("polymer")
+        val IONIC_ANGULAR =
+            ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemFrameworkEnum(
+                "ionic-angular"
+            )
         @JvmField
-        val PREACT = ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemFrameworkEnum("preact")
+        val IONIC_REACT =
+            ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemFrameworkEnum(
+                "ionic-react"
+            )
         @JvmField
-        val PYTHON = ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemFrameworkEnum("python")
+        val JEKYLL =
+            ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemFrameworkEnum(
+                "jekyll"
+            )
         @JvmField
-        val REACT_ROUTER = ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemFrameworkEnum("react-router")
+        val KOA =
+            ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemFrameworkEnum(
+                "koa"
+            )
         @JvmField
-        val REDWOODJS = ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemFrameworkEnum("redwoodjs")
+        val MASTRA =
+            ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemFrameworkEnum(
+                "mastra"
+            )
         @JvmField
-        val REMIX = ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemFrameworkEnum("remix")
-        @JvmField val RUBY = ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemFrameworkEnum("ruby")
-        @JvmField val RUST = ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemFrameworkEnum("rust")
+        val MIDDLEMAN =
+            ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemFrameworkEnum(
+                "middleman"
+            )
         @JvmField
-        val SABER = ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemFrameworkEnum("saber")
+        val NESTJS =
+            ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemFrameworkEnum(
+                "nestjs"
+            )
         @JvmField
-        val SANITY = ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemFrameworkEnum("sanity")
+        val NEXTJS =
+            ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemFrameworkEnum(
+                "nextjs"
+            )
         @JvmField
-        val SANITY_V2 = ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemFrameworkEnum("sanity-v2")
+        val NITRO =
+            ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemFrameworkEnum(
+                "nitro"
+            )
         @JvmField
-        val SAPPER = ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemFrameworkEnum("sapper")
+        val NODE =
+            ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemFrameworkEnum(
+                "node"
+            )
         @JvmField
-        val SCULLY = ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemFrameworkEnum("scully")
+        val NUXTJS =
+            ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemFrameworkEnum(
+                "nuxtjs"
+            )
         @JvmField
-        val SERVICES = ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemFrameworkEnum("services")
+        val PARCEL =
+            ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemFrameworkEnum(
+                "parcel"
+            )
         @JvmField
-        val SOLIDSTART = ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemFrameworkEnum("solidstart")
+        val POLYMER =
+            ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemFrameworkEnum(
+                "polymer"
+            )
         @JvmField
-        val SOLIDSTART_1 = ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemFrameworkEnum("solidstart-1")
+        val PREACT =
+            ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemFrameworkEnum(
+                "preact"
+            )
         @JvmField
-        val STENCIL = ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemFrameworkEnum("stencil")
+        val PYTHON =
+            ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemFrameworkEnum(
+                "python"
+            )
         @JvmField
-        val STORYBOOK = ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemFrameworkEnum("storybook")
+        val REACT_ROUTER =
+            ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemFrameworkEnum(
+                "react-router"
+            )
         @JvmField
-        val SVELTE = ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemFrameworkEnum("svelte")
+        val REDWOODJS =
+            ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemFrameworkEnum(
+                "redwoodjs"
+            )
         @JvmField
-        val SVELTEKIT = ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemFrameworkEnum("sveltekit")
+        val REMIX =
+            ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemFrameworkEnum(
+                "remix"
+            )
         @JvmField
-        val SVELTEKIT_1 = ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemFrameworkEnum("sveltekit-1")
+        val RUBY =
+            ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemFrameworkEnum(
+                "ruby"
+            )
         @JvmField
-        val TANSTACK_START = ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemFrameworkEnum("tanstack-start")
+        val RUST =
+            ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemFrameworkEnum(
+                "rust"
+            )
         @JvmField
-        val TANSTACK_START_LOVABLE = ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemFrameworkEnum("tanstack-start-lovable")
+        val SABER =
+            ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemFrameworkEnum(
+                "saber"
+            )
         @JvmField
-        val UMIJS = ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemFrameworkEnum("umijs")
-        @JvmField val VITE = ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemFrameworkEnum("vite")
+        val SANITY =
+            ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemFrameworkEnum(
+                "sanity"
+            )
         @JvmField
-        val VITEPRESS = ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemFrameworkEnum("vitepress")
-        @JvmField val VUE = ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemFrameworkEnum("vue")
+        val SANITY_V2 =
+            ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemFrameworkEnum(
+                "sanity-v2"
+            )
         @JvmField
-        val VUEPRESS = ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemFrameworkEnum("vuepress")
-        @JvmField val XMCP = ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemFrameworkEnum("xmcp")
-        @JvmField val ZOLA = ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemFrameworkEnum("zola")
+        val SAPPER =
+            ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemFrameworkEnum(
+                "sapper"
+            )
+        @JvmField
+        val SCULLY =
+            ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemFrameworkEnum(
+                "scully"
+            )
+        @JvmField
+        val SERVICES =
+            ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemFrameworkEnum(
+                "services"
+            )
+        @JvmField
+        val SOLIDSTART =
+            ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemFrameworkEnum(
+                "solidstart"
+            )
+        @JvmField
+        val SOLIDSTART_1 =
+            ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemFrameworkEnum(
+                "solidstart-1"
+            )
+        @JvmField
+        val STENCIL =
+            ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemFrameworkEnum(
+                "stencil"
+            )
+        @JvmField
+        val STORYBOOK =
+            ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemFrameworkEnum(
+                "storybook"
+            )
+        @JvmField
+        val SVELTE =
+            ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemFrameworkEnum(
+                "svelte"
+            )
+        @JvmField
+        val SVELTEKIT =
+            ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemFrameworkEnum(
+                "sveltekit"
+            )
+        @JvmField
+        val SVELTEKIT_1 =
+            ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemFrameworkEnum(
+                "sveltekit-1"
+            )
+        @JvmField
+        val TANSTACK_START =
+            ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemFrameworkEnum(
+                "tanstack-start"
+            )
+        @JvmField
+        val TANSTACK_START_LOVABLE =
+            ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemFrameworkEnum(
+                "tanstack-start-lovable"
+            )
+        @JvmField
+        val UMIJS =
+            ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemFrameworkEnum(
+                "umijs"
+            )
+        @JvmField
+        val VITE =
+            ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemFrameworkEnum(
+                "vite"
+            )
+        @JvmField
+        val VITEPRESS =
+            ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemFrameworkEnum(
+                "vitepress"
+            )
+        @JvmField
+        val VUE =
+            ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemFrameworkEnum(
+                "vue"
+            )
+        @JvmField
+        val VUEPRESS =
+            ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemFrameworkEnum(
+                "vuepress"
+            )
+        @JvmField
+        val XMCP =
+            ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemFrameworkEnum(
+                "xmcp"
+            )
+        @JvmField
+        val ZOLA =
+            ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemFrameworkEnum(
+                "zola"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemFrameworkEnum(value)
+        fun fromValue(value: String) =
+            ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemFrameworkEnum(
+                value
+            )
     }
 }
 
-class ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemTierEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemTierEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemTierEnum && value == other.value
+        other is ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemTierEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val PRIORITY = ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemTierEnum("priority")
+        val PRIORITY =
+            ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemTierEnum(
+                "priority"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemTierEnum(value)
+        fun fromValue(value: String) =
+            ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemTierEnum(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ListProjectsResponseWithProjectsItemDefaultResourceConfig(
     val pagination: ListProjectsResponseWithProjectsItemDefaultResourceConfigPagination,
-    val projects: List<ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItem>
+    val projects: List<ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItem>,
 ) : SdkResource(), ListProjectsResponse
 
 @JsonDeserialize(using = ListProjectsResponse.Deserializer::class)
@@ -201,22 +449,34 @@ sealed interface ListProjectsResponse {
         ): ListProjectsResponse {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val objectTypes: List<Class<out ListProjectsResponse>> = listOf(
-                ListProjectsResponseWithProjectsItemServerlessFunctionRegion::class.java,
-                ListProjectsResponseWithProjectsItemDefaultResourceConfig::class.java
-            )
-            dev.octri.showcase.vercel.sdkObjectBranch(mapper, node, objectTypes)?.let { return it }
-            return when {
-                node.isArray -> ListValue(
-                    mapper.convertValue(node, object : TypeReference<List<Map<String, Any>>>() {})
+            val objectTypes: List<Class<out ListProjectsResponse>> =
+                listOf(
+                    ListProjectsResponseWithProjectsItemServerlessFunctionRegion::class.java,
+                    ListProjectsResponseWithProjectsItemDefaultResourceConfig::class.java,
                 )
-                else -> throw MismatchedInputException.from(
-                    parser, ListProjectsResponse::class.java, "no ListProjectsResponse branch accepts this payload")
+            dev.octri.showcase.vercel.sdkObjectBranch(mapper, node, objectTypes)?.let {
+                return it
+            }
+            return when {
+                node.isArray ->
+                    ListValue(
+                        mapper.convertValue(
+                            node,
+                            object : TypeReference<List<Map<String, Any>>>() {},
+                        )
+                    )
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        ListProjectsResponse::class.java,
+                        "no ListProjectsResponse branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class ListValue(@get:JsonValue val value: List<Map<String, Any>>) : ListProjectsResponse
 
     companion object {
@@ -224,10 +484,13 @@ sealed interface ListProjectsResponse {
     }
 }
 
-@JsonDeserialize(using = ListProjectsResponseItemAliasItemDeploymentAliasAssigned.Deserializer::class)
+@JsonDeserialize(
+    using = ListProjectsResponseItemAliasItemDeploymentAliasAssigned.Deserializer::class
+)
 sealed interface ListProjectsResponseItemAliasItemDeploymentAliasAssigned {
     /** Chooses the branch this payload is shaped like. */
-    class Deserializer : JsonDeserializer<ListProjectsResponseItemAliasItemDeploymentAliasAssigned>() {
+    class Deserializer :
+        JsonDeserializer<ListProjectsResponseItemAliasItemDeploymentAliasAssigned>() {
         override fun deserialize(
             parser: JsonParser,
             context: DeserializationContext,
@@ -235,37 +498,47 @@ sealed interface ListProjectsResponseItemAliasItemDeploymentAliasAssigned {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isNumber -> DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
-                node.isBoolean -> BooleanValue(mapper.convertValue(node, object : TypeReference<Boolean>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    ListProjectsResponseItemAliasItemDeploymentAliasAssigned::class.java,
-                    "no ListProjectsResponseItemAliasItemDeploymentAliasAssigned branch accepts this payload")
+                node.isNumber ->
+                    DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
+                node.isBoolean ->
+                    BooleanValue(mapper.convertValue(node, object : TypeReference<Boolean>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        ListProjectsResponseItemAliasItemDeploymentAliasAssigned::class.java,
+                        "no ListProjectsResponseItemAliasItemDeploymentAliasAssigned branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class DoubleValue(@get:JsonValue val value: Double) : ListProjectsResponseItemAliasItemDeploymentAliasAssigned
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class DoubleValue(@get:JsonValue val value: Double) :
+        ListProjectsResponseItemAliasItemDeploymentAliasAssigned
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class BooleanValue(@get:JsonValue val value: Boolean) : ListProjectsResponseItemAliasItemDeploymentAliasAssigned
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class BooleanValue(@get:JsonValue val value: Boolean) :
+        ListProjectsResponseItemAliasItemDeploymentAliasAssigned
 
     companion object {
-        fun of(value: Double): ListProjectsResponseItemAliasItemDeploymentAliasAssigned = DoubleValue(value)
-        fun of(value: Boolean): ListProjectsResponseItemAliasItemDeploymentAliasAssigned = BooleanValue(value)
+        fun of(value: Double): ListProjectsResponseItemAliasItemDeploymentAliasAssigned =
+            DoubleValue(value)
+
+        fun of(value: Boolean): ListProjectsResponseItemAliasItemDeploymentAliasAssigned =
+            BooleanValue(value)
     }
 }
 
-data class ListProjectsResponseItemCreatorUserUser(
-    val id: String
-) : SdkResource()
+data class ListProjectsResponseItemCreatorUserUser(val id: String) : SdkResource()
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ListProjectsResponseItemCreatorUser(
     val type: ListProjectsResponseItemCreatorUserTypeEnum,
     @get:JsonInclude val via: ListProjectsResponseItemCreatorUserVia?,
-    val user: ListProjectsResponseItemCreatorUserUser
+    val user: ListProjectsResponseItemCreatorUserUser,
 ) : SdkResource(), ListProjectsResponseItemCreator
 
 enum class ListProjectsResponseItemCreatorUserTypeEnum(@JsonValue val value: String) {
@@ -276,27 +549,27 @@ enum class ListProjectsResponseItemCreatorUserTypeEnum(@JsonValue val value: Str
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 data class ListProjectsResponseItemCreatorAppApp(
-    /**
-     * The internal ID of the Vercel App backing this principal.
-     */
+    /** The internal ID of the Vercel App backing this principal. */
     val id: String,
     /**
-     * The protocol-facing OAuth client ID. This may differ from {@link id} when Client ID Metadata Documents (CIMD) are
-     * used.
+     * The protocol-facing OAuth client ID. This may differ from {@link id} when Client ID Metadata
+     * Documents (CIMD) are used.
      */
-    val clientId: String? = null
+    val clientId: String? = null,
 ) : SdkResource()
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ListProjectsResponseItemCreatorApp(
     val app: ListProjectsResponseItemCreatorAppApp,
-    val type: ListProjectsResponseItemCreatorAppTypeEnum
+    val type: ListProjectsResponseItemCreatorAppTypeEnum,
 ) : SdkResource(), ListProjectsResponseItemCreator
 
 enum class ListProjectsResponseItemCreatorAppTypeEnum(@JsonValue val value: String) {
@@ -307,20 +580,22 @@ enum class ListProjectsResponseItemCreatorAppTypeEnum(@JsonValue val value: Stri
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 data class ListProjectsResponseItemCreatorIntegrationIntegration(
     val configurationId: String,
-    val integrationId: String
+    val integrationId: String,
 ) : SdkResource()
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ListProjectsResponseItemCreatorIntegration(
     val integration: ListProjectsResponseItemCreatorIntegrationIntegration,
-    val type: ListProjectsResponseItemCreatorIntegrationTypeEnum
+    val type: ListProjectsResponseItemCreatorIntegrationTypeEnum,
 ) : SdkResource(), ListProjectsResponseItemCreator
 
 enum class ListProjectsResponseItemCreatorIntegrationTypeEnum(@JsonValue val value: String) {
@@ -331,12 +606,14 @@ enum class ListProjectsResponseItemCreatorIntegrationTypeEnum(@JsonValue val val
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ListProjectsResponseItemCreatorSystem(
     val type: ListProjectsResponseItemCreatorSystemTypeEnum
 ) : SdkResource(), ListProjectsResponseItemCreator
@@ -349,8 +626,9 @@ enum class ListProjectsResponseItemCreatorSystemTypeEnum(@JsonValue val value: S
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
@@ -358,27 +636,29 @@ enum class ListProjectsResponseItemCreatorSystemTypeEnum(@JsonValue val value: S
 @JsonSubTypes(
     JsonSubTypes.Type(value = ListProjectsResponseItemCreatorUser::class, name = "user"),
     JsonSubTypes.Type(value = ListProjectsResponseItemCreatorApp::class, name = "app"),
-    JsonSubTypes.Type(value = ListProjectsResponseItemCreatorIntegration::class, name = "integration"),
-    JsonSubTypes.Type(value = ListProjectsResponseItemCreatorSystem::class, name = "system")
+    JsonSubTypes.Type(
+        value = ListProjectsResponseItemCreatorIntegration::class,
+        name = "integration",
+    ),
+    JsonSubTypes.Type(value = ListProjectsResponseItemCreatorSystem::class, name = "system"),
 )
 sealed interface ListProjectsResponseItemCreator
 
 data class ListProjectsResponseItemCreatorUserViaAppApp(
-    /**
-     * The internal ID of the Vercel App backing this principal.
-     */
+    /** The internal ID of the Vercel App backing this principal. */
     val id: String,
     /**
-     * The protocol-facing OAuth client ID. This may differ from {@link id} when Client ID Metadata Documents (CIMD) are
-     * used.
+     * The protocol-facing OAuth client ID. This may differ from {@link id} when Client ID Metadata
+     * Documents (CIMD) are used.
      */
-    val clientId: String? = null
+    val clientId: String? = null,
 ) : SdkResource()
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ListProjectsResponseItemCreatorUserViaApp(
     val app: ListProjectsResponseItemCreatorUserViaAppApp,
-    val type: ListProjectsResponseItemCreatorUserViaAppTypeEnum
+    val type: ListProjectsResponseItemCreatorUserViaAppTypeEnum,
 ) : SdkResource(), ListProjectsResponseItemCreatorUserVia
 
 enum class ListProjectsResponseItemCreatorUserViaAppTypeEnum(@JsonValue val value: String) {
@@ -389,20 +669,22 @@ enum class ListProjectsResponseItemCreatorUserViaAppTypeEnum(@JsonValue val valu
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 data class ListProjectsResponseItemCreatorUserViaIntegrationIntegration(
     val configurationId: String,
-    val integrationId: String
+    val integrationId: String,
 ) : SdkResource()
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ListProjectsResponseItemCreatorUserViaIntegration(
     val integration: ListProjectsResponseItemCreatorUserViaIntegrationIntegration,
-    val type: ListProjectsResponseItemCreatorUserViaIntegrationTypeEnum
+    val type: ListProjectsResponseItemCreatorUserViaIntegrationTypeEnum,
 ) : SdkResource(), ListProjectsResponseItemCreatorUserVia
 
 enum class ListProjectsResponseItemCreatorUserViaIntegrationTypeEnum(@JsonValue val value: String) {
@@ -413,25 +695,32 @@ enum class ListProjectsResponseItemCreatorUserViaIntegrationTypeEnum(@JsonValue 
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 @JsonTypeInfo(use = JsonTypeInfo.Id.NAME, property = "type", visible = true)
 @JsonSubTypes(
     JsonSubTypes.Type(value = ListProjectsResponseItemCreatorUserViaApp::class, name = "app"),
-    JsonSubTypes.Type(value = ListProjectsResponseItemCreatorUserViaIntegration::class, name = "integration")
+    JsonSubTypes.Type(
+        value = ListProjectsResponseItemCreatorUserViaIntegration::class,
+        name = "integration",
+    ),
 )
 sealed interface ListProjectsResponseItemCreatorUserVia
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ListProjectsResponseItemEnvItemContentHintRedisUrl(
     val storeId: String,
-    val type: ListProjectsResponseItemEnvItemContentHintRedisUrlTypeEnum
+    val type: ListProjectsResponseItemEnvItemContentHintRedisUrlTypeEnum,
 ) : SdkResource(), ListProjectsResponseItemEnvItemContentHint
 
-enum class ListProjectsResponseItemEnvItemContentHintRedisUrlTypeEnum(@JsonValue val value: String) {
+enum class ListProjectsResponseItemEnvItemContentHintRedisUrlTypeEnum(
+    @JsonValue val value: String
+) {
     REDIS_URL("redis-url");
 
     override fun toString() = value
@@ -439,18 +728,22 @@ enum class ListProjectsResponseItemEnvItemContentHintRedisUrlTypeEnum(@JsonValue
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ListProjectsResponseItemEnvItemContentHintRedisRestApiUrl(
     val storeId: String,
-    val type: ListProjectsResponseItemEnvItemContentHintRedisRestApiUrlTypeEnum
+    val type: ListProjectsResponseItemEnvItemContentHintRedisRestApiUrlTypeEnum,
 ) : SdkResource(), ListProjectsResponseItemEnvItemContentHint
 
-enum class ListProjectsResponseItemEnvItemContentHintRedisRestApiUrlTypeEnum(@JsonValue val value: String) {
+enum class ListProjectsResponseItemEnvItemContentHintRedisRestApiUrlTypeEnum(
+    @JsonValue val value: String
+) {
     REDIS_REST_API_URL("redis-rest-api-url");
 
     override fun toString() = value
@@ -458,18 +751,22 @@ enum class ListProjectsResponseItemEnvItemContentHintRedisRestApiUrlTypeEnum(@Js
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ListProjectsResponseItemEnvItemContentHintRedisRestApiToken(
     val storeId: String,
-    val type: ListProjectsResponseItemEnvItemContentHintRedisRestApiTokenTypeEnum
+    val type: ListProjectsResponseItemEnvItemContentHintRedisRestApiTokenTypeEnum,
 ) : SdkResource(), ListProjectsResponseItemEnvItemContentHint
 
-enum class ListProjectsResponseItemEnvItemContentHintRedisRestApiTokenTypeEnum(@JsonValue val value: String) {
+enum class ListProjectsResponseItemEnvItemContentHintRedisRestApiTokenTypeEnum(
+    @JsonValue val value: String
+) {
     REDIS_REST_API_TOKEN("redis-rest-api-token");
 
     override fun toString() = value
@@ -477,18 +774,22 @@ enum class ListProjectsResponseItemEnvItemContentHintRedisRestApiTokenTypeEnum(@
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ListProjectsResponseItemEnvItemContentHintRedisRestApiReadOnlyToken(
     val storeId: String,
-    val type: ListProjectsResponseItemEnvItemContentHintRedisRestApiReadOnlyTokenTypeEnum
+    val type: ListProjectsResponseItemEnvItemContentHintRedisRestApiReadOnlyTokenTypeEnum,
 ) : SdkResource(), ListProjectsResponseItemEnvItemContentHint
 
-enum class ListProjectsResponseItemEnvItemContentHintRedisRestApiReadOnlyTokenTypeEnum(@JsonValue val value: String) {
+enum class ListProjectsResponseItemEnvItemContentHintRedisRestApiReadOnlyTokenTypeEnum(
+    @JsonValue val value: String
+) {
     REDIS_REST_API_READ_ONLY_TOKEN("redis-rest-api-read-only-token");
 
     override fun toString() = value
@@ -496,18 +797,22 @@ enum class ListProjectsResponseItemEnvItemContentHintRedisRestApiReadOnlyTokenTy
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ListProjectsResponseItemEnvItemContentHintBlobReadWriteToken(
     val storeId: String,
-    val type: ListProjectsResponseItemEnvItemContentHintBlobReadWriteTokenTypeEnum
+    val type: ListProjectsResponseItemEnvItemContentHintBlobReadWriteTokenTypeEnum,
 ) : SdkResource(), ListProjectsResponseItemEnvItemContentHint
 
-enum class ListProjectsResponseItemEnvItemContentHintBlobReadWriteTokenTypeEnum(@JsonValue val value: String) {
+enum class ListProjectsResponseItemEnvItemContentHintBlobReadWriteTokenTypeEnum(
+    @JsonValue val value: String
+) {
     BLOB_READ_WRITE_TOKEN("blob-read-write-token");
 
     override fun toString() = value
@@ -515,18 +820,22 @@ enum class ListProjectsResponseItemEnvItemContentHintBlobReadWriteTokenTypeEnum(
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ListProjectsResponseItemEnvItemContentHintBlobStoreId(
     val storeId: String,
-    val type: ListProjectsResponseItemEnvItemContentHintBlobStoreIdTypeEnum
+    val type: ListProjectsResponseItemEnvItemContentHintBlobStoreIdTypeEnum,
 ) : SdkResource(), ListProjectsResponseItemEnvItemContentHint
 
-enum class ListProjectsResponseItemEnvItemContentHintBlobStoreIdTypeEnum(@JsonValue val value: String) {
+enum class ListProjectsResponseItemEnvItemContentHintBlobStoreIdTypeEnum(
+    @JsonValue val value: String
+) {
     BLOB_STORE_ID("blob-store-id");
 
     override fun toString() = value
@@ -534,18 +843,22 @@ enum class ListProjectsResponseItemEnvItemContentHintBlobStoreIdTypeEnum(@JsonVa
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ListProjectsResponseItemEnvItemContentHintBlobWebhookPublicKey(
     val storeId: String,
-    val type: ListProjectsResponseItemEnvItemContentHintBlobWebhookPublicKeyTypeEnum
+    val type: ListProjectsResponseItemEnvItemContentHintBlobWebhookPublicKeyTypeEnum,
 ) : SdkResource(), ListProjectsResponseItemEnvItemContentHint
 
-enum class ListProjectsResponseItemEnvItemContentHintBlobWebhookPublicKeyTypeEnum(@JsonValue val value: String) {
+enum class ListProjectsResponseItemEnvItemContentHintBlobWebhookPublicKeyTypeEnum(
+    @JsonValue val value: String
+) {
     BLOB_WEBHOOK_PUBLIC_KEY("blob-webhook-public-key");
 
     override fun toString() = value
@@ -553,18 +866,22 @@ enum class ListProjectsResponseItemEnvItemContentHintBlobWebhookPublicKeyTypeEnu
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ListProjectsResponseItemEnvItemContentHintPostgresUrl(
     val storeId: String,
-    val type: ListProjectsResponseItemEnvItemContentHintPostgresUrlTypeEnum
+    val type: ListProjectsResponseItemEnvItemContentHintPostgresUrlTypeEnum,
 ) : SdkResource(), ListProjectsResponseItemEnvItemContentHint
 
-enum class ListProjectsResponseItemEnvItemContentHintPostgresUrlTypeEnum(@JsonValue val value: String) {
+enum class ListProjectsResponseItemEnvItemContentHintPostgresUrlTypeEnum(
+    @JsonValue val value: String
+) {
     POSTGRES_URL("postgres-url");
 
     override fun toString() = value
@@ -572,18 +889,22 @@ enum class ListProjectsResponseItemEnvItemContentHintPostgresUrlTypeEnum(@JsonVa
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ListProjectsResponseItemEnvItemContentHintPostgresUrlNonPooling(
     val storeId: String,
-    val type: ListProjectsResponseItemEnvItemContentHintPostgresUrlNonPoolingTypeEnum
+    val type: ListProjectsResponseItemEnvItemContentHintPostgresUrlNonPoolingTypeEnum,
 ) : SdkResource(), ListProjectsResponseItemEnvItemContentHint
 
-enum class ListProjectsResponseItemEnvItemContentHintPostgresUrlNonPoolingTypeEnum(@JsonValue val value: String) {
+enum class ListProjectsResponseItemEnvItemContentHintPostgresUrlNonPoolingTypeEnum(
+    @JsonValue val value: String
+) {
     POSTGRES_URL_NON_POOLING("postgres-url-non-pooling");
 
     override fun toString() = value
@@ -591,18 +912,22 @@ enum class ListProjectsResponseItemEnvItemContentHintPostgresUrlNonPoolingTypeEn
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ListProjectsResponseItemEnvItemContentHintPostgresPrismaUrl(
     val storeId: String,
-    val type: ListProjectsResponseItemEnvItemContentHintPostgresPrismaUrlTypeEnum
+    val type: ListProjectsResponseItemEnvItemContentHintPostgresPrismaUrlTypeEnum,
 ) : SdkResource(), ListProjectsResponseItemEnvItemContentHint
 
-enum class ListProjectsResponseItemEnvItemContentHintPostgresPrismaUrlTypeEnum(@JsonValue val value: String) {
+enum class ListProjectsResponseItemEnvItemContentHintPostgresPrismaUrlTypeEnum(
+    @JsonValue val value: String
+) {
     POSTGRES_PRISMA_URL("postgres-prisma-url");
 
     override fun toString() = value
@@ -610,18 +935,22 @@ enum class ListProjectsResponseItemEnvItemContentHintPostgresPrismaUrlTypeEnum(@
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ListProjectsResponseItemEnvItemContentHintPostgresUser(
     val storeId: String,
-    val type: ListProjectsResponseItemEnvItemContentHintPostgresUserTypeEnum
+    val type: ListProjectsResponseItemEnvItemContentHintPostgresUserTypeEnum,
 ) : SdkResource(), ListProjectsResponseItemEnvItemContentHint
 
-enum class ListProjectsResponseItemEnvItemContentHintPostgresUserTypeEnum(@JsonValue val value: String) {
+enum class ListProjectsResponseItemEnvItemContentHintPostgresUserTypeEnum(
+    @JsonValue val value: String
+) {
     POSTGRES_USER("postgres-user");
 
     override fun toString() = value
@@ -629,18 +958,22 @@ enum class ListProjectsResponseItemEnvItemContentHintPostgresUserTypeEnum(@JsonV
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ListProjectsResponseItemEnvItemContentHintPostgresHost(
     val storeId: String,
-    val type: ListProjectsResponseItemEnvItemContentHintPostgresHostTypeEnum
+    val type: ListProjectsResponseItemEnvItemContentHintPostgresHostTypeEnum,
 ) : SdkResource(), ListProjectsResponseItemEnvItemContentHint
 
-enum class ListProjectsResponseItemEnvItemContentHintPostgresHostTypeEnum(@JsonValue val value: String) {
+enum class ListProjectsResponseItemEnvItemContentHintPostgresHostTypeEnum(
+    @JsonValue val value: String
+) {
     POSTGRES_HOST("postgres-host");
 
     override fun toString() = value
@@ -648,18 +981,22 @@ enum class ListProjectsResponseItemEnvItemContentHintPostgresHostTypeEnum(@JsonV
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ListProjectsResponseItemEnvItemContentHintPostgresPassword(
     val storeId: String,
-    val type: ListProjectsResponseItemEnvItemContentHintPostgresPasswordTypeEnum
+    val type: ListProjectsResponseItemEnvItemContentHintPostgresPasswordTypeEnum,
 ) : SdkResource(), ListProjectsResponseItemEnvItemContentHint
 
-enum class ListProjectsResponseItemEnvItemContentHintPostgresPasswordTypeEnum(@JsonValue val value: String) {
+enum class ListProjectsResponseItemEnvItemContentHintPostgresPasswordTypeEnum(
+    @JsonValue val value: String
+) {
     POSTGRES_PASSWORD("postgres-password");
 
     override fun toString() = value
@@ -667,13 +1004,15 @@ enum class ListProjectsResponseItemEnvItemContentHintPostgresPasswordTypeEnum(@J
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ListProjectsResponseItemEnvItemContentHintPostgresDatabase(
     val storeId: String,
-    val type: ListProjectsResponseItemEnvItemContentHintPostgresDatabaseTypeEnum
+    val type: ListProjectsResponseItemEnvItemContentHintPostgresDatabaseTypeEnum,
 ) : SdkResource(), ListProjectsResponseItemEnvItemContentHint

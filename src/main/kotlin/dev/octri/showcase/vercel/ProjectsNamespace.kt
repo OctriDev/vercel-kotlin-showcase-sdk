@@ -28,12 +28,13 @@ import dev.octri.showcase.vercel.models.UpdateProjectDomainRedirectStatusCodeEnu
 
 class ProjectsNamespace(private val clientConfig: ClientConfig) {
     /**
-     * Lists projects belonging to the authenticated user or a team, with pagination and filters for project updates,
-     * repositories, configuration, and build settings. Use `from`, `since`, and `until` to filter by update time, or
-     * `search` to match project names. The `teamId` or `slug` query parameter scopes the request to a team.
+     * Lists projects belonging to the authenticated user or a team, with pagination and filters for
+     * project updates, repositories, configuration, and build settings. Use `from`, `since`, and
+     * `until` to filter by update time, or `search` to match project names. The `teamId` or `slug`
+     * query parameter scopes the request to a team.
      *
-     * Allows to retrieve the list of projects of the authenticated user or team. The list will be paginated and the
-     * provided query parameters allow filtering the returned projects.
+     * Allows to retrieve the list of projects of the authenticated user or team. The list will be
+     * paginated and the provided query parameters allow filtering the returned projects.
      */
     suspend fun list(
         from: String? = null,
@@ -55,7 +56,7 @@ class ProjectsNamespace(private val clientConfig: ClientConfig) {
         buildQueueConfiguration: ListProjectsBuildQueueConfiguration? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ListProjectsResponse {
         return dev.octri.showcase.vercel.methods.Projects.listProjects(
             clientConfig,
@@ -78,14 +79,14 @@ class ProjectsNamespace(private val clientConfig: ClientConfig) {
             buildQueueConfiguration,
             teamId,
             slug,
-            options
+            options,
         )
     }
 
     /**
-     * Retrieves the OpenTelemetry trace associated with a Vercel CLI request. Provide the project identifier and
-     * request identifier to locate the trace. The response includes the trace spans and identifier, and may include
-     * resource data and a root span identifier.
+     * Retrieves the OpenTelemetry trace associated with a Vercel CLI request. Provide the project
+     * identifier and request identifier to locate the trace. The response includes the trace spans
+     * and identifier, and may include resource data and a root span identifier.
      *
      * Returns the OTEL trace for a given Vercel CLI request.
      */
@@ -94,7 +95,7 @@ class ProjectsNamespace(private val clientConfig: ClientConfig) {
         requestId: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.vercel.methods.Projects.GetProjectTraceResponse {
         return dev.octri.showcase.vercel.methods.Projects.getProjectTrace(
             clientConfig,
@@ -102,18 +103,18 @@ class ProjectsNamespace(private val clientConfig: ClientConfig) {
             requestId,
             teamId,
             slug,
-            options
+            options,
         )
     }
 
     /**
-     * Creates a project with a required `name` and optional settings for its framework, build commands, environment
-     * variables, Git connection, and sandbox regions. Supply only the settings you want to configure; supported build
-     * and install commands can be detected automatically when set to `null`. A 200 response returns the created project
-     * object.
+     * Creates a project with a required `name` and optional settings for its framework, build
+     * commands, environment variables, Git connection, and sandbox regions. Supply only the
+     * settings you want to configure; supported build and install commands can be detected
+     * automatically when set to `null`. A 200 response returns the created project object.
      *
-     * Allows to create a new project with the provided configuration. It only requires the project `name` but more
-     * configuration can be provided to override the defaults.
+     * Allows to create a new project with the provided configuration. It only requires the project
+     * `name` but more configuration can be provided to override the defaults.
      */
     suspend fun create(
         name: String,
@@ -126,23 +127,30 @@ class ProjectsNamespace(private val clientConfig: ClientConfig) {
         buildCommand: String? = null,
         commandForIgnoringBuildStep: String? = null,
         devCommand: String? = null,
-        environmentVariables: List<dev.octri.showcase.vercel.methods.Projects.CreateProjectEnvironmentVariablesItem>? =
+        environmentVariables:
+            List<
+                dev.octri.showcase.vercel.methods.Projects.CreateProjectEnvironmentVariablesItem
+            >? =
             null,
         framework: Any? = null,
-        gitRepository: dev.octri.showcase.vercel.methods.Projects.CreateProjectGitRepository? = null,
+        gitRepository: dev.octri.showcase.vercel.methods.Projects.CreateProjectGitRepository? =
+            null,
         installCommand: String? = null,
         skipGitConnectDuringLink: Boolean? = null,
-        ssoProtection: dev.octri.showcase.vercel.methods.Projects.CreateProjectSsoProtection? = null,
+        ssoProtection: dev.octri.showcase.vercel.methods.Projects.CreateProjectSsoProtection? =
+            null,
         sandbox: dev.octri.showcase.vercel.methods.Projects.CreateProjectSandbox? = null,
         outputDirectory: String? = null,
         publicSource: Boolean? = null,
         rootDirectory: String? = null,
         serverlessFunctionRegion: String? = null,
         serverlessFunctionZeroConfigFailover: Boolean? = null,
-        oidcTokenConfig: dev.octri.showcase.vercel.methods.Projects.CreateProjectOidcTokenConfig? = null,
+        oidcTokenConfig: dev.octri.showcase.vercel.methods.Projects.CreateProjectOidcTokenConfig? =
+            null,
         enableAffectedProjectsDeployments: Boolean? = null,
-        resourceConfig: dev.octri.showcase.vercel.methods.Projects.CreateProjectResourceConfig? = null,
-        options: RequestOptions? = null
+        resourceConfig: dev.octri.showcase.vercel.methods.Projects.CreateProjectResourceConfig? =
+            null,
+        options: RequestOptions? = null,
     ): dev.octri.showcase.vercel.methods.Projects.CreateProjectResponse {
         return dev.octri.showcase.vercel.methods.Projects.createProject(
             clientConfig,
@@ -171,13 +179,14 @@ class ProjectsNamespace(private val clientConfig: ClientConfig) {
             oidcTokenConfig,
             enableAffectedProjectsDeployments,
             resourceConfig,
-            options
+            options,
         )
     }
 
     /**
-     * Creates an OIDC token for a project identified by its ID or name. Provide the project identifier and optionally
-     * specify a `source` to identify what is calling the endpoint. The response contains the generated token.
+     * Creates an OIDC token for a project identified by its ID or name. Provide the project
+     * identifier and optionally specify a `source` to identify what is calling the endpoint. The
+     * response contains the generated token.
      *
      * Generates an OIDC token for the project and returns it.
      */
@@ -186,7 +195,7 @@ class ProjectsNamespace(private val clientConfig: ClientConfig) {
         teamId: String? = null,
         slug: String? = null,
         source: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.vercel.methods.Projects.GetProjectTokenResponse {
         return dev.octri.showcase.vercel.methods.Projects.getProjectToken(
             clientConfig,
@@ -194,24 +203,24 @@ class ProjectsNamespace(private val clientConfig: ClientConfig) {
             teamId,
             slug,
             source,
-            options
+            options,
         )
     }
 
     /**
-     * Creates a short-lived HS256 JWT scoped to a deployment hostname. Supply the project identifier and deployment
-     * hostname in the request body to define the token scope. The Vercel CLI presents the token to the proxy with
-     * requests it wants traced.
+     * Creates a short-lived HS256 JWT scoped to a deployment hostname. Supply the project
+     * identifier and deployment hostname in the request body to define the token scope. The Vercel
+     * CLI presents the token to the proxy with requests it wants traced.
      *
-     * Mints a short-lived HS256 JWT scoped to a deployment hostname. The Vercel CLI presents this JWT to the Vercel
-     * proxy on requests it wants traced.
+     * Mints a short-lived HS256 JWT scoped to a deployment hostname. The Vercel CLI presents this
+     * JWT to the Vercel proxy on requests it wants traced.
      */
     suspend fun createTraceSession(
         projectId: String,
         hostname: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.vercel.methods.Projects.CreateTraceSessionResponse {
         return dev.octri.showcase.vercel.methods.Projects.createTraceSession(
             clientConfig,
@@ -219,42 +228,53 @@ class ProjectsNamespace(private val clientConfig: ClientConfig) {
             hostname,
             teamId,
             slug,
-            options
+            options,
         )
     }
 
     /**
-     * Retrieves project information using the project's ID or name. Use the `teamId` or `slug` query parameter to make
-     * the request on behalf of a team.
+     * Retrieves project information using the project's ID or name. Use the `teamId` or `slug`
+     * query parameter to make the request on behalf of a team.
      *
-     * Get the information for a specific project by passing either the project `id` or `name` in the URL.
+     * Get the information for a specific project by passing either the project `id` or `name` in
+     * the URL.
      */
     suspend fun get(
         idOrName: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.vercel.methods.Projects.GetProjectsResponse {
-        return dev.octri.showcase.vercel.methods.Projects.getProjects(clientConfig, idOrName, teamId, slug, options)
+        return dev.octri.showcase.vercel.methods.Projects.getProjects(
+            clientConfig,
+            idOrName,
+            teamId,
+            slug,
+            options,
+        )
     }
 
     /**
-     * Updates configuration fields for a project identified by its ID or name. Submit the settings you want to change;
-     * supported build and install commands can be set to `null` for automatic detection. The response contains the
-     * updated project object.
+     * Updates configuration fields for a project identified by its ID or name. Submit the settings
+     * you want to change; supported build and install commands can be set to `null` for automatic
+     * detection. The response contains the updated project object.
      *
      * Update the fields of a project using either its `name` or `id`.
      */
     suspend fun update(
         request: dev.octri.showcase.vercel.methods.Projects.UpdateProjectRequest,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.vercel.methods.Projects.UpdateProjectResponse {
-        return dev.octri.showcase.vercel.methods.Projects.updateProject(clientConfig, request, options)
+        return dev.octri.showcase.vercel.methods.Projects.updateProject(
+            clientConfig,
+            request,
+            options,
+        )
     }
 
     /**
-     * Deletes a project identified by its ID or name. Use the `teamId` or `slug` query parameter to make the request on
-     * behalf of a team. A 204 response confirms the project was removed.
+     * Deletes a project identified by its ID or name. Use the `teamId` or `slug` query parameter to
+     * make the request on behalf of a team. A 204 response confirms the project was removed.
      *
      * Delete a specific project by passing either the project `id` or `name` in the URL.
      */
@@ -262,28 +282,35 @@ class ProjectsNamespace(private val clientConfig: ClientConfig) {
         idOrName: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
-        return dev.octri.showcase.vercel.methods.Projects.deleteProject(clientConfig, idOrName, teamId, slug, options)
+        return dev.octri.showcase.vercel.methods.Projects.deleteProject(
+            clientConfig,
+            idOrName,
+            teamId,
+            slug,
+            options,
+        )
     }
 
     /**
-     * Uploads an image to use as the avatar for a project identified by its ID or name. Send the raw image bytes and
-     * declare the image type with the `Content-Type` header; accepted formats are JPG, PNG, and SVG. SVG images are
-     * sanitized and optimized before storage, and the response returns the updated project.
+     * Uploads an image to use as the avatar for a project identified by its ID or name. Send the
+     * raw image bytes and declare the image type with the `Content-Type` header; accepted formats
+     * are JPG, PNG, and SVG. SVG images are sanitized and optimized before storage, and the
+     * response returns the updated project.
      *
-     * Upload an image as the avatar of the project identified by `idOrName`. The request body is the raw bytes of a
-     * JPG, PNG, or SVG image; the `Content-Type` header must declare which. SVG payloads are sanitized and optimized
-     * server-side before storage. The final SHA-1 of the stored bytes becomes the project's `avatar` value. The actual
-     * upload pipeline (validation, sanitization, S3 write, conditional `updateProject`, and event emission) lives in
-     * the shared…
+     * Upload an image as the avatar of the project identified by `idOrName`. The request body is
+     * the raw bytes of a JPG, PNG, or SVG image; the `Content-Type` header must declare which. SVG
+     * payloads are sanitized and optimized server-side before storage. The final SHA-1 of the
+     * stored bytes becomes the project's `avatar` value. The actual upload pipeline (validation,
+     * sanitization, S3 write, conditional `updateProject`, and event emission) lives in the shared…
      */
     suspend fun uploadAvatar(
         idOrName: String,
         teamId: String? = null,
         slug: String? = null,
         body: ByteArray? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.vercel.methods.Projects.UploadProjectAvatarResponse {
         return dev.octri.showcase.vercel.methods.Projects.uploadProjectAvatar(
             clientConfig,
@@ -291,38 +318,39 @@ class ProjectsNamespace(private val clientConfig: ClientConfig) {
             teamId,
             slug,
             body,
-            options
+            options,
         )
     }
 
     /**
-     * Removes the avatar assignment from a project identified by its ID or name. This clears the project's avatar field
-     * so a later production deployment can run avatar auto-detection again, but it does not delete the stored image.
-     * The response returns the updated project.
+     * Removes the avatar assignment from a project identified by its ID or name. This clears the
+     * project's avatar field so a later production deployment can run avatar auto-detection again,
+     * but it does not delete the stored image. The response returns the updated project.
      *
-     * Remove the avatar of the project identified by `idOrName`. Deletes the chosen avatar field so the next production
-     * deploy can run auto-detection again. Does not delete the stored image.
+     * Remove the avatar of the project identified by `idOrName`. Deletes the chosen avatar field so
+     * the next production deploy can run auto-detection again. Does not delete the stored image.
      */
     suspend fun deleteAvatar(
         idOrName: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.vercel.methods.Projects.DeleteProjectAvatarResponse {
         return dev.octri.showcase.vercel.methods.Projects.deleteProjectAvatar(
             clientConfig,
             idOrName,
             teamId,
             slug,
-            options
+            options,
         )
     }
 
     /**
-     * Lists domains associated with a project. Use the query parameters to filter by environment, branch, redirect, or
-     * verification status, and to control the result limit and sort order.
+     * Lists domains associated with a project. Use the query parameters to filter by environment,
+     * branch, redirect, or verification status, and to control the result limit and sort order.
      *
-     * Retrieve the domains associated with a given project by passing either the project `id` or `name` in the URL.
+     * Retrieve the domains associated with a given project by passing either the project `id` or
+     * `name` in the URL.
      */
     suspend fun listDomains(
         idOrName: String,
@@ -339,7 +367,7 @@ class ProjectsNamespace(private val clientConfig: ClientConfig) {
         order: ListProjectsDomainsOrder? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ListProjectsDomainsResponse {
         return dev.octri.showcase.vercel.methods.Projects.listProjectsDomains(
             clientConfig,
@@ -357,13 +385,13 @@ class ProjectsNamespace(private val clientConfig: ClientConfig) {
             order,
             teamId,
             slug,
-            options
+            options,
         )
     }
 
     /**
-     * Retrieves a domain associated with a project. Use the project identifier or name and the domain name to identify
-     * the domain and inspect its configuration and verification status.
+     * Retrieves a domain associated with a project. Use the project identifier or name and the
+     * domain name to identify the domain and inspect its configuration and verification status.
      *
      * Get project domain by project id/name and domain name.
      */
@@ -372,7 +400,7 @@ class ProjectsNamespace(private val clientConfig: ClientConfig) {
         domain: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.vercel.methods.Projects.GetProjectDomainResponse {
         return dev.octri.showcase.vercel.methods.Projects.getProjectDomain(
             clientConfig,
@@ -380,15 +408,17 @@ class ProjectsNamespace(private val clientConfig: ClientConfig) {
             domain,
             teamId,
             slug,
-            options
+            options,
         )
     }
 
     /**
-     * Updates a project domain’s configuration, including its Git branch association and redirect settings. Supply only
-     * the configuration fields you want to change; `redirectStatusCode` accepts 301, 302, 307, 308, or null.
+     * Updates a project domain’s configuration, including its Git branch association and redirect
+     * settings. Supply only the configuration fields you want to change; `redirectStatusCode`
+     * accepts 301, 302, 307, 308, or null.
      *
-     * Update a project domain's configuration, including the name, git branch and redirect of the domain.
+     * Update a project domain's configuration, including the name, git branch and redirect of the
+     * domain.
      */
     suspend fun updateDomain(
         idOrName: String,
@@ -398,7 +428,7 @@ class ProjectsNamespace(private val clientConfig: ClientConfig) {
         gitBranch: String? = null,
         redirect: String? = null,
         redirectStatusCode: UpdateProjectDomainRedirectStatusCodeEnum? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.vercel.methods.Projects.UpdateProjectDomainResponse {
         return dev.octri.showcase.vercel.methods.Projects.updateProjectDomain(
             clientConfig,
@@ -409,16 +439,16 @@ class ProjectsNamespace(private val clientConfig: ClientConfig) {
             gitBranch,
             redirect,
             redirectStatusCode,
-            options
+            options,
         )
     }
 
     /**
-     * Removes a domain from a project. Set `removeRedirects` to also remove project domains that redirect to the domain
-     * being deleted.
+     * Removes a domain from a project. Set `removeRedirects` to also remove project domains that
+     * redirect to the domain being deleted.
      *
-     * Remove a domain from a project by passing the domain name and by specifying the project by either passing the
-     * project `id` or `name` in the URL.
+     * Remove a domain from a project by passing the domain name and by specifying the project by
+     * either passing the project `id` or `name` in the URL.
      */
     suspend fun removeDomain(
         idOrName: String,
@@ -426,7 +456,7 @@ class ProjectsNamespace(private val clientConfig: ClientConfig) {
         teamId: String? = null,
         slug: String? = null,
         removeRedirects: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Map<String, Any> {
         return dev.octri.showcase.vercel.methods.Projects.removeProjectDomain(
             clientConfig,
@@ -435,20 +465,21 @@ class ProjectsNamespace(private val clientConfig: ClientConfig) {
             teamId,
             slug,
             removeRedirects,
-            options
+            options,
         )
     }
 
     /**
-     * Creates a project-domain association for a project. Provide the domain name and optionally configure its Git
-     * branch, custom environment, or redirect; an unverified domain must complete the returned verification challenge
-     * before it can be used as an alias.
+     * Creates a project-domain association for a project. Provide the domain name and optionally
+     * configure its Git branch, custom environment, or redirect; an unverified domain must complete
+     * the returned verification challenge before it can be used as an alias.
      *
-     * Add a domain to the project by passing its domain name and by specifying the project by either passing the
-     * project `id` or `name` in the URL. If the domain is not yet verified to be used on this project, the request will
-     * return `verified = false`, and the domain will need to be verified according to the `verification` challenge via
-     * `POST /projects/:idOrName/domains/:domain/verify`. If the domain already exists on the project, the request will
-     * fail with a `400` status code.
+     * Add a domain to the project by passing its domain name and by specifying the project by
+     * either passing the project `id` or `name` in the URL. If the domain is not yet verified to be
+     * used on this project, the request will return `verified = false`, and the domain will need to
+     * be verified according to the `verification` challenge via `POST
+     * /projects/:idOrName/domains/:domain/verify`. If the domain already exists on the project, the
+     * request will fail with a `400` status code.
      */
     suspend fun addDomain(
         idOrName: String,
@@ -459,7 +490,7 @@ class ProjectsNamespace(private val clientConfig: ClientConfig) {
         customEnvironmentId: String? = null,
         redirect: String? = null,
         redirectStatusCode: AddProjectDomainRedirectStatusCodeEnum? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.vercel.methods.Projects.AddProjectDomainResponse {
         return dev.octri.showcase.vercel.methods.Projects.addProjectDomain(
             clientConfig,
@@ -471,17 +502,17 @@ class ProjectsNamespace(private val clientConfig: ClientConfig) {
             customEnvironmentId,
             redirect,
             redirectStatusCode,
-            options
+            options,
         )
     }
 
     /**
-     * Moves a domain from one project to another and can move the domain's redirects with it. Supply the target
-     * `projectId`; optionally set `gitBranch`, `redirect`, or `redirectStatusCode` to configure the domain on the
-     * destination project.
+     * Moves a domain from one project to another and can move the domain's redirects with it.
+     * Supply the target `projectId`; optionally set `gitBranch`, `redirect`, or
+     * `redirectStatusCode` to configure the domain on the destination project.
      *
-     * Move one project's domain to another project. Also allows the move of all redirects pointed to that domain in the
-     * same project.
+     * Move one project's domain to another project. Also allows the move of all redirects pointed
+     * to that domain in the same project.
      */
     suspend fun moveDomain(
         idOrName: String,
@@ -492,7 +523,7 @@ class ProjectsNamespace(private val clientConfig: ClientConfig) {
         gitBranch: String? = null,
         redirect: String? = null,
         redirectStatusCode: MoveProjectDomainRedirectStatusCodeEnum? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.vercel.methods.Projects.MoveProjectDomainResponse {
         return dev.octri.showcase.vercel.methods.Projects.moveProjectDomain(
             clientConfig,
@@ -504,23 +535,24 @@ class ProjectsNamespace(private val clientConfig: ClientConfig) {
             gitBranch,
             redirect,
             redirectStatusCode,
-            options
+            options,
         )
     }
 
     /**
-     * Verifies a project domain by checking its verification challenge when the domain is not yet verified. Use this
-     * operation after completing one of the challenges associated with the domain.
+     * Verifies a project domain by checking its verification challenge when the domain is not yet
+     * verified. Use this operation after completing one of the challenges associated with the
+     * domain.
      *
-     * Attempts to verify a project domain with `verified = false` by checking the correctness of the project domain's
-     * `verification` challenge.
+     * Attempts to verify a project domain with `verified = false` by checking the correctness of
+     * the project domain's `verification` challenge.
      */
     suspend fun verifyDomain(
         idOrName: String,
         domain: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.vercel.methods.Projects.VerifyProjectDomainResponse {
         return dev.octri.showcase.vercel.methods.Projects.verifyProjectDomain(
             clientConfig,
@@ -528,16 +560,17 @@ class ProjectsNamespace(private val clientConfig: ClientConfig) {
             domain,
             teamId,
             slug,
-            options
+            options,
         )
     }
 
     /**
-     * Lists environment variables for a project, identified by its project ID or name. Use `gitBranch` to filter
-     * preview-target variables by branch, or select a custom environment with `customEnvironmentId` or
-     * `customEnvironmentSlug`.
+     * Lists environment variables for a project, identified by its project ID or name. Use
+     * `gitBranch` to filter preview-target variables by branch, or select a custom environment with
+     * `customEnvironmentId` or `customEnvironmentSlug`.
      *
-     * Retrieve the environment variables for a given project by passing either the project `id` or `name` in the URL.
+     * Retrieve the environment variables for a given project by passing either the project `id` or
+     * `name` in the URL.
      */
     suspend fun filterEnvs(
         idOrName: String,
@@ -548,7 +581,7 @@ class ProjectsNamespace(private val clientConfig: ClientConfig) {
         customEnvironmentSlug: String? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): FilterProjectEnvsResponse {
         return dev.octri.showcase.vercel.methods.Projects.filterProjectEnvs(
             clientConfig,
@@ -560,18 +593,19 @@ class ProjectsNamespace(private val clientConfig: ClientConfig) {
             customEnvironmentSlug,
             teamId,
             slug,
-            options
+            options,
         )
     }
 
     /**
-     * Creates one or more environment variables for a project. Provide `key`, `value`, and `type`, and specify either
-     * `target` or `customEnvironmentIds`; use `upsert` to update an existing variable instead of creating a duplicate.
+     * Creates one or more environment variables for a project. Provide `key`, `value`, and `type`,
+     * and specify either `target` or `customEnvironmentIds`; use `upsert` to update an existing
+     * variable instead of creating a duplicate.
      *
-     * Create one or more environment variables for a project by passing its `key`, `value`, `type` and `target` and by
-     * specifying the project by either passing the project `id` or `name` in the URL. If you include `upsert=true` as a
-     * query parameter, a new environment variable will not be created if it already exists but, the existing variable's
-     * value will be updated.
+     * Create one or more environment variables for a project by passing its `key`, `value`, `type`
+     * and `target` and by specifying the project by either passing the project `id` or `name` in
+     * the URL. If you include `upsert=true` as a query parameter, a new environment variable will
+     * not be created if it already exists but, the existing variable's value will be updated.
      */
     suspend fun createEnv(
         idOrName: String,
@@ -579,7 +613,7 @@ class ProjectsNamespace(private val clientConfig: ClientConfig) {
         upsert: String? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.vercel.methods.Projects.CreateProjectEnvResponse {
         return dev.octri.showcase.vercel.methods.Projects.createProjectEnv(
             clientConfig,
@@ -588,13 +622,14 @@ class ProjectsNamespace(private val clientConfig: ClientConfig) {
             upsert,
             teamId,
             slug,
-            options
+            options,
         )
     }
 
     /**
-     * Retrieves an environment variable for a project, including its decrypted value when available. Use the project
-     * identifier or name together with the environment variable's unique ID to select the variable.
+     * Retrieves an environment variable for a project, including its decrypted value when
+     * available. Use the project identifier or name together with the environment variable's unique
+     * ID to select the variable.
      *
      * Retrieve the environment variable for a given project.
      */
@@ -603,7 +638,7 @@ class ProjectsNamespace(private val clientConfig: ClientConfig) {
         id: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): GetProjectEnvResponse {
         return dev.octri.showcase.vercel.methods.Projects.getProjectEnv(
             clientConfig,
@@ -611,16 +646,17 @@ class ProjectsNamespace(private val clientConfig: ClientConfig) {
             id,
             teamId,
             slug,
-            options
+            options,
         )
     }
 
     /**
-     * Deletes a specific environment variable from a project. Identify the project and variable in the path, and use
-     * `customEnvironmentId` when the removal applies to a particular custom environment.
+     * Deletes a specific environment variable from a project. Identify the project and variable in
+     * the path, and use `customEnvironmentId` when the removal applies to a particular custom
+     * environment.
      *
-     * Delete a specific environment variable for a given project by passing the environment variable identifier and
-     * either passing the project `id` or `name` in the URL.
+     * Delete a specific environment variable for a given project by passing the environment
+     * variable identifier and either passing the project `id` or `name` in the URL.
      */
     suspend fun removeEnv(
         idOrName: String,
@@ -628,7 +664,7 @@ class ProjectsNamespace(private val clientConfig: ClientConfig) {
         customEnvironmentId: String? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): RemoveProjectEnvResponse {
         return dev.octri.showcase.vercel.methods.Projects.removeProjectEnv(
             clientConfig,
@@ -637,16 +673,17 @@ class ProjectsNamespace(private val clientConfig: ClientConfig) {
             customEnvironmentId,
             teamId,
             slug,
-            options
+            options,
         )
     }
 
     /**
-     * Updates an environment variable belonging to a project. Send only the properties you want to change, such as
-     * `value`, `target`, or `comment`; the schema does not require any particular body property.
+     * Updates an environment variable belonging to a project. Send only the properties you want to
+     * change, such as `value`, `target`, or `comment`; the schema does not require any particular
+     * body property.
      *
-     * Edit a specific environment variable for a given project by passing the environment variable identifier and
-     * either passing the project `id` or `name` in the URL.
+     * Edit a specific environment variable for a given project by passing the environment variable
+     * identifier and either passing the project `id` or `name` in the URL.
      */
     suspend fun editEnv(
         idOrName: String,
@@ -660,7 +697,7 @@ class ProjectsNamespace(private val clientConfig: ClientConfig) {
         value: String? = null,
         customEnvironmentIds: List<String>? = null,
         comment: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.vercel.methods.Projects.EditProjectEnvResponse {
         return dev.octri.showcase.vercel.methods.Projects.editProjectEnv(
             clientConfig,
@@ -675,13 +712,13 @@ class ProjectsNamespace(private val clientConfig: ClientConfig) {
             value,
             customEnvironmentIds,
             comment,
-            options
+            options,
         )
     }
 
     /**
-     * Deletes multiple environment variables from a project in one request. Provide their IDs in the `ids` array, which
-     * must contain between 1 and 1,000 entries.
+     * Deletes multiple environment variables from a project in one request. Provide their IDs in
+     * the `ids` array, which must contain between 1 and 1,000 entries.
      *
      * Delete multiple environment variables for a given project in a single batch operation.
      */
@@ -690,7 +727,7 @@ class ProjectsNamespace(private val clientConfig: ClientConfig) {
         ids: List<String>,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.vercel.methods.Projects.BatchRemoveProjectEnvResponse {
         return dev.octri.showcase.vercel.methods.Projects.batchRemoveProjectEnv(
             clientConfig,
@@ -698,20 +735,22 @@ class ProjectsNamespace(private val clientConfig: ClientConfig) {
             ids,
             teamId,
             slug,
-            options
+            options,
         )
     }
 
     /**
-     * Creates a request to transfer a project from one team to another. Use `idOrName` to identify the project, and
-     * optionally provide callback details to receive a signed webhook when the transfer is accepted. The response
-     * includes a transfer code that remains valid for 24 hours and can be used by another team to accept the request.
+     * Creates a request to transfer a project from one team to another. Use `idOrName` to identify
+     * the project, and optionally provide callback details to receive a signed webhook when the
+     * transfer is accepted. The response includes a transfer code that remains valid for 24 hours
+     * and can be used by another team to accept the request.
      *
-     * Initiates a project transfer request from one team to another. Returns a `code` that remains valid for 24 hours
-     * and can be used to accept the transfer request by another team using the `PUT /projects/transfer-request/:code`
-     * endpoint. Users can also accept the project transfer request using the claim URL: `vercel.com
-     * &returnUrl=<returnUrl>`. The `code` parameter specifies the project transfer request code generated using this
-     * endpoint. The `returnUrl` parameter redirects…
+     * Initiates a project transfer request from one team to another. Returns a `code` that remains
+     * valid for 24 hours and can be used to accept the transfer request by another team using the
+     * `PUT /projects/transfer-request/:code` endpoint. Users can also accept the project transfer
+     * request using the claim URL: `vercel.com &returnUrl=<returnUrl>`. The `code` parameter
+     * specifies the project transfer request code generated using this endpoint. The `returnUrl`
+     * parameter redirects…
      */
     suspend fun createTransferRequest(
         idOrName: String,
@@ -719,7 +758,7 @@ class ProjectsNamespace(private val clientConfig: ClientConfig) {
         slug: String? = null,
         callbackUrl: String? = null,
         callbackSecret: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.vercel.methods.Projects.CreateProjectTransferRequestResponse {
         return dev.octri.showcase.vercel.methods.Projects.createProjectTransferRequest(
             clientConfig,
@@ -728,26 +767,29 @@ class ProjectsNamespace(private val clientConfig: ClientConfig) {
             slug,
             callbackUrl,
             callbackSecret,
-            options
+            options,
         )
     }
 
     /**
-     * Accepts a project transfer request initiated by another team. Use the `code` from the transfer request and
-     * optionally set the new project name, paid features, or accepted policies. The transfer response includes the
-     * project name and details about partner calls, resource transfer errors, and transferred stores.
+     * Accepts a project transfer request initiated by another team. Use the `code` from the
+     * transfer request and optionally set the new project name, paid features, or accepted
+     * policies. The transfer response includes the project name and details about partner calls,
+     * resource transfer errors, and transferred stores.
      *
-     * Accept a project transfer request initated by another team. The `code` is generated using the `POST
-     * /projects/:idOrName/transfer-request` endpoint.
+     * Accept a project transfer request initated by another team. The `code` is generated using the
+     * `POST /projects/:idOrName/transfer-request` endpoint.
      */
     suspend fun acceptTransferRequest(
         code: String,
         teamId: String? = null,
         slug: String? = null,
         newProjectName: String? = null,
-        paidFeatures: dev.octri.showcase.vercel.methods.Projects.AcceptProjectTransferRequestPaidFeatures? = null,
+        paidFeatures:
+            dev.octri.showcase.vercel.methods.Projects.AcceptProjectTransferRequestPaidFeatures? =
+            null,
         acceptedPolicies: Map<String, Map<String, Any>>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.vercel.methods.Projects.AcceptProjectTransferRequestResponse {
         return dev.octri.showcase.vercel.methods.Projects.acceptProjectTransferRequest(
             clientConfig,
@@ -757,14 +799,15 @@ class ProjectsNamespace(private val clientConfig: ClientConfig) {
             newProjectName,
             paidFeatures,
             acceptedPolicies,
-            options
+            options,
         )
     }
 
     /**
-     * Updates a project's deployment protection automation bypass settings. Use `generate` to create a bypass, `revoke`
-     * to revoke one and optionally regenerate it, or `update` to change an existing bypass. If none of these actions is
-     * provided, the API generates a new random secret.
+     * Updates a project's deployment protection automation bypass settings. Use `generate` to
+     * create a bypass, `revoke` to revoke one and optionally regenerate it, or `update` to change
+     * an existing bypass. If none of these actions is provided, the API generates a new random
+     * secret.
      *
      * Update the deployment protection automation bypass for a project
      */
@@ -772,10 +815,14 @@ class ProjectsNamespace(private val clientConfig: ClientConfig) {
         idOrName: String,
         teamId: String? = null,
         slug: String? = null,
-        revoke: dev.octri.showcase.vercel.methods.Projects.UpdateProjectProtectionBypassRevoke? = null,
-        generate: dev.octri.showcase.vercel.methods.Projects.UpdateProjectProtectionBypassGenerate? = null,
-        update: dev.octri.showcase.vercel.methods.Projects.UpdateProjectProtectionBypassUpdate? = null,
-        options: RequestOptions? = null
+        revoke: dev.octri.showcase.vercel.methods.Projects.UpdateProjectProtectionBypassRevoke? =
+            null,
+        generate:
+            dev.octri.showcase.vercel.methods.Projects.UpdateProjectProtectionBypassGenerate? =
+            null,
+        update: dev.octri.showcase.vercel.methods.Projects.UpdateProjectProtectionBypassUpdate? =
+            null,
+        options: RequestOptions? = null,
     ): dev.octri.showcase.vercel.methods.Projects.UpdateProjectProtectionBypassResponse {
         return dev.octri.showcase.vercel.methods.Projects.updateProjectProtectionBypass(
             clientConfig,
@@ -785,14 +832,15 @@ class ProjectsNamespace(private val clientConfig: ClientConfig) {
             revoke,
             generate,
             update,
-            options
+            options,
         )
     }
 
     /**
-     * Requests a rollback that points production traffic to a previous production deployment. Use `projectId` to
-     * identify the project and `deploymentId` to select the deployment to roll back to; optionally provide
-     * `description` to record the reason. A successful response confirms that the rollback request was created.
+     * Requests a rollback that points production traffic to a previous production deployment. Use
+     * `projectId` to identify the project and `deploymentId` to select the deployment to roll back
+     * to; optionally provide `description` to record the reason. A successful response confirms
+     * that the rollback request was created.
      *
      * Allows users to rollback to a deployment.
      */
@@ -802,7 +850,7 @@ class ProjectsNamespace(private val clientConfig: ClientConfig) {
         description: String? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return dev.octri.showcase.vercel.methods.Projects.requestRollback(
             clientConfig,
@@ -811,13 +859,14 @@ class ProjectsNamespace(private val clientConfig: ClientConfig) {
             description,
             teamId,
             slug,
-            options
+            options,
         )
     }
 
     /**
-     * Updates the reason recorded for a project rollback without changing its status. Supply the `description` field in
-     * the request body and identify the project and deployment in the path. The request body is optional.
+     * Updates the reason recorded for a project rollback without changing its status. Supply the
+     * `description` field in the request body and identify the project and deployment in the path.
+     * The request body is optional.
      *
      * Updates the reason for a rollback, without changing the rollback status itself.
      */
@@ -825,21 +874,21 @@ class ProjectsNamespace(private val clientConfig: ClientConfig) {
         projectId: String,
         deploymentId: String,
         description: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return dev.octri.showcase.vercel.methods.Projects.updateProjectsRollbackDescription(
             clientConfig,
             projectId,
             deploymentId,
             description,
-            options
+            options,
         )
     }
 
     /**
-     * Updates the microfrontends settings for a project. Use the optional fields to change the project's group,
-     * enablement, default application, route, or observability routing configuration. The two routing options can only
-     * be set for child applications.
+     * Updates the microfrontends settings for a project. Use the optional fields to change the
+     * project's group, enablement, default application, route, or observability routing
+     * configuration. The two routing options can only be set for child applications.
      *
      * Update the microfrontends settings for a project.
      */
@@ -853,7 +902,7 @@ class ProjectsNamespace(private val clientConfig: ClientConfig) {
         defaultRoute: String? = null,
         routeObservabilityToThisProject: Boolean? = null,
         doNotRouteWithMicrofrontendsRouting: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.vercel.methods.Projects.UpdateMicrofrontendsResponse {
         return dev.octri.showcase.vercel.methods.Projects.updateMicrofrontends(
             clientConfig,
@@ -866,24 +915,25 @@ class ProjectsNamespace(private val clientConfig: ClientConfig) {
             defaultRoute,
             routeObservabilityToThisProject,
             doNotRouteWithMicrofrontendsRouting,
-            options
+            options,
         )
     }
 
     /**
-     * Triggers a production promotion for a deployment in a project. Identify the project and deployment in the path,
-     * and use `teamId` or `slug` to select the team context when needed. Promotion does not rebuild the deployment; use
-     * the deployment creation operation when a rebuild is required.
+     * Triggers a production promotion for a deployment in a project. Identify the project and
+     * deployment in the path, and use `teamId` or `slug` to select the team context when needed.
+     * Promotion does not rebuild the deployment; use the deployment creation operation when a
+     * rebuild is required.
      *
-     * Allows users to promote a deployment to production. Note: This does NOT rebuild the deployment. If you need that,
-     * then call create-deployments endpoint.
+     * Allows users to promote a deployment to production. Note: This does NOT rebuild the
+     * deployment. If you need that, then call create-deployments endpoint.
      */
     suspend fun requestPromote(
         projectId: String,
         deploymentId: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return dev.octri.showcase.vercel.methods.Projects.requestPromote(
             clientConfig,
@@ -891,14 +941,15 @@ class ProjectsNamespace(private val clientConfig: ClientConfig) {
             deploymentId,
             teamId,
             slug,
-            options
+            options,
         )
     }
 
     /**
-     * Lists aliases associated with the latest promotion request for a project and their mapping status. Use `since`
-     * and `until` to filter by creation time, and `failedOnly` to limit results to aliases that failed to map to the
-     * requested deployment. Use `limit` to cap the number of aliases returned.
+     * Lists aliases associated with the latest promotion request for a project and their mapping
+     * status. Use `since` and `until` to filter by creation time, and `failedOnly` to limit results
+     * to aliases that failed to map to the requested deployment. Use `limit` to cap the number of
+     * aliases returned.
      *
      * Get a list of aliases related to the last promote request with their mapping status
      */
@@ -910,7 +961,7 @@ class ProjectsNamespace(private val clientConfig: ClientConfig) {
         failedOnly: Boolean? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ListPromoteAliasesResponse {
         return dev.octri.showcase.vercel.methods.Projects.listPromoteAliases(
             clientConfig,
@@ -921,59 +972,79 @@ class ProjectsNamespace(private val clientConfig: ClientConfig) {
             failedOnly,
             teamId,
             slug,
-            options
+            options,
         )
     }
 
     /**
-     * Pauses a project identified by its project ID. Use `teamId` or `slug` to select the team context when needed.
-     * When the project disables automatic assignment of custom production domains, pausing also blocks its active
-     * production deployment.
+     * Pauses a project identified by its project ID. Use `teamId` or `slug` to select the team
+     * context when needed. When the project disables automatic assignment of custom production
+     * domains, pausing also blocks its active production deployment.
      *
-     * Pause a project by passing its project `id` in the URL. If the project does not exist given the id then the
-     * request will fail with 400 status code. If the project disables auto assigning custom production domains and
-     * blocks the active Production Deployment then the request will return with 200 status code.
+     * Pause a project by passing its project `id` in the URL. If the project does not exist given
+     * the id then the request will fail with 400 status code. If the project disables auto
+     * assigning custom production domains and blocks the active Production Deployment then the
+     * request will return with 200 status code.
      */
     suspend fun pause(
         projectId: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
-        return dev.octri.showcase.vercel.methods.Projects.pauseProject(clientConfig, projectId, teamId, slug, options)
+        return dev.octri.showcase.vercel.methods.Projects.pauseProject(
+            clientConfig,
+            projectId,
+            teamId,
+            slug,
+            options,
+        )
     }
 
     /**
-     * Unpauses a project identified by its project ID. Use `teamId` or `slug` to select the team context when needed.
-     * When the project enables automatic assignment of custom production domains, unpausing also unblocks its active
-     * production deployment.
+     * Unpauses a project identified by its project ID. Use `teamId` or `slug` to select the team
+     * context when needed. When the project enables automatic assignment of custom production
+     * domains, unpausing also unblocks its active production deployment.
      *
-     * Unpause a project by passing its project `id` in the URL. If the project does not exist given the id then the
-     * request will fail with 400 status code. If the project enables auto assigning custom production domains and
-     * unblocks the active Production Deployment then the request will return with 200 status code.
+     * Unpause a project by passing its project `id` in the URL. If the project does not exist given
+     * the id then the request will fail with 400 status code. If the project enables auto assigning
+     * custom production domains and unblocks the active Production Deployment then the request will
+     * return with 200 status code.
      */
     suspend fun unpause(
         projectId: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
-        return dev.octri.showcase.vercel.methods.Projects.unpauseProject(clientConfig, projectId, teamId, slug, options)
+        return dev.octri.showcase.vercel.methods.Projects.unpauseProject(
+            clientConfig,
+            projectId,
+            teamId,
+            slug,
+            options,
+        )
     }
 
-    /** These operations, each returning its [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * These operations, each returning its [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun withRawResponse(): WithRawResponse = WithRawResponse(clientConfig)
 
-    /** The operations of [ProjectsNamespace], returning the [SdkResponse] envelope around each result. */
+    /**
+     * The operations of [ProjectsNamespace], returning the [SdkResponse] envelope around each
+     * result.
+     */
     class WithRawResponse internal constructor(private val clientConfig: ClientConfig) {
         /**
-         * Lists projects belonging to the authenticated user or a team, with pagination and filters for project
-         * updates, repositories, configuration, and build settings. Use `from`, `since`, and `until` to filter by
-         * update time, or `search` to match project names. The `teamId` or `slug` query parameter scopes the request to
-         * a team.
+         * Lists projects belonging to the authenticated user or a team, with pagination and filters
+         * for project updates, repositories, configuration, and build settings. Use `from`,
+         * `since`, and `until` to filter by update time, or `search` to match project names. The
+         * `teamId` or `slug` query parameter scopes the request to a team.
          *
-         * Allows to retrieve the list of projects of the authenticated user or team. The list will be paginated and the
-         * provided query parameters allow filtering the returned projects.
+         * Allows to retrieve the list of projects of the authenticated user or team. The list will
+         * be paginated and the provided query parameters allow filtering the returned projects.
          */
         suspend fun list(
             from: String? = null,
@@ -995,7 +1066,7 @@ class ProjectsNamespace(private val clientConfig: ClientConfig) {
             buildQueueConfiguration: ListProjectsBuildQueueConfiguration? = null,
             teamId: String? = null,
             slug: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ListProjectsResponse> {
             return dev.octri.showcase.vercel.methods.Projects.listProjectsWithRawResponse(
                 clientConfig,
@@ -1018,14 +1089,14 @@ class ProjectsNamespace(private val clientConfig: ClientConfig) {
                 buildQueueConfiguration,
                 teamId,
                 slug,
-                options
+                options,
             )
         }
 
         /**
-         * Retrieves the OpenTelemetry trace associated with a Vercel CLI request. Provide the project identifier and
-         * request identifier to locate the trace. The response includes the trace spans and identifier, and may include
-         * resource data and a root span identifier.
+         * Retrieves the OpenTelemetry trace associated with a Vercel CLI request. Provide the
+         * project identifier and request identifier to locate the trace. The response includes the
+         * trace spans and identifier, and may include resource data and a root span identifier.
          *
          * Returns the OTEL trace for a given Vercel CLI request.
          */
@@ -1034,7 +1105,7 @@ class ProjectsNamespace(private val clientConfig: ClientConfig) {
             requestId: String,
             teamId: String? = null,
             slug: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<dev.octri.showcase.vercel.methods.Projects.GetProjectTraceResponse> {
             return dev.octri.showcase.vercel.methods.Projects.getProjectTraceWithRawResponse(
                 clientConfig,
@@ -1042,18 +1113,18 @@ class ProjectsNamespace(private val clientConfig: ClientConfig) {
                 requestId,
                 teamId,
                 slug,
-                options
+                options,
             )
         }
 
         /**
-         * Creates a project with a required `name` and optional settings for its framework, build commands, environment
-         * variables, Git connection, and sandbox regions. Supply only the settings you want to configure; supported
-         * build and install commands can be detected automatically when set to `null`. A 200 response returns the
-         * created project object.
+         * Creates a project with a required `name` and optional settings for its framework, build
+         * commands, environment variables, Git connection, and sandbox regions. Supply only the
+         * settings you want to configure; supported build and install commands can be detected
+         * automatically when set to `null`. A 200 response returns the created project object.
          *
-         * Allows to create a new project with the provided configuration. It only requires the project `name` but more
-         * configuration can be provided to override the defaults.
+         * Allows to create a new project with the provided configuration. It only requires the
+         * project `name` but more configuration can be provided to override the defaults.
          */
         suspend fun create(
             name: String,
@@ -1066,23 +1137,32 @@ class ProjectsNamespace(private val clientConfig: ClientConfig) {
             buildCommand: String? = null,
             commandForIgnoringBuildStep: String? = null,
             devCommand: String? = null,
-            environmentVariables: List<dev.octri.showcase.vercel.methods.Projects.CreateProjectEnvironmentVariablesItem>? =
+            environmentVariables:
+                List<
+                    dev.octri.showcase.vercel.methods.Projects.CreateProjectEnvironmentVariablesItem
+                >? =
                 null,
             framework: Any? = null,
-            gitRepository: dev.octri.showcase.vercel.methods.Projects.CreateProjectGitRepository? = null,
+            gitRepository: dev.octri.showcase.vercel.methods.Projects.CreateProjectGitRepository? =
+                null,
             installCommand: String? = null,
             skipGitConnectDuringLink: Boolean? = null,
-            ssoProtection: dev.octri.showcase.vercel.methods.Projects.CreateProjectSsoProtection? = null,
+            ssoProtection: dev.octri.showcase.vercel.methods.Projects.CreateProjectSsoProtection? =
+                null,
             sandbox: dev.octri.showcase.vercel.methods.Projects.CreateProjectSandbox? = null,
             outputDirectory: String? = null,
             publicSource: Boolean? = null,
             rootDirectory: String? = null,
             serverlessFunctionRegion: String? = null,
             serverlessFunctionZeroConfigFailover: Boolean? = null,
-            oidcTokenConfig: dev.octri.showcase.vercel.methods.Projects.CreateProjectOidcTokenConfig? = null,
+            oidcTokenConfig:
+                dev.octri.showcase.vercel.methods.Projects.CreateProjectOidcTokenConfig? =
+                null,
             enableAffectedProjectsDeployments: Boolean? = null,
-            resourceConfig: dev.octri.showcase.vercel.methods.Projects.CreateProjectResourceConfig? = null,
-            options: RequestOptions? = null
+            resourceConfig:
+                dev.octri.showcase.vercel.methods.Projects.CreateProjectResourceConfig? =
+                null,
+            options: RequestOptions? = null,
         ): SdkResponse<dev.octri.showcase.vercel.methods.Projects.CreateProjectResponse> {
             return dev.octri.showcase.vercel.methods.Projects.createProjectWithRawResponse(
                 clientConfig,
@@ -1111,14 +1191,14 @@ class ProjectsNamespace(private val clientConfig: ClientConfig) {
                 oidcTokenConfig,
                 enableAffectedProjectsDeployments,
                 resourceConfig,
-                options
+                options,
             )
         }
 
         /**
-         * Creates an OIDC token for a project identified by its ID or name. Provide the project identifier and
-         * optionally specify a `source` to identify what is calling the endpoint. The response contains the generated
-         * token.
+         * Creates an OIDC token for a project identified by its ID or name. Provide the project
+         * identifier and optionally specify a `source` to identify what is calling the endpoint.
+         * The response contains the generated token.
          *
          * Generates an OIDC token for the project and returns it.
          */
@@ -1127,7 +1207,7 @@ class ProjectsNamespace(private val clientConfig: ClientConfig) {
             teamId: String? = null,
             slug: String? = null,
             source: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<dev.octri.showcase.vercel.methods.Projects.GetProjectTokenResponse> {
             return dev.octri.showcase.vercel.methods.Projects.getProjectTokenWithRawResponse(
                 clientConfig,
@@ -1135,24 +1215,24 @@ class ProjectsNamespace(private val clientConfig: ClientConfig) {
                 teamId,
                 slug,
                 source,
-                options
+                options,
             )
         }
 
         /**
-         * Creates a short-lived HS256 JWT scoped to a deployment hostname. Supply the project identifier and deployment
-         * hostname in the request body to define the token scope. The Vercel CLI presents the token to the proxy with
-         * requests it wants traced.
+         * Creates a short-lived HS256 JWT scoped to a deployment hostname. Supply the project
+         * identifier and deployment hostname in the request body to define the token scope. The
+         * Vercel CLI presents the token to the proxy with requests it wants traced.
          *
-         * Mints a short-lived HS256 JWT scoped to a deployment hostname. The Vercel CLI presents this JWT to the Vercel
-         * proxy on requests it wants traced.
+         * Mints a short-lived HS256 JWT scoped to a deployment hostname. The Vercel CLI presents
+         * this JWT to the Vercel proxy on requests it wants traced.
          */
         suspend fun createTraceSession(
             projectId: String,
             hostname: String,
             teamId: String? = null,
             slug: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<dev.octri.showcase.vercel.methods.Projects.CreateTraceSessionResponse> {
             return dev.octri.showcase.vercel.methods.Projects.createTraceSessionWithRawResponse(
                 clientConfig,
@@ -1160,52 +1240,54 @@ class ProjectsNamespace(private val clientConfig: ClientConfig) {
                 hostname,
                 teamId,
                 slug,
-                options
+                options,
             )
         }
 
         /**
-         * Retrieves project information using the project's ID or name. Use the `teamId` or `slug` query parameter to
-         * make the request on behalf of a team.
+         * Retrieves project information using the project's ID or name. Use the `teamId` or `slug`
+         * query parameter to make the request on behalf of a team.
          *
-         * Get the information for a specific project by passing either the project `id` or `name` in the URL.
+         * Get the information for a specific project by passing either the project `id` or `name`
+         * in the URL.
          */
         suspend fun get(
             idOrName: String,
             teamId: String? = null,
             slug: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<dev.octri.showcase.vercel.methods.Projects.GetProjectsResponse> {
             return dev.octri.showcase.vercel.methods.Projects.getProjectsWithRawResponse(
                 clientConfig,
                 idOrName,
                 teamId,
                 slug,
-                options
+                options,
             )
         }
 
         /**
-         * Updates configuration fields for a project identified by its ID or name. Submit the settings you want to
-         * change; supported build and install commands can be set to `null` for automatic detection. The response
-         * contains the updated project object.
+         * Updates configuration fields for a project identified by its ID or name. Submit the
+         * settings you want to change; supported build and install commands can be set to `null`
+         * for automatic detection. The response contains the updated project object.
          *
          * Update the fields of a project using either its `name` or `id`.
          */
         suspend fun update(
             request: dev.octri.showcase.vercel.methods.Projects.UpdateProjectRequest,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<dev.octri.showcase.vercel.methods.Projects.UpdateProjectResponse> {
             return dev.octri.showcase.vercel.methods.Projects.updateProjectWithRawResponse(
                 clientConfig,
                 request,
-                options
+                options,
             )
         }
 
         /**
-         * Deletes a project identified by its ID or name. Use the `teamId` or `slug` query parameter to make the
-         * request on behalf of a team. A 204 response confirms the project was removed.
+         * Deletes a project identified by its ID or name. Use the `teamId` or `slug` query
+         * parameter to make the request on behalf of a team. A 204 response confirms the project
+         * was removed.
          *
          * Delete a specific project by passing either the project `id` or `name` in the URL.
          */
@@ -1213,26 +1295,28 @@ class ProjectsNamespace(private val clientConfig: ClientConfig) {
             idOrName: String,
             teamId: String? = null,
             slug: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Unit> {
             return dev.octri.showcase.vercel.methods.Projects.deleteProjectWithRawResponse(
                 clientConfig,
                 idOrName,
                 teamId,
                 slug,
-                options
+                options,
             )
         }
 
         /**
-         * Uploads an image to use as the avatar for a project identified by its ID or name. Send the raw image bytes
-         * and declare the image type with the `Content-Type` header; accepted formats are JPG, PNG, and SVG. SVG images
-         * are sanitized and optimized before storage, and the response returns the updated project.
+         * Uploads an image to use as the avatar for a project identified by its ID or name. Send
+         * the raw image bytes and declare the image type with the `Content-Type` header; accepted
+         * formats are JPG, PNG, and SVG. SVG images are sanitized and optimized before storage, and
+         * the response returns the updated project.
          *
-         * Upload an image as the avatar of the project identified by `idOrName`. The request body is the raw bytes of a
-         * JPG, PNG, or SVG image; the `Content-Type` header must declare which. SVG payloads are sanitized and
-         * optimized server-side before storage. The final SHA-1 of the stored bytes becomes the project's `avatar`
-         * value. The actual upload pipeline (validation, sanitization, S3 write, conditional `updateProject`, and event
+         * Upload an image as the avatar of the project identified by `idOrName`. The request body
+         * is the raw bytes of a JPG, PNG, or SVG image; the `Content-Type` header must declare
+         * which. SVG payloads are sanitized and optimized server-side before storage. The final
+         * SHA-1 of the stored bytes becomes the project's `avatar` value. The actual upload
+         * pipeline (validation, sanitization, S3 write, conditional `updateProject`, and event
          * emission) lives in the shared…
          */
         suspend fun uploadAvatar(
@@ -1240,7 +1324,7 @@ class ProjectsNamespace(private val clientConfig: ClientConfig) {
             teamId: String? = null,
             slug: String? = null,
             body: ByteArray? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<dev.octri.showcase.vercel.methods.Projects.UploadProjectAvatarResponse> {
             return dev.octri.showcase.vercel.methods.Projects.uploadProjectAvatarWithRawResponse(
                 clientConfig,
@@ -1248,38 +1332,41 @@ class ProjectsNamespace(private val clientConfig: ClientConfig) {
                 teamId,
                 slug,
                 body,
-                options
+                options,
             )
         }
 
         /**
-         * Removes the avatar assignment from a project identified by its ID or name. This clears the project's avatar
-         * field so a later production deployment can run avatar auto-detection again, but it does not delete the stored
-         * image. The response returns the updated project.
+         * Removes the avatar assignment from a project identified by its ID or name. This clears
+         * the project's avatar field so a later production deployment can run avatar auto-detection
+         * again, but it does not delete the stored image. The response returns the updated project.
          *
-         * Remove the avatar of the project identified by `idOrName`. Deletes the chosen avatar field so the next
-         * production deploy can run auto-detection again. Does not delete the stored image.
+         * Remove the avatar of the project identified by `idOrName`. Deletes the chosen avatar
+         * field so the next production deploy can run auto-detection again. Does not delete the
+         * stored image.
          */
         suspend fun deleteAvatar(
             idOrName: String,
             teamId: String? = null,
             slug: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<dev.octri.showcase.vercel.methods.Projects.DeleteProjectAvatarResponse> {
             return dev.octri.showcase.vercel.methods.Projects.deleteProjectAvatarWithRawResponse(
                 clientConfig,
                 idOrName,
                 teamId,
                 slug,
-                options
+                options,
             )
         }
 
         /**
-         * Lists domains associated with a project. Use the query parameters to filter by environment, branch, redirect,
-         * or verification status, and to control the result limit and sort order.
+         * Lists domains associated with a project. Use the query parameters to filter by
+         * environment, branch, redirect, or verification status, and to control the result limit
+         * and sort order.
          *
-         * Retrieve the domains associated with a given project by passing either the project `id` or `name` in the URL.
+         * Retrieve the domains associated with a given project by passing either the project `id`
+         * or `name` in the URL.
          */
         suspend fun listDomains(
             idOrName: String,
@@ -1296,7 +1383,7 @@ class ProjectsNamespace(private val clientConfig: ClientConfig) {
             order: ListProjectsDomainsOrder? = null,
             teamId: String? = null,
             slug: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ListProjectsDomainsResponse> {
             return dev.octri.showcase.vercel.methods.Projects.listProjectsDomainsWithRawResponse(
                 clientConfig,
@@ -1314,13 +1401,13 @@ class ProjectsNamespace(private val clientConfig: ClientConfig) {
                 order,
                 teamId,
                 slug,
-                options
+                options,
             )
         }
 
         /**
-         * Retrieves a domain associated with a project. Use the project identifier or name and the domain name to
-         * identify the domain and inspect its configuration and verification status.
+         * Retrieves a domain associated with a project. Use the project identifier or name and the
+         * domain name to identify the domain and inspect its configuration and verification status.
          *
          * Get project domain by project id/name and domain name.
          */
@@ -1329,7 +1416,7 @@ class ProjectsNamespace(private val clientConfig: ClientConfig) {
             domain: String,
             teamId: String? = null,
             slug: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<dev.octri.showcase.vercel.methods.Projects.GetProjectDomainResponse> {
             return dev.octri.showcase.vercel.methods.Projects.getProjectDomainWithRawResponse(
                 clientConfig,
@@ -1337,15 +1424,17 @@ class ProjectsNamespace(private val clientConfig: ClientConfig) {
                 domain,
                 teamId,
                 slug,
-                options
+                options,
             )
         }
 
         /**
-         * Updates a project domain’s configuration, including its Git branch association and redirect settings. Supply
-         * only the configuration fields you want to change; `redirectStatusCode` accepts 301, 302, 307, 308, or null.
+         * Updates a project domain’s configuration, including its Git branch association and
+         * redirect settings. Supply only the configuration fields you want to change;
+         * `redirectStatusCode` accepts 301, 302, 307, 308, or null.
          *
-         * Update a project domain's configuration, including the name, git branch and redirect of the domain.
+         * Update a project domain's configuration, including the name, git branch and redirect of
+         * the domain.
          */
         suspend fun updateDomain(
             idOrName: String,
@@ -1355,7 +1444,7 @@ class ProjectsNamespace(private val clientConfig: ClientConfig) {
             gitBranch: String? = null,
             redirect: String? = null,
             redirectStatusCode: UpdateProjectDomainRedirectStatusCodeEnum? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<dev.octri.showcase.vercel.methods.Projects.UpdateProjectDomainResponse> {
             return dev.octri.showcase.vercel.methods.Projects.updateProjectDomainWithRawResponse(
                 clientConfig,
@@ -1366,16 +1455,16 @@ class ProjectsNamespace(private val clientConfig: ClientConfig) {
                 gitBranch,
                 redirect,
                 redirectStatusCode,
-                options
+                options,
             )
         }
 
         /**
-         * Removes a domain from a project. Set `removeRedirects` to also remove project domains that redirect to the
-         * domain being deleted.
+         * Removes a domain from a project. Set `removeRedirects` to also remove project domains
+         * that redirect to the domain being deleted.
          *
-         * Remove a domain from a project by passing the domain name and by specifying the project by either passing the
-         * project `id` or `name` in the URL.
+         * Remove a domain from a project by passing the domain name and by specifying the project
+         * by either passing the project `id` or `name` in the URL.
          */
         suspend fun removeDomain(
             idOrName: String,
@@ -1383,7 +1472,7 @@ class ProjectsNamespace(private val clientConfig: ClientConfig) {
             teamId: String? = null,
             slug: String? = null,
             removeRedirects: Boolean? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Map<String, Any>> {
             return dev.octri.showcase.vercel.methods.Projects.removeProjectDomainWithRawResponse(
                 clientConfig,
@@ -1392,19 +1481,21 @@ class ProjectsNamespace(private val clientConfig: ClientConfig) {
                 teamId,
                 slug,
                 removeRedirects,
-                options
+                options,
             )
         }
 
         /**
-         * Creates a project-domain association for a project. Provide the domain name and optionally configure its Git
-         * branch, custom environment, or redirect; an unverified domain must complete the returned verification
-         * challenge before it can be used as an alias.
+         * Creates a project-domain association for a project. Provide the domain name and
+         * optionally configure its Git branch, custom environment, or redirect; an unverified
+         * domain must complete the returned verification challenge before it can be used as an
+         * alias.
          *
-         * Add a domain to the project by passing its domain name and by specifying the project by either passing the
-         * project `id` or `name` in the URL. If the domain is not yet verified to be used on this project, the request
-         * will return `verified = false`, and the domain will need to be verified according to the `verification`
-         * challenge via `POST /projects/:idOrName/domains/:domain/verify`. If the domain already exists on the project,
+         * Add a domain to the project by passing its domain name and by specifying the project by
+         * either passing the project `id` or `name` in the URL. If the domain is not yet verified
+         * to be used on this project, the request will return `verified = false`, and the domain
+         * will need to be verified according to the `verification` challenge via `POST
+         * /projects/:idOrName/domains/:domain/verify`. If the domain already exists on the project,
          * the request will fail with a `400` status code.
          */
         suspend fun addDomain(
@@ -1416,7 +1507,7 @@ class ProjectsNamespace(private val clientConfig: ClientConfig) {
             customEnvironmentId: String? = null,
             redirect: String? = null,
             redirectStatusCode: AddProjectDomainRedirectStatusCodeEnum? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<dev.octri.showcase.vercel.methods.Projects.AddProjectDomainResponse> {
             return dev.octri.showcase.vercel.methods.Projects.addProjectDomainWithRawResponse(
                 clientConfig,
@@ -1428,17 +1519,17 @@ class ProjectsNamespace(private val clientConfig: ClientConfig) {
                 customEnvironmentId,
                 redirect,
                 redirectStatusCode,
-                options
+                options,
             )
         }
 
         /**
-         * Moves a domain from one project to another and can move the domain's redirects with it. Supply the target
-         * `projectId`; optionally set `gitBranch`, `redirect`, or `redirectStatusCode` to configure the domain on the
-         * destination project.
+         * Moves a domain from one project to another and can move the domain's redirects with it.
+         * Supply the target `projectId`; optionally set `gitBranch`, `redirect`, or
+         * `redirectStatusCode` to configure the domain on the destination project.
          *
-         * Move one project's domain to another project. Also allows the move of all redirects pointed to that domain in
-         * the same project.
+         * Move one project's domain to another project. Also allows the move of all redirects
+         * pointed to that domain in the same project.
          */
         suspend fun moveDomain(
             idOrName: String,
@@ -1449,7 +1540,7 @@ class ProjectsNamespace(private val clientConfig: ClientConfig) {
             gitBranch: String? = null,
             redirect: String? = null,
             redirectStatusCode: MoveProjectDomainRedirectStatusCodeEnum? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<dev.octri.showcase.vercel.methods.Projects.MoveProjectDomainResponse> {
             return dev.octri.showcase.vercel.methods.Projects.moveProjectDomainWithRawResponse(
                 clientConfig,
@@ -1461,23 +1552,24 @@ class ProjectsNamespace(private val clientConfig: ClientConfig) {
                 gitBranch,
                 redirect,
                 redirectStatusCode,
-                options
+                options,
             )
         }
 
         /**
-         * Verifies a project domain by checking its verification challenge when the domain is not yet verified. Use
-         * this operation after completing one of the challenges associated with the domain.
+         * Verifies a project domain by checking its verification challenge when the domain is not
+         * yet verified. Use this operation after completing one of the challenges associated with
+         * the domain.
          *
-         * Attempts to verify a project domain with `verified = false` by checking the correctness of the project
-         * domain's `verification` challenge.
+         * Attempts to verify a project domain with `verified = false` by checking the correctness
+         * of the project domain's `verification` challenge.
          */
         suspend fun verifyDomain(
             idOrName: String,
             domain: String,
             teamId: String? = null,
             slug: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<dev.octri.showcase.vercel.methods.Projects.VerifyProjectDomainResponse> {
             return dev.octri.showcase.vercel.methods.Projects.verifyProjectDomainWithRawResponse(
                 clientConfig,
@@ -1485,17 +1577,17 @@ class ProjectsNamespace(private val clientConfig: ClientConfig) {
                 domain,
                 teamId,
                 slug,
-                options
+                options,
             )
         }
 
         /**
-         * Lists environment variables for a project, identified by its project ID or name. Use `gitBranch` to filter
-         * preview-target variables by branch, or select a custom environment with `customEnvironmentId` or
-         * `customEnvironmentSlug`.
+         * Lists environment variables for a project, identified by its project ID or name. Use
+         * `gitBranch` to filter preview-target variables by branch, or select a custom environment
+         * with `customEnvironmentId` or `customEnvironmentSlug`.
          *
-         * Retrieve the environment variables for a given project by passing either the project `id` or `name` in the
-         * URL.
+         * Retrieve the environment variables for a given project by passing either the project `id`
+         * or `name` in the URL.
          */
         suspend fun filterEnvs(
             idOrName: String,
@@ -1506,7 +1598,7 @@ class ProjectsNamespace(private val clientConfig: ClientConfig) {
             customEnvironmentSlug: String? = null,
             teamId: String? = null,
             slug: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<FilterProjectEnvsResponse> {
             return dev.octri.showcase.vercel.methods.Projects.filterProjectEnvsWithRawResponse(
                 clientConfig,
@@ -1518,19 +1610,20 @@ class ProjectsNamespace(private val clientConfig: ClientConfig) {
                 customEnvironmentSlug,
                 teamId,
                 slug,
-                options
+                options,
             )
         }
 
         /**
-         * Creates one or more environment variables for a project. Provide `key`, `value`, and `type`, and specify
-         * either `target` or `customEnvironmentIds`; use `upsert` to update an existing variable instead of creating a
-         * duplicate.
+         * Creates one or more environment variables for a project. Provide `key`, `value`, and
+         * `type`, and specify either `target` or `customEnvironmentIds`; use `upsert` to update an
+         * existing variable instead of creating a duplicate.
          *
-         * Create one or more environment variables for a project by passing its `key`, `value`, `type` and `target` and
-         * by specifying the project by either passing the project `id` or `name` in the URL. If you include
-         * `upsert=true` as a query parameter, a new environment variable will not be created if it already exists but,
-         * the existing variable's value will be updated.
+         * Create one or more environment variables for a project by passing its `key`, `value`,
+         * `type` and `target` and by specifying the project by either passing the project `id` or
+         * `name` in the URL. If you include `upsert=true` as a query parameter, a new environment
+         * variable will not be created if it already exists but, the existing variable's value will
+         * be updated.
          */
         suspend fun createEnv(
             idOrName: String,
@@ -1538,7 +1631,7 @@ class ProjectsNamespace(private val clientConfig: ClientConfig) {
             upsert: String? = null,
             teamId: String? = null,
             slug: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<dev.octri.showcase.vercel.methods.Projects.CreateProjectEnvResponse> {
             return dev.octri.showcase.vercel.methods.Projects.createProjectEnvWithRawResponse(
                 clientConfig,
@@ -1547,13 +1640,14 @@ class ProjectsNamespace(private val clientConfig: ClientConfig) {
                 upsert,
                 teamId,
                 slug,
-                options
+                options,
             )
         }
 
         /**
-         * Retrieves an environment variable for a project, including its decrypted value when available. Use the
-         * project identifier or name together with the environment variable's unique ID to select the variable.
+         * Retrieves an environment variable for a project, including its decrypted value when
+         * available. Use the project identifier or name together with the environment variable's
+         * unique ID to select the variable.
          *
          * Retrieve the environment variable for a given project.
          */
@@ -1562,7 +1656,7 @@ class ProjectsNamespace(private val clientConfig: ClientConfig) {
             id: String,
             teamId: String? = null,
             slug: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<GetProjectEnvResponse> {
             return dev.octri.showcase.vercel.methods.Projects.getProjectEnvWithRawResponse(
                 clientConfig,
@@ -1570,16 +1664,17 @@ class ProjectsNamespace(private val clientConfig: ClientConfig) {
                 id,
                 teamId,
                 slug,
-                options
+                options,
             )
         }
 
         /**
-         * Deletes a specific environment variable from a project. Identify the project and variable in the path, and
-         * use `customEnvironmentId` when the removal applies to a particular custom environment.
+         * Deletes a specific environment variable from a project. Identify the project and variable
+         * in the path, and use `customEnvironmentId` when the removal applies to a particular
+         * custom environment.
          *
-         * Delete a specific environment variable for a given project by passing the environment variable identifier and
-         * either passing the project `id` or `name` in the URL.
+         * Delete a specific environment variable for a given project by passing the environment
+         * variable identifier and either passing the project `id` or `name` in the URL.
          */
         suspend fun removeEnv(
             idOrName: String,
@@ -1587,7 +1682,7 @@ class ProjectsNamespace(private val clientConfig: ClientConfig) {
             customEnvironmentId: String? = null,
             teamId: String? = null,
             slug: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<RemoveProjectEnvResponse> {
             return dev.octri.showcase.vercel.methods.Projects.removeProjectEnvWithRawResponse(
                 clientConfig,
@@ -1596,16 +1691,17 @@ class ProjectsNamespace(private val clientConfig: ClientConfig) {
                 customEnvironmentId,
                 teamId,
                 slug,
-                options
+                options,
             )
         }
 
         /**
-         * Updates an environment variable belonging to a project. Send only the properties you want to change, such as
-         * `value`, `target`, or `comment`; the schema does not require any particular body property.
+         * Updates an environment variable belonging to a project. Send only the properties you want
+         * to change, such as `value`, `target`, or `comment`; the schema does not require any
+         * particular body property.
          *
-         * Edit a specific environment variable for a given project by passing the environment variable identifier and
-         * either passing the project `id` or `name` in the URL.
+         * Edit a specific environment variable for a given project by passing the environment
+         * variable identifier and either passing the project `id` or `name` in the URL.
          */
         suspend fun editEnv(
             idOrName: String,
@@ -1619,7 +1715,7 @@ class ProjectsNamespace(private val clientConfig: ClientConfig) {
             value: String? = null,
             customEnvironmentIds: List<String>? = null,
             comment: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<dev.octri.showcase.vercel.methods.Projects.EditProjectEnvResponse> {
             return dev.octri.showcase.vercel.methods.Projects.editProjectEnvWithRawResponse(
                 clientConfig,
@@ -1634,13 +1730,13 @@ class ProjectsNamespace(private val clientConfig: ClientConfig) {
                 value,
                 customEnvironmentIds,
                 comment,
-                options
+                options,
             )
         }
 
         /**
-         * Deletes multiple environment variables from a project in one request. Provide their IDs in the `ids` array,
-         * which must contain between 1 and 1,000 entries.
+         * Deletes multiple environment variables from a project in one request. Provide their IDs
+         * in the `ids` array, which must contain between 1 and 1,000 entries.
          *
          * Delete multiple environment variables for a given project in a single batch operation.
          */
@@ -1649,7 +1745,7 @@ class ProjectsNamespace(private val clientConfig: ClientConfig) {
             ids: List<String>,
             teamId: String? = null,
             slug: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<dev.octri.showcase.vercel.methods.Projects.BatchRemoveProjectEnvResponse> {
             return dev.octri.showcase.vercel.methods.Projects.batchRemoveProjectEnvWithRawResponse(
                 clientConfig,
@@ -1657,21 +1753,22 @@ class ProjectsNamespace(private val clientConfig: ClientConfig) {
                 ids,
                 teamId,
                 slug,
-                options
+                options,
             )
         }
 
         /**
-         * Creates a request to transfer a project from one team to another. Use `idOrName` to identify the project, and
-         * optionally provide callback details to receive a signed webhook when the transfer is accepted. The response
-         * includes a transfer code that remains valid for 24 hours and can be used by another team to accept the
-         * request.
+         * Creates a request to transfer a project from one team to another. Use `idOrName` to
+         * identify the project, and optionally provide callback details to receive a signed webhook
+         * when the transfer is accepted. The response includes a transfer code that remains valid
+         * for 24 hours and can be used by another team to accept the request.
          *
-         * Initiates a project transfer request from one team to another. Returns a `code` that remains valid for 24
-         * hours and can be used to accept the transfer request by another team using the `PUT
-         * /projects/transfer-request/:code` endpoint. Users can also accept the project transfer request using the
-         * claim URL: `vercel.com &returnUrl=<returnUrl>`. The `code` parameter specifies the project transfer request
-         * code generated using this endpoint. The `returnUrl` parameter redirects…
+         * Initiates a project transfer request from one team to another. Returns a `code` that
+         * remains valid for 24 hours and can be used to accept the transfer request by another team
+         * using the `PUT /projects/transfer-request/:code` endpoint. Users can also accept the
+         * project transfer request using the claim URL: `vercel.com &returnUrl=<returnUrl>`. The
+         * `code` parameter specifies the project transfer request code generated using this
+         * endpoint. The `returnUrl` parameter redirects…
          */
         suspend fun createTransferRequest(
             idOrName: String,
@@ -1679,52 +1776,62 @@ class ProjectsNamespace(private val clientConfig: ClientConfig) {
             slug: String? = null,
             callbackUrl: String? = null,
             callbackSecret: String? = null,
-            options: RequestOptions? = null
-        ): SdkResponse<dev.octri.showcase.vercel.methods.Projects.CreateProjectTransferRequestResponse> {
-            return dev.octri.showcase.vercel.methods.Projects.createProjectTransferRequestWithRawResponse(
-                clientConfig,
-                idOrName,
-                teamId,
-                slug,
-                callbackUrl,
-                callbackSecret,
-                options
-            )
+            options: RequestOptions? = null,
+        ): SdkResponse<
+            dev.octri.showcase.vercel.methods.Projects.CreateProjectTransferRequestResponse
+        > {
+            return dev.octri.showcase.vercel.methods.Projects
+                .createProjectTransferRequestWithRawResponse(
+                    clientConfig,
+                    idOrName,
+                    teamId,
+                    slug,
+                    callbackUrl,
+                    callbackSecret,
+                    options,
+                )
         }
 
         /**
-         * Accepts a project transfer request initiated by another team. Use the `code` from the transfer request and
-         * optionally set the new project name, paid features, or accepted policies. The transfer response includes the
-         * project name and details about partner calls, resource transfer errors, and transferred stores.
+         * Accepts a project transfer request initiated by another team. Use the `code` from the
+         * transfer request and optionally set the new project name, paid features, or accepted
+         * policies. The transfer response includes the project name and details about partner
+         * calls, resource transfer errors, and transferred stores.
          *
-         * Accept a project transfer request initated by another team. The `code` is generated using the `POST
-         * /projects/:idOrName/transfer-request` endpoint.
+         * Accept a project transfer request initated by another team. The `code` is generated using
+         * the `POST /projects/:idOrName/transfer-request` endpoint.
          */
         suspend fun acceptTransferRequest(
             code: String,
             teamId: String? = null,
             slug: String? = null,
             newProjectName: String? = null,
-            paidFeatures: dev.octri.showcase.vercel.methods.Projects.AcceptProjectTransferRequestPaidFeatures? = null,
+            paidFeatures:
+                dev.octri.showcase.vercel.methods.Projects.AcceptProjectTransferRequestPaidFeatures? =
+                null,
             acceptedPolicies: Map<String, Map<String, Any>>? = null,
-            options: RequestOptions? = null
-        ): SdkResponse<dev.octri.showcase.vercel.methods.Projects.AcceptProjectTransferRequestResponse> {
-            return dev.octri.showcase.vercel.methods.Projects.acceptProjectTransferRequestWithRawResponse(
-                clientConfig,
-                code,
-                teamId,
-                slug,
-                newProjectName,
-                paidFeatures,
-                acceptedPolicies,
-                options
-            )
+            options: RequestOptions? = null,
+        ): SdkResponse<
+            dev.octri.showcase.vercel.methods.Projects.AcceptProjectTransferRequestResponse
+        > {
+            return dev.octri.showcase.vercel.methods.Projects
+                .acceptProjectTransferRequestWithRawResponse(
+                    clientConfig,
+                    code,
+                    teamId,
+                    slug,
+                    newProjectName,
+                    paidFeatures,
+                    acceptedPolicies,
+                    options,
+                )
         }
 
         /**
-         * Updates a project's deployment protection automation bypass settings. Use `generate` to create a bypass,
-         * `revoke` to revoke one and optionally regenerate it, or `update` to change an existing bypass. If none of
-         * these actions is provided, the API generates a new random secret.
+         * Updates a project's deployment protection automation bypass settings. Use `generate` to
+         * create a bypass, `revoke` to revoke one and optionally regenerate it, or `update` to
+         * change an existing bypass. If none of these actions is provided, the API generates a new
+         * random secret.
          *
          * Update the deployment protection automation bypass for a project
          */
@@ -1732,27 +1839,37 @@ class ProjectsNamespace(private val clientConfig: ClientConfig) {
             idOrName: String,
             teamId: String? = null,
             slug: String? = null,
-            revoke: dev.octri.showcase.vercel.methods.Projects.UpdateProjectProtectionBypassRevoke? = null,
-            generate: dev.octri.showcase.vercel.methods.Projects.UpdateProjectProtectionBypassGenerate? = null,
-            update: dev.octri.showcase.vercel.methods.Projects.UpdateProjectProtectionBypassUpdate? = null,
-            options: RequestOptions? = null
-        ): SdkResponse<dev.octri.showcase.vercel.methods.Projects.UpdateProjectProtectionBypassResponse> {
-            return dev.octri.showcase.vercel.methods.Projects.updateProjectProtectionBypassWithRawResponse(
-                clientConfig,
-                idOrName,
-                teamId,
-                slug,
-                revoke,
-                generate,
-                update,
-                options
-            )
+            revoke:
+                dev.octri.showcase.vercel.methods.Projects.UpdateProjectProtectionBypassRevoke? =
+                null,
+            generate:
+                dev.octri.showcase.vercel.methods.Projects.UpdateProjectProtectionBypassGenerate? =
+                null,
+            update:
+                dev.octri.showcase.vercel.methods.Projects.UpdateProjectProtectionBypassUpdate? =
+                null,
+            options: RequestOptions? = null,
+        ): SdkResponse<
+            dev.octri.showcase.vercel.methods.Projects.UpdateProjectProtectionBypassResponse
+        > {
+            return dev.octri.showcase.vercel.methods.Projects
+                .updateProjectProtectionBypassWithRawResponse(
+                    clientConfig,
+                    idOrName,
+                    teamId,
+                    slug,
+                    revoke,
+                    generate,
+                    update,
+                    options,
+                )
         }
 
         /**
-         * Requests a rollback that points production traffic to a previous production deployment. Use `projectId` to
-         * identify the project and `deploymentId` to select the deployment to roll back to; optionally provide
-         * `description` to record the reason. A successful response confirms that the rollback request was created.
+         * Requests a rollback that points production traffic to a previous production deployment.
+         * Use `projectId` to identify the project and `deploymentId` to select the deployment to
+         * roll back to; optionally provide `description` to record the reason. A successful
+         * response confirms that the rollback request was created.
          *
          * Allows users to rollback to a deployment.
          */
@@ -1762,7 +1879,7 @@ class ProjectsNamespace(private val clientConfig: ClientConfig) {
             description: String? = null,
             teamId: String? = null,
             slug: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Unit> {
             return dev.octri.showcase.vercel.methods.Projects.requestRollbackWithRawResponse(
                 clientConfig,
@@ -1771,13 +1888,14 @@ class ProjectsNamespace(private val clientConfig: ClientConfig) {
                 description,
                 teamId,
                 slug,
-                options
+                options,
             )
         }
 
         /**
-         * Updates the reason recorded for a project rollback without changing its status. Supply the `description`
-         * field in the request body and identify the project and deployment in the path. The request body is optional.
+         * Updates the reason recorded for a project rollback without changing its status. Supply
+         * the `description` field in the request body and identify the project and deployment in
+         * the path. The request body is optional.
          *
          * Updates the reason for a rollback, without changing the rollback status itself.
          */
@@ -1785,21 +1903,22 @@ class ProjectsNamespace(private val clientConfig: ClientConfig) {
             projectId: String,
             deploymentId: String,
             description: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Unit> {
-            return dev.octri.showcase.vercel.methods.Projects.updateProjectsRollbackDescriptionWithRawResponse(
-                clientConfig,
-                projectId,
-                deploymentId,
-                description,
-                options
-            )
+            return dev.octri.showcase.vercel.methods.Projects
+                .updateProjectsRollbackDescriptionWithRawResponse(
+                    clientConfig,
+                    projectId,
+                    deploymentId,
+                    description,
+                    options,
+                )
         }
 
         /**
-         * Updates the microfrontends settings for a project. Use the optional fields to change the project's group,
-         * enablement, default application, route, or observability routing configuration. The two routing options can
-         * only be set for child applications.
+         * Updates the microfrontends settings for a project. Use the optional fields to change the
+         * project's group, enablement, default application, route, or observability routing
+         * configuration. The two routing options can only be set for child applications.
          *
          * Update the microfrontends settings for a project.
          */
@@ -1813,7 +1932,7 @@ class ProjectsNamespace(private val clientConfig: ClientConfig) {
             defaultRoute: String? = null,
             routeObservabilityToThisProject: Boolean? = null,
             doNotRouteWithMicrofrontendsRouting: Boolean? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<dev.octri.showcase.vercel.methods.Projects.UpdateMicrofrontendsResponse> {
             return dev.octri.showcase.vercel.methods.Projects.updateMicrofrontendsWithRawResponse(
                 clientConfig,
@@ -1826,24 +1945,25 @@ class ProjectsNamespace(private val clientConfig: ClientConfig) {
                 defaultRoute,
                 routeObservabilityToThisProject,
                 doNotRouteWithMicrofrontendsRouting,
-                options
+                options,
             )
         }
 
         /**
-         * Triggers a production promotion for a deployment in a project. Identify the project and deployment in the
-         * path, and use `teamId` or `slug` to select the team context when needed. Promotion does not rebuild the
-         * deployment; use the deployment creation operation when a rebuild is required.
+         * Triggers a production promotion for a deployment in a project. Identify the project and
+         * deployment in the path, and use `teamId` or `slug` to select the team context when
+         * needed. Promotion does not rebuild the deployment; use the deployment creation operation
+         * when a rebuild is required.
          *
-         * Allows users to promote a deployment to production. Note: This does NOT rebuild the deployment. If you need
-         * that, then call create-deployments endpoint.
+         * Allows users to promote a deployment to production. Note: This does NOT rebuild the
+         * deployment. If you need that, then call create-deployments endpoint.
          */
         suspend fun requestPromote(
             projectId: String,
             deploymentId: String,
             teamId: String? = null,
             slug: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Unit> {
             return dev.octri.showcase.vercel.methods.Projects.requestPromoteWithRawResponse(
                 clientConfig,
@@ -1851,14 +1971,15 @@ class ProjectsNamespace(private val clientConfig: ClientConfig) {
                 deploymentId,
                 teamId,
                 slug,
-                options
+                options,
             )
         }
 
         /**
-         * Lists aliases associated with the latest promotion request for a project and their mapping status. Use
-         * `since` and `until` to filter by creation time, and `failedOnly` to limit results to aliases that failed to
-         * map to the requested deployment. Use `limit` to cap the number of aliases returned.
+         * Lists aliases associated with the latest promotion request for a project and their
+         * mapping status. Use `since` and `until` to filter by creation time, and `failedOnly` to
+         * limit results to aliases that failed to map to the requested deployment. Use `limit` to
+         * cap the number of aliases returned.
          *
          * Get a list of aliases related to the last promote request with their mapping status
          */
@@ -1870,7 +1991,7 @@ class ProjectsNamespace(private val clientConfig: ClientConfig) {
             failedOnly: Boolean? = null,
             teamId: String? = null,
             slug: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ListPromoteAliasesResponse> {
             return dev.octri.showcase.vercel.methods.Projects.listPromoteAliasesWithRawResponse(
                 clientConfig,
@@ -1881,57 +2002,58 @@ class ProjectsNamespace(private val clientConfig: ClientConfig) {
                 failedOnly,
                 teamId,
                 slug,
-                options
+                options,
             )
         }
 
         /**
-         * Pauses a project identified by its project ID. Use `teamId` or `slug` to select the team context when needed.
-         * When the project disables automatic assignment of custom production domains, pausing also blocks its active
-         * production deployment.
+         * Pauses a project identified by its project ID. Use `teamId` or `slug` to select the team
+         * context when needed. When the project disables automatic assignment of custom production
+         * domains, pausing also blocks its active production deployment.
          *
-         * Pause a project by passing its project `id` in the URL. If the project does not exist given the id then the
-         * request will fail with 400 status code. If the project disables auto assigning custom production domains and
-         * blocks the active Production Deployment then the request will return with 200 status code.
+         * Pause a project by passing its project `id` in the URL. If the project does not exist
+         * given the id then the request will fail with 400 status code. If the project disables
+         * auto assigning custom production domains and blocks the active Production Deployment then
+         * the request will return with 200 status code.
          */
         suspend fun pause(
             projectId: String,
             teamId: String? = null,
             slug: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Unit> {
             return dev.octri.showcase.vercel.methods.Projects.pauseProjectWithRawResponse(
                 clientConfig,
                 projectId,
                 teamId,
                 slug,
-                options
+                options,
             )
         }
 
         /**
-         * Unpauses a project identified by its project ID. Use `teamId` or `slug` to select the team context when
-         * needed. When the project enables automatic assignment of custom production domains, unpausing also unblocks
-         * its active production deployment.
+         * Unpauses a project identified by its project ID. Use `teamId` or `slug` to select the
+         * team context when needed. When the project enables automatic assignment of custom
+         * production domains, unpausing also unblocks its active production deployment.
          *
-         * Unpause a project by passing its project `id` in the URL. If the project does not exist given the id then the
-         * request will fail with 400 status code. If the project enables auto assigning custom production domains and
-         * unblocks the active Production Deployment then the request will return with 200 status code.
+         * Unpause a project by passing its project `id` in the URL. If the project does not exist
+         * given the id then the request will fail with 400 status code. If the project enables auto
+         * assigning custom production domains and unblocks the active Production Deployment then
+         * the request will return with 200 status code.
          */
         suspend fun unpause(
             projectId: String,
             teamId: String? = null,
             slug: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Unit> {
             return dev.octri.showcase.vercel.methods.Projects.unpauseProjectWithRawResponse(
                 clientConfig,
                 projectId,
                 teamId,
                 slug,
-                options
+                options,
             )
         }
-
     }
 }

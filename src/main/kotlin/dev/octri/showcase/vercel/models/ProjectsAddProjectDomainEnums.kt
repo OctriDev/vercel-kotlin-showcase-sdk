@@ -6,14 +6,13 @@ package dev.octri.showcase.vercel.models
 import com.fasterxml.jackson.annotation.JsonCreator
 import com.fasterxml.jackson.annotation.JsonValue
 
-/**
- * Status code for domain redirect
- */
-class AddProjectDomainRedirectStatusCodeEnum private constructor(
-    @get:JsonValue val value: Long,
-) {
-    override fun equals(other: Any?): Boolean = other is AddProjectDomainRedirectStatusCodeEnum && value == other.value
+/** Status code for domain redirect */
+class AddProjectDomainRedirectStatusCodeEnum private constructor(@get:JsonValue val value: Long) {
+    override fun equals(other: Any?): Boolean =
+        other is AddProjectDomainRedirectStatusCodeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value.toString()
 
     companion object {
@@ -24,6 +23,7 @@ class AddProjectDomainRedirectStatusCodeEnum private constructor(
         @JvmField val V308 = AddProjectDomainRedirectStatusCodeEnum(308)
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: Long) = AddProjectDomainRedirectStatusCodeEnum(value)
+        @JvmStatic
+        fun fromValue(value: Long) = AddProjectDomainRedirectStatusCodeEnum(value)
     }
 }

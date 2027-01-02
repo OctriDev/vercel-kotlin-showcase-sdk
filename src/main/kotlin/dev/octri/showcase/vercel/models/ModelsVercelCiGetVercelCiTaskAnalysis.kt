@@ -7,7 +7,7 @@ import dev.octri.showcase.vercel.SdkResource
 
 data class GetVercelCiTaskAnalysisInternalServerErrorError(
     val code: String,
-    val message: String
+    val message: String,
 ) : SdkResource()
 
 data class GetVercelCiTaskAnalysisInternalServerError(
@@ -16,7 +16,7 @@ data class GetVercelCiTaskAnalysisInternalServerError(
 
 data class GetVercelCiTaskAnalysisPermissionDeniedErrorError(
     val code: String,
-    val message: String
+    val message: String,
 ) : SdkResource()
 
 data class GetVercelCiTaskAnalysisPermissionDeniedError(
@@ -27,7 +27,7 @@ data class GetVercelCiTaskAnalysisRateLimitErrorError(
     val code: String,
     val name: String,
     val message: String,
-    val limit: Double
+    val limit: Double,
 ) : SdkResource()
 
 data class GetVercelCiTaskAnalysisRateLimitError(
@@ -36,7 +36,7 @@ data class GetVercelCiTaskAnalysisRateLimitError(
 
 data class GetVercelCiTaskAnalysisUnauthorizedErrorError(
     val code: String,
-    val message: String
+    val message: String,
 ) : SdkResource()
 
 data class GetVercelCiTaskAnalysisUnauthorizedError(

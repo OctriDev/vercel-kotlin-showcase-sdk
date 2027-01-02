@@ -17,7 +17,9 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import com.fasterxml.jackson.databind.exc.MismatchedInputException
 import dev.octri.showcase.vercel.SdkResource
 
-enum class ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemLinkBitbucketTypeEnum(@JsonValue val value: String) {
+enum class ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemLinkBitbucketTypeEnum(
+    @JsonValue val value: String
+) {
     BITBUCKET("bitbucket");
 
     override fun toString() = value
@@ -25,8 +27,9 @@ enum class ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItem
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
@@ -35,24 +38,31 @@ data class ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItem
     val name: String,
     val ref: String,
     val url: String,
-    val createdAt: Double? = null
+    val createdAt: Double? = null,
 ) : SdkResource()
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemLinkVercel(
-    val deployHooks: List<ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemLinkVercelDeployHooksItem>,
+    val deployHooks:
+        List<
+            ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemLinkVercelDeployHooksItem
+        >,
     val gitCredentialId: String,
     val org: String,
     val productionBranch: String,
     val repo: String,
     val repoId: String,
-    val type: ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemLinkVercelTypeEnum,
+    val type:
+        ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemLinkVercelTypeEnum,
     val createdAt: Double? = null,
     val sourceless: Boolean? = null,
-    val updatedAt: Double? = null
+    val updatedAt: Double? = null,
 ) : SdkResource(), ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemLink
 
-enum class ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemLinkVercelTypeEnum(@JsonValue val value: String) {
+enum class ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemLinkVercelTypeEnum(
+    @JsonValue val value: String
+) {
     VERCEL("vercel");
 
     override fun toString() = value
@@ -60,8 +70,9 @@ enum class ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItem
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
@@ -70,12 +81,16 @@ data class ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItem
     val name: String,
     val ref: String,
     val url: String,
-    val createdAt: Double? = null
+    val createdAt: Double? = null,
 ) : SdkResource()
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemLinkV0(
-    val deployHooks: List<ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemLinkV0DeployHooksItem>,
+    val deployHooks:
+        List<
+            ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemLinkV0DeployHooksItem
+        >,
     val gitCredentialId: String,
     val org: String,
     val productionBranch: String,
@@ -84,10 +99,12 @@ data class ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItem
     val type: ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemLinkV0TypeEnum,
     val createdAt: Double? = null,
     val sourceless: Boolean? = null,
-    val updatedAt: Double? = null
+    val updatedAt: Double? = null,
 ) : SdkResource(), ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemLink
 
-enum class ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemLinkV0TypeEnum(@JsonValue val value: String) {
+enum class ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemLinkV0TypeEnum(
+    @JsonValue val value: String
+) {
     V0("v0");
 
     override fun toString() = value
@@ -95,8 +112,9 @@ enum class ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItem
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
@@ -105,34 +123,35 @@ data class ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItem
     val name: String,
     val ref: String,
     val url: String,
-    val createdAt: Double? = null
+    val createdAt: Double? = null,
 ) : SdkResource()
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemLinkCursorOrigin(
-    val deployHooks: List<ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemLinkCursorOriginDeployHooksItem>,
+    val deployHooks:
+        List<
+            ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemLinkCursorOriginDeployHooksItem
+        >,
     val gitCredentialId: String,
-    /**
-     * Owner (namespace) slug, e.g. `acme`.
-     */
+    /** Owner (namespace) slug, e.g. `acme`. */
     val owner: String,
-    /**
-     * Origin namespace id (`ns_…`) of the owner.
-     */
+    /** Origin namespace id (`ns_…`) of the owner. */
     val ownerId: String,
     val productionBranch: String,
     val repo: String,
-    /**
-     * Origin repository id.
-     */
+    /** Origin repository id. */
     val repoId: String,
-    val type: ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemLinkCursorOriginTypeEnum,
+    val type:
+        ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemLinkCursorOriginTypeEnum,
     val createdAt: Double? = null,
     val sourceless: Boolean? = null,
-    val updatedAt: Double? = null
+    val updatedAt: Double? = null,
 ) : SdkResource(), ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemLink
 
-enum class ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemLinkCursorOriginTypeEnum(@JsonValue val value: String) {
+enum class ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemLinkCursorOriginTypeEnum(
+    @JsonValue val value: String
+) {
     CURSOR_ORIGIN("cursor-origin");
 
     override fun toString() = value
@@ -140,180 +159,229 @@ enum class ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItem
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 @JsonTypeInfo(use = JsonTypeInfo.Id.NAME, property = "type", visible = true)
 @JsonSubTypes(
     JsonSubTypes.Type(
-        value = ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemLinkGithub::class,
-        name = "github"
+        value =
+            ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemLinkGithub::class,
+        name = "github",
     ),
     JsonSubTypes.Type(
-        value = ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemLinkGithubLimited::class,
-        name = "github-limited"
+        value =
+            ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemLinkGithubLimited::class,
+        name = "github-limited",
     ),
     JsonSubTypes.Type(
-        value = ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemLinkGithubCustomHost::class,
-        name = "github-custom-host"
+        value =
+            ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemLinkGithubCustomHost::class,
+        name = "github-custom-host",
     ),
     JsonSubTypes.Type(
-        value = ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemLinkGitlab::class,
-        name = "gitlab"
+        value =
+            ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemLinkGitlab::class,
+        name = "gitlab",
     ),
     JsonSubTypes.Type(
-        value = ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemLinkBitbucket::class,
-        name = "bitbucket"
+        value =
+            ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemLinkBitbucket::class,
+        name = "bitbucket",
     ),
     JsonSubTypes.Type(
-        value = ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemLinkVercel::class,
-        name = "vercel"
+        value =
+            ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemLinkVercel::class,
+        name = "vercel",
     ),
     JsonSubTypes.Type(
         value = ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemLinkV0::class,
-        name = "v0"
+        name = "v0",
     ),
     JsonSubTypes.Type(
-        value = ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemLinkCursorOrigin::class,
-        name = "cursor-origin"
-    )
+        value =
+            ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemLinkCursorOrigin::class,
+        name = "cursor-origin",
+    ),
 )
 sealed interface ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemLink
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemMicrofrontendsWithIsDefaultApp(
-    /**
-     * Whether microfrontends are enabled for this project.
-     */
+    /** Whether microfrontends are enabled for this project. */
     val enabled: Boolean,
     /**
-     * The group IDs of microfrontends that this project belongs to. Each microfrontend project must belong to a
-     * microfrontends group that is the set of microfrontends that are used together.
+     * The group IDs of microfrontends that this project belongs to. Each microfrontend project must
+     * belong to a microfrontends group that is the set of microfrontends that are used together.
      */
     val groupIds: List<String>,
     val isDefaultApp: Boolean,
-    /**
-     * Timestamp when the microfrontends settings were last updated.
-     */
+    /** Timestamp when the microfrontends settings were last updated. */
     val updatedAt: Double,
     /**
-     * A path that is used to take screenshots and as the default path in preview links when a domain for this
-     * microfrontend is shown in the UI. Includes the leading slash, e.g. `/docs`
+     * A path that is used to take screenshots and as the default path in preview links when a
+     * domain for this microfrontend is shown in the UI. Includes the leading slash, e.g. `/docs`
      */
     val defaultRoute: String? = null,
     /**
-     * Whether the project was part of the legacy limits for hobby and pro-trial before billing was added. This field is
-     * only set when the team is upgraded to a paid plan and we are backfilling the subscription status. We cap the
-     * subscription to 2 projects and set this field for the 3rd project. When this field is set, the project is not
-     * charged for and we do not call any billing APIs for this project.
+     * Whether the project was part of the legacy limits for hobby and pro-trial before billing was
+     * added. This field is only set when the team is upgraded to a paid plan and we are backfilling
+     * the subscription status. We cap the subscription to 2 projects and set this field for the 3rd
+     * project. When this field is set, the project is not charged for and we do not call any
+     * billing APIs for this project.
      */
-    val freeProjectForLegacyLimits: Boolean? = null
-) : SdkResource(), ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemMicrofrontends
+    val freeProjectForLegacyLimits: Boolean? = null,
+) :
+    SdkResource(),
+    ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemMicrofrontends
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ListProjectsResponseProjectsDefaultResourceConfigProjectsMicrofrontendsWithDoNotRouteWithMicrofrontendsRouting(
-    /**
-     * Whether microfrontends are enabled for this project.
-     */
+    /** Whether microfrontends are enabled for this project. */
     val enabled: Boolean,
     /**
-     * The group IDs of microfrontends that this project belongs to. Each microfrontend project must belong to a
-     * microfrontends group that is the set of microfrontends that are used together.
+     * The group IDs of microfrontends that this project belongs to. Each microfrontend project must
+     * belong to a microfrontends group that is the set of microfrontends that are used together.
      */
     val groupIds: List<String>,
-    /**
-     * Timestamp when the microfrontends settings were last updated.
-     */
+    /** Timestamp when the microfrontends settings were last updated. */
     val updatedAt: Double,
     /**
-     * A path that is used to take screenshots and as the default path in preview links when a domain for this
-     * microfrontend is shown in the UI. Includes the leading slash, e.g. `/docs`
+     * A path that is used to take screenshots and as the default path in preview links when a
+     * domain for this microfrontend is shown in the UI. Includes the leading slash, e.g. `/docs`
      */
     val defaultRoute: String? = null,
     /**
-     * Whether to add microfrontends routing to aliases. This means domains in this project will route as a
-     * microfrontend.
+     * Whether to add microfrontends routing to aliases. This means domains in this project will
+     * route as a microfrontend.
      */
     val doNotRouteWithMicrofrontendsRouting: Boolean? = null,
     /**
-     * Whether the project was part of the legacy limits for hobby and pro-trial before billing was added. This field is
-     * only set when the team is upgraded to a paid plan and we are backfilling the subscription status. We cap the
-     * subscription to 2 projects and set this field for the 3rd project. When this field is set, the project is not
-     * charged for and we do not call any billing APIs for this project.
+     * Whether the project was part of the legacy limits for hobby and pro-trial before billing was
+     * added. This field is only set when the team is upgraded to a paid plan and we are backfilling
+     * the subscription status. We cap the subscription to 2 projects and set this field for the 3rd
+     * project. When this field is set, the project is not charged for and we do not call any
+     * billing APIs for this project.
      */
     val freeProjectForLegacyLimits: Boolean? = null,
     val isDefaultApp: Boolean? = null,
     /**
      * Whether observability data should be routed to this microfrontend project or a root project.
      */
-    val routeObservabilityToThisProject: Boolean? = null
-) : SdkResource(), ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemMicrofrontends
+    val routeObservabilityToThisProject: Boolean? = null,
+) :
+    SdkResource(),
+    ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemMicrofrontends
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemMicrofrontendsWithEnabledFalse(
     val enabled: Boolean,
     val groupIds: List<Any>,
     val updatedAt: Double,
-    val freeProjectForLegacyLimits: Boolean? = null
-) : SdkResource(), ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemMicrofrontends
+    val freeProjectForLegacyLimits: Boolean? = null,
+) :
+    SdkResource(),
+    ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemMicrofrontends
 
 @JsonDeserialize(
-    using = ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemMicrofrontends.Deserializer::class
+    using =
+        ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemMicrofrontends
+            .Deserializer::class
 )
 sealed interface ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemMicrofrontends {
     /** Chooses the branch this payload is shaped like. */
-    class Deserializer : JsonDeserializer<ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemMicrofrontends>() {
+    class Deserializer :
+        JsonDeserializer<
+            ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemMicrofrontends
+        >() {
         override fun deserialize(
             parser: JsonParser,
             context: DeserializationContext,
         ): ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemMicrofrontends {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val ownedType = ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemMicrofrontendsOwnedTypes.firstOrNull {
-                (keys, _) -> keys.any(node::has)
-            }?.second
-            val objectTypes: List<Class<out ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemMicrofrontends>> =
+            val ownedType =
+                ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemMicrofrontendsOwnedTypes
+                    .firstOrNull { (keys, _) ->
+                        keys.any(node::has)
+                    }
+                    ?.second
+            val objectTypes:
+                List<
+                    Class<
+                        out ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemMicrofrontends
+                    >
+                > =
                 listOf(
-                ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemMicrofrontendsWithIsDefaultApp::class.java,
-                ListProjectsResponseProjectsDefaultResourceConfigProjectsMicrofrontendsWithDoNotRouteWithMicrofrontendsRouting::class.java,
-                ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemMicrofrontendsWithEnabledFalse::class.java
-            )
-            dev.octri.showcase.vercel.sdkObjectBranch(
-                mapper,
-                node,
-                listOfNotNull(ownedType) + objectTypes
-            )?.let { return it }
+                    ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemMicrofrontendsWithIsDefaultApp::class
+                        .java,
+                    ListProjectsResponseProjectsDefaultResourceConfigProjectsMicrofrontendsWithDoNotRouteWithMicrofrontendsRouting::class
+                        .java,
+                    ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemMicrofrontendsWithEnabledFalse::class
+                        .java,
+                )
+            dev.octri.showcase.vercel
+                .sdkObjectBranch(
+                    mapper,
+                    node,
+                    listOfNotNull(ownedType) + objectTypes,
+                )
+                ?.let {
+                    return it
+                }
             return when {
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemMicrofrontends::class.java,
-                    "no ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemMicrofrontends branch accepts this payload")
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemMicrofrontends::class
+                            .java,
+                        "no ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemMicrofrontends branch accepts this payload",
+                    )
             }
         }
     }
 }
 
 internal val ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemMicrofrontendsOwnedTypes:
-    List<Pair<List<String>, Class<out ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemMicrofrontends>>> =
+    List<
+        Pair<
+            List<String>,
+            Class<
+                out ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemMicrofrontends
+            >,
+        >
+    > =
     listOf(
-    listOf(
-        "doNotRouteWithMicrofrontendsRouting",
-        "routeObservabilityToThisProject"
-    ) to ListProjectsResponseProjectsDefaultResourceConfigProjectsMicrofrontendsWithDoNotRouteWithMicrofrontendsRouting::class.java,
-)
+        listOf(
+            "doNotRouteWithMicrofrontendsRouting",
+            "routeObservabilityToThisProject",
+        ) to
+            ListProjectsResponseProjectsDefaultResourceConfigProjectsMicrofrontendsWithDoNotRouteWithMicrofrontendsRouting::class
+                .java
+    )
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ListProjectsResponseWithProjectsDefaultResourceConfigProjectsProtectionBypassValueIntegrationAutomationBypass(
     val configurationId: String,
     val createdAt: Double,
     val createdBy: String,
     val integrationId: String,
-    val scope: ListProjectsResponseProjectsDefaultResourceConfigProjectsProtectionBypassIntegrationAutomationBypassScopeEnum
-) : SdkResource(), ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemProtectionBypassValue
+    val scope:
+        ListProjectsResponseProjectsDefaultResourceConfigProjectsProtectionBypassIntegrationAutomationBypassScopeEnum,
+) :
+    SdkResource(),
+    ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemProtectionBypassValue
 
-enum class ListProjectsResponseProjectsDefaultResourceConfigProjectsProtectionBypassIntegrationAutomationBypassScopeEnum(@JsonValue val value: String) {
+enum class ListProjectsResponseProjectsDefaultResourceConfigProjectsProtectionBypassIntegrationAutomationBypassScopeEnum(
+    @JsonValue val value: String
+) {
     INTEGRATION_AUTOMATION_BYPASS("integration-automation-bypass");
 
     override fun toString() = value
@@ -321,30 +389,35 @@ enum class ListProjectsResponseProjectsDefaultResourceConfigProjectsProtectionBy
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemProtectionBypassValueAutomationBypass(
     val createdAt: Double,
     val createdBy: String,
-    val scope: ListProjectsResponseWithProjectsDefaultResourceConfigProjectsProtectionBypassValueAutomationBypassScopeEnum,
+    val scope:
+        ListProjectsResponseWithProjectsDefaultResourceConfigProjectsProtectionBypassValueAutomationBypassScopeEnum,
     /**
-     * When there was only one bypass, it was automatically set as an env var on deployments. With multiple bypasses,
-     * there is always one bypass that is selected as the default, and gets set as an env var on deployments. As this is
-     * a new field, undefined means that the bypass is the env var. If there are any automation bypasses, exactly one
-     * must be the env var.
+     * When there was only one bypass, it was automatically set as an env var on deployments. With
+     * multiple bypasses, there is always one bypass that is selected as the default, and gets set
+     * as an env var on deployments. As this is a new field, undefined means that the bypass is the
+     * env var. If there are any automation bypasses, exactly one must be the env var.
      */
     val isEnvVar: Boolean? = null,
-    /**
-     * Optional note about the bypass to be displayed in the UI
-     */
-    val note: String? = null
-) : SdkResource(), ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemProtectionBypassValue
+    /** Optional note about the bypass to be displayed in the UI */
+    val note: String? = null,
+) :
+    SdkResource(),
+    ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemProtectionBypassValue
 
-enum class ListProjectsResponseWithProjectsDefaultResourceConfigProjectsProtectionBypassValueAutomationBypassScopeEnum(@JsonValue val value: String) {
+enum class ListProjectsResponseWithProjectsDefaultResourceConfigProjectsProtectionBypassValueAutomationBypassScopeEnum(
+    @JsonValue val value: String
+) {
     AUTOMATION_BYPASS("automation-bypass");
 
     override fun toString() = value
@@ -352,30 +425,38 @@ enum class ListProjectsResponseWithProjectsDefaultResourceConfigProjectsProtecti
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 @JsonTypeInfo(use = JsonTypeInfo.Id.NAME, property = "scope", visible = true)
 @JsonSubTypes(
     JsonSubTypes.Type(
-        value = ListProjectsResponseWithProjectsDefaultResourceConfigProjectsProtectionBypassValueIntegrationAutomationBypass::class,
-        name = "integration-automation-bypass"
+        value =
+            ListProjectsResponseWithProjectsDefaultResourceConfigProjectsProtectionBypassValueIntegrationAutomationBypass::class,
+        name = "integration-automation-bypass",
     ),
     JsonSubTypes.Type(
-        value = ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemProtectionBypassValueAutomationBypass::class,
-        name = "automation-bypass"
-    )
+        value =
+            ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemProtectionBypassValueAutomationBypass::class,
+        name = "automation-bypass",
+    ),
 )
 sealed interface ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemProtectionBypassValue
 
 @JsonDeserialize(
-    using = ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemSecurityLogHeaders.Deserializer::class
+    using =
+        ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemSecurityLogHeaders
+            .Deserializer::class
 )
 sealed interface ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemSecurityLogHeaders {
     /** Chooses the branch this payload is shaped like. */
-    class Deserializer : JsonDeserializer<ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemSecurityLogHeaders>() {
+    class Deserializer :
+        JsonDeserializer<
+            ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemSecurityLogHeaders
+        >() {
         override fun deserialize(
             parser: JsonParser,
             context: DeserializationContext,
@@ -383,36 +464,55 @@ sealed interface ListProjectsResponseWithProjectsItemDefaultResourceConfigProjec
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isArray -> ListValue(mapper.convertValue(node, object : TypeReference<List<String>>() {}))
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemSecurityLogHeaders::class.java,
-                    "no ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemSecurityLogHeaders branch accepts this payload")
+                node.isArray ->
+                    ListValue(mapper.convertValue(node, object : TypeReference<List<String>>() {}))
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemSecurityLogHeaders::class
+                            .java,
+                        "no ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemSecurityLogHeaders branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class ListValue(@get:JsonValue val value: List<String>) : ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemSecurityLogHeaders
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class ListValue(@get:JsonValue val value: List<String>) :
+        ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemSecurityLogHeaders
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class StringValue(@get:JsonValue val value: String) : ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemSecurityLogHeaders
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class StringValue(@get:JsonValue val value: String) :
+        ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemSecurityLogHeaders
 
     companion object {
-        fun of(value: List<String>): ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemSecurityLogHeaders =
+        fun of(
+            value: List<String>
+        ): ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemSecurityLogHeaders =
             ListValue(value)
-        fun of(value: String): ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemSecurityLogHeaders =
+
+        fun of(
+            value: String
+        ): ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemSecurityLogHeaders =
             StringValue(value)
     }
 }
 
 @JsonDeserialize(
-    using = ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemSecurityRulesetsValueLogHeaders.Deserializer::class
+    using =
+        ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemSecurityRulesetsValueLogHeaders
+            .Deserializer::class
 )
 sealed interface ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemSecurityRulesetsValueLogHeaders {
     /** Chooses the branch this payload is shaped like. */
-    class Deserializer : JsonDeserializer<ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemSecurityRulesetsValueLogHeaders>() {
+    class Deserializer :
+        JsonDeserializer<
+            ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemSecurityRulesetsValueLogHeaders
+        >() {
         override fun deserialize(
             parser: JsonParser,
             context: DeserializationContext,
@@ -420,36 +520,55 @@ sealed interface ListProjectsResponseWithProjectsItemDefaultResourceConfigProjec
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isArray -> ListValue(mapper.convertValue(node, object : TypeReference<List<String>>() {}))
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemSecurityRulesetsValueLogHeaders::class.java,
-                    "no ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemSecurityRulesetsValueLogHeaders branch accepts this payload")
+                node.isArray ->
+                    ListValue(mapper.convertValue(node, object : TypeReference<List<String>>() {}))
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemSecurityRulesetsValueLogHeaders::class
+                            .java,
+                        "no ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemSecurityRulesetsValueLogHeaders branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class ListValue(@get:JsonValue val value: List<String>) : ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemSecurityRulesetsValueLogHeaders
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class ListValue(@get:JsonValue val value: List<String>) :
+        ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemSecurityRulesetsValueLogHeaders
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class StringValue(@get:JsonValue val value: String) : ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemSecurityRulesetsValueLogHeaders
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class StringValue(@get:JsonValue val value: String) :
+        ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemSecurityRulesetsValueLogHeaders
 
     companion object {
-        fun of(value: List<String>): ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemSecurityRulesetsValueLogHeaders =
+        fun of(
+            value: List<String>
+        ): ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemSecurityRulesetsValueLogHeaders =
             ListValue(value)
-        fun of(value: String): ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemSecurityRulesetsValueLogHeaders =
+
+        fun of(
+            value: String
+        ): ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemSecurityRulesetsValueLogHeaders =
             StringValue(value)
     }
 }
 
 @JsonDeserialize(
-    using = ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemTargetsValueAliasAssigned.Deserializer::class
+    using =
+        ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemTargetsValueAliasAssigned
+            .Deserializer::class
 )
 sealed interface ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemTargetsValueAliasAssigned {
     /** Chooses the branch this payload is shaped like. */
-    class Deserializer : JsonDeserializer<ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemTargetsValueAliasAssigned>() {
+    class Deserializer :
+        JsonDeserializer<
+            ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemTargetsValueAliasAssigned
+        >() {
         override fun deserialize(
             parser: JsonParser,
             context: DeserializationContext,
@@ -457,321 +576,484 @@ sealed interface ListProjectsResponseWithProjectsItemDefaultResourceConfigProjec
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isNumber -> DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
-                node.isBoolean -> BooleanValue(mapper.convertValue(node, object : TypeReference<Boolean>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemTargetsValueAliasAssigned::class.java,
-                    "no ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemTargetsValueAliasAssigned branch accepts this payload")
+                node.isNumber ->
+                    DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
+                node.isBoolean ->
+                    BooleanValue(mapper.convertValue(node, object : TypeReference<Boolean>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemTargetsValueAliasAssigned::class
+                            .java,
+                        "no ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemTargetsValueAliasAssigned branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class DoubleValue(@get:JsonValue val value: Double) : ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemTargetsValueAliasAssigned
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class DoubleValue(@get:JsonValue val value: Double) :
+        ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemTargetsValueAliasAssigned
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class BooleanValue(@get:JsonValue val value: Boolean) : ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemTargetsValueAliasAssigned
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class BooleanValue(@get:JsonValue val value: Boolean) :
+        ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemTargetsValueAliasAssigned
 
     companion object {
-        fun of(value: Double): ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemTargetsValueAliasAssigned =
+        fun of(
+            value: Double
+        ): ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemTargetsValueAliasAssigned =
             DoubleValue(value)
-        fun of(value: Boolean): ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemTargetsValueAliasAssigned =
+
+        fun of(
+            value: Boolean
+        ): ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemTargetsValueAliasAssigned =
             BooleanValue(value)
     }
 }
 
 data class ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemTrustedIpsWithAddressesAddressesItem(
     val value: String,
-    val note: String? = null
+    val note: String? = null,
 ) : SdkResource()
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemTrustedIpsWithAddresses(
-    val addresses: List<ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemTrustedIpsWithAddressesAddressesItem>,
-    val deploymentType: ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemTrustedIpsWithAddressesDeploymentTypeEnum,
-    val protectionMode: ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemTrustedIpsWithAddressesProtectionModeEnum
+    val addresses:
+        List<
+            ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemTrustedIpsWithAddressesAddressesItem
+        >,
+    val deploymentType:
+        ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemTrustedIpsWithAddressesDeploymentTypeEnum,
+    val protectionMode:
+        ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemTrustedIpsWithAddressesProtectionModeEnum,
 ) : SdkResource(), ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemTrustedIps
 
-class ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemTrustedIpsWithAddressesDeploymentTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemTrustedIpsWithAddressesDeploymentTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemTrustedIpsWithAddressesDeploymentTypeEnum &&
+        other is
+            ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemTrustedIpsWithAddressesDeploymentTypeEnum &&
             value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val ALL = ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemTrustedIpsWithAddressesDeploymentTypeEnum("all")
+        val ALL =
+            ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemTrustedIpsWithAddressesDeploymentTypeEnum(
+                "all"
+            )
         @JvmField
-        val ALL_EXCEPT_CUSTOM_DOMAINS = ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemTrustedIpsWithAddressesDeploymentTypeEnum("all_except_custom_domains")
+        val ALL_EXCEPT_CUSTOM_DOMAINS =
+            ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemTrustedIpsWithAddressesDeploymentTypeEnum(
+                "all_except_custom_domains"
+            )
         @JvmField
-        val PREVIEW = ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemTrustedIpsWithAddressesDeploymentTypeEnum("preview")
+        val PREVIEW =
+            ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemTrustedIpsWithAddressesDeploymentTypeEnum(
+                "preview"
+            )
         @JvmField
         val PROD_DEPLOYMENT_URLS_AND_ALL_PREVIEWS =
-            ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemTrustedIpsWithAddressesDeploymentTypeEnum("prod_deployment_urls_and_all_previews")
+            ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemTrustedIpsWithAddressesDeploymentTypeEnum(
+                "prod_deployment_urls_and_all_previews"
+            )
         @JvmField
-        val PRODUCTION = ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemTrustedIpsWithAddressesDeploymentTypeEnum("production")
+        val PRODUCTION =
+            ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemTrustedIpsWithAddressesDeploymentTypeEnum(
+                "production"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemTrustedIpsWithAddressesDeploymentTypeEnum(value)
+        fun fromValue(value: String) =
+            ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemTrustedIpsWithAddressesDeploymentTypeEnum(
+                value
+            )
     }
 }
 
-class ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemTrustedIpsWithAddressesProtectionModeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemTrustedIpsWithAddressesProtectionModeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemTrustedIpsWithAddressesProtectionModeEnum &&
+        other is
+            ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemTrustedIpsWithAddressesProtectionModeEnum &&
             value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val ADDITIONAL = ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemTrustedIpsWithAddressesProtectionModeEnum("additional")
+        val ADDITIONAL =
+            ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemTrustedIpsWithAddressesProtectionModeEnum(
+                "additional"
+            )
         @JvmField
-        val EXCLUSIVE = ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemTrustedIpsWithAddressesProtectionModeEnum("exclusive")
+        val EXCLUSIVE =
+            ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemTrustedIpsWithAddressesProtectionModeEnum(
+                "exclusive"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemTrustedIpsWithAddressesProtectionModeEnum(value)
+        fun fromValue(value: String) =
+            ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemTrustedIpsWithAddressesProtectionModeEnum(
+                value
+            )
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemTrustedIpsWithOnlyDeploymentType(
-    val deploymentType: ListProjectsResponseProjectsDefaultResourceConfigProjectsTrustedIpsWithOnlyDeploymentTypeDeploymentTypeEnum
+    val deploymentType:
+        ListProjectsResponseProjectsDefaultResourceConfigProjectsTrustedIpsWithOnlyDeploymentTypeDeploymentTypeEnum
 ) : SdkResource(), ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemTrustedIps
 
-class ListProjectsResponseProjectsDefaultResourceConfigProjectsTrustedIpsWithOnlyDeploymentTypeDeploymentTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class ListProjectsResponseProjectsDefaultResourceConfigProjectsTrustedIpsWithOnlyDeploymentTypeDeploymentTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is ListProjectsResponseProjectsDefaultResourceConfigProjectsTrustedIpsWithOnlyDeploymentTypeDeploymentTypeEnum &&
+        other is
+            ListProjectsResponseProjectsDefaultResourceConfigProjectsTrustedIpsWithOnlyDeploymentTypeDeploymentTypeEnum &&
             value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val ALL = ListProjectsResponseProjectsDefaultResourceConfigProjectsTrustedIpsWithOnlyDeploymentTypeDeploymentTypeEnum("all")
+        val ALL =
+            ListProjectsResponseProjectsDefaultResourceConfigProjectsTrustedIpsWithOnlyDeploymentTypeDeploymentTypeEnum(
+                "all"
+            )
         @JvmField
-        val ALL_EXCEPT_CUSTOM_DOMAINS = ListProjectsResponseProjectsDefaultResourceConfigProjectsTrustedIpsWithOnlyDeploymentTypeDeploymentTypeEnum("all_except_custom_domains")
+        val ALL_EXCEPT_CUSTOM_DOMAINS =
+            ListProjectsResponseProjectsDefaultResourceConfigProjectsTrustedIpsWithOnlyDeploymentTypeDeploymentTypeEnum(
+                "all_except_custom_domains"
+            )
         @JvmField
-        val PREVIEW = ListProjectsResponseProjectsDefaultResourceConfigProjectsTrustedIpsWithOnlyDeploymentTypeDeploymentTypeEnum("preview")
+        val PREVIEW =
+            ListProjectsResponseProjectsDefaultResourceConfigProjectsTrustedIpsWithOnlyDeploymentTypeDeploymentTypeEnum(
+                "preview"
+            )
         @JvmField
         val PROD_DEPLOYMENT_URLS_AND_ALL_PREVIEWS =
-            ListProjectsResponseProjectsDefaultResourceConfigProjectsTrustedIpsWithOnlyDeploymentTypeDeploymentTypeEnum("prod_deployment_urls_and_all_previews")
+            ListProjectsResponseProjectsDefaultResourceConfigProjectsTrustedIpsWithOnlyDeploymentTypeDeploymentTypeEnum(
+                "prod_deployment_urls_and_all_previews"
+            )
         @JvmField
-        val PRODUCTION = ListProjectsResponseProjectsDefaultResourceConfigProjectsTrustedIpsWithOnlyDeploymentTypeDeploymentTypeEnum("production")
+        val PRODUCTION =
+            ListProjectsResponseProjectsDefaultResourceConfigProjectsTrustedIpsWithOnlyDeploymentTypeDeploymentTypeEnum(
+                "production"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = ListProjectsResponseProjectsDefaultResourceConfigProjectsTrustedIpsWithOnlyDeploymentTypeDeploymentTypeEnum(value)
+        fun fromValue(value: String) =
+            ListProjectsResponseProjectsDefaultResourceConfigProjectsTrustedIpsWithOnlyDeploymentTypeDeploymentTypeEnum(
+                value
+            )
     }
 }
 
 @JsonDeserialize(
-    using = ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemTrustedIps.Deserializer::class
+    using =
+        ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemTrustedIps
+            .Deserializer::class
 )
 sealed interface ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemTrustedIps {
     /** Chooses the branch this payload is shaped like. */
-    class Deserializer : JsonDeserializer<ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemTrustedIps>() {
+    class Deserializer :
+        JsonDeserializer<
+            ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemTrustedIps
+        >() {
         override fun deserialize(
             parser: JsonParser,
             context: DeserializationContext,
         ): ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemTrustedIps {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val ownedType = ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemTrustedIpsOwnedTypes.firstOrNull {
-                (keys, _) -> keys.any(node::has)
-            }?.second
-            val objectTypes: List<Class<out ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemTrustedIps>> =
+            val ownedType =
+                ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemTrustedIpsOwnedTypes
+                    .firstOrNull { (keys, _) ->
+                        keys.any(node::has)
+                    }
+                    ?.second
+            val objectTypes:
+                List<
+                    Class<
+                        out ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemTrustedIps
+                    >
+                > =
                 listOf(
-                ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemTrustedIpsWithAddresses::class.java,
-                ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemTrustedIpsWithOnlyDeploymentType::class.java
-            )
-            dev.octri.showcase.vercel.sdkObjectBranch(
-                mapper,
-                node,
-                listOfNotNull(ownedType) + objectTypes
-            )?.let { return it }
+                    ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemTrustedIpsWithAddresses::class
+                        .java,
+                    ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemTrustedIpsWithOnlyDeploymentType::class
+                        .java,
+                )
+            dev.octri.showcase.vercel
+                .sdkObjectBranch(
+                    mapper,
+                    node,
+                    listOfNotNull(ownedType) + objectTypes,
+                )
+                ?.let {
+                    return it
+                }
             return when {
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemTrustedIps::class.java,
-                    "no ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemTrustedIps branch accepts this payload")
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemTrustedIps::class
+                            .java,
+                        "no ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemTrustedIps branch accepts this payload",
+                    )
             }
         }
     }
 }
 
 internal val ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemTrustedIpsOwnedTypes:
-    List<Pair<List<String>, Class<out ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemTrustedIps>>> =
+    List<
+        Pair<
+            List<String>,
+            Class<
+                out ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemTrustedIps
+            >,
+        >
+    > =
     listOf(
-    listOf(
-        "addresses",
-        "protectionMode"
-    ) to ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemTrustedIpsWithAddresses::class.java,
-)
+        listOf(
+            "addresses",
+            "protectionMode",
+        ) to
+            ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemTrustedIpsWithAddresses::class
+                .java
+    )
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ListProjectsResponseWithProjectsDefaultResourceConfigProjectsTrustedSourcesOidcProvidersValueItemToWithSlugs(
     /**
-     * System environment slugs (`production`, `preview`) and/or custom environment slugs defined on the referenced
-     * project.
+     * System environment slugs (`production`, `preview`) and/or custom environment slugs defined on
+     * the referenced project.
      */
     val slugs: List<String>,
-    val preset: ListProjectsResponseWithProjectsDefaultResourceConfigProjectsTrustedSourcesOidcProvidersToWithSlugsPresetEnum? =
-        null
-) : SdkResource(),
-ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemTrustedSourcesOidcProvidersValueItemTo
+    val preset:
+        ListProjectsResponseWithProjectsDefaultResourceConfigProjectsTrustedSourcesOidcProvidersToWithSlugsPresetEnum? =
+        null,
+) :
+    SdkResource(),
+    ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemTrustedSourcesOidcProvidersValueItemTo
 
-class ListProjectsResponseWithProjectsDefaultResourceConfigProjectsTrustedSourcesOidcProvidersToWithSlugsPresetEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class ListProjectsResponseWithProjectsDefaultResourceConfigProjectsTrustedSourcesOidcProvidersToWithSlugsPresetEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is ListProjectsResponseWithProjectsDefaultResourceConfigProjectsTrustedSourcesOidcProvidersToWithSlugsPresetEnum &&
+        other is
+            ListProjectsResponseWithProjectsDefaultResourceConfigProjectsTrustedSourcesOidcProvidersToWithSlugsPresetEnum &&
             value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val ALL_CUSTOM = ListProjectsResponseWithProjectsDefaultResourceConfigProjectsTrustedSourcesOidcProvidersToWithSlugsPresetEnum("all-custom")
+        val ALL_CUSTOM =
+            ListProjectsResponseWithProjectsDefaultResourceConfigProjectsTrustedSourcesOidcProvidersToWithSlugsPresetEnum(
+                "all-custom"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = ListProjectsResponseWithProjectsDefaultResourceConfigProjectsTrustedSourcesOidcProvidersToWithSlugsPresetEnum(value)
+        fun fromValue(value: String) =
+            ListProjectsResponseWithProjectsDefaultResourceConfigProjectsTrustedSourcesOidcProvidersToWithSlugsPresetEnum(
+                value
+            )
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ListProjectsResponseWithProjectsDefaultResourceConfigProjectsTrustedSourcesOidcProvidersValueItemToWithPreset(
-    val preset: ListProjectsResponseWithProjectsDefaultResourceConfigProjectsTrustedSourcesOidcProvidersToWithPresetPresetEnum,
+    val preset:
+        ListProjectsResponseWithProjectsDefaultResourceConfigProjectsTrustedSourcesOidcProvidersToWithPresetPresetEnum,
     /**
-     * System environment slugs (`production`, `preview`) and/or custom environment slugs defined on the referenced
-     * project.
+     * System environment slugs (`production`, `preview`) and/or custom environment slugs defined on
+     * the referenced project.
      */
-    val slugs: List<String>? = null
-) : SdkResource(),
-ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemTrustedSourcesOidcProvidersValueItemTo
+    val slugs: List<String>? = null,
+) :
+    SdkResource(),
+    ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemTrustedSourcesOidcProvidersValueItemTo
 
-class ListProjectsResponseWithProjectsDefaultResourceConfigProjectsTrustedSourcesOidcProvidersToWithPresetPresetEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class ListProjectsResponseWithProjectsDefaultResourceConfigProjectsTrustedSourcesOidcProvidersToWithPresetPresetEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is ListProjectsResponseWithProjectsDefaultResourceConfigProjectsTrustedSourcesOidcProvidersToWithPresetPresetEnum &&
+        other is
+            ListProjectsResponseWithProjectsDefaultResourceConfigProjectsTrustedSourcesOidcProvidersToWithPresetPresetEnum &&
             value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val ALL_CUSTOM = ListProjectsResponseWithProjectsDefaultResourceConfigProjectsTrustedSourcesOidcProvidersToWithPresetPresetEnum("all-custom")
+        val ALL_CUSTOM =
+            ListProjectsResponseWithProjectsDefaultResourceConfigProjectsTrustedSourcesOidcProvidersToWithPresetPresetEnum(
+                "all-custom"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = ListProjectsResponseWithProjectsDefaultResourceConfigProjectsTrustedSourcesOidcProvidersToWithPresetPresetEnum(value)
+        fun fromValue(value: String) =
+            ListProjectsResponseWithProjectsDefaultResourceConfigProjectsTrustedSourcesOidcProvidersToWithPresetPresetEnum(
+                value
+            )
     }
 }
 
 @JsonDeserialize(
-    using = ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemTrustedSourcesOidcProvidersValueItemTo.Deserializer::class
+    using =
+        ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemTrustedSourcesOidcProvidersValueItemTo
+            .Deserializer::class
 )
 sealed interface ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemTrustedSourcesOidcProvidersValueItemTo {
     /** Chooses the branch this payload is shaped like. */
-    class Deserializer : JsonDeserializer<ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemTrustedSourcesOidcProvidersValueItemTo>() {
+    class Deserializer :
+        JsonDeserializer<
+            ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemTrustedSourcesOidcProvidersValueItemTo
+        >() {
         override fun deserialize(
             parser: JsonParser,
             context: DeserializationContext,
         ): ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemTrustedSourcesOidcProvidersValueItemTo {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val objectTypes: List<Class<out ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemTrustedSourcesOidcProvidersValueItemTo>> =
+            val objectTypes:
+                List<
+                    Class<
+                        out ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemTrustedSourcesOidcProvidersValueItemTo
+                    >
+                > =
                 listOf(
-                ListProjectsResponseWithProjectsDefaultResourceConfigProjectsTrustedSourcesOidcProvidersValueItemToWithSlugs::class.java,
-                ListProjectsResponseWithProjectsDefaultResourceConfigProjectsTrustedSourcesOidcProvidersValueItemToWithPreset::class.java
-            )
-            dev.octri.showcase.vercel.sdkObjectBranch(mapper, node, objectTypes)?.let { return it }
+                    ListProjectsResponseWithProjectsDefaultResourceConfigProjectsTrustedSourcesOidcProvidersValueItemToWithSlugs::class
+                        .java,
+                    ListProjectsResponseWithProjectsDefaultResourceConfigProjectsTrustedSourcesOidcProvidersValueItemToWithPreset::class
+                        .java,
+                )
+            dev.octri.showcase.vercel.sdkObjectBranch(mapper, node, objectTypes)?.let {
+                return it
+            }
             return when {
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemTrustedSourcesOidcProvidersValueItemTo::class.java,
-                    "no ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemTrustedSourcesOidcProvidersValueItemTo branch accepts this payload")
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemTrustedSourcesOidcProvidersValueItemTo::class
+                            .java,
+                        "no ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemTrustedSourcesOidcProvidersValueItemTo branch accepts this payload",
+                    )
             }
         }
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ListProjectsResponseWithProjectsDefaultResourceConfigProjectsTrustedSourcesProjectsCustomAllowFromWithSlugs(
     /**
-     * System environment slugs (`production`, `preview`) and/or custom environment slugs defined on the referenced
-     * project.
+     * System environment slugs (`production`, `preview`) and/or custom environment slugs defined on
+     * the referenced project.
      */
     val slugs: List<String>,
-    val preset: ListProjectsResponseProjectsDefaultResourceConfigProjectsTrustedSourcesProjectsCustomAllowFromSlugsPresetEnum? =
-        null
-) : SdkResource(),
-ListProjectsResponseWithProjectsDefaultResourceConfigProjectsTrustedSourcesProjectsValueCustomAllowItemFrom
+    val preset:
+        ListProjectsResponseProjectsDefaultResourceConfigProjectsTrustedSourcesProjectsCustomAllowFromSlugsPresetEnum? =
+        null,
+) :
+    SdkResource(),
+    ListProjectsResponseWithProjectsDefaultResourceConfigProjectsTrustedSourcesProjectsValueCustomAllowItemFrom
 
-class ListProjectsResponseProjectsDefaultResourceConfigProjectsTrustedSourcesProjectsCustomAllowFromSlugsPresetEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class ListProjectsResponseProjectsDefaultResourceConfigProjectsTrustedSourcesProjectsCustomAllowFromSlugsPresetEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is ListProjectsResponseProjectsDefaultResourceConfigProjectsTrustedSourcesProjectsCustomAllowFromSlugsPresetEnum &&
+        other is
+            ListProjectsResponseProjectsDefaultResourceConfigProjectsTrustedSourcesProjectsCustomAllowFromSlugsPresetEnum &&
             value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val ALL_CUSTOM = ListProjectsResponseProjectsDefaultResourceConfigProjectsTrustedSourcesProjectsCustomAllowFromSlugsPresetEnum("all-custom")
+        val ALL_CUSTOM =
+            ListProjectsResponseProjectsDefaultResourceConfigProjectsTrustedSourcesProjectsCustomAllowFromSlugsPresetEnum(
+                "all-custom"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = ListProjectsResponseProjectsDefaultResourceConfigProjectsTrustedSourcesProjectsCustomAllowFromSlugsPresetEnum(value)
+        fun fromValue(value: String) =
+            ListProjectsResponseProjectsDefaultResourceConfigProjectsTrustedSourcesProjectsCustomAllowFromSlugsPresetEnum(
+                value
+            )
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ListProjectsResponseWithProjectsDefaultResourceConfigProjectsTrustedSourcesProjectsCustomAllowFromWithPreset(
-    val preset: ListProjectsResponseProjectsDefaultResourceConfigProjectsTrustedSourcesProjectsCustomAllowFromPresetPresetEnum,
+    val preset:
+        ListProjectsResponseProjectsDefaultResourceConfigProjectsTrustedSourcesProjectsCustomAllowFromPresetPresetEnum,
     /**
-     * System environment slugs (`production`, `preview`) and/or custom environment slugs defined on the referenced
-     * project.
+     * System environment slugs (`production`, `preview`) and/or custom environment slugs defined on
+     * the referenced project.
      */
-    val slugs: List<String>? = null
-) : SdkResource(),
-ListProjectsResponseWithProjectsDefaultResourceConfigProjectsTrustedSourcesProjectsValueCustomAllowItemFrom
+    val slugs: List<String>? = null,
+) :
+    SdkResource(),
+    ListProjectsResponseWithProjectsDefaultResourceConfigProjectsTrustedSourcesProjectsValueCustomAllowItemFrom
 
-class ListProjectsResponseProjectsDefaultResourceConfigProjectsTrustedSourcesProjectsCustomAllowFromPresetPresetEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class ListProjectsResponseProjectsDefaultResourceConfigProjectsTrustedSourcesProjectsCustomAllowFromPresetPresetEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is ListProjectsResponseProjectsDefaultResourceConfigProjectsTrustedSourcesProjectsCustomAllowFromPresetPresetEnum &&
+        other is
+            ListProjectsResponseProjectsDefaultResourceConfigProjectsTrustedSourcesProjectsCustomAllowFromPresetPresetEnum &&
             value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val ALL_CUSTOM = ListProjectsResponseProjectsDefaultResourceConfigProjectsTrustedSourcesProjectsCustomAllowFromPresetPresetEnum("all-custom")
+        val ALL_CUSTOM =
+            ListProjectsResponseProjectsDefaultResourceConfigProjectsTrustedSourcesProjectsCustomAllowFromPresetPresetEnum(
+                "all-custom"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = ListProjectsResponseProjectsDefaultResourceConfigProjectsTrustedSourcesProjectsCustomAllowFromPresetPresetEnum(value)
+        fun fromValue(value: String) =
+            ListProjectsResponseProjectsDefaultResourceConfigProjectsTrustedSourcesProjectsCustomAllowFromPresetPresetEnum(
+                value
+            )
     }
 }

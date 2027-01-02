@@ -21,30 +21,40 @@ sealed interface GetContactInfoSchemaBadRequestError : dev.octri.showcase.vercel
         ): GetContactInfoSchemaBadRequestError {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val ownedType = GetContactInfoSchemaBadRequestErrorOwnedTypes.firstOrNull {
-                (keys, _) -> keys.any(node::has)
-            }?.second
-            val objectTypes: List<Class<out GetContactInfoSchemaBadRequestError>> = listOf(
-                BadRequest::class.java,
-                HttpApiDecodeError::class.java
-            )
-            dev.octri.showcase.vercel.sdkObjectBranch(
-                mapper,
-                node,
-                listOfNotNull(ownedType) + objectTypes
-            )?.let { return it }
+            val ownedType =
+                GetContactInfoSchemaBadRequestErrorOwnedTypes.firstOrNull { (keys, _) ->
+                        keys.any(node::has)
+                    }
+                    ?.second
+            val objectTypes: List<Class<out GetContactInfoSchemaBadRequestError>> =
+                listOf(
+                    BadRequest::class.java,
+                    HttpApiDecodeError::class.java,
+                )
+            dev.octri.showcase.vercel
+                .sdkObjectBranch(
+                    mapper,
+                    node,
+                    listOfNotNull(ownedType) + objectTypes,
+                )
+                ?.let {
+                    return it
+                }
             return when {
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    GetContactInfoSchemaBadRequestError::class.java,
-                    "no GetContactInfoSchemaBadRequestError branch accepts this payload")
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        GetContactInfoSchemaBadRequestError::class.java,
+                        "no GetContactInfoSchemaBadRequestError branch accepts this payload",
+                    )
             }
         }
     }
 }
 
-internal val GetContactInfoSchemaBadRequestErrorOwnedTypes: List<Pair<List<String>, Class<out GetContactInfoSchemaBadRequestError>>> =
+internal val GetContactInfoSchemaBadRequestErrorOwnedTypes:
+    List<Pair<List<String>, Class<out GetContactInfoSchemaBadRequestError>>> =
     listOf(
-    listOf("status", "code") to BadRequest::class.java,
-    listOf("issues") to HttpApiDecodeError::class.java,
-)
+        listOf("status", "code") to BadRequest::class.java,
+        listOf("issues") to HttpApiDecodeError::class.java,
+    )

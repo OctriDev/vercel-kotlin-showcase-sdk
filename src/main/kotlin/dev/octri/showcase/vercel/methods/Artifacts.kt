@@ -17,54 +17,47 @@ import dev.octri.showcase.vercel.models.StatusResponse
 object Artifacts {
 
     data class RecordEventsItem(
-        /**
-         * A UUID (universally unique identifer) for the session that generated this event.
-         */
+        /** A UUID (universally unique identifer) for the session that generated this event. */
         val sessionId: String,
         /**
-         * One of `LOCAL` or `REMOTE`. `LOCAL` specifies that the cache event was from the user's filesystem cache.
-         * `REMOTE` specifies that the cache event is from a remote cache.
+         * One of `LOCAL` or `REMOTE`. `LOCAL` specifies that the cache event was from the user's
+         * filesystem cache. `REMOTE` specifies that the cache event is from a remote cache.
          */
         val source: RecordEventsItemSourceEnum,
         /**
-         * One of `HIT` or `MISS`. `HIT` specifies that a cached artifact for `hash` was found in the cache. `MISS`
-         * specifies that a cached artifact with `hash` was not found.
+         * One of `HIT` or `MISS`. `HIT` specifies that a cached artifact for `hash` was found in
+         * the cache. `MISS` specifies that a cached artifact with `hash` was not found.
          */
         val event: RecordEventsItemEventEnum,
-        /**
-         * The artifact hash
-         */
+        /** The artifact hash */
         val hash: String,
         /**
-         * The time taken to generate the artifact. This should be sent as a body parameter on `HIT` events.
+         * The time taken to generate the artifact. This should be sent as a body parameter on `HIT`
+         * events.
          */
-        val duration: Double? = null
+        val duration: Double? = null,
     ) : SdkResource()
 
-    data class UploadArtifactResponse(
-        val urls: List<String>
-    ) : SdkResource()
+    data class UploadArtifactResponse(val urls: List<String>) : SdkResource()
 
-    data class DeleteAllArtifactsResponse(
-        val deletedCount: Double
-    ) : SdkResource()
+    data class DeleteAllArtifactsResponse(val deletedCount: Double) : SdkResource()
 
     /**
-     * Records artifact cache usage events for a team or user. Send an array of events, each with a `sessionId`,
-     * `source`, `hash`, and `event`; include `duration` for `HIT` events. Use the client headers to identify the CI
-     * environment and whether the client is interactive.
+     * Records artifact cache usage events for a team or user. Send an array of events, each with a
+     * `sessionId`, `source`, `hash`, and `event`; include `duration` for `HIT` events. Use the
+     * client headers to identify the CI environment and whether the client is interactive.
      *
-     * Records an artifacts cache usage event. The body of this request is an array of cache usage events. The supported
-     * event types are `HIT` and `MISS`. The source is either `LOCAL` the cache event was on the users filesystem cache
-     * or `REMOTE` if the cache event is for a remote cache. When the event is a `HIT` the request also accepts a number
-     * `duration` which is the time taken to generate the artifact in the cache.
+     * Records an artifacts cache usage event. The body of this request is an array of cache usage
+     * events. The supported event types are `HIT` and `MISS`. The source is either `LOCAL` the
+     * cache event was on the users filesystem cache or `REMOTE` if the cache event is for a remote
+     * cache. When the event is a `HIT` the request also accepts a number `duration` which is the
+     * time taken to generate the artifact in the cache.
      *
      * @param teamId The Team identifier to perform the request on behalf of.
      * @param slug The Team slug to perform the request on behalf of.
-     * @param xArtifactClientCi The continuous integration or delivery environment
-     *   where this artifact is downloaded.
-     * @param xArtifactClientInteractive 1 if the client is an interactive shell.
-     *   Otherwise 0
+     * @param xArtifactClientCi The continuous integration or delivery environment where this
+     *   artifact is downloaded.
+     * @param xArtifactClientInteractive 1 if the client is an interactive shell. Otherwise 0
      */
     suspend fun recordEvents(
         clientConfig: ClientConfig,
@@ -73,20 +66,24 @@ object Artifacts {
         slug: String? = null,
         xArtifactClientCi: String? = null,
         xArtifactClientInteractive: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return recordEventsWithRawResponse(
-            clientConfig,
-            body,
-            teamId,
-            slug,
-            xArtifactClientCi,
-            xArtifactClientInteractive,
-            options
-        ).data
+                clientConfig,
+                body,
+                teamId,
+                slug,
+                xArtifactClientCi,
+                xArtifactClientInteractive,
+                options,
+            )
+            .data
     }
 
-    /** [recordEvents], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [recordEvents], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun recordEventsWithRawResponse(
         clientConfig: ClientConfig,
         body: List<RecordEventsItem>,
@@ -94,17 +91,21 @@ object Artifacts {
         slug: String? = null,
         xArtifactClientCi: String? = null,
         xArtifactClientInteractive: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         if (xArtifactClientCi != null) {
-            Validation.validateLength("x-artifact-client-ci", xArtifactClientCi, Validation.LengthOpts(max = 50))
+            Validation.validateLength(
+                "x-artifact-client-ci",
+                xArtifactClientCi,
+                Validation.LengthOpts(max = 50),
+            )
         }
 
         if (xArtifactClientInteractive != null) {
             Validation.validateRange(
                 "x-artifact-client-interactive",
                 xArtifactClientInteractive,
-                Validation.RangeOpts(min = 0.0, max = 1.0)
+                Validation.RangeOpts(min = 0.0, max = 1.0),
             )
         }
 
@@ -113,25 +114,32 @@ object Artifacts {
                 "POST",
                 "/v8/artifacts/events",
                 config = clientConfig,
-                query = mapOf("teamId" to SdkClient.queryValue(teamId), "slug" to SdkClient.queryValue(slug)),
+                query =
+                    mapOf(
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
                 body = body,
                 operationId = "recordEvents",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
-                extraHeaders = SdkClient.headers(
-                    "x-artifact-client-ci" to SdkClient.headerValue(xArtifactClientCi, false),
-                    "x-artifact-client-interactive" to SdkClient.headerValue(xArtifactClientInteractive, false)
-                ),
-                options = options
+                extraHeaders =
+                    SdkClient.headers(
+                        "x-artifact-client-ci" to SdkClient.headerValue(xArtifactClientCi, false),
+                        "x-artifact-client-interactive" to
+                            SdkClient.headerValue(xArtifactClientInteractive, false),
+                    ),
+                options = options,
             )
         )
     }
 
     /**
-     * Retrieves the Remote Caching status for a team or user. Use `teamId` or `slug` to make the request on behalf of a
-     * team; the response indicates whether Remote Caching is enabled, disabled, or disabled due to usage limits.
+     * Retrieves the Remote Caching status for a team or user. Use `teamId` or `slug` to make the
+     * request on behalf of a team; the response indicates whether Remote Caching is enabled,
+     * disabled, or disabled due to usage limits.
      *
-     * Check the status of Remote Caching for this principal. Returns a JSON-encoded status indicating if Remote Caching
-     * is enabled, disabled, or disabled due to usage limits.
+     * Check the status of Remote Caching for this principal. Returns a JSON-encoded status
+     * indicating if Remote Caching is enabled, disabled, or disabled due to usage limits.
      *
      * @param teamId The Team identifier to perform the request on behalf of.
      * @param slug The Team slug to perform the request on behalf of.
@@ -140,53 +148,56 @@ object Artifacts {
         clientConfig: ClientConfig,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): StatusResponse {
         return statusWithRawResponse(clientConfig, teamId, slug, options).data
     }
 
-    /** [status], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [status], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     */
     suspend fun statusWithRawResponse(
         clientConfig: ClientConfig,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<StatusResponse> {
         return SdkClient.request<StatusResponse>(
             SdkClient.RequestSpec(
                 "GET",
                 "/v8/artifacts/status",
                 config = clientConfig,
-                query = mapOf("teamId" to SdkClient.queryValue(teamId), "slug" to SdkClient.queryValue(slug)),
+                query =
+                    mapOf(
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
                 operationId = "status",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Uploads an artifact to the cache using its hash. Send the artifact as an octet-stream body and provide its size
-     * in the `Content-Length` header. The uploaded artifact can then be downloaded using the same hash.
+     * Uploads an artifact to the cache using its hash. Send the artifact as an octet-stream body
+     * and provide its size in the `Content-Length` header. The uploaded artifact can then be
+     * downloaded using the same hash.
      *
-     * Uploads a cache artifact identified by the `hash` specified on the path. The cache artifact can then be
-     * downloaded with the provided `hash`.
+     * Uploads a cache artifact identified by the `hash` specified on the path. The cache artifact
+     * can then be downloaded with the provided `hash`.
      *
      * @param hash The artifact hash
      * @param teamId The Team identifier to perform the request on behalf of.
      * @param slug The Team slug to perform the request on behalf of.
-     * @param xArtifactDuration The time taken to generate the uploaded artifact in
-     *   milliseconds.
-     * @param xArtifactClientCi The continuous integration or delivery environment
-     *   where this artifact was generated.
-     * @param xArtifactClientInteractive 1 if the client is an interactive shell.
-     *   Otherwise 0
-     * @param xArtifactTag The base64 encoded tag for this artifact. The value is
-     *   sent back to clients when the artifact is downloaded as the header
-     *   `x-artifact-tag`
-     * @param xArtifactSha The SHA of the source control revision that generated this
-     *   artifact.
-     * @param xArtifactDirtyHash A hash representing uncommitted changes in the
-     *   working directory when this artifact was generated.
+     * @param xArtifactDuration The time taken to generate the uploaded artifact in milliseconds.
+     * @param xArtifactClientCi The continuous integration or delivery environment where this
+     *   artifact was generated.
+     * @param xArtifactClientInteractive 1 if the client is an interactive shell. Otherwise 0
+     * @param xArtifactTag The base64 encoded tag for this artifact. The value is sent back to
+     *   clients when the artifact is downloaded as the header `x-artifact-tag`
+     * @param xArtifactSha The SHA of the source control revision that generated this artifact.
+     * @param xArtifactDirtyHash A hash representing uncommitted changes in the working directory
+     *   when this artifact was generated.
      */
     suspend fun uploadArtifact(
         clientConfig: ClientConfig,
@@ -200,25 +211,29 @@ object Artifacts {
         xArtifactTag: String? = null,
         xArtifactSha: String? = null,
         xArtifactDirtyHash: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): UploadArtifactResponse {
         return uploadArtifactWithRawResponse(
-            clientConfig,
-            hash,
-            body,
-            teamId,
-            slug,
-            xArtifactDuration,
-            xArtifactClientCi,
-            xArtifactClientInteractive,
-            xArtifactTag,
-            xArtifactSha,
-            xArtifactDirtyHash,
-            options
-        ).data
+                clientConfig,
+                hash,
+                body,
+                teamId,
+                slug,
+                xArtifactDuration,
+                xArtifactClientCi,
+                xArtifactClientInteractive,
+                xArtifactTag,
+                xArtifactSha,
+                xArtifactDirtyHash,
+                options,
+            )
+            .data
     }
 
-    /** [uploadArtifact], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [uploadArtifact], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun uploadArtifactWithRawResponse(
         clientConfig: ClientConfig,
         hash: String,
@@ -231,30 +246,46 @@ object Artifacts {
         xArtifactTag: String? = null,
         xArtifactSha: String? = null,
         xArtifactDirtyHash: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<UploadArtifactResponse> {
         if (xArtifactClientCi != null) {
-            Validation.validateLength("x-artifact-client-ci", xArtifactClientCi, Validation.LengthOpts(max = 50))
+            Validation.validateLength(
+                "x-artifact-client-ci",
+                xArtifactClientCi,
+                Validation.LengthOpts(max = 50),
+            )
         }
 
         if (xArtifactClientInteractive != null) {
             Validation.validateRange(
                 "x-artifact-client-interactive",
                 xArtifactClientInteractive,
-                Validation.RangeOpts(min = 0.0, max = 1.0)
+                Validation.RangeOpts(min = 0.0, max = 1.0),
             )
         }
 
         if (xArtifactTag != null) {
-            Validation.validateLength("x-artifact-tag", xArtifactTag, Validation.LengthOpts(max = 600))
+            Validation.validateLength(
+                "x-artifact-tag",
+                xArtifactTag,
+                Validation.LengthOpts(max = 600),
+            )
         }
 
         if (xArtifactSha != null) {
-            Validation.validateLength("x-artifact-sha", xArtifactSha, Validation.LengthOpts(max = 200))
+            Validation.validateLength(
+                "x-artifact-sha",
+                xArtifactSha,
+                Validation.LengthOpts(max = 200),
+            )
         }
 
         if (xArtifactDirtyHash != null) {
-            Validation.validateLength("x-artifact-dirty-hash", xArtifactDirtyHash, Validation.LengthOpts(max = 200))
+            Validation.validateLength(
+                "x-artifact-dirty-hash",
+                xArtifactDirtyHash,
+                Validation.LengthOpts(max = 200),
+            )
         }
 
         return SdkClient.request<UploadArtifactResponse>(
@@ -262,38 +293,44 @@ object Artifacts {
                 "PUT",
                 "/v8/artifacts/${SdkClient.encodePathSegment(hash, name = "hash")}",
                 config = clientConfig,
-                query = mapOf("teamId" to SdkClient.queryValue(teamId), "slug" to SdkClient.queryValue(slug)),
+                query =
+                    mapOf(
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
                 body = body,
                 contentType = "application/octet-stream",
                 operationId = "uploadArtifact",
-                extraHeaders = SdkClient.headers(
-                    "x-artifact-duration" to SdkClient.headerValue(xArtifactDuration, false),
-                    "x-artifact-client-ci" to SdkClient.headerValue(xArtifactClientCi, false),
-                    "x-artifact-client-interactive" to SdkClient.headerValue(xArtifactClientInteractive, false),
-                    "x-artifact-tag" to SdkClient.headerValue(xArtifactTag, false),
-                    "x-artifact-sha" to SdkClient.headerValue(xArtifactSha, false),
-                    "x-artifact-dirty-hash" to SdkClient.headerValue(xArtifactDirtyHash, false)
-                ),
-                options = options
+                extraHeaders =
+                    SdkClient.headers(
+                        "x-artifact-duration" to SdkClient.headerValue(xArtifactDuration, false),
+                        "x-artifact-client-ci" to SdkClient.headerValue(xArtifactClientCi, false),
+                        "x-artifact-client-interactive" to
+                            SdkClient.headerValue(xArtifactClientInteractive, false),
+                        "x-artifact-tag" to SdkClient.headerValue(xArtifactTag, false),
+                        "x-artifact-sha" to SdkClient.headerValue(xArtifactSha, false),
+                        "x-artifact-dirty-hash" to SdkClient.headerValue(xArtifactDirtyHash, false),
+                    ),
+                options = options,
             )
         )
     }
 
     /**
-     * Retrieves an artifact from the cache by its hash. Use `hash` to identify the artifact and check the response
-     * content length and body when downloading the octet-stream data. You can use the client headers to identify the CI
-     * environment and whether the client is interactive.
+     * Retrieves an artifact from the cache by its hash. Use `hash` to identify the artifact and
+     * check the response content length and body when downloading the octet-stream data. You can
+     * use the client headers to identify the CI environment and whether the client is interactive.
      *
-     * Downloads a cache artifact indentified by its `hash` specified on the request path. The artifact is downloaded as
-     * an octet-stream. The client should verify the content-length header and response body.
+     * Downloads a cache artifact indentified by its `hash` specified on the request path. The
+     * artifact is downloaded as an octet-stream. The client should verify the content-length header
+     * and response body.
      *
      * @param hash The artifact hash
      * @param teamId The Team identifier to perform the request on behalf of.
      * @param slug The Team slug to perform the request on behalf of.
-     * @param xArtifactClientCi The continuous integration or delivery environment
-     *   where this artifact is downloaded.
-     * @param xArtifactClientInteractive 1 if the client is an interactive shell.
-     *   Otherwise 0
+     * @param xArtifactClientCi The continuous integration or delivery environment where this
+     *   artifact is downloaded.
+     * @param xArtifactClientInteractive 1 if the client is an interactive shell. Otherwise 0
      */
     suspend fun downloadArtifact(
         clientConfig: ClientConfig,
@@ -302,20 +339,24 @@ object Artifacts {
         slug: String? = null,
         xArtifactClientCi: String? = null,
         xArtifactClientInteractive: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ByteArray {
         return downloadArtifactWithRawResponse(
-            clientConfig,
-            hash,
-            teamId,
-            slug,
-            xArtifactClientCi,
-            xArtifactClientInteractive,
-            options
-        ).data
+                clientConfig,
+                hash,
+                teamId,
+                slug,
+                xArtifactClientCi,
+                xArtifactClientInteractive,
+                options,
+            )
+            .data
     }
 
-    /** [downloadArtifact], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [downloadArtifact], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun downloadArtifactWithRawResponse(
         clientConfig: ClientConfig,
         hash: String,
@@ -323,17 +364,21 @@ object Artifacts {
         slug: String? = null,
         xArtifactClientCi: String? = null,
         xArtifactClientInteractive: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ByteArray> {
         if (xArtifactClientCi != null) {
-            Validation.validateLength("x-artifact-client-ci", xArtifactClientCi, Validation.LengthOpts(max = 50))
+            Validation.validateLength(
+                "x-artifact-client-ci",
+                xArtifactClientCi,
+                Validation.LengthOpts(max = 50),
+            )
         }
 
         if (xArtifactClientInteractive != null) {
             Validation.validateRange(
                 "x-artifact-client-interactive",
                 xArtifactClientInteractive,
-                Validation.RangeOpts(min = 0.0, max = 1.0)
+                Validation.RangeOpts(min = 0.0, max = 1.0),
             )
         }
 
@@ -342,25 +387,32 @@ object Artifacts {
                 "GET",
                 "/v8/artifacts/${SdkClient.encodePathSegment(hash, name = "hash")}",
                 config = clientConfig,
-                query = mapOf("teamId" to SdkClient.queryValue(teamId), "slug" to SdkClient.queryValue(slug)),
+                query =
+                    mapOf(
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
                 operationId = "downloadArtifact",
                 decoder = SdkClient.ResponseDecoder.BYTES,
-                extraHeaders = SdkClient.headers(
-                    "x-artifact-client-ci" to SdkClient.headerValue(xArtifactClientCi, false),
-                    "x-artifact-client-interactive" to SdkClient.headerValue(xArtifactClientInteractive, false)
-                ),
-                options = options
+                extraHeaders =
+                    SdkClient.headers(
+                        "x-artifact-client-ci" to SdkClient.headerValue(xArtifactClientCi, false),
+                        "x-artifact-client-interactive" to
+                            SdkClient.headerValue(xArtifactClientInteractive, false),
+                    ),
+                options = options,
             )
         )
     }
 
     /**
-     * Checks whether an artifact with the specified hash exists in the cache. Use `hash` to identify the artifact; the
-     * response contains headers only and no body. The request otherwise has the same behavior as a `GET` request to the
-     * artifact path.
+     * Checks whether an artifact with the specified hash exists in the cache. Use `hash` to
+     * identify the artifact; the response contains headers only and no body. The request otherwise
+     * has the same behavior as a `GET` request to the artifact path.
      *
-     * Check that a cache artifact with the given `hash` exists. This request returns response headers only and is
-     * equivalent to a `GET` request to this endpoint where the response contains no body.
+     * Check that a cache artifact with the given `hash` exists. This request returns response
+     * headers only and is equivalent to a `GET` request to this endpoint where the response
+     * contains no body.
      *
      * @param hash The artifact hash
      * @param teamId The Team identifier to perform the request on behalf of.
@@ -371,35 +423,43 @@ object Artifacts {
         hash: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return artifactExistsWithRawResponse(clientConfig, hash, teamId, slug, options).data
     }
 
-    /** [artifactExists], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [artifactExists], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun artifactExistsWithRawResponse(
         clientConfig: ClientConfig,
         hash: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
                 "HEAD",
                 "/v8/artifacts/${SdkClient.encodePathSegment(hash, name = "hash")}",
                 config = clientConfig,
-                query = mapOf("teamId" to SdkClient.queryValue(teamId), "slug" to SdkClient.queryValue(slug)),
+                query =
+                    mapOf(
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
                 operationId = "artifactExists",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Retrieves cache information for multiple artifacts. Supply the artifact hashes in the `hashes` array to query
-     * information about each one. Use `teamId` or `slug` to make the request on behalf of a team.
+     * Retrieves cache information for multiple artifacts. Supply the artifact hashes in the
+     * `hashes` array to query information about each one. Use `teamId` or `slug` to make the
+     * request on behalf of a team.
      *
      * Query information about an array of artifacts.
      *
@@ -412,38 +472,45 @@ object Artifacts {
         hashes: List<String>,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Map<String, ArtifactQueryResponseValue?> {
         return artifactQueryWithRawResponse(clientConfig, hashes, teamId, slug, options).data
     }
 
-    /** [artifactQuery], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [artifactQuery], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun artifactQueryWithRawResponse(
         clientConfig: ClientConfig,
         hashes: List<String>,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Map<String, ArtifactQueryResponseValue?>> {
         return SdkClient.request<Map<String, ArtifactQueryResponseValue?>>(
             SdkClient.RequestSpec(
                 "POST",
                 "/v8/artifacts",
                 config = clientConfig,
-                query = mapOf("teamId" to SdkClient.queryValue(teamId), "slug" to SdkClient.queryValue(slug)),
+                query =
+                    mapOf(
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
                 body = SdkClient.bodyMap("hashes" to hashes),
                 operationId = "artifactQuery",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Deletes all cache artifacts stored for the authenticated team or user, clearing the Remote Cache. Use `teamId` or
-     * `slug` to select a team; subsequent builds repopulate the cache.
+     * Deletes all cache artifacts stored for the authenticated team or user, clearing the Remote
+     * Cache. Use `teamId` or `slug` to select a team; subsequent builds repopulate the cache.
      *
-     * Deletes all cache artifacts stored for the authenticated team or user, clearing the Remote Cache. Subsequent
-     * builds will re-populate the cache.
+     * Deletes all cache artifacts stored for the authenticated team or user, clearing the Remote
+     * Cache. Subsequent builds will re-populate the cache.
      *
      * @param teamId The Team identifier to perform the request on behalf of.
      * @param slug The Team slug to perform the request on behalf of.
@@ -452,28 +519,34 @@ object Artifacts {
         clientConfig: ClientConfig,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): DeleteAllArtifactsResponse {
         return deleteAllArtifactsWithRawResponse(clientConfig, teamId, slug, options).data
     }
 
-    /** [deleteAllArtifacts], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [deleteAllArtifacts], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun deleteAllArtifactsWithRawResponse(
         clientConfig: ClientConfig,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<DeleteAllArtifactsResponse> {
         return SdkClient.request<DeleteAllArtifactsResponse>(
             SdkClient.RequestSpec(
                 "DELETE",
                 "/v8/artifacts",
                 config = clientConfig,
-                query = mapOf("teamId" to SdkClient.queryValue(teamId), "slug" to SdkClient.queryValue(slug)),
+                query =
+                    mapOf(
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
                 operationId = "deleteAllArtifacts",
-                options = options
+                options = options,
             )
         )
     }
-
 }

@@ -8,18 +8,14 @@ import com.fasterxml.jackson.annotation.JsonProperty
 import com.fasterxml.jackson.annotation.JsonValue
 import dev.octri.showcase.vercel.SdkResource
 
-/**
- * The team's billing plan.
- */
-data class TeamBilling(
-    val plan: TeamBillingPlanEnum
-) : SdkResource()
+/** The team's billing plan. */
+data class TeamBilling(val plan: TeamBillingPlanEnum) : SdkResource()
 
-class TeamBillingPlanEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class TeamBillingPlanEnum private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean = other is TeamBillingPlanEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -29,206 +25,178 @@ class TeamBillingPlanEnum private constructor(
         @JvmField val PRO = TeamBillingPlanEnum("pro")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = TeamBillingPlanEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = TeamBillingPlanEnum(value)
     }
 }
 
-data class TeamConnect(
-    val enabled: Boolean? = null
-) : SdkResource()
+data class TeamConnect(val enabled: Boolean? = null) : SdkResource()
 
-data class TeamDefaultDeploymentProtectionPasswordProtection(
-    val deploymentType: String
-) : SdkResource()
+data class TeamDefaultDeploymentProtectionPasswordProtection(val deploymentType: String) :
+    SdkResource()
 
-data class TeamDefaultDeploymentProtectionSsoProtection(
-    val deploymentType: String
-) : SdkResource()
+data class TeamDefaultDeploymentProtectionSsoProtection(val deploymentType: String) : SdkResource()
 
-/**
- * Default deployment protection for this team null indicates protection is disabled
- */
+/** Default deployment protection for this team null indicates protection is disabled */
 data class TeamDefaultDeploymentProtection(
     val passwordProtection: TeamDefaultDeploymentProtectionPasswordProtection? = null,
-    val ssoProtection: TeamDefaultDeploymentProtectionSsoProtection? = null
+    val ssoProtection: TeamDefaultDeploymentProtectionSsoProtection? = null,
 ) : SdkResource()
 
-/**
- * Default deployment expiration settings for this team
- */
+/** Default deployment expiration settings for this team */
 data class TeamDefaultExpirationSettings(
     /**
-     * Minimum number of production deployments to keep for this project, even if they are over the production
-     * expiration limit.
+     * Minimum number of production deployments to keep for this project, even if they are over the
+     * production expiration limit.
      */
     val deploymentsToKeep: Double? = null,
     /**
-     * Number of days to keep non-production deployments (mostly preview deployments) before soft deletion.
+     * Number of days to keep non-production deployments (mostly preview deployments) before soft
+     * deletion.
      */
     val expirationDays: Double? = null,
-    /**
-     * Number of days to keep canceled deployments before soft deletion.
-     */
+    /** Number of days to keep canceled deployments before soft deletion. */
     val expirationDaysCanceled: Double? = null,
-    /**
-     * Number of days to keep errored deployments before soft deletion.
-     */
+    /** Number of days to keep errored deployments before soft deletion. */
     val expirationDaysErrored: Double? = null,
-    /**
-     * Number of days to keep production deployments before soft deletion.
-     */
-    val expirationDaysProduction: Double? = null
+    /** Number of days to keep production deployments before soft deletion. */
+    val expirationDaysProduction: Double? = null,
 ) : SdkResource()
 
-/**
- * Default Passport configuration for new projects in this team.
- */
+/** Default Passport configuration for new projects in this team. */
 data class TeamDefaultPassport(
-    /**
-     * Default Passport configuration for new projects in this team.
-     */
+    /** Default Passport configuration for new projects in this team. */
     val connectorId: String,
-    /**
-     * Default Passport configuration for new projects in this team.
-     */
-    val deploymentType: TeamDefaultPassportDeploymentTypeEnum
+    /** Default Passport configuration for new projects in this team. */
+    val deploymentType: TeamDefaultPassportDeploymentTypeEnum,
 ) : SdkResource()
 
-/**
- * Default Passport configuration for new projects in this team.
- */
-class TeamDefaultPassportDeploymentTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is TeamDefaultPassportDeploymentTypeEnum && value == other.value
+/** Default Passport configuration for new projects in this team. */
+class TeamDefaultPassportDeploymentTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is TeamDefaultPassportDeploymentTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField val ALL = TeamDefaultPassportDeploymentTypeEnum("all")
-        @JvmField val ALL_EXCEPT_CUSTOM_DOMAINS = TeamDefaultPassportDeploymentTypeEnum("all_except_custom_domains")
+        @JvmField
+        val ALL_EXCEPT_CUSTOM_DOMAINS =
+            TeamDefaultPassportDeploymentTypeEnum("all_except_custom_domains")
         @JvmField val PREVIEW = TeamDefaultPassportDeploymentTypeEnum("preview")
         @JvmField
         val PROD_DEPLOYMENT_URLS_AND_ALL_PREVIEWS =
             TeamDefaultPassportDeploymentTypeEnum("prod_deployment_urls_and_all_previews")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = TeamDefaultPassportDeploymentTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = TeamDefaultPassportDeploymentTypeEnum(value)
     }
 }
 
-/**
- * Default job configuration applied to new projects created in this team.
- */
+/** Default job configuration applied to new projects created in this team. */
 data class TeamDefaultProjectJobsFlagDefinitionsPresent(
-    /**
-     * Default job configuration applied to new projects created in this team.
-     */
+    /** Default job configuration applied to new projects created in this team. */
     val targets: List<String>
 ) : SdkResource()
 
-/**
- * Default job configuration applied to new projects created in this team.
- */
+/** Default job configuration applied to new projects created in this team. */
 data class TeamDefaultProjectJobsLint(
-    /**
-     * Default job configuration applied to new projects created in this team.
-     */
+    /** Default job configuration applied to new projects created in this team. */
     val targets: List<String>
 ) : SdkResource()
 
-/**
- * Default job configuration applied to new projects created in this team.
- */
+/** Default job configuration applied to new projects created in this team. */
 data class TeamDefaultProjectJobsMfeConfigPresent(
-    /**
-     * Default job configuration applied to new projects created in this team.
-     */
+    /** Default job configuration applied to new projects created in this team. */
     val targets: List<String>
 ) : SdkResource()
 
-/**
- * Default job configuration applied to new projects created in this team.
- */
+/** Default job configuration applied to new projects created in this team. */
 data class TeamDefaultProjectJobsTypecheck(
-    /**
-     * Default job configuration applied to new projects created in this team.
-     */
+    /** Default job configuration applied to new projects created in this team. */
     val targets: List<String>
 ) : SdkResource()
 
-/**
- * Default job configuration applied to new projects created in this team.
- */
+/** Default job configuration applied to new projects created in this team. */
 data class TeamDefaultProjectJobs(
-    /**
-     * Default job configuration applied to new projects created in this team.
-     */
+    /** Default job configuration applied to new projects created in this team. */
     @JsonProperty("flag-definitions-present")
     val flagDefinitionsPresent: TeamDefaultProjectJobsFlagDefinitionsPresent? = null,
-    /**
-     * Default job configuration applied to new projects created in this team.
-     */
+    /** Default job configuration applied to new projects created in this team. */
     val lint: TeamDefaultProjectJobsLint? = null,
-    /**
-     * Default job configuration applied to new projects created in this team.
-     */
-    @JsonProperty("mfe-config-present") val mfeConfigPresent: TeamDefaultProjectJobsMfeConfigPresent? = null,
-    /**
-     * Default job configuration applied to new projects created in this team.
-     */
-    val typecheck: TeamDefaultProjectJobsTypecheck? = null
+    /** Default job configuration applied to new projects created in this team. */
+    @JsonProperty("mfe-config-present")
+    val mfeConfigPresent: TeamDefaultProjectJobsMfeConfigPresent? = null,
+    /** Default job configuration applied to new projects created in this team. */
+    val typecheck: TeamDefaultProjectJobsTypecheck? = null,
 ) : SdkResource()
 
-/**
- * Default roles for the team.
- */
+/** Default roles for the team. */
 data class TeamDefaultRoles(
     val teamPermissions: List<TeamDefaultRolesTeamPermissionsItemEnum>? = null,
-    val teamRoles: List<TeamDefaultRolesTeamRolesItemEnum>? = null
+    val teamRoles: List<TeamDefaultRolesTeamRolesItemEnum>? = null,
 ) : SdkResource()
 
-class TeamDefaultRolesTeamPermissionsItemEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is TeamDefaultRolesTeamPermissionsItemEnum && value == other.value
+class TeamDefaultRolesTeamPermissionsItemEnum
+private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is TeamDefaultRolesTeamPermissionsItemEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val AIGATEWAYBUDGETMANAGER = TeamDefaultRolesTeamPermissionsItemEnum("AiGatewayBudgetManager")
-        @JvmField val AIGATEWAYCREDITS = TeamDefaultRolesTeamPermissionsItemEnum("AiGatewayCredits")
-        @JvmField val AIGATEWAYSETTINGS = TeamDefaultRolesTeamPermissionsItemEnum("AiGatewaySettings")
         @JvmField
-        val AIGATEWAYTRANSCRIPTSMANAGER = TeamDefaultRolesTeamPermissionsItemEnum("AiGatewayTranscriptsManager")
-        @JvmField val AIGATEWAYTRANSCRIPTSVIEWER = TeamDefaultRolesTeamPermissionsItemEnum("AiGatewayTranscriptsViewer")
+        val AIGATEWAYBUDGETMANAGER =
+            TeamDefaultRolesTeamPermissionsItemEnum("AiGatewayBudgetManager")
+        @JvmField val AIGATEWAYCREDITS = TeamDefaultRolesTeamPermissionsItemEnum("AiGatewayCredits")
+        @JvmField
+        val AIGATEWAYSETTINGS = TeamDefaultRolesTeamPermissionsItemEnum("AiGatewaySettings")
+        @JvmField
+        val AIGATEWAYTRANSCRIPTSMANAGER =
+            TeamDefaultRolesTeamPermissionsItemEnum("AiGatewayTranscriptsManager")
+        @JvmField
+        val AIGATEWAYTRANSCRIPTSVIEWER =
+            TeamDefaultRolesTeamPermissionsItemEnum("AiGatewayTranscriptsViewer")
         @JvmField val AIGATEWAYUSER = TeamDefaultRolesTeamPermissionsItemEnum("AiGatewayUser")
         @JvmField val CONNECTORMANAGER = TeamDefaultRolesTeamPermissionsItemEnum("ConnectorManager")
         @JvmField val CREATEPROJECT = TeamDefaultRolesTeamPermissionsItemEnum("CreateProject")
-        @JvmField val ENVVARIABLEMANAGER = TeamDefaultRolesTeamPermissionsItemEnum("EnvVariableManager")
-        @JvmField val ENVIRONMENTMANAGER = TeamDefaultRolesTeamPermissionsItemEnum("EnvironmentManager")
-        @JvmField val FULLPRODUCTIONDEPLOYMENT = TeamDefaultRolesTeamPermissionsItemEnum("FullProductionDeployment")
-        @JvmField val INTEGRATIONMANAGER = TeamDefaultRolesTeamPermissionsItemEnum("IntegrationManager")
+        @JvmField
+        val ENVVARIABLEMANAGER = TeamDefaultRolesTeamPermissionsItemEnum("EnvVariableManager")
+        @JvmField
+        val ENVIRONMENTMANAGER = TeamDefaultRolesTeamPermissionsItemEnum("EnvironmentManager")
+        @JvmField
+        val FULLPRODUCTIONDEPLOYMENT =
+            TeamDefaultRolesTeamPermissionsItemEnum("FullProductionDeployment")
+        @JvmField
+        val INTEGRATIONMANAGER = TeamDefaultRolesTeamPermissionsItemEnum("IntegrationManager")
         @JvmField val ORGADMIN = TeamDefaultRolesTeamPermissionsItemEnum("OrgAdmin")
         @JvmField val ORGVIEWER = TeamDefaultRolesTeamPermissionsItemEnum("OrgViewer")
         @JvmField val USAGEVIEWER = TeamDefaultRolesTeamPermissionsItemEnum("UsageViewer")
         @JvmField val V0BUILDER = TeamDefaultRolesTeamPermissionsItemEnum("V0Builder")
         @JvmField val V0CHATTER = TeamDefaultRolesTeamPermissionsItemEnum("V0Chatter")
         @JvmField val V0VIEWER = TeamDefaultRolesTeamPermissionsItemEnum("V0Viewer")
-        @JvmField val WORKFLOWDECRYPTOR = TeamDefaultRolesTeamPermissionsItemEnum("WorkflowDecryptor")
+        @JvmField
+        val WORKFLOWDECRYPTOR = TeamDefaultRolesTeamPermissionsItemEnum("WorkflowDecryptor")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = TeamDefaultRolesTeamPermissionsItemEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = TeamDefaultRolesTeamPermissionsItemEnum(value)
     }
 }
 
-class TeamDefaultRolesTeamRolesItemEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is TeamDefaultRolesTeamRolesItemEnum && value == other.value
+class TeamDefaultRolesTeamRolesItemEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is TeamDefaultRolesTeamRolesItemEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -243,92 +211,91 @@ class TeamDefaultRolesTeamRolesItemEnum private constructor(
         @JvmField val VIEWER_FOR_PLUS = TeamDefaultRolesTeamRolesItemEnum("VIEWER_FOR_PLUS")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = TeamDefaultRolesTeamRolesItemEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = TeamDefaultRolesTeamRolesItemEnum(value)
     }
 }
 
-/**
- * `enabled: true` with empty `sources` is deny-all.
- */
+/** `enabled: true` with empty `sources` is deny-all. */
 data class TeamDeploymentPolicyDeploymentSourcesItem(
     val enabled: Boolean,
     val environments: List<TeamDeploymentPolicyDeploymentSourcesItemEnvironmentsItem>,
-    val sources: List<TeamDeploymentPolicyDeploymentSourcesItemSourcesItemEnum>
+    val sources: List<TeamDeploymentPolicyDeploymentSourcesItemSourcesItemEnum>,
 ) : SdkResource()
 
 /**
  * Customer-configurable deployment sources. Every deploy classifies to exactly one. JSON schema in
- * `packages/deployment-policy/schemas/body.ts` enumerates exactly these values. - `'git'` — git provider webhook. -
- * `'cli'` — Vercel CLI (legacy classic-token CLI and SIWV CLI both). - `'rest-api'` — direct user/team-token REST
- * upload. Does NOT cover deploy hooks, Marketplace integrations, or first-party app tokens. - `'deploy-hook'` — project
- * deploy-hook URL. The URL is the…
+ * `packages/deployment-policy/schemas/body.ts` enumerates exactly these values. - `'git'` — git
+ * provider webhook. - `'cli'` — Vercel CLI (legacy classic-token CLI and SIWV CLI both). -
+ * `'rest-api'` — direct user/team-token REST upload. Does NOT cover deploy hooks, Marketplace
+ * integrations, or first-party app tokens. - `'deploy-hook'` — project deploy-hook URL. The URL is
+ * the…
  */
-class TeamDeploymentPolicyDeploymentSourcesItemSourcesItemEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class TeamDeploymentPolicyDeploymentSourcesItemSourcesItemEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is TeamDeploymentPolicyDeploymentSourcesItemSourcesItemEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField val CLI = TeamDeploymentPolicyDeploymentSourcesItemSourcesItemEnum("cli")
-        @JvmField val DEPLOY_HOOK = TeamDeploymentPolicyDeploymentSourcesItemSourcesItemEnum("deploy-hook")
+        @JvmField
+        val DEPLOY_HOOK = TeamDeploymentPolicyDeploymentSourcesItemSourcesItemEnum("deploy-hook")
         @JvmField val GIT = TeamDeploymentPolicyDeploymentSourcesItemSourcesItemEnum("git")
-        @JvmField val INTEGRATION = TeamDeploymentPolicyDeploymentSourcesItemSourcesItemEnum("integration")
-        @JvmField val REST_API = TeamDeploymentPolicyDeploymentSourcesItemSourcesItemEnum("rest-api")
+        @JvmField
+        val INTEGRATION = TeamDeploymentPolicyDeploymentSourcesItemSourcesItemEnum("integration")
+        @JvmField
+        val REST_API = TeamDeploymentPolicyDeploymentSourcesItemSourcesItemEnum("rest-api")
         @JvmField val V0 = TeamDeploymentPolicyDeploymentSourcesItemSourcesItemEnum("v0")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = TeamDeploymentPolicyDeploymentSourcesItemSourcesItemEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            TeamDeploymentPolicyDeploymentSourcesItemSourcesItemEnum(value)
     }
 }
 
-/**
- * `enabled: true` with empty `sources` is deny-all.
- */
+/** `enabled: true` with empty `sources` is deny-all. */
 data class TeamDeploymentPolicyGitSourcesItem(
     val enabled: Boolean,
     val environments: List<TeamDeploymentPolicyGitSourcesItemEnvironmentsItem>,
-    val sources: List<TeamDeploymentPolicyGitSourcesItemSourcesItem>
+    val sources: List<TeamDeploymentPolicyGitSourcesItemSourcesItem>,
 ) : SdkResource()
 
 /**
- * Composable deployment-time policy for the team. Used as the default for every project on the team, with optional
- * per-project overrides on `project.deploymentPolicy`.
+ * Composable deployment-time policy for the team. Used as the default for every project on the
+ * team, with optional per-project overrides on `project.deploymentPolicy`.
  */
 data class TeamDeploymentPolicy(
     val deploymentSources: List<TeamDeploymentPolicyDeploymentSourcesItem>? = null,
-    val gitSources: List<TeamDeploymentPolicyGitSourcesItem>? = null
+    val gitSources: List<TeamDeploymentPolicyGitSourcesItem>? = null,
 ) : SdkResource()
 
 /**
- * Pro deployment-storage pricing rollout cohort and milestones. Absent when the team has not been placed in a rollout
- * cohort yet.
+ * Pro deployment-storage pricing rollout cohort and milestones. Absent when the team has not been
+ * placed in a rollout cohort yet.
  */
 data class TeamDeploymentStorageRollout(
     val cohort: TeamDeploymentStorageRolloutCohortEnum,
-    /**
-     * When team-wide metering was recorded for this rollout.
-     */
+    /** When team-wide metering was recorded for this rollout. */
     val meteredAt: Double? = null,
     val meterReason: TeamDeploymentStorageRolloutMeterReasonEnum? = null,
-    /**
-     * When the calendar retention-reduce migration applied 30d retention.
-     */
+    /** When the calendar retention-reduce migration applied 30d retention. */
     val retentionAppliedAt: Double? = null,
-    /**
-     * When the customer chose "keep my retention" before reduce day.
-     */
-    val retentionOptOutAt: Double? = null
+    /** When the customer chose "keep my retention" before reduce day. */
+    val retentionOptOutAt: Double? = null,
 ) : SdkResource()
 
-class TeamDeploymentStorageRolloutCohortEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is TeamDeploymentStorageRolloutCohortEnum && value == other.value
+class TeamDeploymentStorageRolloutCohortEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is TeamDeploymentStorageRolloutCohortEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -342,38 +309,41 @@ class TeamDeploymentStorageRolloutCohortEnum private constructor(
         @JvmField val METERED_OPT_IN = TeamDeploymentStorageRolloutCohortEnum("metered_opt_in")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = TeamDeploymentStorageRolloutCohortEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = TeamDeploymentStorageRolloutCohortEnum(value)
     }
 }
 
-class TeamDeploymentStorageRolloutMeterReasonEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class TeamDeploymentStorageRolloutMeterReasonEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is TeamDeploymentStorageRolloutMeterReasonEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField val LOW_SCHEDULED = TeamDeploymentStorageRolloutMeterReasonEnum("low_scheduled")
-        @JvmField val MEDIUM_SCHEDULED = TeamDeploymentStorageRolloutMeterReasonEnum("medium_scheduled")
-        @JvmField val RETENTION_OPT_OUT = TeamDeploymentStorageRolloutMeterReasonEnum("retention_opt_out")
+        @JvmField
+        val MEDIUM_SCHEDULED = TeamDeploymentStorageRolloutMeterReasonEnum("medium_scheduled")
+        @JvmField
+        val RETENTION_OPT_OUT = TeamDeploymentStorageRolloutMeterReasonEnum("retention_opt_out")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = TeamDeploymentStorageRolloutMeterReasonEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = TeamDeploymentStorageRolloutMeterReasonEnum(value)
     }
 }
 
 data class TeamIpBucketsItem(
     val bucket: String,
     val default: Boolean? = null,
-    val supportUntil: Double? = null
+    val supportUntil: Double? = null,
 ) : SdkResource()
 
-data class TeamMembershipEntitlementsItem(
-    val entitlement: String
-) : SdkResource()
+data class TeamMembershipEntitlementsItem(val entitlement: String) : SdkResource()
 
 data class TeamMembershipJoinedFrom(
     val origin: TeamMembershipJoinedFromOriginEnum,
@@ -386,14 +356,15 @@ data class TeamMembershipJoinedFrom(
     val repoId: String? = null,
     val repoPath: String? = null,
     val ssoConnectedAt: Double? = null,
-    val ssoUserId: String? = null
+    val ssoUserId: String? = null,
 ) : SdkResource()
 
-class TeamMembershipJoinedFromOriginEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is TeamMembershipJoinedFromOriginEnum && value == other.value
+class TeamMembershipJoinedFromOriginEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is TeamMembershipJoinedFromOriginEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -412,21 +383,23 @@ class TeamMembershipJoinedFromOriginEnum private constructor(
         @JvmField val NSNB_INVITE = TeamMembershipJoinedFromOriginEnum("nsnb-invite")
         @JvmField val NSNB_REDEPLOY = TeamMembershipJoinedFromOriginEnum("nsnb-redeploy")
         @JvmField
-        val NSNB_REDEPLOY_ATTRIBUTION_CARD = TeamMembershipJoinedFromOriginEnum("nsnb-redeploy-attribution-card")
-        @JvmField val NSNB_REQUEST_ACCESS = TeamMembershipJoinedFromOriginEnum("nsnb-request-access")
-        @JvmField val NSNB_VIEWER_UPGRADE = TeamMembershipJoinedFromOriginEnum("nsnb-viewer-upgrade")
+        val NSNB_REDEPLOY_ATTRIBUTION_CARD =
+            TeamMembershipJoinedFromOriginEnum("nsnb-redeploy-attribution-card")
+        @JvmField
+        val NSNB_REQUEST_ACCESS = TeamMembershipJoinedFromOriginEnum("nsnb-request-access")
+        @JvmField
+        val NSNB_VIEWER_UPGRADE = TeamMembershipJoinedFromOriginEnum("nsnb-viewer-upgrade")
         @JvmField val ORGANIZATION_TEAMS = TeamMembershipJoinedFromOriginEnum("organization-teams")
         @JvmField val SAML = TeamMembershipJoinedFromOriginEnum("saml")
         @JvmField val TEAMS = TeamMembershipJoinedFromOriginEnum("teams")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = TeamMembershipJoinedFromOriginEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = TeamMembershipJoinedFromOriginEnum(value)
     }
 }
 
-/**
- * The membership of the authenticated User in relation to the Team.
- */
+/** The membership of the authenticated User in relation to the Team. */
 data class TeamMembership(
     val confirmed: Boolean,
     val created: Double,
@@ -440,14 +413,15 @@ data class TeamMembership(
     val teamId: String? = null,
     val teamPermissions: List<TeamMembershipTeamPermissionsItemEnum>? = null,
     val teamRoles: List<TeamMembershipTeamRolesItemEnum>? = null,
-    val uid: String? = null
+    val uid: String? = null,
 ) : SdkResource()
 
-class TeamMembershipRoleEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is TeamMembershipRoleEnum && value == other.value
+class TeamMembershipRoleEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is TeamMembershipRoleEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -462,31 +436,43 @@ class TeamMembershipRoleEnum private constructor(
         @JvmField val VIEWER_FOR_PLUS = TeamMembershipRoleEnum("VIEWER_FOR_PLUS")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = TeamMembershipRoleEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = TeamMembershipRoleEnum(value)
     }
 }
 
-class TeamMembershipTeamPermissionsItemEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is TeamMembershipTeamPermissionsItemEnum && value == other.value
+class TeamMembershipTeamPermissionsItemEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is TeamMembershipTeamPermissionsItemEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val AIGATEWAYBUDGETMANAGER = TeamMembershipTeamPermissionsItemEnum("AiGatewayBudgetManager")
+        @JvmField
+        val AIGATEWAYBUDGETMANAGER = TeamMembershipTeamPermissionsItemEnum("AiGatewayBudgetManager")
         @JvmField val AIGATEWAYCREDITS = TeamMembershipTeamPermissionsItemEnum("AiGatewayCredits")
         @JvmField val AIGATEWAYSETTINGS = TeamMembershipTeamPermissionsItemEnum("AiGatewaySettings")
-        @JvmField val AIGATEWAYTRANSCRIPTSMANAGER = TeamMembershipTeamPermissionsItemEnum("AiGatewayTranscriptsManager")
-        @JvmField val AIGATEWAYTRANSCRIPTSVIEWER = TeamMembershipTeamPermissionsItemEnum("AiGatewayTranscriptsViewer")
+        @JvmField
+        val AIGATEWAYTRANSCRIPTSMANAGER =
+            TeamMembershipTeamPermissionsItemEnum("AiGatewayTranscriptsManager")
+        @JvmField
+        val AIGATEWAYTRANSCRIPTSVIEWER =
+            TeamMembershipTeamPermissionsItemEnum("AiGatewayTranscriptsViewer")
         @JvmField val AIGATEWAYUSER = TeamMembershipTeamPermissionsItemEnum("AiGatewayUser")
         @JvmField val CONNECTORMANAGER = TeamMembershipTeamPermissionsItemEnum("ConnectorManager")
         @JvmField val CREATEPROJECT = TeamMembershipTeamPermissionsItemEnum("CreateProject")
-        @JvmField val ENVVARIABLEMANAGER = TeamMembershipTeamPermissionsItemEnum("EnvVariableManager")
-        @JvmField val ENVIRONMENTMANAGER = TeamMembershipTeamPermissionsItemEnum("EnvironmentManager")
-        @JvmField val FULLPRODUCTIONDEPLOYMENT = TeamMembershipTeamPermissionsItemEnum("FullProductionDeployment")
-        @JvmField val INTEGRATIONMANAGER = TeamMembershipTeamPermissionsItemEnum("IntegrationManager")
+        @JvmField
+        val ENVVARIABLEMANAGER = TeamMembershipTeamPermissionsItemEnum("EnvVariableManager")
+        @JvmField
+        val ENVIRONMENTMANAGER = TeamMembershipTeamPermissionsItemEnum("EnvironmentManager")
+        @JvmField
+        val FULLPRODUCTIONDEPLOYMENT =
+            TeamMembershipTeamPermissionsItemEnum("FullProductionDeployment")
+        @JvmField
+        val INTEGRATIONMANAGER = TeamMembershipTeamPermissionsItemEnum("IntegrationManager")
         @JvmField val ORGADMIN = TeamMembershipTeamPermissionsItemEnum("OrgAdmin")
         @JvmField val ORGVIEWER = TeamMembershipTeamPermissionsItemEnum("OrgViewer")
         @JvmField val USAGEVIEWER = TeamMembershipTeamPermissionsItemEnum("UsageViewer")
@@ -496,15 +482,17 @@ class TeamMembershipTeamPermissionsItemEnum private constructor(
         @JvmField val WORKFLOWDECRYPTOR = TeamMembershipTeamPermissionsItemEnum("WorkflowDecryptor")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = TeamMembershipTeamPermissionsItemEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = TeamMembershipTeamPermissionsItemEnum(value)
     }
 }
 
-class TeamMembershipTeamRolesItemEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is TeamMembershipTeamRolesItemEnum && value == other.value
+class TeamMembershipTeamRolesItemEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is TeamMembershipTeamRolesItemEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -519,22 +507,20 @@ class TeamMembershipTeamRolesItemEnum private constructor(
         @JvmField val VIEWER_FOR_PLUS = TeamMembershipTeamRolesItemEnum("VIEWER_FOR_PLUS")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = TeamMembershipTeamRolesItemEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = TeamMembershipTeamRolesItemEnum(value)
     }
 }
 
-/**
- * NSNB configuration for the team.
- */
-data class TeamNsnbConfig(
-    val preference: TeamNsnbConfigPreferenceEnum
-) : SdkResource()
+/** NSNB configuration for the team. */
+data class TeamNsnbConfig(val preference: TeamNsnbConfigPreferenceEnum) : SdkResource()
 
-class TeamNsnbConfigPreferenceEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is TeamNsnbConfigPreferenceEnum && value == other.value
+class TeamNsnbConfigPreferenceEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is TeamNsnbConfigPreferenceEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -544,40 +530,30 @@ class TeamNsnbConfigPreferenceEnum private constructor(
         @JvmField val MANUAL_APPROVAL = TeamNsnbConfigPreferenceEnum("manual-approval")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = TeamNsnbConfigPreferenceEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = TeamNsnbConfigPreferenceEnum(value)
     }
 }
 
-/**
- * Is remote caching enabled for this team
- */
-data class TeamRemoteCaching(
-    val enabled: Boolean? = null
-) : SdkResource()
+/** Is remote caching enabled for this team */
+data class TeamRemoteCaching(val enabled: Boolean? = null) : SdkResource()
 
-data class TeamResourceConfigBuildEntitlements(
-    val enhancedBuilds: Boolean? = null
-) : SdkResource()
+data class TeamResourceConfigBuildEntitlements(val enhancedBuilds: Boolean? = null) : SdkResource()
 
-/**
- * Build machine configuration
- */
+/** Build machine configuration */
 data class TeamResourceConfigBuildMachine(
-    /**
-     * Default build machine type for new builds
-     */
+    /** Default build machine type for new builds */
     val default: TeamResourceConfigBuildMachineDefaultEnum? = null
 ) : SdkResource()
 
-/**
- * Default build machine type for new builds
- */
-class TeamResourceConfigBuildMachineDefaultEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** Default build machine type for new builds */
+class TeamResourceConfigBuildMachineDefaultEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is TeamResourceConfigBuildMachineDefaultEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -589,6 +565,7 @@ class TeamResourceConfigBuildMachineDefaultEnum private constructor(
         @JvmField val TURBO = TeamResourceConfigBuildMachineDefaultEnum("turbo")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = TeamResourceConfigBuildMachineDefaultEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = TeamResourceConfigBuildMachineDefaultEnum(value)
     }
 }

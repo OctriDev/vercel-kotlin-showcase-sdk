@@ -6,129 +6,186 @@ package dev.octri.showcase.vercel.models
 import com.fasterxml.jackson.annotation.JsonCreator
 import com.fasterxml.jackson.annotation.JsonValue
 
-class CreateWebhookEventsItemEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is CreateWebhookEventsItemEnum && value == other.value
+class CreateWebhookEventsItemEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is CreateWebhookEventsItemEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField val BUDGET_REACHED = CreateWebhookEventsItemEnum("budget.reached")
         @JvmField val DOMAIN_CREATED = CreateWebhookEventsItemEnum("domain.created")
-        @JvmField val DOMAIN_DNS_RECORDS_CHANGED = CreateWebhookEventsItemEnum("domain.dns.records.changed")
-        @JvmField val DOMAIN_TRANSFER_IN_STARTED = CreateWebhookEventsItemEnum("domain.transfer-in.started")
-        @JvmField val DOMAIN_TRANSFER_IN_COMPLETED = CreateWebhookEventsItemEnum("domain.transfer-in.completed")
-        @JvmField val DOMAIN_TRANSFER_IN_FAILED = CreateWebhookEventsItemEnum("domain.transfer-in.failed")
+        @JvmField
+        val DOMAIN_DNS_RECORDS_CHANGED = CreateWebhookEventsItemEnum("domain.dns.records.changed")
+        @JvmField
+        val DOMAIN_TRANSFER_IN_STARTED = CreateWebhookEventsItemEnum("domain.transfer-in.started")
+        @JvmField
+        val DOMAIN_TRANSFER_IN_COMPLETED =
+            CreateWebhookEventsItemEnum("domain.transfer-in.completed")
+        @JvmField
+        val DOMAIN_TRANSFER_IN_FAILED = CreateWebhookEventsItemEnum("domain.transfer-in.failed")
         @JvmField val DOMAIN_CERTIFICATE_ADD = CreateWebhookEventsItemEnum("domain.certificate.add")
-        @JvmField val DOMAIN_CERTIFICATE_ADD_FAILED = CreateWebhookEventsItemEnum("domain.certificate.add.failed")
-        @JvmField val DOMAIN_CERTIFICATE_RENEW = CreateWebhookEventsItemEnum("domain.certificate.renew")
-        @JvmField val DOMAIN_CERTIFICATE_RENEW_FAILED = CreateWebhookEventsItemEnum("domain.certificate.renew.failed")
-        @JvmField val DOMAIN_CERTIFICATE_DELETED = CreateWebhookEventsItemEnum("domain.certificate.deleted")
+        @JvmField
+        val DOMAIN_CERTIFICATE_ADD_FAILED =
+            CreateWebhookEventsItemEnum("domain.certificate.add.failed")
+        @JvmField
+        val DOMAIN_CERTIFICATE_RENEW = CreateWebhookEventsItemEnum("domain.certificate.renew")
+        @JvmField
+        val DOMAIN_CERTIFICATE_RENEW_FAILED =
+            CreateWebhookEventsItemEnum("domain.certificate.renew.failed")
+        @JvmField
+        val DOMAIN_CERTIFICATE_DELETED = CreateWebhookEventsItemEnum("domain.certificate.deleted")
         @JvmField val DOMAIN_RENEWAL = CreateWebhookEventsItemEnum("domain.renewal")
         @JvmField val DOMAIN_RENEWAL_FAILED = CreateWebhookEventsItemEnum("domain.renewal.failed")
-        @JvmField val DOMAIN_AUTO_RENEW_CHANGED = CreateWebhookEventsItemEnum("domain.auto-renew.changed")
+        @JvmField
+        val DOMAIN_AUTO_RENEW_CHANGED = CreateWebhookEventsItemEnum("domain.auto-renew.changed")
         @JvmField val DEPLOYMENT_CREATED = CreateWebhookEventsItemEnum("deployment.created")
-        @JvmField val DEPLOYMENT_BUILD_REQUESTED = CreateWebhookEventsItemEnum("deployment.build-requested")
+        @JvmField
+        val DEPLOYMENT_BUILD_REQUESTED = CreateWebhookEventsItemEnum("deployment.build-requested")
         @JvmField val DEPLOYMENT_CLEANUP = CreateWebhookEventsItemEnum("deployment.cleanup")
         @JvmField val DEPLOYMENT_ERROR = CreateWebhookEventsItemEnum("deployment.error")
         @JvmField val DEPLOYMENT_BLOCKED = CreateWebhookEventsItemEnum("deployment.blocked")
         @JvmField val DEPLOYMENT_CANCELED = CreateWebhookEventsItemEnum("deployment.canceled")
         @JvmField val DEPLOYMENT_SUCCEEDED = CreateWebhookEventsItemEnum("deployment.succeeded")
         @JvmField val DEPLOYMENT_READY = CreateWebhookEventsItemEnum("deployment.ready")
-        @JvmField val DEPLOYMENT_CHECK_REREQUESTED = CreateWebhookEventsItemEnum("deployment.check-rerequested")
+        @JvmField
+        val DEPLOYMENT_CHECK_REREQUESTED =
+            CreateWebhookEventsItemEnum("deployment.check-rerequested")
         @JvmField val DEPLOYMENT_PROMOTED = CreateWebhookEventsItemEnum("deployment.promoted")
         @JvmField val DEPLOYMENT_ROLLBACK = CreateWebhookEventsItemEnum("deployment.rollback")
         @JvmField
-        val DEPLOYMENT_INTEGRATION_ACTION_START = CreateWebhookEventsItemEnum("deployment.integration.action.start")
+        val DEPLOYMENT_INTEGRATION_ACTION_START =
+            CreateWebhookEventsItemEnum("deployment.integration.action.start")
         @JvmField
-        val DEPLOYMENT_INTEGRATION_ACTION_CANCEL = CreateWebhookEventsItemEnum("deployment.integration.action.cancel")
+        val DEPLOYMENT_INTEGRATION_ACTION_CANCEL =
+            CreateWebhookEventsItemEnum("deployment.integration.action.cancel")
         @JvmField
-        val DEPLOYMENT_INTEGRATION_ACTION_CLEANUP = CreateWebhookEventsItemEnum("deployment.integration.action.cleanup")
-        @JvmField val DEPLOYMENT_CHECKRUN_START = CreateWebhookEventsItemEnum("deployment.checkrun.start")
-        @JvmField val DEPLOYMENT_CHECKRUN_CANCEL = CreateWebhookEventsItemEnum("deployment.checkrun.cancel")
+        val DEPLOYMENT_INTEGRATION_ACTION_CLEANUP =
+            CreateWebhookEventsItemEnum("deployment.integration.action.cleanup")
+        @JvmField
+        val DEPLOYMENT_CHECKRUN_START = CreateWebhookEventsItemEnum("deployment.checkrun.start")
+        @JvmField
+        val DEPLOYMENT_CHECKRUN_CANCEL = CreateWebhookEventsItemEnum("deployment.checkrun.cancel")
         @JvmField val EDGE_CONFIG_CREATED = CreateWebhookEventsItemEnum("edge-config.created")
         @JvmField val EDGE_CONFIG_DELETED = CreateWebhookEventsItemEnum("edge-config.deleted")
-        @JvmField val EDGE_CONFIG_ITEMS_UPDATED = CreateWebhookEventsItemEnum("edge-config.items.updated")
+        @JvmField
+        val EDGE_CONFIG_ITEMS_UPDATED = CreateWebhookEventsItemEnum("edge-config.items.updated")
         @JvmField val FIREWALL_ATTACK = CreateWebhookEventsItemEnum("firewall.attack")
-        @JvmField val FIREWALL_SYSTEM_RULE_ANOMALY = CreateWebhookEventsItemEnum("firewall.system-rule-anomaly")
-        @JvmField val FIREWALL_CUSTOM_RULE_ANOMALY = CreateWebhookEventsItemEnum("firewall.custom-rule-anomaly")
-        @JvmField val FUNCTION_ARCHIVAL_REQUIRED = CreateWebhookEventsItemEnum("function.archival-required")
-        @JvmField val FUNCTION_REMOVAL_REQUIRED = CreateWebhookEventsItemEnum("function.removal-required")
+        @JvmField
+        val FIREWALL_SYSTEM_RULE_ANOMALY =
+            CreateWebhookEventsItemEnum("firewall.system-rule-anomaly")
+        @JvmField
+        val FIREWALL_CUSTOM_RULE_ANOMALY =
+            CreateWebhookEventsItemEnum("firewall.custom-rule-anomaly")
+        @JvmField
+        val FUNCTION_ARCHIVAL_REQUIRED = CreateWebhookEventsItemEnum("function.archival-required")
+        @JvmField
+        val FUNCTION_REMOVAL_REQUIRED = CreateWebhookEventsItemEnum("function.removal-required")
         @JvmField val ALERTS_TRIGGERED = CreateWebhookEventsItemEnum("alerts.triggered")
         @JvmField
-        val INTEGRATION_CONFIGURATION_PERMISSION_UPGRADED = CreateWebhookEventsItemEnum(
-            "integration-configuration.permission-upgraded"
-        )
+        val INTEGRATION_CONFIGURATION_PERMISSION_UPGRADED =
+            CreateWebhookEventsItemEnum("integration-configuration.permission-upgraded")
         @JvmField
-        val INTEGRATION_CONFIGURATION_REMOVED = CreateWebhookEventsItemEnum("integration-configuration.removed")
+        val INTEGRATION_CONFIGURATION_REMOVED =
+            CreateWebhookEventsItemEnum("integration-configuration.removed")
         @JvmField
-        val INTEGRATION_CONFIGURATION_SCOPE_CHANGE_CONFIRMED = CreateWebhookEventsItemEnum(
-            "integration-configuration.scope-change-confirmed"
-        )
+        val INTEGRATION_CONFIGURATION_SCOPE_CHANGE_CONFIRMED =
+            CreateWebhookEventsItemEnum("integration-configuration.scope-change-confirmed")
         @JvmField
-        val INTEGRATION_CONFIGURATION_TRANSFERRED = CreateWebhookEventsItemEnum("integration-configuration.transferred")
+        val INTEGRATION_CONFIGURATION_TRANSFERRED =
+            CreateWebhookEventsItemEnum("integration-configuration.transferred")
         @JvmField
-        val INTEGRATION_RESOURCE_PROJECT_CONNECTED = CreateWebhookEventsItemEnum(
-            "integration-resource.project-connected"
-        )
+        val INTEGRATION_RESOURCE_PROJECT_CONNECTED =
+            CreateWebhookEventsItemEnum("integration-resource.project-connected")
         @JvmField
-        val INTEGRATION_RESOURCE_PROJECT_DISCONNECTED = CreateWebhookEventsItemEnum(
-            "integration-resource.project-disconnected"
-        )
+        val INTEGRATION_RESOURCE_PROJECT_DISCONNECTED =
+            CreateWebhookEventsItemEnum("integration-resource.project-disconnected")
         @JvmField val PROJECT_CREATED = CreateWebhookEventsItemEnum("project.created")
         @JvmField val PROJECT_REMOVED = CreateWebhookEventsItemEnum("project.removed")
         @JvmField val PROJECT_RENAMED = CreateWebhookEventsItemEnum("project.renamed")
-        @JvmField val PROJECT_ENV_VARIABLE_CREATED = CreateWebhookEventsItemEnum("project.env-variable.created")
-        @JvmField val PROJECT_ENV_VARIABLE_UPDATED = CreateWebhookEventsItemEnum("project.env-variable.updated")
-        @JvmField val PROJECT_ENV_VARIABLE_DELETED = CreateWebhookEventsItemEnum("project.env-variable.deleted")
+        @JvmField
+        val PROJECT_ENV_VARIABLE_CREATED =
+            CreateWebhookEventsItemEnum("project.env-variable.created")
+        @JvmField
+        val PROJECT_ENV_VARIABLE_UPDATED =
+            CreateWebhookEventsItemEnum("project.env-variable.updated")
+        @JvmField
+        val PROJECT_ENV_VARIABLE_DELETED =
+            CreateWebhookEventsItemEnum("project.env-variable.deleted")
         @JvmField val PROJECT_DOMAIN_CREATED = CreateWebhookEventsItemEnum("project.domain.created")
         @JvmField val PROJECT_DOMAIN_UPDATED = CreateWebhookEventsItemEnum("project.domain.updated")
         @JvmField val PROJECT_DOMAIN_DELETED = CreateWebhookEventsItemEnum("project.domain.deleted")
-        @JvmField val PROJECT_DOMAIN_VERIFIED = CreateWebhookEventsItemEnum("project.domain.verified")
-        @JvmField val PROJECT_DOMAIN_UNVERIFIED = CreateWebhookEventsItemEnum("project.domain.unverified")
-        @JvmField val PROJECT_DOMAIN_MOVED = CreateWebhookEventsItemEnum("project.domain.moved")
-        @JvmField val PROJECT_ROLLING_RELEASE_STARTED = CreateWebhookEventsItemEnum("project.rolling-release.started")
-        @JvmField val PROJECT_ROLLING_RELEASE_ABORTED = CreateWebhookEventsItemEnum("project.rolling-release.aborted")
         @JvmField
-        val PROJECT_ROLLING_RELEASE_COMPLETED = CreateWebhookEventsItemEnum("project.rolling-release.completed")
-        @JvmField val PROJECT_ROLLING_RELEASE_APPROVED = CreateWebhookEventsItemEnum("project.rolling-release.approved")
-        @JvmField val DEPLOYMENT_CHECKS_FAILED = CreateWebhookEventsItemEnum("deployment.checks.failed")
-        @JvmField val DEPLOYMENT_CHECKS_SUCCEEDED = CreateWebhookEventsItemEnum("deployment.checks.succeeded")
-        @JvmField val DEPLOYMENT_CHECKS_COMPLETED = CreateWebhookEventsItemEnum("deployment-checks-completed")
+        val PROJECT_DOMAIN_VERIFIED = CreateWebhookEventsItemEnum("project.domain.verified")
+        @JvmField
+        val PROJECT_DOMAIN_UNVERIFIED = CreateWebhookEventsItemEnum("project.domain.unverified")
+        @JvmField val PROJECT_DOMAIN_MOVED = CreateWebhookEventsItemEnum("project.domain.moved")
+        @JvmField
+        val PROJECT_ROLLING_RELEASE_STARTED =
+            CreateWebhookEventsItemEnum("project.rolling-release.started")
+        @JvmField
+        val PROJECT_ROLLING_RELEASE_ABORTED =
+            CreateWebhookEventsItemEnum("project.rolling-release.aborted")
+        @JvmField
+        val PROJECT_ROLLING_RELEASE_COMPLETED =
+            CreateWebhookEventsItemEnum("project.rolling-release.completed")
+        @JvmField
+        val PROJECT_ROLLING_RELEASE_APPROVED =
+            CreateWebhookEventsItemEnum("project.rolling-release.approved")
+        @JvmField
+        val DEPLOYMENT_CHECKS_FAILED = CreateWebhookEventsItemEnum("deployment.checks.failed")
+        @JvmField
+        val DEPLOYMENT_CHECKS_SUCCEEDED = CreateWebhookEventsItemEnum("deployment.checks.succeeded")
+        @JvmField
+        val DEPLOYMENT_CHECKS_COMPLETED = CreateWebhookEventsItemEnum("deployment-checks-completed")
         @JvmField val DEPLOYMENT_READY_2 = CreateWebhookEventsItemEnum("deployment-ready")
         @JvmField val DEPLOYMENT_PREPARED = CreateWebhookEventsItemEnum("deployment-prepared")
         @JvmField val DEPLOYMENT_ERROR_2 = CreateWebhookEventsItemEnum("deployment-error")
-        @JvmField val DEPLOYMENT_CHECK_REREQUESTED_2 = CreateWebhookEventsItemEnum("deployment-check-rerequested")
+        @JvmField
+        val DEPLOYMENT_CHECK_REREQUESTED_2 =
+            CreateWebhookEventsItemEnum("deployment-check-rerequested")
         @JvmField val DEPLOYMENT_CANCELED_2 = CreateWebhookEventsItemEnum("deployment-canceled")
         @JvmField val PROJECT_CREATED_2 = CreateWebhookEventsItemEnum("project-created")
         @JvmField val PROJECT_REMOVED_2 = CreateWebhookEventsItemEnum("project-removed")
         @JvmField val DOMAIN_CREATED_2 = CreateWebhookEventsItemEnum("domain-created")
         @JvmField val DEPLOYMENT = CreateWebhookEventsItemEnum("deployment")
         @JvmField
-        val INTEGRATION_CONFIGURATION_PERMISSION_UPDATED = CreateWebhookEventsItemEnum(
-            "integration-configuration-permission-updated"
-        )
+        val INTEGRATION_CONFIGURATION_PERMISSION_UPDATED =
+            CreateWebhookEventsItemEnum("integration-configuration-permission-updated")
         @JvmField
-        val INTEGRATION_CONFIGURATION_REMOVED_2 = CreateWebhookEventsItemEnum("integration-configuration-removed")
+        val INTEGRATION_CONFIGURATION_REMOVED_2 =
+            CreateWebhookEventsItemEnum("integration-configuration-removed")
         @JvmField
-        val INTEGRATION_CONFIGURATION_SCOPE_CHANGE_CONFIRMED_2 = CreateWebhookEventsItemEnum(
-            "integration-configuration-scope-change-confirmed"
-        )
-        @JvmField val MARKETPLACE_MEMBER_CHANGED = CreateWebhookEventsItemEnum("marketplace.member.changed")
-        @JvmField val MARKETPLACE_INVOICE_CREATED = CreateWebhookEventsItemEnum("marketplace.invoice.created")
-        @JvmField val MARKETPLACE_INVOICE_PAID = CreateWebhookEventsItemEnum("marketplace.invoice.paid")
-        @JvmField val MARKETPLACE_INVOICE_NOTPAID = CreateWebhookEventsItemEnum("marketplace.invoice.notpaid")
-        @JvmField val MARKETPLACE_INVOICE_OVERDUE = CreateWebhookEventsItemEnum("marketplace.invoice.overdue")
-        @JvmField val MARKETPLACE_INVOICE_REFUNDED = CreateWebhookEventsItemEnum("marketplace.invoice.refunded")
-        @JvmField val AI_GATEWAY_BALANCE_DEPLETED = CreateWebhookEventsItemEnum("ai-gateway.balance-depleted")
+        val INTEGRATION_CONFIGURATION_SCOPE_CHANGE_CONFIRMED_2 =
+            CreateWebhookEventsItemEnum("integration-configuration-scope-change-confirmed")
         @JvmField
-        val AI_GATEWAY_AUTO_RELOAD_LIMIT_REACHED = CreateWebhookEventsItemEnum("ai-gateway.auto-reload.limit-reached")
+        val MARKETPLACE_MEMBER_CHANGED = CreateWebhookEventsItemEnum("marketplace.member.changed")
+        @JvmField
+        val MARKETPLACE_INVOICE_CREATED = CreateWebhookEventsItemEnum("marketplace.invoice.created")
+        @JvmField
+        val MARKETPLACE_INVOICE_PAID = CreateWebhookEventsItemEnum("marketplace.invoice.paid")
+        @JvmField
+        val MARKETPLACE_INVOICE_NOTPAID = CreateWebhookEventsItemEnum("marketplace.invoice.notpaid")
+        @JvmField
+        val MARKETPLACE_INVOICE_OVERDUE = CreateWebhookEventsItemEnum("marketplace.invoice.overdue")
+        @JvmField
+        val MARKETPLACE_INVOICE_REFUNDED =
+            CreateWebhookEventsItemEnum("marketplace.invoice.refunded")
+        @JvmField
+        val AI_GATEWAY_BALANCE_DEPLETED = CreateWebhookEventsItemEnum("ai-gateway.balance-depleted")
+        @JvmField
+        val AI_GATEWAY_AUTO_RELOAD_LIMIT_REACHED =
+            CreateWebhookEventsItemEnum("ai-gateway.auto-reload.limit-reached")
         @JvmField val OBSERVABILITY_ANOMALY = CreateWebhookEventsItemEnum("observability.anomaly")
-        @JvmField val OBSERVABILITY_ANOMALY_ERROR = CreateWebhookEventsItemEnum("observability.anomaly-error")
-        @JvmField val OBSERVABILITY_USAGE_ANOMALY = CreateWebhookEventsItemEnum("observability.usage-anomaly")
-        @JvmField val OBSERVABILITY_ERROR_ANOMALY = CreateWebhookEventsItemEnum("observability.error-anomaly")
+        @JvmField
+        val OBSERVABILITY_ANOMALY_ERROR = CreateWebhookEventsItemEnum("observability.anomaly-error")
+        @JvmField
+        val OBSERVABILITY_USAGE_ANOMALY = CreateWebhookEventsItemEnum("observability.usage-anomaly")
+        @JvmField
+        val OBSERVABILITY_ERROR_ANOMALY = CreateWebhookEventsItemEnum("observability.error-anomaly")
         @JvmField val BOTID_ANOMALY = CreateWebhookEventsItemEnum("botid.anomaly")
         @JvmField val FLAG_CREATED = CreateWebhookEventsItemEnum("flag.created")
         @JvmField val FLAG_UPDATED = CreateWebhookEventsItemEnum("flag.updated")
@@ -143,7 +200,8 @@ class CreateWebhookEventsItemEnum private constructor(
         @JvmField val THREAD_RESOLVED = CreateWebhookEventsItemEnum("thread.resolved")
         @JvmField val THREAD_UNRESOLVED = CreateWebhookEventsItemEnum("thread.unresolved")
         @JvmField val MESSAGE_REACTION_ADDED = CreateWebhookEventsItemEnum("message.reaction-added")
-        @JvmField val MESSAGE_REACTION_REMOVED = CreateWebhookEventsItemEnum("message.reaction-removed")
+        @JvmField
+        val MESSAGE_REACTION_REMOVED = CreateWebhookEventsItemEnum("message.reaction-removed")
         @JvmField val MESSAGE_MENTIONED = CreateWebhookEventsItemEnum("message.mentioned")
         @JvmField val COMMENT_CREATED = CreateWebhookEventsItemEnum("comment.created")
         @JvmField val COMMENT_UPDATED = CreateWebhookEventsItemEnum("comment.updated")
@@ -151,22 +209,23 @@ class CreateWebhookEventsItemEnum private constructor(
         @JvmField val COMMENT_RESOLVED = CreateWebhookEventsItemEnum("comment.resolved")
         @JvmField val COMMENT_UNRESOLVED = CreateWebhookEventsItemEnum("comment.unresolved")
         @JvmField val COMMENT_REACTION_ADDED = CreateWebhookEventsItemEnum("comment.reaction-added")
-        @JvmField val COMMENT_REACTION_REMOVED = CreateWebhookEventsItemEnum("comment.reaction-removed")
+        @JvmField
+        val COMMENT_REACTION_REMOVED = CreateWebhookEventsItemEnum("comment.reaction-removed")
         @JvmField val COMMENT_MENTIONED = CreateWebhookEventsItemEnum("comment.mentioned")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CreateWebhookEventsItemEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CreateWebhookEventsItemEnum(value)
     }
 }
 
-/**
- * The webhooks events
- */
-class CreateWebhookResponseEventsItemEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is CreateWebhookResponseEventsItemEnum && value == other.value
+/** The webhooks events */
+class CreateWebhookResponseEventsItemEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is CreateWebhookResponseEventsItemEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -174,34 +233,57 @@ class CreateWebhookResponseEventsItemEnum private constructor(
         @JvmField
         val AI_GATEWAY_AUTO_RELOAD_LIMIT_REACHED =
             CreateWebhookResponseEventsItemEnum("ai-gateway.auto-reload.limit-reached")
-        @JvmField val AI_GATEWAY_BALANCE_DEPLETED = CreateWebhookResponseEventsItemEnum("ai-gateway.balance-depleted")
+        @JvmField
+        val AI_GATEWAY_BALANCE_DEPLETED =
+            CreateWebhookResponseEventsItemEnum("ai-gateway.balance-depleted")
         @JvmField val ALERTS_TRIGGERED = CreateWebhookResponseEventsItemEnum("alerts.triggered")
         @JvmField val BOTID_ANOMALY = CreateWebhookResponseEventsItemEnum("botid.anomaly")
         @JvmField val BUDGET_REACHED = CreateWebhookResponseEventsItemEnum("budget.reached")
         @JvmField val COMMENT_CREATED = CreateWebhookResponseEventsItemEnum("comment.created")
         @JvmField val COMMENT_DELETED = CreateWebhookResponseEventsItemEnum("comment.deleted")
         @JvmField val COMMENT_MENTIONED = CreateWebhookResponseEventsItemEnum("comment.mentioned")
-        @JvmField val COMMENT_REACTION_ADDED = CreateWebhookResponseEventsItemEnum("comment.reaction-added")
-        @JvmField val COMMENT_REACTION_REMOVED = CreateWebhookResponseEventsItemEnum("comment.reaction-removed")
+        @JvmField
+        val COMMENT_REACTION_ADDED = CreateWebhookResponseEventsItemEnum("comment.reaction-added")
+        @JvmField
+        val COMMENT_REACTION_REMOVED =
+            CreateWebhookResponseEventsItemEnum("comment.reaction-removed")
         @JvmField val COMMENT_RESOLVED = CreateWebhookResponseEventsItemEnum("comment.resolved")
         @JvmField val COMMENT_UNRESOLVED = CreateWebhookResponseEventsItemEnum("comment.unresolved")
         @JvmField val COMMENT_UPDATED = CreateWebhookResponseEventsItemEnum("comment.updated")
         @JvmField val DEPLOYMENT = CreateWebhookResponseEventsItemEnum("deployment")
-        @JvmField val DEPLOYMENT_CANCELED = CreateWebhookResponseEventsItemEnum("deployment-canceled")
-        @JvmField val DEPLOYMENT_CHECK_REREQUESTED = CreateWebhookResponseEventsItemEnum("deployment-check-rerequested")
-        @JvmField val DEPLOYMENT_CHECKS_COMPLETED = CreateWebhookResponseEventsItemEnum("deployment-checks-completed")
+        @JvmField
+        val DEPLOYMENT_CANCELED = CreateWebhookResponseEventsItemEnum("deployment-canceled")
+        @JvmField
+        val DEPLOYMENT_CHECK_REREQUESTED =
+            CreateWebhookResponseEventsItemEnum("deployment-check-rerequested")
+        @JvmField
+        val DEPLOYMENT_CHECKS_COMPLETED =
+            CreateWebhookResponseEventsItemEnum("deployment-checks-completed")
         @JvmField val DEPLOYMENT_ERROR = CreateWebhookResponseEventsItemEnum("deployment-error")
-        @JvmField val DEPLOYMENT_PREPARED = CreateWebhookResponseEventsItemEnum("deployment-prepared")
+        @JvmField
+        val DEPLOYMENT_PREPARED = CreateWebhookResponseEventsItemEnum("deployment-prepared")
         @JvmField val DEPLOYMENT_READY = CreateWebhookResponseEventsItemEnum("deployment-ready")
         @JvmField val DEPLOYMENT_BLOCKED = CreateWebhookResponseEventsItemEnum("deployment.blocked")
-        @JvmField val DEPLOYMENT_BUILD_REQUESTED = CreateWebhookResponseEventsItemEnum("deployment.build-requested")
-        @JvmField val DEPLOYMENT_CANCELED_2 = CreateWebhookResponseEventsItemEnum("deployment.canceled")
         @JvmField
-        val DEPLOYMENT_CHECK_REREQUESTED_2 = CreateWebhookResponseEventsItemEnum("deployment.check-rerequested")
-        @JvmField val DEPLOYMENT_CHECKRUN_CANCEL = CreateWebhookResponseEventsItemEnum("deployment.checkrun.cancel")
-        @JvmField val DEPLOYMENT_CHECKRUN_START = CreateWebhookResponseEventsItemEnum("deployment.checkrun.start")
-        @JvmField val DEPLOYMENT_CHECKS_FAILED = CreateWebhookResponseEventsItemEnum("deployment.checks.failed")
-        @JvmField val DEPLOYMENT_CHECKS_SUCCEEDED = CreateWebhookResponseEventsItemEnum("deployment.checks.succeeded")
+        val DEPLOYMENT_BUILD_REQUESTED =
+            CreateWebhookResponseEventsItemEnum("deployment.build-requested")
+        @JvmField
+        val DEPLOYMENT_CANCELED_2 = CreateWebhookResponseEventsItemEnum("deployment.canceled")
+        @JvmField
+        val DEPLOYMENT_CHECK_REREQUESTED_2 =
+            CreateWebhookResponseEventsItemEnum("deployment.check-rerequested")
+        @JvmField
+        val DEPLOYMENT_CHECKRUN_CANCEL =
+            CreateWebhookResponseEventsItemEnum("deployment.checkrun.cancel")
+        @JvmField
+        val DEPLOYMENT_CHECKRUN_START =
+            CreateWebhookResponseEventsItemEnum("deployment.checkrun.start")
+        @JvmField
+        val DEPLOYMENT_CHECKS_FAILED =
+            CreateWebhookResponseEventsItemEnum("deployment.checks.failed")
+        @JvmField
+        val DEPLOYMENT_CHECKS_SUCCEEDED =
+            CreateWebhookResponseEventsItemEnum("deployment.checks.succeeded")
         @JvmField val DEPLOYMENT_CLEANUP = CreateWebhookResponseEventsItemEnum("deployment.cleanup")
         @JvmField val DEPLOYMENT_CREATED = CreateWebhookResponseEventsItemEnum("deployment.created")
         @JvmField val DEPLOYMENT_ERROR_2 = CreateWebhookResponseEventsItemEnum("deployment.error")
@@ -214,127 +296,197 @@ class CreateWebhookResponseEventsItemEnum private constructor(
         @JvmField
         val DEPLOYMENT_INTEGRATION_ACTION_START =
             CreateWebhookResponseEventsItemEnum("deployment.integration.action.start")
-        @JvmField val DEPLOYMENT_PROMOTED = CreateWebhookResponseEventsItemEnum("deployment.promoted")
+        @JvmField
+        val DEPLOYMENT_PROMOTED = CreateWebhookResponseEventsItemEnum("deployment.promoted")
         @JvmField val DEPLOYMENT_READY_2 = CreateWebhookResponseEventsItemEnum("deployment.ready")
-        @JvmField val DEPLOYMENT_ROLLBACK = CreateWebhookResponseEventsItemEnum("deployment.rollback")
-        @JvmField val DEPLOYMENT_SUCCEEDED = CreateWebhookResponseEventsItemEnum("deployment.succeeded")
+        @JvmField
+        val DEPLOYMENT_ROLLBACK = CreateWebhookResponseEventsItemEnum("deployment.rollback")
+        @JvmField
+        val DEPLOYMENT_SUCCEEDED = CreateWebhookResponseEventsItemEnum("deployment.succeeded")
         @JvmField val DOMAIN_CREATED = CreateWebhookResponseEventsItemEnum("domain-created")
-        @JvmField val DOMAIN_AUTO_RENEW_CHANGED = CreateWebhookResponseEventsItemEnum("domain.auto-renew.changed")
-        @JvmField val DOMAIN_CERTIFICATE_ADD = CreateWebhookResponseEventsItemEnum("domain.certificate.add")
         @JvmField
-        val DOMAIN_CERTIFICATE_ADD_FAILED = CreateWebhookResponseEventsItemEnum("domain.certificate.add.failed")
-        @JvmField val DOMAIN_CERTIFICATE_DELETED = CreateWebhookResponseEventsItemEnum("domain.certificate.deleted")
-        @JvmField val DOMAIN_CERTIFICATE_RENEW = CreateWebhookResponseEventsItemEnum("domain.certificate.renew")
+        val DOMAIN_AUTO_RENEW_CHANGED =
+            CreateWebhookResponseEventsItemEnum("domain.auto-renew.changed")
         @JvmField
-        val DOMAIN_CERTIFICATE_RENEW_FAILED = CreateWebhookResponseEventsItemEnum("domain.certificate.renew.failed")
+        val DOMAIN_CERTIFICATE_ADD = CreateWebhookResponseEventsItemEnum("domain.certificate.add")
+        @JvmField
+        val DOMAIN_CERTIFICATE_ADD_FAILED =
+            CreateWebhookResponseEventsItemEnum("domain.certificate.add.failed")
+        @JvmField
+        val DOMAIN_CERTIFICATE_DELETED =
+            CreateWebhookResponseEventsItemEnum("domain.certificate.deleted")
+        @JvmField
+        val DOMAIN_CERTIFICATE_RENEW =
+            CreateWebhookResponseEventsItemEnum("domain.certificate.renew")
+        @JvmField
+        val DOMAIN_CERTIFICATE_RENEW_FAILED =
+            CreateWebhookResponseEventsItemEnum("domain.certificate.renew.failed")
         @JvmField val DOMAIN_CREATED_2 = CreateWebhookResponseEventsItemEnum("domain.created")
-        @JvmField val DOMAIN_DNS_RECORDS_CHANGED = CreateWebhookResponseEventsItemEnum("domain.dns.records.changed")
+        @JvmField
+        val DOMAIN_DNS_RECORDS_CHANGED =
+            CreateWebhookResponseEventsItemEnum("domain.dns.records.changed")
         @JvmField val DOMAIN_RENEWAL = CreateWebhookResponseEventsItemEnum("domain.renewal")
-        @JvmField val DOMAIN_RENEWAL_FAILED = CreateWebhookResponseEventsItemEnum("domain.renewal.failed")
-        @JvmField val DOMAIN_TRANSFER_IN_COMPLETED = CreateWebhookResponseEventsItemEnum("domain.transfer-in.completed")
-        @JvmField val DOMAIN_TRANSFER_IN_FAILED = CreateWebhookResponseEventsItemEnum("domain.transfer-in.failed")
-        @JvmField val DOMAIN_TRANSFER_IN_STARTED = CreateWebhookResponseEventsItemEnum("domain.transfer-in.started")
-        @JvmField val EDGE_CONFIG_CREATED = CreateWebhookResponseEventsItemEnum("edge-config.created")
-        @JvmField val EDGE_CONFIG_DELETED = CreateWebhookResponseEventsItemEnum("edge-config.deleted")
-        @JvmField val EDGE_CONFIG_ITEMS_UPDATED = CreateWebhookResponseEventsItemEnum("edge-config.items.updated")
+        @JvmField
+        val DOMAIN_RENEWAL_FAILED = CreateWebhookResponseEventsItemEnum("domain.renewal.failed")
+        @JvmField
+        val DOMAIN_TRANSFER_IN_COMPLETED =
+            CreateWebhookResponseEventsItemEnum("domain.transfer-in.completed")
+        @JvmField
+        val DOMAIN_TRANSFER_IN_FAILED =
+            CreateWebhookResponseEventsItemEnum("domain.transfer-in.failed")
+        @JvmField
+        val DOMAIN_TRANSFER_IN_STARTED =
+            CreateWebhookResponseEventsItemEnum("domain.transfer-in.started")
+        @JvmField
+        val EDGE_CONFIG_CREATED = CreateWebhookResponseEventsItemEnum("edge-config.created")
+        @JvmField
+        val EDGE_CONFIG_DELETED = CreateWebhookResponseEventsItemEnum("edge-config.deleted")
+        @JvmField
+        val EDGE_CONFIG_ITEMS_UPDATED =
+            CreateWebhookResponseEventsItemEnum("edge-config.items.updated")
         @JvmField val FIREWALL_ATTACK = CreateWebhookResponseEventsItemEnum("firewall.attack")
-        @JvmField val FIREWALL_CUSTOM_RULE_ANOMALY = CreateWebhookResponseEventsItemEnum("firewall.custom-rule-anomaly")
-        @JvmField val FIREWALL_SYSTEM_RULE_ANOMALY = CreateWebhookResponseEventsItemEnum("firewall.system-rule-anomaly")
+        @JvmField
+        val FIREWALL_CUSTOM_RULE_ANOMALY =
+            CreateWebhookResponseEventsItemEnum("firewall.custom-rule-anomaly")
+        @JvmField
+        val FIREWALL_SYSTEM_RULE_ANOMALY =
+            CreateWebhookResponseEventsItemEnum("firewall.system-rule-anomaly")
         @JvmField val FLAG_CREATED = CreateWebhookResponseEventsItemEnum("flag.created")
         @JvmField val FLAG_DELETED = CreateWebhookResponseEventsItemEnum("flag.deleted")
-        @JvmField val FLAG_SEGMENT_CREATED = CreateWebhookResponseEventsItemEnum("flag.segment.created")
-        @JvmField val FLAG_SEGMENT_DELETED = CreateWebhookResponseEventsItemEnum("flag.segment.deleted")
-        @JvmField val FLAG_SEGMENT_UPDATED = CreateWebhookResponseEventsItemEnum("flag.segment.updated")
+        @JvmField
+        val FLAG_SEGMENT_CREATED = CreateWebhookResponseEventsItemEnum("flag.segment.created")
+        @JvmField
+        val FLAG_SEGMENT_DELETED = CreateWebhookResponseEventsItemEnum("flag.segment.deleted")
+        @JvmField
+        val FLAG_SEGMENT_UPDATED = CreateWebhookResponseEventsItemEnum("flag.segment.updated")
         @JvmField val FLAG_UPDATED = CreateWebhookResponseEventsItemEnum("flag.updated")
-        @JvmField val FUNCTION_ARCHIVAL_REQUIRED = CreateWebhookResponseEventsItemEnum("function.archival-required")
-        @JvmField val FUNCTION_REMOVAL_REQUIRED = CreateWebhookResponseEventsItemEnum("function.removal-required")
         @JvmField
-        val INTEGRATION_CONFIGURATION_PERMISSION_UPDATED = CreateWebhookResponseEventsItemEnum(
-            "integration-configuration-permission-updated"
-        )
+        val FUNCTION_ARCHIVAL_REQUIRED =
+            CreateWebhookResponseEventsItemEnum("function.archival-required")
         @JvmField
-        val INTEGRATION_CONFIGURATION_REMOVED = CreateWebhookResponseEventsItemEnum("integration-configuration-removed")
+        val FUNCTION_REMOVAL_REQUIRED =
+            CreateWebhookResponseEventsItemEnum("function.removal-required")
         @JvmField
-        val INTEGRATION_CONFIGURATION_SCOPE_CHANGE_CONFIRMED = CreateWebhookResponseEventsItemEnum(
-            "integration-configuration-scope-change-confirmed"
-        )
+        val INTEGRATION_CONFIGURATION_PERMISSION_UPDATED =
+            CreateWebhookResponseEventsItemEnum("integration-configuration-permission-updated")
         @JvmField
-        val INTEGRATION_CONFIGURATION_PERMISSION_UPGRADED = CreateWebhookResponseEventsItemEnum(
-            "integration-configuration.permission-upgraded"
-        )
+        val INTEGRATION_CONFIGURATION_REMOVED =
+            CreateWebhookResponseEventsItemEnum("integration-configuration-removed")
+        @JvmField
+        val INTEGRATION_CONFIGURATION_SCOPE_CHANGE_CONFIRMED =
+            CreateWebhookResponseEventsItemEnum("integration-configuration-scope-change-confirmed")
+        @JvmField
+        val INTEGRATION_CONFIGURATION_PERMISSION_UPGRADED =
+            CreateWebhookResponseEventsItemEnum("integration-configuration.permission-upgraded")
         @JvmField
         val INTEGRATION_CONFIGURATION_REMOVED_2 =
             CreateWebhookResponseEventsItemEnum("integration-configuration.removed")
         @JvmField
-        val INTEGRATION_CONFIGURATION_SCOPE_CHANGE_CONFIRMED_2 = CreateWebhookResponseEventsItemEnum(
-            "integration-configuration.scope-change-confirmed"
-        )
+        val INTEGRATION_CONFIGURATION_SCOPE_CHANGE_CONFIRMED_2 =
+            CreateWebhookResponseEventsItemEnum("integration-configuration.scope-change-confirmed")
         @JvmField
         val INTEGRATION_CONFIGURATION_TRANSFERRED =
             CreateWebhookResponseEventsItemEnum("integration-configuration.transferred")
         @JvmField
-        val INTEGRATION_RESOURCE_PROJECT_CONNECTED = CreateWebhookResponseEventsItemEnum(
-            "integration-resource.project-connected"
-        )
+        val INTEGRATION_RESOURCE_PROJECT_CONNECTED =
+            CreateWebhookResponseEventsItemEnum("integration-resource.project-connected")
         @JvmField
-        val INTEGRATION_RESOURCE_PROJECT_DISCONNECTED = CreateWebhookResponseEventsItemEnum(
-            "integration-resource.project-disconnected"
-        )
-        @JvmField val MARKETPLACE_INVOICE_CREATED = CreateWebhookResponseEventsItemEnum("marketplace.invoice.created")
-        @JvmField val MARKETPLACE_INVOICE_NOTPAID = CreateWebhookResponseEventsItemEnum("marketplace.invoice.notpaid")
-        @JvmField val MARKETPLACE_INVOICE_OVERDUE = CreateWebhookResponseEventsItemEnum("marketplace.invoice.overdue")
-        @JvmField val MARKETPLACE_INVOICE_PAID = CreateWebhookResponseEventsItemEnum("marketplace.invoice.paid")
-        @JvmField val MARKETPLACE_INVOICE_REFUNDED = CreateWebhookResponseEventsItemEnum("marketplace.invoice.refunded")
-        @JvmField val MARKETPLACE_MEMBER_CHANGED = CreateWebhookResponseEventsItemEnum("marketplace.member.changed")
+        val INTEGRATION_RESOURCE_PROJECT_DISCONNECTED =
+            CreateWebhookResponseEventsItemEnum("integration-resource.project-disconnected")
+        @JvmField
+        val MARKETPLACE_INVOICE_CREATED =
+            CreateWebhookResponseEventsItemEnum("marketplace.invoice.created")
+        @JvmField
+        val MARKETPLACE_INVOICE_NOTPAID =
+            CreateWebhookResponseEventsItemEnum("marketplace.invoice.notpaid")
+        @JvmField
+        val MARKETPLACE_INVOICE_OVERDUE =
+            CreateWebhookResponseEventsItemEnum("marketplace.invoice.overdue")
+        @JvmField
+        val MARKETPLACE_INVOICE_PAID =
+            CreateWebhookResponseEventsItemEnum("marketplace.invoice.paid")
+        @JvmField
+        val MARKETPLACE_INVOICE_REFUNDED =
+            CreateWebhookResponseEventsItemEnum("marketplace.invoice.refunded")
+        @JvmField
+        val MARKETPLACE_MEMBER_CHANGED =
+            CreateWebhookResponseEventsItemEnum("marketplace.member.changed")
         @JvmField val MESSAGE_CREATED = CreateWebhookResponseEventsItemEnum("message.created")
         @JvmField val MESSAGE_DELETED = CreateWebhookResponseEventsItemEnum("message.deleted")
         @JvmField val MESSAGE_MENTIONED = CreateWebhookResponseEventsItemEnum("message.mentioned")
-        @JvmField val MESSAGE_REACTION_ADDED = CreateWebhookResponseEventsItemEnum("message.reaction-added")
-        @JvmField val MESSAGE_REACTION_REMOVED = CreateWebhookResponseEventsItemEnum("message.reaction-removed")
+        @JvmField
+        val MESSAGE_REACTION_ADDED = CreateWebhookResponseEventsItemEnum("message.reaction-added")
+        @JvmField
+        val MESSAGE_REACTION_REMOVED =
+            CreateWebhookResponseEventsItemEnum("message.reaction-removed")
         @JvmField val MESSAGE_UPDATED = CreateWebhookResponseEventsItemEnum("message.updated")
-        @JvmField val OBSERVABILITY_ANOMALY = CreateWebhookResponseEventsItemEnum("observability.anomaly")
-        @JvmField val OBSERVABILITY_ANOMALY_ERROR = CreateWebhookResponseEventsItemEnum("observability.anomaly-error")
-        @JvmField val OBSERVABILITY_ERROR_ANOMALY = CreateWebhookResponseEventsItemEnum("observability.error-anomaly")
-        @JvmField val OBSERVABILITY_USAGE_ANOMALY = CreateWebhookResponseEventsItemEnum("observability.usage-anomaly")
+        @JvmField
+        val OBSERVABILITY_ANOMALY = CreateWebhookResponseEventsItemEnum("observability.anomaly")
+        @JvmField
+        val OBSERVABILITY_ANOMALY_ERROR =
+            CreateWebhookResponseEventsItemEnum("observability.anomaly-error")
+        @JvmField
+        val OBSERVABILITY_ERROR_ANOMALY =
+            CreateWebhookResponseEventsItemEnum("observability.error-anomaly")
+        @JvmField
+        val OBSERVABILITY_USAGE_ANOMALY =
+            CreateWebhookResponseEventsItemEnum("observability.usage-anomaly")
         @JvmField val PROJECT_CREATED = CreateWebhookResponseEventsItemEnum("project-created")
         @JvmField val PROJECT_REMOVED = CreateWebhookResponseEventsItemEnum("project-removed")
         @JvmField val PROJECT_CREATED_2 = CreateWebhookResponseEventsItemEnum("project.created")
-        @JvmField val PROJECT_DOMAIN_CREATED = CreateWebhookResponseEventsItemEnum("project.domain.created")
-        @JvmField val PROJECT_DOMAIN_DELETED = CreateWebhookResponseEventsItemEnum("project.domain.deleted")
-        @JvmField val PROJECT_DOMAIN_MOVED = CreateWebhookResponseEventsItemEnum("project.domain.moved")
-        @JvmField val PROJECT_DOMAIN_UNVERIFIED = CreateWebhookResponseEventsItemEnum("project.domain.unverified")
-        @JvmField val PROJECT_DOMAIN_UPDATED = CreateWebhookResponseEventsItemEnum("project.domain.updated")
-        @JvmField val PROJECT_DOMAIN_VERIFIED = CreateWebhookResponseEventsItemEnum("project.domain.verified")
-        @JvmField val PROJECT_ENV_VARIABLE_CREATED = CreateWebhookResponseEventsItemEnum("project.env-variable.created")
-        @JvmField val PROJECT_ENV_VARIABLE_DELETED = CreateWebhookResponseEventsItemEnum("project.env-variable.deleted")
-        @JvmField val PROJECT_ENV_VARIABLE_UPDATED = CreateWebhookResponseEventsItemEnum("project.env-variable.updated")
+        @JvmField
+        val PROJECT_DOMAIN_CREATED = CreateWebhookResponseEventsItemEnum("project.domain.created")
+        @JvmField
+        val PROJECT_DOMAIN_DELETED = CreateWebhookResponseEventsItemEnum("project.domain.deleted")
+        @JvmField
+        val PROJECT_DOMAIN_MOVED = CreateWebhookResponseEventsItemEnum("project.domain.moved")
+        @JvmField
+        val PROJECT_DOMAIN_UNVERIFIED =
+            CreateWebhookResponseEventsItemEnum("project.domain.unverified")
+        @JvmField
+        val PROJECT_DOMAIN_UPDATED = CreateWebhookResponseEventsItemEnum("project.domain.updated")
+        @JvmField
+        val PROJECT_DOMAIN_VERIFIED = CreateWebhookResponseEventsItemEnum("project.domain.verified")
+        @JvmField
+        val PROJECT_ENV_VARIABLE_CREATED =
+            CreateWebhookResponseEventsItemEnum("project.env-variable.created")
+        @JvmField
+        val PROJECT_ENV_VARIABLE_DELETED =
+            CreateWebhookResponseEventsItemEnum("project.env-variable.deleted")
+        @JvmField
+        val PROJECT_ENV_VARIABLE_UPDATED =
+            CreateWebhookResponseEventsItemEnum("project.env-variable.updated")
         @JvmField val PROJECT_REMOVED_2 = CreateWebhookResponseEventsItemEnum("project.removed")
         @JvmField val PROJECT_RENAMED = CreateWebhookResponseEventsItemEnum("project.renamed")
         @JvmField
-        val PROJECT_ROLLING_RELEASE_ABORTED = CreateWebhookResponseEventsItemEnum("project.rolling-release.aborted")
+        val PROJECT_ROLLING_RELEASE_ABORTED =
+            CreateWebhookResponseEventsItemEnum("project.rolling-release.aborted")
         @JvmField
-        val PROJECT_ROLLING_RELEASE_APPROVED = CreateWebhookResponseEventsItemEnum("project.rolling-release.approved")
+        val PROJECT_ROLLING_RELEASE_APPROVED =
+            CreateWebhookResponseEventsItemEnum("project.rolling-release.approved")
         @JvmField
-        val PROJECT_ROLLING_RELEASE_COMPLETED = CreateWebhookResponseEventsItemEnum("project.rolling-release.completed")
+        val PROJECT_ROLLING_RELEASE_COMPLETED =
+            CreateWebhookResponseEventsItemEnum("project.rolling-release.completed")
         @JvmField
-        val PROJECT_ROLLING_RELEASE_STARTED = CreateWebhookResponseEventsItemEnum("project.rolling-release.started")
+        val PROJECT_ROLLING_RELEASE_STARTED =
+            CreateWebhookResponseEventsItemEnum("project.rolling-release.started")
         @JvmField val TEST_WEBHOOK = CreateWebhookResponseEventsItemEnum("test-webhook")
         @JvmField val THREAD_RESOLVED = CreateWebhookResponseEventsItemEnum("thread.resolved")
         @JvmField val THREAD_UNRESOLVED = CreateWebhookResponseEventsItemEnum("thread.unresolved")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CreateWebhookResponseEventsItemEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CreateWebhookResponseEventsItemEnum(value)
     }
 }
 
-/**
- * The webhooks events
- */
-class GetWebhookResponseEventsItemEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is GetWebhookResponseEventsItemEnum && value == other.value
+/** The webhooks events */
+class GetWebhookResponseEventsItemEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is GetWebhookResponseEventsItemEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -342,33 +494,53 @@ class GetWebhookResponseEventsItemEnum private constructor(
         @JvmField
         val AI_GATEWAY_AUTO_RELOAD_LIMIT_REACHED =
             GetWebhookResponseEventsItemEnum("ai-gateway.auto-reload.limit-reached")
-        @JvmField val AI_GATEWAY_BALANCE_DEPLETED = GetWebhookResponseEventsItemEnum("ai-gateway.balance-depleted")
+        @JvmField
+        val AI_GATEWAY_BALANCE_DEPLETED =
+            GetWebhookResponseEventsItemEnum("ai-gateway.balance-depleted")
         @JvmField val ALERTS_TRIGGERED = GetWebhookResponseEventsItemEnum("alerts.triggered")
         @JvmField val BOTID_ANOMALY = GetWebhookResponseEventsItemEnum("botid.anomaly")
         @JvmField val BUDGET_REACHED = GetWebhookResponseEventsItemEnum("budget.reached")
         @JvmField val COMMENT_CREATED = GetWebhookResponseEventsItemEnum("comment.created")
         @JvmField val COMMENT_DELETED = GetWebhookResponseEventsItemEnum("comment.deleted")
         @JvmField val COMMENT_MENTIONED = GetWebhookResponseEventsItemEnum("comment.mentioned")
-        @JvmField val COMMENT_REACTION_ADDED = GetWebhookResponseEventsItemEnum("comment.reaction-added")
-        @JvmField val COMMENT_REACTION_REMOVED = GetWebhookResponseEventsItemEnum("comment.reaction-removed")
+        @JvmField
+        val COMMENT_REACTION_ADDED = GetWebhookResponseEventsItemEnum("comment.reaction-added")
+        @JvmField
+        val COMMENT_REACTION_REMOVED = GetWebhookResponseEventsItemEnum("comment.reaction-removed")
         @JvmField val COMMENT_RESOLVED = GetWebhookResponseEventsItemEnum("comment.resolved")
         @JvmField val COMMENT_UNRESOLVED = GetWebhookResponseEventsItemEnum("comment.unresolved")
         @JvmField val COMMENT_UPDATED = GetWebhookResponseEventsItemEnum("comment.updated")
         @JvmField val DEPLOYMENT = GetWebhookResponseEventsItemEnum("deployment")
         @JvmField val DEPLOYMENT_CANCELED = GetWebhookResponseEventsItemEnum("deployment-canceled")
-        @JvmField val DEPLOYMENT_CHECK_REREQUESTED = GetWebhookResponseEventsItemEnum("deployment-check-rerequested")
-        @JvmField val DEPLOYMENT_CHECKS_COMPLETED = GetWebhookResponseEventsItemEnum("deployment-checks-completed")
+        @JvmField
+        val DEPLOYMENT_CHECK_REREQUESTED =
+            GetWebhookResponseEventsItemEnum("deployment-check-rerequested")
+        @JvmField
+        val DEPLOYMENT_CHECKS_COMPLETED =
+            GetWebhookResponseEventsItemEnum("deployment-checks-completed")
         @JvmField val DEPLOYMENT_ERROR = GetWebhookResponseEventsItemEnum("deployment-error")
         @JvmField val DEPLOYMENT_PREPARED = GetWebhookResponseEventsItemEnum("deployment-prepared")
         @JvmField val DEPLOYMENT_READY = GetWebhookResponseEventsItemEnum("deployment-ready")
         @JvmField val DEPLOYMENT_BLOCKED = GetWebhookResponseEventsItemEnum("deployment.blocked")
-        @JvmField val DEPLOYMENT_BUILD_REQUESTED = GetWebhookResponseEventsItemEnum("deployment.build-requested")
-        @JvmField val DEPLOYMENT_CANCELED_2 = GetWebhookResponseEventsItemEnum("deployment.canceled")
-        @JvmField val DEPLOYMENT_CHECK_REREQUESTED_2 = GetWebhookResponseEventsItemEnum("deployment.check-rerequested")
-        @JvmField val DEPLOYMENT_CHECKRUN_CANCEL = GetWebhookResponseEventsItemEnum("deployment.checkrun.cancel")
-        @JvmField val DEPLOYMENT_CHECKRUN_START = GetWebhookResponseEventsItemEnum("deployment.checkrun.start")
-        @JvmField val DEPLOYMENT_CHECKS_FAILED = GetWebhookResponseEventsItemEnum("deployment.checks.failed")
-        @JvmField val DEPLOYMENT_CHECKS_SUCCEEDED = GetWebhookResponseEventsItemEnum("deployment.checks.succeeded")
+        @JvmField
+        val DEPLOYMENT_BUILD_REQUESTED =
+            GetWebhookResponseEventsItemEnum("deployment.build-requested")
+        @JvmField
+        val DEPLOYMENT_CANCELED_2 = GetWebhookResponseEventsItemEnum("deployment.canceled")
+        @JvmField
+        val DEPLOYMENT_CHECK_REREQUESTED_2 =
+            GetWebhookResponseEventsItemEnum("deployment.check-rerequested")
+        @JvmField
+        val DEPLOYMENT_CHECKRUN_CANCEL =
+            GetWebhookResponseEventsItemEnum("deployment.checkrun.cancel")
+        @JvmField
+        val DEPLOYMENT_CHECKRUN_START =
+            GetWebhookResponseEventsItemEnum("deployment.checkrun.start")
+        @JvmField
+        val DEPLOYMENT_CHECKS_FAILED = GetWebhookResponseEventsItemEnum("deployment.checks.failed")
+        @JvmField
+        val DEPLOYMENT_CHECKS_SUCCEEDED =
+            GetWebhookResponseEventsItemEnum("deployment.checks.succeeded")
         @JvmField val DEPLOYMENT_CLEANUP = GetWebhookResponseEventsItemEnum("deployment.cleanup")
         @JvmField val DEPLOYMENT_CREATED = GetWebhookResponseEventsItemEnum("deployment.created")
         @JvmField val DEPLOYMENT_ERROR_2 = GetWebhookResponseEventsItemEnum("deployment.error")
@@ -384,110 +556,176 @@ class GetWebhookResponseEventsItemEnum private constructor(
         @JvmField val DEPLOYMENT_PROMOTED = GetWebhookResponseEventsItemEnum("deployment.promoted")
         @JvmField val DEPLOYMENT_READY_2 = GetWebhookResponseEventsItemEnum("deployment.ready")
         @JvmField val DEPLOYMENT_ROLLBACK = GetWebhookResponseEventsItemEnum("deployment.rollback")
-        @JvmField val DEPLOYMENT_SUCCEEDED = GetWebhookResponseEventsItemEnum("deployment.succeeded")
-        @JvmField val DOMAIN_CREATED = GetWebhookResponseEventsItemEnum("domain-created")
-        @JvmField val DOMAIN_AUTO_RENEW_CHANGED = GetWebhookResponseEventsItemEnum("domain.auto-renew.changed")
-        @JvmField val DOMAIN_CERTIFICATE_ADD = GetWebhookResponseEventsItemEnum("domain.certificate.add")
-        @JvmField val DOMAIN_CERTIFICATE_ADD_FAILED = GetWebhookResponseEventsItemEnum("domain.certificate.add.failed")
-        @JvmField val DOMAIN_CERTIFICATE_DELETED = GetWebhookResponseEventsItemEnum("domain.certificate.deleted")
-        @JvmField val DOMAIN_CERTIFICATE_RENEW = GetWebhookResponseEventsItemEnum("domain.certificate.renew")
         @JvmField
-        val DOMAIN_CERTIFICATE_RENEW_FAILED = GetWebhookResponseEventsItemEnum("domain.certificate.renew.failed")
+        val DEPLOYMENT_SUCCEEDED = GetWebhookResponseEventsItemEnum("deployment.succeeded")
+        @JvmField val DOMAIN_CREATED = GetWebhookResponseEventsItemEnum("domain-created")
+        @JvmField
+        val DOMAIN_AUTO_RENEW_CHANGED =
+            GetWebhookResponseEventsItemEnum("domain.auto-renew.changed")
+        @JvmField
+        val DOMAIN_CERTIFICATE_ADD = GetWebhookResponseEventsItemEnum("domain.certificate.add")
+        @JvmField
+        val DOMAIN_CERTIFICATE_ADD_FAILED =
+            GetWebhookResponseEventsItemEnum("domain.certificate.add.failed")
+        @JvmField
+        val DOMAIN_CERTIFICATE_DELETED =
+            GetWebhookResponseEventsItemEnum("domain.certificate.deleted")
+        @JvmField
+        val DOMAIN_CERTIFICATE_RENEW = GetWebhookResponseEventsItemEnum("domain.certificate.renew")
+        @JvmField
+        val DOMAIN_CERTIFICATE_RENEW_FAILED =
+            GetWebhookResponseEventsItemEnum("domain.certificate.renew.failed")
         @JvmField val DOMAIN_CREATED_2 = GetWebhookResponseEventsItemEnum("domain.created")
-        @JvmField val DOMAIN_DNS_RECORDS_CHANGED = GetWebhookResponseEventsItemEnum("domain.dns.records.changed")
+        @JvmField
+        val DOMAIN_DNS_RECORDS_CHANGED =
+            GetWebhookResponseEventsItemEnum("domain.dns.records.changed")
         @JvmField val DOMAIN_RENEWAL = GetWebhookResponseEventsItemEnum("domain.renewal")
-        @JvmField val DOMAIN_RENEWAL_FAILED = GetWebhookResponseEventsItemEnum("domain.renewal.failed")
-        @JvmField val DOMAIN_TRANSFER_IN_COMPLETED = GetWebhookResponseEventsItemEnum("domain.transfer-in.completed")
-        @JvmField val DOMAIN_TRANSFER_IN_FAILED = GetWebhookResponseEventsItemEnum("domain.transfer-in.failed")
-        @JvmField val DOMAIN_TRANSFER_IN_STARTED = GetWebhookResponseEventsItemEnum("domain.transfer-in.started")
+        @JvmField
+        val DOMAIN_RENEWAL_FAILED = GetWebhookResponseEventsItemEnum("domain.renewal.failed")
+        @JvmField
+        val DOMAIN_TRANSFER_IN_COMPLETED =
+            GetWebhookResponseEventsItemEnum("domain.transfer-in.completed")
+        @JvmField
+        val DOMAIN_TRANSFER_IN_FAILED =
+            GetWebhookResponseEventsItemEnum("domain.transfer-in.failed")
+        @JvmField
+        val DOMAIN_TRANSFER_IN_STARTED =
+            GetWebhookResponseEventsItemEnum("domain.transfer-in.started")
         @JvmField val EDGE_CONFIG_CREATED = GetWebhookResponseEventsItemEnum("edge-config.created")
         @JvmField val EDGE_CONFIG_DELETED = GetWebhookResponseEventsItemEnum("edge-config.deleted")
-        @JvmField val EDGE_CONFIG_ITEMS_UPDATED = GetWebhookResponseEventsItemEnum("edge-config.items.updated")
+        @JvmField
+        val EDGE_CONFIG_ITEMS_UPDATED =
+            GetWebhookResponseEventsItemEnum("edge-config.items.updated")
         @JvmField val FIREWALL_ATTACK = GetWebhookResponseEventsItemEnum("firewall.attack")
-        @JvmField val FIREWALL_CUSTOM_RULE_ANOMALY = GetWebhookResponseEventsItemEnum("firewall.custom-rule-anomaly")
-        @JvmField val FIREWALL_SYSTEM_RULE_ANOMALY = GetWebhookResponseEventsItemEnum("firewall.system-rule-anomaly")
+        @JvmField
+        val FIREWALL_CUSTOM_RULE_ANOMALY =
+            GetWebhookResponseEventsItemEnum("firewall.custom-rule-anomaly")
+        @JvmField
+        val FIREWALL_SYSTEM_RULE_ANOMALY =
+            GetWebhookResponseEventsItemEnum("firewall.system-rule-anomaly")
         @JvmField val FLAG_CREATED = GetWebhookResponseEventsItemEnum("flag.created")
         @JvmField val FLAG_DELETED = GetWebhookResponseEventsItemEnum("flag.deleted")
-        @JvmField val FLAG_SEGMENT_CREATED = GetWebhookResponseEventsItemEnum("flag.segment.created")
-        @JvmField val FLAG_SEGMENT_DELETED = GetWebhookResponseEventsItemEnum("flag.segment.deleted")
-        @JvmField val FLAG_SEGMENT_UPDATED = GetWebhookResponseEventsItemEnum("flag.segment.updated")
+        @JvmField
+        val FLAG_SEGMENT_CREATED = GetWebhookResponseEventsItemEnum("flag.segment.created")
+        @JvmField
+        val FLAG_SEGMENT_DELETED = GetWebhookResponseEventsItemEnum("flag.segment.deleted")
+        @JvmField
+        val FLAG_SEGMENT_UPDATED = GetWebhookResponseEventsItemEnum("flag.segment.updated")
         @JvmField val FLAG_UPDATED = GetWebhookResponseEventsItemEnum("flag.updated")
-        @JvmField val FUNCTION_ARCHIVAL_REQUIRED = GetWebhookResponseEventsItemEnum("function.archival-required")
-        @JvmField val FUNCTION_REMOVAL_REQUIRED = GetWebhookResponseEventsItemEnum("function.removal-required")
         @JvmField
-        val INTEGRATION_CONFIGURATION_PERMISSION_UPDATED = GetWebhookResponseEventsItemEnum(
-            "integration-configuration-permission-updated"
-        )
+        val FUNCTION_ARCHIVAL_REQUIRED =
+            GetWebhookResponseEventsItemEnum("function.archival-required")
         @JvmField
-        val INTEGRATION_CONFIGURATION_REMOVED = GetWebhookResponseEventsItemEnum("integration-configuration-removed")
+        val FUNCTION_REMOVAL_REQUIRED =
+            GetWebhookResponseEventsItemEnum("function.removal-required")
         @JvmField
-        val INTEGRATION_CONFIGURATION_SCOPE_CHANGE_CONFIRMED = GetWebhookResponseEventsItemEnum(
-            "integration-configuration-scope-change-confirmed"
-        )
+        val INTEGRATION_CONFIGURATION_PERMISSION_UPDATED =
+            GetWebhookResponseEventsItemEnum("integration-configuration-permission-updated")
         @JvmField
-        val INTEGRATION_CONFIGURATION_PERMISSION_UPGRADED = GetWebhookResponseEventsItemEnum(
-            "integration-configuration.permission-upgraded"
-        )
+        val INTEGRATION_CONFIGURATION_REMOVED =
+            GetWebhookResponseEventsItemEnum("integration-configuration-removed")
         @JvmField
-        val INTEGRATION_CONFIGURATION_REMOVED_2 = GetWebhookResponseEventsItemEnum("integration-configuration.removed")
+        val INTEGRATION_CONFIGURATION_SCOPE_CHANGE_CONFIRMED =
+            GetWebhookResponseEventsItemEnum("integration-configuration-scope-change-confirmed")
         @JvmField
-        val INTEGRATION_CONFIGURATION_SCOPE_CHANGE_CONFIRMED_2 = GetWebhookResponseEventsItemEnum(
-            "integration-configuration.scope-change-confirmed"
-        )
+        val INTEGRATION_CONFIGURATION_PERMISSION_UPGRADED =
+            GetWebhookResponseEventsItemEnum("integration-configuration.permission-upgraded")
+        @JvmField
+        val INTEGRATION_CONFIGURATION_REMOVED_2 =
+            GetWebhookResponseEventsItemEnum("integration-configuration.removed")
+        @JvmField
+        val INTEGRATION_CONFIGURATION_SCOPE_CHANGE_CONFIRMED_2 =
+            GetWebhookResponseEventsItemEnum("integration-configuration.scope-change-confirmed")
         @JvmField
         val INTEGRATION_CONFIGURATION_TRANSFERRED =
             GetWebhookResponseEventsItemEnum("integration-configuration.transferred")
         @JvmField
-        val INTEGRATION_RESOURCE_PROJECT_CONNECTED = GetWebhookResponseEventsItemEnum(
-            "integration-resource.project-connected"
-        )
+        val INTEGRATION_RESOURCE_PROJECT_CONNECTED =
+            GetWebhookResponseEventsItemEnum("integration-resource.project-connected")
         @JvmField
-        val INTEGRATION_RESOURCE_PROJECT_DISCONNECTED = GetWebhookResponseEventsItemEnum(
-            "integration-resource.project-disconnected"
-        )
-        @JvmField val MARKETPLACE_INVOICE_CREATED = GetWebhookResponseEventsItemEnum("marketplace.invoice.created")
-        @JvmField val MARKETPLACE_INVOICE_NOTPAID = GetWebhookResponseEventsItemEnum("marketplace.invoice.notpaid")
-        @JvmField val MARKETPLACE_INVOICE_OVERDUE = GetWebhookResponseEventsItemEnum("marketplace.invoice.overdue")
-        @JvmField val MARKETPLACE_INVOICE_PAID = GetWebhookResponseEventsItemEnum("marketplace.invoice.paid")
-        @JvmField val MARKETPLACE_INVOICE_REFUNDED = GetWebhookResponseEventsItemEnum("marketplace.invoice.refunded")
-        @JvmField val MARKETPLACE_MEMBER_CHANGED = GetWebhookResponseEventsItemEnum("marketplace.member.changed")
+        val INTEGRATION_RESOURCE_PROJECT_DISCONNECTED =
+            GetWebhookResponseEventsItemEnum("integration-resource.project-disconnected")
+        @JvmField
+        val MARKETPLACE_INVOICE_CREATED =
+            GetWebhookResponseEventsItemEnum("marketplace.invoice.created")
+        @JvmField
+        val MARKETPLACE_INVOICE_NOTPAID =
+            GetWebhookResponseEventsItemEnum("marketplace.invoice.notpaid")
+        @JvmField
+        val MARKETPLACE_INVOICE_OVERDUE =
+            GetWebhookResponseEventsItemEnum("marketplace.invoice.overdue")
+        @JvmField
+        val MARKETPLACE_INVOICE_PAID = GetWebhookResponseEventsItemEnum("marketplace.invoice.paid")
+        @JvmField
+        val MARKETPLACE_INVOICE_REFUNDED =
+            GetWebhookResponseEventsItemEnum("marketplace.invoice.refunded")
+        @JvmField
+        val MARKETPLACE_MEMBER_CHANGED =
+            GetWebhookResponseEventsItemEnum("marketplace.member.changed")
         @JvmField val MESSAGE_CREATED = GetWebhookResponseEventsItemEnum("message.created")
         @JvmField val MESSAGE_DELETED = GetWebhookResponseEventsItemEnum("message.deleted")
         @JvmField val MESSAGE_MENTIONED = GetWebhookResponseEventsItemEnum("message.mentioned")
-        @JvmField val MESSAGE_REACTION_ADDED = GetWebhookResponseEventsItemEnum("message.reaction-added")
-        @JvmField val MESSAGE_REACTION_REMOVED = GetWebhookResponseEventsItemEnum("message.reaction-removed")
+        @JvmField
+        val MESSAGE_REACTION_ADDED = GetWebhookResponseEventsItemEnum("message.reaction-added")
+        @JvmField
+        val MESSAGE_REACTION_REMOVED = GetWebhookResponseEventsItemEnum("message.reaction-removed")
         @JvmField val MESSAGE_UPDATED = GetWebhookResponseEventsItemEnum("message.updated")
-        @JvmField val OBSERVABILITY_ANOMALY = GetWebhookResponseEventsItemEnum("observability.anomaly")
-        @JvmField val OBSERVABILITY_ANOMALY_ERROR = GetWebhookResponseEventsItemEnum("observability.anomaly-error")
-        @JvmField val OBSERVABILITY_ERROR_ANOMALY = GetWebhookResponseEventsItemEnum("observability.error-anomaly")
-        @JvmField val OBSERVABILITY_USAGE_ANOMALY = GetWebhookResponseEventsItemEnum("observability.usage-anomaly")
+        @JvmField
+        val OBSERVABILITY_ANOMALY = GetWebhookResponseEventsItemEnum("observability.anomaly")
+        @JvmField
+        val OBSERVABILITY_ANOMALY_ERROR =
+            GetWebhookResponseEventsItemEnum("observability.anomaly-error")
+        @JvmField
+        val OBSERVABILITY_ERROR_ANOMALY =
+            GetWebhookResponseEventsItemEnum("observability.error-anomaly")
+        @JvmField
+        val OBSERVABILITY_USAGE_ANOMALY =
+            GetWebhookResponseEventsItemEnum("observability.usage-anomaly")
         @JvmField val PROJECT_CREATED = GetWebhookResponseEventsItemEnum("project-created")
         @JvmField val PROJECT_REMOVED = GetWebhookResponseEventsItemEnum("project-removed")
         @JvmField val PROJECT_CREATED_2 = GetWebhookResponseEventsItemEnum("project.created")
-        @JvmField val PROJECT_DOMAIN_CREATED = GetWebhookResponseEventsItemEnum("project.domain.created")
-        @JvmField val PROJECT_DOMAIN_DELETED = GetWebhookResponseEventsItemEnum("project.domain.deleted")
-        @JvmField val PROJECT_DOMAIN_MOVED = GetWebhookResponseEventsItemEnum("project.domain.moved")
-        @JvmField val PROJECT_DOMAIN_UNVERIFIED = GetWebhookResponseEventsItemEnum("project.domain.unverified")
-        @JvmField val PROJECT_DOMAIN_UPDATED = GetWebhookResponseEventsItemEnum("project.domain.updated")
-        @JvmField val PROJECT_DOMAIN_VERIFIED = GetWebhookResponseEventsItemEnum("project.domain.verified")
-        @JvmField val PROJECT_ENV_VARIABLE_CREATED = GetWebhookResponseEventsItemEnum("project.env-variable.created")
-        @JvmField val PROJECT_ENV_VARIABLE_DELETED = GetWebhookResponseEventsItemEnum("project.env-variable.deleted")
-        @JvmField val PROJECT_ENV_VARIABLE_UPDATED = GetWebhookResponseEventsItemEnum("project.env-variable.updated")
+        @JvmField
+        val PROJECT_DOMAIN_CREATED = GetWebhookResponseEventsItemEnum("project.domain.created")
+        @JvmField
+        val PROJECT_DOMAIN_DELETED = GetWebhookResponseEventsItemEnum("project.domain.deleted")
+        @JvmField
+        val PROJECT_DOMAIN_MOVED = GetWebhookResponseEventsItemEnum("project.domain.moved")
+        @JvmField
+        val PROJECT_DOMAIN_UNVERIFIED =
+            GetWebhookResponseEventsItemEnum("project.domain.unverified")
+        @JvmField
+        val PROJECT_DOMAIN_UPDATED = GetWebhookResponseEventsItemEnum("project.domain.updated")
+        @JvmField
+        val PROJECT_DOMAIN_VERIFIED = GetWebhookResponseEventsItemEnum("project.domain.verified")
+        @JvmField
+        val PROJECT_ENV_VARIABLE_CREATED =
+            GetWebhookResponseEventsItemEnum("project.env-variable.created")
+        @JvmField
+        val PROJECT_ENV_VARIABLE_DELETED =
+            GetWebhookResponseEventsItemEnum("project.env-variable.deleted")
+        @JvmField
+        val PROJECT_ENV_VARIABLE_UPDATED =
+            GetWebhookResponseEventsItemEnum("project.env-variable.updated")
         @JvmField val PROJECT_REMOVED_2 = GetWebhookResponseEventsItemEnum("project.removed")
         @JvmField val PROJECT_RENAMED = GetWebhookResponseEventsItemEnum("project.renamed")
         @JvmField
-        val PROJECT_ROLLING_RELEASE_ABORTED = GetWebhookResponseEventsItemEnum("project.rolling-release.aborted")
+        val PROJECT_ROLLING_RELEASE_ABORTED =
+            GetWebhookResponseEventsItemEnum("project.rolling-release.aborted")
         @JvmField
-        val PROJECT_ROLLING_RELEASE_APPROVED = GetWebhookResponseEventsItemEnum("project.rolling-release.approved")
+        val PROJECT_ROLLING_RELEASE_APPROVED =
+            GetWebhookResponseEventsItemEnum("project.rolling-release.approved")
         @JvmField
-        val PROJECT_ROLLING_RELEASE_COMPLETED = GetWebhookResponseEventsItemEnum("project.rolling-release.completed")
+        val PROJECT_ROLLING_RELEASE_COMPLETED =
+            GetWebhookResponseEventsItemEnum("project.rolling-release.completed")
         @JvmField
-        val PROJECT_ROLLING_RELEASE_STARTED = GetWebhookResponseEventsItemEnum("project.rolling-release.started")
+        val PROJECT_ROLLING_RELEASE_STARTED =
+            GetWebhookResponseEventsItemEnum("project.rolling-release.started")
         @JvmField val TEST_WEBHOOK = GetWebhookResponseEventsItemEnum("test-webhook")
         @JvmField val THREAD_RESOLVED = GetWebhookResponseEventsItemEnum("thread.resolved")
         @JvmField val THREAD_UNRESOLVED = GetWebhookResponseEventsItemEnum("thread.unresolved")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = GetWebhookResponseEventsItemEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = GetWebhookResponseEventsItemEnum(value)
     }
 }

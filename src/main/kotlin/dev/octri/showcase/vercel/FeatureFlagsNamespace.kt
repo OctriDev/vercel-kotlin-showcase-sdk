@@ -24,9 +24,9 @@ import kotlinx.coroutines.flow.Flow
 
 class FeatureFlagsNamespace(private val clientConfig: ClientConfig) {
     /**
-     * Lists a project's feature flags with cursor-based pagination. Use `state`, `search`, `tags`, or maintainer and
-     * creator filters to narrow the results, and pass the returned pagination cursor to continue through the list. The
-     * `state` filter defaults to `active`.
+     * Lists a project's feature flags with cursor-based pagination. Use `state`, `search`, `tags`,
+     * or maintainer and creator filters to narrow the results, and pass the returned pagination
+     * cursor to continue through the list. The `state` filter defaults to `active`.
      *
      * Retrieve feature flags for a project. Returns an opaque cursor for pagination.
      */
@@ -42,7 +42,7 @@ class FeatureFlagsNamespace(private val clientConfig: ClientConfig) {
         includeMarketplaceFlags: Boolean? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.vercel.methods.FeatureFlags.ListFlagsV2Response {
         return dev.octri.showcase.vercel.methods.FeatureFlags.listFlagsV2(
             clientConfig,
@@ -57,14 +57,14 @@ class FeatureFlagsNamespace(private val clientConfig: ClientConfig) {
             includeMarketplaceFlags,
             teamId,
             slug,
-            options
+            options,
         )
     }
 
     /**
-     * Lists a project's feature flags with cursor-based pagination. Use `state`, `search`, `tags`, or maintainer and
-     * creator filters to narrow the results, and pass the returned pagination cursor to continue through the list. The
-     * `state` filter defaults to `active`.
+     * Lists a project's feature flags with cursor-based pagination. Use `state`, `search`, `tags`,
+     * or maintainer and creator filters to narrow the results, and pass the returned pagination
+     * cursor to continue through the list. The `state` filter defaults to `active`.
      *
      * Retrieve feature flags for a project. Returns an opaque cursor for pagination.
      */
@@ -80,7 +80,7 @@ class FeatureFlagsNamespace(private val clientConfig: ClientConfig) {
         includeMarketplaceFlags: Boolean? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<ListFlagsV2ResponseDataItem> {
         return dev.octri.showcase.vercel.methods.FeatureFlags.listFlagsV2Paginated(
             clientConfig,
@@ -95,14 +95,14 @@ class FeatureFlagsNamespace(private val clientConfig: ClientConfig) {
             includeMarketplaceFlags,
             teamId,
             slug,
-            options
+            options,
         )
     }
 
     /**
-     * Lists a project's feature flags with cursor-based pagination. Use `state`, `search`, `tags`, or maintainer and
-     * creator filters to narrow the results, and pass the returned pagination cursor to continue through the list. The
-     * `state` filter defaults to `active`.
+     * Lists a project's feature flags with cursor-based pagination. Use `state`, `search`, `tags`,
+     * or maintainer and creator filters to narrow the results, and pass the returned pagination
+     * cursor to continue through the list. The `state` filter defaults to `active`.
      *
      * Retrieve feature flags for a project. Returns an opaque cursor for pagination.
      */
@@ -118,8 +118,13 @@ class FeatureFlagsNamespace(private val clientConfig: ClientConfig) {
         includeMarketplaceFlags: Boolean? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<dev.octri.showcase.vercel.methods.FeatureFlags.ListFlagsV2Response, ListFlagsV2ResponseDataItem>> {
+        options: RequestOptions? = null,
+    ): Flow<
+        SdkPage<
+            dev.octri.showcase.vercel.methods.FeatureFlags.ListFlagsV2Response,
+            ListFlagsV2ResponseDataItem,
+        >
+    > {
         return dev.octri.showcase.vercel.methods.FeatureFlags.listFlagsV2Pages(
             clientConfig,
             projectIdOrName,
@@ -133,17 +138,18 @@ class FeatureFlagsNamespace(private val clientConfig: ClientConfig) {
             includeMarketplaceFlags,
             teamId,
             slug,
-            options
+            options,
         )
     }
 
     /**
-     * Lists feature flags for a project, with optional filtering by state, slug or description, and tags. Use the
-     * `cursor` to continue through paginated results, or omit `limit` to retrieve all flags. The `withMetadata`
-     * parameter is deprecated; resolve creator identity separately or use the single-flag endpoint when you need that
-     * metadata.
+     * Lists feature flags for a project, with optional filtering by state, slug or description, and
+     * tags. Use the `cursor` to continue through paginated results, or omit `limit` to retrieve all
+     * flags. The `withMetadata` parameter is deprecated; resolve creator identity separately or use
+     * the single-flag endpoint when you need that metadata.
      *
-     * Retrieve feature flags for a project. The list can be filtered by state and supports pagination.
+     * Retrieve feature flags for a project. The list can be filtered by state and supports
+     * pagination.
      */
     suspend fun listFlags(
         projectIdOrName: String,
@@ -155,7 +161,7 @@ class FeatureFlagsNamespace(private val clientConfig: ClientConfig) {
         tags: List<String>? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.vercel.methods.FeatureFlags.ListFlagsResponse {
         return dev.octri.showcase.vercel.methods.FeatureFlags.listFlags(
             clientConfig,
@@ -168,17 +174,18 @@ class FeatureFlagsNamespace(private val clientConfig: ClientConfig) {
             tags,
             teamId,
             slug,
-            options
+            options,
         )
     }
 
     /**
-     * Lists feature flags for a project, with optional filtering by state, slug or description, and tags. Use the
-     * `cursor` to continue through paginated results, or omit `limit` to retrieve all flags. The `withMetadata`
-     * parameter is deprecated; resolve creator identity separately or use the single-flag endpoint when you need that
-     * metadata.
+     * Lists feature flags for a project, with optional filtering by state, slug or description, and
+     * tags. Use the `cursor` to continue through paginated results, or omit `limit` to retrieve all
+     * flags. The `withMetadata` parameter is deprecated; resolve creator identity separately or use
+     * the single-flag endpoint when you need that metadata.
      *
-     * Retrieve feature flags for a project. The list can be filtered by state and supports pagination.
+     * Retrieve feature flags for a project. The list can be filtered by state and supports
+     * pagination.
      */
     fun listFlagsPaginated(
         projectIdOrName: String,
@@ -190,7 +197,7 @@ class FeatureFlagsNamespace(private val clientConfig: ClientConfig) {
         tags: List<String>? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<Flag> {
         return dev.octri.showcase.vercel.methods.FeatureFlags.listFlagsPaginated(
             clientConfig,
@@ -203,17 +210,18 @@ class FeatureFlagsNamespace(private val clientConfig: ClientConfig) {
             tags,
             teamId,
             slug,
-            options
+            options,
         )
     }
 
     /**
-     * Lists feature flags for a project, with optional filtering by state, slug or description, and tags. Use the
-     * `cursor` to continue through paginated results, or omit `limit` to retrieve all flags. The `withMetadata`
-     * parameter is deprecated; resolve creator identity separately or use the single-flag endpoint when you need that
-     * metadata.
+     * Lists feature flags for a project, with optional filtering by state, slug or description, and
+     * tags. Use the `cursor` to continue through paginated results, or omit `limit` to retrieve all
+     * flags. The `withMetadata` parameter is deprecated; resolve creator identity separately or use
+     * the single-flag endpoint when you need that metadata.
      *
-     * Retrieve feature flags for a project. The list can be filtered by state and supports pagination.
+     * Retrieve feature flags for a project. The list can be filtered by state and supports
+     * pagination.
      */
     fun listFlagsPages(
         projectIdOrName: String,
@@ -225,7 +233,7 @@ class FeatureFlagsNamespace(private val clientConfig: ClientConfig) {
         tags: List<String>? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<dev.octri.showcase.vercel.methods.FeatureFlags.ListFlagsResponse, Flag>> {
         return dev.octri.showcase.vercel.methods.FeatureFlags.listFlagsPages(
             clientConfig,
@@ -238,17 +246,18 @@ class FeatureFlagsNamespace(private val clientConfig: ClientConfig) {
             tags,
             teamId,
             slug,
-            options
+            options,
         )
     }
 
     /**
-     * Creates a feature flag for a project with a unique project-level slug, a flag kind, and environment
-     * configuration. Supply `slug`, `kind`, and `environments`; the flag kind must be boolean, string, number, or JSON.
-     * Configure optional variants, state, maintainers, and tags as needed.
+     * Creates a feature flag for a project with a unique project-level slug, a flag kind, and
+     * environment configuration. Supply `slug`, `kind`, and `environments`; the flag kind must be
+     * boolean, string, number, or JSON. Configure optional variants, state, maintainers, and tags
+     * as needed.
      *
-     * Create a new feature flag for a project. The flag must have a unique slug within the project and specify its kind
-     * (boolean, string, number, or json).
+     * Create a new feature flag for a project. The flag must have a unique slug within the project
+     * and specify its kind (boolean, string, number, or json).
      */
     suspend fun createFlag(
         projectIdOrName: String,
@@ -257,14 +266,15 @@ class FeatureFlagsNamespace(private val clientConfig: ClientConfig) {
         environments: Map<String, Map<String, Any>>,
         teamId: String? = null,
         slug2: String? = null,
-        variants: List<dev.octri.showcase.vercel.methods.FeatureFlags.CreateFlagVariantsItem>? = null,
+        variants: List<dev.octri.showcase.vercel.methods.FeatureFlags.CreateFlagVariantsItem>? =
+            null,
         seed: Double? = null,
         description: String? = null,
         state: CreateFlagStateEnum? = null,
         maintainerIds: List<String>? = null,
         permanent: Boolean? = null,
         tags: List<String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.vercel.methods.FeatureFlags.CreateFlagResponse {
         return dev.octri.showcase.vercel.methods.FeatureFlags.createFlag(
             clientConfig,
@@ -281,14 +291,14 @@ class FeatureFlagsNamespace(private val clientConfig: ClientConfig) {
             maintainerIds,
             permanent,
             tags,
-            options
+            options,
         )
     }
 
     /**
-     * Retrieves a feature flag by its ID or slug within a project. Use `ifMatch` to send an ETag condition and
-     * `withMetadata` to include metadata in the response. The result contains the flag configuration, including its
-     * environments, variants, and current state.
+     * Retrieves a feature flag by its ID or slug within a project. Use `ifMatch` to send an ETag
+     * condition and `withMetadata` to include metadata in the response. The result contains the
+     * flag configuration, including its environments, variants, and current state.
      *
      * Retrieve a specific feature flag by its ID or slug.
      */
@@ -299,7 +309,7 @@ class FeatureFlagsNamespace(private val clientConfig: ClientConfig) {
         withMetadata: Boolean? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flag {
         return dev.octri.showcase.vercel.methods.FeatureFlags.getFlag(
             clientConfig,
@@ -309,17 +319,19 @@ class FeatureFlagsNamespace(private val clientConfig: ClientConfig) {
             withMetadata,
             teamId,
             slug,
-            options
+            options,
         )
     }
 
     /**
-     * Updates selected properties of an existing feature flag without requiring the full configuration. Supply only the
-     * fields to change, such as `variants`, `environments`, or `state`; any environment configuration you provide must
-     * include its required settings. Use `ifMatch` when you need to condition the update on an ETag.
+     * Updates selected properties of an existing feature flag without requiring the full
+     * configuration. Supply only the fields to change, such as `variants`, `environments`, or
+     * `state`; any environment configuration you provide must include its required settings. Use
+     * `ifMatch` when you need to condition the update on an ETag.
      *
-     * Update an existing feature flag. This endpoint supports partial updates, allowing you to modify specific
-     * properties like variants, environments, or state without providing the full flag configuration.
+     * Update an existing feature flag. This endpoint supports partial updates, allowing you to
+     * modify specific properties like variants, environments, or state without providing the full
+     * flag configuration.
      */
     suspend fun updateFlag(
         projectIdOrName: String,
@@ -330,7 +342,8 @@ class FeatureFlagsNamespace(private val clientConfig: ClientConfig) {
         slug: String? = null,
         createdBy: String? = null,
         message: String? = null,
-        variants: List<dev.octri.showcase.vercel.methods.FeatureFlags.UpdateFlagVariantsItem>? = null,
+        variants: List<dev.octri.showcase.vercel.methods.FeatureFlags.UpdateFlagVariantsItem>? =
+            null,
         environments: Map<String, Map<String, Any>>? = null,
         seed: Double? = null,
         description: String? = null,
@@ -338,7 +351,7 @@ class FeatureFlagsNamespace(private val clientConfig: ClientConfig) {
         maintainerIds: List<String>? = null,
         permanent: Boolean? = null,
         tags: List<String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.vercel.methods.FeatureFlags.UpdateFlagResponse {
         return dev.octri.showcase.vercel.methods.FeatureFlags.updateFlag(
             clientConfig,
@@ -358,17 +371,17 @@ class FeatureFlagsNamespace(private val clientConfig: ClientConfig) {
             maintainerIds,
             permanent,
             tags,
-            options
+            options,
         )
     }
 
     /**
-     * Deletes a feature flag from a project permanently. Use this operation only when you no longer need the flag,
-     * because deletion cannot be undone; archive the flag instead if you may need it later. A 204 response has no
-     * response body.
+     * Deletes a feature flag from a project permanently. Use this operation only when you no longer
+     * need the flag, because deletion cannot be undone; archive the flag instead if you may need it
+     * later. A 204 response has no response body.
      *
-     * Permanently delete a feature flag from the project. This action cannot be undone. Consider archiving the flag
-     * instead if you may need it in the future.
+     * Permanently delete a feature flag from the project. This action cannot be undone. Consider
+     * archiving the flag instead if you may need it in the future.
      */
     suspend fun deleteFlag(
         projectIdOrName: String,
@@ -377,7 +390,7 @@ class FeatureFlagsNamespace(private val clientConfig: ClientConfig) {
         withMetadata: Boolean? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return dev.octri.showcase.vercel.methods.FeatureFlags.deleteFlag(
             clientConfig,
@@ -387,14 +400,14 @@ class FeatureFlagsNamespace(private val clientConfig: ClientConfig) {
             withMetadata,
             teamId,
             slug,
-            options
+            options,
         )
     }
 
     /**
-     * Lists the versions recorded for a feature flag in a project. Use `cursor` to continue through the results and
-     * `environment` to filter versions by environment. The response includes pagination information alongside the
-     * version records.
+     * Lists the versions recorded for a feature flag in a project. Use `cursor` to continue through
+     * the results and `environment` to filter versions by environment. The response includes
+     * pagination information alongside the version records.
      *
      * Lists flag versions for a given flag.
      */
@@ -407,7 +420,7 @@ class FeatureFlagsNamespace(private val clientConfig: ClientConfig) {
         withMetadata: Boolean? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.vercel.methods.FeatureFlags.ListFlagVersionsResponse {
         return dev.octri.showcase.vercel.methods.FeatureFlags.listFlagVersions(
             clientConfig,
@@ -419,13 +432,13 @@ class FeatureFlagsNamespace(private val clientConfig: ClientConfig) {
             withMetadata,
             teamId,
             slug,
-            options
+            options,
         )
     }
 
     /**
-     * Retrieves feature flag settings for a project. Use these settings to inspect whether flags are enabled, which
-     * environments are configured, and the project's flag-related metadata.
+     * Retrieves feature flag settings for a project. Use these settings to inspect whether flags
+     * are enabled, which environments are configured, and the project's flag-related metadata.
      *
      * Retrieve feature flag settings for a project.
      */
@@ -433,21 +446,22 @@ class FeatureFlagsNamespace(private val clientConfig: ClientConfig) {
         projectIdOrName: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.vercel.methods.FeatureFlags.GetFlagSettingsResponse {
         return dev.octri.showcase.vercel.methods.FeatureFlags.getFlagSettings(
             clientConfig,
             projectIdOrName,
             teamId,
             slug,
-            options
+            options,
         )
     }
 
     /**
-     * Updates feature flag settings for a project, including whether flags are enabled and which environments are
-     * synchronized. Send only the settings fields you want to change; entity and attribute entries have required fields
-     * and size limits. The response contains the resulting settings.
+     * Updates feature flag settings for a project, including whether flags are enabled and which
+     * environments are synchronized. Send only the settings fields you want to change; entity and
+     * attribute entries have required fields and size limits. The response contains the resulting
+     * settings.
      *
      * Update feature flag settings for a project.
      */
@@ -456,9 +470,11 @@ class FeatureFlagsNamespace(private val clientConfig: ClientConfig) {
         teamId: String? = null,
         slug: String? = null,
         enabled: Boolean? = null,
-        entities: List<dev.octri.showcase.vercel.methods.FeatureFlags.UpdateFlagSettingsEntitiesItem>? = null,
+        entities:
+            List<dev.octri.showcase.vercel.methods.FeatureFlags.UpdateFlagSettingsEntitiesItem>? =
+            null,
         environments: List<String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.vercel.methods.FeatureFlags.UpdateFlagSettingsResponse {
         return dev.octri.showcase.vercel.methods.FeatureFlags.updateFlagSettings(
             clientConfig,
@@ -468,13 +484,13 @@ class FeatureFlagsNamespace(private val clientConfig: ClientConfig) {
             enabled,
             entities,
             environments,
-            options
+            options,
         )
     }
 
     /**
-     * Lists feature flag settings for projects in a team. Use `limit` to control the maximum number of settings
-     * returned and `cursor` to continue through the results.
+     * Lists feature flag settings for projects in a team. Use `limit` to control the maximum number
+     * of settings returned and `cursor` to continue through the results.
      *
      * Retrieve feature flag settings for projects in a team.
      */
@@ -483,7 +499,7 @@ class FeatureFlagsNamespace(private val clientConfig: ClientConfig) {
         limit: Long? = null,
         cursor: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ListTeamFlagSettingsResponse {
         return dev.octri.showcase.vercel.methods.FeatureFlags.listTeamFlagSettings(
             clientConfig,
@@ -491,16 +507,17 @@ class FeatureFlagsNamespace(private val clientConfig: ClientConfig) {
             limit,
             cursor,
             slug,
-            options
+            options,
         )
     }
 
     /**
-     * Lists feature flags across all projects in a team. Filter the results by state, kind, tags, creator, maintainers,
-     * or search text, and use `cursor` to continue through the results. The response includes an opaque next cursor for
-     * pagination.
+     * Lists feature flags across all projects in a team. Filter the results by state, kind, tags,
+     * creator, maintainers, or search text, and use `cursor` to continue through the results. The
+     * response includes an opaque next cursor for pagination.
      *
-     * Retrieve all feature flags for a team across all projects. Returns an opaque cursor for pagination.
+     * Retrieve all feature flags for a team across all projects. Returns an opaque cursor for
+     * pagination.
      */
     suspend fun listTeamFlagsV2(
         teamId: String,
@@ -514,7 +531,7 @@ class FeatureFlagsNamespace(private val clientConfig: ClientConfig) {
         maintainerIds: List<String>? = null,
         includeMarketplaceFlags: Boolean? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.vercel.methods.FeatureFlags.ListTeamFlagsV2Response {
         return dev.octri.showcase.vercel.methods.FeatureFlags.listTeamFlagsV2(
             clientConfig,
@@ -529,16 +546,17 @@ class FeatureFlagsNamespace(private val clientConfig: ClientConfig) {
             maintainerIds,
             includeMarketplaceFlags,
             slug,
-            options
+            options,
         )
     }
 
     /**
-     * Lists feature flags across all projects in a team. Filter the results by state, kind, tags, creator, maintainers,
-     * or search text, and use `cursor` to continue through the results. The response includes an opaque next cursor for
-     * pagination.
+     * Lists feature flags across all projects in a team. Filter the results by state, kind, tags,
+     * creator, maintainers, or search text, and use `cursor` to continue through the results. The
+     * response includes an opaque next cursor for pagination.
      *
-     * Retrieve all feature flags for a team across all projects. Returns an opaque cursor for pagination.
+     * Retrieve all feature flags for a team across all projects. Returns an opaque cursor for
+     * pagination.
      */
     fun listTeamFlagsV2Paginated(
         teamId: String,
@@ -552,7 +570,7 @@ class FeatureFlagsNamespace(private val clientConfig: ClientConfig) {
         maintainerIds: List<String>? = null,
         includeMarketplaceFlags: Boolean? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<ListTeamFlagsV2ResponseDataItem> {
         return dev.octri.showcase.vercel.methods.FeatureFlags.listTeamFlagsV2Paginated(
             clientConfig,
@@ -567,16 +585,17 @@ class FeatureFlagsNamespace(private val clientConfig: ClientConfig) {
             maintainerIds,
             includeMarketplaceFlags,
             slug,
-            options
+            options,
         )
     }
 
     /**
-     * Lists feature flags across all projects in a team. Filter the results by state, kind, tags, creator, maintainers,
-     * or search text, and use `cursor` to continue through the results. The response includes an opaque next cursor for
-     * pagination.
+     * Lists feature flags across all projects in a team. Filter the results by state, kind, tags,
+     * creator, maintainers, or search text, and use `cursor` to continue through the results. The
+     * response includes an opaque next cursor for pagination.
      *
-     * Retrieve all feature flags for a team across all projects. Returns an opaque cursor for pagination.
+     * Retrieve all feature flags for a team across all projects. Returns an opaque cursor for
+     * pagination.
      */
     fun listTeamFlagsV2Pages(
         teamId: String,
@@ -590,8 +609,13 @@ class FeatureFlagsNamespace(private val clientConfig: ClientConfig) {
         maintainerIds: List<String>? = null,
         includeMarketplaceFlags: Boolean? = null,
         slug: String? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<dev.octri.showcase.vercel.methods.FeatureFlags.ListTeamFlagsV2Response, ListTeamFlagsV2ResponseDataItem>> {
+        options: RequestOptions? = null,
+    ): Flow<
+        SdkPage<
+            dev.octri.showcase.vercel.methods.FeatureFlags.ListTeamFlagsV2Response,
+            ListTeamFlagsV2ResponseDataItem,
+        >
+    > {
         return dev.octri.showcase.vercel.methods.FeatureFlags.listTeamFlagsV2Pages(
             clientConfig,
             teamId,
@@ -605,17 +629,17 @@ class FeatureFlagsNamespace(private val clientConfig: ClientConfig) {
             maintainerIds,
             includeMarketplaceFlags,
             slug,
-            options
+            options,
         )
     }
 
     /**
-     * Lists feature flags across all projects in a team. Filter the results by state, kind, tags, or search text, and
-     * use `cursor` to continue through the results. The `withMetadata` parameter is deprecated; resolve creator
-     * identity separately instead.
+     * Lists feature flags across all projects in a team. Filter the results by state, kind, tags,
+     * or search text, and use `cursor` to continue through the results. The `withMetadata`
+     * parameter is deprecated; resolve creator identity separately instead.
      *
-     * Retrieve all feature flags for a team across all projects. The list can be filtered by state and supports
-     * pagination.
+     * Retrieve all feature flags for a team across all projects. The list can be filtered by state
+     * and supports pagination.
      */
     suspend fun listTeamFlags(
         teamId: String,
@@ -627,7 +651,7 @@ class FeatureFlagsNamespace(private val clientConfig: ClientConfig) {
         kind: ListTeamFlagsKind? = null,
         tags: List<String>? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.vercel.methods.FeatureFlags.ListTeamFlagsResponse {
         return dev.octri.showcase.vercel.methods.FeatureFlags.listTeamFlags(
             clientConfig,
@@ -640,17 +664,17 @@ class FeatureFlagsNamespace(private val clientConfig: ClientConfig) {
             kind,
             tags,
             slug,
-            options
+            options,
         )
     }
 
     /**
-     * Lists feature flags across all projects in a team. Filter the results by state, kind, tags, or search text, and
-     * use `cursor` to continue through the results. The `withMetadata` parameter is deprecated; resolve creator
-     * identity separately instead.
+     * Lists feature flags across all projects in a team. Filter the results by state, kind, tags,
+     * or search text, and use `cursor` to continue through the results. The `withMetadata`
+     * parameter is deprecated; resolve creator identity separately instead.
      *
-     * Retrieve all feature flags for a team across all projects. The list can be filtered by state and supports
-     * pagination.
+     * Retrieve all feature flags for a team across all projects. The list can be filtered by state
+     * and supports pagination.
      */
     fun listTeamFlagsPaginated(
         teamId: String,
@@ -662,7 +686,7 @@ class FeatureFlagsNamespace(private val clientConfig: ClientConfig) {
         kind: ListTeamFlagsKind? = null,
         tags: List<String>? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<Flag> {
         return dev.octri.showcase.vercel.methods.FeatureFlags.listTeamFlagsPaginated(
             clientConfig,
@@ -675,17 +699,17 @@ class FeatureFlagsNamespace(private val clientConfig: ClientConfig) {
             kind,
             tags,
             slug,
-            options
+            options,
         )
     }
 
     /**
-     * Lists feature flags across all projects in a team. Filter the results by state, kind, tags, or search text, and
-     * use `cursor` to continue through the results. The `withMetadata` parameter is deprecated; resolve creator
-     * identity separately instead.
+     * Lists feature flags across all projects in a team. Filter the results by state, kind, tags,
+     * or search text, and use `cursor` to continue through the results. The `withMetadata`
+     * parameter is deprecated; resolve creator identity separately instead.
      *
-     * Retrieve all feature flags for a team across all projects. The list can be filtered by state and supports
-     * pagination.
+     * Retrieve all feature flags for a team across all projects. The list can be filtered by state
+     * and supports pagination.
      */
     fun listTeamFlagsPages(
         teamId: String,
@@ -697,7 +721,7 @@ class FeatureFlagsNamespace(private val clientConfig: ClientConfig) {
         kind: ListTeamFlagsKind? = null,
         tags: List<String>? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<dev.octri.showcase.vercel.methods.FeatureFlags.ListTeamFlagsResponse, Flag>> {
         return dev.octri.showcase.vercel.methods.FeatureFlags.listTeamFlagsPages(
             clientConfig,
@@ -710,14 +734,14 @@ class FeatureFlagsNamespace(private val clientConfig: ClientConfig) {
             kind,
             tags,
             slug,
-            options
+            options,
         )
     }
 
     /**
-     * Creates a feature flag segment for a project. Supply `slug`, `label`, `data`, and `hint`; `data` can define
-     * segment rules and include or exclude data. A 201 response returns the created segment with its generated
-     * identifier.
+     * Creates a feature flag segment for a project. Supply `slug`, `label`, `data`, and `hint`;
+     * `data` can define segment rules and include or exclude data. A 201 response returns the
+     * created segment with its generated identifier.
      *
      * Create a new feature flag segment.
      */
@@ -731,7 +755,7 @@ class FeatureFlagsNamespace(private val clientConfig: ClientConfig) {
         slug2: String? = null,
         createdBy: String? = null,
         description: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.vercel.methods.FeatureFlags.CreateFlagSegmentResponse {
         return dev.octri.showcase.vercel.methods.FeatureFlags.createFlagSegment(
             clientConfig,
@@ -744,13 +768,13 @@ class FeatureFlagsNamespace(private val clientConfig: ClientConfig) {
             slug2,
             createdBy,
             description,
-            options
+            options,
         )
     }
 
     /**
-     * Lists feature flag segments defined for a project. Use `withMetadata` to control whether metadata is included in
-     * the segment records.
+     * Lists feature flag segments defined for a project. Use `withMetadata` to control whether
+     * metadata is included in the segment records.
      *
      * List all feature flag segments for a project.
      */
@@ -759,7 +783,7 @@ class FeatureFlagsNamespace(private val clientConfig: ClientConfig) {
         withMetadata: Boolean? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.vercel.methods.FeatureFlags.ListFlagSegmentsResponse {
         return dev.octri.showcase.vercel.methods.FeatureFlags.listFlagSegments(
             clientConfig,
@@ -767,13 +791,13 @@ class FeatureFlagsNamespace(private val clientConfig: ClientConfig) {
             withMetadata,
             teamId,
             slug,
-            options
+            options,
         )
     }
 
     /**
-     * Retrieves a feature flag segment from a project by its identifier or slug. Use `withMetadata` to control whether
-     * the response includes segment metadata.
+     * Retrieves a feature flag segment from a project by its identifier or slug. Use `withMetadata`
+     * to control whether the response includes segment metadata.
      *
      * Retrieve a feature flag segment by ID or slug.
      */
@@ -783,7 +807,7 @@ class FeatureFlagsNamespace(private val clientConfig: ClientConfig) {
         withMetadata: Boolean? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Segment {
         return dev.octri.showcase.vercel.methods.FeatureFlags.getFlagSegment(
             clientConfig,
@@ -792,14 +816,14 @@ class FeatureFlagsNamespace(private val clientConfig: ClientConfig) {
             withMetadata,
             teamId,
             slug,
-            options
+            options,
         )
     }
 
     /**
-     * Deletes a feature flag segment from a project. Use `projectIdOrName` and `segmentIdOrSlug` to identify the
-     * project and segment to remove. Set `withMetadata` to include metadata in the response when the operation returns
-     * a representation.
+     * Deletes a feature flag segment from a project. Use `projectIdOrName` and `segmentIdOrSlug` to
+     * identify the project and segment to remove. Set `withMetadata` to include metadata in the
+     * response when the operation returns a representation.
      *
      * Delete a feature flag segment.
      */
@@ -809,7 +833,7 @@ class FeatureFlagsNamespace(private val clientConfig: ClientConfig) {
         withMetadata: Boolean? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return dev.octri.showcase.vercel.methods.FeatureFlags.deleteFlagSegment(
             clientConfig,
@@ -818,14 +842,15 @@ class FeatureFlagsNamespace(private val clientConfig: ClientConfig) {
             withMetadata,
             teamId,
             slug,
-            options
+            options,
         )
     }
 
     /**
-     * Updates an existing feature flag segment in a project. Use `projectIdOrName` and `segmentIdOrSlug` to identify
-     * the project and segment, and send only the segment properties you want to change. The `operations` entries can
-     * add or remove values from the segment's include or exclude fields.
+     * Updates an existing feature flag segment in a project. Use `projectIdOrName` and
+     * `segmentIdOrSlug` to identify the project and segment, and send only the segment properties
+     * you want to change. The `operations` entries can add or remove values from the segment's
+     * include or exclude fields.
      *
      * Update an existing feature flag segment.
      */
@@ -835,12 +860,14 @@ class FeatureFlagsNamespace(private val clientConfig: ClientConfig) {
         withMetadata: Boolean? = null,
         teamId: String? = null,
         slug: String? = null,
-        operations: List<dev.octri.showcase.vercel.methods.FeatureFlags.UpdateFlagSegmentOperationsItem>? = null,
+        operations:
+            List<dev.octri.showcase.vercel.methods.FeatureFlags.UpdateFlagSegmentOperationsItem>? =
+            null,
         label: String? = null,
         description: String? = null,
         data: dev.octri.showcase.vercel.methods.FeatureFlags.UpdateFlagSegmentData? = null,
         hint: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): UpdateFlagSegmentResponse {
         return dev.octri.showcase.vercel.methods.FeatureFlags.updateFlagSegment(
             clientConfig,
@@ -854,13 +881,14 @@ class FeatureFlagsNamespace(private val clientConfig: ClientConfig) {
             description,
             data,
             hint,
-            options
+            options,
         )
     }
 
     /**
-     * Retrieves the feature flags associated with a deployment. Use `deploymentId` to identify the deployment whose
-     * flags you need. The response includes the flags and status information for the deployment.
+     * Retrieves the feature flags associated with a deployment. Use `deploymentId` to identify the
+     * deployment whose flags you need. The response includes the flags and status information for
+     * the deployment.
      *
      * Retrieve the feature flags of a deployment.
      */
@@ -868,20 +896,21 @@ class FeatureFlagsNamespace(private val clientConfig: ClientConfig) {
         deploymentId: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.vercel.methods.FeatureFlags.GetDeploymentFeatureFlagsResponse {
         return dev.octri.showcase.vercel.methods.FeatureFlags.getDeploymentFeatureFlags(
             clientConfig,
             deploymentId,
             teamId,
             slug,
-            options
+            options,
         )
     }
 
     /**
-     * Lists the SDK keys for a project. Use `projectIdOrName` to select the project whose keys you want to inspect. The
-     * response contains safe key metadata and does not include cleartext secrets.
+     * Lists the SDK keys for a project. Use `projectIdOrName` to select the project whose keys you
+     * want to inspect. The response contains safe key metadata and does not include cleartext
+     * secrets.
      *
      * Gets all SDK keys for a project.
      */
@@ -889,21 +918,21 @@ class FeatureFlagsNamespace(private val clientConfig: ClientConfig) {
         projectIdOrName: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.vercel.methods.FeatureFlags.GetSdkKeysResponse {
         return dev.octri.showcase.vercel.methods.FeatureFlags.getSdkKeys(
             clientConfig,
             projectIdOrName,
             teamId,
             slug,
-            options
+            options,
         )
     }
 
     /**
-     * Creates an SDK key for a project. Supply `sdkKeyType` and `environment` in the request body, and optionally
-     * provide a `label` to identify the key. The response includes the cleartext key value, which is disclosed only
-     * when the key is created.
+     * Creates an SDK key for a project. Supply `sdkKeyType` and `environment` in the request body,
+     * and optionally provide a `label` to identify the key. The response includes the cleartext key
+     * value, which is disclosed only when the key is created.
      *
      * Creates an SDK key.
      */
@@ -914,7 +943,7 @@ class FeatureFlagsNamespace(private val clientConfig: ClientConfig) {
         teamId: String? = null,
         slug: String? = null,
         label: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): FlagsSdkKeyWithSecrets {
         return dev.octri.showcase.vercel.methods.FeatureFlags.createSdkKey(
             clientConfig,
@@ -924,13 +953,14 @@ class FeatureFlagsNamespace(private val clientConfig: ClientConfig) {
             teamId,
             slug,
             label,
-            options
+            options,
         )
     }
 
     /**
-     * Deletes an SDK key from a project. Use `projectIdOrName` and `hashKey` to identify the project and key to remove.
-     * The operation removes the key rather than merely hiding it from the project’s key list.
+     * Deletes an SDK key from a project. Use `projectIdOrName` and `hashKey` to identify the
+     * project and key to remove. The operation removes the key rather than merely hiding it from
+     * the project’s key list.
      *
      * Deletes an SDK key.
      */
@@ -939,7 +969,7 @@ class FeatureFlagsNamespace(private val clientConfig: ClientConfig) {
         hashKey: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return dev.octri.showcase.vercel.methods.FeatureFlags.deleteSdkKey(
             clientConfig,
@@ -947,19 +977,25 @@ class FeatureFlagsNamespace(private val clientConfig: ClientConfig) {
             hashKey,
             teamId,
             slug,
-            options
+            options,
         )
     }
 
-    /** These operations, each returning its [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * These operations, each returning its [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun withRawResponse(): WithRawResponse = WithRawResponse(clientConfig)
 
-    /** The operations of [FeatureFlagsNamespace], returning the [SdkResponse] envelope around each result. */
+    /**
+     * The operations of [FeatureFlagsNamespace], returning the [SdkResponse] envelope around each
+     * result.
+     */
     class WithRawResponse internal constructor(private val clientConfig: ClientConfig) {
         /**
-         * Lists a project's feature flags with cursor-based pagination. Use `state`, `search`, `tags`, or maintainer
-         * and creator filters to narrow the results, and pass the returned pagination cursor to continue through the
-         * list. The `state` filter defaults to `active`.
+         * Lists a project's feature flags with cursor-based pagination. Use `state`, `search`,
+         * `tags`, or maintainer and creator filters to narrow the results, and pass the returned
+         * pagination cursor to continue through the list. The `state` filter defaults to `active`.
          *
          * Retrieve feature flags for a project. Returns an opaque cursor for pagination.
          */
@@ -975,7 +1011,7 @@ class FeatureFlagsNamespace(private val clientConfig: ClientConfig) {
             includeMarketplaceFlags: Boolean? = null,
             teamId: String? = null,
             slug: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<dev.octri.showcase.vercel.methods.FeatureFlags.ListFlagsV2Response> {
             return dev.octri.showcase.vercel.methods.FeatureFlags.listFlagsV2WithRawResponse(
                 clientConfig,
@@ -990,17 +1026,18 @@ class FeatureFlagsNamespace(private val clientConfig: ClientConfig) {
                 includeMarketplaceFlags,
                 teamId,
                 slug,
-                options
+                options,
             )
         }
 
         /**
-         * Lists feature flags for a project, with optional filtering by state, slug or description, and tags. Use the
-         * `cursor` to continue through paginated results, or omit `limit` to retrieve all flags. The `withMetadata`
-         * parameter is deprecated; resolve creator identity separately or use the single-flag endpoint when you need
-         * that metadata.
+         * Lists feature flags for a project, with optional filtering by state, slug or description,
+         * and tags. Use the `cursor` to continue through paginated results, or omit `limit` to
+         * retrieve all flags. The `withMetadata` parameter is deprecated; resolve creator identity
+         * separately or use the single-flag endpoint when you need that metadata.
          *
-         * Retrieve feature flags for a project. The list can be filtered by state and supports pagination.
+         * Retrieve feature flags for a project. The list can be filtered by state and supports
+         * pagination.
          */
         suspend fun listFlags(
             projectIdOrName: String,
@@ -1012,7 +1049,7 @@ class FeatureFlagsNamespace(private val clientConfig: ClientConfig) {
             tags: List<String>? = null,
             teamId: String? = null,
             slug: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<dev.octri.showcase.vercel.methods.FeatureFlags.ListFlagsResponse> {
             return dev.octri.showcase.vercel.methods.FeatureFlags.listFlagsWithRawResponse(
                 clientConfig,
@@ -1025,17 +1062,18 @@ class FeatureFlagsNamespace(private val clientConfig: ClientConfig) {
                 tags,
                 teamId,
                 slug,
-                options
+                options,
             )
         }
 
         /**
-         * Creates a feature flag for a project with a unique project-level slug, a flag kind, and environment
-         * configuration. Supply `slug`, `kind`, and `environments`; the flag kind must be boolean, string, number, or
-         * JSON. Configure optional variants, state, maintainers, and tags as needed.
+         * Creates a feature flag for a project with a unique project-level slug, a flag kind, and
+         * environment configuration. Supply `slug`, `kind`, and `environments`; the flag kind must
+         * be boolean, string, number, or JSON. Configure optional variants, state, maintainers, and
+         * tags as needed.
          *
-         * Create a new feature flag for a project. The flag must have a unique slug within the project and specify its
-         * kind (boolean, string, number, or json).
+         * Create a new feature flag for a project. The flag must have a unique slug within the
+         * project and specify its kind (boolean, string, number, or json).
          */
         suspend fun createFlag(
             projectIdOrName: String,
@@ -1044,14 +1082,15 @@ class FeatureFlagsNamespace(private val clientConfig: ClientConfig) {
             environments: Map<String, Map<String, Any>>,
             teamId: String? = null,
             slug2: String? = null,
-            variants: List<dev.octri.showcase.vercel.methods.FeatureFlags.CreateFlagVariantsItem>? = null,
+            variants: List<dev.octri.showcase.vercel.methods.FeatureFlags.CreateFlagVariantsItem>? =
+                null,
             seed: Double? = null,
             description: String? = null,
             state: CreateFlagStateEnum? = null,
             maintainerIds: List<String>? = null,
             permanent: Boolean? = null,
             tags: List<String>? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<dev.octri.showcase.vercel.methods.FeatureFlags.CreateFlagResponse> {
             return dev.octri.showcase.vercel.methods.FeatureFlags.createFlagWithRawResponse(
                 clientConfig,
@@ -1068,14 +1107,14 @@ class FeatureFlagsNamespace(private val clientConfig: ClientConfig) {
                 maintainerIds,
                 permanent,
                 tags,
-                options
+                options,
             )
         }
 
         /**
-         * Retrieves a feature flag by its ID or slug within a project. Use `ifMatch` to send an ETag condition and
-         * `withMetadata` to include metadata in the response. The result contains the flag configuration, including its
-         * environments, variants, and current state.
+         * Retrieves a feature flag by its ID or slug within a project. Use `ifMatch` to send an
+         * ETag condition and `withMetadata` to include metadata in the response. The result
+         * contains the flag configuration, including its environments, variants, and current state.
          *
          * Retrieve a specific feature flag by its ID or slug.
          */
@@ -1086,7 +1125,7 @@ class FeatureFlagsNamespace(private val clientConfig: ClientConfig) {
             withMetadata: Boolean? = null,
             teamId: String? = null,
             slug: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Flag> {
             return dev.octri.showcase.vercel.methods.FeatureFlags.getFlagWithRawResponse(
                 clientConfig,
@@ -1096,17 +1135,19 @@ class FeatureFlagsNamespace(private val clientConfig: ClientConfig) {
                 withMetadata,
                 teamId,
                 slug,
-                options
+                options,
             )
         }
 
         /**
-         * Updates selected properties of an existing feature flag without requiring the full configuration. Supply only
-         * the fields to change, such as `variants`, `environments`, or `state`; any environment configuration you
-         * provide must include its required settings. Use `ifMatch` when you need to condition the update on an ETag.
+         * Updates selected properties of an existing feature flag without requiring the full
+         * configuration. Supply only the fields to change, such as `variants`, `environments`, or
+         * `state`; any environment configuration you provide must include its required settings.
+         * Use `ifMatch` when you need to condition the update on an ETag.
          *
-         * Update an existing feature flag. This endpoint supports partial updates, allowing you to modify specific
-         * properties like variants, environments, or state without providing the full flag configuration.
+         * Update an existing feature flag. This endpoint supports partial updates, allowing you to
+         * modify specific properties like variants, environments, or state without providing the
+         * full flag configuration.
          */
         suspend fun updateFlag(
             projectIdOrName: String,
@@ -1117,7 +1158,8 @@ class FeatureFlagsNamespace(private val clientConfig: ClientConfig) {
             slug: String? = null,
             createdBy: String? = null,
             message: String? = null,
-            variants: List<dev.octri.showcase.vercel.methods.FeatureFlags.UpdateFlagVariantsItem>? = null,
+            variants: List<dev.octri.showcase.vercel.methods.FeatureFlags.UpdateFlagVariantsItem>? =
+                null,
             environments: Map<String, Map<String, Any>>? = null,
             seed: Double? = null,
             description: String? = null,
@@ -1125,7 +1167,7 @@ class FeatureFlagsNamespace(private val clientConfig: ClientConfig) {
             maintainerIds: List<String>? = null,
             permanent: Boolean? = null,
             tags: List<String>? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<dev.octri.showcase.vercel.methods.FeatureFlags.UpdateFlagResponse> {
             return dev.octri.showcase.vercel.methods.FeatureFlags.updateFlagWithRawResponse(
                 clientConfig,
@@ -1145,17 +1187,17 @@ class FeatureFlagsNamespace(private val clientConfig: ClientConfig) {
                 maintainerIds,
                 permanent,
                 tags,
-                options
+                options,
             )
         }
 
         /**
-         * Deletes a feature flag from a project permanently. Use this operation only when you no longer need the flag,
-         * because deletion cannot be undone; archive the flag instead if you may need it later. A 204 response has no
-         * response body.
+         * Deletes a feature flag from a project permanently. Use this operation only when you no
+         * longer need the flag, because deletion cannot be undone; archive the flag instead if you
+         * may need it later. A 204 response has no response body.
          *
-         * Permanently delete a feature flag from the project. This action cannot be undone. Consider archiving the flag
-         * instead if you may need it in the future.
+         * Permanently delete a feature flag from the project. This action cannot be undone.
+         * Consider archiving the flag instead if you may need it in the future.
          */
         suspend fun deleteFlag(
             projectIdOrName: String,
@@ -1164,7 +1206,7 @@ class FeatureFlagsNamespace(private val clientConfig: ClientConfig) {
             withMetadata: Boolean? = null,
             teamId: String? = null,
             slug: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Unit> {
             return dev.octri.showcase.vercel.methods.FeatureFlags.deleteFlagWithRawResponse(
                 clientConfig,
@@ -1174,14 +1216,14 @@ class FeatureFlagsNamespace(private val clientConfig: ClientConfig) {
                 withMetadata,
                 teamId,
                 slug,
-                options
+                options,
             )
         }
 
         /**
-         * Lists the versions recorded for a feature flag in a project. Use `cursor` to continue through the results and
-         * `environment` to filter versions by environment. The response includes pagination information alongside the
-         * version records.
+         * Lists the versions recorded for a feature flag in a project. Use `cursor` to continue
+         * through the results and `environment` to filter versions by environment. The response
+         * includes pagination information alongside the version records.
          *
          * Lists flag versions for a given flag.
          */
@@ -1194,7 +1236,7 @@ class FeatureFlagsNamespace(private val clientConfig: ClientConfig) {
             withMetadata: Boolean? = null,
             teamId: String? = null,
             slug: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<dev.octri.showcase.vercel.methods.FeatureFlags.ListFlagVersionsResponse> {
             return dev.octri.showcase.vercel.methods.FeatureFlags.listFlagVersionsWithRawResponse(
                 clientConfig,
@@ -1206,13 +1248,14 @@ class FeatureFlagsNamespace(private val clientConfig: ClientConfig) {
                 withMetadata,
                 teamId,
                 slug,
-                options
+                options,
             )
         }
 
         /**
-         * Retrieves feature flag settings for a project. Use these settings to inspect whether flags are enabled, which
-         * environments are configured, and the project's flag-related metadata.
+         * Retrieves feature flag settings for a project. Use these settings to inspect whether
+         * flags are enabled, which environments are configured, and the project's flag-related
+         * metadata.
          *
          * Retrieve feature flag settings for a project.
          */
@@ -1220,21 +1263,22 @@ class FeatureFlagsNamespace(private val clientConfig: ClientConfig) {
             projectIdOrName: String,
             teamId: String? = null,
             slug: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<dev.octri.showcase.vercel.methods.FeatureFlags.GetFlagSettingsResponse> {
             return dev.octri.showcase.vercel.methods.FeatureFlags.getFlagSettingsWithRawResponse(
                 clientConfig,
                 projectIdOrName,
                 teamId,
                 slug,
-                options
+                options,
             )
         }
 
         /**
-         * Updates feature flag settings for a project, including whether flags are enabled and which environments are
-         * synchronized. Send only the settings fields you want to change; entity and attribute entries have required
-         * fields and size limits. The response contains the resulting settings.
+         * Updates feature flag settings for a project, including whether flags are enabled and
+         * which environments are synchronized. Send only the settings fields you want to change;
+         * entity and attribute entries have required fields and size limits. The response contains
+         * the resulting settings.
          *
          * Update feature flag settings for a project.
          */
@@ -1243,9 +1287,13 @@ class FeatureFlagsNamespace(private val clientConfig: ClientConfig) {
             teamId: String? = null,
             slug: String? = null,
             enabled: Boolean? = null,
-            entities: List<dev.octri.showcase.vercel.methods.FeatureFlags.UpdateFlagSettingsEntitiesItem>? = null,
+            entities:
+                List<
+                    dev.octri.showcase.vercel.methods.FeatureFlags.UpdateFlagSettingsEntitiesItem
+                >? =
+                null,
             environments: List<String>? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<dev.octri.showcase.vercel.methods.FeatureFlags.UpdateFlagSettingsResponse> {
             return dev.octri.showcase.vercel.methods.FeatureFlags.updateFlagSettingsWithRawResponse(
                 clientConfig,
@@ -1255,13 +1303,13 @@ class FeatureFlagsNamespace(private val clientConfig: ClientConfig) {
                 enabled,
                 entities,
                 environments,
-                options
+                options,
             )
         }
 
         /**
-         * Lists feature flag settings for projects in a team. Use `limit` to control the maximum number of settings
-         * returned and `cursor` to continue through the results.
+         * Lists feature flag settings for projects in a team. Use `limit` to control the maximum
+         * number of settings returned and `cursor` to continue through the results.
          *
          * Retrieve feature flag settings for projects in a team.
          */
@@ -1270,24 +1318,26 @@ class FeatureFlagsNamespace(private val clientConfig: ClientConfig) {
             limit: Long? = null,
             cursor: String? = null,
             slug: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ListTeamFlagSettingsResponse> {
-            return dev.octri.showcase.vercel.methods.FeatureFlags.listTeamFlagSettingsWithRawResponse(
-                clientConfig,
-                teamId,
-                limit,
-                cursor,
-                slug,
-                options
-            )
+            return dev.octri.showcase.vercel.methods.FeatureFlags
+                .listTeamFlagSettingsWithRawResponse(
+                    clientConfig,
+                    teamId,
+                    limit,
+                    cursor,
+                    slug,
+                    options,
+                )
         }
 
         /**
-         * Lists feature flags across all projects in a team. Filter the results by state, kind, tags, creator,
-         * maintainers, or search text, and use `cursor` to continue through the results. The response includes an
-         * opaque next cursor for pagination.
+         * Lists feature flags across all projects in a team. Filter the results by state, kind,
+         * tags, creator, maintainers, or search text, and use `cursor` to continue through the
+         * results. The response includes an opaque next cursor for pagination.
          *
-         * Retrieve all feature flags for a team across all projects. Returns an opaque cursor for pagination.
+         * Retrieve all feature flags for a team across all projects. Returns an opaque cursor for
+         * pagination.
          */
         suspend fun listTeamFlagsV2(
             teamId: String,
@@ -1301,7 +1351,7 @@ class FeatureFlagsNamespace(private val clientConfig: ClientConfig) {
             maintainerIds: List<String>? = null,
             includeMarketplaceFlags: Boolean? = null,
             slug: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<dev.octri.showcase.vercel.methods.FeatureFlags.ListTeamFlagsV2Response> {
             return dev.octri.showcase.vercel.methods.FeatureFlags.listTeamFlagsV2WithRawResponse(
                 clientConfig,
@@ -1316,17 +1366,17 @@ class FeatureFlagsNamespace(private val clientConfig: ClientConfig) {
                 maintainerIds,
                 includeMarketplaceFlags,
                 slug,
-                options
+                options,
             )
         }
 
         /**
-         * Lists feature flags across all projects in a team. Filter the results by state, kind, tags, or search text,
-         * and use `cursor` to continue through the results. The `withMetadata` parameter is deprecated; resolve creator
-         * identity separately instead.
+         * Lists feature flags across all projects in a team. Filter the results by state, kind,
+         * tags, or search text, and use `cursor` to continue through the results. The
+         * `withMetadata` parameter is deprecated; resolve creator identity separately instead.
          *
-         * Retrieve all feature flags for a team across all projects. The list can be filtered by state and supports
-         * pagination.
+         * Retrieve all feature flags for a team across all projects. The list can be filtered by
+         * state and supports pagination.
          */
         suspend fun listTeamFlags(
             teamId: String,
@@ -1338,7 +1388,7 @@ class FeatureFlagsNamespace(private val clientConfig: ClientConfig) {
             kind: ListTeamFlagsKind? = null,
             tags: List<String>? = null,
             slug: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<dev.octri.showcase.vercel.methods.FeatureFlags.ListTeamFlagsResponse> {
             return dev.octri.showcase.vercel.methods.FeatureFlags.listTeamFlagsWithRawResponse(
                 clientConfig,
@@ -1351,14 +1401,14 @@ class FeatureFlagsNamespace(private val clientConfig: ClientConfig) {
                 kind,
                 tags,
                 slug,
-                options
+                options,
             )
         }
 
         /**
-         * Creates a feature flag segment for a project. Supply `slug`, `label`, `data`, and `hint`; `data` can define
-         * segment rules and include or exclude data. A 201 response returns the created segment with its generated
-         * identifier.
+         * Creates a feature flag segment for a project. Supply `slug`, `label`, `data`, and `hint`;
+         * `data` can define segment rules and include or exclude data. A 201 response returns the
+         * created segment with its generated identifier.
          *
          * Create a new feature flag segment.
          */
@@ -1372,7 +1422,7 @@ class FeatureFlagsNamespace(private val clientConfig: ClientConfig) {
             slug2: String? = null,
             createdBy: String? = null,
             description: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<dev.octri.showcase.vercel.methods.FeatureFlags.CreateFlagSegmentResponse> {
             return dev.octri.showcase.vercel.methods.FeatureFlags.createFlagSegmentWithRawResponse(
                 clientConfig,
@@ -1385,13 +1435,13 @@ class FeatureFlagsNamespace(private val clientConfig: ClientConfig) {
                 slug2,
                 createdBy,
                 description,
-                options
+                options,
             )
         }
 
         /**
-         * Lists feature flag segments defined for a project. Use `withMetadata` to control whether metadata is included
-         * in the segment records.
+         * Lists feature flag segments defined for a project. Use `withMetadata` to control whether
+         * metadata is included in the segment records.
          *
          * List all feature flag segments for a project.
          */
@@ -1400,7 +1450,7 @@ class FeatureFlagsNamespace(private val clientConfig: ClientConfig) {
             withMetadata: Boolean? = null,
             teamId: String? = null,
             slug: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<dev.octri.showcase.vercel.methods.FeatureFlags.ListFlagSegmentsResponse> {
             return dev.octri.showcase.vercel.methods.FeatureFlags.listFlagSegmentsWithRawResponse(
                 clientConfig,
@@ -1408,13 +1458,13 @@ class FeatureFlagsNamespace(private val clientConfig: ClientConfig) {
                 withMetadata,
                 teamId,
                 slug,
-                options
+                options,
             )
         }
 
         /**
-         * Retrieves a feature flag segment from a project by its identifier or slug. Use `withMetadata` to control
-         * whether the response includes segment metadata.
+         * Retrieves a feature flag segment from a project by its identifier or slug. Use
+         * `withMetadata` to control whether the response includes segment metadata.
          *
          * Retrieve a feature flag segment by ID or slug.
          */
@@ -1424,7 +1474,7 @@ class FeatureFlagsNamespace(private val clientConfig: ClientConfig) {
             withMetadata: Boolean? = null,
             teamId: String? = null,
             slug: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Segment> {
             return dev.octri.showcase.vercel.methods.FeatureFlags.getFlagSegmentWithRawResponse(
                 clientConfig,
@@ -1433,14 +1483,14 @@ class FeatureFlagsNamespace(private val clientConfig: ClientConfig) {
                 withMetadata,
                 teamId,
                 slug,
-                options
+                options,
             )
         }
 
         /**
-         * Deletes a feature flag segment from a project. Use `projectIdOrName` and `segmentIdOrSlug` to identify the
-         * project and segment to remove. Set `withMetadata` to include metadata in the response when the operation
-         * returns a representation.
+         * Deletes a feature flag segment from a project. Use `projectIdOrName` and
+         * `segmentIdOrSlug` to identify the project and segment to remove. Set `withMetadata` to
+         * include metadata in the response when the operation returns a representation.
          *
          * Delete a feature flag segment.
          */
@@ -1450,7 +1500,7 @@ class FeatureFlagsNamespace(private val clientConfig: ClientConfig) {
             withMetadata: Boolean? = null,
             teamId: String? = null,
             slug: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Unit> {
             return dev.octri.showcase.vercel.methods.FeatureFlags.deleteFlagSegmentWithRawResponse(
                 clientConfig,
@@ -1459,14 +1509,15 @@ class FeatureFlagsNamespace(private val clientConfig: ClientConfig) {
                 withMetadata,
                 teamId,
                 slug,
-                options
+                options,
             )
         }
 
         /**
-         * Updates an existing feature flag segment in a project. Use `projectIdOrName` and `segmentIdOrSlug` to
-         * identify the project and segment, and send only the segment properties you want to change. The `operations`
-         * entries can add or remove values from the segment's include or exclude fields.
+         * Updates an existing feature flag segment in a project. Use `projectIdOrName` and
+         * `segmentIdOrSlug` to identify the project and segment, and send only the segment
+         * properties you want to change. The `operations` entries can add or remove values from the
+         * segment's include or exclude fields.
          *
          * Update an existing feature flag segment.
          */
@@ -1476,12 +1527,16 @@ class FeatureFlagsNamespace(private val clientConfig: ClientConfig) {
             withMetadata: Boolean? = null,
             teamId: String? = null,
             slug: String? = null,
-            operations: List<dev.octri.showcase.vercel.methods.FeatureFlags.UpdateFlagSegmentOperationsItem>? = null,
+            operations:
+                List<
+                    dev.octri.showcase.vercel.methods.FeatureFlags.UpdateFlagSegmentOperationsItem
+                >? =
+                null,
             label: String? = null,
             description: String? = null,
             data: dev.octri.showcase.vercel.methods.FeatureFlags.UpdateFlagSegmentData? = null,
             hint: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<UpdateFlagSegmentResponse> {
             return dev.octri.showcase.vercel.methods.FeatureFlags.updateFlagSegmentWithRawResponse(
                 clientConfig,
@@ -1495,13 +1550,14 @@ class FeatureFlagsNamespace(private val clientConfig: ClientConfig) {
                 description,
                 data,
                 hint,
-                options
+                options,
             )
         }
 
         /**
-         * Retrieves the feature flags associated with a deployment. Use `deploymentId` to identify the deployment whose
-         * flags you need. The response includes the flags and status information for the deployment.
+         * Retrieves the feature flags associated with a deployment. Use `deploymentId` to identify
+         * the deployment whose flags you need. The response includes the flags and status
+         * information for the deployment.
          *
          * Retrieve the feature flags of a deployment.
          */
@@ -1509,20 +1565,24 @@ class FeatureFlagsNamespace(private val clientConfig: ClientConfig) {
             deploymentId: String,
             teamId: String? = null,
             slug: String? = null,
-            options: RequestOptions? = null
-        ): SdkResponse<dev.octri.showcase.vercel.methods.FeatureFlags.GetDeploymentFeatureFlagsResponse> {
-            return dev.octri.showcase.vercel.methods.FeatureFlags.getDeploymentFeatureFlagsWithRawResponse(
-                clientConfig,
-                deploymentId,
-                teamId,
-                slug,
-                options
-            )
+            options: RequestOptions? = null,
+        ): SdkResponse<
+            dev.octri.showcase.vercel.methods.FeatureFlags.GetDeploymentFeatureFlagsResponse
+        > {
+            return dev.octri.showcase.vercel.methods.FeatureFlags
+                .getDeploymentFeatureFlagsWithRawResponse(
+                    clientConfig,
+                    deploymentId,
+                    teamId,
+                    slug,
+                    options,
+                )
         }
 
         /**
-         * Lists the SDK keys for a project. Use `projectIdOrName` to select the project whose keys you want to inspect.
-         * The response contains safe key metadata and does not include cleartext secrets.
+         * Lists the SDK keys for a project. Use `projectIdOrName` to select the project whose keys
+         * you want to inspect. The response contains safe key metadata and does not include
+         * cleartext secrets.
          *
          * Gets all SDK keys for a project.
          */
@@ -1530,21 +1590,21 @@ class FeatureFlagsNamespace(private val clientConfig: ClientConfig) {
             projectIdOrName: String,
             teamId: String? = null,
             slug: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<dev.octri.showcase.vercel.methods.FeatureFlags.GetSdkKeysResponse> {
             return dev.octri.showcase.vercel.methods.FeatureFlags.getSdkKeysWithRawResponse(
                 clientConfig,
                 projectIdOrName,
                 teamId,
                 slug,
-                options
+                options,
             )
         }
 
         /**
-         * Creates an SDK key for a project. Supply `sdkKeyType` and `environment` in the request body, and optionally
-         * provide a `label` to identify the key. The response includes the cleartext key value, which is disclosed only
-         * when the key is created.
+         * Creates an SDK key for a project. Supply `sdkKeyType` and `environment` in the request
+         * body, and optionally provide a `label` to identify the key. The response includes the
+         * cleartext key value, which is disclosed only when the key is created.
          *
          * Creates an SDK key.
          */
@@ -1555,7 +1615,7 @@ class FeatureFlagsNamespace(private val clientConfig: ClientConfig) {
             teamId: String? = null,
             slug: String? = null,
             label: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<FlagsSdkKeyWithSecrets> {
             return dev.octri.showcase.vercel.methods.FeatureFlags.createSdkKeyWithRawResponse(
                 clientConfig,
@@ -1565,13 +1625,14 @@ class FeatureFlagsNamespace(private val clientConfig: ClientConfig) {
                 teamId,
                 slug,
                 label,
-                options
+                options,
             )
         }
 
         /**
-         * Deletes an SDK key from a project. Use `projectIdOrName` and `hashKey` to identify the project and key to
-         * remove. The operation removes the key rather than merely hiding it from the project’s key list.
+         * Deletes an SDK key from a project. Use `projectIdOrName` and `hashKey` to identify the
+         * project and key to remove. The operation removes the key rather than merely hiding it
+         * from the project’s key list.
          *
          * Deletes an SDK key.
          */
@@ -1580,7 +1641,7 @@ class FeatureFlagsNamespace(private val clientConfig: ClientConfig) {
             hashKey: String,
             teamId: String? = null,
             slug: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Unit> {
             return dev.octri.showcase.vercel.methods.FeatureFlags.deleteSdkKeyWithRawResponse(
                 clientConfig,
@@ -1588,9 +1649,8 @@ class FeatureFlagsNamespace(private val clientConfig: ClientConfig) {
                 hashKey,
                 teamId,
                 slug,
-                options
+                options,
             )
         }
-
     }
 }

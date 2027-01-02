@@ -16,243 +16,327 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import com.fasterxml.jackson.databind.exc.MismatchedInputException
 import dev.octri.showcase.vercel.SdkResource
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class CreateConditionalBypassRequestConditionGroupItemConditionsItemUserAgent(
     val type: CreateConditionalBypassRequestConditionGroupItemConditionsItemUserAgentTypeEnum,
     val op: CreateConditionalBypassRequestConditionGroupItemConditionsItemUserAgentOpEnum,
     val value: String,
-    val key: CreateConditionalBypassRequestConditionGroupItemConditionsItemUserAgentKeyEnum? = null
+    val key: CreateConditionalBypassRequestConditionGroupItemConditionsItemUserAgentKeyEnum? = null,
 ) : SdkResource(), CreateConditionalBypassRequestConditionGroupItemConditionsItem
 
-class CreateConditionalBypassRequestConditionGroupItemConditionsItemUserAgentTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class CreateConditionalBypassRequestConditionGroupItemConditionsItemUserAgentTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is CreateConditionalBypassRequestConditionGroupItemConditionsItemUserAgentTypeEnum && value == other.value
+        other is CreateConditionalBypassRequestConditionGroupItemConditionsItemUserAgentTypeEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val USER_AGENT = CreateConditionalBypassRequestConditionGroupItemConditionsItemUserAgentTypeEnum("user_agent")
+        val USER_AGENT =
+            CreateConditionalBypassRequestConditionGroupItemConditionsItemUserAgentTypeEnum(
+                "user_agent"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = CreateConditionalBypassRequestConditionGroupItemConditionsItemUserAgentTypeEnum(value)
+        fun fromValue(value: String) =
+            CreateConditionalBypassRequestConditionGroupItemConditionsItemUserAgentTypeEnum(value)
     }
 }
 
-class CreateConditionalBypassRequestConditionGroupItemConditionsItemUserAgentOpEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class CreateConditionalBypassRequestConditionGroupItemConditionsItemUserAgentOpEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is CreateConditionalBypassRequestConditionGroupItemConditionsItemUserAgentOpEnum && value == other.value
+        other is CreateConditionalBypassRequestConditionGroupItemConditionsItemUserAgentOpEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
-    override fun toString(): String = value
 
-    companion object {
-
-        @JvmField val EQ = CreateConditionalBypassRequestConditionGroupItemConditionsItemUserAgentOpEnum("eq")
-        @JvmField val PRE = CreateConditionalBypassRequestConditionGroupItemConditionsItemUserAgentOpEnum("pre")
-        @JvmField val SUF = CreateConditionalBypassRequestConditionGroupItemConditionsItemUserAgentOpEnum("suf")
-        @JvmField val SUB = CreateConditionalBypassRequestConditionGroupItemConditionsItemUserAgentOpEnum("sub")
-
-        @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic
-        fun fromValue(value: String) = CreateConditionalBypassRequestConditionGroupItemConditionsItemUserAgentOpEnum(value)
-    }
-}
-
-class CreateConditionalBypassRequestConditionGroupItemConditionsItemUserAgentKeyEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean =
-        other is CreateConditionalBypassRequestConditionGroupItemConditionsItemUserAgentKeyEnum && value == other.value
-    override fun hashCode(): Int = value.hashCode()
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val USER_AGENT = CreateConditionalBypassRequestConditionGroupItemConditionsItemUserAgentKeyEnum("user-agent")
+        val EQ = CreateConditionalBypassRequestConditionGroupItemConditionsItemUserAgentOpEnum("eq")
+        @JvmField
+        val PRE =
+            CreateConditionalBypassRequestConditionGroupItemConditionsItemUserAgentOpEnum("pre")
+        @JvmField
+        val SUF =
+            CreateConditionalBypassRequestConditionGroupItemConditionsItemUserAgentOpEnum("suf")
+        @JvmField
+        val SUB =
+            CreateConditionalBypassRequestConditionGroupItemConditionsItemUserAgentOpEnum("sub")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = CreateConditionalBypassRequestConditionGroupItemConditionsItemUserAgentKeyEnum(value)
+        fun fromValue(value: String) =
+            CreateConditionalBypassRequestConditionGroupItemConditionsItemUserAgentOpEnum(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+class CreateConditionalBypassRequestConditionGroupItemConditionsItemUserAgentKeyEnum
+private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is CreateConditionalBypassRequestConditionGroupItemConditionsItemUserAgentKeyEnum &&
+            value == other.value
+
+    override fun hashCode(): Int = value.hashCode()
+
+    override fun toString(): String = value
+
+    companion object {
+
+        @JvmField
+        val USER_AGENT =
+            CreateConditionalBypassRequestConditionGroupItemConditionsItemUserAgentKeyEnum(
+                "user-agent"
+            )
+
+        @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+        @JvmStatic
+        fun fromValue(value: String) =
+            CreateConditionalBypassRequestConditionGroupItemConditionsItemUserAgentKeyEnum(value)
+    }
+}
+
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class CreateConditionalBypassRequestConditionGroupItemConditionsItemPath(
     val type: CreateConditionalBypassRequestConditionGroupItemConditionsItemPathTypeEnum,
     val op: CreateConditionalBypassRequestConditionGroupItemConditionsItemPathOpEnum,
-    val value: String
+    val value: String,
 ) : SdkResource(), CreateConditionalBypassRequestConditionGroupItemConditionsItem
 
-class CreateConditionalBypassRequestConditionGroupItemConditionsItemPathTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class CreateConditionalBypassRequestConditionGroupItemConditionsItemPathTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is CreateConditionalBypassRequestConditionGroupItemConditionsItemPathTypeEnum && value == other.value
+        other is CreateConditionalBypassRequestConditionGroupItemConditionsItemPathTypeEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val PATH = CreateConditionalBypassRequestConditionGroupItemConditionsItemPathTypeEnum("path")
+        @JvmField
+        val PATH =
+            CreateConditionalBypassRequestConditionGroupItemConditionsItemPathTypeEnum("path")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = CreateConditionalBypassRequestConditionGroupItemConditionsItemPathTypeEnum(value)
+        fun fromValue(value: String) =
+            CreateConditionalBypassRequestConditionGroupItemConditionsItemPathTypeEnum(value)
     }
 }
 
-class CreateConditionalBypassRequestConditionGroupItemConditionsItemPathOpEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class CreateConditionalBypassRequestConditionGroupItemConditionsItemPathOpEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is CreateConditionalBypassRequestConditionGroupItemConditionsItemPathOpEnum && value == other.value
+        other is CreateConditionalBypassRequestConditionGroupItemConditionsItemPathOpEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val EQ = CreateConditionalBypassRequestConditionGroupItemConditionsItemPathOpEnum("eq")
-        @JvmField val PRE = CreateConditionalBypassRequestConditionGroupItemConditionsItemPathOpEnum("pre")
-        @JvmField val SUF = CreateConditionalBypassRequestConditionGroupItemConditionsItemPathOpEnum("suf")
-        @JvmField val SUB = CreateConditionalBypassRequestConditionGroupItemConditionsItemPathOpEnum("sub")
+        @JvmField
+        val EQ = CreateConditionalBypassRequestConditionGroupItemConditionsItemPathOpEnum("eq")
+        @JvmField
+        val PRE = CreateConditionalBypassRequestConditionGroupItemConditionsItemPathOpEnum("pre")
+        @JvmField
+        val SUF = CreateConditionalBypassRequestConditionGroupItemConditionsItemPathOpEnum("suf")
+        @JvmField
+        val SUB = CreateConditionalBypassRequestConditionGroupItemConditionsItemPathOpEnum("sub")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = CreateConditionalBypassRequestConditionGroupItemConditionsItemPathOpEnum(value)
+        fun fromValue(value: String) =
+            CreateConditionalBypassRequestConditionGroupItemConditionsItemPathOpEnum(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class CreateConditionalBypassRequestConditionGroupItemConditionsItemHeader(
     val type: CreateConditionalBypassRequestConditionGroupItemConditionsItemHeaderTypeEnum,
     val op: CreateConditionalBypassRequestConditionGroupItemConditionsItemHeaderOpEnum,
     val key: String,
-    val value: String
+    val value: String,
 ) : SdkResource(), CreateConditionalBypassRequestConditionGroupItemConditionsItem
 
-class CreateConditionalBypassRequestConditionGroupItemConditionsItemHeaderTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class CreateConditionalBypassRequestConditionGroupItemConditionsItemHeaderTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is CreateConditionalBypassRequestConditionGroupItemConditionsItemHeaderTypeEnum && value == other.value
-    override fun hashCode(): Int = value.hashCode()
-    override fun toString(): String = value
-
-    companion object {
-
-        @JvmField val HEADER = CreateConditionalBypassRequestConditionGroupItemConditionsItemHeaderTypeEnum("header")
-
-        @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic
-        fun fromValue(value: String) = CreateConditionalBypassRequestConditionGroupItemConditionsItemHeaderTypeEnum(value)
-    }
-}
-
-class CreateConditionalBypassRequestConditionGroupItemConditionsItemHeaderOpEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean =
-        other is CreateConditionalBypassRequestConditionGroupItemConditionsItemHeaderOpEnum && value == other.value
-    override fun hashCode(): Int = value.hashCode()
-    override fun toString(): String = value
-
-    companion object {
-
-        @JvmField val EQ = CreateConditionalBypassRequestConditionGroupItemConditionsItemHeaderOpEnum("eq")
-        @JvmField val PRE = CreateConditionalBypassRequestConditionGroupItemConditionsItemHeaderOpEnum("pre")
-        @JvmField val SUF = CreateConditionalBypassRequestConditionGroupItemConditionsItemHeaderOpEnum("suf")
-        @JvmField val SUB = CreateConditionalBypassRequestConditionGroupItemConditionsItemHeaderOpEnum("sub")
-
-        @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic
-        fun fromValue(value: String) = CreateConditionalBypassRequestConditionGroupItemConditionsItemHeaderOpEnum(value)
-    }
-}
-
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-data class CreateConditionalBypassRequestConditionGroupItemConditionsItemHeaderWithOpEx(
-    val type: CreateConditionalBypassRequestConditionGroupItemConditionsItemHeaderWithOpExTypeEnum,
-    val op: CreateConditionalBypassRequestConditionGroupItemConditionsItemHeaderWithOpExOpEnum,
-    val key: String
-) : SdkResource(), CreateConditionalBypassRequestConditionGroupItemConditionsItem
-
-class CreateConditionalBypassRequestConditionGroupItemConditionsItemHeaderWithOpExTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean =
-        other is CreateConditionalBypassRequestConditionGroupItemConditionsItemHeaderWithOpExTypeEnum &&
+        other is CreateConditionalBypassRequestConditionGroupItemConditionsItemHeaderTypeEnum &&
             value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val HEADER = CreateConditionalBypassRequestConditionGroupItemConditionsItemHeaderWithOpExTypeEnum("header")
+        val HEADER =
+            CreateConditionalBypassRequestConditionGroupItemConditionsItemHeaderTypeEnum("header")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = CreateConditionalBypassRequestConditionGroupItemConditionsItemHeaderWithOpExTypeEnum(value)
+        fun fromValue(value: String) =
+            CreateConditionalBypassRequestConditionGroupItemConditionsItemHeaderTypeEnum(value)
     }
 }
 
-class CreateConditionalBypassRequestConditionGroupItemConditionsItemHeaderWithOpExOpEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class CreateConditionalBypassRequestConditionGroupItemConditionsItemHeaderOpEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is CreateConditionalBypassRequestConditionGroupItemConditionsItemHeaderWithOpExOpEnum &&
+        other is CreateConditionalBypassRequestConditionGroupItemConditionsItemHeaderOpEnum &&
             value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val EX = CreateConditionalBypassRequestConditionGroupItemConditionsItemHeaderWithOpExOpEnum("ex")
+        @JvmField
+        val EQ = CreateConditionalBypassRequestConditionGroupItemConditionsItemHeaderOpEnum("eq")
+        @JvmField
+        val PRE = CreateConditionalBypassRequestConditionGroupItemConditionsItemHeaderOpEnum("pre")
+        @JvmField
+        val SUF = CreateConditionalBypassRequestConditionGroupItemConditionsItemHeaderOpEnum("suf")
+        @JvmField
+        val SUB = CreateConditionalBypassRequestConditionGroupItemConditionsItemHeaderOpEnum("sub")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = CreateConditionalBypassRequestConditionGroupItemConditionsItemHeaderWithOpExOpEnum(value)
+        fun fromValue(value: String) =
+            CreateConditionalBypassRequestConditionGroupItemConditionsItemHeaderOpEnum(value)
     }
 }
 
-@JsonDeserialize(using = CreateConditionalBypassRequestConditionGroupItemConditionsItem.Deserializer::class)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+data class CreateConditionalBypassRequestConditionGroupItemConditionsItemHeaderWithOpEx(
+    val type: CreateConditionalBypassRequestConditionGroupItemConditionsItemHeaderWithOpExTypeEnum,
+    val op: CreateConditionalBypassRequestConditionGroupItemConditionsItemHeaderWithOpExOpEnum,
+    val key: String,
+) : SdkResource(), CreateConditionalBypassRequestConditionGroupItemConditionsItem
+
+class CreateConditionalBypassRequestConditionGroupItemConditionsItemHeaderWithOpExTypeEnum
+private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is
+            CreateConditionalBypassRequestConditionGroupItemConditionsItemHeaderWithOpExTypeEnum &&
+            value == other.value
+
+    override fun hashCode(): Int = value.hashCode()
+
+    override fun toString(): String = value
+
+    companion object {
+
+        @JvmField
+        val HEADER =
+            CreateConditionalBypassRequestConditionGroupItemConditionsItemHeaderWithOpExTypeEnum(
+                "header"
+            )
+
+        @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+        @JvmStatic
+        fun fromValue(value: String) =
+            CreateConditionalBypassRequestConditionGroupItemConditionsItemHeaderWithOpExTypeEnum(
+                value
+            )
+    }
+}
+
+class CreateConditionalBypassRequestConditionGroupItemConditionsItemHeaderWithOpExOpEnum
+private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is
+            CreateConditionalBypassRequestConditionGroupItemConditionsItemHeaderWithOpExOpEnum &&
+            value == other.value
+
+    override fun hashCode(): Int = value.hashCode()
+
+    override fun toString(): String = value
+
+    companion object {
+
+        @JvmField
+        val EX =
+            CreateConditionalBypassRequestConditionGroupItemConditionsItemHeaderWithOpExOpEnum("ex")
+
+        @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+        @JvmStatic
+        fun fromValue(value: String) =
+            CreateConditionalBypassRequestConditionGroupItemConditionsItemHeaderWithOpExOpEnum(
+                value
+            )
+    }
+}
+
+@JsonDeserialize(
+    using = CreateConditionalBypassRequestConditionGroupItemConditionsItem.Deserializer::class
+)
 sealed interface CreateConditionalBypassRequestConditionGroupItemConditionsItem {
     /** Chooses the branch this payload is shaped like. */
-    class Deserializer : JsonDeserializer<CreateConditionalBypassRequestConditionGroupItemConditionsItem>() {
+    class Deserializer :
+        JsonDeserializer<CreateConditionalBypassRequestConditionGroupItemConditionsItem>() {
         override fun deserialize(
             parser: JsonParser,
             context: DeserializationContext,
         ): CreateConditionalBypassRequestConditionGroupItemConditionsItem {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val objectTypes: List<Class<out CreateConditionalBypassRequestConditionGroupItemConditionsItem>> = listOf(
-                CreateConditionalBypassRequestConditionGroupItemConditionsItemUserAgent::class.java,
-                CreateConditionalBypassRequestConditionGroupItemConditionsItemPath::class.java,
-                CreateConditionalBypassRequestConditionGroupItemConditionsItemHeader::class.java,
-                CreateConditionalBypassRequestConditionGroupItemConditionsItemHeaderWithOpEx::class.java
-            )
-            dev.octri.showcase.vercel.sdkObjectBranch(mapper, node, objectTypes)?.let { return it }
+            val objectTypes:
+                List<Class<out CreateConditionalBypassRequestConditionGroupItemConditionsItem>> =
+                listOf(
+                    CreateConditionalBypassRequestConditionGroupItemConditionsItemUserAgent::class
+                        .java,
+                    CreateConditionalBypassRequestConditionGroupItemConditionsItemPath::class.java,
+                    CreateConditionalBypassRequestConditionGroupItemConditionsItemHeader::class
+                        .java,
+                    CreateConditionalBypassRequestConditionGroupItemConditionsItemHeaderWithOpEx::class
+                        .java,
+                )
+            dev.octri.showcase.vercel.sdkObjectBranch(mapper, node, objectTypes)?.let {
+                return it
+            }
             return when {
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    CreateConditionalBypassRequestConditionGroupItemConditionsItem::class.java,
-                    "no CreateConditionalBypassRequestConditionGroupItemConditionsItem branch accepts this payload")
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        CreateConditionalBypassRequestConditionGroupItemConditionsItem::class.java,
+                        "no CreateConditionalBypassRequestConditionGroupItemConditionsItem branch accepts this payload",
+                    )
             }
         }
     }
 }
 
-@JsonDeserialize(using = CreateConditionalBypassResponseResultConditionGroupItemConditionsItemValue.Deserializer::class)
+@JsonDeserialize(
+    using =
+        CreateConditionalBypassResponseResultConditionGroupItemConditionsItemValue
+            .Deserializer::class
+)
 sealed interface CreateConditionalBypassResponseResultConditionGroupItemConditionsItemValue {
     /** Chooses the branch this payload is shaped like. */
-    class Deserializer : JsonDeserializer<CreateConditionalBypassResponseResultConditionGroupItemConditionsItemValue>() {
+    class Deserializer :
+        JsonDeserializer<
+            CreateConditionalBypassResponseResultConditionGroupItemConditionsItemValue
+        >() {
         override fun deserialize(
             parser: JsonParser,
             context: DeserializationContext,
@@ -260,32 +344,52 @@ sealed interface CreateConditionalBypassResponseResultConditionGroupItemConditio
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                node.isNumber -> DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
-                node.isArray -> ListValue(mapper.convertValue(node, object : TypeReference<List<String>>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    CreateConditionalBypassResponseResultConditionGroupItemConditionsItemValue::class.java,
-                    "no CreateConditionalBypassResponseResultConditionGroupItemConditionsItemValue branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                node.isNumber ->
+                    DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
+                node.isArray ->
+                    ListValue(mapper.convertValue(node, object : TypeReference<List<String>>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        CreateConditionalBypassResponseResultConditionGroupItemConditionsItemValue::class
+                            .java,
+                        "no CreateConditionalBypassResponseResultConditionGroupItemConditionsItemValue branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class StringValue(@get:JsonValue val value: String) : CreateConditionalBypassResponseResultConditionGroupItemConditionsItemValue
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class StringValue(@get:JsonValue val value: String) :
+        CreateConditionalBypassResponseResultConditionGroupItemConditionsItemValue
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class DoubleValue(@get:JsonValue val value: Double) : CreateConditionalBypassResponseResultConditionGroupItemConditionsItemValue
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class DoubleValue(@get:JsonValue val value: Double) :
+        CreateConditionalBypassResponseResultConditionGroupItemConditionsItemValue
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class ListValue(@get:JsonValue val value: List<String>) : CreateConditionalBypassResponseResultConditionGroupItemConditionsItemValue
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class ListValue(@get:JsonValue val value: List<String>) :
+        CreateConditionalBypassResponseResultConditionGroupItemConditionsItemValue
 
     companion object {
-        fun of(value: String): CreateConditionalBypassResponseResultConditionGroupItemConditionsItemValue =
+        fun of(
+            value: String
+        ): CreateConditionalBypassResponseResultConditionGroupItemConditionsItemValue =
             StringValue(value)
-        fun of(value: Double): CreateConditionalBypassResponseResultConditionGroupItemConditionsItemValue =
+
+        fun of(
+            value: Double
+        ): CreateConditionalBypassResponseResultConditionGroupItemConditionsItemValue =
             DoubleValue(value)
-        fun of(value: List<String>): CreateConditionalBypassResponseResultConditionGroupItemConditionsItemValue =
+
+        fun of(
+            value: List<String>
+        ): CreateConditionalBypassResponseResultConditionGroupItemConditionsItemValue =
             ListValue(value)
     }
 }

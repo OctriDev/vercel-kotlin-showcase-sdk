@@ -10,32 +10,43 @@ import kotlinx.coroutines.flow.Flow
 
 class DomainsNamespace(private val clientConfig: ClientConfig) {
     /**
-     * Replaces the DNS records associated with a domain. Use this operation when you need to stage a replacement set of
-     * records rather than update one record individually. The response returns the identifiers of the records involved.
+     * Replaces the DNS records associated with a domain. Use this operation when you need to stage
+     * a replacement set of records rather than update one record individually. The response returns
+     * the identifiers of the records involved.
      */
     suspend fun replaceByDomainRecords(
         domain: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.vercel.methods.Domains.ReplaceDomainsByDomainRecordsResponse {
-        return dev.octri.showcase.vercel.methods.Domains.replaceDomainsByDomainRecords(clientConfig, domain, options)
+        return dev.octri.showcase.vercel.methods.Domains.replaceDomainsByDomainRecords(
+            clientConfig,
+            domain,
+            options,
+        )
     }
 
     /**
-     * Retrieves a DNS record by its unique identifier. Use this operation to inspect the record's domain, name, type,
-     * value, and other available properties. The response contains the requested record.
+     * Retrieves a DNS record by its unique identifier. Use this operation to inspect the record's
+     * domain, name, type, value, and other available properties. The response contains the
+     * requested record.
      */
     suspend fun getRecordsByRecordId(
         recordId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.vercel.methods.Domains.GetDomainsRecordsByRecordIdResponse {
-        return dev.octri.showcase.vercel.methods.Domains.getDomainsRecordsByRecordId(clientConfig, recordId, options)
+        return dev.octri.showcase.vercel.methods.Domains.getDomainsRecordsByRecordId(
+            clientConfig,
+            recordId,
+            options,
+        )
     }
 
     /**
-     * Retrieves configuration information for a domain, including its detected configuration and recommended DNS
-     * values. Use `projectIdOrName` to associate a domain that is not yet linked to a project, and `strict` to control
-     * whether the response includes only nameservers assigned directly to the domain. The response also indicates
-     * supported certificate challenges and whether the domain is misconfigured.
+     * Retrieves configuration information for a domain, including its detected configuration and
+     * recommended DNS values. Use `projectIdOrName` to associate a domain that is not yet linked to
+     * a project, and `strict` to control whether the response includes only nameservers assigned
+     * directly to the domain. The response also indicates supported certificate challenges and
+     * whether the domain is misconfigured.
      *
      * Get a Domain's configuration.
      */
@@ -45,7 +56,7 @@ class DomainsNamespace(private val clientConfig: ClientConfig) {
         strict: GetDomainConfigStrict? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.vercel.methods.Domains.GetDomainConfigResponse {
         return dev.octri.showcase.vercel.methods.Domains.getDomainConfig(
             clientConfig,
@@ -54,63 +65,66 @@ class DomainsNamespace(private val clientConfig: ClientConfig) {
             strict,
             teamId,
             slug,
-            options
+            options,
         )
     }
 
     /**
-     * Retrieves the TXT record needed to verify ownership of a domain for the authenticated user's team. Add the
-     * returned record to `_vercel.{domain}` in your DNS configuration before completing the ownership claim. Then call
-     * POST /domains/:domain/claim to transfer ownership.
+     * Retrieves the TXT record needed to verify ownership of a domain for the authenticated user's
+     * team. Add the returned record to `_vercel.{domain}` in your DNS configuration before
+     * completing the ownership claim. Then call POST /domains/:domain/claim to transfer ownership.
      *
-     * Get the TXT verification record needed to claim ownership of a domain for the authenticated team. The caller must
-     * add this TXT record to `_vercel.{domain}` in their DNS configuration, then call POST /domains/:domain/claim to
-     * complete the ownership transfer.
+     * Get the TXT verification record needed to claim ownership of a domain for the authenticated
+     * team. The caller must add this TXT record to `_vercel.{domain}` in their DNS configuration,
+     * then call POST /domains/:domain/claim to complete the ownership transfer.
      */
     suspend fun getVerificationRecord(
         domain: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.vercel.methods.Domains.GetDomainVerificationRecordResponse {
         return dev.octri.showcase.vercel.methods.Domains.getDomainVerificationRecord(
             clientConfig,
             domain,
             teamId,
             slug,
-            options
+            options,
         )
     }
 
     /**
-     * Claims ownership of a domain for the authenticated user's team by verifying a TXT record. First add the record
-     * returned by GET /domains/:domain/verification to `_vercel.{domain}` in your DNS configuration. Once verified,
-     * ownership transfers to your team even if another user or team currently owns the domain.
+     * Claims ownership of a domain for the authenticated user's team by verifying a TXT record.
+     * First add the record returned by GET /domains/:domain/verification to `_vercel.{domain}` in
+     * your DNS configuration. Once verified, ownership transfers to your team even if another user
+     * or team currently owns the domain.
      *
-     * Claim ownership of a domain for the authenticated team by verifying a TXT record. The caller must first add a TXT
-     * record to `_vercel.{domain}` (obtained from GET /domains/:domain/verification), then call this endpoint to
-     * complete the ownership transfer. If the TXT record is verified, the domain ownership will be transferred to the
-     * caller's team, even if the domain is currently owned by another user or team.
+     * Claim ownership of a domain for the authenticated team by verifying a TXT record. The caller
+     * must first add a TXT record to `_vercel.{domain}` (obtained from GET
+     * /domains/:domain/verification), then call this endpoint to complete the ownership transfer.
+     * If the TXT record is verified, the domain ownership will be transferred to the caller's team,
+     * even if the domain is currently owned by another user or team.
      */
     suspend fun claimOwnership(
         domain: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.vercel.methods.Domains.ClaimDomainOwnershipResponse {
         return dev.octri.showcase.vercel.methods.Domains.claimDomainOwnership(
             clientConfig,
             domain,
             teamId,
             slug,
-            options
+            options,
         )
     }
 
     /**
-     * Lists project domains associated with an apex domain owned by the authenticated user's account. Use `limit` to
-     * control the maximum number of results and `since` or `until` to filter by creation time using JavaScript
-     * timestamps. The response includes pagination metadata and the matching project domains.
+     * Lists project domains associated with an apex domain owned by the authenticated user's
+     * account. Use `limit` to control the maximum number of results and `since` or `until` to
+     * filter by creation time using JavaScript timestamps. The response includes pagination
+     * metadata and the matching project domains.
      *
      * List all project domains associated with an apex domain owned by the authenticated account.
      */
@@ -121,7 +135,7 @@ class DomainsNamespace(private val clientConfig: ClientConfig) {
         until: Double? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.vercel.methods.Domains.GetDomainProjectDomainsResponse {
         return dev.octri.showcase.vercel.methods.Domains.getDomainProjectDomains(
             clientConfig,
@@ -131,14 +145,15 @@ class DomainsNamespace(private val clientConfig: ClientConfig) {
             until,
             teamId,
             slug,
-            options
+            options,
         )
     }
 
     /**
-     * Lists project domains associated with an apex domain owned by the authenticated user's account. Use `limit` to
-     * control the maximum number of results and `since` or `until` to filter by creation time using JavaScript
-     * timestamps. The response includes pagination metadata and the matching project domains.
+     * Lists project domains associated with an apex domain owned by the authenticated user's
+     * account. Use `limit` to control the maximum number of results and `since` or `until` to
+     * filter by creation time using JavaScript timestamps. The response includes pagination
+     * metadata and the matching project domains.
      *
      * List all project domains associated with an apex domain owned by the authenticated account.
      */
@@ -149,8 +164,10 @@ class DomainsNamespace(private val clientConfig: ClientConfig) {
         until: Double? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
-    ): Flow<dev.octri.showcase.vercel.methods.Domains.GetDomainProjectDomainsResponseProjectDomainsItem> {
+        options: RequestOptions? = null,
+    ): Flow<
+        dev.octri.showcase.vercel.methods.Domains.GetDomainProjectDomainsResponseProjectDomainsItem
+    > {
         return dev.octri.showcase.vercel.methods.Domains.getDomainProjectDomainsPaginated(
             clientConfig,
             domain,
@@ -159,14 +176,15 @@ class DomainsNamespace(private val clientConfig: ClientConfig) {
             until,
             teamId,
             slug,
-            options
+            options,
         )
     }
 
     /**
-     * Lists project domains associated with an apex domain owned by the authenticated user's account. Use `limit` to
-     * control the maximum number of results and `since` or `until` to filter by creation time using JavaScript
-     * timestamps. The response includes pagination metadata and the matching project domains.
+     * Lists project domains associated with an apex domain owned by the authenticated user's
+     * account. Use `limit` to control the maximum number of results and `since` or `until` to
+     * filter by creation time using JavaScript timestamps. The response includes pagination
+     * metadata and the matching project domains.
      *
      * List all project domains associated with an apex domain owned by the authenticated account.
      */
@@ -177,8 +195,13 @@ class DomainsNamespace(private val clientConfig: ClientConfig) {
         until: Double? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<dev.octri.showcase.vercel.methods.Domains.GetDomainProjectDomainsResponse, dev.octri.showcase.vercel.methods.Domains.GetDomainProjectDomainsResponseProjectDomainsItem>> {
+        options: RequestOptions? = null,
+    ): Flow<
+        SdkPage<
+            dev.octri.showcase.vercel.methods.Domains.GetDomainProjectDomainsResponse,
+            dev.octri.showcase.vercel.methods.Domains.GetDomainProjectDomainsResponseProjectDomainsItem,
+        >
+    > {
         return dev.octri.showcase.vercel.methods.Domains.getDomainProjectDomainsPages(
             clientConfig,
             domain,
@@ -187,13 +210,13 @@ class DomainsNamespace(private val clientConfig: ClientConfig) {
             until,
             teamId,
             slug,
-            options
+            options,
         )
     }
 
     /**
-     * Retrieves information about a domain registered to an account or team. Use `teamId` or `slug` to make the request
-     * on behalf of a team.
+     * Retrieves information about a domain registered to an account or team. Use `teamId` or `slug`
+     * to make the request on behalf of a team.
      *
      * Get information for a single domain in an account or team.
      */
@@ -201,17 +224,24 @@ class DomainsNamespace(private val clientConfig: ClientConfig) {
         domain: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.vercel.methods.Domains.GetDomainsResponse {
-        return dev.octri.showcase.vercel.methods.Domains.getDomains(clientConfig, domain, teamId, slug, options)
+        return dev.octri.showcase.vercel.methods.Domains.getDomains(
+            clientConfig,
+            domain,
+            teamId,
+            slug,
+            options,
+        )
     }
 
     /**
-     * Lists domains registered to the authenticated user or team. Use `since` and `until` to filter by creation time,
-     * and `limit` to control the number of domains returned; the response includes pagination metadata.
+     * Lists domains registered to the authenticated user or team. Use `since` and `until` to filter
+     * by creation time, and `limit` to control the number of domains returned; the response
+     * includes pagination metadata.
      *
-     * Retrieves a list of domains registered for the authenticated user or team. By default it returns the last 20
-     * domains if no limit is provided.
+     * Retrieves a list of domains registered for the authenticated user or team. By default it
+     * returns the last 20 domains if no limit is provided.
      */
     suspend fun list(
         limit: Double? = null,
@@ -219,7 +249,7 @@ class DomainsNamespace(private val clientConfig: ClientConfig) {
         until: Double? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.vercel.methods.Domains.ListDomainsResponse {
         return dev.octri.showcase.vercel.methods.Domains.listDomains(
             clientConfig,
@@ -228,16 +258,17 @@ class DomainsNamespace(private val clientConfig: ClientConfig) {
             until,
             teamId,
             slug,
-            options
+            options,
         )
     }
 
     /**
-     * Lists domains registered to the authenticated user or team. Use `since` and `until` to filter by creation time,
-     * and `limit` to control the number of domains returned; the response includes pagination metadata.
+     * Lists domains registered to the authenticated user or team. Use `since` and `until` to filter
+     * by creation time, and `limit` to control the number of domains returned; the response
+     * includes pagination metadata.
      *
-     * Retrieves a list of domains registered for the authenticated user or team. By default it returns the last 20
-     * domains if no limit is provided.
+     * Retrieves a list of domains registered for the authenticated user or team. By default it
+     * returns the last 20 domains if no limit is provided.
      */
     fun listPaginated(
         limit: Double? = null,
@@ -245,7 +276,7 @@ class DomainsNamespace(private val clientConfig: ClientConfig) {
         until: Double? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<dev.octri.showcase.vercel.methods.Domains.ListDomainsResponseDomainsItem> {
         return dev.octri.showcase.vercel.methods.Domains.listDomainsPaginated(
             clientConfig,
@@ -254,16 +285,17 @@ class DomainsNamespace(private val clientConfig: ClientConfig) {
             until,
             teamId,
             slug,
-            options
+            options,
         )
     }
 
     /**
-     * Lists domains registered to the authenticated user or team. Use `since` and `until` to filter by creation time,
-     * and `limit` to control the number of domains returned; the response includes pagination metadata.
+     * Lists domains registered to the authenticated user or team. Use `since` and `until` to filter
+     * by creation time, and `limit` to control the number of domains returned; the response
+     * includes pagination metadata.
      *
-     * Retrieves a list of domains registered for the authenticated user or team. By default it returns the last 20
-     * domains if no limit is provided.
+     * Retrieves a list of domains registered for the authenticated user or team. By default it
+     * returns the last 20 domains if no limit is provided.
      */
     fun listPages(
         limit: Double? = null,
@@ -271,8 +303,13 @@ class DomainsNamespace(private val clientConfig: ClientConfig) {
         until: Double? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<dev.octri.showcase.vercel.methods.Domains.ListDomainsResponse, dev.octri.showcase.vercel.methods.Domains.ListDomainsResponseDomainsItem>> {
+        options: RequestOptions? = null,
+    ): Flow<
+        SdkPage<
+            dev.octri.showcase.vercel.methods.Domains.ListDomainsResponse,
+            dev.octri.showcase.vercel.methods.Domains.ListDomainsResponseDomainsItem,
+        >
+    > {
         return dev.octri.showcase.vercel.methods.Domains.listDomainsPages(
             clientConfig,
             limit,
@@ -280,48 +317,49 @@ class DomainsNamespace(private val clientConfig: ClientConfig) {
             until,
             teamId,
             slug,
-            options
+            options,
         )
     }
 
     /**
-     * Adds an apex domain to the authenticated user's account or team. Supply `name` and use the `method` field to
-     * select the add or move-in operation; a move-in request can also include its transfer token. Use the transfer-in
-     * endpoint for transfers from external registrars.
+     * Adds an apex domain to the authenticated user's account or team. Supply `name` and use the
+     * `method` field to select the add or move-in operation; a move-in request can also include its
+     * transfer token. Use the transfer-in endpoint for transfers from external registrars.
      *
-     * This endpoint is used for adding a new apex domain name with Vercel for the authenticating user. Note: This
-     * endpoint is no longer used for initiating domain transfers from external registrars to Vercel. For this, please
-     * use the endpoint Transfer-in a domain.
+     * This endpoint is used for adding a new apex domain name with Vercel for the authenticating
+     * user. Note: This endpoint is no longer used for initiating domain transfers from external
+     * registrars to Vercel. For this, please use the endpoint Transfer-in a domain.
      */
     suspend fun createOrTransfer(
         teamId: String? = null,
         slug: String? = null,
         method: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.vercel.methods.Domains.CreateOrTransferDomainResponse {
         return dev.octri.showcase.vercel.methods.Domains.createOrTransferDomain(
             clientConfig,
             teamId,
             slug,
             method,
-            options
+            options,
         )
     }
 
     /**
-     * Updates settings for an apex domain or moves the domain to another user or team. Use the update operation for
-     * domain settings, or the move-out operation to specify a `destination`; use the dedicated registrar endpoints to
-     * change auto-renew or nameservers.
+     * Updates settings for an apex domain or moves the domain to another user or team. Use the
+     * update operation for domain settings, or the move-out operation to specify a `destination`;
+     * use the dedicated registrar endpoints to change auto-renew or nameservers.
      *
-     * Update or move apex domain. Note: This endpoint is no longer used for updating auto-renew or nameservers. For
-     * this, please use the endpoints Update auto-renew for a domain and Update nameservers for a domain.
+     * Update or move apex domain. Note: This endpoint is no longer used for updating auto-renew or
+     * nameservers. For this, please use the endpoints Update auto-renew for a domain and Update
+     * nameservers for a domain.
      */
     suspend fun update(
         domain: String,
         body: UpdateDomainsBody,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): UpdateDomainsResponse {
         return dev.octri.showcase.vercel.methods.Domains.updateDomains(
             clientConfig,
@@ -329,67 +367,87 @@ class DomainsNamespace(private val clientConfig: ClientConfig) {
             body,
             teamId,
             slug,
-            options
+            options,
         )
     }
 
     /**
-     * Deletes a registered domain from Vercel. Use `domain` to identify the domain to remove; deleting it also removes
-     * any aliases associated with it.
+     * Deletes a registered domain from Vercel. Use `domain` to identify the domain to remove;
+     * deleting it also removes any aliases associated with it.
      *
-     * Delete a previously registered domain name from Vercel. Deleting a domain will automatically remove any
-     * associated aliases.
+     * Delete a previously registered domain name from Vercel. Deleting a domain will automatically
+     * remove any associated aliases.
      */
     suspend fun delete(
         domain: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.vercel.methods.Domains.DeleteDomainResponse {
-        return dev.octri.showcase.vercel.methods.Domains.deleteDomain(clientConfig, domain, teamId, slug, options)
+        return dev.octri.showcase.vercel.methods.Domains.deleteDomain(
+            clientConfig,
+            domain,
+            teamId,
+            slug,
+            options,
+        )
     }
 
-    /** These operations, each returning its [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * These operations, each returning its [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun withRawResponse(): WithRawResponse = WithRawResponse(clientConfig)
 
-    /** The operations of [DomainsNamespace], returning the [SdkResponse] envelope around each result. */
+    /**
+     * The operations of [DomainsNamespace], returning the [SdkResponse] envelope around each
+     * result.
+     */
     class WithRawResponse internal constructor(private val clientConfig: ClientConfig) {
         /**
-         * Replaces the DNS records associated with a domain. Use this operation when you need to stage a replacement
-         * set of records rather than update one record individually. The response returns the identifiers of the
-         * records involved.
+         * Replaces the DNS records associated with a domain. Use this operation when you need to
+         * stage a replacement set of records rather than update one record individually. The
+         * response returns the identifiers of the records involved.
          */
         suspend fun replaceByDomainRecords(
             domain: String,
-            options: RequestOptions? = null
-        ): SdkResponse<dev.octri.showcase.vercel.methods.Domains.ReplaceDomainsByDomainRecordsResponse> {
-            return dev.octri.showcase.vercel.methods.Domains.replaceDomainsByDomainRecordsWithRawResponse(
-                clientConfig,
-                domain,
-                options
-            )
+            options: RequestOptions? = null,
+        ): SdkResponse<
+            dev.octri.showcase.vercel.methods.Domains.ReplaceDomainsByDomainRecordsResponse
+        > {
+            return dev.octri.showcase.vercel.methods.Domains
+                .replaceDomainsByDomainRecordsWithRawResponse(
+                    clientConfig,
+                    domain,
+                    options,
+                )
         }
 
         /**
-         * Retrieves a DNS record by its unique identifier. Use this operation to inspect the record's domain, name,
-         * type, value, and other available properties. The response contains the requested record.
+         * Retrieves a DNS record by its unique identifier. Use this operation to inspect the
+         * record's domain, name, type, value, and other available properties. The response contains
+         * the requested record.
          */
         suspend fun getRecordsByRecordId(
             recordId: String,
-            options: RequestOptions? = null
-        ): SdkResponse<dev.octri.showcase.vercel.methods.Domains.GetDomainsRecordsByRecordIdResponse> {
-            return dev.octri.showcase.vercel.methods.Domains.getDomainsRecordsByRecordIdWithRawResponse(
-                clientConfig,
-                recordId,
-                options
-            )
+            options: RequestOptions? = null,
+        ): SdkResponse<
+            dev.octri.showcase.vercel.methods.Domains.GetDomainsRecordsByRecordIdResponse
+        > {
+            return dev.octri.showcase.vercel.methods.Domains
+                .getDomainsRecordsByRecordIdWithRawResponse(
+                    clientConfig,
+                    recordId,
+                    options,
+                )
         }
 
         /**
-         * Retrieves configuration information for a domain, including its detected configuration and recommended DNS
-         * values. Use `projectIdOrName` to associate a domain that is not yet linked to a project, and `strict` to
-         * control whether the response includes only nameservers assigned directly to the domain. The response also
-         * indicates supported certificate challenges and whether the domain is misconfigured.
+         * Retrieves configuration information for a domain, including its detected configuration
+         * and recommended DNS values. Use `projectIdOrName` to associate a domain that is not yet
+         * linked to a project, and `strict` to control whether the response includes only
+         * nameservers assigned directly to the domain. The response also indicates supported
+         * certificate challenges and whether the domain is misconfigured.
          *
          * Get a Domain's configuration.
          */
@@ -399,7 +457,7 @@ class DomainsNamespace(private val clientConfig: ClientConfig) {
             strict: GetDomainConfigStrict? = null,
             teamId: String? = null,
             slug: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<dev.octri.showcase.vercel.methods.Domains.GetDomainConfigResponse> {
             return dev.octri.showcase.vercel.methods.Domains.getDomainConfigWithRawResponse(
                 clientConfig,
@@ -408,65 +466,74 @@ class DomainsNamespace(private val clientConfig: ClientConfig) {
                 strict,
                 teamId,
                 slug,
-                options
+                options,
             )
         }
 
         /**
-         * Retrieves the TXT record needed to verify ownership of a domain for the authenticated user's team. Add the
-         * returned record to `_vercel.{domain}` in your DNS configuration before completing the ownership claim. Then
-         * call POST /domains/:domain/claim to transfer ownership.
+         * Retrieves the TXT record needed to verify ownership of a domain for the authenticated
+         * user's team. Add the returned record to `_vercel.{domain}` in your DNS configuration
+         * before completing the ownership claim. Then call POST /domains/:domain/claim to transfer
+         * ownership.
          *
-         * Get the TXT verification record needed to claim ownership of a domain for the authenticated team. The caller
-         * must add this TXT record to `_vercel.{domain}` in their DNS configuration, then call POST
-         * /domains/:domain/claim to complete the ownership transfer.
+         * Get the TXT verification record needed to claim ownership of a domain for the
+         * authenticated team. The caller must add this TXT record to `_vercel.{domain}` in their
+         * DNS configuration, then call POST /domains/:domain/claim to complete the ownership
+         * transfer.
          */
         suspend fun getVerificationRecord(
             domain: String,
             teamId: String? = null,
             slug: String? = null,
-            options: RequestOptions? = null
-        ): SdkResponse<dev.octri.showcase.vercel.methods.Domains.GetDomainVerificationRecordResponse> {
-            return dev.octri.showcase.vercel.methods.Domains.getDomainVerificationRecordWithRawResponse(
-                clientConfig,
-                domain,
-                teamId,
-                slug,
-                options
-            )
+            options: RequestOptions? = null,
+        ): SdkResponse<
+            dev.octri.showcase.vercel.methods.Domains.GetDomainVerificationRecordResponse
+        > {
+            return dev.octri.showcase.vercel.methods.Domains
+                .getDomainVerificationRecordWithRawResponse(
+                    clientConfig,
+                    domain,
+                    teamId,
+                    slug,
+                    options,
+                )
         }
 
         /**
-         * Claims ownership of a domain for the authenticated user's team by verifying a TXT record. First add the
-         * record returned by GET /domains/:domain/verification to `_vercel.{domain}` in your DNS configuration. Once
-         * verified, ownership transfers to your team even if another user or team currently owns the domain.
+         * Claims ownership of a domain for the authenticated user's team by verifying a TXT record.
+         * First add the record returned by GET /domains/:domain/verification to `_vercel.{domain}`
+         * in your DNS configuration. Once verified, ownership transfers to your team even if
+         * another user or team currently owns the domain.
          *
-         * Claim ownership of a domain for the authenticated team by verifying a TXT record. The caller must first add a
-         * TXT record to `_vercel.{domain}` (obtained from GET /domains/:domain/verification), then call this endpoint
-         * to complete the ownership transfer. If the TXT record is verified, the domain ownership will be transferred
-         * to the caller's team, even if the domain is currently owned by another user or team.
+         * Claim ownership of a domain for the authenticated team by verifying a TXT record. The
+         * caller must first add a TXT record to `_vercel.{domain}` (obtained from GET
+         * /domains/:domain/verification), then call this endpoint to complete the ownership
+         * transfer. If the TXT record is verified, the domain ownership will be transferred to the
+         * caller's team, even if the domain is currently owned by another user or team.
          */
         suspend fun claimOwnership(
             domain: String,
             teamId: String? = null,
             slug: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<dev.octri.showcase.vercel.methods.Domains.ClaimDomainOwnershipResponse> {
             return dev.octri.showcase.vercel.methods.Domains.claimDomainOwnershipWithRawResponse(
                 clientConfig,
                 domain,
                 teamId,
                 slug,
-                options
+                options,
             )
         }
 
         /**
-         * Lists project domains associated with an apex domain owned by the authenticated user's account. Use `limit`
-         * to control the maximum number of results and `since` or `until` to filter by creation time using JavaScript
-         * timestamps. The response includes pagination metadata and the matching project domains.
+         * Lists project domains associated with an apex domain owned by the authenticated user's
+         * account. Use `limit` to control the maximum number of results and `since` or `until` to
+         * filter by creation time using JavaScript timestamps. The response includes pagination
+         * metadata and the matching project domains.
          *
-         * List all project domains associated with an apex domain owned by the authenticated account.
+         * List all project domains associated with an apex domain owned by the authenticated
+         * account.
          */
         suspend fun getProjectDomains(
             domain: String,
@@ -475,7 +542,7 @@ class DomainsNamespace(private val clientConfig: ClientConfig) {
             until: Double? = null,
             teamId: String? = null,
             slug: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<dev.octri.showcase.vercel.methods.Domains.GetDomainProjectDomainsResponse> {
             return dev.octri.showcase.vercel.methods.Domains.getDomainProjectDomainsWithRawResponse(
                 clientConfig,
@@ -485,13 +552,13 @@ class DomainsNamespace(private val clientConfig: ClientConfig) {
                 until,
                 teamId,
                 slug,
-                options
+                options,
             )
         }
 
         /**
-         * Retrieves information about a domain registered to an account or team. Use `teamId` or `slug` to make the
-         * request on behalf of a team.
+         * Retrieves information about a domain registered to an account or team. Use `teamId` or
+         * `slug` to make the request on behalf of a team.
          *
          * Get information for a single domain in an account or team.
          */
@@ -499,23 +566,24 @@ class DomainsNamespace(private val clientConfig: ClientConfig) {
             domain: String,
             teamId: String? = null,
             slug: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<dev.octri.showcase.vercel.methods.Domains.GetDomainsResponse> {
             return dev.octri.showcase.vercel.methods.Domains.getDomainsWithRawResponse(
                 clientConfig,
                 domain,
                 teamId,
                 slug,
-                options
+                options,
             )
         }
 
         /**
-         * Lists domains registered to the authenticated user or team. Use `since` and `until` to filter by creation
-         * time, and `limit` to control the number of domains returned; the response includes pagination metadata.
+         * Lists domains registered to the authenticated user or team. Use `since` and `until` to
+         * filter by creation time, and `limit` to control the number of domains returned; the
+         * response includes pagination metadata.
          *
-         * Retrieves a list of domains registered for the authenticated user or team. By default it returns the last 20
-         * domains if no limit is provided.
+         * Retrieves a list of domains registered for the authenticated user or team. By default it
+         * returns the last 20 domains if no limit is provided.
          */
         suspend fun list(
             limit: Double? = null,
@@ -523,7 +591,7 @@ class DomainsNamespace(private val clientConfig: ClientConfig) {
             until: Double? = null,
             teamId: String? = null,
             slug: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<dev.octri.showcase.vercel.methods.Domains.ListDomainsResponse> {
             return dev.octri.showcase.vercel.methods.Domains.listDomainsWithRawResponse(
                 clientConfig,
@@ -532,48 +600,51 @@ class DomainsNamespace(private val clientConfig: ClientConfig) {
                 until,
                 teamId,
                 slug,
-                options
+                options,
             )
         }
 
         /**
-         * Adds an apex domain to the authenticated user's account or team. Supply `name` and use the `method` field to
-         * select the add or move-in operation; a move-in request can also include its transfer token. Use the
-         * transfer-in endpoint for transfers from external registrars.
+         * Adds an apex domain to the authenticated user's account or team. Supply `name` and use
+         * the `method` field to select the add or move-in operation; a move-in request can also
+         * include its transfer token. Use the transfer-in endpoint for transfers from external
+         * registrars.
          *
-         * This endpoint is used for adding a new apex domain name with Vercel for the authenticating user. Note: This
-         * endpoint is no longer used for initiating domain transfers from external registrars to Vercel. For this,
-         * please use the endpoint Transfer-in a domain.
+         * This endpoint is used for adding a new apex domain name with Vercel for the
+         * authenticating user. Note: This endpoint is no longer used for initiating domain
+         * transfers from external registrars to Vercel. For this, please use the endpoint
+         * Transfer-in a domain.
          */
         suspend fun createOrTransfer(
             teamId: String? = null,
             slug: String? = null,
             method: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<dev.octri.showcase.vercel.methods.Domains.CreateOrTransferDomainResponse> {
             return dev.octri.showcase.vercel.methods.Domains.createOrTransferDomainWithRawResponse(
                 clientConfig,
                 teamId,
                 slug,
                 method,
-                options
+                options,
             )
         }
 
         /**
-         * Updates settings for an apex domain or moves the domain to another user or team. Use the update operation for
-         * domain settings, or the move-out operation to specify a `destination`; use the dedicated registrar endpoints
-         * to change auto-renew or nameservers.
+         * Updates settings for an apex domain or moves the domain to another user or team. Use the
+         * update operation for domain settings, or the move-out operation to specify a
+         * `destination`; use the dedicated registrar endpoints to change auto-renew or nameservers.
          *
-         * Update or move apex domain. Note: This endpoint is no longer used for updating auto-renew or nameservers. For
-         * this, please use the endpoints Update auto-renew for a domain and Update nameservers for a domain.
+         * Update or move apex domain. Note: This endpoint is no longer used for updating auto-renew
+         * or nameservers. For this, please use the endpoints Update auto-renew for a domain and
+         * Update nameservers for a domain.
          */
         suspend fun update(
             domain: String,
             body: UpdateDomainsBody,
             teamId: String? = null,
             slug: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<UpdateDomainsResponse> {
             return dev.octri.showcase.vercel.methods.Domains.updateDomainsWithRawResponse(
                 clientConfig,
@@ -581,31 +652,30 @@ class DomainsNamespace(private val clientConfig: ClientConfig) {
                 body,
                 teamId,
                 slug,
-                options
+                options,
             )
         }
 
         /**
-         * Deletes a registered domain from Vercel. Use `domain` to identify the domain to remove; deleting it also
-         * removes any aliases associated with it.
+         * Deletes a registered domain from Vercel. Use `domain` to identify the domain to remove;
+         * deleting it also removes any aliases associated with it.
          *
-         * Delete a previously registered domain name from Vercel. Deleting a domain will automatically remove any
-         * associated aliases.
+         * Delete a previously registered domain name from Vercel. Deleting a domain will
+         * automatically remove any associated aliases.
          */
         suspend fun delete(
             domain: String,
             teamId: String? = null,
             slug: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<dev.octri.showcase.vercel.methods.Domains.DeleteDomainResponse> {
             return dev.octri.showcase.vercel.methods.Domains.deleteDomainWithRawResponse(
                 clientConfig,
                 domain,
                 teamId,
                 slug,
-                options
+                options,
             )
         }
-
     }
 }

@@ -12,21 +12,26 @@ internal val CREDENTIAL_HEADERS = setOf("authorization", "proxy-authorization", 
 internal val CREDENTIAL_QUERY = setOf<String>()
 
 /**
- * The credentials of the caller, or the ones in the environment variables this API names when the caller gives none.
+ * The credentials of the caller, or the ones in the environment variables this API names when the
+ * caller gives none.
  */
-internal fun credentialsOf(given: ClientAuthConfig?, vararg callHeaders: Map<String, String>?): ClientAuthConfig? {
-    val isGiven = listOf(given?.headers, *callHeaders).any(::carriesCredential) ||
-        listOf<Any?>(given?.bearerToken?.ifEmpty { null }, given?.oauth2).any { it != null }
+internal fun credentialsOf(
+    given: ClientAuthConfig?,
+    vararg callHeaders: Map<String, String>?,
+): ClientAuthConfig? {
+    val isGiven =
+        listOf(given?.headers, *callHeaders).any(::carriesCredential) ||
+            listOf<Any?>(given?.bearerToken?.ifEmpty { null }, given?.oauth2).any { it != null }
     if (isGiven) return given
-    return ClientAuthConfig(
-        bearerToken = environmentValue("VERCEL_TOKEN"),
-    )
+    return ClientAuthConfig(bearerToken = environmentValue("VERCEL_TOKEN"))
 }
 
 /** A variable of the environment. An empty one counts as not set. */
 private fun environmentValue(name: String): String? = System.getenv(name)?.ifEmpty { null }
 
-/** Whether the caller sends a credential in a header. A cookie can be one of the operation itself. */
+/**
+ * Whether the caller sends a credential in a header. A cookie can be one of the operation itself.
+ */
 private fun carriesCredential(headers: Map<String, String>?): Boolean =
     headers.orEmpty().keys.map { it.lowercase() }.any { it in CREDENTIAL_HEADERS && it != "cookie" }
 
@@ -35,9 +40,14 @@ private const val MISSING_CREDENTIAL =
     "The request carried no credential. Set auth.bearerToken, or VERCEL_TOKEN in the environment."
 
 /** Adds what to set, unless the request had a credential or went to another host. */
-internal fun SdkHttpException.advised(headers: Set<String>, url: String, foreign: Boolean): SdkHttpException = apply {
+internal fun SdkHttpException.advised(
+    headers: Set<String>,
+    url: String,
+    foreign: Boolean,
+): SdkHttpException = apply {
     val refused = statusCode == HTTP_UNAUTHORIZED || statusCode == HTTP_FORBIDDEN
-    val hadCredential = headers.any { it.lowercase() in CREDENTIAL_HEADERS } || withoutCredentialQuery(url) != url
+    val hadCredential =
+        headers.any { it.lowercase() in CREDENTIAL_HEADERS } || withoutCredentialQuery(url) != url
     if (refused && !foreign && !hadCredential) advice = MISSING_CREDENTIAL
 }
 
@@ -46,8 +56,11 @@ private const val HTTP_FORBIDDEN = 403
 
 /** [url] without the query parameters that carry a credential, the others as they were. */
 internal fun withoutCredentialQuery(url: String): String {
-    val kept = url.substringAfter('?', "").split('&').filter {
-        it.isNotEmpty() && URLDecoder.decode(it.substringBefore('='), "UTF-8") !in CREDENTIAL_QUERY
-    }
-    return url.substringBefore('?') + if (kept.isEmpty()) "" else kept.joinToString("&", prefix = "?")
+    val kept =
+        url.substringAfter('?', "").split('&').filter {
+            it.isNotEmpty() &&
+                URLDecoder.decode(it.substringBefore('='), "UTF-8") !in CREDENTIAL_QUERY
+        }
+    return url.substringBefore('?') +
+        if (kept.isEmpty()) "" else kept.joinToString("&", prefix = "?")
 }

@@ -7,88 +7,122 @@ import com.fasterxml.jackson.annotation.JsonCreator
 import com.fasterxml.jackson.annotation.JsonValue
 import dev.octri.showcase.vercel.SdkResource
 
-class ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemLatestDeploymentsItemChecksStateEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemLatestDeploymentsItemChecksStateEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemLatestDeploymentsItemChecksStateEnum &&
+        other is
+            ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemLatestDeploymentsItemChecksStateEnum &&
             value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val COMPLETED = ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemLatestDeploymentsItemChecksStateEnum("completed")
+        val COMPLETED =
+            ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemLatestDeploymentsItemChecksStateEnum(
+                "completed"
+            )
         @JvmField
-        val REGISTERED = ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemLatestDeploymentsItemChecksStateEnum("registered")
+        val REGISTERED =
+            ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemLatestDeploymentsItemChecksStateEnum(
+                "registered"
+            )
         @JvmField
-        val RUNNING = ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemLatestDeploymentsItemChecksStateEnum("running")
+        val RUNNING =
+            ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemLatestDeploymentsItemChecksStateEnum(
+                "running"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemLatestDeploymentsItemChecksStateEnum(value)
+        fun fromValue(value: String) =
+            ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemLatestDeploymentsItemChecksStateEnum(
+                value
+            )
     }
 }
 
-class ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemLatestDeploymentsItemReadySubstateEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemLatestDeploymentsItemReadySubstateEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemLatestDeploymentsItemReadySubstateEnum &&
+        other is
+            ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemLatestDeploymentsItemReadySubstateEnum &&
             value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val PROMOTED = ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemLatestDeploymentsItemReadySubstateEnum("PROMOTED")
+        val PROMOTED =
+            ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemLatestDeploymentsItemReadySubstateEnum(
+                "PROMOTED"
+            )
         @JvmField
-        val ROLLING = ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemLatestDeploymentsItemReadySubstateEnum("ROLLING")
+        val ROLLING =
+            ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemLatestDeploymentsItemReadySubstateEnum(
+                "ROLLING"
+            )
         @JvmField
-        val STAGED = ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemLatestDeploymentsItemReadySubstateEnum("STAGED")
+        val STAGED =
+            ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemLatestDeploymentsItemReadySubstateEnum(
+                "STAGED"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemLatestDeploymentsItemReadySubstateEnum(value)
+        fun fromValue(value: String) =
+            ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemLatestDeploymentsItemReadySubstateEnum(
+                value
+            )
     }
 }
 
 data class ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemOidcTokenConfig(
-    /**
-     * Whether or not to generate OpenID Connect JSON Web Tokens.
-     */
+    /** Whether or not to generate OpenID Connect JSON Web Tokens. */
     val enabled: Boolean? = null,
-    /**
-     * - team: `oidc.vercel.com - global: `oidc.vercel.com`
-     */
-    val issuerMode: ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemOidcTokenConfigIssuerModeEnum? =
-        null
+    /** - team: `oidc.vercel.com - global: `oidc.vercel.com` */
+    val issuerMode:
+        ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemOidcTokenConfigIssuerModeEnum? =
+        null,
 ) : SdkResource()
 
-/**
- * - team: `oidc.vercel.com - global: `oidc.vercel.com`
- */
-class ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemOidcTokenConfigIssuerModeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** - team: `oidc.vercel.com - global: `oidc.vercel.com` */
+class ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemOidcTokenConfigIssuerModeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemOidcTokenConfigIssuerModeEnum &&
+        other is
+            ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemOidcTokenConfigIssuerModeEnum &&
             value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val GLOBAL = ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemOidcTokenConfigIssuerModeEnum("global")
+        val GLOBAL =
+            ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemOidcTokenConfigIssuerModeEnum(
+                "global"
+            )
         @JvmField
-        val TEAM = ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemOidcTokenConfigIssuerModeEnum("team")
+        val TEAM =
+            ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemOidcTokenConfigIssuerModeEnum(
+                "team"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemOidcTokenConfigIssuerModeEnum(value)
+        fun fromValue(value: String) =
+            ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemOidcTokenConfigIssuerModeEnum(
+                value
+            )
     }
 }
 
@@ -97,71 +131,106 @@ data class ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItem
 ) : SdkResource()
 
 data class ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemOptionsAllowlist(
-    val paths: List<ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemOptionsAllowlistPathsItem>
+    val paths:
+        List<
+            ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemOptionsAllowlistPathsItem
+        >
 ) : SdkResource()
 
 data class ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemPassport(
     val connectorId: String,
-    val deploymentType: ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemPassportDeploymentTypeEnum
+    val deploymentType:
+        ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemPassportDeploymentTypeEnum,
 ) : SdkResource()
 
-class ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemPassportDeploymentTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemPassportDeploymentTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemPassportDeploymentTypeEnum &&
+        other is
+            ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemPassportDeploymentTypeEnum &&
             value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val ALL = ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemPassportDeploymentTypeEnum("all")
+        val ALL =
+            ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemPassportDeploymentTypeEnum(
+                "all"
+            )
         @JvmField
-        val ALL_EXCEPT_CUSTOM_DOMAINS = ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemPassportDeploymentTypeEnum("all_except_custom_domains")
+        val ALL_EXCEPT_CUSTOM_DOMAINS =
+            ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemPassportDeploymentTypeEnum(
+                "all_except_custom_domains"
+            )
         @JvmField
-        val PREVIEW = ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemPassportDeploymentTypeEnum("preview")
+        val PREVIEW =
+            ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemPassportDeploymentTypeEnum(
+                "preview"
+            )
         @JvmField
         val PROD_DEPLOYMENT_URLS_AND_ALL_PREVIEWS =
-            ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemPassportDeploymentTypeEnum("prod_deployment_urls_and_all_previews")
+            ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemPassportDeploymentTypeEnum(
+                "prod_deployment_urls_and_all_previews"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemPassportDeploymentTypeEnum(value)
+        fun fromValue(value: String) =
+            ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemPassportDeploymentTypeEnum(
+                value
+            )
     }
 }
 
-/**
- * Password protection settings returned without the secret password hash.
- */
+/** Password protection settings returned without the secret password hash. */
 data class ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemPasswordProtection(
-    val deploymentType: ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemPasswordProtectionDeploymentTypeEnum
+    val deploymentType:
+        ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemPasswordProtectionDeploymentTypeEnum
 ) : SdkResource()
 
-class ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemPasswordProtectionDeploymentTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemPasswordProtectionDeploymentTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemPasswordProtectionDeploymentTypeEnum &&
+        other is
+            ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemPasswordProtectionDeploymentTypeEnum &&
             value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val ALL = ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemPasswordProtectionDeploymentTypeEnum("all")
+        val ALL =
+            ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemPasswordProtectionDeploymentTypeEnum(
+                "all"
+            )
         @JvmField
-        val ALL_EXCEPT_CUSTOM_DOMAINS = ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemPasswordProtectionDeploymentTypeEnum("all_except_custom_domains")
+        val ALL_EXCEPT_CUSTOM_DOMAINS =
+            ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemPasswordProtectionDeploymentTypeEnum(
+                "all_except_custom_domains"
+            )
         @JvmField
-        val PREVIEW = ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemPasswordProtectionDeploymentTypeEnum("preview")
+        val PREVIEW =
+            ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemPasswordProtectionDeploymentTypeEnum(
+                "preview"
+            )
         @JvmField
         val PROD_DEPLOYMENT_URLS_AND_ALL_PREVIEWS =
-            ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemPasswordProtectionDeploymentTypeEnum("prod_deployment_urls_and_all_previews")
+            ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemPasswordProtectionDeploymentTypeEnum(
+                "prod_deployment_urls_and_all_previews"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemPasswordProtectionDeploymentTypeEnum(value)
+        fun fromValue(value: String) =
+            ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemPasswordProtectionDeploymentTypeEnum(
+                value
+            )
     }
 }

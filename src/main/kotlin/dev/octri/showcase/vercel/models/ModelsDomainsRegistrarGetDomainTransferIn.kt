@@ -15,19 +15,24 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize
     use = JsonTypeInfo.Id.NAME,
     property = "code",
     visible = true,
-    defaultImpl = GetDomainTransferInPermissionDeniedError.Unknown::class
+    defaultImpl = GetDomainTransferInPermissionDeniedError.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = Forbidden::class, name = "forbidden"),
-    JsonSubTypes.Type(value = NotAuthorizedForScope::class, name = "not_authorized_for_scope")
+    JsonSubTypes.Type(value = NotAuthorizedForScope::class, name = "not_authorized_for_scope"),
 )
 sealed interface GetDomainTransferInPermissionDeniedError : dev.octri.showcase.vercel.ErrorBody {
-    /** A [GetDomainTransferInPermissionDeniedError] whose `code` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : GetDomainTransferInPermissionDeniedError {
+    /**
+     * A [GetDomainTransferInPermissionDeniedError] whose `code` names no branch this SDK knows,
+     * kept as received.
+     */
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : GetDomainTransferInPermissionDeniedError {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("code").asText()
+        val tag: String
+            get() = raw.path("code").asText()
     }
 }

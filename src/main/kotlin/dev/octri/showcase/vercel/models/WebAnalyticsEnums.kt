@@ -6,12 +6,13 @@ package dev.octri.showcase.vercel.models
 import com.fasterxml.jackson.annotation.JsonCreator
 import com.fasterxml.jackson.annotation.JsonValue
 
-class AggregateEventsResponseQueryGroupByItemEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class AggregateEventsResponseQueryGroupByItemEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is AggregateEventsResponseQueryGroupByItemEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -24,7 +25,8 @@ class AggregateEventsResponseQueryGroupByItemEnum private constructor(
         @JvmField val EVENTNAME = AggregateEventsResponseQueryGroupByItemEnum("eventName")
         @JvmField val FLAGS = AggregateEventsResponseQueryGroupByItemEnum("flags")
         @JvmField val OSNAME = AggregateEventsResponseQueryGroupByItemEnum("osName")
-        @JvmField val REFERRERHOSTNAME = AggregateEventsResponseQueryGroupByItemEnum("referrerHostname")
+        @JvmField
+        val REFERRERHOSTNAME = AggregateEventsResponseQueryGroupByItemEnum("referrerHostname")
         @JvmField val REQUESTPATH = AggregateEventsResponseQueryGroupByItemEnum("requestPath")
         @JvmField val ROUTE = AggregateEventsResponseQueryGroupByItemEnum("route")
         @JvmField val UTMCAMPAIGN = AggregateEventsResponseQueryGroupByItemEnum("utmCampaign")
@@ -34,16 +36,18 @@ class AggregateEventsResponseQueryGroupByItemEnum private constructor(
         @JvmField val UTMTERM = AggregateEventsResponseQueryGroupByItemEnum("utmTerm")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = AggregateEventsResponseQueryGroupByItemEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = AggregateEventsResponseQueryGroupByItemEnum(value)
     }
 }
 
-class AggregatePageviewsResponseQueryGroupByItemEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class AggregatePageviewsResponseQueryGroupByItemEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is AggregatePageviewsResponseQueryGroupByItemEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -54,7 +58,8 @@ class AggregatePageviewsResponseQueryGroupByItemEnum private constructor(
         @JvmField val ENVIRONMENT = AggregatePageviewsResponseQueryGroupByItemEnum("environment")
         @JvmField val FLAGS = AggregatePageviewsResponseQueryGroupByItemEnum("flags")
         @JvmField val OSNAME = AggregatePageviewsResponseQueryGroupByItemEnum("osName")
-        @JvmField val REFERRERHOSTNAME = AggregatePageviewsResponseQueryGroupByItemEnum("referrerHostname")
+        @JvmField
+        val REFERRERHOSTNAME = AggregatePageviewsResponseQueryGroupByItemEnum("referrerHostname")
         @JvmField val REQUESTPATH = AggregatePageviewsResponseQueryGroupByItemEnum("requestPath")
         @JvmField val ROUTE = AggregatePageviewsResponseQueryGroupByItemEnum("route")
         @JvmField val UTMCAMPAIGN = AggregatePageviewsResponseQueryGroupByItemEnum("utmCampaign")
@@ -64,6 +69,7 @@ class AggregatePageviewsResponseQueryGroupByItemEnum private constructor(
         @JvmField val UTMTERM = AggregatePageviewsResponseQueryGroupByItemEnum("utmTerm")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = AggregatePageviewsResponseQueryGroupByItemEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = AggregatePageviewsResponseQueryGroupByItemEnum(value)
     }
 }

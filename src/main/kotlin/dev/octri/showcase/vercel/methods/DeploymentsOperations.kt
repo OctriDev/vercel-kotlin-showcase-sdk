@@ -32,19 +32,17 @@ import kotlinx.coroutines.flow.Flow
 
 internal object DeploymentsGetDeploymentEventsOperation {
     /**
-     * Retrieves build logs and events for a deployment, either as JSON or as a live stream. Use `idOrUrl` to identify
-     * the deployment and `name` to select a build; use `since`, `until`, and `statusCode` to filter events. Set
-     * `follow` to `1` to receive live events as they happen.
+     * Retrieves build logs and events for a deployment, either as JSON or as a live stream. Use
+     * `idOrUrl` to identify the deployment and `name` to select a build; use `since`, `until`, and
+     * `statusCode` to filter events. Set `follow` to `1` to receive live events as they happen.
      *
-     * Get the build logs of a deployment by deployment ID and build ID. It can work as an infinite stream of logs or as
-     * a JSON endpoint depending on the input parameters.
+     * Get the build logs of a deployment by deployment ID and build ID. It can work as an infinite
+     * stream of logs or as a JSON endpoint depending on the input parameters.
      *
      * @param idOrUrl The unique identifier or hostname of the deployment.
      * @param direction Order of the returned events based on the timestamp.
-     * @param follow When enabled, this endpoint will return live events as they
-     *   happen.
-     * @param limit Maximum number of events to return. Provide `-1` to return all
-     *   available logs.
+     * @param follow When enabled, this endpoint will return live events as they happen.
+     * @param limit Maximum number of events to return. Provide `-1` to return all available logs.
      * @param name Deployment build ID.
      * @param since Timestamp for when build logs should be pulled from.
      * @param until Timestamp for when the build logs should be pulled up until.
@@ -66,27 +64,31 @@ internal object DeploymentsGetDeploymentEventsOperation {
         builds: GetDeploymentEventsBuildsEnum? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<GetDeploymentEventsResponseItem?> {
         return getDeploymentEventsWithRawResponse(
-            clientConfig,
-            idOrUrl,
-            direction,
-            follow,
-            limit,
-            name,
-            since,
-            until,
-            statusCode,
-            delimiter,
-            builds,
-            teamId,
-            slug,
-            options
-        ).data
+                clientConfig,
+                idOrUrl,
+                direction,
+                follow,
+                limit,
+                name,
+                since,
+                until,
+                statusCode,
+                delimiter,
+                builds,
+                teamId,
+                slug,
+                options,
+            )
+            .data
     }
 
-    /** [getDeploymentEvents], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [getDeploymentEvents], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun getDeploymentEventsWithRawResponse(
         clientConfig: ClientConfig,
         idOrUrl: String,
@@ -101,28 +103,29 @@ internal object DeploymentsGetDeploymentEventsOperation {
         builds: GetDeploymentEventsBuildsEnum? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<GetDeploymentEventsResponseItem?>> {
         return SdkClient.request<List<GetDeploymentEventsResponseItem?>>(
             SdkClient.RequestSpec(
                 "GET",
                 "/v3/deployments/${SdkClient.encodePathSegment(idOrUrl, name = "idOrUrl")}/events",
                 config = clientConfig,
-                query = mapOf(
-                    "direction" to SdkClient.queryValue(direction),
-                    "follow" to SdkClient.queryValue(follow),
-                    "limit" to SdkClient.queryValue(limit),
-                    "name" to SdkClient.queryValue(name),
-                    "since" to SdkClient.queryValue(since),
-                    "until" to SdkClient.queryValue(until),
-                    "statusCode" to SdkClient.queryValue(statusCode),
-                    "delimiter" to SdkClient.queryValue(delimiter),
-                    "builds" to SdkClient.queryValue(builds),
-                    "teamId" to SdkClient.queryValue(teamId),
-                    "slug" to SdkClient.queryValue(slug)
-                ),
+                query =
+                    mapOf(
+                        "direction" to SdkClient.queryValue(direction),
+                        "follow" to SdkClient.queryValue(follow),
+                        "limit" to SdkClient.queryValue(limit),
+                        "name" to SdkClient.queryValue(name),
+                        "since" to SdkClient.queryValue(since),
+                        "until" to SdkClient.queryValue(until),
+                        "statusCode" to SdkClient.queryValue(statusCode),
+                        "delimiter" to SdkClient.queryValue(delimiter),
+                        "builds" to SdkClient.queryValue(builds),
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
                 operationId = "getDeploymentEvents",
-                options = options
+                options = options,
             )
         )
     }
@@ -130,9 +133,10 @@ internal object DeploymentsGetDeploymentEventsOperation {
 
 internal object DeploymentsUpdateIntegrationDeploymentActionOperation {
     /**
-     * Updates an integration action associated with a deployment resource. Use the path parameters to identify the
-     * deployment, integration installation, resource, and action, then provide any action status or outcome details in
-     * the body. The update is accepted asynchronously with a 202 response.
+     * Updates an integration action associated with a deployment resource. Use the path parameters
+     * to identify the deployment, integration installation, resource, and action, then provide any
+     * action status or outcome details in the body. The update is accepted asynchronously with a
+     * 202 response.
      *
      * Updates the deployment integration action for the specified integration installation
      */
@@ -146,25 +150,26 @@ internal object DeploymentsUpdateIntegrationDeploymentActionOperation {
         statusText: String? = null,
         statusUrl: String? = null,
         outcomes: List<UpdateIntegrationDeploymentActionRequestOutcomesItem>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return updateIntegrationDeploymentActionWithRawResponse(
-            clientConfig,
-            deploymentId,
-            integrationConfigurationId,
-            resourceId,
-            action,
-            status,
-            statusText,
-            statusUrl,
-            outcomes,
-            options
-        ).data
+                clientConfig,
+                deploymentId,
+                integrationConfigurationId,
+                resourceId,
+                action,
+                status,
+                statusText,
+                statusUrl,
+                outcomes,
+                options,
+            )
+            .data
     }
 
     /**
-     * [updateIntegrationDeploymentAction], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [updateIntegrationDeploymentAction], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun updateIntegrationDeploymentActionWithRawResponse(
         clientConfig: ClientConfig,
@@ -176,7 +181,7 @@ internal object DeploymentsUpdateIntegrationDeploymentActionOperation {
         statusText: String? = null,
         statusUrl: String? = null,
         outcomes: List<UpdateIntegrationDeploymentActionRequestOutcomesItem>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         if (statusUrl != null) {
             Validation.validatePattern("statusUrl", statusUrl, "^https?://|^sso:")
@@ -193,15 +198,16 @@ internal object DeploymentsUpdateIntegrationDeploymentActionOperation {
                     "/resources/${SdkClient.encodePathSegment(resourceId, name = "resourceId")}" +
                     "/actions/${SdkClient.encodePathSegment(action, name = "action")}",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "status" to SdkClient.omitIfNull(status),
-                    "statusText" to SdkClient.omitIfNull(statusText),
-                    "statusUrl" to SdkClient.omitIfNull(statusUrl),
-                    "outcomes" to SdkClient.omitIfNull(outcomes)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "status" to SdkClient.omitIfNull(status),
+                        "statusText" to SdkClient.omitIfNull(statusText),
+                        "statusUrl" to SdkClient.omitIfNull(statusUrl),
+                        "outcomes" to SdkClient.omitIfNull(outcomes),
+                    ),
                 operationId = "updateIntegrationDeploymentAction",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
-                options = options
+                options = options,
             )
         )
     }
@@ -209,17 +215,18 @@ internal object DeploymentsUpdateIntegrationDeploymentActionOperation {
 
 internal object DeploymentsGetDeploymentOperation {
     /**
-     * Retrieves deployment information by deployment ID or hostname. Use `withGitRepoInfo` to include Git commit,
-     * branch, and repository metadata; the response includes additional private details when the authenticated user or
-     * team owns the deployment. Otherwise, you receive a reduced view with public information.
+     * Retrieves deployment information by deployment ID or hostname. Use `withGitRepoInfo` to
+     * include Git commit, branch, and repository metadata; the response includes additional private
+     * details when the authenticated user or team owns the deployment. Otherwise, you receive a
+     * reduced view with public information.
      *
-     * Retrieves information for a deployment either by supplying its ID (`id` property) or Hostname (`url` property).
-     * Additional details will be included when the authenticated user or team is an owner of the deployment.
+     * Retrieves information for a deployment either by supplying its ID (`id` property) or Hostname
+     * (`url` property). Additional details will be included when the authenticated user or team is
+     * an owner of the deployment.
      *
      * @param idOrUrl The unique identifier or hostname of the deployment.
-     * @param withGitRepoInfo When `true`, the response includes the `gitSource`
-     *   object with the commit SHA, branch name, and connected repository metadata.
-     *   Defaults to `false`.
+     * @param withGitRepoInfo When `true`, the response includes the `gitSource` object with the
+     *   commit SHA, branch name, and connected repository metadata. Defaults to `false`.
      * @param teamId The Team identifier to perform the request on behalf of.
      * @param slug The Team slug to perform the request on behalf of.
      */
@@ -229,32 +236,44 @@ internal object DeploymentsGetDeploymentOperation {
         withGitRepoInfo: String? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): GetDeploymentResponse {
-        return getDeploymentWithRawResponse(clientConfig, idOrUrl, withGitRepoInfo, teamId, slug, options).data
+        return getDeploymentWithRawResponse(
+                clientConfig,
+                idOrUrl,
+                withGitRepoInfo,
+                teamId,
+                slug,
+                options,
+            )
+            .data
     }
 
-    /** [getDeployment], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [getDeployment], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun getDeploymentWithRawResponse(
         clientConfig: ClientConfig,
         idOrUrl: String,
         withGitRepoInfo: String? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<GetDeploymentResponse> {
         return SdkClient.request<GetDeploymentResponse>(
             SdkClient.RequestSpec(
                 "GET",
                 "/v13/deployments/${SdkClient.encodePathSegment(idOrUrl, name = "idOrUrl")}",
                 config = clientConfig,
-                query = mapOf(
-                    "withGitRepoInfo" to SdkClient.queryValue(withGitRepoInfo),
-                    "teamId" to SdkClient.queryValue(teamId),
-                    "slug" to SdkClient.queryValue(slug)
-                ),
+                query =
+                    mapOf(
+                        "withGitRepoInfo" to SdkClient.queryValue(withGitRepoInfo),
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
                 operationId = "getDeployment",
-                options = options
+                options = options,
             )
         )
     }
@@ -262,69 +281,63 @@ internal object DeploymentsGetDeploymentOperation {
 
 internal object DeploymentsCreateDeploymentOperation {
     /**
-     * Creates a deployment for the authenticated team or user. For non-Git deployments, upload files first and
-     * reference them by SHA, or include small files inline; use `deploymentId` to redeploy an existing deployment with
-     * its settings inherited unless overridden. The deployment starts building immediately, so poll its `readyState` to
-     * track progress.
+     * Creates a deployment for the authenticated team or user. For non-Git deployments, upload
+     * files first and reference them by SHA, or include small files inline; use `deploymentId` to
+     * redeploy an existing deployment with its settings inherited unless overridden. The deployment
+     * starts building immediately, so poll its `readyState` to track progress.
      *
-     * Creates a new deployment for the authenticated team or user. For non-git deployments, upload files first via the
-     * file upload API, then reference them here by SHA — or inline small files directly in the request body. To
-     * redeploy an existing deployment, provide its `deploymentId`; all settings are inherited unless explicitly
-     * overridden. The deployment begins building immediately and transitions through `QUEUED` → `INITIALIZING` →
-     * `BUILDING` before reaching `READY` or `ERROR`.
+     * Creates a new deployment for the authenticated team or user. For non-git deployments, upload
+     * files first via the file upload API, then reference them here by SHA — or inline small files
+     * directly in the request body. To redeploy an existing deployment, provide its `deploymentId`;
+     * all settings are inherited unless explicitly overridden. The deployment begins building
+     * immediately and transitions through `QUEUED` → `INITIALIZING` → `BUILDING` before reaching
+     * `READY` or `ERROR`.
      *
      * @param name A string with the project name used in the deployment URL
-     * @param forceNew Forces a new deployment even if there is a previous similar
-     *   deployment. Set to `1` to bypass deployment deduplication and always trigger a
-     *   fresh build.
-     * @param skipAutoDetectionConfirmation Set to `1` to skip framework
-     *   auto-detection and proceed without confirmation. By default, if Vercel detects
-     *   a framework that differs from the project setting, the API returns a `400`
-     *   asking you to confirm. Use this to suppress that check in automated pipelines.
+     * @param forceNew Forces a new deployment even if there is a previous similar deployment. Set
+     *   to `1` to bypass deployment deduplication and always trigger a fresh build.
+     * @param skipAutoDetectionConfirmation Set to `1` to skip framework auto-detection and proceed
+     *   without confirmation. By default, if Vercel detects a framework that differs from the
+     *   project setting, the API returns a `400` asking you to confirm. Use this to suppress that
+     *   check in automated pipelines.
      * @param teamId The Team identifier to perform the request on behalf of.
      * @param slug The Team slug to perform the request on behalf of.
-     * @param buildMachine Selects a custom build machine for this deployment without
-     *   changing project settings.
-     * @param customEnvironmentSlugOrId The slug or ID of a custom environment to
-     *   deploy to, overriding the default target environment. When omitted, the
-     *   deployment targets the environment inferred from the branch (production or
-     *   preview).
-     * @param deploymentId The ID of an existing deployment to redeploy. All project
-     *   settings and environment variables are inherited from the original unless
-     *   explicitly overridden in this request. The redeployment gets a new ID, URL,
-     *   and build.
-     * @param files The files to include in the deployment. Each entry is either an
-     *   inlined file (with `data` and `encoding`) or a reference to a previously
-     *   uploaded file (with `sha` and `size`). Required for non-git deployments.
-     *   Cannot be used together with `gitSource`.
-     * @param gitAccessToken Available only to Vercel platform accounts. A read-only
-     *   GitHub access token scoped to the requested repository. Use a token with a
-     *   lifetime of 24 hours or less that remains valid until source retrieval
-     *   completes.
+     * @param buildMachine Selects a custom build machine for this deployment without changing
+     *   project settings.
+     * @param customEnvironmentSlugOrId The slug or ID of a custom environment to deploy to,
+     *   overriding the default target environment. When omitted, the deployment targets the
+     *   environment inferred from the branch (production or preview).
+     * @param deploymentId The ID of an existing deployment to redeploy. All project settings and
+     *   environment variables are inherited from the original unless explicitly overridden in this
+     *   request. The redeployment gets a new ID, URL, and build.
+     * @param files The files to include in the deployment. Each entry is either an inlined file
+     *   (with `data` and `encoding`) or a reference to a previously uploaded file (with `sha` and
+     *   `size`). Required for non-git deployments. Cannot be used together with `gitSource`.
+     * @param gitAccessToken Available only to Vercel platform accounts. A read-only GitHub access
+     *   token scoped to the requested repository. Use a token with a lifetime of 24 hours or less
+     *   that remains valid until source retrieval completes.
      * @param gitMetadata Populates initial git metadata for different git providers.
-     * @param gitSource Defines the Git Repository source to be deployed. This
-     *   property can not be used in combination with `files`.
-     * @param meta An object containing the deployment's metadata. Multiple key-value
-     *   pairs can be attached to a deployment. For deployments created with a Cursor
-     *   Origin `gitSource`, Vercel automatically adds `cursorOriginDeployment`,
-     *   `cursorOriginCommitSha`, `cursorOriginCommitRef`, `cursorOriginCommitMessage`,
-     *   `cursorOriginCommitAuthorName`, `cursorOriginCommitAuthorEmail` when
-     *   available, `cursorOriginOwner`, `cursorOriginRepo`, `cursorOriginRepoId`, and
-     *   `cursorOriginPrId` for pull request…
-     * @param monorepoManager The monorepo manager that is being used for this
-     *   deployment. When `null` is used no monorepo manager is selected
-     * @param project The target project identifier in which the deployment will be
-     *   created. When defined, this parameter overrides name
-     * @param projectSettings Project settings that will be applied to the
-     *   deployment. It is required for the first deployment of a project and will be
-     *   saved for any following deployments
-     * @param target Either not defined, `staging`, `production`, or a custom
-     *   environment identifier. If `staging`, a staging alias in the format
-     *   `<project>-<team>.vercel.app` will be assigned. If `production`, any aliases
-     *   defined in `alias` will be assigned. If omitted, the target will be `preview`.
-     * @param withLatestCommit When `true` and `deploymentId` is passed in, the sha
-     *   from the previous deployment's `gitSource` is removed forcing the latest
-     *   commit to be used.
+     * @param gitSource Defines the Git Repository source to be deployed. This property can not be
+     *   used in combination with `files`.
+     * @param meta An object containing the deployment's metadata. Multiple key-value pairs can be
+     *   attached to a deployment. For deployments created with a Cursor Origin `gitSource`, Vercel
+     *   automatically adds `cursorOriginDeployment`, `cursorOriginCommitSha`,
+     *   `cursorOriginCommitRef`, `cursorOriginCommitMessage`, `cursorOriginCommitAuthorName`,
+     *   `cursorOriginCommitAuthorEmail` when available, `cursorOriginOwner`, `cursorOriginRepo`,
+     *   `cursorOriginRepoId`, and `cursorOriginPrId` for pull request…
+     * @param monorepoManager The monorepo manager that is being used for this deployment. When
+     *   `null` is used no monorepo manager is selected
+     * @param project The target project identifier in which the deployment will be created. When
+     *   defined, this parameter overrides name
+     * @param projectSettings Project settings that will be applied to the deployment. It is
+     *   required for the first deployment of a project and will be saved for any following
+     *   deployments
+     * @param target Either not defined, `staging`, `production`, or a custom environment
+     *   identifier. If `staging`, a staging alias in the format `<project>-<team>.vercel.app` will
+     *   be assigned. If `production`, any aliases defined in `alias` will be assigned. If omitted,
+     *   the target will be `preview`.
+     * @param withLatestCommit When `true` and `deploymentId` is passed in, the sha from the
+     *   previous deployment's `gitSource` is removed forcing the latest commit to be used.
      */
     suspend fun createDeployment(
         clientConfig: ClientConfig,
@@ -346,33 +359,37 @@ internal object DeploymentsCreateDeploymentOperation {
         projectSettings: Deployments.CreateDeploymentProjectSettings? = null,
         target: String? = null,
         withLatestCommit: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CreateDeploymentResponse {
         return createDeploymentWithRawResponse(
-            clientConfig,
-            name,
-            forceNew,
-            skipAutoDetectionConfirmation,
-            teamId,
-            slug,
-            buildMachine,
-            customEnvironmentSlugOrId,
-            deploymentId,
-            files,
-            gitAccessToken,
-            gitMetadata,
-            gitSource,
-            meta,
-            monorepoManager,
-            project,
-            projectSettings,
-            target,
-            withLatestCommit,
-            options
-        ).data
+                clientConfig,
+                name,
+                forceNew,
+                skipAutoDetectionConfirmation,
+                teamId,
+                slug,
+                buildMachine,
+                customEnvironmentSlugOrId,
+                deploymentId,
+                files,
+                gitAccessToken,
+                gitMetadata,
+                gitSource,
+                meta,
+                monorepoManager,
+                project,
+                projectSettings,
+                target,
+                withLatestCommit,
+                options,
+            )
+            .data
     }
 
-    /** [createDeployment], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [createDeployment], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun createDeploymentWithRawResponse(
         clientConfig: ClientConfig,
         name: String,
@@ -393,10 +410,14 @@ internal object DeploymentsCreateDeploymentOperation {
         projectSettings: Deployments.CreateDeploymentProjectSettings? = null,
         target: String? = null,
         withLatestCommit: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<CreateDeploymentResponse> {
         if (gitAccessToken != null) {
-            Validation.validateLength("gitAccessToken", gitAccessToken, Validation.LengthOpts(max = 1024))
+            Validation.validateLength(
+                "gitAccessToken",
+                gitAccessToken,
+                Validation.LengthOpts(max = 1024),
+            )
         }
 
         return SdkClient.request<CreateDeploymentResponse>(
@@ -404,28 +425,34 @@ internal object DeploymentsCreateDeploymentOperation {
                 "POST",
                 "/v13/deployments",
                 config = clientConfig,
-                query = mapOf("forceNew" to SdkClient.queryValue(forceNew), "skipAutoDetectionConfirmation" to
-                        SdkClient.queryValue(skipAutoDetectionConfirmation),
+                query =
+                    mapOf(
+                        "forceNew" to SdkClient.queryValue(forceNew),
+                        "skipAutoDetectionConfirmation" to
+                            SdkClient.queryValue(skipAutoDetectionConfirmation),
                         "teamId" to SdkClient.queryValue(teamId),
-                        "slug" to SdkClient.queryValue(slug)),
-                body = SdkClient.bodyMap(
-                    "name" to name,
-                    "buildMachine" to SdkClient.omitIfNull(buildMachine),
-                    "customEnvironmentSlugOrId" to
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
+                body =
+                    SdkClient.bodyMap(
+                        "name" to name,
+                        "buildMachine" to SdkClient.omitIfNull(buildMachine),
+                        "customEnvironmentSlugOrId" to
                             SdkClient.omitIfNull(customEnvironmentSlugOrId),
-                            "deploymentId" to SdkClient.omitIfNull(deploymentId),
-                            "files" to SdkClient.omitIfNull(files),
-                            "gitAccessToken" to SdkClient.omitIfNull(gitAccessToken),
-                            "gitMetadata" to SdkClient.omitIfNull(gitMetadata),
-                            "gitSource" to SdkClient.omitIfNull(gitSource),
-                            "meta" to SdkClient.omitIfNull(meta),
-                            "monorepoManager" to SdkClient.omitIfNull(monorepoManager),
-                            "project" to SdkClient.omitIfNull(project),
-                            "projectSettings" to SdkClient.omitIfNull(projectSettings),
-                            "target" to SdkClient.omitIfNull(target),
-                            "withLatestCommit" to SdkClient.omitIfNull(withLatestCommit)),
+                        "deploymentId" to SdkClient.omitIfNull(deploymentId),
+                        "files" to SdkClient.omitIfNull(files),
+                        "gitAccessToken" to SdkClient.omitIfNull(gitAccessToken),
+                        "gitMetadata" to SdkClient.omitIfNull(gitMetadata),
+                        "gitSource" to SdkClient.omitIfNull(gitSource),
+                        "meta" to SdkClient.omitIfNull(meta),
+                        "monorepoManager" to SdkClient.omitIfNull(monorepoManager),
+                        "project" to SdkClient.omitIfNull(project),
+                        "projectSettings" to SdkClient.omitIfNull(projectSettings),
+                        "target" to SdkClient.omitIfNull(target),
+                        "withLatestCommit" to SdkClient.omitIfNull(withLatestCommit),
+                    ),
                 operationId = "createDeployment",
-                options = options
+                options = options,
             )
         )
     }
@@ -433,15 +460,16 @@ internal object DeploymentsCreateDeploymentOperation {
 
 internal object DeploymentsCancelDeploymentOperation {
     /**
-     * Cancels a deployment that is currently in progress, stopping its build before completion. Use this operation to
-     * stop an accidental deployment or a build with known errors; `id` identifies the deployment, and `teamId` or
-     * `slug` scopes the request to a team. Cancellation is irreversible, and the response returns the deployment with
-     * `readyState` set to `CANCELED`.
+     * Cancels a deployment that is currently in progress, stopping its build before completion. Use
+     * this operation to stop an accidental deployment or a build with known errors; `id` identifies
+     * the deployment, and `teamId` or `slug` scopes the request to a team. Cancellation is
+     * irreversible, and the response returns the deployment with `readyState` set to `CANCELED`.
      *
-     * Cancels a deployment that is currently in progress, stopping the build before it completes. Use this to recover
-     * quickly from accidental deploys, wrong-branch pushes, or builds with known errors — without waiting for them to
-     * finish. Returns 400 if the deployment is no longer cancelable (already `READY`, `ERROR`, or `CANCELED`). Returns
-     * the updated deployment object with `readyState: 'CANCELED'` on success.
+     * Cancels a deployment that is currently in progress, stopping the build before it completes.
+     * Use this to recover quickly from accidental deploys, wrong-branch pushes, or builds with
+     * known errors — without waiting for them to finish. Returns 400 if the deployment is no longer
+     * cancelable (already `READY`, `ERROR`, or `CANCELED`). Returns the updated deployment object
+     * with `readyState: 'CANCELED'` on success.
      *
      * @param id The unique identifier of the deployment.
      * @param teamId The Team identifier to perform the request on behalf of.
@@ -452,27 +480,34 @@ internal object DeploymentsCancelDeploymentOperation {
         id: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Deployments.CancelDeploymentResponse {
         return cancelDeploymentWithRawResponse(clientConfig, id, teamId, slug, options).data
     }
 
-    /** [cancelDeployment], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [cancelDeployment], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun cancelDeploymentWithRawResponse(
         clientConfig: ClientConfig,
         id: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Deployments.CancelDeploymentResponse> {
         return SdkClient.request<Deployments.CancelDeploymentResponse>(
             SdkClient.RequestSpec(
                 "PATCH",
                 "/v12/deployments/${SdkClient.encodePathSegment(id, name = "id")}/cancel",
                 config = clientConfig,
-                query = mapOf("teamId" to SdkClient.queryValue(teamId), "slug" to SdkClient.queryValue(slug)),
+                query =
+                    mapOf(
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
                 operationId = "cancelDeployment",
-                options = options
+                options = options,
             )
         )
     }
@@ -480,13 +515,15 @@ internal object DeploymentsCancelDeploymentOperation {
 
 internal object DeploymentsUploadFileOperation {
     /**
-     * Uploads a file for use in a deployment. Send the file content as the request body before creating the deployment
-     * that uses it. A successful response confirms the file is already uploaded or has been uploaded.
+     * Uploads a file for use in a deployment. Send the file content as the request body before
+     * creating the deployment that uses it. A successful response confirms the file is already
+     * uploaded or has been uploaded.
      *
-     * Before you create a deployment you need to upload the required files for that deployment. To do it, you need to
-     * first upload each file to this endpoint. Once that's completed, you can create a new deployment with the uploaded
-     * files. The file content must be placed inside the body of the request. In the case of a successful response
-     * you'll receive a status code 200 with an empty body.
+     * Before you create a deployment you need to upload the required files for that deployment. To
+     * do it, you need to first upload each file to this endpoint. Once that's completed, you can
+     * create a new deployment with the uploaded files. The file content must be placed inside the
+     * body of the request. In the case of a successful response you'll receive a status code 200
+     * with an empty body.
      *
      * @param teamId The Team identifier to perform the request on behalf of.
      * @param slug The Team slug to perform the request on behalf of.
@@ -502,21 +539,25 @@ internal object DeploymentsUploadFileOperation {
         xNowDigest: String? = null,
         xNowSize: Double? = null,
         body: ByteArray? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): UploadFileResponse {
         return uploadFileWithRawResponse(
-            clientConfig,
-            teamId,
-            slug,
-            xVercelDigest,
-            xNowDigest,
-            xNowSize,
-            body,
-            options
-        ).data
+                clientConfig,
+                teamId,
+                slug,
+                xVercelDigest,
+                xNowDigest,
+                xNowSize,
+                body,
+                options,
+            )
+            .data
     }
 
-    /** [uploadFile], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [uploadFile], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun uploadFileWithRawResponse(
         clientConfig: ClientConfig,
         teamId: String? = null,
@@ -525,10 +566,14 @@ internal object DeploymentsUploadFileOperation {
         xNowDigest: String? = null,
         xNowSize: Double? = null,
         body: ByteArray? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<UploadFileResponse> {
         if (xVercelDigest != null) {
-            Validation.validateLength("x-vercel-digest", xVercelDigest, Validation.LengthOpts(max = 40))
+            Validation.validateLength(
+                "x-vercel-digest",
+                xVercelDigest,
+                Validation.LengthOpts(max = 40),
+            )
         }
 
         if (xNowDigest != null) {
@@ -540,16 +585,21 @@ internal object DeploymentsUploadFileOperation {
                 "POST",
                 "/v2/files",
                 config = clientConfig,
-                query = mapOf("teamId" to SdkClient.queryValue(teamId), "slug" to SdkClient.queryValue(slug)),
+                query =
+                    mapOf(
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
                 body = body,
                 contentType = "application/octet-stream",
                 operationId = "uploadFile",
-                extraHeaders = SdkClient.headers(
-                    "x-vercel-digest" to SdkClient.headerValue(xVercelDigest, false),
-                    "x-now-digest" to SdkClient.headerValue(xNowDigest, false),
-                    "x-now-size" to SdkClient.headerValue(xNowSize, false)
-                ),
-                options = options
+                extraHeaders =
+                    SdkClient.headers(
+                        "x-vercel-digest" to SdkClient.headerValue(xVercelDigest, false),
+                        "x-now-digest" to SdkClient.headerValue(xNowDigest, false),
+                        "x-now-size" to SdkClient.headerValue(xNowSize, false),
+                    ),
+                options = options,
             )
         )
     }
@@ -557,13 +607,14 @@ internal object DeploymentsUploadFileOperation {
 
 internal object DeploymentsListDeploymentFilesOperation {
     /**
-     * Lists the source file tree for a deployment. Use `id` to identify the deployment; a file tree is available when
-     * the deployment was created with the Vercel CLI or directly through the API using the `files` key. Each entry
-     * describes a file or directory, with child entries included for directories.
+     * Lists the source file tree for a deployment. Use `id` to identify the deployment; a file tree
+     * is available when the deployment was created with the Vercel CLI or directly through the API
+     * using the `files` key. Each entry describes a file or directory, with child entries included
+     * for directories.
      *
-     * Allows to retrieve the file structure of the source code of a deployment by supplying the deployment unique
-     * identifier. If the deployment was created with the Vercel CLI or the API directly with the `files` key, it will
-     * have a file tree that can be retrievable.
+     * Allows to retrieve the file structure of the source code of a deployment by supplying the
+     * deployment unique identifier. If the deployment was created with the Vercel CLI or the API
+     * directly with the `files` key, it will have a file tree that can be retrievable.
      *
      * @param id The unique deployment identifier
      * @param teamId The Team identifier to perform the request on behalf of.
@@ -574,27 +625,34 @@ internal object DeploymentsListDeploymentFilesOperation {
         id: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<FileTree> {
         return listDeploymentFilesWithRawResponse(clientConfig, id, teamId, slug, options).data
     }
 
-    /** [listDeploymentFiles], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [listDeploymentFiles], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun listDeploymentFilesWithRawResponse(
         clientConfig: ClientConfig,
         id: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<FileTree>> {
         return SdkClient.request<List<FileTree>>(
             SdkClient.RequestSpec(
                 "GET",
                 "/v6/deployments/${SdkClient.encodePathSegment(id, name = "id")}/files",
                 config = clientConfig,
-                query = mapOf("teamId" to SdkClient.queryValue(teamId), "slug" to SdkClient.queryValue(slug)),
+                query =
+                    mapOf(
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
                 operationId = "listDeploymentFiles",
-                options = options
+                options = options,
             )
         )
     }
@@ -602,8 +660,9 @@ internal object DeploymentsListDeploymentFilesOperation {
 
 internal object DeploymentsGetDeploymentFileContentsOperation {
     /**
-     * Allows to retrieve the content of a file by supplying the file identifier and the deployment unique identifier.
-     * The response body will contain a JSON response containing the contents of the file encoded as base64.
+     * Allows to retrieve the content of a file by supplying the file identifier and the deployment
+     * unique identifier. The response body will contain a JSON response containing the contents of
+     * the file encoded as base64.
      *
      * @param id The unique deployment identifier
      * @param fileId The unique file identifier
@@ -618,13 +677,23 @@ internal object DeploymentsGetDeploymentFileContentsOperation {
         path: String? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Any {
-        return getDeploymentFileContentsWithRawResponse(clientConfig, id, fileId, path, teamId, slug, options).data
+        return getDeploymentFileContentsWithRawResponse(
+                clientConfig,
+                id,
+                fileId,
+                path,
+                teamId,
+                slug,
+                options,
+            )
+            .data
     }
 
     /**
-     * [getDeploymentFileContents], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [getDeploymentFileContents], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun getDeploymentFileContentsWithRawResponse(
         clientConfig: ClientConfig,
@@ -633,7 +702,7 @@ internal object DeploymentsGetDeploymentFileContentsOperation {
         path: String? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Any> {
         return SdkClient.request<Any>(
             SdkClient.RequestSpec(
@@ -641,14 +710,15 @@ internal object DeploymentsGetDeploymentFileContentsOperation {
                 "/v8/deployments/${SdkClient.encodePathSegment(id, name = "id")}/files" +
                     "/${SdkClient.encodePathSegment(fileId, name = "fileId")}",
                 config = clientConfig,
-                query = mapOf(
-                    "path" to SdkClient.queryValue(path),
-                    "teamId" to SdkClient.queryValue(teamId),
-                    "slug" to SdkClient.queryValue(slug)
-                ),
+                query =
+                    mapOf(
+                        "path" to SdkClient.queryValue(path),
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
                 operationId = "getDeploymentFileContents",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
-                options = options
+                options = options,
             )
         )
     }
@@ -656,29 +726,26 @@ internal object DeploymentsGetDeploymentFileContentsOperation {
 
 internal object DeploymentsGetDeploymentsOperation {
     /**
-     * Lists deployments for the authenticated user or team. Use filters such as `projectId`, `state`, `branch`, or
-     * `target` to narrow the results, and use `limit` to set the maximum number returned. Incomplete deployments have a
-     * `url` value of `null`.
+     * Lists deployments for the authenticated user or team. Use filters such as `projectId`,
+     * `state`, `branch`, or `target` to narrow the results, and use `limit` to set the maximum
+     * number returned. Incomplete deployments have a `url` value of `null`.
      *
-     * List deployments under the authenticated user or team. If a deployment hasn't finished uploading (is incomplete),
-     * the `url` property will have a value of `null`.
+     * List deployments under the authenticated user or team. If a deployment hasn't finished
+     * uploading (is incomplete), the `url` property will have a value of `null`.
      *
      * @param app Name of the deployment.
-     * @param from Gets the deployment created after this Date timestamp. (default:
-     *   current time)
+     * @param from Gets the deployment created after this Date timestamp. (default: current time)
      * @param limit Maximum number of deployments to list from a request.
      * @param projectId Filter deployments from the given ID or name.
-     * @param projectIds Filter deployments from the given project IDs. Cannot be
-     *   used when projectId is specified.
+     * @param projectIds Filter deployments from the given project IDs. Cannot be used when
+     *   projectId is specified.
      * @param target Filter deployments based on the environment.
-     * @param to Gets the deployment created before this Date timestamp. (default:
-     *   current time)
-     * @param users Filter out deployments based on users who have created the
-     *   deployment.
+     * @param to Gets the deployment created before this Date timestamp. (default: current time)
+     * @param users Filter out deployments based on users who have created the deployment.
      * @param since Get Deployments created after this JavaScript timestamp.
      * @param until Get Deployments created before this JavaScript timestamp.
-     * @param state Filter deployments based on their state (`BUILDING`, `ERROR`,
-     *   `INITIALIZING`, `QUEUED`, `READY`, `CANCELED`, `BLOCKED`)
+     * @param state Filter deployments based on their state (`BUILDING`, `ERROR`, `INITIALIZING`,
+     *   `QUEUED`, `READY`, `CANCELED`, `BLOCKED`)
      * @param rollbackCandidate Filter deployments based on their rollback candidacy
      * @param branch Filter deployments based on the branch name
      * @param sha Filter deployments based on the SHA
@@ -703,31 +770,35 @@ internal object DeploymentsGetDeploymentsOperation {
         sha: String? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Deployments.GetDeploymentsResponse {
         return getDeploymentsWithRawResponse(
-            clientConfig,
-            app,
-            from,
-            limit,
-            projectId,
-            projectIds,
-            target,
-            to,
-            users,
-            since,
-            until,
-            state,
-            rollbackCandidate,
-            branch,
-            sha,
-            teamId,
-            slug,
-            options
-        ).data
+                clientConfig,
+                app,
+                from,
+                limit,
+                projectId,
+                projectIds,
+                target,
+                to,
+                users,
+                since,
+                until,
+                state,
+                rollbackCandidate,
+                branch,
+                sha,
+                teamId,
+                slug,
+                options,
+            )
+            .data
     }
 
-    /** [getDeployments], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [getDeployments], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun getDeploymentsWithRawResponse(
         clientConfig: ClientConfig,
         app: String? = null,
@@ -746,10 +817,14 @@ internal object DeploymentsGetDeploymentsOperation {
         sha: String? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Deployments.GetDeploymentsResponse> {
         if (projectIds != null) {
-            Validation.validateItems("projectIds", projectIds, Validation.LengthOpts(min = 1, max = 20))
+            Validation.validateItems(
+                "projectIds",
+                projectIds,
+                Validation.LengthOpts(min = 1, max = 20),
+            )
         }
 
         return SdkClient.request<Deployments.GetDeploymentsResponse>(
@@ -757,54 +832,52 @@ internal object DeploymentsGetDeploymentsOperation {
                 "GET",
                 "/v7/deployments",
                 config = clientConfig,
-                query = mapOf(
-                    "app" to SdkClient.queryValue(app),
-                    "from" to SdkClient.queryValue(from),
-                    "limit" to SdkClient.queryValue(limit),
-                    "projectId" to SdkClient.queryValue(projectId),
-                    "projectIds" to SdkClient.queryValue(projectIds),
-                    "target" to SdkClient.queryValue(target),
-                    "to" to SdkClient.queryValue(to),
-                    "users" to SdkClient.queryValue(users),
-                    "since" to SdkClient.queryValue(since),
-                    "until" to SdkClient.queryValue(until),
-                    "state" to SdkClient.queryValue(state),
-                    "rollbackCandidate" to
-                            SdkClient.queryValue(rollbackCandidate),
-                            "branch" to SdkClient.queryValue(branch),
-                            "sha" to SdkClient.queryValue(sha),
-                            "teamId" to SdkClient.queryValue(teamId),
-                            "slug" to SdkClient.queryValue(slug)),
+                query =
+                    mapOf(
+                        "app" to SdkClient.queryValue(app),
+                        "from" to SdkClient.queryValue(from),
+                        "limit" to SdkClient.queryValue(limit),
+                        "projectId" to SdkClient.queryValue(projectId),
+                        "projectIds" to SdkClient.queryValue(projectIds),
+                        "target" to SdkClient.queryValue(target),
+                        "to" to SdkClient.queryValue(to),
+                        "users" to SdkClient.queryValue(users),
+                        "since" to SdkClient.queryValue(since),
+                        "until" to SdkClient.queryValue(until),
+                        "state" to SdkClient.queryValue(state),
+                        "rollbackCandidate" to SdkClient.queryValue(rollbackCandidate),
+                        "branch" to SdkClient.queryValue(branch),
+                        "sha" to SdkClient.queryValue(sha),
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
                 operationId = "getDeployments",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Lists deployments for the authenticated user or team. Use filters such as `projectId`, `state`, `branch`, or
-     * `target` to narrow the results, and use `limit` to set the maximum number returned. Incomplete deployments have a
-     * `url` value of `null`.
+     * Lists deployments for the authenticated user or team. Use filters such as `projectId`,
+     * `state`, `branch`, or `target` to narrow the results, and use `limit` to set the maximum
+     * number returned. Incomplete deployments have a `url` value of `null`.
      *
-     * List deployments under the authenticated user or team. If a deployment hasn't finished uploading (is incomplete),
-     * the `url` property will have a value of `null`.
+     * List deployments under the authenticated user or team. If a deployment hasn't finished
+     * uploading (is incomplete), the `url` property will have a value of `null`.
      *
      * @param app Name of the deployment.
-     * @param from Gets the deployment created after this Date timestamp. (default:
-     *   current time)
+     * @param from Gets the deployment created after this Date timestamp. (default: current time)
      * @param limit Maximum number of deployments to list from a request.
      * @param projectId Filter deployments from the given ID or name.
-     * @param projectIds Filter deployments from the given project IDs. Cannot be
-     *   used when projectId is specified.
+     * @param projectIds Filter deployments from the given project IDs. Cannot be used when
+     *   projectId is specified.
      * @param target Filter deployments based on the environment.
-     * @param to Gets the deployment created before this Date timestamp. (default:
-     *   current time)
-     * @param users Filter out deployments based on users who have created the
-     *   deployment.
+     * @param to Gets the deployment created before this Date timestamp. (default: current time)
+     * @param users Filter out deployments based on users who have created the deployment.
      * @param since Get Deployments created after this JavaScript timestamp.
      * @param until Get Deployments created before this JavaScript timestamp.
-     * @param state Filter deployments based on their state (`BUILDING`, `ERROR`,
-     *   `INITIALIZING`, `QUEUED`, `READY`, `CANCELED`, `BLOCKED`)
+     * @param state Filter deployments based on their state (`BUILDING`, `ERROR`, `INITIALIZING`,
+     *   `QUEUED`, `READY`, `CANCELED`, `BLOCKED`)
      * @param rollbackCandidate Filter deployments based on their rollback candidacy
      * @param branch Filter deployments based on the branch name
      * @param sha Filter deployments based on the SHA
@@ -829,7 +902,7 @@ internal object DeploymentsGetDeploymentsOperation {
         sha: String? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<Deployments.GetDeploymentsResponseDeploymentsItem> =
         sdkItems(
             getDeploymentsPages(
@@ -850,7 +923,7 @@ internal object DeploymentsGetDeploymentsOperation {
                 sha,
                 teamId,
                 slug,
-                options
+                options,
             )
         )
 
@@ -873,47 +946,54 @@ internal object DeploymentsGetDeploymentsOperation {
         sha: String? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<Deployments.GetDeploymentsResponse, Deployments.GetDeploymentsResponseDeploymentsItem>> =
+        options: RequestOptions? = null,
+    ): Flow<
+        SdkPage<
+            Deployments.GetDeploymentsResponse,
+            Deployments.GetDeploymentsResponseDeploymentsItem,
+        >
+    > =
         sdkPages(until) { position ->
-        val answer = getDeployments(
-            clientConfig,
-            app,
-            from,
-            limit,
-            projectId,
-            projectIds,
-            target,
-            to,
-            users,
-            since,
-            position,
-            state,
-            rollbackCandidate,
-            branch,
-            sha,
-            teamId,
-            slug,
-            options
-        )
-        val found = answer.deployments.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next = answer.pagination.next
-        Triple(answer, found, next)
-    }
+            val answer =
+                getDeployments(
+                    clientConfig,
+                    app,
+                    from,
+                    limit,
+                    projectId,
+                    projectIds,
+                    target,
+                    to,
+                    users,
+                    since,
+                    position,
+                    state,
+                    rollbackCandidate,
+                    branch,
+                    sha,
+                    teamId,
+                    slug,
+                    options,
+                )
+            val found = answer.deployments.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next = answer.pagination.next
+            Triple(answer, found, next)
+        }
 }
 
 internal object DeploymentsDeleteDeploymentOperation {
     /**
-     * Deletes a deployment identified by its ID or URL. Pass `url` to identify a deployment or alias URL; when
-     * provided, `url` takes precedence over `id`. You can obtain a deployment ID by listing deployments.
+     * Deletes a deployment identified by its ID or URL. Pass `url` to identify a deployment or
+     * alias URL; when provided, `url` takes precedence over `id`. You can obtain a deployment ID by
+     * listing deployments.
      *
-     * This API allows you to delete a deployment, either by supplying its `id` in the URL or the `url` of the
-     * deployment as a query parameter. You can obtain the ID, for example, by listing all deployments.
+     * This API allows you to delete a deployment, either by supplying its `id` in the URL or the
+     * `url` of the deployment as a query parameter. You can obtain the ID, for example, by listing
+     * all deployments.
      *
      * @param id The ID of the deployment to be deleted
-     * @param url A Deployment or Alias URL. In case it is passed, the ID will be
-     *   ignored
+     * @param url A Deployment or Alias URL. In case it is passed, the ID will be ignored
      * @param teamId The Team identifier to perform the request on behalf of.
      * @param slug The Team slug to perform the request on behalf of.
      */
@@ -923,32 +1003,36 @@ internal object DeploymentsDeleteDeploymentOperation {
         url: String? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Deployments.DeleteDeploymentResponse {
         return deleteDeploymentWithRawResponse(clientConfig, id, url, teamId, slug, options).data
     }
 
-    /** [deleteDeployment], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [deleteDeployment], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun deleteDeploymentWithRawResponse(
         clientConfig: ClientConfig,
         id: String,
         url: String? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Deployments.DeleteDeploymentResponse> {
         return SdkClient.request<Deployments.DeleteDeploymentResponse>(
             SdkClient.RequestSpec(
                 "DELETE",
                 "/v13/deployments/${SdkClient.encodePathSegment(id, name = "id")}",
                 config = clientConfig,
-                query = mapOf(
-                    "url" to SdkClient.queryValue(url),
-                    "teamId" to SdkClient.queryValue(teamId),
-                    "slug" to SdkClient.queryValue(slug)
-                ),
+                query =
+                    mapOf(
+                        "url" to SdkClient.queryValue(url),
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
                 operationId = "deleteDeployment",
-                options = options
+                options = options,
             )
         )
     }

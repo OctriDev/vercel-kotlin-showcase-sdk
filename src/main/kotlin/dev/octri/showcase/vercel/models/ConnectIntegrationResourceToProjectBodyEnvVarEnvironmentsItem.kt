@@ -14,10 +14,13 @@ import com.fasterxml.jackson.databind.ObjectMapper
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import com.fasterxml.jackson.databind.exc.MismatchedInputException
 
-@JsonDeserialize(using = ConnectIntegrationResourceToProjectBodyEnvVarEnvironmentsItem.Deserializer::class)
+@JsonDeserialize(
+    using = ConnectIntegrationResourceToProjectBodyEnvVarEnvironmentsItem.Deserializer::class
+)
 sealed interface ConnectIntegrationResourceToProjectBodyEnvVarEnvironmentsItem {
     /** Chooses the branch this payload is shaped like. */
-    class Deserializer : JsonDeserializer<ConnectIntegrationResourceToProjectBodyEnvVarEnvironmentsItem>() {
+    class Deserializer :
+        JsonDeserializer<ConnectIntegrationResourceToProjectBodyEnvVarEnvironmentsItem>() {
         override fun deserialize(
             parser: JsonParser,
             context: DeserializationContext,
@@ -25,19 +28,25 @@ sealed interface ConnectIntegrationResourceToProjectBodyEnvVarEnvironmentsItem {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    ConnectIntegrationResourceToProjectBodyEnvVarEnvironmentsItem::class.java,
-                    "no ConnectIntegrationResourceToProjectBodyEnvVarEnvironmentsItem branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        ConnectIntegrationResourceToProjectBodyEnvVarEnvironmentsItem::class.java,
+                        "no ConnectIntegrationResourceToProjectBodyEnvVarEnvironmentsItem branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class StringValue(@get:JsonValue val value: String) : ConnectIntegrationResourceToProjectBodyEnvVarEnvironmentsItem
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class StringValue(@get:JsonValue val value: String) :
+        ConnectIntegrationResourceToProjectBodyEnvVarEnvironmentsItem
 
     companion object {
-        fun of(value: String): ConnectIntegrationResourceToProjectBodyEnvVarEnvironmentsItem = StringValue(value)
+        fun of(value: String): ConnectIntegrationResourceToProjectBodyEnvVarEnvironmentsItem =
+            StringValue(value)
     }
 }

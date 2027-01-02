@@ -6,147 +6,165 @@ package dev.octri.showcase.vercel.models
 import com.fasterxml.jackson.annotation.JsonCreator
 import com.fasterxml.jackson.annotation.JsonValue
 
-class GetDeploymentsResponseDeploymentsItemChecksDeploymentAliasStateEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class GetDeploymentsResponseDeploymentsItemChecksDeploymentAliasStateEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is GetDeploymentsResponseDeploymentsItemChecksDeploymentAliasStateEnum && value == other.value
+        other is GetDeploymentsResponseDeploymentsItemChecksDeploymentAliasStateEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val FAILED = GetDeploymentsResponseDeploymentsItemChecksDeploymentAliasStateEnum("failed")
-        @JvmField val PENDING = GetDeploymentsResponseDeploymentsItemChecksDeploymentAliasStateEnum("pending")
-        @JvmField val SUCCEEDED = GetDeploymentsResponseDeploymentsItemChecksDeploymentAliasStateEnum("succeeded")
+        @JvmField
+        val FAILED = GetDeploymentsResponseDeploymentsItemChecksDeploymentAliasStateEnum("failed")
+        @JvmField
+        val PENDING = GetDeploymentsResponseDeploymentsItemChecksDeploymentAliasStateEnum("pending")
+        @JvmField
+        val SUCCEEDED =
+            GetDeploymentsResponseDeploymentsItemChecksDeploymentAliasStateEnum("succeeded")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = GetDeploymentsResponseDeploymentsItemChecksDeploymentAliasStateEnum(value)
+        fun fromValue(value: String) =
+            GetDeploymentsResponseDeploymentsItemChecksDeploymentAliasStateEnum(value)
     }
 }
 
-/**
- * Conclusion for checks
- */
-class GetDeploymentsResponseDeploymentsItemChecksConclusionEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** Conclusion for checks */
+class GetDeploymentsResponseDeploymentsItemChecksConclusionEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is GetDeploymentsResponseDeploymentsItemChecksConclusionEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val CANCELED = GetDeploymentsResponseDeploymentsItemChecksConclusionEnum("canceled")
+        @JvmField
+        val CANCELED = GetDeploymentsResponseDeploymentsItemChecksConclusionEnum("canceled")
         @JvmField val FAILED = GetDeploymentsResponseDeploymentsItemChecksConclusionEnum("failed")
         @JvmField val SKIPPED = GetDeploymentsResponseDeploymentsItemChecksConclusionEnum("skipped")
-        @JvmField val SUCCEEDED = GetDeploymentsResponseDeploymentsItemChecksConclusionEnum("succeeded")
+        @JvmField
+        val SUCCEEDED = GetDeploymentsResponseDeploymentsItemChecksConclusionEnum("succeeded")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = GetDeploymentsResponseDeploymentsItemChecksConclusionEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            GetDeploymentsResponseDeploymentsItemChecksConclusionEnum(value)
     }
 }
 
-/**
- * State of all registered checks
- */
-class GetDeploymentsResponseDeploymentsItemChecksStateEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** State of all registered checks */
+class GetDeploymentsResponseDeploymentsItemChecksStateEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is GetDeploymentsResponseDeploymentsItemChecksStateEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField val COMPLETED = GetDeploymentsResponseDeploymentsItemChecksStateEnum("completed")
-        @JvmField val REGISTERED = GetDeploymentsResponseDeploymentsItemChecksStateEnum("registered")
+        @JvmField
+        val REGISTERED = GetDeploymentsResponseDeploymentsItemChecksStateEnum("registered")
         @JvmField val RUNNING = GetDeploymentsResponseDeploymentsItemChecksStateEnum("running")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = GetDeploymentsResponseDeploymentsItemChecksStateEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = GetDeploymentsResponseDeploymentsItemChecksStateEnum(value)
     }
 }
 
 /**
- * Principal type of the deployment creator. Defaults to `"user"` if absent (legacy deployments created before principal
- * attribution was recorded).
+ * Principal type of the deployment creator. Defaults to `"user"` if absent (legacy deployments
+ * created before principal attribution was recorded).
  */
-class GetDeploymentsResponseDeploymentsItemCreatorTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class GetDeploymentsResponseDeploymentsItemCreatorTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is GetDeploymentsResponseDeploymentsItemCreatorTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField val APP = GetDeploymentsResponseDeploymentsItemCreatorTypeEnum("app")
-        @JvmField val INTEGRATION = GetDeploymentsResponseDeploymentsItemCreatorTypeEnum("integration")
+        @JvmField
+        val INTEGRATION = GetDeploymentsResponseDeploymentsItemCreatorTypeEnum("integration")
         @JvmField val SYSTEM = GetDeploymentsResponseDeploymentsItemCreatorTypeEnum("system")
         @JvmField val USER = GetDeploymentsResponseDeploymentsItemCreatorTypeEnum("user")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = GetDeploymentsResponseDeploymentsItemCreatorTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = GetDeploymentsResponseDeploymentsItemCreatorTypeEnum(value)
     }
 }
 
-/**
- * Current provisioning state
- */
-class GetDeploymentsResponseDeploymentsItemManualProvisioningStateEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** Current provisioning state */
+class GetDeploymentsResponseDeploymentsItemManualProvisioningStateEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is GetDeploymentsResponseDeploymentsItemManualProvisioningStateEnum && value == other.value
+        other is GetDeploymentsResponseDeploymentsItemManualProvisioningStateEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val COMPLETE = GetDeploymentsResponseDeploymentsItemManualProvisioningStateEnum("COMPLETE")
-        @JvmField val PENDING = GetDeploymentsResponseDeploymentsItemManualProvisioningStateEnum("PENDING")
-        @JvmField val TIMEOUT = GetDeploymentsResponseDeploymentsItemManualProvisioningStateEnum("TIMEOUT")
+        @JvmField
+        val COMPLETE = GetDeploymentsResponseDeploymentsItemManualProvisioningStateEnum("COMPLETE")
+        @JvmField
+        val PENDING = GetDeploymentsResponseDeploymentsItemManualProvisioningStateEnum("PENDING")
+        @JvmField
+        val TIMEOUT = GetDeploymentsResponseDeploymentsItemManualProvisioningStateEnum("TIMEOUT")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = GetDeploymentsResponseDeploymentsItemManualProvisioningStateEnum(value)
+        fun fromValue(value: String) =
+            GetDeploymentsResponseDeploymentsItemManualProvisioningStateEnum(value)
     }
 }
 
-/**
- * Indicates if the deployment encountered an out-of-memory error.
- */
-class GetDeploymentsResponseDeploymentsItemOomReportEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** Indicates if the deployment encountered an out-of-memory error. */
+class GetDeploymentsResponseDeploymentsItemOomReportEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is GetDeploymentsResponseDeploymentsItemOomReportEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val OUT_OF_MEMORY = GetDeploymentsResponseDeploymentsItemOomReportEnum("out-of-memory")
+        @JvmField
+        val OUT_OF_MEMORY = GetDeploymentsResponseDeploymentsItemOomReportEnum("out-of-memory")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = GetDeploymentsResponseDeploymentsItemOomReportEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = GetDeploymentsResponseDeploymentsItemOomReportEnum(value)
     }
 }
 
-/**
- * Whether the value is an opaque identifier or a URL.
- */
-class GetDeploymentsResponseDeploymentsItemPlatformOriginTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** Whether the value is an opaque identifier or a URL. */
+class GetDeploymentsResponseDeploymentsItemPlatformOriginTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is GetDeploymentsResponseDeploymentsItemPlatformOriginTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -155,137 +173,242 @@ class GetDeploymentsResponseDeploymentsItemPlatformOriginTypeEnum private constr
         @JvmField val URL = GetDeploymentsResponseDeploymentsItemPlatformOriginTypeEnum("url")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = GetDeploymentsResponseDeploymentsItemPlatformOriginTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            GetDeploymentsResponseDeploymentsItemPlatformOriginTypeEnum(value)
     }
 }
 
-class GetDeploymentsResponseDeploymentsItemProjectSettingsFrameworkEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class GetDeploymentsResponseDeploymentsItemProjectSettingsFrameworkEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is GetDeploymentsResponseDeploymentsItemProjectSettingsFrameworkEnum && value == other.value
+        other is GetDeploymentsResponseDeploymentsItemProjectSettingsFrameworkEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val ACTIX_WEB = GetDeploymentsResponseDeploymentsItemProjectSettingsFrameworkEnum("actix-web")
-        @JvmField val ANGULAR = GetDeploymentsResponseDeploymentsItemProjectSettingsFrameworkEnum("angular")
+        @JvmField
+        val ACTIX_WEB =
+            GetDeploymentsResponseDeploymentsItemProjectSettingsFrameworkEnum("actix-web")
+        @JvmField
+        val ANGULAR = GetDeploymentsResponseDeploymentsItemProjectSettingsFrameworkEnum("angular")
         @JvmField val ASH = GetDeploymentsResponseDeploymentsItemProjectSettingsFrameworkEnum("ash")
-        @JvmField val ASTRO = GetDeploymentsResponseDeploymentsItemProjectSettingsFrameworkEnum("astro")
-        @JvmField val AXUM = GetDeploymentsResponseDeploymentsItemProjectSettingsFrameworkEnum("axum")
-        @JvmField val BLITZJS = GetDeploymentsResponseDeploymentsItemProjectSettingsFrameworkEnum("blitzjs")
-        @JvmField val BRUNCH = GetDeploymentsResponseDeploymentsItemProjectSettingsFrameworkEnum("brunch")
+        @JvmField
+        val ASTRO = GetDeploymentsResponseDeploymentsItemProjectSettingsFrameworkEnum("astro")
+        @JvmField
+        val AXUM = GetDeploymentsResponseDeploymentsItemProjectSettingsFrameworkEnum("axum")
+        @JvmField
+        val BLITZJS = GetDeploymentsResponseDeploymentsItemProjectSettingsFrameworkEnum("blitzjs")
+        @JvmField
+        val BRUNCH = GetDeploymentsResponseDeploymentsItemProjectSettingsFrameworkEnum("brunch")
         @JvmField val BUN = GetDeploymentsResponseDeploymentsItemProjectSettingsFrameworkEnum("bun")
-        @JvmField val CONTAINER = GetDeploymentsResponseDeploymentsItemProjectSettingsFrameworkEnum("container")
         @JvmField
-        val CREATE_REACT_APP = GetDeploymentsResponseDeploymentsItemProjectSettingsFrameworkEnum("create-react-app")
-        @JvmField val DJANGO = GetDeploymentsResponseDeploymentsItemProjectSettingsFrameworkEnum("django")
-        @JvmField val DOCUSAURUS = GetDeploymentsResponseDeploymentsItemProjectSettingsFrameworkEnum("docusaurus")
-        @JvmField val DOCUSAURUS_2 = GetDeploymentsResponseDeploymentsItemProjectSettingsFrameworkEnum("docusaurus-2")
-        @JvmField val DOJO = GetDeploymentsResponseDeploymentsItemProjectSettingsFrameworkEnum("dojo")
-        @JvmField val ELEVENTY = GetDeploymentsResponseDeploymentsItemProjectSettingsFrameworkEnum("eleventy")
-        @JvmField val ELYSIA = GetDeploymentsResponseDeploymentsItemProjectSettingsFrameworkEnum("elysia")
-        @JvmField val EMBER = GetDeploymentsResponseDeploymentsItemProjectSettingsFrameworkEnum("ember")
+        val CONTAINER =
+            GetDeploymentsResponseDeploymentsItemProjectSettingsFrameworkEnum("container")
+        @JvmField
+        val CREATE_REACT_APP =
+            GetDeploymentsResponseDeploymentsItemProjectSettingsFrameworkEnum("create-react-app")
+        @JvmField
+        val DJANGO = GetDeploymentsResponseDeploymentsItemProjectSettingsFrameworkEnum("django")
+        @JvmField
+        val DOCUSAURUS =
+            GetDeploymentsResponseDeploymentsItemProjectSettingsFrameworkEnum("docusaurus")
+        @JvmField
+        val DOCUSAURUS_2 =
+            GetDeploymentsResponseDeploymentsItemProjectSettingsFrameworkEnum("docusaurus-2")
+        @JvmField
+        val DOJO = GetDeploymentsResponseDeploymentsItemProjectSettingsFrameworkEnum("dojo")
+        @JvmField
+        val ELEVENTY = GetDeploymentsResponseDeploymentsItemProjectSettingsFrameworkEnum("eleventy")
+        @JvmField
+        val ELYSIA = GetDeploymentsResponseDeploymentsItemProjectSettingsFrameworkEnum("elysia")
+        @JvmField
+        val EMBER = GetDeploymentsResponseDeploymentsItemProjectSettingsFrameworkEnum("ember")
         @JvmField val EVE = GetDeploymentsResponseDeploymentsItemProjectSettingsFrameworkEnum("eve")
-        @JvmField val EXPRESS = GetDeploymentsResponseDeploymentsItemProjectSettingsFrameworkEnum("express")
-        @JvmField val FACTORY_EVE = GetDeploymentsResponseDeploymentsItemProjectSettingsFrameworkEnum("factory-eve")
-        @JvmField val FASTAPI = GetDeploymentsResponseDeploymentsItemProjectSettingsFrameworkEnum("fastapi")
-        @JvmField val FASTHTML = GetDeploymentsResponseDeploymentsItemProjectSettingsFrameworkEnum("fasthtml")
-        @JvmField val FASTIFY = GetDeploymentsResponseDeploymentsItemProjectSettingsFrameworkEnum("fastify")
-        @JvmField val FLASK = GetDeploymentsResponseDeploymentsItemProjectSettingsFrameworkEnum("flask")
-        @JvmField val GATSBY = GetDeploymentsResponseDeploymentsItemProjectSettingsFrameworkEnum("gatsby")
+        @JvmField
+        val EXPRESS = GetDeploymentsResponseDeploymentsItemProjectSettingsFrameworkEnum("express")
+        @JvmField
+        val FACTORY_EVE =
+            GetDeploymentsResponseDeploymentsItemProjectSettingsFrameworkEnum("factory-eve")
+        @JvmField
+        val FASTAPI = GetDeploymentsResponseDeploymentsItemProjectSettingsFrameworkEnum("fastapi")
+        @JvmField
+        val FASTHTML = GetDeploymentsResponseDeploymentsItemProjectSettingsFrameworkEnum("fasthtml")
+        @JvmField
+        val FASTIFY = GetDeploymentsResponseDeploymentsItemProjectSettingsFrameworkEnum("fastify")
+        @JvmField
+        val FLASK = GetDeploymentsResponseDeploymentsItemProjectSettingsFrameworkEnum("flask")
+        @JvmField
+        val GATSBY = GetDeploymentsResponseDeploymentsItemProjectSettingsFrameworkEnum("gatsby")
         @JvmField val GO = GetDeploymentsResponseDeploymentsItemProjectSettingsFrameworkEnum("go")
-        @JvmField val GRIDSOME = GetDeploymentsResponseDeploymentsItemProjectSettingsFrameworkEnum("gridsome")
+        @JvmField
+        val GRIDSOME = GetDeploymentsResponseDeploymentsItemProjectSettingsFrameworkEnum("gridsome")
         @JvmField val H3 = GetDeploymentsResponseDeploymentsItemProjectSettingsFrameworkEnum("h3")
-        @JvmField val HEXO = GetDeploymentsResponseDeploymentsItemProjectSettingsFrameworkEnum("hexo")
-        @JvmField val HONO = GetDeploymentsResponseDeploymentsItemProjectSettingsFrameworkEnum("hono")
-        @JvmField val HUGO = GetDeploymentsResponseDeploymentsItemProjectSettingsFrameworkEnum("hugo")
-        @JvmField val HYDROGEN = GetDeploymentsResponseDeploymentsItemProjectSettingsFrameworkEnum("hydrogen")
-        @JvmField val IONIC_ANGULAR = GetDeploymentsResponseDeploymentsItemProjectSettingsFrameworkEnum("ionic-angular")
-        @JvmField val IONIC_REACT = GetDeploymentsResponseDeploymentsItemProjectSettingsFrameworkEnum("ionic-react")
-        @JvmField val JEKYLL = GetDeploymentsResponseDeploymentsItemProjectSettingsFrameworkEnum("jekyll")
+        @JvmField
+        val HEXO = GetDeploymentsResponseDeploymentsItemProjectSettingsFrameworkEnum("hexo")
+        @JvmField
+        val HONO = GetDeploymentsResponseDeploymentsItemProjectSettingsFrameworkEnum("hono")
+        @JvmField
+        val HUGO = GetDeploymentsResponseDeploymentsItemProjectSettingsFrameworkEnum("hugo")
+        @JvmField
+        val HYDROGEN = GetDeploymentsResponseDeploymentsItemProjectSettingsFrameworkEnum("hydrogen")
+        @JvmField
+        val IONIC_ANGULAR =
+            GetDeploymentsResponseDeploymentsItemProjectSettingsFrameworkEnum("ionic-angular")
+        @JvmField
+        val IONIC_REACT =
+            GetDeploymentsResponseDeploymentsItemProjectSettingsFrameworkEnum("ionic-react")
+        @JvmField
+        val JEKYLL = GetDeploymentsResponseDeploymentsItemProjectSettingsFrameworkEnum("jekyll")
         @JvmField val KOA = GetDeploymentsResponseDeploymentsItemProjectSettingsFrameworkEnum("koa")
-        @JvmField val MASTRA = GetDeploymentsResponseDeploymentsItemProjectSettingsFrameworkEnum("mastra")
-        @JvmField val MIDDLEMAN = GetDeploymentsResponseDeploymentsItemProjectSettingsFrameworkEnum("middleman")
-        @JvmField val NESTJS = GetDeploymentsResponseDeploymentsItemProjectSettingsFrameworkEnum("nestjs")
-        @JvmField val NEXTJS = GetDeploymentsResponseDeploymentsItemProjectSettingsFrameworkEnum("nextjs")
-        @JvmField val NITRO = GetDeploymentsResponseDeploymentsItemProjectSettingsFrameworkEnum("nitro")
-        @JvmField val NODE = GetDeploymentsResponseDeploymentsItemProjectSettingsFrameworkEnum("node")
-        @JvmField val NUXTJS = GetDeploymentsResponseDeploymentsItemProjectSettingsFrameworkEnum("nuxtjs")
-        @JvmField val PARCEL = GetDeploymentsResponseDeploymentsItemProjectSettingsFrameworkEnum("parcel")
-        @JvmField val POLYMER = GetDeploymentsResponseDeploymentsItemProjectSettingsFrameworkEnum("polymer")
-        @JvmField val PREACT = GetDeploymentsResponseDeploymentsItemProjectSettingsFrameworkEnum("preact")
-        @JvmField val PYTHON = GetDeploymentsResponseDeploymentsItemProjectSettingsFrameworkEnum("python")
-        @JvmField val REACT_ROUTER = GetDeploymentsResponseDeploymentsItemProjectSettingsFrameworkEnum("react-router")
-        @JvmField val REDWOODJS = GetDeploymentsResponseDeploymentsItemProjectSettingsFrameworkEnum("redwoodjs")
-        @JvmField val REMIX = GetDeploymentsResponseDeploymentsItemProjectSettingsFrameworkEnum("remix")
-        @JvmField val RUBY = GetDeploymentsResponseDeploymentsItemProjectSettingsFrameworkEnum("ruby")
-        @JvmField val RUST = GetDeploymentsResponseDeploymentsItemProjectSettingsFrameworkEnum("rust")
-        @JvmField val SABER = GetDeploymentsResponseDeploymentsItemProjectSettingsFrameworkEnum("saber")
-        @JvmField val SANITY = GetDeploymentsResponseDeploymentsItemProjectSettingsFrameworkEnum("sanity")
-        @JvmField val SANITY_V2 = GetDeploymentsResponseDeploymentsItemProjectSettingsFrameworkEnum("sanity-v2")
-        @JvmField val SAPPER = GetDeploymentsResponseDeploymentsItemProjectSettingsFrameworkEnum("sapper")
-        @JvmField val SCULLY = GetDeploymentsResponseDeploymentsItemProjectSettingsFrameworkEnum("scully")
-        @JvmField val SERVICES = GetDeploymentsResponseDeploymentsItemProjectSettingsFrameworkEnum("services")
-        @JvmField val SOLIDSTART = GetDeploymentsResponseDeploymentsItemProjectSettingsFrameworkEnum("solidstart")
-        @JvmField val SOLIDSTART_1 = GetDeploymentsResponseDeploymentsItemProjectSettingsFrameworkEnum("solidstart-1")
-        @JvmField val STENCIL = GetDeploymentsResponseDeploymentsItemProjectSettingsFrameworkEnum("stencil")
-        @JvmField val STORYBOOK = GetDeploymentsResponseDeploymentsItemProjectSettingsFrameworkEnum("storybook")
-        @JvmField val SVELTE = GetDeploymentsResponseDeploymentsItemProjectSettingsFrameworkEnum("svelte")
-        @JvmField val SVELTEKIT = GetDeploymentsResponseDeploymentsItemProjectSettingsFrameworkEnum("sveltekit")
-        @JvmField val SVELTEKIT_1 = GetDeploymentsResponseDeploymentsItemProjectSettingsFrameworkEnum("sveltekit-1")
         @JvmField
-        val TANSTACK_START = GetDeploymentsResponseDeploymentsItemProjectSettingsFrameworkEnum("tanstack-start")
+        val MASTRA = GetDeploymentsResponseDeploymentsItemProjectSettingsFrameworkEnum("mastra")
         @JvmField
-        val TANSTACK_START_LOVABLE = GetDeploymentsResponseDeploymentsItemProjectSettingsFrameworkEnum("tanstack-start-lovable")
-        @JvmField val UMIJS = GetDeploymentsResponseDeploymentsItemProjectSettingsFrameworkEnum("umijs")
-        @JvmField val VITE = GetDeploymentsResponseDeploymentsItemProjectSettingsFrameworkEnum("vite")
-        @JvmField val VITEPRESS = GetDeploymentsResponseDeploymentsItemProjectSettingsFrameworkEnum("vitepress")
+        val MIDDLEMAN =
+            GetDeploymentsResponseDeploymentsItemProjectSettingsFrameworkEnum("middleman")
+        @JvmField
+        val NESTJS = GetDeploymentsResponseDeploymentsItemProjectSettingsFrameworkEnum("nestjs")
+        @JvmField
+        val NEXTJS = GetDeploymentsResponseDeploymentsItemProjectSettingsFrameworkEnum("nextjs")
+        @JvmField
+        val NITRO = GetDeploymentsResponseDeploymentsItemProjectSettingsFrameworkEnum("nitro")
+        @JvmField
+        val NODE = GetDeploymentsResponseDeploymentsItemProjectSettingsFrameworkEnum("node")
+        @JvmField
+        val NUXTJS = GetDeploymentsResponseDeploymentsItemProjectSettingsFrameworkEnum("nuxtjs")
+        @JvmField
+        val PARCEL = GetDeploymentsResponseDeploymentsItemProjectSettingsFrameworkEnum("parcel")
+        @JvmField
+        val POLYMER = GetDeploymentsResponseDeploymentsItemProjectSettingsFrameworkEnum("polymer")
+        @JvmField
+        val PREACT = GetDeploymentsResponseDeploymentsItemProjectSettingsFrameworkEnum("preact")
+        @JvmField
+        val PYTHON = GetDeploymentsResponseDeploymentsItemProjectSettingsFrameworkEnum("python")
+        @JvmField
+        val REACT_ROUTER =
+            GetDeploymentsResponseDeploymentsItemProjectSettingsFrameworkEnum("react-router")
+        @JvmField
+        val REDWOODJS =
+            GetDeploymentsResponseDeploymentsItemProjectSettingsFrameworkEnum("redwoodjs")
+        @JvmField
+        val REMIX = GetDeploymentsResponseDeploymentsItemProjectSettingsFrameworkEnum("remix")
+        @JvmField
+        val RUBY = GetDeploymentsResponseDeploymentsItemProjectSettingsFrameworkEnum("ruby")
+        @JvmField
+        val RUST = GetDeploymentsResponseDeploymentsItemProjectSettingsFrameworkEnum("rust")
+        @JvmField
+        val SABER = GetDeploymentsResponseDeploymentsItemProjectSettingsFrameworkEnum("saber")
+        @JvmField
+        val SANITY = GetDeploymentsResponseDeploymentsItemProjectSettingsFrameworkEnum("sanity")
+        @JvmField
+        val SANITY_V2 =
+            GetDeploymentsResponseDeploymentsItemProjectSettingsFrameworkEnum("sanity-v2")
+        @JvmField
+        val SAPPER = GetDeploymentsResponseDeploymentsItemProjectSettingsFrameworkEnum("sapper")
+        @JvmField
+        val SCULLY = GetDeploymentsResponseDeploymentsItemProjectSettingsFrameworkEnum("scully")
+        @JvmField
+        val SERVICES = GetDeploymentsResponseDeploymentsItemProjectSettingsFrameworkEnum("services")
+        @JvmField
+        val SOLIDSTART =
+            GetDeploymentsResponseDeploymentsItemProjectSettingsFrameworkEnum("solidstart")
+        @JvmField
+        val SOLIDSTART_1 =
+            GetDeploymentsResponseDeploymentsItemProjectSettingsFrameworkEnum("solidstart-1")
+        @JvmField
+        val STENCIL = GetDeploymentsResponseDeploymentsItemProjectSettingsFrameworkEnum("stencil")
+        @JvmField
+        val STORYBOOK =
+            GetDeploymentsResponseDeploymentsItemProjectSettingsFrameworkEnum("storybook")
+        @JvmField
+        val SVELTE = GetDeploymentsResponseDeploymentsItemProjectSettingsFrameworkEnum("svelte")
+        @JvmField
+        val SVELTEKIT =
+            GetDeploymentsResponseDeploymentsItemProjectSettingsFrameworkEnum("sveltekit")
+        @JvmField
+        val SVELTEKIT_1 =
+            GetDeploymentsResponseDeploymentsItemProjectSettingsFrameworkEnum("sveltekit-1")
+        @JvmField
+        val TANSTACK_START =
+            GetDeploymentsResponseDeploymentsItemProjectSettingsFrameworkEnum("tanstack-start")
+        @JvmField
+        val TANSTACK_START_LOVABLE =
+            GetDeploymentsResponseDeploymentsItemProjectSettingsFrameworkEnum(
+                "tanstack-start-lovable"
+            )
+        @JvmField
+        val UMIJS = GetDeploymentsResponseDeploymentsItemProjectSettingsFrameworkEnum("umijs")
+        @JvmField
+        val VITE = GetDeploymentsResponseDeploymentsItemProjectSettingsFrameworkEnum("vite")
+        @JvmField
+        val VITEPRESS =
+            GetDeploymentsResponseDeploymentsItemProjectSettingsFrameworkEnum("vitepress")
         @JvmField val VUE = GetDeploymentsResponseDeploymentsItemProjectSettingsFrameworkEnum("vue")
-        @JvmField val VUEPRESS = GetDeploymentsResponseDeploymentsItemProjectSettingsFrameworkEnum("vuepress")
-        @JvmField val XMCP = GetDeploymentsResponseDeploymentsItemProjectSettingsFrameworkEnum("xmcp")
-        @JvmField val ZOLA = GetDeploymentsResponseDeploymentsItemProjectSettingsFrameworkEnum("zola")
+        @JvmField
+        val VUEPRESS = GetDeploymentsResponseDeploymentsItemProjectSettingsFrameworkEnum("vuepress")
+        @JvmField
+        val XMCP = GetDeploymentsResponseDeploymentsItemProjectSettingsFrameworkEnum("xmcp")
+        @JvmField
+        val ZOLA = GetDeploymentsResponseDeploymentsItemProjectSettingsFrameworkEnum("zola")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = GetDeploymentsResponseDeploymentsItemProjectSettingsFrameworkEnum(value)
+        fun fromValue(value: String) =
+            GetDeploymentsResponseDeploymentsItemProjectSettingsFrameworkEnum(value)
     }
 }
 
-class GetDeploymentsResponseDeploymentsItemProjectSettingsNodeVersionEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class GetDeploymentsResponseDeploymentsItemProjectSettingsNodeVersionEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is GetDeploymentsResponseDeploymentsItemProjectSettingsNodeVersionEnum && value == other.value
+        other is GetDeploymentsResponseDeploymentsItemProjectSettingsNodeVersionEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val V10_X = GetDeploymentsResponseDeploymentsItemProjectSettingsNodeVersionEnum("10.x")
-        @JvmField val V12_X = GetDeploymentsResponseDeploymentsItemProjectSettingsNodeVersionEnum("12.x")
-        @JvmField val V14_X = GetDeploymentsResponseDeploymentsItemProjectSettingsNodeVersionEnum("14.x")
-        @JvmField val V16_X = GetDeploymentsResponseDeploymentsItemProjectSettingsNodeVersionEnum("16.x")
-        @JvmField val V18_X = GetDeploymentsResponseDeploymentsItemProjectSettingsNodeVersionEnum("18.x")
-        @JvmField val V20_X = GetDeploymentsResponseDeploymentsItemProjectSettingsNodeVersionEnum("20.x")
-        @JvmField val V22_X = GetDeploymentsResponseDeploymentsItemProjectSettingsNodeVersionEnum("22.x")
-        @JvmField val V24_X = GetDeploymentsResponseDeploymentsItemProjectSettingsNodeVersionEnum("24.x")
-        @JvmField val V26_X = GetDeploymentsResponseDeploymentsItemProjectSettingsNodeVersionEnum("26.x")
-        @JvmField val V8_10_X = GetDeploymentsResponseDeploymentsItemProjectSettingsNodeVersionEnum("8.10.x")
+        @JvmField
+        val V10_X = GetDeploymentsResponseDeploymentsItemProjectSettingsNodeVersionEnum("10.x")
+        @JvmField
+        val V12_X = GetDeploymentsResponseDeploymentsItemProjectSettingsNodeVersionEnum("12.x")
+        @JvmField
+        val V14_X = GetDeploymentsResponseDeploymentsItemProjectSettingsNodeVersionEnum("14.x")
+        @JvmField
+        val V16_X = GetDeploymentsResponseDeploymentsItemProjectSettingsNodeVersionEnum("16.x")
+        @JvmField
+        val V18_X = GetDeploymentsResponseDeploymentsItemProjectSettingsNodeVersionEnum("18.x")
+        @JvmField
+        val V20_X = GetDeploymentsResponseDeploymentsItemProjectSettingsNodeVersionEnum("20.x")
+        @JvmField
+        val V22_X = GetDeploymentsResponseDeploymentsItemProjectSettingsNodeVersionEnum("22.x")
+        @JvmField
+        val V24_X = GetDeploymentsResponseDeploymentsItemProjectSettingsNodeVersionEnum("24.x")
+        @JvmField
+        val V26_X = GetDeploymentsResponseDeploymentsItemProjectSettingsNodeVersionEnum("26.x")
+        @JvmField
+        val V8_10_X = GetDeploymentsResponseDeploymentsItemProjectSettingsNodeVersionEnum("8.10.x")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = GetDeploymentsResponseDeploymentsItemProjectSettingsNodeVersionEnum(value)
+        fun fromValue(value: String) =
+            GetDeploymentsResponseDeploymentsItemProjectSettingsNodeVersionEnum(value)
     }
 }
 
-class GetDeploymentsResponseDeploymentsItemReadyStateEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class GetDeploymentsResponseDeploymentsItemReadyStateEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is GetDeploymentsResponseDeploymentsItemReadyStateEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -295,26 +418,29 @@ class GetDeploymentsResponseDeploymentsItemReadyStateEnum private constructor(
         @JvmField val CANCELED = GetDeploymentsResponseDeploymentsItemReadyStateEnum("CANCELED")
         @JvmField val DELETED = GetDeploymentsResponseDeploymentsItemReadyStateEnum("DELETED")
         @JvmField val ERROR = GetDeploymentsResponseDeploymentsItemReadyStateEnum("ERROR")
-        @JvmField val INITIALIZING = GetDeploymentsResponseDeploymentsItemReadyStateEnum("INITIALIZING")
+        @JvmField
+        val INITIALIZING = GetDeploymentsResponseDeploymentsItemReadyStateEnum("INITIALIZING")
         @JvmField val QUEUED = GetDeploymentsResponseDeploymentsItemReadyStateEnum("QUEUED")
         @JvmField val READY = GetDeploymentsResponseDeploymentsItemReadyStateEnum("READY")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = GetDeploymentsResponseDeploymentsItemReadyStateEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = GetDeploymentsResponseDeploymentsItemReadyStateEnum(value)
     }
 }
 
 /**
- * Substate of deployment when readyState is 'READY' Tracks whether or not deployment has seen production traffic: -
- * STAGED: never seen production traffic - ROLLING: in the process of gradually transitioning production traffic -
- * PROMOTED: has seen production traffic
+ * Substate of deployment when readyState is 'READY' Tracks whether or not deployment has seen
+ * production traffic: - STAGED: never seen production traffic - ROLLING: in the process of
+ * gradually transitioning production traffic - PROMOTED: has seen production traffic
  */
-class GetDeploymentsResponseDeploymentsItemReadySubstateEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class GetDeploymentsResponseDeploymentsItemReadySubstateEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is GetDeploymentsResponseDeploymentsItemReadySubstateEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -324,93 +450,104 @@ class GetDeploymentsResponseDeploymentsItemReadySubstateEnum private constructor
         @JvmField val STAGED = GetDeploymentsResponseDeploymentsItemReadySubstateEnum("STAGED")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = GetDeploymentsResponseDeploymentsItemReadySubstateEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = GetDeploymentsResponseDeploymentsItemReadySubstateEnum(value)
     }
 }
 
-/**
- * The NSNB decision code for the seat block. Future change: We should consolidate block types.
- */
-class GetDeploymentsResponseDeploymentsItemSeatBlockBlockCodeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The NSNB decision code for the seat block. Future change: We should consolidate block types. */
+class GetDeploymentsResponseDeploymentsItemSeatBlockBlockCodeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is GetDeploymentsResponseDeploymentsItemSeatBlockBlockCodeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val COMMIT_AUTHOR_REQUIRED = GetDeploymentsResponseDeploymentsItemSeatBlockBlockCodeEnum("COMMIT_AUTHOR_REQUIRED")
+        val COMMIT_AUTHOR_REQUIRED =
+            GetDeploymentsResponseDeploymentsItemSeatBlockBlockCodeEnum("COMMIT_AUTHOR_REQUIRED")
         @JvmField
-        val TEAM_ACCESS_REQUIRED = GetDeploymentsResponseDeploymentsItemSeatBlockBlockCodeEnum("TEAM_ACCESS_REQUIRED")
+        val TEAM_ACCESS_REQUIRED =
+            GetDeploymentsResponseDeploymentsItemSeatBlockBlockCodeEnum("TEAM_ACCESS_REQUIRED")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = GetDeploymentsResponseDeploymentsItemSeatBlockBlockCodeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            GetDeploymentsResponseDeploymentsItemSeatBlockBlockCodeEnum(value)
     }
 }
 
-/**
- * The git provider type associated with gitUserId.
- */
-class GetDeploymentsResponseDeploymentsItemSeatBlockGitProviderEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The git provider type associated with gitUserId. */
+class GetDeploymentsResponseDeploymentsItemSeatBlockGitProviderEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is GetDeploymentsResponseDeploymentsItemSeatBlockGitProviderEnum && value == other.value
+        other is GetDeploymentsResponseDeploymentsItemSeatBlockGitProviderEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val BITBUCKET = GetDeploymentsResponseDeploymentsItemSeatBlockGitProviderEnum("bitbucket")
-        @JvmField val GITHUB = GetDeploymentsResponseDeploymentsItemSeatBlockGitProviderEnum("github")
-        @JvmField val GITLAB = GetDeploymentsResponseDeploymentsItemSeatBlockGitProviderEnum("gitlab")
+        @JvmField
+        val BITBUCKET = GetDeploymentsResponseDeploymentsItemSeatBlockGitProviderEnum("bitbucket")
+        @JvmField
+        val GITHUB = GetDeploymentsResponseDeploymentsItemSeatBlockGitProviderEnum("github")
+        @JvmField
+        val GITLAB = GetDeploymentsResponseDeploymentsItemSeatBlockGitProviderEnum("gitlab")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = GetDeploymentsResponseDeploymentsItemSeatBlockGitProviderEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            GetDeploymentsResponseDeploymentsItemSeatBlockGitProviderEnum(value)
     }
 }
 
-/**
- * The source of the deployment.
- */
-class GetDeploymentsResponseDeploymentsItemSourceEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The source of the deployment. */
+class GetDeploymentsResponseDeploymentsItemSourceEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is GetDeploymentsResponseDeploymentsItemSourceEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val API_TRIGGER_GIT_DEPLOY = GetDeploymentsResponseDeploymentsItemSourceEnum("api-trigger-git-deploy")
+        @JvmField
+        val API_TRIGGER_GIT_DEPLOY =
+            GetDeploymentsResponseDeploymentsItemSourceEnum("api-trigger-git-deploy")
         @JvmField val CLI = GetDeploymentsResponseDeploymentsItemSourceEnum("cli")
         @JvmField val CLONE_REPO = GetDeploymentsResponseDeploymentsItemSourceEnum("clone/repo")
         @JvmField val DROP = GetDeploymentsResponseDeploymentsItemSourceEnum("drop")
         @JvmField val GIT = GetDeploymentsResponseDeploymentsItemSourceEnum("git")
-        @JvmField val GIT_DEPLOY_HOOK = GetDeploymentsResponseDeploymentsItemSourceEnum("git-deploy-hook")
+        @JvmField
+        val GIT_DEPLOY_HOOK = GetDeploymentsResponseDeploymentsItemSourceEnum("git-deploy-hook")
         @JvmField val IMPORT = GetDeploymentsResponseDeploymentsItemSourceEnum("import")
         @JvmField val IMPORT_REPO = GetDeploymentsResponseDeploymentsItemSourceEnum("import/repo")
         @JvmField val REDEPLOY = GetDeploymentsResponseDeploymentsItemSourceEnum("redeploy")
         @JvmField val V0_WEB = GetDeploymentsResponseDeploymentsItemSourceEnum("v0-web")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = GetDeploymentsResponseDeploymentsItemSourceEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = GetDeploymentsResponseDeploymentsItemSourceEnum(value)
     }
 }
 
-/**
- * In which state is the deployment.
- */
-class GetDeploymentsResponseDeploymentsItemStateEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** In which state is the deployment. */
+class GetDeploymentsResponseDeploymentsItemStateEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is GetDeploymentsResponseDeploymentsItemStateEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -425,19 +562,19 @@ class GetDeploymentsResponseDeploymentsItemStateEnum private constructor(
         @JvmField val READY = GetDeploymentsResponseDeploymentsItemStateEnum("READY")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = GetDeploymentsResponseDeploymentsItemStateEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = GetDeploymentsResponseDeploymentsItemStateEnum(value)
     }
 }
 
-/**
- * On which environment has the deployment been deployed to.
- */
-class GetDeploymentsResponseDeploymentsItemTargetEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** On which environment has the deployment been deployed to. */
+class GetDeploymentsResponseDeploymentsItemTargetEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is GetDeploymentsResponseDeploymentsItemTargetEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -446,19 +583,19 @@ class GetDeploymentsResponseDeploymentsItemTargetEnum private constructor(
         @JvmField val STAGING = GetDeploymentsResponseDeploymentsItemTargetEnum("staging")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = GetDeploymentsResponseDeploymentsItemTargetEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = GetDeploymentsResponseDeploymentsItemTargetEnum(value)
     }
 }
 
-/**
- * The type of the deployment.
- */
-class GetDeploymentsResponseDeploymentsItemTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The type of the deployment. */
+class GetDeploymentsResponseDeploymentsItemTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is GetDeploymentsResponseDeploymentsItemTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -466,6 +603,7 @@ class GetDeploymentsResponseDeploymentsItemTypeEnum private constructor(
         @JvmField val LAMBDAS = GetDeploymentsResponseDeploymentsItemTypeEnum("LAMBDAS")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = GetDeploymentsResponseDeploymentsItemTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = GetDeploymentsResponseDeploymentsItemTypeEnum(value)
     }
 }

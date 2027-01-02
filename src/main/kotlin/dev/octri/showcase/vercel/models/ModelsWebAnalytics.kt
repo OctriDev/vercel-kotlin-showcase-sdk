@@ -30,20 +30,24 @@ sealed interface AggregateEventsBy {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
                 else -> Value(mapper.convertValue(node, object : TypeReference<Any>() {}))
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class StringValue(@get:JsonValue val value: String) : AggregateEventsBy
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class Value(@get:JsonValue val value: Any) : AggregateEventsBy
 
     companion object {
         fun of(value: String): AggregateEventsBy = StringValue(value)
+
         fun of(value: Any): AggregateEventsBy = Value(value)
     }
 }
@@ -59,19 +63,27 @@ sealed interface AggregateEventsResponseData {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isArray -> ListValue(
-                    mapper.convertValue(node, object : TypeReference<List<Map<String, Any>>>() {})
-                )
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    AggregateEventsResponseData::class.java,
-                    "no AggregateEventsResponseData branch accepts this payload")
+                node.isArray ->
+                    ListValue(
+                        mapper.convertValue(
+                            node,
+                            object : TypeReference<List<Map<String, Any>>>() {},
+                        )
+                    )
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        AggregateEventsResponseData::class.java,
+                        "no AggregateEventsResponseData branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class ListValue(@get:JsonValue val value: List<Map<String, Any>>) : AggregateEventsResponseData
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class ListValue(@get:JsonValue val value: List<Map<String, Any>>) :
+        AggregateEventsResponseData
 
     companion object {
         fun of(value: List<Map<String, Any>>): AggregateEventsResponseData = ListValue(value)
@@ -79,8 +91,8 @@ sealed interface AggregateEventsResponseData {
 }
 
 /**
- * Timestamp in milliseconds, or a valid Date string. Selects data from (including) this date and time. Will be adjusted
- * according to the desired time granularity.
+ * Timestamp in milliseconds, or a valid Date string. Selects data from (including) this date and
+ * time. Will be adjusted according to the desired time granularity.
  */
 @JsonDeserialize(using = AggregateEventsSince.Deserializer::class)
 sealed interface AggregateEventsSince {
@@ -93,29 +105,38 @@ sealed interface AggregateEventsSince {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isNumber -> DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser, AggregateEventsSince::class.java, "no AggregateEventsSince branch accepts this payload")
+                node.isNumber ->
+                    DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        AggregateEventsSince::class.java,
+                        "no AggregateEventsSince branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class DoubleValue(@get:JsonValue val value: Double) : AggregateEventsSince
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class StringValue(@get:JsonValue val value: String) : AggregateEventsSince
 
     companion object {
         fun of(value: Double): AggregateEventsSince = DoubleValue(value)
+
         fun of(value: String): AggregateEventsSince = StringValue(value)
     }
 }
 
 /**
- * Timestamp in milliseconds, or a valid Date string. Selects data until (including) this date. Will be adjusted
- * according to the desired time granularity.
+ * Timestamp in milliseconds, or a valid Date string. Selects data until (including) this date. Will
+ * be adjusted according to the desired time granularity.
  */
 @JsonDeserialize(using = AggregateEventsUntil.Deserializer::class)
 sealed interface AggregateEventsUntil {
@@ -128,22 +149,31 @@ sealed interface AggregateEventsUntil {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isNumber -> DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser, AggregateEventsUntil::class.java, "no AggregateEventsUntil branch accepts this payload")
+                node.isNumber ->
+                    DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        AggregateEventsUntil::class.java,
+                        "no AggregateEventsUntil branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class DoubleValue(@get:JsonValue val value: Double) : AggregateEventsUntil
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class StringValue(@get:JsonValue val value: String) : AggregateEventsUntil
 
     companion object {
         fun of(value: Double): AggregateEventsUntil = DoubleValue(value)
+
         fun of(value: String): AggregateEventsUntil = StringValue(value)
     }
 }
@@ -159,20 +189,24 @@ sealed interface AggregatePageviewsBy {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
                 else -> Value(mapper.convertValue(node, object : TypeReference<Any>() {}))
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class StringValue(@get:JsonValue val value: String) : AggregatePageviewsBy
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class Value(@get:JsonValue val value: Any) : AggregatePageviewsBy
 
     companion object {
         fun of(value: String): AggregatePageviewsBy = StringValue(value)
+
         fun of(value: Any): AggregatePageviewsBy = Value(value)
     }
 }
@@ -188,19 +222,27 @@ sealed interface AggregatePageviewsResponseData {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isArray -> ListValue(
-                    mapper.convertValue(node, object : TypeReference<List<Map<String, Any>>>() {})
-                )
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    AggregatePageviewsResponseData::class.java,
-                    "no AggregatePageviewsResponseData branch accepts this payload")
+                node.isArray ->
+                    ListValue(
+                        mapper.convertValue(
+                            node,
+                            object : TypeReference<List<Map<String, Any>>>() {},
+                        )
+                    )
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        AggregatePageviewsResponseData::class.java,
+                        "no AggregatePageviewsResponseData branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class ListValue(@get:JsonValue val value: List<Map<String, Any>>) : AggregatePageviewsResponseData
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class ListValue(@get:JsonValue val value: List<Map<String, Any>>) :
+        AggregatePageviewsResponseData
 
     companion object {
         fun of(value: List<Map<String, Any>>): AggregatePageviewsResponseData = ListValue(value)
@@ -208,8 +250,8 @@ sealed interface AggregatePageviewsResponseData {
 }
 
 /**
- * Timestamp in milliseconds, or a valid Date string. Selects data from (including) this date and time. Will be adjusted
- * according to the desired time granularity.
+ * Timestamp in milliseconds, or a valid Date string. Selects data from (including) this date and
+ * time. Will be adjusted according to the desired time granularity.
  */
 @JsonDeserialize(using = AggregatePageviewsSince.Deserializer::class)
 sealed interface AggregatePageviewsSince {
@@ -222,31 +264,38 @@ sealed interface AggregatePageviewsSince {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isNumber -> DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    AggregatePageviewsSince::class.java,
-                    "no AggregatePageviewsSince branch accepts this payload")
+                node.isNumber ->
+                    DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        AggregatePageviewsSince::class.java,
+                        "no AggregatePageviewsSince branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class DoubleValue(@get:JsonValue val value: Double) : AggregatePageviewsSince
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class StringValue(@get:JsonValue val value: String) : AggregatePageviewsSince
 
     companion object {
         fun of(value: Double): AggregatePageviewsSince = DoubleValue(value)
+
         fun of(value: String): AggregatePageviewsSince = StringValue(value)
     }
 }
 
 /**
- * Timestamp in milliseconds, or a valid Date string. Selects data until (including) this date. Will be adjusted
- * according to the desired time granularity.
+ * Timestamp in milliseconds, or a valid Date string. Selects data until (including) this date. Will
+ * be adjusted according to the desired time granularity.
  */
 @JsonDeserialize(using = AggregatePageviewsUntil.Deserializer::class)
 sealed interface AggregatePageviewsUntil {
@@ -259,29 +308,37 @@ sealed interface AggregatePageviewsUntil {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isNumber -> DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    AggregatePageviewsUntil::class.java,
-                    "no AggregatePageviewsUntil branch accepts this payload")
+                node.isNumber ->
+                    DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        AggregatePageviewsUntil::class.java,
+                        "no AggregatePageviewsUntil branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class DoubleValue(@get:JsonValue val value: Double) : AggregatePageviewsUntil
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class StringValue(@get:JsonValue val value: String) : AggregatePageviewsUntil
 
     companion object {
         fun of(value: Double): AggregatePageviewsUntil = DoubleValue(value)
+
         fun of(value: String): AggregatePageviewsUntil = StringValue(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class CountEventsResponseDataWithBrowserName(
     val browserName: String,
     val country: String,
@@ -302,29 +359,30 @@ data class CountEventsResponseDataWithBrowserName(
     val utmMedium: String,
     val utmSource: String,
     val utmTerm: String,
-    val visitorId: String
+    val visitorId: String,
 ) : SdkResource(), SdkOpenBranch, CountEventsResponseData {
     @field:JsonAnySetter
     @get:JsonAnyGetter
     override val additionalProperties: MutableMap<String, Any?> = linkedMapOf()
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class CountEventsResponseDataWithCount(
     val count: Double,
-    val visitors: Double
+    val visitors: Double,
 ) : SdkResource(), CountEventsResponseData
 
 @JsonTypeInfo(use = JsonTypeInfo.Id.DEDUCTION)
 @JsonSubTypes(
     JsonSubTypes.Type(value = CountEventsResponseDataWithBrowserName::class),
-    JsonSubTypes.Type(value = CountEventsResponseDataWithCount::class)
+    JsonSubTypes.Type(value = CountEventsResponseDataWithCount::class),
 )
 sealed interface CountEventsResponseData
 
 /**
- * Timestamp in milliseconds, or a valid Date string. Selects data from (including) this date and time. Will be adjusted
- * according to the desired time granularity.
+ * Timestamp in milliseconds, or a valid Date string. Selects data from (including) this date and
+ * time. Will be adjusted according to the desired time granularity.
  */
 @JsonDeserialize(using = CountEventsSince.Deserializer::class)
 sealed interface CountEventsSince {
@@ -337,29 +395,38 @@ sealed interface CountEventsSince {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isNumber -> DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser, CountEventsSince::class.java, "no CountEventsSince branch accepts this payload")
+                node.isNumber ->
+                    DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        CountEventsSince::class.java,
+                        "no CountEventsSince branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class DoubleValue(@get:JsonValue val value: Double) : CountEventsSince
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class StringValue(@get:JsonValue val value: String) : CountEventsSince
 
     companion object {
         fun of(value: Double): CountEventsSince = DoubleValue(value)
+
         fun of(value: String): CountEventsSince = StringValue(value)
     }
 }
 
 /**
- * Timestamp in milliseconds, or a valid Date string. Selects data until (including) this date. Will be adjusted
- * according to the desired time granularity.
+ * Timestamp in milliseconds, or a valid Date string. Selects data until (including) this date. Will
+ * be adjusted according to the desired time granularity.
  */
 @JsonDeserialize(using = CountEventsUntil.Deserializer::class)
 sealed interface CountEventsUntil {
@@ -372,27 +439,37 @@ sealed interface CountEventsUntil {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isNumber -> DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser, CountEventsUntil::class.java, "no CountEventsUntil branch accepts this payload")
+                node.isNumber ->
+                    DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        CountEventsUntil::class.java,
+                        "no CountEventsUntil branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class DoubleValue(@get:JsonValue val value: Double) : CountEventsUntil
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class StringValue(@get:JsonValue val value: String) : CountEventsUntil
 
     companion object {
         fun of(value: Double): CountEventsUntil = DoubleValue(value)
+
         fun of(value: String): CountEventsUntil = StringValue(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class CountPageviewsResponseDataWithBrowserName(
     val browserName: String,
     val country: String,
@@ -411,29 +488,30 @@ data class CountPageviewsResponseDataWithBrowserName(
     val utmMedium: String,
     val utmSource: String,
     val utmTerm: String,
-    val visitorId: String
+    val visitorId: String,
 ) : SdkResource(), SdkOpenBranch, CountPageviewsResponseData {
     @field:JsonAnySetter
     @get:JsonAnyGetter
     override val additionalProperties: MutableMap<String, Any?> = linkedMapOf()
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class CountPageviewsResponseDataWithPageviews(
     val pageviews: Double,
-    val visitors: Double
+    val visitors: Double,
 ) : SdkResource(), CountPageviewsResponseData
 
 @JsonTypeInfo(use = JsonTypeInfo.Id.DEDUCTION)
 @JsonSubTypes(
     JsonSubTypes.Type(value = CountPageviewsResponseDataWithBrowserName::class),
-    JsonSubTypes.Type(value = CountPageviewsResponseDataWithPageviews::class)
+    JsonSubTypes.Type(value = CountPageviewsResponseDataWithPageviews::class),
 )
 sealed interface CountPageviewsResponseData
 
 /**
- * Timestamp in milliseconds, or a valid Date string. Selects data from (including) this date and time. Will be adjusted
- * according to the desired time granularity.
+ * Timestamp in milliseconds, or a valid Date string. Selects data from (including) this date and
+ * time. Will be adjusted according to the desired time granularity.
  */
 @JsonDeserialize(using = CountPageviewsSince.Deserializer::class)
 sealed interface CountPageviewsSince {
@@ -446,29 +524,38 @@ sealed interface CountPageviewsSince {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isNumber -> DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser, CountPageviewsSince::class.java, "no CountPageviewsSince branch accepts this payload")
+                node.isNumber ->
+                    DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        CountPageviewsSince::class.java,
+                        "no CountPageviewsSince branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class DoubleValue(@get:JsonValue val value: Double) : CountPageviewsSince
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class StringValue(@get:JsonValue val value: String) : CountPageviewsSince
 
     companion object {
         fun of(value: Double): CountPageviewsSince = DoubleValue(value)
+
         fun of(value: String): CountPageviewsSince = StringValue(value)
     }
 }
 
 /**
- * Timestamp in milliseconds, or a valid Date string. Selects data until (including) this date. Will be adjusted
- * according to the desired time granularity.
+ * Timestamp in milliseconds, or a valid Date string. Selects data until (including) this date. Will
+ * be adjusted according to the desired time granularity.
  */
 @JsonDeserialize(using = CountPageviewsUntil.Deserializer::class)
 sealed interface CountPageviewsUntil {
@@ -481,22 +568,31 @@ sealed interface CountPageviewsUntil {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isNumber -> DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser, CountPageviewsUntil::class.java, "no CountPageviewsUntil branch accepts this payload")
+                node.isNumber ->
+                    DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        CountPageviewsUntil::class.java,
+                        "no CountPageviewsUntil branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class DoubleValue(@get:JsonValue val value: Double) : CountPageviewsUntil
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class StringValue(@get:JsonValue val value: String) : CountPageviewsUntil
 
     companion object {
         fun of(value: Double): CountPageviewsUntil = DoubleValue(value)
+
         fun of(value: String): CountPageviewsUntil = StringValue(value)
     }
 }

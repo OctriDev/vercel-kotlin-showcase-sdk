@@ -10,23 +10,19 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import dev.octri.showcase.vercel.SdkResource
 
 /**
- * This object contains information related to the pagination of the current request, including the necessary parameters
- * to get the next or previous page of data.
+ * This object contains information related to the pagination of the current request, including the
+ * necessary parameters to get the next or previous page of data.
  */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class Pagination(
-    /**
-     * Amount of items in the current page.
-     */
+    /** Amount of items in the current page. */
     val count: Double,
-    /**
-     * Timestamp that must be used to request the next page.
-     */
+    /** Timestamp that must be used to request the next page. */
     @get:JsonInclude val next: Double?,
-    /**
-     * Timestamp that must be used to request the previous page.
-     */
-    @get:JsonInclude val prev: Double?
-) : SdkResource(),
-ListProjectsResponseWithProjectsItemServerlessFunctionRegionPagination,
-ListProjectsResponseWithProjectsItemDefaultResourceConfigPagination
+    /** Timestamp that must be used to request the previous page. */
+    @get:JsonInclude val prev: Double?,
+) :
+    SdkResource(),
+    ListProjectsResponseWithProjectsItemServerlessFunctionRegionPagination,
+    ListProjectsResponseWithProjectsItemDefaultResourceConfigPagination

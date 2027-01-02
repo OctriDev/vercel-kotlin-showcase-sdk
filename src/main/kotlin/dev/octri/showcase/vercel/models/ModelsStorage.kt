@@ -14,10 +14,13 @@ import com.fasterxml.jackson.databind.ObjectMapper
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import com.fasterxml.jackson.databind.exc.MismatchedInputException
 
-@JsonDeserialize(using = CreateStorageStoresBlobResponseStoreProjectFilterGitProviders.Deserializer::class)
+@JsonDeserialize(
+    using = CreateStorageStoresBlobResponseStoreProjectFilterGitProviders.Deserializer::class
+)
 sealed interface CreateStorageStoresBlobResponseStoreProjectFilterGitProviders {
     /** Chooses the branch this payload is shaped like. */
-    class Deserializer : JsonDeserializer<CreateStorageStoresBlobResponseStoreProjectFilterGitProviders>() {
+    class Deserializer :
+        JsonDeserializer<CreateStorageStoresBlobResponseStoreProjectFilterGitProviders>() {
         override fun deserialize(
             parser: JsonParser,
             context: DeserializationContext,
@@ -25,32 +28,46 @@ sealed interface CreateStorageStoresBlobResponseStoreProjectFilterGitProviders {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isArray -> ListValue(mapper.convertValue(node, object : TypeReference<List<String>>() {}))
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    CreateStorageStoresBlobResponseStoreProjectFilterGitProviders::class.java,
-                    "no CreateStorageStoresBlobResponseStoreProjectFilterGitProviders branch accepts this payload")
+                node.isArray ->
+                    ListValue(mapper.convertValue(node, object : TypeReference<List<String>>() {}))
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        CreateStorageStoresBlobResponseStoreProjectFilterGitProviders::class.java,
+                        "no CreateStorageStoresBlobResponseStoreProjectFilterGitProviders branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class ListValue(@get:JsonValue val value: List<String>) : CreateStorageStoresBlobResponseStoreProjectFilterGitProviders
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class ListValue(@get:JsonValue val value: List<String>) :
+        CreateStorageStoresBlobResponseStoreProjectFilterGitProviders
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class StringValue(@get:JsonValue val value: String) : CreateStorageStoresBlobResponseStoreProjectFilterGitProviders
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class StringValue(@get:JsonValue val value: String) :
+        CreateStorageStoresBlobResponseStoreProjectFilterGitProviders
 
     companion object {
-        fun of(value: List<String>): CreateStorageStoresBlobResponseStoreProjectFilterGitProviders = ListValue(value)
-        fun of(value: String): CreateStorageStoresBlobResponseStoreProjectFilterGitProviders = StringValue(value)
+        fun of(value: List<String>): CreateStorageStoresBlobResponseStoreProjectFilterGitProviders =
+            ListValue(value)
+
+        fun of(value: String): CreateStorageStoresBlobResponseStoreProjectFilterGitProviders =
+            StringValue(value)
     }
 }
 
-@JsonDeserialize(using = GetStorageStoresByIdResponseStoreProjectFilterGitProviders.Deserializer::class)
+@JsonDeserialize(
+    using = GetStorageStoresByIdResponseStoreProjectFilterGitProviders.Deserializer::class
+)
 sealed interface GetStorageStoresByIdResponseStoreProjectFilterGitProviders {
     /** Chooses the branch this payload is shaped like. */
-    class Deserializer : JsonDeserializer<GetStorageStoresByIdResponseStoreProjectFilterGitProviders>() {
+    class Deserializer :
+        JsonDeserializer<GetStorageStoresByIdResponseStoreProjectFilterGitProviders>() {
         override fun deserialize(
             parser: JsonParser,
             context: DeserializationContext,
@@ -58,24 +75,35 @@ sealed interface GetStorageStoresByIdResponseStoreProjectFilterGitProviders {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isArray -> ListValue(mapper.convertValue(node, object : TypeReference<List<String>>() {}))
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    GetStorageStoresByIdResponseStoreProjectFilterGitProviders::class.java,
-                    "no GetStorageStoresByIdResponseStoreProjectFilterGitProviders branch accepts this payload")
+                node.isArray ->
+                    ListValue(mapper.convertValue(node, object : TypeReference<List<String>>() {}))
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        GetStorageStoresByIdResponseStoreProjectFilterGitProviders::class.java,
+                        "no GetStorageStoresByIdResponseStoreProjectFilterGitProviders branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class ListValue(@get:JsonValue val value: List<String>) : GetStorageStoresByIdResponseStoreProjectFilterGitProviders
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class ListValue(@get:JsonValue val value: List<String>) :
+        GetStorageStoresByIdResponseStoreProjectFilterGitProviders
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class StringValue(@get:JsonValue val value: String) : GetStorageStoresByIdResponseStoreProjectFilterGitProviders
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class StringValue(@get:JsonValue val value: String) :
+        GetStorageStoresByIdResponseStoreProjectFilterGitProviders
 
     companion object {
-        fun of(value: List<String>): GetStorageStoresByIdResponseStoreProjectFilterGitProviders = ListValue(value)
-        fun of(value: String): GetStorageStoresByIdResponseStoreProjectFilterGitProviders = StringValue(value)
+        fun of(value: List<String>): GetStorageStoresByIdResponseStoreProjectFilterGitProviders =
+            ListValue(value)
+
+        fun of(value: String): GetStorageStoresByIdResponseStoreProjectFilterGitProviders =
+            StringValue(value)
     }
 }

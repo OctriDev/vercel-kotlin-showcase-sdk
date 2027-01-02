@@ -17,33 +17,38 @@ import dev.octri.showcase.vercel.SdkResource
 
 data class GetSessionCommandLogsResponseWithObjectDataData(
     val code: GetSessionCommandLogsResponseWithObjectDataDataCodeEnum,
-    val message: GetSessionCommandLogsResponseWithObjectDataDataMessageEnum
+    val message: GetSessionCommandLogsResponseWithObjectDataDataMessageEnum,
 ) : SdkResource()
 
-class GetSessionCommandLogsResponseWithObjectDataDataCodeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class GetSessionCommandLogsResponseWithObjectDataDataCodeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is GetSessionCommandLogsResponseWithObjectDataDataCodeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val SANDBOX_STREAM_CLOSED = GetSessionCommandLogsResponseWithObjectDataDataCodeEnum("sandbox_stream_closed")
+        val SANDBOX_STREAM_CLOSED =
+            GetSessionCommandLogsResponseWithObjectDataDataCodeEnum("sandbox_stream_closed")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = GetSessionCommandLogsResponseWithObjectDataDataCodeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            GetSessionCommandLogsResponseWithObjectDataDataCodeEnum(value)
     }
 }
 
-class GetSessionCommandLogsResponseWithObjectDataDataMessageEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class GetSessionCommandLogsResponseWithObjectDataDataMessageEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is GetSessionCommandLogsResponseWithObjectDataDataMessageEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -51,24 +56,28 @@ class GetSessionCommandLogsResponseWithObjectDataDataMessageEnum private constru
         @JvmField
         val SANDBOX_STREAM_WAS_CLOSED_AND_IS_NOT_ACCEPTING_COMMANDS =
             GetSessionCommandLogsResponseWithObjectDataDataMessageEnum(
-            "Sandbox stream was closed and is not accepting commands."
-        )
+                "Sandbox stream was closed and is not accepting commands."
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = GetSessionCommandLogsResponseWithObjectDataDataMessageEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            GetSessionCommandLogsResponseWithObjectDataDataMessageEnum(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class GetSessionCommandLogsResponseWithObjectData(
     val data: GetSessionCommandLogsResponseWithObjectDataData,
-    val stream: String
+    val stream: String,
 ) : SdkResource(), GetSessionCommandLogsResponse
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class GetSessionCommandLogsResponseWithStringData(
     val data: String,
-    val stream: String
+    val stream: String,
 ) : SdkResource(), GetSessionCommandLogsResponse
 
 @JsonDeserialize(using = GetSessionCommandLogsResponse.Deserializer::class)
@@ -81,16 +90,21 @@ sealed interface GetSessionCommandLogsResponse {
         ): GetSessionCommandLogsResponse {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val objectTypes: List<Class<out GetSessionCommandLogsResponse>> = listOf(
-                GetSessionCommandLogsResponseWithObjectData::class.java,
-                GetSessionCommandLogsResponseWithStringData::class.java
-            )
-            dev.octri.showcase.vercel.sdkObjectBranch(mapper, node, objectTypes)?.let { return it }
+            val objectTypes: List<Class<out GetSessionCommandLogsResponse>> =
+                listOf(
+                    GetSessionCommandLogsResponseWithObjectData::class.java,
+                    GetSessionCommandLogsResponseWithStringData::class.java,
+                )
+            dev.octri.showcase.vercel.sdkObjectBranch(mapper, node, objectTypes)?.let {
+                return it
+            }
             return when {
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    GetSessionCommandLogsResponse::class.java,
-                    "no GetSessionCommandLogsResponse branch accepts this payload")
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        GetSessionCommandLogsResponse::class.java,
+                        "no GetSessionCommandLogsResponse branch accepts this payload",
+                    )
             }
         }
     }

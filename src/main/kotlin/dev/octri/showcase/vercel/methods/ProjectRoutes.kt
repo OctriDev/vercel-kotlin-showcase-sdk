@@ -56,13 +56,13 @@ object ProjectRoutes {
     data class StageRoutesRoutesItemRouteHasItem(
         val type: StageRoutesRoutesItemRouteHasItemTypeEnum? = null,
         val key: String? = null,
-        val value: String? = null
+        val value: String? = null,
     ) : SdkResource()
 
     data class StageRoutesRoutesItemRouteMissingItem(
         val type: StageRoutesRoutesItemRouteMissingItemTypeEnum? = null,
         val key: String? = null,
-        val value: String? = null
+        val value: String? = null,
     ) : SdkResource()
 
     data class StageRoutesRoutesItemRouteTransformsItem(
@@ -72,14 +72,13 @@ object ProjectRoutes {
         val args: Any? = null,
         val env: List<String>? = null,
         /**
-         * The fields to send as null, such as `StageRoutesRoutesItemRouteTransformsItem::args`. Any other null is left
-         * out.
+         * The fields to send as null, such as `StageRoutesRoutesItemRouteTransformsItem::args`. Any
+         * other null is left out.
          */
         @get:JsonIgnore
-        val clear: Set<KProperty1<StageRoutesRoutesItemRouteTransformsItem, Any?>> = emptySet()
+        val clear: Set<KProperty1<StageRoutesRoutesItemRouteTransformsItem, Any?>> = emptySet(),
     ) : SdkResource() {
-        @JsonAnyGetter
-        internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+        @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
     }
 
     data class StageRoutesRoutesItemRoute(
@@ -91,7 +90,7 @@ object ProjectRoutes {
         val has: List<StageRoutesRoutesItemRouteHasItem>? = null,
         val missing: List<StageRoutesRoutesItemRouteMissingItem>? = null,
         val transforms: List<StageRoutesRoutesItemRouteTransformsItem>? = null,
-        val respectOriginCacheControl: Boolean? = null
+        val respectOriginCacheControl: Boolean? = null,
     ) : SdkResource()
 
     data class StageRoutesRoutesItem(
@@ -99,64 +98,44 @@ object ProjectRoutes {
         val name: String,
         val route: StageRoutesRoutesItemRoute,
         val description: String? = null,
-        val enabled: Boolean? = null
+        val enabled: Boolean? = null,
     ) : SdkResource()
 
-    /**
-     * A version of routing rules stored in S3.
-     */
+    /** A version of routing rules stored in S3. */
     data class StageRoutesResponseVersion(
-        /**
-         * The user who created this version.
-         */
+        /** The user who created this version. */
         val createdBy: String,
-        /**
-         * Unique identifier for the version.
-         */
+        /** Unique identifier for the version. */
         val id: String,
-        /**
-         * Timestamp of when this version was last modified.
-         */
+        /** Timestamp of when this version was last modified. */
         val lastModified: Double,
-        /**
-         * The S3 key where the routing rules are stored.
-         */
+        /** The S3 key where the routing rules are stored. */
         val s3Key: String,
-        /**
-         * The staging alias for previewing this version.
-         */
+        /** The staging alias for previewing this version. */
         val alias: String? = null,
-        /**
-         * Whether this version is currently live in production.
-         */
+        /** Whether this version is currently live in production. */
         val isLive: Boolean? = null,
-        /**
-         * Whether this version is staged and not yet promoted to production.
-         */
+        /** Whether this version is staged and not yet promoted to production. */
         val isStaging: Boolean? = null,
-        /**
-         * The number of routing rules in this version.
-         */
-        val ruleCount: Double? = null
+        /** The number of routing rules in this version. */
+        val ruleCount: Double? = null,
     ) : SdkResource()
 
     data class StageRoutesResponse(
-        /**
-         * A version of routing rules stored in S3.
-         */
+        /** A version of routing rules stored in S3. */
         val version: StageRoutesResponseVersion
     ) : SdkResource()
 
     data class AddRouteRouteRouteHasItem(
         val type: AddRouteRouteRouteHasItemTypeEnum? = null,
         val key: String? = null,
-        val value: String? = null
+        val value: String? = null,
     ) : SdkResource()
 
     data class AddRouteRouteRouteMissingItem(
         val type: AddRouteRouteRouteMissingItemTypeEnum? = null,
         val key: String? = null,
-        val value: String? = null
+        val value: String? = null,
     ) : SdkResource()
 
     data class AddRouteRouteRouteTransformsItem(
@@ -165,12 +144,14 @@ object ProjectRoutes {
         val target: Map<String, Any>? = null,
         val args: Any? = null,
         val env: List<String>? = null,
-        /** The fields to send as null, such as `AddRouteRouteRouteTransformsItem::args`. Any other null is left out. */
+        /**
+         * The fields to send as null, such as `AddRouteRouteRouteTransformsItem::args`. Any other
+         * null is left out.
+         */
         @get:JsonIgnore
-        val clear: Set<KProperty1<AddRouteRouteRouteTransformsItem, Any?>> = emptySet()
+        val clear: Set<KProperty1<AddRouteRouteRouteTransformsItem, Any?>> = emptySet(),
     ) : SdkResource() {
-        @JsonAnyGetter
-        internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+        @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
     }
 
     data class AddRouteRouteRoute(
@@ -182,7 +163,7 @@ object ProjectRoutes {
         val has: List<AddRouteRouteRouteHasItem>? = null,
         val missing: List<AddRouteRouteRouteMissingItem>? = null,
         val transforms: List<AddRouteRouteRouteTransformsItem>? = null,
-        val respectOriginCacheControl: Boolean? = null
+        val respectOriginCacheControl: Boolean? = null,
     ) : SdkResource()
 
     data class AddRouteRoute(
@@ -190,38 +171,28 @@ object ProjectRoutes {
         val route: AddRouteRouteRoute,
         val description: String? = null,
         val enabled: Boolean? = null,
-        /**
-         * Pattern syntax type. If not provided, inferred from pattern.
-         */
-        val srcSyntax: AddRouteRouteSrcSyntaxEnum? = null
+        /** Pattern syntax type. If not provided, inferred from pattern. */
+        val srcSyntax: AddRouteRouteSrcSyntaxEnum? = null,
     ) : SdkResource()
 
-    /**
-     * Controls where the route is inserted. Defaults to "end" if omitted.
-     */
+    /** Controls where the route is inserted. Defaults to "end" if omitted. */
     data class AddRoutePosition(
-        /**
-         * "after"/"before" require referenceId.
-         */
+        /** "after"/"before" require referenceId. */
         val placement: AddRoutePositionPlacementEnum? = null,
-        /**
-         * Route ID to insert after/before. Required for "after"/"before".
-         */
-        val referenceId: String? = null
+        /** Route ID to insert after/before. Required for "after"/"before". */
+        val referenceId: String? = null,
     ) : SdkResource()
 
     data class AddRouteResponseRouteRouteLocale(
         val cookie: String? = null,
-        val redirect: Map<String, String>? = null
+        val redirect: Map<String, String>? = null,
     ) : SdkResource()
 
     data class AddRouteResponseRouteRouteMitigate(
         val action: AddRouteResponseRouteRouteMitigateActionEnum
     ) : SdkResource()
 
-    /**
-     * The route definition from @vercel/routing-utils.
-     */
+    /** The route definition from @vercel/routing-utils. */
     data class AddRouteResponseRouteRoute(
         val src: String,
         val caseSensitive: Boolean? = null,
@@ -235,63 +206,49 @@ object ProjectRoutes {
         val important: Boolean? = null,
         val locale: AddRouteResponseRouteRouteLocale? = null,
         val methods: List<String>? = null,
-        /**
-         * A middleware index in the `middleware` key under the build result
-         */
+        /** A middleware index in the `middleware` key under the build result */
         val middleware: Double? = null,
         /**
-         * A middleware key within the `output` key under the build result. Overrides a `middleware` definition.
+         * A middleware key within the `output` key under the build result. Overrides a `middleware`
+         * definition.
          */
         val middlewarePath: String? = null,
-        /**
-         * The original middleware matchers.
-         */
+        /** The original middleware matchers. */
         val middlewareRawSrc: List<String>? = null,
         val missing: List<AddRouteResponseRouteRouteMissingItem>? = null,
         val mitigate: AddRouteResponseRouteRouteMitigate? = null,
         val override: Boolean? = null,
         val respectOriginCacheControl: Boolean? = null,
         /**
-         * Aliases for `src`, `dest`, and `status`. These provide consistency with the `rewrites`, `redirects`, and
-         * `headers` fields which use `source`, `destination`, and `statusCode`. During normalization, the string forms
-         * are converted to their canonical forms (`src`, `dest`, `status`) and stripped from the route object.
-         * `destination` may also be a service-targeted object, in which case routing is delegated into the named
-         * service's internal route table and the object is preserved…
+         * Aliases for `src`, `dest`, and `status`. These provide consistency with the `rewrites`,
+         * `redirects`, and `headers` fields which use `source`, `destination`, and `statusCode`.
+         * During normalization, the string forms are converted to their canonical forms (`src`,
+         * `dest`, `status`) and stripped from the route object. `destination` may also be a
+         * service-targeted object, in which case routing is delegated into the named service's
+         * internal route table and the object is preserved…
          */
         val source: String? = null,
         val status: Double? = null,
         val statusCode: Double? = null,
-        val transforms: List<AddRouteResponseRouteRouteTransformsItem>? = null
+        val transforms: List<AddRouteResponseRouteRouteTransformsItem>? = null,
     ) : SdkResource()
 
     data class AddRouteResponseRoute(
-        /**
-         * Unique identifier for the routing rule.
-         */
+        /** Unique identifier for the routing rule. */
         val id: String,
-        /**
-         * Human-readable name for the routing rule.
-         */
+        /** Human-readable name for the routing rule. */
         val name: String,
-        /**
-         * The route definition from @vercel/routing-utils.
-         */
+        /** The route definition from @vercel/routing-utils. */
         val route: AddRouteResponseRouteRoute,
-        /**
-         * Optional description of what the routing rule does.
-         */
+        /** Optional description of what the routing rule does. */
         val description: String? = null,
-        /**
-         * Whether the routing rule is enabled. Defaults to true.
-         */
+        /** Whether the routing rule is enabled. Defaults to true. */
         val enabled: Boolean? = null,
-        /**
-         * Original destination provided by user.
-         */
+        /** Original destination provided by user. */
         val rawDest: String? = null,
         /**
-         * Original source pattern provided by user (path-to-regexp or regex). Used to display the user's input in API
-         * responses.
+         * Original source pattern provided by user (path-to-regexp or regex). Used to display the
+         * user's input in API responses.
          */
         val rawSrc: String? = null,
         val routeType: AddRouteResponseRouteRouteTypeEnum? = null,
@@ -300,114 +257,75 @@ object ProjectRoutes {
          */
         val srcSyntax: AddRouteResponseRouteSrcSyntaxEnum? = null,
         /**
-         * Whether this route is new and not yet published to production. Set to true only when a route is first created
-         * via add-route. Cleared (set to false) when a version is promoted to production.
+         * Whether this route is new and not yet published to production. Set to true only when a
+         * route is first created via add-route. Cleared (set to false) when a version is promoted
+         * to production.
          */
-        val staged: Boolean? = null
+        val staged: Boolean? = null,
     ) : SdkResource()
 
-    /**
-     * A version of routing rules stored in S3.
-     */
+    /** A version of routing rules stored in S3. */
     data class AddRouteResponseVersion(
-        /**
-         * The user who created this version.
-         */
+        /** The user who created this version. */
         val createdBy: String,
-        /**
-         * Unique identifier for the version.
-         */
+        /** Unique identifier for the version. */
         val id: String,
-        /**
-         * Timestamp of when this version was last modified.
-         */
+        /** Timestamp of when this version was last modified. */
         val lastModified: Double,
-        /**
-         * The S3 key where the routing rules are stored.
-         */
+        /** The S3 key where the routing rules are stored. */
         val s3Key: String,
-        /**
-         * The staging alias for previewing this version.
-         */
+        /** The staging alias for previewing this version. */
         val alias: String? = null,
-        /**
-         * Whether this version is currently live in production.
-         */
+        /** Whether this version is currently live in production. */
         val isLive: Boolean? = null,
-        /**
-         * Whether this version is staged and not yet promoted to production.
-         */
+        /** Whether this version is staged and not yet promoted to production. */
         val isStaging: Boolean? = null,
-        /**
-         * The number of routing rules in this version.
-         */
-        val ruleCount: Double? = null
+        /** The number of routing rules in this version. */
+        val ruleCount: Double? = null,
     ) : SdkResource()
 
     data class AddRouteResponse(
         val route: AddRouteResponseRoute,
-        /**
-         * A version of routing rules stored in S3.
-         */
-        val version: AddRouteResponseVersion
+        /** A version of routing rules stored in S3. */
+        val version: AddRouteResponseVersion,
     ) : SdkResource()
 
-    /**
-     * A version of routing rules stored in S3.
-     */
+    /** A version of routing rules stored in S3. */
     data class DeleteRoutesResponseVersion(
-        /**
-         * The user who created this version.
-         */
+        /** The user who created this version. */
         val createdBy: String,
-        /**
-         * Unique identifier for the version.
-         */
+        /** Unique identifier for the version. */
         val id: String,
-        /**
-         * Timestamp of when this version was last modified.
-         */
+        /** Timestamp of when this version was last modified. */
         val lastModified: Double,
-        /**
-         * The S3 key where the routing rules are stored.
-         */
+        /** The S3 key where the routing rules are stored. */
         val s3Key: String,
-        /**
-         * The staging alias for previewing this version.
-         */
+        /** The staging alias for previewing this version. */
         val alias: String? = null,
-        /**
-         * Whether this version is currently live in production.
-         */
+        /** Whether this version is currently live in production. */
         val isLive: Boolean? = null,
-        /**
-         * Whether this version is staged and not yet promoted to production.
-         */
+        /** Whether this version is staged and not yet promoted to production. */
         val isStaging: Boolean? = null,
-        /**
-         * The number of routing rules in this version.
-         */
-        val ruleCount: Double? = null
+        /** The number of routing rules in this version. */
+        val ruleCount: Double? = null,
     ) : SdkResource()
 
     data class DeleteRoutesResponse(
         val deletedCount: Double,
-        /**
-         * A version of routing rules stored in S3.
-         */
-        val version: DeleteRoutesResponseVersion
+        /** A version of routing rules stored in S3. */
+        val version: DeleteRoutesResponseVersion,
     ) : SdkResource()
 
     data class EditRouteRouteRouteHasItem(
         val type: EditRouteRouteRouteHasItemTypeEnum? = null,
         val key: String? = null,
-        val value: String? = null
+        val value: String? = null,
     ) : SdkResource()
 
     data class EditRouteRouteRouteMissingItem(
         val type: EditRouteRouteRouteMissingItemTypeEnum? = null,
         val key: String? = null,
-        val value: String? = null
+        val value: String? = null,
     ) : SdkResource()
 
     data class EditRouteRouteRouteTransformsItem(
@@ -417,13 +335,13 @@ object ProjectRoutes {
         val args: Any? = null,
         val env: List<String>? = null,
         /**
-         * The fields to send as null, such as `EditRouteRouteRouteTransformsItem::args`. Any other null is left out.
+         * The fields to send as null, such as `EditRouteRouteRouteTransformsItem::args`. Any other
+         * null is left out.
          */
         @get:JsonIgnore
-        val clear: Set<KProperty1<EditRouteRouteRouteTransformsItem, Any?>> = emptySet()
+        val clear: Set<KProperty1<EditRouteRouteRouteTransformsItem, Any?>> = emptySet(),
     ) : SdkResource() {
-        @JsonAnyGetter
-        internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+        @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
     }
 
     data class EditRouteRouteRoute(
@@ -435,73 +353,49 @@ object ProjectRoutes {
         val has: List<EditRouteRouteRouteHasItem>? = null,
         val missing: List<EditRouteRouteRouteMissingItem>? = null,
         val transforms: List<EditRouteRouteRouteTransformsItem>? = null,
-        val respectOriginCacheControl: Boolean? = null
+        val respectOriginCacheControl: Boolean? = null,
     ) : SdkResource()
 
-    /**
-     * The full route object to replace the existing route with
-     */
+    /** The full route object to replace the existing route with */
     data class EditRouteRoute(
         val name: String,
         val route: EditRouteRouteRoute,
         val description: String? = null,
         val enabled: Boolean? = null,
-        /**
-         * Pattern syntax type. If not provided, inferred from pattern.
-         */
-        val srcSyntax: EditRouteRouteSrcSyntaxEnum? = null
+        /** Pattern syntax type. If not provided, inferred from pattern. */
+        val srcSyntax: EditRouteRouteSrcSyntaxEnum? = null,
     ) : SdkResource()
 
-    /**
-     * A version of routing rules stored in S3.
-     */
+    /** A version of routing rules stored in S3. */
     data class EditRouteResponseVersion(
-        /**
-         * The user who created this version.
-         */
+        /** The user who created this version. */
         val createdBy: String,
-        /**
-         * Unique identifier for the version.
-         */
+        /** Unique identifier for the version. */
         val id: String,
-        /**
-         * Timestamp of when this version was last modified.
-         */
+        /** Timestamp of when this version was last modified. */
         val lastModified: Double,
-        /**
-         * The S3 key where the routing rules are stored.
-         */
+        /** The S3 key where the routing rules are stored. */
         val s3Key: String,
-        /**
-         * The staging alias for previewing this version.
-         */
+        /** The staging alias for previewing this version. */
         val alias: String? = null,
-        /**
-         * Whether this version is currently live in production.
-         */
+        /** Whether this version is currently live in production. */
         val isLive: Boolean? = null,
-        /**
-         * Whether this version is staged and not yet promoted to production.
-         */
+        /** Whether this version is staged and not yet promoted to production. */
         val isStaging: Boolean? = null,
-        /**
-         * The number of routing rules in this version.
-         */
-        val ruleCount: Double? = null
+        /** The number of routing rules in this version. */
+        val ruleCount: Double? = null,
     ) : SdkResource()
 
     data class EditRouteResponseRouteRouteLocale(
         val cookie: String? = null,
-        val redirect: Map<String, String>? = null
+        val redirect: Map<String, String>? = null,
     ) : SdkResource()
 
     data class EditRouteResponseRouteRouteMitigate(
         val action: EditRouteResponseRouteRouteMitigateActionEnum
     ) : SdkResource()
 
-    /**
-     * The route definition from @vercel/routing-utils.
-     */
+    /** The route definition from @vercel/routing-utils. */
     data class EditRouteResponseRouteRoute(
         val src: String,
         val caseSensitive: Boolean? = null,
@@ -515,63 +409,49 @@ object ProjectRoutes {
         val important: Boolean? = null,
         val locale: EditRouteResponseRouteRouteLocale? = null,
         val methods: List<String>? = null,
-        /**
-         * A middleware index in the `middleware` key under the build result
-         */
+        /** A middleware index in the `middleware` key under the build result */
         val middleware: Double? = null,
         /**
-         * A middleware key within the `output` key under the build result. Overrides a `middleware` definition.
+         * A middleware key within the `output` key under the build result. Overrides a `middleware`
+         * definition.
          */
         val middlewarePath: String? = null,
-        /**
-         * The original middleware matchers.
-         */
+        /** The original middleware matchers. */
         val middlewareRawSrc: List<String>? = null,
         val missing: List<EditRouteResponseRouteRouteMissingItem>? = null,
         val mitigate: EditRouteResponseRouteRouteMitigate? = null,
         val override: Boolean? = null,
         val respectOriginCacheControl: Boolean? = null,
         /**
-         * Aliases for `src`, `dest`, and `status`. These provide consistency with the `rewrites`, `redirects`, and
-         * `headers` fields which use `source`, `destination`, and `statusCode`. During normalization, the string forms
-         * are converted to their canonical forms (`src`, `dest`, `status`) and stripped from the route object.
-         * `destination` may also be a service-targeted object, in which case routing is delegated into the named
-         * service's internal route table and the object is preserved…
+         * Aliases for `src`, `dest`, and `status`. These provide consistency with the `rewrites`,
+         * `redirects`, and `headers` fields which use `source`, `destination`, and `statusCode`.
+         * During normalization, the string forms are converted to their canonical forms (`src`,
+         * `dest`, `status`) and stripped from the route object. `destination` may also be a
+         * service-targeted object, in which case routing is delegated into the named service's
+         * internal route table and the object is preserved…
          */
         val source: String? = null,
         val status: Double? = null,
         val statusCode: Double? = null,
-        val transforms: List<EditRouteResponseRouteRouteTransformsItem>? = null
+        val transforms: List<EditRouteResponseRouteRouteTransformsItem>? = null,
     ) : SdkResource()
 
     data class EditRouteResponseRoute(
-        /**
-         * Unique identifier for the routing rule.
-         */
+        /** Unique identifier for the routing rule. */
         val id: String,
-        /**
-         * Human-readable name for the routing rule.
-         */
+        /** Human-readable name for the routing rule. */
         val name: String,
-        /**
-         * The route definition from @vercel/routing-utils.
-         */
+        /** The route definition from @vercel/routing-utils. */
         val route: EditRouteResponseRouteRoute,
-        /**
-         * Optional description of what the routing rule does.
-         */
+        /** Optional description of what the routing rule does. */
         val description: String? = null,
-        /**
-         * Whether the routing rule is enabled. Defaults to true.
-         */
+        /** Whether the routing rule is enabled. Defaults to true. */
         val enabled: Boolean? = null,
-        /**
-         * Original destination provided by user.
-         */
+        /** Original destination provided by user. */
         val rawDest: String? = null,
         /**
-         * Original source pattern provided by user (path-to-regexp or regex). Used to display the user's input in API
-         * responses.
+         * Original source pattern provided by user (path-to-regexp or regex). Used to display the
+         * user's input in API responses.
          */
         val rawSrc: String? = null,
         val routeType: EditRouteResponseRouteRouteTypeEnum? = null,
@@ -580,29 +460,28 @@ object ProjectRoutes {
          */
         val srcSyntax: EditRouteResponseRouteSrcSyntaxEnum? = null,
         /**
-         * Whether this route is new and not yet published to production. Set to true only when a route is first created
-         * via add-route. Cleared (set to false) when a version is promoted to production.
+         * Whether this route is new and not yet published to production. Set to true only when a
+         * route is first created via add-route. Cleared (set to false) when a version is promoted
+         * to production.
          */
-        val staged: Boolean? = null
+        val staged: Boolean? = null,
     ) : SdkResource()
 
     data class EditRouteResponse(
-        /**
-         * A version of routing rules stored in S3.
-         */
+        /** A version of routing rules stored in S3. */
         val version: EditRouteResponseVersion,
-        val route: EditRouteResponseRoute? = null
+        val route: EditRouteResponseRoute? = null,
     ) : SdkResource()
 
     data class GenerateRouteCurrentRoutePathCondition(
         val value: String? = null,
-        val syntax: String? = null
+        val syntax: String? = null,
     ) : SdkResource()
 
     data class GenerateRouteCurrentRouteActionsItemHeadersItem(
         val key: String? = null,
         val value: String? = null,
-        val op: String? = null
+        val op: String? = null,
     ) : SdkResource()
 
     data class GenerateRouteCurrentRouteActionsItem(
@@ -610,7 +489,7 @@ object ProjectRoutes {
         val subType: String? = null,
         val dest: String? = null,
         val status: Long? = null,
-        val headers: List<GenerateRouteCurrentRouteActionsItemHeadersItem>? = null
+        val headers: List<GenerateRouteCurrentRouteActionsItemHeadersItem>? = null,
     ) : SdkResource()
 
     data class GenerateRouteCurrentRouteConditionsItem(
@@ -618,7 +497,7 @@ object ProjectRoutes {
         val operator: String? = null,
         val key: String? = null,
         val value: String? = null,
-        val missing: Boolean? = null
+        val missing: Boolean? = null,
     ) : SdkResource()
 
     data class GenerateRouteCurrentRoute(
@@ -626,13 +505,13 @@ object ProjectRoutes {
         val actions: List<GenerateRouteCurrentRouteActionsItem>,
         val name: String? = null,
         val description: String? = null,
-        val conditions: List<GenerateRouteCurrentRouteConditionsItem>? = null
+        val conditions: List<GenerateRouteCurrentRouteConditionsItem>? = null,
     ) : SdkResource()
 
     data class GenerateRouteResponseRouteActionsItemHeadersItem(
         val key: String,
         val op: GenerateRouteResponseRouteActionsItemHeadersItemOpEnum,
-        val value: String? = null
+        val value: String? = null,
     ) : SdkResource()
 
     data class GenerateRouteResponseRouteActionsItem(
@@ -640,12 +519,12 @@ object ProjectRoutes {
         val dest: String? = null,
         val headers: List<GenerateRouteResponseRouteActionsItemHeadersItem>? = null,
         val status: Double? = null,
-        val subType: GenerateRouteResponseRouteActionsItemSubTypeEnum? = null
+        val subType: GenerateRouteResponseRouteActionsItemSubTypeEnum? = null,
     ) : SdkResource()
 
     data class GenerateRouteResponseRoutePathCondition(
         val syntax: GenerateRouteResponseRoutePathConditionSyntaxEnum,
-        val value: String
+        val value: String,
     ) : SdkResource()
 
     data class GenerateRouteResponseRouteConditionsItem(
@@ -653,7 +532,7 @@ object ProjectRoutes {
         val missing: Boolean,
         val operator: GenerateRouteResponseRouteConditionsItemOperatorEnum,
         val key: String? = null,
-        val value: String? = null
+        val value: String? = null,
     ) : SdkResource()
 
     data class GenerateRouteResponseRoute(
@@ -661,105 +540,67 @@ object ProjectRoutes {
         val description: String,
         val name: String,
         val pathCondition: GenerateRouteResponseRoutePathCondition,
-        val conditions: List<GenerateRouteResponseRouteConditionsItem>? = null
+        val conditions: List<GenerateRouteResponseRouteConditionsItem>? = null,
     ) : SdkResource()
 
     data class GenerateRouteResponse(
         val error: String? = null,
-        val route: GenerateRouteResponseRoute? = null
+        val route: GenerateRouteResponseRoute? = null,
     ) : SdkResource()
 
-    /**
-     * A version of routing rules stored in S3.
-     */
+    /** A version of routing rules stored in S3. */
     data class GetRouteVersionsResponseVersionsItem(
-        /**
-         * The user who created this version.
-         */
+        /** The user who created this version. */
         val createdBy: String,
-        /**
-         * Unique identifier for the version.
-         */
+        /** Unique identifier for the version. */
         val id: String,
-        /**
-         * Timestamp of when this version was last modified.
-         */
+        /** Timestamp of when this version was last modified. */
         val lastModified: Double,
-        /**
-         * The S3 key where the routing rules are stored.
-         */
+        /** The S3 key where the routing rules are stored. */
         val s3Key: String,
-        /**
-         * The staging alias for previewing this version.
-         */
+        /** The staging alias for previewing this version. */
         val alias: String? = null,
-        /**
-         * Whether this version is currently live in production.
-         */
+        /** Whether this version is currently live in production. */
         val isLive: Boolean? = null,
-        /**
-         * Whether this version is staged and not yet promoted to production.
-         */
+        /** Whether this version is staged and not yet promoted to production. */
         val isStaging: Boolean? = null,
-        /**
-         * The number of routing rules in this version.
-         */
-        val ruleCount: Double? = null
+        /** The number of routing rules in this version. */
+        val ruleCount: Double? = null,
     ) : SdkResource()
 
-    data class GetRouteVersionsResponse(
-        val versions: List<GetRouteVersionsResponseVersionsItem>
-    ) : SdkResource()
+    data class GetRouteVersionsResponse(val versions: List<GetRouteVersionsResponseVersionsItem>) :
+        SdkResource()
 
-    /**
-     * A version of routing rules stored in S3.
-     */
+    /** A version of routing rules stored in S3. */
     data class UpdateRouteVersionsResponseVersion(
-        /**
-         * The user who created this version.
-         */
+        /** The user who created this version. */
         val createdBy: String,
-        /**
-         * Unique identifier for the version.
-         */
+        /** Unique identifier for the version. */
         val id: String,
-        /**
-         * Timestamp of when this version was last modified.
-         */
+        /** Timestamp of when this version was last modified. */
         val lastModified: Double,
-        /**
-         * The S3 key where the routing rules are stored.
-         */
+        /** The S3 key where the routing rules are stored. */
         val s3Key: String,
-        /**
-         * The staging alias for previewing this version.
-         */
+        /** The staging alias for previewing this version. */
         val alias: String? = null,
-        /**
-         * Whether this version is currently live in production.
-         */
+        /** Whether this version is currently live in production. */
         val isLive: Boolean? = null,
-        /**
-         * Whether this version is staged and not yet promoted to production.
-         */
+        /** Whether this version is staged and not yet promoted to production. */
         val isStaging: Boolean? = null,
-        /**
-         * The number of routing rules in this version.
-         */
-        val ruleCount: Double? = null
+        /** The number of routing rules in this version. */
+        val ruleCount: Double? = null,
     ) : SdkResource()
 
     data class UpdateRouteVersionsResponse(
-        /**
-         * A version of routing rules stored in S3.
-         */
+        /** A version of routing rules stored in S3. */
         val version: UpdateRouteVersionsResponseVersion
     ) : SdkResource()
 
     /**
-     * Lists routing rules for a project, with options to search, filter by route type, or compare staged changes with
-     * production. Use `q` to search by name, ID, or pattern, and `filter` to select a route type. Set `diff` to compare
-     * changes; the response can include a diff count and version information.
+     * Lists routing rules for a project, with options to search, filter by route type, or compare
+     * staged changes with production. Use `q` to search by name, ID, or pattern, and `filter` to
+     * select a route type. Set `diff` to compare changes; the response can include a diff count and
+     * version information.
      */
     suspend fun getRoutes(
         clientConfig: ClientConfig,
@@ -770,7 +611,7 @@ object ProjectRoutes {
         diff: GetRoutesDiff? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): GetRoutesResponse =
         dev.octri.showcase.vercel.methods.ProjectRoutesGetRoutesOperation.getRoutes(
             clientConfig,
@@ -785,9 +626,10 @@ object ProjectRoutes {
         )
 
     /**
-     * Lists routing rules for a project, with options to search, filter by route type, or compare staged changes with
-     * production. Use `q` to search by name, ID, or pattern, and `filter` to select a route type. Set `diff` to compare
-     * changes; the response can include a diff count and version information.
+     * Lists routing rules for a project, with options to search, filter by route type, or compare
+     * staged changes with production. Use `q` to search by name, ID, or pattern, and `filter` to
+     * select a route type. Set `diff` to compare changes; the response can include a diff count and
+     * version information.
      */
     suspend fun getRoutesWithRawResponse(
         clientConfig: ClientConfig,
@@ -798,7 +640,7 @@ object ProjectRoutes {
         diff: GetRoutesDiff? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<GetRoutesResponse> =
         dev.octri.showcase.vercel.methods.ProjectRoutesGetRoutesOperation.getRoutesWithRawResponse(
             clientConfig,
@@ -813,9 +655,9 @@ object ProjectRoutes {
         )
 
     /**
-     * Stages routing rules for a project and returns the new staged version. Set `overwrite` to replace all existing
-     * rules; otherwise, submitted rules are merged with existing rules by ID. Each item in `routes` must include an
-     * `id`, `name`, and route configuration with `src`.
+     * Stages routing rules for a project and returns the new staged version. Set `overwrite` to
+     * replace all existing rules; otherwise, submitted rules are merged with existing rules by ID.
+     * Each item in `routes` must include an `id`, `name`, and route configuration with `src`.
      */
     suspend fun stageRoutes(
         clientConfig: ClientConfig,
@@ -824,7 +666,7 @@ object ProjectRoutes {
         slug: String? = null,
         overwrite: Boolean? = null,
         routes: List<StageRoutesRoutesItem>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): StageRoutesResponse =
         dev.octri.showcase.vercel.methods.ProjectRoutesStageRoutesOperation.stageRoutes(
             clientConfig,
@@ -837,9 +679,9 @@ object ProjectRoutes {
         )
 
     /**
-     * Stages routing rules for a project and returns the new staged version. Set `overwrite` to replace all existing
-     * rules; otherwise, submitted rules are merged with existing rules by ID. Each item in `routes` must include an
-     * `id`, `name`, and route configuration with `src`.
+     * Stages routing rules for a project and returns the new staged version. Set `overwrite` to
+     * replace all existing rules; otherwise, submitted rules are merged with existing rules by ID.
+     * Each item in `routes` must include an `id`, `name`, and route configuration with `src`.
      */
     suspend fun stageRoutesWithRawResponse(
         clientConfig: ClientConfig,
@@ -848,22 +690,23 @@ object ProjectRoutes {
         slug: String? = null,
         overwrite: Boolean? = null,
         routes: List<StageRoutesRoutesItem>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<StageRoutesResponse> =
-        dev.octri.showcase.vercel.methods.ProjectRoutesStageRoutesOperation.stageRoutesWithRawResponse(
-            clientConfig,
-            projectId,
-            teamId,
-            slug,
-            overwrite,
-            routes,
-            options,
-        )
+        dev.octri.showcase.vercel.methods.ProjectRoutesStageRoutesOperation
+            .stageRoutesWithRawResponse(
+                clientConfig,
+                projectId,
+                teamId,
+                slug,
+                overwrite,
+                routes,
+                options,
+            )
 
     /**
-     * Adds a routing rule to a project and stages a new routing-rule version. Supply a `route` with its `name` and
-     * route configuration; the route configuration must include `src`. Use `position` to choose where to insert the
-     * rule, or omit it to add the rule at the end.
+     * Adds a routing rule to a project and stages a new routing-rule version. Supply a `route` with
+     * its `name` and route configuration; the route configuration must include `src`. Use
+     * `position` to choose where to insert the rule, or omit it to add the rule at the end.
      */
     suspend fun addRoute(
         clientConfig: ClientConfig,
@@ -872,7 +715,7 @@ object ProjectRoutes {
         teamId: String? = null,
         slug: String? = null,
         position: AddRoutePosition? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): AddRouteResponse =
         dev.octri.showcase.vercel.methods.ProjectRoutesAddRouteOperation.addRoute(
             clientConfig,
@@ -885,9 +728,9 @@ object ProjectRoutes {
         )
 
     /**
-     * Adds a routing rule to a project and stages a new routing-rule version. Supply a `route` with its `name` and
-     * route configuration; the route configuration must include `src`. Use `position` to choose where to insert the
-     * rule, or omit it to add the rule at the end.
+     * Adds a routing rule to a project and stages a new routing-rule version. Supply a `route` with
+     * its `name` and route configuration; the route configuration must include `src`. Use
+     * `position` to choose where to insert the rule, or omit it to add the rule at the end.
      */
     suspend fun addRouteWithRawResponse(
         clientConfig: ClientConfig,
@@ -896,7 +739,7 @@ object ProjectRoutes {
         teamId: String? = null,
         slug: String? = null,
         position: AddRoutePosition? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<AddRouteResponse> =
         dev.octri.showcase.vercel.methods.ProjectRoutesAddRouteOperation.addRouteWithRawResponse(
             clientConfig,
@@ -909,9 +752,9 @@ object ProjectRoutes {
         )
 
     /**
-     * Deletes one or more routing rules from a project by ID and stages a new version with those rules removed. Supply
-     * the IDs in `routeIds`; the array must contain at least one route ID. The response includes the number of deleted
-     * rules and the staged version.
+     * Deletes one or more routing rules from a project by ID and stages a new version with those
+     * rules removed. Supply the IDs in `routeIds`; the array must contain at least one route ID.
+     * The response includes the number of deleted rules and the staged version.
      */
     suspend fun deleteRoutes(
         clientConfig: ClientConfig,
@@ -919,7 +762,7 @@ object ProjectRoutes {
         routeIds: List<String>,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): DeleteRoutesResponse =
         dev.octri.showcase.vercel.methods.ProjectRoutesDeleteRoutesOperation.deleteRoutes(
             clientConfig,
@@ -931,9 +774,9 @@ object ProjectRoutes {
         )
 
     /**
-     * Deletes one or more routing rules from a project by ID and stages a new version with those rules removed. Supply
-     * the IDs in `routeIds`; the array must contain at least one route ID. The response includes the number of deleted
-     * rules and the staged version.
+     * Deletes one or more routing rules from a project by ID and stages a new version with those
+     * rules removed. Supply the IDs in `routeIds`; the array must contain at least one route ID.
+     * The response includes the number of deleted rules and the staged version.
      */
     suspend fun deleteRoutesWithRawResponse(
         clientConfig: ClientConfig,
@@ -941,21 +784,22 @@ object ProjectRoutes {
         routeIds: List<String>,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<DeleteRoutesResponse> =
-        dev.octri.showcase.vercel.methods.ProjectRoutesDeleteRoutesOperation.deleteRoutesWithRawResponse(
-            clientConfig,
-            projectId,
-            routeIds,
-            teamId,
-            slug,
-            options,
-        )
+        dev.octri.showcase.vercel.methods.ProjectRoutesDeleteRoutesOperation
+            .deleteRoutesWithRawResponse(
+                clientConfig,
+                projectId,
+                routeIds,
+                teamId,
+                slug,
+                options,
+            )
 
     /**
-     * Updates a routing rule in a project by replacing it or restoring its value from the current production version.
-     * Supply `route` with the complete replacement rule, or set `restore` to restore the production value. The update
-     * stages a new routing-rule version.
+     * Updates a routing rule in a project by replacing it or restoring its value from the current
+     * production version. Supply `route` with the complete replacement rule, or set `restore` to
+     * restore the production value. The update stages a new routing-rule version.
      */
     suspend fun editRoute(
         clientConfig: ClientConfig,
@@ -965,7 +809,7 @@ object ProjectRoutes {
         slug: String? = null,
         route: EditRouteRoute? = null,
         restore: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): EditRouteResponse =
         dev.octri.showcase.vercel.methods.ProjectRoutesEditRouteOperation.editRoute(
             clientConfig,
@@ -979,9 +823,9 @@ object ProjectRoutes {
         )
 
     /**
-     * Updates a routing rule in a project by replacing it or restoring its value from the current production version.
-     * Supply `route` with the complete replacement rule, or set `restore` to restore the production value. The update
-     * stages a new routing-rule version.
+     * Updates a routing rule in a project by replacing it or restoring its value from the current
+     * production version. Supply `route` with the complete replacement rule, or set `restore` to
+     * restore the production value. The update stages a new routing-rule version.
      */
     suspend fun editRouteWithRawResponse(
         clientConfig: ClientConfig,
@@ -991,7 +835,7 @@ object ProjectRoutes {
         slug: String? = null,
         route: EditRouteRoute? = null,
         restore: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<EditRouteResponse> =
         dev.octri.showcase.vercel.methods.ProjectRoutesEditRouteOperation.editRouteWithRawResponse(
             clientConfig,
@@ -1005,9 +849,10 @@ object ProjectRoutes {
         )
 
     /**
-     * Generates a suggested routing-rule configuration from a natural-language description. Provide the request in
-     * `prompt`, which can be up to 2000 characters, and optionally include `currentRoute` as context. Review the
-     * suggested route before saving it with a routing-rule operation.
+     * Generates a suggested routing-rule configuration from a natural-language description. Provide
+     * the request in `prompt`, which can be up to 2000 characters, and optionally include
+     * `currentRoute` as context. Review the suggested route before saving it with a routing-rule
+     * operation.
      */
     suspend fun generateRoute(
         clientConfig: ClientConfig,
@@ -1016,7 +861,7 @@ object ProjectRoutes {
         teamId: String? = null,
         slug: String? = null,
         currentRoute: GenerateRouteCurrentRoute? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): GenerateRouteResponse =
         dev.octri.showcase.vercel.methods.ProjectRoutesGenerateRouteOperation.generateRoute(
             clientConfig,
@@ -1029,9 +874,10 @@ object ProjectRoutes {
         )
 
     /**
-     * Generates a suggested routing-rule configuration from a natural-language description. Provide the request in
-     * `prompt`, which can be up to 2000 characters, and optionally include `currentRoute` as context. Review the
-     * suggested route before saving it with a routing-rule operation.
+     * Generates a suggested routing-rule configuration from a natural-language description. Provide
+     * the request in `prompt`, which can be up to 2000 characters, and optionally include
+     * `currentRoute` as context. Review the suggested route before saving it with a routing-rule
+     * operation.
      */
     suspend fun generateRouteWithRawResponse(
         clientConfig: ClientConfig,
@@ -1040,29 +886,31 @@ object ProjectRoutes {
         teamId: String? = null,
         slug: String? = null,
         currentRoute: GenerateRouteCurrentRoute? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<GenerateRouteResponse> =
-        dev.octri.showcase.vercel.methods.ProjectRoutesGenerateRouteOperation.generateRouteWithRawResponse(
-            clientConfig,
-            projectId,
-            prompt,
-            teamId,
-            slug,
-            currentRoute,
-            options,
-        )
+        dev.octri.showcase.vercel.methods.ProjectRoutesGenerateRouteOperation
+            .generateRouteWithRawResponse(
+                clientConfig,
+                projectId,
+                prompt,
+                teamId,
+                slug,
+                currentRoute,
+                options,
+            )
 
     /**
-     * Lists the version history for a project's routing rules. The results include the staging version, when one
-     * exists, followed by production versions in descending recency. Use `isStaging` to identify the staged version and
-     * `isLive` to identify the current production version.
+     * Lists the version history for a project's routing rules. The results include the staging
+     * version, when one exists, followed by production versions in descending recency. Use
+     * `isStaging` to identify the staged version and `isLive` to identify the current production
+     * version.
      */
     suspend fun getRouteVersions(
         clientConfig: ClientConfig,
         projectId: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): GetRouteVersionsResponse =
         dev.octri.showcase.vercel.methods.ProjectRoutesGetRouteVersionsOperation.getRouteVersions(
             clientConfig,
@@ -1073,29 +921,31 @@ object ProjectRoutes {
         )
 
     /**
-     * Lists the version history for a project's routing rules. The results include the staging version, when one
-     * exists, followed by production versions in descending recency. Use `isStaging` to identify the staged version and
-     * `isLive` to identify the current production version.
+     * Lists the version history for a project's routing rules. The results include the staging
+     * version, when one exists, followed by production versions in descending recency. Use
+     * `isStaging` to identify the staged version and `isLive` to identify the current production
+     * version.
      */
     suspend fun getRouteVersionsWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<GetRouteVersionsResponse> =
-        dev.octri.showcase.vercel.methods.ProjectRoutesGetRouteVersionsOperation.getRouteVersionsWithRawResponse(
-            clientConfig,
-            projectId,
-            teamId,
-            slug,
-            options,
-        )
+        dev.octri.showcase.vercel.methods.ProjectRoutesGetRouteVersionsOperation
+            .getRouteVersionsWithRawResponse(
+                clientConfig,
+                projectId,
+                teamId,
+                slug,
+                options,
+            )
 
     /**
-     * Promotes staged routing rules to production, restores an earlier production version, or discards staged changes.
-     * Supply the version `id` and choose an `action` of `promote`, `restore`, or `discard`. The response returns the
-     * resulting routing-rule version.
+     * Promotes staged routing rules to production, restores an earlier production version, or
+     * discards staged changes. Supply the version `id` and choose an `action` of `promote`,
+     * `restore`, or `discard`. The response returns the resulting routing-rule version.
      */
     suspend fun updateRouteVersions(
         clientConfig: ClientConfig,
@@ -1104,22 +954,23 @@ object ProjectRoutes {
         action: UpdateRouteVersionsActionEnum,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): UpdateRouteVersionsResponse =
-        dev.octri.showcase.vercel.methods.ProjectRoutesUpdateRouteVersionsOperation.updateRouteVersions(
-            clientConfig,
-            projectId,
-            id,
-            action,
-            teamId,
-            slug,
-            options,
-        )
+        dev.octri.showcase.vercel.methods.ProjectRoutesUpdateRouteVersionsOperation
+            .updateRouteVersions(
+                clientConfig,
+                projectId,
+                id,
+                action,
+                teamId,
+                slug,
+                options,
+            )
 
     /**
-     * Promotes staged routing rules to production, restores an earlier production version, or discards staged changes.
-     * Supply the version `id` and choose an `action` of `promote`, `restore`, or `discard`. The response returns the
-     * resulting routing-rule version.
+     * Promotes staged routing rules to production, restores an earlier production version, or
+     * discards staged changes. Supply the version `id` and choose an `action` of `promote`,
+     * `restore`, or `discard`. The response returns the resulting routing-rule version.
      */
     suspend fun updateRouteVersionsWithRawResponse(
         clientConfig: ClientConfig,
@@ -1128,15 +979,16 @@ object ProjectRoutes {
         action: UpdateRouteVersionsActionEnum,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<UpdateRouteVersionsResponse> =
-        dev.octri.showcase.vercel.methods.ProjectRoutesUpdateRouteVersionsOperation.updateRouteVersionsWithRawResponse(
-            clientConfig,
-            projectId,
-            id,
-            action,
-            teamId,
-            slug,
-            options,
-        )
+        dev.octri.showcase.vercel.methods.ProjectRoutesUpdateRouteVersionsOperation
+            .updateRouteVersionsWithRawResponse(
+                clientConfig,
+                projectId,
+                id,
+                action,
+                teamId,
+                slug,
+                options,
+            )
 }

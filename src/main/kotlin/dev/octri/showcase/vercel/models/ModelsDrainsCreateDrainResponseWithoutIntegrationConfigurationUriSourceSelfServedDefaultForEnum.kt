@@ -11,39 +11,48 @@ import com.fasterxml.jackson.databind.JsonDeserializer
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import dev.octri.showcase.vercel.SdkResource
 
-/**
- * Informational marker for a system-owned default drain.
- */
-class CreateDrainResponseWithoutIntegrationConfigurationUriSourceSelfServedDefaultForEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** Informational marker for a system-owned default drain. */
+class CreateDrainResponseWithoutIntegrationConfigurationUriSourceSelfServedDefaultForEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is CreateDrainResponseWithoutIntegrationConfigurationUriSourceSelfServedDefaultForEnum &&
+        other is
+            CreateDrainResponseWithoutIntegrationConfigurationUriSourceSelfServedDefaultForEnum &&
             value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val EVE_TRACING = CreateDrainResponseWithoutIntegrationConfigurationUriSourceSelfServedDefaultForEnum("eve-tracing")
+        val EVE_TRACING =
+            CreateDrainResponseWithoutIntegrationConfigurationUriSourceSelfServedDefaultForEnum(
+                "eve-tracing"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = CreateDrainResponseWithoutIntegrationConfigurationUriSourceSelfServedDefaultForEnum(value)
+        fun fromValue(value: String) =
+            CreateDrainResponseWithoutIntegrationConfigurationUriSourceSelfServedDefaultForEnum(
+                value
+            )
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class CreateDrainResponseWithoutIntegrationConfigurationUriSourceIntegration(
     val integrationConfigurationId: String,
     val integrationId: String,
     val kind: CreateDrainResponseWithoutIntegrationConfigurationUriSourceIntegrationKindEnum,
     val externalResourceId: String? = null,
-    val resourceId: String? = null
+    val resourceId: String? = null,
 ) : SdkResource(), CreateDrainResponseWithoutIntegrationConfigurationUriSource
 
-enum class CreateDrainResponseWithoutIntegrationConfigurationUriSourceIntegrationKindEnum(@JsonValue val value: String) {
+enum class CreateDrainResponseWithoutIntegrationConfigurationUriSourceIntegrationKindEnum(
+    @JsonValue val value: String
+) {
     INTEGRATION("integration");
 
     override fun toString() = value
@@ -51,8 +60,9 @@ enum class CreateDrainResponseWithoutIntegrationConfigurationUriSourceIntegratio
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
@@ -60,11 +70,11 @@ enum class CreateDrainResponseWithoutIntegrationConfigurationUriSourceIntegratio
 @JsonSubTypes(
     JsonSubTypes.Type(
         value = CreateDrainResponseWithoutIntegrationConfigurationUriSourceSelfServed::class,
-        name = "self-served"
+        name = "self-served",
     ),
     JsonSubTypes.Type(
         value = CreateDrainResponseWithoutIntegrationConfigurationUriSourceIntegration::class,
-        name = "integration"
-    )
+        name = "integration",
+    ),
 )
 sealed interface CreateDrainResponseWithoutIntegrationConfigurationUriSource

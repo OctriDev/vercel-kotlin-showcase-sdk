@@ -12,220 +12,167 @@ import com.fasterxml.jackson.databind.JsonDeserializer
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import dev.octri.showcase.vercel.SdkResource
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BuyCreditsResponseWithCheckoutSessionId(
     val checkoutSessionId: String,
-    val checkoutSessionUrl: String
+    val checkoutSessionUrl: String,
 ) : SdkResource(), BuyCreditsResponse
 
 data class BuyCreditsResponseWithPurchaseIntentPurchaseIntentProvider(
-    /**
-     * Provider resource id
-     */
+    /** Provider resource id */
     val resourceId: String,
-    /**
-     * The type of the purchase provider
-     */
+    /** The type of the purchase provider */
     val type: BuyCreditsResponseWithPurchaseIntentPurchaseIntentProviderTypeEnum,
-    /**
-     * The currency conversion rate used by the provider
-     */
+    /** The currency conversion rate used by the provider */
     val currencyConversionRate: String? = null,
     /**
-     * Whether a Stripe Shared Payment Token was used for this purchase. Only applicable when type is
-     * stripe_invoice_immediate.
+     * Whether a Stripe Shared Payment Token was used for this purchase. Only applicable when type
+     * is stripe_invoice_immediate.
      */
-    val stripeSharedPaymentTokenUsed: Boolean? = null
+    val stripeSharedPaymentTokenUsed: Boolean? = null,
 ) : SdkResource()
 
-/**
- * The type of the purchase provider
- */
-class BuyCreditsResponseWithPurchaseIntentPurchaseIntentProviderTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The type of the purchase provider */
+class BuyCreditsResponseWithPurchaseIntentPurchaseIntentProviderTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is BuyCreditsResponseWithPurchaseIntentPurchaseIntentProviderTypeEnum && value == other.value
+        other is BuyCreditsResponseWithPurchaseIntentPurchaseIntentProviderTypeEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val APPLE_IN_APP_PURCHASE = BuyCreditsResponseWithPurchaseIntentPurchaseIntentProviderTypeEnum("apple_in_app_purchase")
-        @JvmField val ORB_LEDGER = BuyCreditsResponseWithPurchaseIntentPurchaseIntentProviderTypeEnum("orb_ledger")
+        val APPLE_IN_APP_PURCHASE =
+            BuyCreditsResponseWithPurchaseIntentPurchaseIntentProviderTypeEnum(
+                "apple_in_app_purchase"
+            )
         @JvmField
-        val STRIPE_ELEMENTS = BuyCreditsResponseWithPurchaseIntentPurchaseIntentProviderTypeEnum("stripe_elements")
+        val ORB_LEDGER =
+            BuyCreditsResponseWithPurchaseIntentPurchaseIntentProviderTypeEnum("orb_ledger")
         @JvmField
-        val STRIPE_HOSTED = BuyCreditsResponseWithPurchaseIntentPurchaseIntentProviderTypeEnum("stripe_hosted")
+        val STRIPE_ELEMENTS =
+            BuyCreditsResponseWithPurchaseIntentPurchaseIntentProviderTypeEnum("stripe_elements")
         @JvmField
-        val STRIPE_INVOICE_DEFERRED = BuyCreditsResponseWithPurchaseIntentPurchaseIntentProviderTypeEnum("stripe_invoice_deferred")
+        val STRIPE_HOSTED =
+            BuyCreditsResponseWithPurchaseIntentPurchaseIntentProviderTypeEnum("stripe_hosted")
         @JvmField
-        val STRIPE_INVOICE_ELEMENTS = BuyCreditsResponseWithPurchaseIntentPurchaseIntentProviderTypeEnum("stripe_invoice_elements")
+        val STRIPE_INVOICE_DEFERRED =
+            BuyCreditsResponseWithPurchaseIntentPurchaseIntentProviderTypeEnum(
+                "stripe_invoice_deferred"
+            )
         @JvmField
-        val STRIPE_INVOICE_IMMEDIATE = BuyCreditsResponseWithPurchaseIntentPurchaseIntentProviderTypeEnum("stripe_invoice_immediate")
+        val STRIPE_INVOICE_ELEMENTS =
+            BuyCreditsResponseWithPurchaseIntentPurchaseIntentProviderTypeEnum(
+                "stripe_invoice_elements"
+            )
         @JvmField
-        val TACKLE_AWS_MARKETPLACE = BuyCreditsResponseWithPurchaseIntentPurchaseIntentProviderTypeEnum("tackle_aws_marketplace")
+        val STRIPE_INVOICE_IMMEDIATE =
+            BuyCreditsResponseWithPurchaseIntentPurchaseIntentProviderTypeEnum(
+                "stripe_invoice_immediate"
+            )
+        @JvmField
+        val TACKLE_AWS_MARKETPLACE =
+            BuyCreditsResponseWithPurchaseIntentPurchaseIntentProviderTypeEnum(
+                "tackle_aws_marketplace"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = BuyCreditsResponseWithPurchaseIntentPurchaseIntentProviderTypeEnum(value)
+        fun fromValue(value: String) =
+            BuyCreditsResponseWithPurchaseIntentPurchaseIntentProviderTypeEnum(value)
     }
 }
 
-/**
- * The dispute details, if any.
- */
+/** The dispute details, if any. */
 data class BuyCreditsResponseWithPurchaseIntentPurchaseIntentDispute(
-    /**
-     * The disputed amount.
-     */
+    /** The disputed amount. */
     val amount: String,
-    /**
-     * When the dispute was first recorded.
-     */
+    /** When the dispute was first recorded. */
     val createdAt: String,
-    /**
-     * The dispute currency.
-     */
+    /** The dispute currency. */
     val currency: String,
-    /**
-     * The unique ID of the dispute entity.
-     */
+    /** The unique ID of the dispute entity. */
     val id: String,
-    /**
-     * The external provider dispute ID (e.g. Stripe dispute ID).
-     */
+    /** The external provider dispute ID (e.g. Stripe dispute ID). */
     val providerId: String,
-    /**
-     * The dispute reason.
-     */
+    /** The dispute reason. */
     @get:JsonInclude val reason: String?,
-    /**
-     * The dispute status.
-     */
+    /** The dispute status. */
     val status: String,
-    /**
-     * When the dispute was last updated.
-     */
-    val updatedAt: String
+    /** When the dispute was last updated. */
+    val updatedAt: String,
 ) : SdkResource()
 
-/**
- * The line items that make up the Purchase Intent.
- */
+/** The line items that make up the Purchase Intent. */
 data class BuyCreditsResponseWithPurchaseIntentPurchaseIntentLineItemsItem(
-    /**
-     * The description of the line item
-     */
+    /** The description of the line item */
     val description: String,
-    /**
-     * The ID of the line item
-     */
+    /** The ID of the line item */
     val id: String,
-    /**
-     * The name of the line item
-     */
+    /** The name of the line item */
     val name: String,
-    /**
-     * The ID of the product being purchased
-     */
+    /** The ID of the product being purchased */
     val productId: String,
-    /**
-     * The quantity of the line item
-     */
+    /** The quantity of the line item */
     val quantity: String,
-    /**
-     * The unit amount of the line item
-     */
+    /** The unit amount of the line item */
     val unitAmount: String,
-    /**
-     * Optional metadata for the line item
-     */
+    /** Optional metadata for the line item */
     val metadata: Map<String, String>? = null,
-    /**
-     * The alias of the product being purchased
-     */
+    /** The alias of the product being purchased */
     val productAlias: String? = null,
-    /**
-     * The amount of the line item that has been refunded
-     */
-    val refund: String? = null
+    /** The amount of the line item that has been refunded */
+    val refund: String? = null,
 ) : SdkResource()
 
-/**
- * The created purchase intent
- */
+/** The created purchase intent */
 data class BuyCreditsResponseWithPurchaseIntentPurchaseIntent(
     val configuration: BuyCreditsResponseWithPurchaseIntentPurchaseIntentConfiguration,
-    /**
-     * The datetime when the Purchase Intent was created.
-     */
+    /** The datetime when the Purchase Intent was created. */
     val createdAt: String,
-    /**
-     * The currency for the purchase intent
-     */
+    /** The currency for the purchase intent */
     val currency: BuyCreditsResponseWithPurchaseIntentPurchaseIntentCurrencyEnum,
-    /**
-     * The unique ID of a Purchase Intent. Uses the format `pur_*`
-     */
+    /** The unique ID of a Purchase Intent. Uses the format `pur_*` */
     val id: String,
-    /**
-     * The ID of the owner of the Purchase Intent.
-     */
+    /** The ID of the owner of the Purchase Intent. */
     val ownerId: String,
     val provider: BuyCreditsResponseWithPurchaseIntentPurchaseIntentProvider,
-    /**
-     * The status of the Purchase Intent.
-     */
+    /** The status of the Purchase Intent. */
     val status: BuyCreditsResponseWithPurchaseIntentPurchaseIntentStatusEnum,
-    /**
-     * The subtotal of the Purchase Intent.
-     */
+    /** The subtotal of the Purchase Intent. */
     val subtotal: String,
-    /**
-     * The tax due on the Purchase Intent.
-     */
+    /** The tax due on the Purchase Intent. */
     val tax: String,
-    /**
-     * The total balance due on the Purchase Intent.
-     */
+    /** The total balance due on the Purchase Intent. */
     val total: String,
-    /**
-     * The datetime when the Purchase Intent was last updated.
-     */
+    /** The datetime when the Purchase Intent was last updated. */
     val updatedAt: String,
-    /**
-     * The dispute details, if any.
-     */
+    /** The dispute details, if any. */
     val dispute: BuyCreditsResponseWithPurchaseIntentPurchaseIntentDispute? = null,
-    /**
-     * The line items that make up the Purchase Intent.
-     */
+    /** The line items that make up the Purchase Intent. */
     val lineItems: List<BuyCreditsResponseWithPurchaseIntentPurchaseIntentLineItemsItem>? = null,
-    /**
-     * Optional metadata associated with the purchase intent
-     */
+    /** Optional metadata associated with the purchase intent */
     val metadata: Map<String, String>? = null,
-    /**
-     * The amount of the purchase intent that has been refunded
-     */
+    /** The amount of the purchase intent that has been refunded */
     val refund: String? = null,
-    /**
-     * The URL to redirect to after the purchase is complete
-     */
-    val returnUrl: String? = null
+    /** The URL to redirect to after the purchase is complete */
+    val returnUrl: String? = null,
 ) : SdkResource()
 
-/**
- * The currency for the purchase intent
- */
-class BuyCreditsResponseWithPurchaseIntentPurchaseIntentCurrencyEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The currency for the purchase intent */
+class BuyCreditsResponseWithPurchaseIntentPurchaseIntentCurrencyEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is BuyCreditsResponseWithPurchaseIntentPurchaseIntentCurrencyEnum && value == other.value
+        other is BuyCreditsResponseWithPurchaseIntentPurchaseIntentCurrencyEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -234,98 +181,98 @@ class BuyCreditsResponseWithPurchaseIntentPurchaseIntentCurrencyEnum private con
         @JvmField val USD = BuyCreditsResponseWithPurchaseIntentPurchaseIntentCurrencyEnum("usd")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = BuyCreditsResponseWithPurchaseIntentPurchaseIntentCurrencyEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            BuyCreditsResponseWithPurchaseIntentPurchaseIntentCurrencyEnum(value)
     }
 }
 
-/**
- * The status of the Purchase Intent.
- */
-class BuyCreditsResponseWithPurchaseIntentPurchaseIntentStatusEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The status of the Purchase Intent. */
+class BuyCreditsResponseWithPurchaseIntentPurchaseIntentStatusEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is BuyCreditsResponseWithPurchaseIntentPurchaseIntentStatusEnum && value == other.value
+        other is BuyCreditsResponseWithPurchaseIntentPurchaseIntentStatusEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val FAILED = BuyCreditsResponseWithPurchaseIntentPurchaseIntentStatusEnum("failed")
-        @JvmField val PENDING = BuyCreditsResponseWithPurchaseIntentPurchaseIntentStatusEnum("pending")
-        @JvmField val SUCCEEDED = BuyCreditsResponseWithPurchaseIntentPurchaseIntentStatusEnum("succeeded")
+        @JvmField
+        val FAILED = BuyCreditsResponseWithPurchaseIntentPurchaseIntentStatusEnum("failed")
+        @JvmField
+        val PENDING = BuyCreditsResponseWithPurchaseIntentPurchaseIntentStatusEnum("pending")
+        @JvmField
+        val SUCCEEDED = BuyCreditsResponseWithPurchaseIntentPurchaseIntentStatusEnum("succeeded")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = BuyCreditsResponseWithPurchaseIntentPurchaseIntentStatusEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            BuyCreditsResponseWithPurchaseIntentPurchaseIntentStatusEnum(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BuyCreditsResponseWithPurchaseIntent(
-    /**
-     * The created purchase intent
-     */
+    /** The created purchase intent */
     val purchaseIntent: BuyCreditsResponseWithPurchaseIntentPurchaseIntent
 ) : SdkResource(), BuyCreditsResponse
 
 data class BuyCreditsResponseWithOrbSubscriptionIntentOrbSubscriptionIntent(
-    val configuration: BuyCreditsResponseWithOrbSubscriptionIntentOrbSubscriptionIntentConfiguration,
-    /**
-     * The ISO 8601 date-time that the intent was created.
-     */
+    val configuration:
+        BuyCreditsResponseWithOrbSubscriptionIntentOrbSubscriptionIntentConfiguration,
+    /** The ISO 8601 date-time that the intent was created. */
     val createdAt: String,
-    /**
-     * The ID of the Orb subscription intent with the format `orbsubint_`.
-     */
+    /** The ID of the Orb subscription intent with the format `orbsubint_`. */
     val id: String,
-    /**
-     * The Orb subscription ID this intent is associated with.
-     */
+    /** The Orb subscription ID this intent is associated with. */
     val orbSubscriptionId: String,
     val orbUpdate: BuyCreditsResponseWithOrbSubscriptionIntentOrbSubscriptionIntentOrbUpdate,
-    /**
-     * The owner ID for this intent (e.g., team or user ID).
-     */
+    /** The owner ID for this intent (e.g., team or user ID). */
     val ownerId: String,
-    /**
-     * The status of the Orb subscription intent.
-     */
+    /** The status of the Orb subscription intent. */
     val status: BuyCreditsResponseWithOrbSubscriptionIntentOrbSubscriptionIntentStatusEnum,
-    /**
-     * The ISO 8601 date-time that the intent was last updated.
-     */
+    /** The ISO 8601 date-time that the intent was last updated. */
     val updatedAt: String,
-    /**
-     * Optional purchase intent ID if this is associated with a purchase.
-     */
-    val purchaseIntentId: String? = null
+    /** Optional purchase intent ID if this is associated with a purchase. */
+    val purchaseIntentId: String? = null,
 ) : SdkResource()
 
-/**
- * The status of the Orb subscription intent.
- */
-class BuyCreditsResponseWithOrbSubscriptionIntentOrbSubscriptionIntentStatusEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The status of the Orb subscription intent. */
+class BuyCreditsResponseWithOrbSubscriptionIntentOrbSubscriptionIntentStatusEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is BuyCreditsResponseWithOrbSubscriptionIntentOrbSubscriptionIntentStatusEnum && value == other.value
+        other is BuyCreditsResponseWithOrbSubscriptionIntentOrbSubscriptionIntentStatusEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val FAILED = BuyCreditsResponseWithOrbSubscriptionIntentOrbSubscriptionIntentStatusEnum("failed")
-        @JvmField val PENDING = BuyCreditsResponseWithOrbSubscriptionIntentOrbSubscriptionIntentStatusEnum("pending")
         @JvmField
-        val SUCCEEDED = BuyCreditsResponseWithOrbSubscriptionIntentOrbSubscriptionIntentStatusEnum("succeeded")
+        val FAILED =
+            BuyCreditsResponseWithOrbSubscriptionIntentOrbSubscriptionIntentStatusEnum("failed")
+        @JvmField
+        val PENDING =
+            BuyCreditsResponseWithOrbSubscriptionIntentOrbSubscriptionIntentStatusEnum("pending")
+        @JvmField
+        val SUCCEEDED =
+            BuyCreditsResponseWithOrbSubscriptionIntentOrbSubscriptionIntentStatusEnum("succeeded")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = BuyCreditsResponseWithOrbSubscriptionIntentOrbSubscriptionIntentStatusEnum(value)
+        fun fromValue(value: String) =
+            BuyCreditsResponseWithOrbSubscriptionIntentOrbSubscriptionIntentStatusEnum(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BuyCreditsResponseWithOrbSubscriptionIntent(
     val orbSubscriptionIntent: BuyCreditsResponseWithOrbSubscriptionIntentOrbSubscriptionIntent
 ) : SdkResource(), BuyCreditsResponse
@@ -334,186 +281,172 @@ data class BuyCreditsResponseWithOrbSubscriptionIntent(
 @JsonSubTypes(
     JsonSubTypes.Type(value = BuyCreditsResponseWithCheckoutSessionId::class),
     JsonSubTypes.Type(value = BuyCreditsResponseWithPurchaseIntent::class),
-    JsonSubTypes.Type(value = BuyCreditsResponseWithOrbSubscriptionIntent::class)
+    JsonSubTypes.Type(value = BuyCreditsResponseWithOrbSubscriptionIntent::class),
 )
 sealed interface BuyCreditsResponse
 
-/**
- * Configuration input options for setting plan item quantity.
- */
+/** Configuration input options for setting plan item quantity. */
 data class BuyCreditsResponseWithOrbSubscriptionIntentOrbSubscriptionIntentConfigurationSetPlanItemQuantityOptions(
-    /**
-     * The alias of the product to set quantity for.
-     */
+    /** The alias of the product to set quantity for. */
     val productAlias: String,
-    /**
-     * The quantity to set for the plan item.
-     */
+    /** The quantity to set for the plan item. */
     val quantity: Double,
-    /**
-     * The resource IDs for the plan item. Only set if SKU requires resource entitlements.
-     */
-    val resourceIds: List<String>? = null
+    /** The resource IDs for the plan item. Only set if SKU requires resource entitlements. */
+    val resourceIds: List<String>? = null,
 ) : SdkResource()
 
 /**
- * Resources that were changed as part of this intent. Tracks all logical changes including the primary change and any
- * side effects.
+ * Resources that were changed as part of this intent. Tracks all logical changes including the
+ * primary change and any side effects.
  */
 data class BuyCreditsResponseOrbSubscriptionIntentOrbSubscriptionConfigurationSetPlanQuantityOutputChangedResourcesItem(
-    /**
-     * The alias of the product that was changed.
-     */
+    /** The alias of the product that was changed. */
     val productAlias: String,
-    /**
-     * The ID of the product that was changed.
-     */
+    /** The ID of the product that was changed. */
     val productId: String,
-    /**
-     * The resulting quantity after this change.
-     */
+    /** The resulting quantity after this change. */
     val quantity: Double,
-    /**
-     * Resource IDs that were added.
-     */
+    /** Resource IDs that were added. */
     val addedResourceIds: List<String>? = null,
-    /**
-     * When this resource change should take effect for downstream consumers.
-     */
+    /** When this resource change should take effect for downstream consumers. */
     val effectiveAt: String? = null,
-    /**
-     * Resource IDs that were removed.
-     */
+    /** Resource IDs that were removed. */
     val removedResourceIds: List<String>? = null,
-    /**
-     * The full set of resource IDs after the change.
-     */
-    val resourceIds: List<String>? = null
+    /** The full set of resource IDs after the change. */
+    val resourceIds: List<String>? = null,
 ) : SdkResource()
 
 /**
- * The canonical reference-product billing period at intent creation. Omitted for historical intents.
+ * The canonical reference-product billing period at intent creation. Omitted for historical
+ * intents.
  */
 data class BuyCreditsResponseOrbSubscriptionIntentOrbSubscriptionConfigurationSetPlanQuantityOutputReferenceBillingPeriod(
-    /**
-     * The exclusive end of the reference billing period.
-     */
+    /** The exclusive end of the reference billing period. */
     val endDate: String,
-    /**
-     * The inclusive start of the reference billing period.
-     */
-    val startDate: String
+    /** The inclusive start of the reference billing period. */
+    val startDate: String,
 ) : SdkResource()
 
-/**
- * Output returned after configuring an OrbSubscriptionIntent.
- */
+/** Output returned after configuring an OrbSubscriptionIntent. */
 data class BuyCreditsResponseWithOrbSubscriptionIntentOrbSubscriptionIntentConfigurationSetPlanItemQuantityOutput(
-    /**
-     * When the subscription change should take effect.
-     */
-    val effectiveBehavior: BuyCreditsResponseOrbSubscriptionIntentOrbSubscriptionConfigurationSetPlanQuantityOutputEffectiveBehaviorEnum,
-    /**
-     * The Orb price ID for the subscription item being modified.
-     */
+    /** When the subscription change should take effect. */
+    val effectiveBehavior:
+        BuyCreditsResponseOrbSubscriptionIntentOrbSubscriptionConfigurationSetPlanQuantityOutputEffectiveBehaviorEnum,
+    /** The Orb price ID for the subscription item being modified. */
     val orbPriceId: String,
-    /**
-     * The source used as the authoritative price for this intent.
-     */
-    val pricingSource: BuyCreditsResponseOrbSubscriptionIntentOrbSubscriptionConfigurationSetPlanQuantityOutputPricingSourceEnum,
-    /**
-     * The product ID associated with this intent.
-     */
+    /** The source used as the authoritative price for this intent. */
+    val pricingSource:
+        BuyCreditsResponseOrbSubscriptionIntentOrbSubscriptionConfigurationSetPlanQuantityOutputPricingSourceEnum,
+    /** The product ID associated with this intent. */
     val productId: String,
     /**
-     * Resources that were changed as part of this intent. Tracks all logical changes including the primary change and
-     * any side effects.
+     * Resources that were changed as part of this intent. Tracks all logical changes including the
+     * primary change and any side effects.
      */
-    val changedResources: List<BuyCreditsResponseOrbSubscriptionIntentOrbSubscriptionConfigurationSetPlanQuantityOutputChangedResourcesItem>? =
+    val changedResources:
+        List<
+            BuyCreditsResponseOrbSubscriptionIntentOrbSubscriptionConfigurationSetPlanQuantityOutputChangedResourcesItem
+        >? =
         null,
-    /**
-     * The Orb customer's timezone when the intent was created. Omitted for legacy intents.
-     */
+    /** The Orb customer's timezone when the intent was created. Omitted for legacy intents. */
     val customerTimezone: String? = null,
-    /**
-     * Optional metadata associated with the intent to update the Orb subscription with.
-     */
+    /** Optional metadata associated with the intent to update the Orb subscription with. */
     val metadata: Map<String, String>? = null,
-    /**
-     * The ID of the pending subscription change if there is one.
-     */
+    /** The ID of the pending subscription change if there is one. */
     val pendingSubscriptionChangeId: String? = null,
     /**
-     * The canonical reference-product billing period at intent creation. Omitted for historical intents.
+     * The canonical reference-product billing period at intent creation. Omitted for historical
+     * intents.
      */
-    val referenceBillingPeriod: BuyCreditsResponseOrbSubscriptionIntentOrbSubscriptionConfigurationSetPlanQuantityOutputReferenceBillingPeriod? =
-        null
+    val referenceBillingPeriod:
+        BuyCreditsResponseOrbSubscriptionIntentOrbSubscriptionConfigurationSetPlanQuantityOutputReferenceBillingPeriod? =
+        null,
 ) : SdkResource()
 
-/**
- * When the subscription change should take effect.
- */
-class BuyCreditsResponseOrbSubscriptionIntentOrbSubscriptionConfigurationSetPlanQuantityOutputEffectiveBehaviorEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** When the subscription change should take effect. */
+class BuyCreditsResponseOrbSubscriptionIntentOrbSubscriptionConfigurationSetPlanQuantityOutputEffectiveBehaviorEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is BuyCreditsResponseOrbSubscriptionIntentOrbSubscriptionConfigurationSetPlanQuantityOutputEffectiveBehaviorEnum &&
+        other is
+            BuyCreditsResponseOrbSubscriptionIntentOrbSubscriptionConfigurationSetPlanQuantityOutputEffectiveBehaviorEnum &&
             value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val END_OF_TERM = BuyCreditsResponseOrbSubscriptionIntentOrbSubscriptionConfigurationSetPlanQuantityOutputEffectiveBehaviorEnum("end_of_term")
+        val END_OF_TERM =
+            BuyCreditsResponseOrbSubscriptionIntentOrbSubscriptionConfigurationSetPlanQuantityOutputEffectiveBehaviorEnum(
+                "end_of_term"
+            )
         @JvmField
-        val IMMEDIATE = BuyCreditsResponseOrbSubscriptionIntentOrbSubscriptionConfigurationSetPlanQuantityOutputEffectiveBehaviorEnum("immediate")
+        val IMMEDIATE =
+            BuyCreditsResponseOrbSubscriptionIntentOrbSubscriptionConfigurationSetPlanQuantityOutputEffectiveBehaviorEnum(
+                "immediate"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = BuyCreditsResponseOrbSubscriptionIntentOrbSubscriptionConfigurationSetPlanQuantityOutputEffectiveBehaviorEnum(value)
+        fun fromValue(value: String) =
+            BuyCreditsResponseOrbSubscriptionIntentOrbSubscriptionConfigurationSetPlanQuantityOutputEffectiveBehaviorEnum(
+                value
+            )
     }
 }
 
-/**
- * The source used as the authoritative price for this intent.
- */
-class BuyCreditsResponseOrbSubscriptionIntentOrbSubscriptionConfigurationSetPlanQuantityOutputPricingSourceEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The source used as the authoritative price for this intent. */
+class BuyCreditsResponseOrbSubscriptionIntentOrbSubscriptionConfigurationSetPlanQuantityOutputPricingSourceEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is BuyCreditsResponseOrbSubscriptionIntentOrbSubscriptionConfigurationSetPlanQuantityOutputPricingSourceEnum &&
+        other is
+            BuyCreditsResponseOrbSubscriptionIntentOrbSubscriptionConfigurationSetPlanQuantityOutputPricingSourceEnum &&
             value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val COPPER = BuyCreditsResponseOrbSubscriptionIntentOrbSubscriptionConfigurationSetPlanQuantityOutputPricingSourceEnum("copper")
+        val COPPER =
+            BuyCreditsResponseOrbSubscriptionIntentOrbSubscriptionConfigurationSetPlanQuantityOutputPricingSourceEnum(
+                "copper"
+            )
         @JvmField
-        val ORB = BuyCreditsResponseOrbSubscriptionIntentOrbSubscriptionConfigurationSetPlanQuantityOutputPricingSourceEnum("orb")
+        val ORB =
+            BuyCreditsResponseOrbSubscriptionIntentOrbSubscriptionConfigurationSetPlanQuantityOutputPricingSourceEnum(
+                "orb"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = BuyCreditsResponseOrbSubscriptionIntentOrbSubscriptionConfigurationSetPlanQuantityOutputPricingSourceEnum(value)
+        fun fromValue(value: String) =
+            BuyCreditsResponseOrbSubscriptionIntentOrbSubscriptionConfigurationSetPlanQuantityOutputPricingSourceEnum(
+                value
+            )
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BuyCreditsResponseWithOrbSubscriptionIntentOrbSubscriptionIntentConfigurationSetPlanItemQuantity(
-    /**
-     * Configuration input options for setting plan item quantity.
-     */
-    val options: BuyCreditsResponseWithOrbSubscriptionIntentOrbSubscriptionIntentConfigurationSetPlanItemQuantityOptions,
-    /**
-     * Output returned after configuring an OrbSubscriptionIntent.
-     */
-    val output: BuyCreditsResponseWithOrbSubscriptionIntentOrbSubscriptionIntentConfigurationSetPlanItemQuantityOutput,
-    val type: BuyCreditsResponseWithOrbSubscriptionIntentOrbSubscriptionIntentConfigurationSetPlanItemQuantityTypeEnum
+    /** Configuration input options for setting plan item quantity. */
+    val options:
+        BuyCreditsResponseWithOrbSubscriptionIntentOrbSubscriptionIntentConfigurationSetPlanItemQuantityOptions,
+    /** Output returned after configuring an OrbSubscriptionIntent. */
+    val output:
+        BuyCreditsResponseWithOrbSubscriptionIntentOrbSubscriptionIntentConfigurationSetPlanItemQuantityOutput,
+    val type:
+        BuyCreditsResponseWithOrbSubscriptionIntentOrbSubscriptionIntentConfigurationSetPlanItemQuantityTypeEnum,
 ) : SdkResource(), BuyCreditsResponseWithOrbSubscriptionIntentOrbSubscriptionIntentConfiguration
 
-enum class BuyCreditsResponseWithOrbSubscriptionIntentOrbSubscriptionIntentConfigurationSetPlanItemQuantityTypeEnum(@JsonValue val value: String) {
+enum class BuyCreditsResponseWithOrbSubscriptionIntentOrbSubscriptionIntentConfigurationSetPlanItemQuantityTypeEnum(
+    @JsonValue val value: String
+) {
     SET_PLAN_ITEM_QUANTITY("set_plan_item_quantity");
 
     override fun toString() = value
@@ -521,141 +454,121 @@ enum class BuyCreditsResponseWithOrbSubscriptionIntentOrbSubscriptionIntentConfi
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Configuration input options for increasing plan item quantity.
- */
+/** Configuration input options for increasing plan item quantity. */
 data class BuyCreditsResponseWithOrbSubscriptionIntentOrbSubscriptionIntentConfigurationIncreasePlanItemQuantityOptions(
-    /**
-     * The alias of the product to increase quantity for.
-     */
+    /** The alias of the product to increase quantity for. */
     val productAlias: String,
     /**
-     * The resource IDs to incrementally add. The quantity of the plan item will be increased by the number of resource
-     * IDs.
+     * The resource IDs to incrementally add. The quantity of the plan item will be increased by the
+     * number of resource IDs.
      */
-    val resourceIds: List<String>
+    val resourceIds: List<String>,
 ) : SdkResource()
 
 /**
- * Resources that were changed as part of this intent. Tracks all logical changes including the primary change and any
- * side effects.
+ * Resources that were changed as part of this intent. Tracks all logical changes including the
+ * primary change and any side effects.
  */
 data class BuyCreditsResponseOrbSubscriptionIntentOrbSubscriptionIncreasePlanQuantityOutputChangedResourcesItem(
-    /**
-     * The alias of the product that was changed.
-     */
+    /** The alias of the product that was changed. */
     val productAlias: String,
-    /**
-     * The ID of the product that was changed.
-     */
+    /** The ID of the product that was changed. */
     val productId: String,
-    /**
-     * The resulting quantity after this change.
-     */
+    /** The resulting quantity after this change. */
     val quantity: Double,
-    /**
-     * Resource IDs that were added.
-     */
+    /** Resource IDs that were added. */
     val addedResourceIds: List<String>? = null,
-    /**
-     * When this resource change should take effect for downstream consumers.
-     */
+    /** When this resource change should take effect for downstream consumers. */
     val effectiveAt: String? = null,
-    /**
-     * Resource IDs that were removed.
-     */
+    /** Resource IDs that were removed. */
     val removedResourceIds: List<String>? = null,
-    /**
-     * The full set of resource IDs after the change.
-     */
-    val resourceIds: List<String>? = null
+    /** The full set of resource IDs after the change. */
+    val resourceIds: List<String>? = null,
 ) : SdkResource()
 
 /**
- * The canonical reference-product billing period at intent creation. Omitted for historical intents.
+ * The canonical reference-product billing period at intent creation. Omitted for historical
+ * intents.
  */
 data class BuyCreditsResponseOrbSubscriptionIntentOrbSubscriptionIncreasePlanQuantityOutputReferenceBillingPeriod(
-    /**
-     * The exclusive end of the reference billing period.
-     */
+    /** The exclusive end of the reference billing period. */
     val endDate: String,
-    /**
-     * The inclusive start of the reference billing period.
-     */
-    val startDate: String
+    /** The inclusive start of the reference billing period. */
+    val startDate: String,
 ) : SdkResource()
 
-/**
- * Output returned after configuring an OrbSubscriptionIntent.
- */
+/** Output returned after configuring an OrbSubscriptionIntent. */
 data class BuyCreditsResponseWithOrbSubscriptionIntentOrbSubscriptionIntentConfigurationIncreasePlanItemQuantityOutput(
-    /**
-     * When the subscription change should take effect.
-     */
-    val effectiveBehavior: BuyCreditsResponseOrbSubscriptionIntentOrbSubscriptionIncreasePlanQuantityOutputEffectiveBehaviorEnum,
-    /**
-     * The Orb price ID for the subscription item being modified.
-     */
+    /** When the subscription change should take effect. */
+    val effectiveBehavior:
+        BuyCreditsResponseOrbSubscriptionIntentOrbSubscriptionIncreasePlanQuantityOutputEffectiveBehaviorEnum,
+    /** The Orb price ID for the subscription item being modified. */
     val orbPriceId: String,
-    /**
-     * The source used as the authoritative price for this intent.
-     */
-    val pricingSource: BuyCreditsResponseOrbSubscriptionIntentOrbSubscriptionConfigurationIncreasePlanQuantityOutputPricingSourceEnum,
-    /**
-     * The product ID associated with this intent.
-     */
+    /** The source used as the authoritative price for this intent. */
+    val pricingSource:
+        BuyCreditsResponseOrbSubscriptionIntentOrbSubscriptionConfigurationIncreasePlanQuantityOutputPricingSourceEnum,
+    /** The product ID associated with this intent. */
     val productId: String,
     /**
-     * Resources that were changed as part of this intent. Tracks all logical changes including the primary change and
-     * any side effects.
+     * Resources that were changed as part of this intent. Tracks all logical changes including the
+     * primary change and any side effects.
      */
-    val changedResources: List<BuyCreditsResponseOrbSubscriptionIntentOrbSubscriptionIncreasePlanQuantityOutputChangedResourcesItem>? =
+    val changedResources:
+        List<
+            BuyCreditsResponseOrbSubscriptionIntentOrbSubscriptionIncreasePlanQuantityOutputChangedResourcesItem
+        >? =
         null,
-    /**
-     * The Orb customer's timezone when the intent was created. Omitted for legacy intents.
-     */
+    /** The Orb customer's timezone when the intent was created. Omitted for legacy intents. */
     val customerTimezone: String? = null,
-    /**
-     * Optional metadata associated with the intent to update the Orb subscription with.
-     */
+    /** Optional metadata associated with the intent to update the Orb subscription with. */
     val metadata: Map<String, String>? = null,
-    /**
-     * The ID of the pending subscription change if there is one.
-     */
+    /** The ID of the pending subscription change if there is one. */
     val pendingSubscriptionChangeId: String? = null,
     /**
-     * The canonical reference-product billing period at intent creation. Omitted for historical intents.
+     * The canonical reference-product billing period at intent creation. Omitted for historical
+     * intents.
      */
-    val referenceBillingPeriod: BuyCreditsResponseOrbSubscriptionIntentOrbSubscriptionIncreasePlanQuantityOutputReferenceBillingPeriod? =
-        null
+    val referenceBillingPeriod:
+        BuyCreditsResponseOrbSubscriptionIntentOrbSubscriptionIncreasePlanQuantityOutputReferenceBillingPeriod? =
+        null,
 ) : SdkResource()
 
-/**
- * When the subscription change should take effect.
- */
-class BuyCreditsResponseOrbSubscriptionIntentOrbSubscriptionIncreasePlanQuantityOutputEffectiveBehaviorEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** When the subscription change should take effect. */
+class BuyCreditsResponseOrbSubscriptionIntentOrbSubscriptionIncreasePlanQuantityOutputEffectiveBehaviorEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is BuyCreditsResponseOrbSubscriptionIntentOrbSubscriptionIncreasePlanQuantityOutputEffectiveBehaviorEnum &&
+        other is
+            BuyCreditsResponseOrbSubscriptionIntentOrbSubscriptionIncreasePlanQuantityOutputEffectiveBehaviorEnum &&
             value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val END_OF_TERM = BuyCreditsResponseOrbSubscriptionIntentOrbSubscriptionIncreasePlanQuantityOutputEffectiveBehaviorEnum("end_of_term")
+        val END_OF_TERM =
+            BuyCreditsResponseOrbSubscriptionIntentOrbSubscriptionIncreasePlanQuantityOutputEffectiveBehaviorEnum(
+                "end_of_term"
+            )
         @JvmField
-        val IMMEDIATE = BuyCreditsResponseOrbSubscriptionIntentOrbSubscriptionIncreasePlanQuantityOutputEffectiveBehaviorEnum("immediate")
+        val IMMEDIATE =
+            BuyCreditsResponseOrbSubscriptionIntentOrbSubscriptionIncreasePlanQuantityOutputEffectiveBehaviorEnum(
+                "immediate"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = BuyCreditsResponseOrbSubscriptionIntentOrbSubscriptionIncreasePlanQuantityOutputEffectiveBehaviorEnum(value)
+        fun fromValue(value: String) =
+            BuyCreditsResponseOrbSubscriptionIntentOrbSubscriptionIncreasePlanQuantityOutputEffectiveBehaviorEnum(
+                value
+            )
     }
 }

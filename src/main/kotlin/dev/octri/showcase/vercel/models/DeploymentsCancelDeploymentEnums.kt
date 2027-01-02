@@ -6,31 +6,35 @@ package dev.octri.showcase.vercel.models
 import com.fasterxml.jackson.annotation.JsonCreator
 import com.fasterxml.jackson.annotation.JsonValue
 
-class CancelDeploymentResponseChecksDeploymentAliasStateEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class CancelDeploymentResponseChecksDeploymentAliasStateEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is CancelDeploymentResponseChecksDeploymentAliasStateEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField val FAILED = CancelDeploymentResponseChecksDeploymentAliasStateEnum("failed")
         @JvmField val PENDING = CancelDeploymentResponseChecksDeploymentAliasStateEnum("pending")
-        @JvmField val SUCCEEDED = CancelDeploymentResponseChecksDeploymentAliasStateEnum("succeeded")
+        @JvmField
+        val SUCCEEDED = CancelDeploymentResponseChecksDeploymentAliasStateEnum("succeeded")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CancelDeploymentResponseChecksDeploymentAliasStateEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CancelDeploymentResponseChecksDeploymentAliasStateEnum(value)
     }
 }
 
-class CancelDeploymentResponseChecksConclusionEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class CancelDeploymentResponseChecksConclusionEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is CancelDeploymentResponseChecksConclusionEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -41,15 +45,18 @@ class CancelDeploymentResponseChecksConclusionEnum private constructor(
         @JvmField val SUCCEEDED = CancelDeploymentResponseChecksConclusionEnum("succeeded")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CancelDeploymentResponseChecksConclusionEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CancelDeploymentResponseChecksConclusionEnum(value)
     }
 }
 
-class CancelDeploymentResponseChecksStateEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is CancelDeploymentResponseChecksStateEnum && value == other.value
+class CancelDeploymentResponseChecksStateEnum
+private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is CancelDeploymentResponseChecksStateEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -59,36 +66,44 @@ class CancelDeploymentResponseChecksStateEnum private constructor(
         @JvmField val RUNNING = CancelDeploymentResponseChecksStateEnum("running")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CancelDeploymentResponseChecksStateEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CancelDeploymentResponseChecksStateEnum(value)
     }
 }
 
-class CancelDeploymentResponseConfigFunctionMemoryTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class CancelDeploymentResponseConfigFunctionMemoryTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is CancelDeploymentResponseConfigFunctionMemoryTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val PERFORMANCE = CancelDeploymentResponseConfigFunctionMemoryTypeEnum("performance")
-        @JvmField val PERFORMANCE_XL = CancelDeploymentResponseConfigFunctionMemoryTypeEnum("performance_xl")
+        @JvmField
+        val PERFORMANCE = CancelDeploymentResponseConfigFunctionMemoryTypeEnum("performance")
+        @JvmField
+        val PERFORMANCE_XL = CancelDeploymentResponseConfigFunctionMemoryTypeEnum("performance_xl")
         @JvmField val STANDARD = CancelDeploymentResponseConfigFunctionMemoryTypeEnum("standard")
-        @JvmField val STANDARD_LEGACY = CancelDeploymentResponseConfigFunctionMemoryTypeEnum("standard_legacy")
+        @JvmField
+        val STANDARD_LEGACY =
+            CancelDeploymentResponseConfigFunctionMemoryTypeEnum("standard_legacy")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CancelDeploymentResponseConfigFunctionMemoryTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CancelDeploymentResponseConfigFunctionMemoryTypeEnum(value)
     }
 }
 
-class CancelDeploymentResponseConfigFunctionTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class CancelDeploymentResponseConfigFunctionTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is CancelDeploymentResponseConfigFunctionTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -97,92 +112,118 @@ class CancelDeploymentResponseConfigFunctionTypeEnum private constructor(
         @JvmField val STANDARD = CancelDeploymentResponseConfigFunctionTypeEnum("standard")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CancelDeploymentResponseConfigFunctionTypeEnum(value)
-    }
-}
-
-/**
- * Machine type that was used for the build.
- */
-class CancelDeploymentResponseConfigResourceConfigBuildMachinePurchaseTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean =
-        other is CancelDeploymentResponseConfigResourceConfigBuildMachinePurchaseTypeEnum && value == other.value
-    override fun hashCode(): Int = value.hashCode()
-    override fun toString(): String = value
-
-    companion object {
-
-        @JvmField val BASIC = CancelDeploymentResponseConfigResourceConfigBuildMachinePurchaseTypeEnum("basic")
-        @JvmField val ENHANCED = CancelDeploymentResponseConfigResourceConfigBuildMachinePurchaseTypeEnum("enhanced")
-        @JvmField val STANDARD = CancelDeploymentResponseConfigResourceConfigBuildMachinePurchaseTypeEnum("standard")
-        @JvmField val TURBO = CancelDeploymentResponseConfigResourceConfigBuildMachinePurchaseTypeEnum("turbo")
-
-        @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = CancelDeploymentResponseConfigResourceConfigBuildMachinePurchaseTypeEnum(value)
+        fun fromValue(value: String) = CancelDeploymentResponseConfigFunctionTypeEnum(value)
     }
 }
 
-/**
- * Build resource configuration snapshot for this deployment.
- */
-class CancelDeploymentResponseConfigResourceConfigBuildQueueConfigurationEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** Machine type that was used for the build. */
+class CancelDeploymentResponseConfigResourceConfigBuildMachinePurchaseTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is CancelDeploymentResponseConfigResourceConfigBuildQueueConfigurationEnum && value == other.value
+        other is CancelDeploymentResponseConfigResourceConfigBuildMachinePurchaseTypeEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val SKIP_NAMESPACE_QUEUE = CancelDeploymentResponseConfigResourceConfigBuildQueueConfigurationEnum("SKIP_NAMESPACE_QUEUE")
+        val BASIC =
+            CancelDeploymentResponseConfigResourceConfigBuildMachinePurchaseTypeEnum("basic")
         @JvmField
-        val WAIT_FOR_NAMESPACE_QUEUE = CancelDeploymentResponseConfigResourceConfigBuildQueueConfigurationEnum("WAIT_FOR_NAMESPACE_QUEUE")
+        val ENHANCED =
+            CancelDeploymentResponseConfigResourceConfigBuildMachinePurchaseTypeEnum("enhanced")
+        @JvmField
+        val STANDARD =
+            CancelDeploymentResponseConfigResourceConfigBuildMachinePurchaseTypeEnum("standard")
+        @JvmField
+        val TURBO =
+            CancelDeploymentResponseConfigResourceConfigBuildMachinePurchaseTypeEnum("turbo")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = CancelDeploymentResponseConfigResourceConfigBuildQueueConfigurationEnum(value)
+        fun fromValue(value: String) =
+            CancelDeploymentResponseConfigResourceConfigBuildMachinePurchaseTypeEnum(value)
     }
 }
 
-/**
- * When elastic concurrency is used for this deployment, a value is set. The value tells the reason where the setting
- * was coming from. - TEAM_SETTING: Inherited from team settings - PROJECT_SETTING: Inherited from project settings -
- * SKIP_QUEUE: Manually triggered by user to skip the queues
- */
-class CancelDeploymentResponseConfigResourceConfigElasticConcurrencyEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** Build resource configuration snapshot for this deployment. */
+class CancelDeploymentResponseConfigResourceConfigBuildQueueConfigurationEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is CancelDeploymentResponseConfigResourceConfigElasticConcurrencyEnum && value == other.value
+        other is CancelDeploymentResponseConfigResourceConfigBuildQueueConfigurationEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val PROJECT_SETTING = CancelDeploymentResponseConfigResourceConfigElasticConcurrencyEnum("PROJECT_SETTING")
-        @JvmField val SKIP_QUEUE = CancelDeploymentResponseConfigResourceConfigElasticConcurrencyEnum("SKIP_QUEUE")
-        @JvmField val TEAM_SETTING = CancelDeploymentResponseConfigResourceConfigElasticConcurrencyEnum("TEAM_SETTING")
+        val SKIP_NAMESPACE_QUEUE =
+            CancelDeploymentResponseConfigResourceConfigBuildQueueConfigurationEnum(
+                "SKIP_NAMESPACE_QUEUE"
+            )
+        @JvmField
+        val WAIT_FOR_NAMESPACE_QUEUE =
+            CancelDeploymentResponseConfigResourceConfigBuildQueueConfigurationEnum(
+                "WAIT_FOR_NAMESPACE_QUEUE"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = CancelDeploymentResponseConfigResourceConfigElasticConcurrencyEnum(value)
+        fun fromValue(value: String) =
+            CancelDeploymentResponseConfigResourceConfigBuildQueueConfigurationEnum(value)
     }
 }
 
 /**
- * Principal type of the deployment creator.
+ * When elastic concurrency is used for this deployment, a value is set. The value tells the reason
+ * where the setting was coming from. - TEAM_SETTING: Inherited from team settings -
+ * PROJECT_SETTING: Inherited from project settings - SKIP_QUEUE: Manually triggered by user to skip
+ * the queues
  */
-class CancelDeploymentResponseCreatorTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is CancelDeploymentResponseCreatorTypeEnum && value == other.value
+class CancelDeploymentResponseConfigResourceConfigElasticConcurrencyEnum
+private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is CancelDeploymentResponseConfigResourceConfigElasticConcurrencyEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
+    override fun toString(): String = value
+
+    companion object {
+
+        @JvmField
+        val PROJECT_SETTING =
+            CancelDeploymentResponseConfigResourceConfigElasticConcurrencyEnum("PROJECT_SETTING")
+        @JvmField
+        val SKIP_QUEUE =
+            CancelDeploymentResponseConfigResourceConfigElasticConcurrencyEnum("SKIP_QUEUE")
+        @JvmField
+        val TEAM_SETTING =
+            CancelDeploymentResponseConfigResourceConfigElasticConcurrencyEnum("TEAM_SETTING")
+
+        @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+        @JvmStatic
+        fun fromValue(value: String) =
+            CancelDeploymentResponseConfigResourceConfigElasticConcurrencyEnum(value)
+    }
+}
+
+/** Principal type of the deployment creator. */
+class CancelDeploymentResponseCreatorTypeEnum
+private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is CancelDeploymentResponseCreatorTypeEnum && value == other.value
+
+    override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -193,16 +234,18 @@ class CancelDeploymentResponseCreatorTypeEnum private constructor(
         @JvmField val USER = CancelDeploymentResponseCreatorTypeEnum("user")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CancelDeploymentResponseCreatorTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CancelDeploymentResponseCreatorTypeEnum(value)
     }
 }
 
-class CancelDeploymentResponseFunctionsValueAffinityModeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class CancelDeploymentResponseFunctionsValueAffinityModeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is CancelDeploymentResponseFunctionsValueAffinityModeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -210,16 +253,18 @@ class CancelDeploymentResponseFunctionsValueAffinityModeEnum private constructor
         @JvmField val STRICT = CancelDeploymentResponseFunctionsValueAffinityModeEnum("strict")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CancelDeploymentResponseFunctionsValueAffinityModeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CancelDeploymentResponseFunctionsValueAffinityModeEnum(value)
     }
 }
 
-class CancelDeploymentResponseFunctionsValueArchitectureEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class CancelDeploymentResponseFunctionsValueArchitectureEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is CancelDeploymentResponseFunctionsValueArchitectureEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -228,34 +273,40 @@ class CancelDeploymentResponseFunctionsValueArchitectureEnum private constructor
         @JvmField val X86_64 = CancelDeploymentResponseFunctionsValueArchitectureEnum("x86_64")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CancelDeploymentResponseFunctionsValueArchitectureEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CancelDeploymentResponseFunctionsValueArchitectureEnum(value)
     }
 }
 
-class CancelDeploymentResponseImagesContentDispositionTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class CancelDeploymentResponseImagesContentDispositionTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is CancelDeploymentResponseImagesContentDispositionTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val ATTACHMENT = CancelDeploymentResponseImagesContentDispositionTypeEnum("attachment")
+        @JvmField
+        val ATTACHMENT = CancelDeploymentResponseImagesContentDispositionTypeEnum("attachment")
         @JvmField val INLINE = CancelDeploymentResponseImagesContentDispositionTypeEnum("inline")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CancelDeploymentResponseImagesContentDispositionTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            CancelDeploymentResponseImagesContentDispositionTypeEnum(value)
     }
 }
 
-class CancelDeploymentResponseImagesFormatsItemEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class CancelDeploymentResponseImagesFormatsItemEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is CancelDeploymentResponseImagesFormatsItemEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -264,19 +315,20 @@ class CancelDeploymentResponseImagesFormatsItemEnum private constructor(
         @JvmField val IMAGE_WEBP = CancelDeploymentResponseImagesFormatsItemEnum("image/webp")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CancelDeploymentResponseImagesFormatsItemEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CancelDeploymentResponseImagesFormatsItemEnum(value)
     }
 }
 
-/**
- * Must be `http` or `https`.
- */
-class CancelDeploymentResponseImagesRemotePatternsItemProtocolEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** Must be `http` or `https`. */
+class CancelDeploymentResponseImagesRemotePatternsItemProtocolEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is CancelDeploymentResponseImagesRemotePatternsItemProtocolEnum && value == other.value
+        other is CancelDeploymentResponseImagesRemotePatternsItemProtocolEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -285,16 +337,19 @@ class CancelDeploymentResponseImagesRemotePatternsItemProtocolEnum private const
         @JvmField val HTTPS = CancelDeploymentResponseImagesRemotePatternsItemProtocolEnum("https")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CancelDeploymentResponseImagesRemotePatternsItemProtocolEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            CancelDeploymentResponseImagesRemotePatternsItemProtocolEnum(value)
     }
 }
 
-class CancelDeploymentResponseIntegrationsStatusEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class CancelDeploymentResponseIntegrationsStatusEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is CancelDeploymentResponseIntegrationsStatusEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -306,39 +361,42 @@ class CancelDeploymentResponseIntegrationsStatusEnum private constructor(
         @JvmField val TIMEOUT = CancelDeploymentResponseIntegrationsStatusEnum("timeout")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CancelDeploymentResponseIntegrationsStatusEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CancelDeploymentResponseIntegrationsStatusEnum(value)
     }
 }
 
-class CancelDeploymentResponseLambdasItemReadyStateEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class CancelDeploymentResponseLambdasItemReadyStateEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is CancelDeploymentResponseLambdasItemReadyStateEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField val BUILDING = CancelDeploymentResponseLambdasItemReadyStateEnum("BUILDING")
         @JvmField val ERROR = CancelDeploymentResponseLambdasItemReadyStateEnum("ERROR")
-        @JvmField val INITIALIZING = CancelDeploymentResponseLambdasItemReadyStateEnum("INITIALIZING")
+        @JvmField
+        val INITIALIZING = CancelDeploymentResponseLambdasItemReadyStateEnum("INITIALIZING")
         @JvmField val READY = CancelDeploymentResponseLambdasItemReadyStateEnum("READY")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CancelDeploymentResponseLambdasItemReadyStateEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CancelDeploymentResponseLambdasItemReadyStateEnum(value)
     }
 }
 
-/**
- * Current provisioning state
- */
-class CancelDeploymentResponseManualProvisioningStateEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** Current provisioning state */
+class CancelDeploymentResponseManualProvisioningStateEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is CancelDeploymentResponseManualProvisioningStateEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -348,18 +406,19 @@ class CancelDeploymentResponseManualProvisioningStateEnum private constructor(
         @JvmField val TIMEOUT = CancelDeploymentResponseManualProvisioningStateEnum("TIMEOUT")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CancelDeploymentResponseManualProvisioningStateEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CancelDeploymentResponseManualProvisioningStateEnum(value)
     }
 }
 
-/**
- * If set it overrides the `projectSettings.nodeVersion` for this deployment.
- */
-class CancelDeploymentResponseNodeVersionEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is CancelDeploymentResponseNodeVersionEnum && value == other.value
+/** If set it overrides the `projectSettings.nodeVersion` for this deployment. */
+class CancelDeploymentResponseNodeVersionEnum
+private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is CancelDeploymentResponseNodeVersionEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -376,15 +435,17 @@ class CancelDeploymentResponseNodeVersionEnum private constructor(
         @JvmField val V8_10_X = CancelDeploymentResponseNodeVersionEnum("8.10.x")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CancelDeploymentResponseNodeVersionEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CancelDeploymentResponseNodeVersionEnum(value)
     }
 }
 
-class CancelDeploymentResponseOomReportEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is CancelDeploymentResponseOomReportEnum && value == other.value
+class CancelDeploymentResponseOomReportEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is CancelDeploymentResponseOomReportEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -392,15 +453,17 @@ class CancelDeploymentResponseOomReportEnum private constructor(
         @JvmField val OUT_OF_MEMORY = CancelDeploymentResponseOomReportEnum("out-of-memory")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CancelDeploymentResponseOomReportEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CancelDeploymentResponseOomReportEnum(value)
     }
 }
 
-class CancelDeploymentResponsePlanEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is CancelDeploymentResponsePlanEnum && value == other.value
+class CancelDeploymentResponsePlanEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is CancelDeploymentResponsePlanEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -410,19 +473,19 @@ class CancelDeploymentResponsePlanEnum private constructor(
         @JvmField val PRO = CancelDeploymentResponsePlanEnum("pro")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CancelDeploymentResponsePlanEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CancelDeploymentResponsePlanEnum(value)
     }
 }
 
-/**
- * Whether the value is an opaque identifier or a URL.
- */
-class CancelDeploymentResponsePlatformOriginTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** Whether the value is an opaque identifier or a URL. */
+class CancelDeploymentResponsePlatformOriginTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is CancelDeploymentResponsePlatformOriginTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -431,16 +494,18 @@ class CancelDeploymentResponsePlatformOriginTypeEnum private constructor(
         @JvmField val URL = CancelDeploymentResponsePlatformOriginTypeEnum("url")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CancelDeploymentResponsePlatformOriginTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CancelDeploymentResponsePlatformOriginTypeEnum(value)
     }
 }
 
-class CancelDeploymentResponseProjectSettingsFrameworkEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class CancelDeploymentResponseProjectSettingsFrameworkEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is CancelDeploymentResponseProjectSettingsFrameworkEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -454,17 +519,22 @@ class CancelDeploymentResponseProjectSettingsFrameworkEnum private constructor(
         @JvmField val BRUNCH = CancelDeploymentResponseProjectSettingsFrameworkEnum("brunch")
         @JvmField val BUN = CancelDeploymentResponseProjectSettingsFrameworkEnum("bun")
         @JvmField val CONTAINER = CancelDeploymentResponseProjectSettingsFrameworkEnum("container")
-        @JvmField val CREATE_REACT_APP = CancelDeploymentResponseProjectSettingsFrameworkEnum("create-react-app")
+        @JvmField
+        val CREATE_REACT_APP =
+            CancelDeploymentResponseProjectSettingsFrameworkEnum("create-react-app")
         @JvmField val DJANGO = CancelDeploymentResponseProjectSettingsFrameworkEnum("django")
-        @JvmField val DOCUSAURUS = CancelDeploymentResponseProjectSettingsFrameworkEnum("docusaurus")
-        @JvmField val DOCUSAURUS_2 = CancelDeploymentResponseProjectSettingsFrameworkEnum("docusaurus-2")
+        @JvmField
+        val DOCUSAURUS = CancelDeploymentResponseProjectSettingsFrameworkEnum("docusaurus")
+        @JvmField
+        val DOCUSAURUS_2 = CancelDeploymentResponseProjectSettingsFrameworkEnum("docusaurus-2")
         @JvmField val DOJO = CancelDeploymentResponseProjectSettingsFrameworkEnum("dojo")
         @JvmField val ELEVENTY = CancelDeploymentResponseProjectSettingsFrameworkEnum("eleventy")
         @JvmField val ELYSIA = CancelDeploymentResponseProjectSettingsFrameworkEnum("elysia")
         @JvmField val EMBER = CancelDeploymentResponseProjectSettingsFrameworkEnum("ember")
         @JvmField val EVE = CancelDeploymentResponseProjectSettingsFrameworkEnum("eve")
         @JvmField val EXPRESS = CancelDeploymentResponseProjectSettingsFrameworkEnum("express")
-        @JvmField val FACTORY_EVE = CancelDeploymentResponseProjectSettingsFrameworkEnum("factory-eve")
+        @JvmField
+        val FACTORY_EVE = CancelDeploymentResponseProjectSettingsFrameworkEnum("factory-eve")
         @JvmField val FASTAPI = CancelDeploymentResponseProjectSettingsFrameworkEnum("fastapi")
         @JvmField val FASTHTML = CancelDeploymentResponseProjectSettingsFrameworkEnum("fasthtml")
         @JvmField val FASTIFY = CancelDeploymentResponseProjectSettingsFrameworkEnum("fastify")
@@ -477,8 +547,10 @@ class CancelDeploymentResponseProjectSettingsFrameworkEnum private constructor(
         @JvmField val HONO = CancelDeploymentResponseProjectSettingsFrameworkEnum("hono")
         @JvmField val HUGO = CancelDeploymentResponseProjectSettingsFrameworkEnum("hugo")
         @JvmField val HYDROGEN = CancelDeploymentResponseProjectSettingsFrameworkEnum("hydrogen")
-        @JvmField val IONIC_ANGULAR = CancelDeploymentResponseProjectSettingsFrameworkEnum("ionic-angular")
-        @JvmField val IONIC_REACT = CancelDeploymentResponseProjectSettingsFrameworkEnum("ionic-react")
+        @JvmField
+        val IONIC_ANGULAR = CancelDeploymentResponseProjectSettingsFrameworkEnum("ionic-angular")
+        @JvmField
+        val IONIC_REACT = CancelDeploymentResponseProjectSettingsFrameworkEnum("ionic-react")
         @JvmField val JEKYLL = CancelDeploymentResponseProjectSettingsFrameworkEnum("jekyll")
         @JvmField val KOA = CancelDeploymentResponseProjectSettingsFrameworkEnum("koa")
         @JvmField val MASTRA = CancelDeploymentResponseProjectSettingsFrameworkEnum("mastra")
@@ -492,7 +564,8 @@ class CancelDeploymentResponseProjectSettingsFrameworkEnum private constructor(
         @JvmField val POLYMER = CancelDeploymentResponseProjectSettingsFrameworkEnum("polymer")
         @JvmField val PREACT = CancelDeploymentResponseProjectSettingsFrameworkEnum("preact")
         @JvmField val PYTHON = CancelDeploymentResponseProjectSettingsFrameworkEnum("python")
-        @JvmField val REACT_ROUTER = CancelDeploymentResponseProjectSettingsFrameworkEnum("react-router")
+        @JvmField
+        val REACT_ROUTER = CancelDeploymentResponseProjectSettingsFrameworkEnum("react-router")
         @JvmField val REDWOODJS = CancelDeploymentResponseProjectSettingsFrameworkEnum("redwoodjs")
         @JvmField val REMIX = CancelDeploymentResponseProjectSettingsFrameworkEnum("remix")
         @JvmField val RUBY = CancelDeploymentResponseProjectSettingsFrameworkEnum("ruby")
@@ -503,16 +576,21 @@ class CancelDeploymentResponseProjectSettingsFrameworkEnum private constructor(
         @JvmField val SAPPER = CancelDeploymentResponseProjectSettingsFrameworkEnum("sapper")
         @JvmField val SCULLY = CancelDeploymentResponseProjectSettingsFrameworkEnum("scully")
         @JvmField val SERVICES = CancelDeploymentResponseProjectSettingsFrameworkEnum("services")
-        @JvmField val SOLIDSTART = CancelDeploymentResponseProjectSettingsFrameworkEnum("solidstart")
-        @JvmField val SOLIDSTART_1 = CancelDeploymentResponseProjectSettingsFrameworkEnum("solidstart-1")
+        @JvmField
+        val SOLIDSTART = CancelDeploymentResponseProjectSettingsFrameworkEnum("solidstart")
+        @JvmField
+        val SOLIDSTART_1 = CancelDeploymentResponseProjectSettingsFrameworkEnum("solidstart-1")
         @JvmField val STENCIL = CancelDeploymentResponseProjectSettingsFrameworkEnum("stencil")
         @JvmField val STORYBOOK = CancelDeploymentResponseProjectSettingsFrameworkEnum("storybook")
         @JvmField val SVELTE = CancelDeploymentResponseProjectSettingsFrameworkEnum("svelte")
         @JvmField val SVELTEKIT = CancelDeploymentResponseProjectSettingsFrameworkEnum("sveltekit")
-        @JvmField val SVELTEKIT_1 = CancelDeploymentResponseProjectSettingsFrameworkEnum("sveltekit-1")
-        @JvmField val TANSTACK_START = CancelDeploymentResponseProjectSettingsFrameworkEnum("tanstack-start")
         @JvmField
-        val TANSTACK_START_LOVABLE = CancelDeploymentResponseProjectSettingsFrameworkEnum("tanstack-start-lovable")
+        val SVELTEKIT_1 = CancelDeploymentResponseProjectSettingsFrameworkEnum("sveltekit-1")
+        @JvmField
+        val TANSTACK_START = CancelDeploymentResponseProjectSettingsFrameworkEnum("tanstack-start")
+        @JvmField
+        val TANSTACK_START_LOVABLE =
+            CancelDeploymentResponseProjectSettingsFrameworkEnum("tanstack-start-lovable")
         @JvmField val UMIJS = CancelDeploymentResponseProjectSettingsFrameworkEnum("umijs")
         @JvmField val VITE = CancelDeploymentResponseProjectSettingsFrameworkEnum("vite")
         @JvmField val VITEPRESS = CancelDeploymentResponseProjectSettingsFrameworkEnum("vitepress")
@@ -522,16 +600,18 @@ class CancelDeploymentResponseProjectSettingsFrameworkEnum private constructor(
         @JvmField val ZOLA = CancelDeploymentResponseProjectSettingsFrameworkEnum("zola")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CancelDeploymentResponseProjectSettingsFrameworkEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CancelDeploymentResponseProjectSettingsFrameworkEnum(value)
     }
 }
 
-class CancelDeploymentResponseProjectSettingsNodeVersionEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class CancelDeploymentResponseProjectSettingsNodeVersionEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is CancelDeploymentResponseProjectSettingsNodeVersionEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -548,18 +628,21 @@ class CancelDeploymentResponseProjectSettingsNodeVersionEnum private constructor
         @JvmField val V8_10_X = CancelDeploymentResponseProjectSettingsNodeVersionEnum("8.10.x")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CancelDeploymentResponseProjectSettingsNodeVersionEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CancelDeploymentResponseProjectSettingsNodeVersionEnum(value)
     }
 }
 
 /**
- * The state of the deployment depending on the process of deploying, or if it is ready or in an error state
+ * The state of the deployment depending on the process of deploying, or if it is ready or in an
+ * error state
  */
-class CancelDeploymentResponseReadyStateEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is CancelDeploymentResponseReadyStateEnum && value == other.value
+class CancelDeploymentResponseReadyStateEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is CancelDeploymentResponseReadyStateEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -573,21 +656,23 @@ class CancelDeploymentResponseReadyStateEnum private constructor(
         @JvmField val READY = CancelDeploymentResponseReadyStateEnum("READY")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CancelDeploymentResponseReadyStateEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CancelDeploymentResponseReadyStateEnum(value)
     }
 }
 
 /**
- * Substate of deployment when readyState is 'READY' Tracks whether or not deployment has seen production traffic: -
- * STAGED: never seen production traffic - ROLLING: in the process of having production traffic gradually transitioned. -
- * PROMOTED: has seen production traffic
+ * Substate of deployment when readyState is 'READY' Tracks whether or not deployment has seen
+ * production traffic: - STAGED: never seen production traffic - ROLLING: in the process of having
+ * production traffic gradually transitioned. - PROMOTED: has seen production traffic
  */
-class CancelDeploymentResponseReadySubstateEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class CancelDeploymentResponseReadySubstateEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is CancelDeploymentResponseReadySubstateEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -597,31 +682,43 @@ class CancelDeploymentResponseReadySubstateEnum private constructor(
         @JvmField val STAGED = CancelDeploymentResponseReadySubstateEnum("STAGED")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CancelDeploymentResponseReadySubstateEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CancelDeploymentResponseReadySubstateEnum(value)
     }
 }
 
 /**
- * The build machine tier included with the customer's plan. For most customers this is standard; enhanced entitlements
- * include enhanced, while `none` means every build is billed at its purchase type.
+ * The build machine tier included with the customer's plan. For most customers this is standard;
+ * enhanced entitlements include enhanced, while `none` means every build is billed at its purchase
+ * type.
  */
-class CancelDeploymentResponseResourceConfigBuildMachineDefaultPurchaseTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class CancelDeploymentResponseResourceConfigBuildMachineDefaultPurchaseTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is CancelDeploymentResponseResourceConfigBuildMachineDefaultPurchaseTypeEnum && value == other.value
+        other is CancelDeploymentResponseResourceConfigBuildMachineDefaultPurchaseTypeEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val BASIC = CancelDeploymentResponseResourceConfigBuildMachineDefaultPurchaseTypeEnum("basic")
-        @JvmField val ENHANCED = CancelDeploymentResponseResourceConfigBuildMachineDefaultPurchaseTypeEnum("enhanced")
-        @JvmField val NONE = CancelDeploymentResponseResourceConfigBuildMachineDefaultPurchaseTypeEnum("none")
-        @JvmField val STANDARD = CancelDeploymentResponseResourceConfigBuildMachineDefaultPurchaseTypeEnum("standard")
+        @JvmField
+        val BASIC =
+            CancelDeploymentResponseResourceConfigBuildMachineDefaultPurchaseTypeEnum("basic")
+        @JvmField
+        val ENHANCED =
+            CancelDeploymentResponseResourceConfigBuildMachineDefaultPurchaseTypeEnum("enhanced")
+        @JvmField
+        val NONE = CancelDeploymentResponseResourceConfigBuildMachineDefaultPurchaseTypeEnum("none")
+        @JvmField
+        val STANDARD =
+            CancelDeploymentResponseResourceConfigBuildMachineDefaultPurchaseTypeEnum("standard")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = CancelDeploymentResponseResourceConfigBuildMachineDefaultPurchaseTypeEnum(value)
+        fun fromValue(value: String) =
+            CancelDeploymentResponseResourceConfigBuildMachineDefaultPurchaseTypeEnum(value)
     }
 }

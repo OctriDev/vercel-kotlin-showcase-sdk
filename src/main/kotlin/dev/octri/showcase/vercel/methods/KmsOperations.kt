@@ -20,14 +20,16 @@ import dev.octri.showcase.vercel.models.UpdateKmsIssuerPolicyResponse
 
 internal object KmsSignKmsMessageOperation {
     /**
-     * Signs a base64-encoded message with an issuer's active KMS signing key. Authenticate with a Vercel OIDC token in
-     * the `Authorization` header, and ensure the issuer's policies allow the workload to sign. The response identifies
-     * the signing key and provides the standard-base64 signature over the decoded message bytes.
+     * Signs a base64-encoded message with an issuer's active KMS signing key. Authenticate with a
+     * Vercel OIDC token in the `Authorization` header, and ensure the issuer's policies allow the
+     * workload to sign. The response identifies the signing key and provides the standard-base64
+     * signature over the decoded message bytes.
      *
-     * Sign a raw message with a KMS issuer's active signing key. Authenticate the request with a Vercel OIDC token in
-     * the `Authorization: Bearer` header; the issuer's policies decide which workloads are allowed to sign. The
-     * response `signature` is standard-base64 of the raw signature over the decoded message bytes. `keyId`,
-     * `algorithm`, and `fingerprint` identify the signing key in the issuer's JWKS.
+     * Sign a raw message with a KMS issuer's active signing key. Authenticate the request with a
+     * Vercel OIDC token in the `Authorization: Bearer` header; the issuer's policies decide which
+     * workloads are allowed to sign. The response `signature` is standard-base64 of the raw
+     * signature over the decoded message bytes. `keyId`, `algorithm`, and `fingerprint` identify
+     * the signing key in the issuer's JWKS.
      *
      * @param issuerId The ID of the issuer.
      * @param message Base64-encoded message to be signed.
@@ -36,17 +38,20 @@ internal object KmsSignKmsMessageOperation {
         clientConfig: ClientConfig,
         issuerId: String,
         message: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Kms.SignKmsMessageResponse {
         return signKmsMessageWithRawResponse(clientConfig, issuerId, message, options).data
     }
 
-    /** [signKmsMessage], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [signKmsMessage], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun signKmsMessageWithRawResponse(
         clientConfig: ClientConfig,
         issuerId: String,
         message: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Kms.SignKmsMessageResponse> {
         Validation.validateLength("message", message, Validation.LengthOpts(max = 44000))
         Validation.validatePattern("message", message, "^[A-Za-z0-9+/]*={0,2}$")
@@ -59,7 +64,7 @@ internal object KmsSignKmsMessageOperation {
                 config = clientConfig,
                 body = SdkClient.bodyMap("message" to message),
                 operationId = "signKmsMessage",
-                options = options
+                options = options,
             )
         )
     }
@@ -67,13 +72,15 @@ internal object KmsSignKmsMessageOperation {
 
 internal object KmsSignKmsTokenOperation {
     /**
-     * Signs a JWT with an issuer's active KMS signing key. Authenticate with a Vercel OIDC token in the `Authorization`
-     * header, and ensure the issuer's policies allow the workload to sign. You can provide claims and additional token
-     * headers, or omit them to sign a token with default settings.
+     * Signs a JWT with an issuer's active KMS signing key. Authenticate with a Vercel OIDC token in
+     * the `Authorization` header, and ensure the issuer's policies allow the workload to sign. You
+     * can provide claims and additional token headers, or omit them to sign a token with default
+     * settings.
      *
-     * Sign a JWT with a KMS issuer's active signing key. Authenticate the request with a Vercel OIDC token in the
-     * `Authorization: Bearer` header; the issuer's policies decide which workloads are allowed to sign. `keyId`,
-     * `algorithm`, and `fingerprint` identify the signing key in the issuer's JWKS.
+     * Sign a JWT with a KMS issuer's active signing key. Authenticate the request with a Vercel
+     * OIDC token in the `Authorization: Bearer` header; the issuer's policies decide which
+     * workloads are allowed to sign. `keyId`, `algorithm`, and `fingerprint` identify the signing
+     * key in the issuer's JWKS.
      *
      * @param issuerId The ID of the issuer.
      * @param claims The claims to include in the token.
@@ -86,19 +93,23 @@ internal object KmsSignKmsTokenOperation {
         claims: Map<String, Any>? = null,
         headers: Map<String, Any>? = null,
         ttl: Double? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Kms.SignKmsTokenResponse {
-        return signKmsTokenWithRawResponse(clientConfig, issuerId, claims, headers, ttl, options).data
+        return signKmsTokenWithRawResponse(clientConfig, issuerId, claims, headers, ttl, options)
+            .data
     }
 
-    /** [signKmsToken], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [signKmsToken], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun signKmsTokenWithRawResponse(
         clientConfig: ClientConfig,
         issuerId: String,
         claims: Map<String, Any>? = null,
         headers: Map<String, Any>? = null,
         ttl: Double? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Kms.SignKmsTokenResponse> {
         return SdkClient.request<Kms.SignKmsTokenResponse>(
             SdkClient.RequestSpec(
@@ -106,13 +117,14 @@ internal object KmsSignKmsTokenOperation {
                 "/v1/kms/issuers/${SdkClient.encodePathSegment(issuerId, name = "issuerId")}/sign" +
                     "/token",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "claims" to SdkClient.omitIfNull(claims),
-                    "headers" to SdkClient.omitIfNull(headers),
-                    "ttl" to SdkClient.omitIfNull(ttl)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "claims" to SdkClient.omitIfNull(claims),
+                        "headers" to SdkClient.omitIfNull(headers),
+                        "ttl" to SdkClient.omitIfNull(ttl),
+                    ),
                 operationId = "signKmsToken",
-                options = options
+                options = options,
             )
         )
     }
@@ -120,10 +132,12 @@ internal object KmsSignKmsTokenOperation {
 
 internal object KmsListKmsIssuersOperation {
     /**
-     * Lists KMS issuers belonging to the authenticated user's team. Use `limit` to control the page size and `next` to
-     * continue from a previous page; `teamId` or `slug` can scope the request to a team.
+     * Lists KMS issuers belonging to the authenticated user's team. Use `limit` to control the page
+     * size and `next` to continue from a previous page; `teamId` or `slug` can scope the request to
+     * a team.
      *
-     * Retrieve the list of KMS issuers that belong to the authenticated team. The results are paginated.
+     * Retrieve the list of KMS issuers that belong to the authenticated team. The results are
+     * paginated.
      *
      * @param limit Maximum number of issuers to return.
      * @param next Continuation cursor to retrieve the next page of results.
@@ -136,19 +150,22 @@ internal object KmsListKmsIssuersOperation {
         next: String? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Kms.ListKmsIssuersResponse {
         return listKmsIssuersWithRawResponse(clientConfig, limit, next, teamId, slug, options).data
     }
 
-    /** [listKmsIssuers], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [listKmsIssuers], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun listKmsIssuersWithRawResponse(
         clientConfig: ClientConfig,
         limit: Long? = null,
         next: String? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Kms.ListKmsIssuersResponse> {
         if (limit != null) {
             Validation.validateRange("limit", limit, Validation.RangeOpts(min = 1.0, max = 100.0))
@@ -164,14 +181,15 @@ internal object KmsListKmsIssuersOperation {
                 "GET",
                 "/v1/kms/issuers",
                 config = clientConfig,
-                query = mapOf(
-                    "limit" to SdkClient.queryValue(limit),
-                    "next" to SdkClient.queryValue(next),
-                    "teamId" to SdkClient.queryValue(teamId),
-                    "slug" to SdkClient.queryValue(slug)
-                ),
+                query =
+                    mapOf(
+                        "limit" to SdkClient.queryValue(limit),
+                        "next" to SdkClient.queryValue(next),
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
                 operationId = "listKmsIssuers",
-                options = options
+                options = options,
             )
         )
     }
@@ -179,23 +197,23 @@ internal object KmsListKmsIssuersOperation {
 
 internal object KmsCreateKmsIssuerOperation {
     /**
-     * Creates a KMS issuer for the authenticated user's team to own asymmetric signing keys. Supply `name` and
-     * optionally configure the signing `algorithm`, claims validation schema, policy, or imported private key. The
-     * response includes the issuer and its signing keys.
+     * Creates a KMS issuer for the authenticated user's team to own asymmetric signing keys. Supply
+     * `name` and optionally configure the signing `algorithm`, claims validation schema, policy, or
+     * imported private key. The response includes the issuer and its signing keys.
      *
-     * Create a new KMS issuer for the authenticated team. An issuer owns the asymmetric signing keys that are used to
-     * sign tokens and messages.
+     * Create a new KMS issuer for the authenticated team. An issuer owns the asymmetric signing
+     * keys that are used to sign tokens and messages.
      *
      * @param name The name of the issuer.
      * @param teamId The Team identifier to perform the request on behalf of.
      * @param slug The Team slug to perform the request on behalf of.
      * @param algorithm The signing algorithm to use for the issuer.
-     * @param claimsSchema A JSON Schema used to validate the resolved token claims
-     *   when signing tokens for this issuer.
+     * @param claimsSchema A JSON Schema used to validate the resolved token claims when signing
+     *   tokens for this issuer.
      * @param importKey The PEM-encoded private key to use for the issuer.
-     * @param importKeyId The key id to use as the imported key's JWT/JWKS `kid`.
-     *   Only allowed when `importKey` is provided. Not required to be unique; the
-     *   addressable key id is the server-minted `keyId` returned in the response.
+     * @param importKeyId The key id to use as the imported key's JWT/JWKS `kid`. Only allowed when
+     *   `importKey` is provided. Not required to be unique; the addressable key id is the
+     *   server-minted `keyId` returned in the response.
      */
     suspend fun createKmsIssuer(
         clientConfig: ClientConfig,
@@ -207,23 +225,27 @@ internal object KmsCreateKmsIssuerOperation {
         policy: CreateKmsIssuerRequestPolicy? = null,
         importKey: String? = null,
         importKeyId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Kms.CreateKmsIssuerResponse {
         return createKmsIssuerWithRawResponse(
-            clientConfig,
-            name,
-            teamId,
-            slug,
-            algorithm,
-            claimsSchema,
-            policy,
-            importKey,
-            importKeyId,
-            options
-        ).data
+                clientConfig,
+                name,
+                teamId,
+                slug,
+                algorithm,
+                claimsSchema,
+                policy,
+                importKey,
+                importKeyId,
+                options,
+            )
+            .data
     }
 
-    /** [createKmsIssuer], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [createKmsIssuer], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun createKmsIssuerWithRawResponse(
         clientConfig: ClientConfig,
         name: String,
@@ -234,7 +256,7 @@ internal object KmsCreateKmsIssuerOperation {
         policy: CreateKmsIssuerRequestPolicy? = null,
         importKey: String? = null,
         importKeyId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Kms.CreateKmsIssuerResponse> {
         if (importKeyId != null) {
             Validation.validateLength("importKeyId", importKeyId, Validation.LengthOpts(max = 128))
@@ -246,17 +268,22 @@ internal object KmsCreateKmsIssuerOperation {
                 "POST",
                 "/v1/kms/issuers",
                 config = clientConfig,
-                query = mapOf("teamId" to SdkClient.queryValue(teamId), "slug" to SdkClient.queryValue(slug)),
-                body = SdkClient.bodyMap(
-                    "name" to name,
-                    "algorithm" to SdkClient.omitIfNull(algorithm),
-                    "claimsSchema" to SdkClient.omitIfNull(claimsSchema),
-                    "policy" to SdkClient.omitIfNull(policy),
-                    "importKey" to SdkClient.omitIfNull(importKey),
-                    "importKeyId" to SdkClient.omitIfNull(importKeyId)
-                ),
+                query =
+                    mapOf(
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
+                body =
+                    SdkClient.bodyMap(
+                        "name" to name,
+                        "algorithm" to SdkClient.omitIfNull(algorithm),
+                        "claimsSchema" to SdkClient.omitIfNull(claimsSchema),
+                        "policy" to SdkClient.omitIfNull(policy),
+                        "importKey" to SdkClient.omitIfNull(importKey),
+                        "importKeyId" to SdkClient.omitIfNull(importKeyId),
+                    ),
                 operationId = "createKmsIssuer",
-                options = options
+                options = options,
             )
         )
     }
@@ -264,29 +291,29 @@ internal object KmsCreateKmsIssuerOperation {
 
 internal object KmsCreateKmsSigningKeyOperation {
     /**
-     * Creates a signing key for a KMS issuer. Use `activation` to choose automatic or manual activation, and optionally
-     * configure the grace period before the previous key is revoked. For manual activation, use the activate endpoint
-     * after the new key is ready.
+     * Creates a signing key for a KMS issuer. Use `activation` to choose automatic or manual
+     * activation, and optionally configure the grace period before the previous key is revoked. For
+     * manual activation, use the activate endpoint after the new key is ready.
      *
-     * Create a new signing key for a KMS issuer. Depending on the activation mode, the key is activated automatically
-     * once its public key has propagated, or manually via the activate endpoint.
+     * Create a new signing key for a KMS issuer. Depending on the activation mode, the key is
+     * activated automatically once its public key has propagated, or manually via the activate
+     * endpoint.
      *
      * @param issuerId The ID of the issuer.
      * @param teamId The Team identifier to perform the request on behalf of.
      * @param slug The Team slug to perform the request on behalf of.
-     * @param activation Whether the new key is activated automatically after its
-     *   public key has propagated, or manually via the activate endpoint. Defaults to
-     *   `automatic`.
-     * @param revokePreviousAfterHours For automatic activation, how many hours after
-     *   activation the previous signing key should stop being used. Defaults to a 1
-     *   hour grace period so already-issued tokens keep verifying.
-     * @param revokePreviousAt Deprecated. The ISO date string or timestamp when the
-     *   previous signing key should stop being used. Converted to a relative grace and
-     *   applied at activation, not creation. Prefer revokePreviousAfterHours.
+     * @param activation Whether the new key is activated automatically after its public key has
+     *   propagated, or manually via the activate endpoint. Defaults to `automatic`.
+     * @param revokePreviousAfterHours For automatic activation, how many hours after activation the
+     *   previous signing key should stop being used. Defaults to a 1 hour grace period so
+     *   already-issued tokens keep verifying.
+     * @param revokePreviousAt Deprecated. The ISO date string or timestamp when the previous
+     *   signing key should stop being used. Converted to a relative grace and applied at
+     *   activation, not creation. Prefer revokePreviousAfterHours.
      * @param importKey The PEM-encoded private key to use for the issuer.
-     * @param importKeyId The key id to use as the imported key's JWT/JWKS `kid`.
-     *   Only allowed when `importKey` is provided. Not required to be unique; the
-     *   addressable key id is the server-minted `keyId` returned in the response.
+     * @param importKeyId The key id to use as the imported key's JWT/JWKS `kid`. Only allowed when
+     *   `importKey` is provided. Not required to be unique; the addressable key id is the
+     *   server-minted `keyId` returned in the response.
      */
     suspend fun createKmsSigningKey(
         clientConfig: ClientConfig,
@@ -298,23 +325,27 @@ internal object KmsCreateKmsSigningKeyOperation {
         revokePreviousAt: CreateKmsSigningKeyBodyRevokePreviousAt? = null,
         importKey: String? = null,
         importKeyId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Kms.CreateKmsSigningKeyResponse {
         return createKmsSigningKeyWithRawResponse(
-            clientConfig,
-            issuerId,
-            teamId,
-            slug,
-            activation,
-            revokePreviousAfterHours,
-            revokePreviousAt,
-            importKey,
-            importKeyId,
-            options
-        ).data
+                clientConfig,
+                issuerId,
+                teamId,
+                slug,
+                activation,
+                revokePreviousAfterHours,
+                revokePreviousAt,
+                importKey,
+                importKeyId,
+                options,
+            )
+            .data
     }
 
-    /** [createKmsSigningKey], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [createKmsSigningKey], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun createKmsSigningKeyWithRawResponse(
         clientConfig: ClientConfig,
         issuerId: String,
@@ -325,13 +356,13 @@ internal object KmsCreateKmsSigningKeyOperation {
         revokePreviousAt: CreateKmsSigningKeyBodyRevokePreviousAt? = null,
         importKey: String? = null,
         importKeyId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Kms.CreateKmsSigningKeyResponse> {
         if (revokePreviousAfterHours != null) {
             Validation.validateRange(
                 "revokePreviousAfterHours",
                 revokePreviousAfterHours,
-                Validation.RangeOpts(min = 0.0)
+                Validation.RangeOpts(min = 0.0),
             )
         }
 
@@ -345,14 +376,22 @@ internal object KmsCreateKmsSigningKeyOperation {
                 "POST",
                 "/v1/kms/issuers/${SdkClient.encodePathSegment(issuerId, name = "issuerId")}/keys",
                 config = clientConfig,
-                query = mapOf("teamId" to SdkClient.queryValue(teamId), "slug" to SdkClient.queryValue(slug)),
-                body = SdkClient.bodyMap("activation" to SdkClient.omitIfNull(activation), "revokePreviousAfterHours" to
-                        SdkClient.omitIfNull(revokePreviousAfterHours),
+                query =
+                    mapOf(
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
+                body =
+                    SdkClient.bodyMap(
+                        "activation" to SdkClient.omitIfNull(activation),
+                        "revokePreviousAfterHours" to
+                            SdkClient.omitIfNull(revokePreviousAfterHours),
                         "revokePreviousAt" to SdkClient.omitIfNull(revokePreviousAt),
                         "importKey" to SdkClient.omitIfNull(importKey),
-                        "importKeyId" to SdkClient.omitIfNull(importKeyId)),
+                        "importKeyId" to SdkClient.omitIfNull(importKeyId),
+                    ),
                 operationId = "createKmsSigningKey",
-                options = options
+                options = options,
             )
         )
     }
@@ -360,9 +399,9 @@ internal object KmsCreateKmsSigningKeyOperation {
 
 internal object KmsActivateKmsSigningKeyOperation {
     /**
-     * Activates a pending signing key so the issuer begins signing with it. Optionally set `revokePreviousAfterHours`
-     * to control how long the previously active key remains in use after activation. Use the key identifier returned
-     * when the signing key was created.
+     * Activates a pending signing key so the issuer begins signing with it. Optionally set
+     * `revokePreviousAfterHours` to control how long the previously active key remains in use after
+     * activation. Use the key identifier returned when the signing key was created.
      *
      * Activate a pending signing key so the issuer starts signing with it.
      *
@@ -370,9 +409,9 @@ internal object KmsActivateKmsSigningKeyOperation {
      * @param keyId The ID of the pending signing key to activate.
      * @param teamId The Team identifier to perform the request on behalf of.
      * @param slug The Team slug to perform the request on behalf of.
-     * @param revokePreviousAfterHours How many hours after activation the
-     *   previously-active key should stop being used. Defaults to a 1 hour grace
-     *   period so already-issued tokens keep verifying.
+     * @param revokePreviousAfterHours How many hours after activation the previously-active key
+     *   should stop being used. Defaults to a 1 hour grace period so already-issued tokens keep
+     *   verifying.
      */
     suspend fun activateKmsSigningKey(
         clientConfig: ClientConfig,
@@ -381,20 +420,24 @@ internal object KmsActivateKmsSigningKeyOperation {
         teamId: String? = null,
         slug: String? = null,
         revokePreviousAfterHours: Double? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Kms.ActivateKmsSigningKeyResponse {
         return activateKmsSigningKeyWithRawResponse(
-            clientConfig,
-            issuerId,
-            keyId,
-            teamId,
-            slug,
-            revokePreviousAfterHours,
-            options
-        ).data
+                clientConfig,
+                issuerId,
+                keyId,
+                teamId,
+                slug,
+                revokePreviousAfterHours,
+                options,
+            )
+            .data
     }
 
-    /** [activateKmsSigningKey], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [activateKmsSigningKey], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun activateKmsSigningKeyWithRawResponse(
         clientConfig: ClientConfig,
         issuerId: String,
@@ -402,13 +445,13 @@ internal object KmsActivateKmsSigningKeyOperation {
         teamId: String? = null,
         slug: String? = null,
         revokePreviousAfterHours: Double? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Kms.ActivateKmsSigningKeyResponse> {
         if (revokePreviousAfterHours != null) {
             Validation.validateRange(
                 "revokePreviousAfterHours",
                 revokePreviousAfterHours,
-                Validation.RangeOpts(min = 0.0)
+                Validation.RangeOpts(min = 0.0),
             )
         }
 
@@ -418,11 +461,17 @@ internal object KmsActivateKmsSigningKeyOperation {
                 "/v1/kms/issuers/${SdkClient.encodePathSegment(issuerId, name = "issuerId")}/keys" +
                     "/${SdkClient.encodePathSegment(keyId, name = "keyId")}/activate",
                 config = clientConfig,
-                query = mapOf("teamId" to SdkClient.queryValue(teamId), "slug" to SdkClient.queryValue(slug)),
-                body = SdkClient.bodyMap("revokePreviousAfterHours" to
-                        SdkClient.omitIfNull(revokePreviousAfterHours)),
+                query =
+                    mapOf(
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
+                body =
+                    SdkClient.bodyMap(
+                        "revokePreviousAfterHours" to SdkClient.omitIfNull(revokePreviousAfterHours)
+                    ),
                 operationId = "activateKmsSigningKey",
-                options = options
+                options = options,
             )
         )
     }
@@ -430,14 +479,15 @@ internal object KmsActivateKmsSigningKeyOperation {
 
 internal object KmsRevokeKmsSigningKeyOperation {
     /**
-     * Revokes a signing key immediately when it is already scheduled for revocation. Identify the issuer and key with
-     * `issuerId` and `keyId`. The response contains the updated issuer and its signing keys.
+     * Revokes a signing key immediately when it is already scheduled for revocation. Identify the
+     * issuer and key with `issuerId` and `keyId`. The response contains the updated issuer and its
+     * signing keys.
      *
      * Immediately revoke a signing key that is already scheduled for revocation.
      *
      * @param issuerId The ID of the issuer.
-     * @param keyId The ID of the signing key to revoke immediately. The key must
-     *   already be scheduled for revocation.
+     * @param keyId The ID of the signing key to revoke immediately. The key must already be
+     *   scheduled for revocation.
      * @param teamId The Team identifier to perform the request on behalf of.
      * @param slug The Team slug to perform the request on behalf of.
      */
@@ -447,19 +497,30 @@ internal object KmsRevokeKmsSigningKeyOperation {
         keyId: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Kms.RevokeKmsSigningKeyResponse {
-        return revokeKmsSigningKeyWithRawResponse(clientConfig, issuerId, keyId, teamId, slug, options).data
+        return revokeKmsSigningKeyWithRawResponse(
+                clientConfig,
+                issuerId,
+                keyId,
+                teamId,
+                slug,
+                options,
+            )
+            .data
     }
 
-    /** [revokeKmsSigningKey], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [revokeKmsSigningKey], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun revokeKmsSigningKeyWithRawResponse(
         clientConfig: ClientConfig,
         issuerId: String,
         keyId: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Kms.RevokeKmsSigningKeyResponse> {
         return SdkClient.request<Kms.RevokeKmsSigningKeyResponse>(
             SdkClient.RequestSpec(
@@ -467,9 +528,13 @@ internal object KmsRevokeKmsSigningKeyOperation {
                 "/v1/kms/issuers/${SdkClient.encodePathSegment(issuerId, name = "issuerId")}/keys" +
                     "/${SdkClient.encodePathSegment(keyId, name = "keyId")}/revoke",
                 config = clientConfig,
-                query = mapOf("teamId" to SdkClient.queryValue(teamId), "slug" to SdkClient.queryValue(slug)),
+                query =
+                    mapOf(
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
                 operationId = "revokeKmsSigningKey",
-                options = options
+                options = options,
             )
         )
     }
@@ -477,13 +542,14 @@ internal object KmsRevokeKmsSigningKeyOperation {
 
 internal object KmsGetKmsIssuerOperation {
     /**
-     * Retrieves a KMS issuer by its identifier. Use a team bearer token for issuer management access or an OIDC token
-     * authorized by one of the issuer's policies for signing access. An OIDC-authorized response omits policies because
-     * that token does not grant management access.
+     * Retrieves a KMS issuer by its identifier. Use a team bearer token for issuer management
+     * access or an OIDC token authorized by one of the issuer's policies for signing access. An
+     * OIDC-authorized response omits policies because that token does not grant management access.
      *
-     * Retrieve a single KMS issuer by its ID. Accepts either a team bearer token (existing path) or an OIDC token
-     * authorized by one of the issuer's policies (e.g. a connex-grant token). The OIDC path returns the issuer without
-     * policies, since a policy token only proves signing access, not management access.
+     * Retrieve a single KMS issuer by its ID. Accepts either a team bearer token (existing path) or
+     * an OIDC token authorized by one of the issuer's policies (e.g. a connex-grant token). The
+     * OIDC path returns the issuer without policies, since a policy token only proves signing
+     * access, not management access.
      *
      * @param issuerId The ID of the issuer.
      * @param teamId The Team identifier to perform the request on behalf of.
@@ -494,27 +560,34 @@ internal object KmsGetKmsIssuerOperation {
         issuerId: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Kms.GetKmsIssuerResponse {
         return getKmsIssuerWithRawResponse(clientConfig, issuerId, teamId, slug, options).data
     }
 
-    /** [getKmsIssuer], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [getKmsIssuer], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun getKmsIssuerWithRawResponse(
         clientConfig: ClientConfig,
         issuerId: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Kms.GetKmsIssuerResponse> {
         return SdkClient.request<Kms.GetKmsIssuerResponse>(
             SdkClient.RequestSpec(
                 "GET",
                 "/v1/kms/issuers/${SdkClient.encodePathSegment(issuerId, name = "issuerId")}",
                 config = clientConfig,
-                query = mapOf("teamId" to SdkClient.queryValue(teamId), "slug" to SdkClient.queryValue(slug)),
+                query =
+                    mapOf(
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
                 operationId = "getKmsIssuer",
-                options = options
+                options = options,
             )
         )
     }
@@ -522,8 +595,8 @@ internal object KmsGetKmsIssuerOperation {
 
 internal object KmsUpdateKmsIssuerOperation {
     /**
-     * Updates a KMS issuer's name or claims schema. Include one or both fields to change; pass `null` for
-     * `claimsSchema` to remove the schema. The response contains the updated issuer.
+     * Updates a KMS issuer's name or claims schema. Include one or both fields to change; pass
+     * `null` for `claimsSchema` to remove the schema. The response contains the updated issuer.
      *
      * Update a KMS issuer's name or claims schema.
      *
@@ -531,8 +604,8 @@ internal object KmsUpdateKmsIssuerOperation {
      * @param teamId The Team identifier to perform the request on behalf of.
      * @param slug The Team slug to perform the request on behalf of.
      * @param name The name of the issuer.
-     * @param claimsSchema A JSON Schema used to validate the resolved token claims
-     *   when signing tokens for this issuer. Pass null to remove it.
+     * @param claimsSchema A JSON Schema used to validate the resolved token claims when signing
+     *   tokens for this issuer. Pass null to remove it.
      */
     suspend fun updateKmsIssuer(
         clientConfig: ClientConfig,
@@ -541,12 +614,24 @@ internal object KmsUpdateKmsIssuerOperation {
         slug: String? = null,
         name: String? = null,
         claimsSchema: Map<String, Any>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Kms.UpdateKmsIssuerResponse {
-        return updateKmsIssuerWithRawResponse(clientConfig, issuerId, teamId, slug, name, claimsSchema, options).data
+        return updateKmsIssuerWithRawResponse(
+                clientConfig,
+                issuerId,
+                teamId,
+                slug,
+                name,
+                claimsSchema,
+                options,
+            )
+            .data
     }
 
-    /** [updateKmsIssuer], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [updateKmsIssuer], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun updateKmsIssuerWithRawResponse(
         clientConfig: ClientConfig,
         issuerId: String,
@@ -554,20 +639,25 @@ internal object KmsUpdateKmsIssuerOperation {
         slug: String? = null,
         name: String? = null,
         claimsSchema: Map<String, Any>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Kms.UpdateKmsIssuerResponse> {
         return SdkClient.request<Kms.UpdateKmsIssuerResponse>(
             SdkClient.RequestSpec(
                 "PATCH",
                 "/v1/kms/issuers/${SdkClient.encodePathSegment(issuerId, name = "issuerId")}",
                 config = clientConfig,
-                query = mapOf("teamId" to SdkClient.queryValue(teamId), "slug" to SdkClient.queryValue(slug)),
-                body = SdkClient.bodyMap(
-                    "name" to SdkClient.omitIfNull(name),
-                    "claimsSchema" to SdkClient.omitIfNull(claimsSchema)
-                ),
+                query =
+                    mapOf(
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
+                body =
+                    SdkClient.bodyMap(
+                        "name" to SdkClient.omitIfNull(name),
+                        "claimsSchema" to SdkClient.omitIfNull(claimsSchema),
+                    ),
                 operationId = "updateKmsIssuer",
-                options = options
+                options = options,
             )
         )
     }
@@ -575,8 +665,9 @@ internal object KmsUpdateKmsIssuerOperation {
 
 internal object KmsDeleteKmsIssuerOperation {
     /**
-     * Deletes a KMS issuer and its signing keys. Use `issuerId` to identify the issuer and optionally provide `teamId`
-     * or `slug` to select the team scope. The operation removes the issuer and its associated keys.
+     * Deletes a KMS issuer and its signing keys. Use `issuerId` to identify the issuer and
+     * optionally provide `teamId` or `slug` to select the team scope. The operation removes the
+     * issuer and its associated keys.
      *
      * Delete a KMS issuer and its signing keys.
      *
@@ -589,28 +680,35 @@ internal object KmsDeleteKmsIssuerOperation {
         issuerId: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return deleteKmsIssuerWithRawResponse(clientConfig, issuerId, teamId, slug, options).data
     }
 
-    /** [deleteKmsIssuer], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [deleteKmsIssuer], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun deleteKmsIssuerWithRawResponse(
         clientConfig: ClientConfig,
         issuerId: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
                 "DELETE",
                 "/v1/kms/issuers/${SdkClient.encodePathSegment(issuerId, name = "issuerId")}",
                 config = clientConfig,
-                query = mapOf("teamId" to SdkClient.queryValue(teamId), "slug" to SdkClient.queryValue(slug)),
+                query =
+                    mapOf(
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
                 operationId = "deleteKmsIssuer",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
-                options = options
+                options = options,
             )
         )
     }
@@ -618,21 +716,21 @@ internal object KmsDeleteKmsIssuerOperation {
 
 internal object KmsCreateKmsIssuerPolicyOperation {
     /**
-     * Creates a policy on a KMS issuer that grants a project's deployments permission to sign with the issuer. Supply
-     * `kind`, `projectId`, and at least one `environments` entry; optionally include `tokenClaims` for claims to add to
-     * signed tokens. The response returns the created policy.
+     * Creates a policy on a KMS issuer that grants a project's deployments permission to sign with
+     * the issuer. Supply `kind`, `projectId`, and at least one `environments` entry; optionally
+     * include `tokenClaims` for claims to add to signed tokens. The response returns the created
+     * policy.
      *
-     * Attach a policy to a KMS issuer that grants a project's deployments permission to sign with it.
+     * Attach a policy to a KMS issuer that grants a project's deployments permission to sign with
+     * it.
      *
      * @param issuerId The ID of the issuer.
      * @param projectId The project ID for the project grant policy.
-     * @param environments The environments for the project grant policy. Each entry
-     *   is a system environment (production, preview, development) or a custom
-     *   environment ID (env_...).
+     * @param environments The environments for the project grant policy. Each entry is a system
+     *   environment (production, preview, development) or a custom environment ID (env_...).
      * @param teamId The Team identifier to perform the request on behalf of.
      * @param slug The Team slug to perform the request on behalf of.
-     * @param tokenClaims The claims that KMS should include in signed JWTs for this
-     *   policy.
+     * @param tokenClaims The claims that KMS should include in signed JWTs for this policy.
      */
     suspend fun createKmsIssuerPolicy(
         clientConfig: ClientConfig,
@@ -643,22 +741,26 @@ internal object KmsCreateKmsIssuerPolicyOperation {
         teamId: String? = null,
         slug: String? = null,
         tokenClaims: Map<String, Any>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CreateKmsIssuerPolicyResponse {
         return createKmsIssuerPolicyWithRawResponse(
-            clientConfig,
-            issuerId,
-            kind,
-            projectId,
-            environments,
-            teamId,
-            slug,
-            tokenClaims,
-            options
-        ).data
+                clientConfig,
+                issuerId,
+                kind,
+                projectId,
+                environments,
+                teamId,
+                slug,
+                tokenClaims,
+                options,
+            )
+            .data
     }
 
-    /** [createKmsIssuerPolicy], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [createKmsIssuerPolicy], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun createKmsIssuerPolicyWithRawResponse(
         clientConfig: ClientConfig,
         issuerId: String,
@@ -668,7 +770,7 @@ internal object KmsCreateKmsIssuerPolicyOperation {
         teamId: String? = null,
         slug: String? = null,
         tokenClaims: Map<String, Any>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<CreateKmsIssuerPolicyResponse> {
         Validation.validateItems("environments", environments, Validation.LengthOpts(min = 1))
 
@@ -678,15 +780,20 @@ internal object KmsCreateKmsIssuerPolicyOperation {
                 "/v1/kms/issuers/${SdkClient.encodePathSegment(issuerId, name = "issuerId")}" +
                     "/policies",
                 config = clientConfig,
-                query = mapOf("teamId" to SdkClient.queryValue(teamId), "slug" to SdkClient.queryValue(slug)),
-                body = SdkClient.bodyMap(
-                    "kind" to kind,
-                    "projectId" to projectId,
-                    "environments" to environments,
-                    "tokenClaims" to SdkClient.omitIfNull(tokenClaims)
-                ),
+                query =
+                    mapOf(
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
+                body =
+                    SdkClient.bodyMap(
+                        "kind" to kind,
+                        "projectId" to projectId,
+                        "environments" to environments,
+                        "tokenClaims" to SdkClient.omitIfNull(tokenClaims),
+                    ),
                 operationId = "createKmsIssuerPolicy",
-                options = options
+                options = options,
             )
         )
     }
@@ -694,9 +801,9 @@ internal object KmsCreateKmsIssuerPolicyOperation {
 
 internal object KmsUpdateKmsIssuerPolicyOperation {
     /**
-     * Updates an existing KMS issuer policy's environments or token claims. Use `environments` to change where a
-     * project-grant policy applies, and `tokenClaims` to change the claims included in signed JWTs. Pass `null` for
-     * `tokenClaims` to remove the claims.
+     * Updates an existing KMS issuer policy's environments or token claims. Use `environments` to
+     * change where a project-grant policy applies, and `tokenClaims` to change the claims included
+     * in signed JWTs. Pass `null` for `tokenClaims` to remove the claims.
      *
      * Update an existing KMS issuer policy's environments or token claims.
      *
@@ -705,11 +812,10 @@ internal object KmsUpdateKmsIssuerPolicyOperation {
      * @param policyKey The policy identifier.
      * @param teamId The Team identifier to perform the request on behalf of.
      * @param slug The Team slug to perform the request on behalf of.
-     * @param environments The environments for the project grant policy. Each entry
-     *   is a system environment (production, preview, development) or a custom
-     *   environment ID (env_...).
-     * @param tokenClaims The claims that KMS should include in signed JWTs for this
-     *   policy. Pass null to remove them.
+     * @param environments The environments for the project grant policy. Each entry is a system
+     *   environment (production, preview, development) or a custom environment ID (env_...).
+     * @param tokenClaims The claims that KMS should include in signed JWTs for this policy. Pass
+     *   null to remove them.
      */
     suspend fun updateKmsIssuerPolicy(
         clientConfig: ClientConfig,
@@ -720,22 +826,26 @@ internal object KmsUpdateKmsIssuerPolicyOperation {
         slug: String? = null,
         environments: List<String>? = null,
         tokenClaims: Map<String, Any>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): UpdateKmsIssuerPolicyResponse {
         return updateKmsIssuerPolicyWithRawResponse(
-            clientConfig,
-            issuerId,
-            kind,
-            policyKey,
-            teamId,
-            slug,
-            environments,
-            tokenClaims,
-            options
-        ).data
+                clientConfig,
+                issuerId,
+                kind,
+                policyKey,
+                teamId,
+                slug,
+                environments,
+                tokenClaims,
+                options,
+            )
+            .data
     }
 
-    /** [updateKmsIssuerPolicy], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [updateKmsIssuerPolicy], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun updateKmsIssuerPolicyWithRawResponse(
         clientConfig: ClientConfig,
         issuerId: String,
@@ -745,7 +855,7 @@ internal object KmsUpdateKmsIssuerPolicyOperation {
         slug: String? = null,
         environments: List<String>? = null,
         tokenClaims: Map<String, Any>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<UpdateKmsIssuerPolicyResponse> {
         if (environments != null) {
             Validation.validateItems("environments", environments, Validation.LengthOpts(min = 1))
@@ -758,13 +868,18 @@ internal object KmsUpdateKmsIssuerPolicyOperation {
                     "/policies/${SdkClient.encodePathSegment(kind, name = "kind")}" +
                     "/${SdkClient.encodePathSegment(policyKey, name = "policyKey")}",
                 config = clientConfig,
-                query = mapOf("teamId" to SdkClient.queryValue(teamId), "slug" to SdkClient.queryValue(slug)),
-                body = SdkClient.bodyMap(
-                    "environments" to SdkClient.omitIfNull(environments),
-                    "tokenClaims" to SdkClient.omitIfNull(tokenClaims)
-                ),
+                query =
+                    mapOf(
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
+                body =
+                    SdkClient.bodyMap(
+                        "environments" to SdkClient.omitIfNull(environments),
+                        "tokenClaims" to SdkClient.omitIfNull(tokenClaims),
+                    ),
                 operationId = "updateKmsIssuerPolicy",
-                options = options
+                options = options,
             )
         )
     }
@@ -772,8 +887,8 @@ internal object KmsUpdateKmsIssuerPolicyOperation {
 
 internal object KmsDeleteKmsIssuerPolicyOperation {
     /**
-     * Deletes a policy from a KMS issuer. Use `issuerId`, `kind`, and `policyKey` to identify the issuer policy, and
-     * use `teamId` or `slug` to specify the team context when needed.
+     * Deletes a policy from a KMS issuer. Use `issuerId`, `kind`, and `policyKey` to identify the
+     * issuer policy, and use `teamId` or `slug` to specify the team context when needed.
      *
      * Remove a policy from a KMS issuer.
      *
@@ -790,12 +905,24 @@ internal object KmsDeleteKmsIssuerPolicyOperation {
         policyKey: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
-        return deleteKmsIssuerPolicyWithRawResponse(clientConfig, issuerId, kind, policyKey, teamId, slug, options).data
+        return deleteKmsIssuerPolicyWithRawResponse(
+                clientConfig,
+                issuerId,
+                kind,
+                policyKey,
+                teamId,
+                slug,
+                options,
+            )
+            .data
     }
 
-    /** [deleteKmsIssuerPolicy], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [deleteKmsIssuerPolicy], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun deleteKmsIssuerPolicyWithRawResponse(
         clientConfig: ClientConfig,
         issuerId: String,
@@ -803,7 +930,7 @@ internal object KmsDeleteKmsIssuerPolicyOperation {
         policyKey: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -812,10 +939,14 @@ internal object KmsDeleteKmsIssuerPolicyOperation {
                     "/policies/${SdkClient.encodePathSegment(kind, name = "kind")}" +
                     "/${SdkClient.encodePathSegment(policyKey, name = "policyKey")}",
                 config = clientConfig,
-                query = mapOf("teamId" to SdkClient.queryValue(teamId), "slug" to SdkClient.queryValue(slug)),
+                query =
+                    mapOf(
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
                 operationId = "deleteKmsIssuerPolicy",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
-                options = options
+                options = options,
             )
         )
     }

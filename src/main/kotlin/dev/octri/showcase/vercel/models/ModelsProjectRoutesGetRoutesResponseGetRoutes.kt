@@ -13,34 +13,37 @@ import dev.octri.showcase.vercel.SdkResource
 
 data class GetRoutesResponseWithDiffCountRoutesItemRouteLocale(
     val cookie: String? = null,
-    val redirect: Map<String, String>? = null
+    val redirect: Map<String, String>? = null,
 ) : SdkResource()
 
 data class GetRoutesResponseWithDiffCountRoutesItemRouteMitigate(
     val action: GetRoutesResponseWithDiffCountRoutesItemRouteMitigateActionEnum
 ) : SdkResource()
 
-class GetRoutesResponseWithDiffCountRoutesItemRouteMitigateActionEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class GetRoutesResponseWithDiffCountRoutesItemRouteMitigateActionEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is GetRoutesResponseWithDiffCountRoutesItemRouteMitigateActionEnum && value == other.value
+        other is GetRoutesResponseWithDiffCountRoutesItemRouteMitigateActionEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val CHALLENGE = GetRoutesResponseWithDiffCountRoutesItemRouteMitigateActionEnum("challenge")
+        @JvmField
+        val CHALLENGE = GetRoutesResponseWithDiffCountRoutesItemRouteMitigateActionEnum("challenge")
         @JvmField val DENY = GetRoutesResponseWithDiffCountRoutesItemRouteMitigateActionEnum("deny")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = GetRoutesResponseWithDiffCountRoutesItemRouteMitigateActionEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            GetRoutesResponseWithDiffCountRoutesItemRouteMitigateActionEnum(value)
     }
 }
 
-/**
- * The route definition from @vercel/routing-utils.
- */
+/** The route definition from @vercel/routing-utils. */
 data class GetRoutesResponseWithDiffCountRoutesItemRoute(
     val src: String,
     val caseSensitive: Boolean? = null,
@@ -54,208 +57,182 @@ data class GetRoutesResponseWithDiffCountRoutesItemRoute(
     val important: Boolean? = null,
     val locale: GetRoutesResponseWithDiffCountRoutesItemRouteLocale? = null,
     val methods: List<String>? = null,
-    /**
-     * A middleware index in the `middleware` key under the build result
-     */
+    /** A middleware index in the `middleware` key under the build result */
     val middleware: Double? = null,
     /**
-     * A middleware key within the `output` key under the build result. Overrides a `middleware` definition.
+     * A middleware key within the `output` key under the build result. Overrides a `middleware`
+     * definition.
      */
     val middlewarePath: String? = null,
-    /**
-     * The original middleware matchers.
-     */
+    /** The original middleware matchers. */
     val middlewareRawSrc: List<String>? = null,
     val missing: List<GetRoutesResponseWithDiffCountRoutesItemRouteMissingItem>? = null,
     val mitigate: GetRoutesResponseWithDiffCountRoutesItemRouteMitigate? = null,
     val override: Boolean? = null,
     val respectOriginCacheControl: Boolean? = null,
     /**
-     * Aliases for `src`, `dest`, and `status`. These provide consistency with the `rewrites`, `redirects`, and
-     * `headers` fields which use `source`, `destination`, and `statusCode`. During normalization, the string forms are
-     * converted to their canonical forms (`src`, `dest`, `status`) and stripped from the route object. `destination`
-     * may also be a service-targeted object, in which case routing is delegated into the named service's internal route
-     * table and the object is preserved…
+     * Aliases for `src`, `dest`, and `status`. These provide consistency with the `rewrites`,
+     * `redirects`, and `headers` fields which use `source`, `destination`, and `statusCode`. During
+     * normalization, the string forms are converted to their canonical forms (`src`, `dest`,
+     * `status`) and stripped from the route object. `destination` may also be a service-targeted
+     * object, in which case routing is delegated into the named service's internal route table and
+     * the object is preserved…
      */
     val source: String? = null,
     val status: Double? = null,
     val statusCode: Double? = null,
-    val transforms: List<GetRoutesResponseWithDiffCountRoutesItemRouteTransformsItem>? = null
+    val transforms: List<GetRoutesResponseWithDiffCountRoutesItemRouteTransformsItem>? = null,
 ) : SdkResource()
 
-/**
- * A routing rule with metadata for project-level routing.
- */
+/** A routing rule with metadata for project-level routing. */
 data class GetRoutesResponseWithDiffCountRoutesItem(
-    /**
-     * Unique identifier for the routing rule.
-     */
+    /** Unique identifier for the routing rule. */
     val id: String,
-    /**
-     * Human-readable name for the routing rule.
-     */
+    /** Human-readable name for the routing rule. */
     val name: String,
-    /**
-     * The route definition from @vercel/routing-utils.
-     */
+    /** The route definition from @vercel/routing-utils. */
     val route: GetRoutesResponseWithDiffCountRoutesItemRoute,
-    /**
-     * Optional description of what the routing rule does.
-     */
+    /** Optional description of what the routing rule does. */
     val description: String? = null,
-    /**
-     * Whether the routing rule is enabled. Defaults to true.
-     */
+    /** Whether the routing rule is enabled. Defaults to true. */
     val enabled: Boolean? = null,
-    /**
-     * Original destination provided by user.
-     */
+    /** Original destination provided by user. */
     val rawDest: String? = null,
     /**
-     * Original source pattern provided by user (path-to-regexp or regex). Used to display the user's input in API
-     * responses.
+     * Original source pattern provided by user (path-to-regexp or regex). Used to display the
+     * user's input in API responses.
      */
     val rawSrc: String? = null,
     /**
-     * Computed route type based on the route configuration. Only present in API responses, not stored in S3.
+     * Computed route type based on the route configuration. Only present in API responses, not
+     * stored in S3.
      */
     val routeType: GetRoutesResponseWithDiffCountRoutesItemRouteTypeEnum? = null,
-    /**
-     * The syntax type of the source pattern. Determines how the pattern is compiled to regex.
-     */
+    /** The syntax type of the source pattern. Determines how the pattern is compiled to regex. */
     val srcSyntax: GetRoutesResponseWithDiffCountRoutesItemSrcSyntaxEnum? = null,
     /**
-     * Whether this route is new and not yet published to production. Set to true only when a route is first created via
-     * add-route. Cleared (set to false) when a version is promoted to production.
+     * Whether this route is new and not yet published to production. Set to true only when a route
+     * is first created via add-route. Cleared (set to false) when a version is promoted to
+     * production.
      */
-    val staged: Boolean? = null
+    val staged: Boolean? = null,
 ) : SdkResource()
 
 /**
- * Computed route type based on the route configuration. Only present in API responses, not stored in S3.
+ * Computed route type based on the route configuration. Only present in API responses, not stored
+ * in S3.
  */
-class GetRoutesResponseWithDiffCountRoutesItemRouteTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class GetRoutesResponseWithDiffCountRoutesItemRouteTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is GetRoutesResponseWithDiffCountRoutesItemRouteTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField val REDIRECT = GetRoutesResponseWithDiffCountRoutesItemRouteTypeEnum("redirect")
         @JvmField val REWRITE = GetRoutesResponseWithDiffCountRoutesItemRouteTypeEnum("rewrite")
-        @JvmField val SET_STATUS = GetRoutesResponseWithDiffCountRoutesItemRouteTypeEnum("set_status")
+        @JvmField
+        val SET_STATUS = GetRoutesResponseWithDiffCountRoutesItemRouteTypeEnum("set_status")
         @JvmField val TRANSFORM = GetRoutesResponseWithDiffCountRoutesItemRouteTypeEnum("transform")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = GetRoutesResponseWithDiffCountRoutesItemRouteTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = GetRoutesResponseWithDiffCountRoutesItemRouteTypeEnum(value)
     }
 }
 
-/**
- * The syntax type of the source pattern. Determines how the pattern is compiled to regex.
- */
-class GetRoutesResponseWithDiffCountRoutesItemSrcSyntaxEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The syntax type of the source pattern. Determines how the pattern is compiled to regex. */
+class GetRoutesResponseWithDiffCountRoutesItemSrcSyntaxEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is GetRoutesResponseWithDiffCountRoutesItemSrcSyntaxEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField val EQUALS = GetRoutesResponseWithDiffCountRoutesItemSrcSyntaxEnum("equals")
-        @JvmField val PATH_TO_REGEXP = GetRoutesResponseWithDiffCountRoutesItemSrcSyntaxEnum("path-to-regexp")
+        @JvmField
+        val PATH_TO_REGEXP = GetRoutesResponseWithDiffCountRoutesItemSrcSyntaxEnum("path-to-regexp")
         @JvmField val REGEX = GetRoutesResponseWithDiffCountRoutesItemSrcSyntaxEnum("regex")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = GetRoutesResponseWithDiffCountRoutesItemSrcSyntaxEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = GetRoutesResponseWithDiffCountRoutesItemSrcSyntaxEnum(value)
     }
 }
 
-/**
- * A version of routing rules stored in S3.
- */
+/** A version of routing rules stored in S3. */
 data class GetRoutesResponseWithDiffCountVersion(
-    /**
-     * The user who created this version.
-     */
+    /** The user who created this version. */
     val createdBy: String,
-    /**
-     * Unique identifier for the version.
-     */
+    /** Unique identifier for the version. */
     val id: String,
-    /**
-     * Timestamp of when this version was last modified.
-     */
+    /** Timestamp of when this version was last modified. */
     val lastModified: Double,
-    /**
-     * The S3 key where the routing rules are stored.
-     */
+    /** The S3 key where the routing rules are stored. */
     val s3Key: String,
-    /**
-     * The staging alias for previewing this version.
-     */
+    /** The staging alias for previewing this version. */
     val alias: String? = null,
-    /**
-     * Whether this version is currently live in production.
-     */
+    /** Whether this version is currently live in production. */
     val isLive: Boolean? = null,
-    /**
-     * Whether this version is staged and not yet promoted to production.
-     */
+    /** Whether this version is staged and not yet promoted to production. */
     val isStaging: Boolean? = null,
-    /**
-     * The number of routing rules in this version.
-     */
-    val ruleCount: Double? = null
+    /** The number of routing rules in this version. */
+    val ruleCount: Double? = null,
 ) : SdkResource()
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class GetRoutesResponseWithDiffCount(
     val diffCount: Double,
     val routes: List<GetRoutesResponseWithDiffCountRoutesItem>,
-    /**
-     * A version of routing rules stored in S3.
-     */
-    val version: GetRoutesResponseWithDiffCountVersion
+    /** A version of routing rules stored in S3. */
+    val version: GetRoutesResponseWithDiffCountVersion,
 ) : SdkResource(), GetRoutesResponse
 
 data class GetRoutesResponseWithOnlyRoutesAndVersionRoutesItemRouteLocale(
     val cookie: String? = null,
-    val redirect: Map<String, String>? = null
+    val redirect: Map<String, String>? = null,
 ) : SdkResource()
 
 data class GetRoutesResponseWithOnlyRoutesAndVersionRoutesItemRouteMitigate(
     val action: GetRoutesResponseWithOnlyRoutesAndVersionRoutesItemRouteMitigateActionEnum
 ) : SdkResource()
 
-class GetRoutesResponseWithOnlyRoutesAndVersionRoutesItemRouteMitigateActionEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class GetRoutesResponseWithOnlyRoutesAndVersionRoutesItemRouteMitigateActionEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is GetRoutesResponseWithOnlyRoutesAndVersionRoutesItemRouteMitigateActionEnum && value == other.value
+        other is GetRoutesResponseWithOnlyRoutesAndVersionRoutesItemRouteMitigateActionEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val CHALLENGE = GetRoutesResponseWithOnlyRoutesAndVersionRoutesItemRouteMitigateActionEnum("challenge")
-        @JvmField val DENY = GetRoutesResponseWithOnlyRoutesAndVersionRoutesItemRouteMitigateActionEnum("deny")
+        val CHALLENGE =
+            GetRoutesResponseWithOnlyRoutesAndVersionRoutesItemRouteMitigateActionEnum("challenge")
+        @JvmField
+        val DENY =
+            GetRoutesResponseWithOnlyRoutesAndVersionRoutesItemRouteMitigateActionEnum("deny")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = GetRoutesResponseWithOnlyRoutesAndVersionRoutesItemRouteMitigateActionEnum(value)
+        fun fromValue(value: String) =
+            GetRoutesResponseWithOnlyRoutesAndVersionRoutesItemRouteMitigateActionEnum(value)
     }
 }
 
-/**
- * The route definition from @vercel/routing-utils.
- */
+/** The route definition from @vercel/routing-utils. */
 data class GetRoutesResponseWithOnlyRoutesAndVersionRoutesItemRoute(
     val src: String,
     val caseSensitive: Boolean? = null,
@@ -269,213 +246,195 @@ data class GetRoutesResponseWithOnlyRoutesAndVersionRoutesItemRoute(
     val important: Boolean? = null,
     val locale: GetRoutesResponseWithOnlyRoutesAndVersionRoutesItemRouteLocale? = null,
     val methods: List<String>? = null,
-    /**
-     * A middleware index in the `middleware` key under the build result
-     */
+    /** A middleware index in the `middleware` key under the build result */
     val middleware: Double? = null,
     /**
-     * A middleware key within the `output` key under the build result. Overrides a `middleware` definition.
+     * A middleware key within the `output` key under the build result. Overrides a `middleware`
+     * definition.
      */
     val middlewarePath: String? = null,
-    /**
-     * The original middleware matchers.
-     */
+    /** The original middleware matchers. */
     val middlewareRawSrc: List<String>? = null,
     val missing: List<GetRoutesResponseWithOnlyRoutesAndVersionRoutesItemRouteMissingItem>? = null,
     val mitigate: GetRoutesResponseWithOnlyRoutesAndVersionRoutesItemRouteMitigate? = null,
     val override: Boolean? = null,
     val respectOriginCacheControl: Boolean? = null,
     /**
-     * Aliases for `src`, `dest`, and `status`. These provide consistency with the `rewrites`, `redirects`, and
-     * `headers` fields which use `source`, `destination`, and `statusCode`. During normalization, the string forms are
-     * converted to their canonical forms (`src`, `dest`, `status`) and stripped from the route object. `destination`
-     * may also be a service-targeted object, in which case routing is delegated into the named service's internal route
-     * table and the object is preserved…
+     * Aliases for `src`, `dest`, and `status`. These provide consistency with the `rewrites`,
+     * `redirects`, and `headers` fields which use `source`, `destination`, and `statusCode`. During
+     * normalization, the string forms are converted to their canonical forms (`src`, `dest`,
+     * `status`) and stripped from the route object. `destination` may also be a service-targeted
+     * object, in which case routing is delegated into the named service's internal route table and
+     * the object is preserved…
      */
     val source: String? = null,
     val status: Double? = null,
     val statusCode: Double? = null,
-    val transforms: List<GetRoutesResponseWithOnlyRoutesAndVersionRoutesItemRouteTransformsItem>? = null
+    val transforms: List<GetRoutesResponseWithOnlyRoutesAndVersionRoutesItemRouteTransformsItem>? =
+        null,
 ) : SdkResource()
 
-/**
- * A routing rule with metadata for project-level routing.
- */
+/** A routing rule with metadata for project-level routing. */
 data class GetRoutesResponseWithOnlyRoutesAndVersionRoutesItem(
-    /**
-     * Unique identifier for the routing rule.
-     */
+    /** Unique identifier for the routing rule. */
     val id: String,
-    /**
-     * Human-readable name for the routing rule.
-     */
+    /** Human-readable name for the routing rule. */
     val name: String,
-    /**
-     * The route definition from @vercel/routing-utils.
-     */
+    /** The route definition from @vercel/routing-utils. */
     val route: GetRoutesResponseWithOnlyRoutesAndVersionRoutesItemRoute,
-    /**
-     * Optional description of what the routing rule does.
-     */
+    /** Optional description of what the routing rule does. */
     val description: String? = null,
-    /**
-     * Whether the routing rule is enabled. Defaults to true.
-     */
+    /** Whether the routing rule is enabled. Defaults to true. */
     val enabled: Boolean? = null,
-    /**
-     * Original destination provided by user.
-     */
+    /** Original destination provided by user. */
     val rawDest: String? = null,
     /**
-     * Original source pattern provided by user (path-to-regexp or regex). Used to display the user's input in API
-     * responses.
+     * Original source pattern provided by user (path-to-regexp or regex). Used to display the
+     * user's input in API responses.
      */
     val rawSrc: String? = null,
     /**
-     * Computed route type based on the route configuration. Only present in API responses, not stored in S3.
+     * Computed route type based on the route configuration. Only present in API responses, not
+     * stored in S3.
      */
     val routeType: GetRoutesResponseWithOnlyRoutesAndVersionRoutesItemRouteTypeEnum? = null,
-    /**
-     * The syntax type of the source pattern. Determines how the pattern is compiled to regex.
-     */
+    /** The syntax type of the source pattern. Determines how the pattern is compiled to regex. */
     val srcSyntax: GetRoutesResponseWithOnlyRoutesAndVersionRoutesItemSrcSyntaxEnum? = null,
     /**
-     * Whether this route is new and not yet published to production. Set to true only when a route is first created via
-     * add-route. Cleared (set to false) when a version is promoted to production.
+     * Whether this route is new and not yet published to production. Set to true only when a route
+     * is first created via add-route. Cleared (set to false) when a version is promoted to
+     * production.
      */
-    val staged: Boolean? = null
+    val staged: Boolean? = null,
 ) : SdkResource()
 
 /**
- * Computed route type based on the route configuration. Only present in API responses, not stored in S3.
+ * Computed route type based on the route configuration. Only present in API responses, not stored
+ * in S3.
  */
-class GetRoutesResponseWithOnlyRoutesAndVersionRoutesItemRouteTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class GetRoutesResponseWithOnlyRoutesAndVersionRoutesItemRouteTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is GetRoutesResponseWithOnlyRoutesAndVersionRoutesItemRouteTypeEnum && value == other.value
+        other is GetRoutesResponseWithOnlyRoutesAndVersionRoutesItemRouteTypeEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val REDIRECT = GetRoutesResponseWithOnlyRoutesAndVersionRoutesItemRouteTypeEnum("redirect")
-        @JvmField val REWRITE = GetRoutesResponseWithOnlyRoutesAndVersionRoutesItemRouteTypeEnum("rewrite")
-        @JvmField val SET_STATUS = GetRoutesResponseWithOnlyRoutesAndVersionRoutesItemRouteTypeEnum("set_status")
-        @JvmField val TRANSFORM = GetRoutesResponseWithOnlyRoutesAndVersionRoutesItemRouteTypeEnum("transform")
-
-        @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic
-        fun fromValue(value: String) = GetRoutesResponseWithOnlyRoutesAndVersionRoutesItemRouteTypeEnum(value)
-    }
-}
-
-/**
- * The syntax type of the source pattern. Determines how the pattern is compiled to regex.
- */
-class GetRoutesResponseWithOnlyRoutesAndVersionRoutesItemSrcSyntaxEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean =
-        other is GetRoutesResponseWithOnlyRoutesAndVersionRoutesItemSrcSyntaxEnum && value == other.value
-    override fun hashCode(): Int = value.hashCode()
-    override fun toString(): String = value
-
-    companion object {
-
-        @JvmField val EQUALS = GetRoutesResponseWithOnlyRoutesAndVersionRoutesItemSrcSyntaxEnum("equals")
         @JvmField
-        val PATH_TO_REGEXP = GetRoutesResponseWithOnlyRoutesAndVersionRoutesItemSrcSyntaxEnum("path-to-regexp")
-        @JvmField val REGEX = GetRoutesResponseWithOnlyRoutesAndVersionRoutesItemSrcSyntaxEnum("regex")
+        val REDIRECT = GetRoutesResponseWithOnlyRoutesAndVersionRoutesItemRouteTypeEnum("redirect")
+        @JvmField
+        val REWRITE = GetRoutesResponseWithOnlyRoutesAndVersionRoutesItemRouteTypeEnum("rewrite")
+        @JvmField
+        val SET_STATUS =
+            GetRoutesResponseWithOnlyRoutesAndVersionRoutesItemRouteTypeEnum("set_status")
+        @JvmField
+        val TRANSFORM =
+            GetRoutesResponseWithOnlyRoutesAndVersionRoutesItemRouteTypeEnum("transform")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = GetRoutesResponseWithOnlyRoutesAndVersionRoutesItemSrcSyntaxEnum(value)
+        fun fromValue(value: String) =
+            GetRoutesResponseWithOnlyRoutesAndVersionRoutesItemRouteTypeEnum(value)
     }
 }
 
-/**
- * A version of routing rules stored in S3.
- */
+/** The syntax type of the source pattern. Determines how the pattern is compiled to regex. */
+class GetRoutesResponseWithOnlyRoutesAndVersionRoutesItemSrcSyntaxEnum
+private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is GetRoutesResponseWithOnlyRoutesAndVersionRoutesItemSrcSyntaxEnum &&
+            value == other.value
+
+    override fun hashCode(): Int = value.hashCode()
+
+    override fun toString(): String = value
+
+    companion object {
+
+        @JvmField
+        val EQUALS = GetRoutesResponseWithOnlyRoutesAndVersionRoutesItemSrcSyntaxEnum("equals")
+        @JvmField
+        val PATH_TO_REGEXP =
+            GetRoutesResponseWithOnlyRoutesAndVersionRoutesItemSrcSyntaxEnum("path-to-regexp")
+        @JvmField
+        val REGEX = GetRoutesResponseWithOnlyRoutesAndVersionRoutesItemSrcSyntaxEnum("regex")
+
+        @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+        @JvmStatic
+        fun fromValue(value: String) =
+            GetRoutesResponseWithOnlyRoutesAndVersionRoutesItemSrcSyntaxEnum(value)
+    }
+}
+
+/** A version of routing rules stored in S3. */
 data class GetRoutesResponseWithOnlyRoutesAndVersionVersion(
-    /**
-     * The user who created this version.
-     */
+    /** The user who created this version. */
     val createdBy: String,
-    /**
-     * Unique identifier for the version.
-     */
+    /** Unique identifier for the version. */
     val id: String,
-    /**
-     * Timestamp of when this version was last modified.
-     */
+    /** Timestamp of when this version was last modified. */
     val lastModified: Double,
-    /**
-     * The S3 key where the routing rules are stored.
-     */
+    /** The S3 key where the routing rules are stored. */
     val s3Key: String,
-    /**
-     * The staging alias for previewing this version.
-     */
+    /** The staging alias for previewing this version. */
     val alias: String? = null,
-    /**
-     * Whether this version is currently live in production.
-     */
+    /** Whether this version is currently live in production. */
     val isLive: Boolean? = null,
-    /**
-     * Whether this version is staged and not yet promoted to production.
-     */
+    /** Whether this version is staged and not yet promoted to production. */
     val isStaging: Boolean? = null,
-    /**
-     * The number of routing rules in this version.
-     */
-    val ruleCount: Double? = null
+    /** The number of routing rules in this version. */
+    val ruleCount: Double? = null,
 ) : SdkResource()
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class GetRoutesResponseWithOnlyRoutesAndVersion(
     val routes: List<GetRoutesResponseWithOnlyRoutesAndVersionRoutesItem>,
-    /**
-     * A version of routing rules stored in S3.
-     */
-    val version: GetRoutesResponseWithOnlyRoutesAndVersionVersion
+    /** A version of routing rules stored in S3. */
+    val version: GetRoutesResponseWithOnlyRoutesAndVersionVersion,
 ) : SdkResource(), GetRoutesResponse
 
 data class GetRoutesResponseWithLimitLimit(
     val currentRoutes: Double,
-    val maxRoutes: Double
+    val maxRoutes: Double,
 ) : SdkResource()
 
 data class GetRoutesResponseWithLimitRoutesItemRouteLocale(
     val cookie: String? = null,
-    val redirect: Map<String, String>? = null
+    val redirect: Map<String, String>? = null,
 ) : SdkResource()
 
 data class GetRoutesResponseWithLimitRoutesItemRouteMitigate(
     val action: GetRoutesResponseWithLimitRoutesItemRouteMitigateActionEnum
 ) : SdkResource()
 
-class GetRoutesResponseWithLimitRoutesItemRouteMitigateActionEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class GetRoutesResponseWithLimitRoutesItemRouteMitigateActionEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is GetRoutesResponseWithLimitRoutesItemRouteMitigateActionEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val CHALLENGE = GetRoutesResponseWithLimitRoutesItemRouteMitigateActionEnum("challenge")
+        @JvmField
+        val CHALLENGE = GetRoutesResponseWithLimitRoutesItemRouteMitigateActionEnum("challenge")
         @JvmField val DENY = GetRoutesResponseWithLimitRoutesItemRouteMitigateActionEnum("deny")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = GetRoutesResponseWithLimitRoutesItemRouteMitigateActionEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            GetRoutesResponseWithLimitRoutesItemRouteMitigateActionEnum(value)
     }
 }
 
-/**
- * The route definition from @vercel/routing-utils.
- */
+/** The route definition from @vercel/routing-utils. */
 data class GetRoutesResponseWithLimitRoutesItemRoute(
     val src: String,
     val caseSensitive: Boolean? = null,
@@ -489,92 +448,78 @@ data class GetRoutesResponseWithLimitRoutesItemRoute(
     val important: Boolean? = null,
     val locale: GetRoutesResponseWithLimitRoutesItemRouteLocale? = null,
     val methods: List<String>? = null,
-    /**
-     * A middleware index in the `middleware` key under the build result
-     */
+    /** A middleware index in the `middleware` key under the build result */
     val middleware: Double? = null,
     /**
-     * A middleware key within the `output` key under the build result. Overrides a `middleware` definition.
+     * A middleware key within the `output` key under the build result. Overrides a `middleware`
+     * definition.
      */
     val middlewarePath: String? = null,
-    /**
-     * The original middleware matchers.
-     */
+    /** The original middleware matchers. */
     val middlewareRawSrc: List<String>? = null,
     val missing: List<GetRoutesResponseWithLimitRoutesItemRouteMissingItem>? = null,
     val mitigate: GetRoutesResponseWithLimitRoutesItemRouteMitigate? = null,
     val override: Boolean? = null,
     val respectOriginCacheControl: Boolean? = null,
     /**
-     * Aliases for `src`, `dest`, and `status`. These provide consistency with the `rewrites`, `redirects`, and
-     * `headers` fields which use `source`, `destination`, and `statusCode`. During normalization, the string forms are
-     * converted to their canonical forms (`src`, `dest`, `status`) and stripped from the route object. `destination`
-     * may also be a service-targeted object, in which case routing is delegated into the named service's internal route
-     * table and the object is preserved…
+     * Aliases for `src`, `dest`, and `status`. These provide consistency with the `rewrites`,
+     * `redirects`, and `headers` fields which use `source`, `destination`, and `statusCode`. During
+     * normalization, the string forms are converted to their canonical forms (`src`, `dest`,
+     * `status`) and stripped from the route object. `destination` may also be a service-targeted
+     * object, in which case routing is delegated into the named service's internal route table and
+     * the object is preserved…
      */
     val source: String? = null,
     val status: Double? = null,
     val statusCode: Double? = null,
-    val transforms: List<GetRoutesResponseWithLimitRoutesItemRouteTransformsItem>? = null
+    val transforms: List<GetRoutesResponseWithLimitRoutesItemRouteTransformsItem>? = null,
 ) : SdkResource()
 
-/**
- * A routing rule with metadata for project-level routing.
- */
+/** A routing rule with metadata for project-level routing. */
 data class GetRoutesResponseWithLimitRoutesItem(
-    /**
-     * Unique identifier for the routing rule.
-     */
+    /** Unique identifier for the routing rule. */
     val id: String,
-    /**
-     * Human-readable name for the routing rule.
-     */
+    /** Human-readable name for the routing rule. */
     val name: String,
-    /**
-     * The route definition from @vercel/routing-utils.
-     */
+    /** The route definition from @vercel/routing-utils. */
     val route: GetRoutesResponseWithLimitRoutesItemRoute,
-    /**
-     * Optional description of what the routing rule does.
-     */
+    /** Optional description of what the routing rule does. */
     val description: String? = null,
-    /**
-     * Whether the routing rule is enabled. Defaults to true.
-     */
+    /** Whether the routing rule is enabled. Defaults to true. */
     val enabled: Boolean? = null,
-    /**
-     * Original destination provided by user.
-     */
+    /** Original destination provided by user. */
     val rawDest: String? = null,
     /**
-     * Original source pattern provided by user (path-to-regexp or regex). Used to display the user's input in API
-     * responses.
+     * Original source pattern provided by user (path-to-regexp or regex). Used to display the
+     * user's input in API responses.
      */
     val rawSrc: String? = null,
     /**
-     * Computed route type based on the route configuration. Only present in API responses, not stored in S3.
+     * Computed route type based on the route configuration. Only present in API responses, not
+     * stored in S3.
      */
     val routeType: GetRoutesResponseWithLimitRoutesItemRouteTypeEnum? = null,
-    /**
-     * The syntax type of the source pattern. Determines how the pattern is compiled to regex.
-     */
+    /** The syntax type of the source pattern. Determines how the pattern is compiled to regex. */
     val srcSyntax: GetRoutesResponseWithLimitRoutesItemSrcSyntaxEnum? = null,
     /**
-     * Whether this route is new and not yet published to production. Set to true only when a route is first created via
-     * add-route. Cleared (set to false) when a version is promoted to production.
+     * Whether this route is new and not yet published to production. Set to true only when a route
+     * is first created via add-route. Cleared (set to false) when a version is promoted to
+     * production.
      */
-    val staged: Boolean? = null
+    val staged: Boolean? = null,
 ) : SdkResource()
 
 /**
- * Computed route type based on the route configuration. Only present in API responses, not stored in S3.
+ * Computed route type based on the route configuration. Only present in API responses, not stored
+ * in S3.
  */
-class GetRoutesResponseWithLimitRoutesItemRouteTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class GetRoutesResponseWithLimitRoutesItemRouteTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is GetRoutesResponseWithLimitRoutesItemRouteTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -585,66 +530,50 @@ class GetRoutesResponseWithLimitRoutesItemRouteTypeEnum private constructor(
         @JvmField val TRANSFORM = GetRoutesResponseWithLimitRoutesItemRouteTypeEnum("transform")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = GetRoutesResponseWithLimitRoutesItemRouteTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = GetRoutesResponseWithLimitRoutesItemRouteTypeEnum(value)
     }
 }
 
-/**
- * The syntax type of the source pattern. Determines how the pattern is compiled to regex.
- */
-class GetRoutesResponseWithLimitRoutesItemSrcSyntaxEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The syntax type of the source pattern. Determines how the pattern is compiled to regex. */
+class GetRoutesResponseWithLimitRoutesItemSrcSyntaxEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is GetRoutesResponseWithLimitRoutesItemSrcSyntaxEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField val EQUALS = GetRoutesResponseWithLimitRoutesItemSrcSyntaxEnum("equals")
-        @JvmField val PATH_TO_REGEXP = GetRoutesResponseWithLimitRoutesItemSrcSyntaxEnum("path-to-regexp")
+        @JvmField
+        val PATH_TO_REGEXP = GetRoutesResponseWithLimitRoutesItemSrcSyntaxEnum("path-to-regexp")
         @JvmField val REGEX = GetRoutesResponseWithLimitRoutesItemSrcSyntaxEnum("regex")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = GetRoutesResponseWithLimitRoutesItemSrcSyntaxEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = GetRoutesResponseWithLimitRoutesItemSrcSyntaxEnum(value)
     }
 }
 
-/**
- * A version of routing rules stored in S3.
- */
+/** A version of routing rules stored in S3. */
 data class GetRoutesResponseWithLimitVersion(
-    /**
-     * The user who created this version.
-     */
+    /** The user who created this version. */
     val createdBy: String,
-    /**
-     * Unique identifier for the version.
-     */
+    /** Unique identifier for the version. */
     val id: String,
-    /**
-     * Timestamp of when this version was last modified.
-     */
+    /** Timestamp of when this version was last modified. */
     val lastModified: Double,
-    /**
-     * The S3 key where the routing rules are stored.
-     */
+    /** The S3 key where the routing rules are stored. */
     val s3Key: String,
-    /**
-     * The staging alias for previewing this version.
-     */
+    /** The staging alias for previewing this version. */
     val alias: String? = null,
-    /**
-     * Whether this version is currently live in production.
-     */
+    /** Whether this version is currently live in production. */
     val isLive: Boolean? = null,
-    /**
-     * Whether this version is staged and not yet promoted to production.
-     */
+    /** Whether this version is staged and not yet promoted to production. */
     val isStaging: Boolean? = null,
-    /**
-     * The number of routing rules in this version.
-     */
-    val ruleCount: Double? = null
+    /** The number of routing rules in this version. */
+    val ruleCount: Double? = null,
 ) : SdkResource()

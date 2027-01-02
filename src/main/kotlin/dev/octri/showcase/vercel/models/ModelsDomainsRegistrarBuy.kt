@@ -16,30 +16,32 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import com.fasterxml.jackson.databind.exc.MismatchedInputException
 import dev.octri.showcase.vercel.SdkResource
 
-/**
- * Additional contact information is required for the TLD.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Additional contact information is required for the TLD. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class AdditionalContactInfoRequired(
     val status: Long,
     val code: AdditionalContactInfoRequiredCodeEnum,
-    val message: String
+    val message: String,
 ) : SdkResource(), BuySingleDomainBadRequestError, BuyDomainsBadRequestError
 
-class AdditionalContactInfoRequiredCodeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is AdditionalContactInfoRequiredCodeEnum && value == other.value
+class AdditionalContactInfoRequiredCodeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is AdditionalContactInfoRequiredCodeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val ADDITIONAL_CONTACT_INFO_REQUIRED = AdditionalContactInfoRequiredCodeEnum("additional_contact_info_required")
+        val ADDITIONAL_CONTACT_INFO_REQUIRED =
+            AdditionalContactInfoRequiredCodeEnum("additional_contact_info_required")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = AdditionalContactInfoRequiredCodeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = AdditionalContactInfoRequiredCodeEnum(value)
     }
 }
 
@@ -53,59 +55,72 @@ sealed interface BuyDomainsBadRequestError : dev.octri.showcase.vercel.ErrorBody
         ): BuyDomainsBadRequestError {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val ownedType = BuyDomainsBadRequestErrorOwnedTypes.firstOrNull { (keys, _) -> keys.any(node::has) }?.second
-            val objectTypes: List<Class<out BuyDomainsBadRequestError>> = listOf(
-                DomainTooShort::class.java,
-                OrderTooExpensive::class.java,
-                TooManyDomains::class.java,
-                InvalidAdditionalContactInfo::class.java,
-                AdditionalContactInfoRequired::class.java,
-                DuplicateDomains::class.java,
-                ExpectedPriceMismatch::class.java,
-                DomainNotAvailable::class.java,
-                EmojiTldNotSupported::class.java,
-                LanguageCodeRequired::class.java,
-                TldNotSupported::class.java,
-                HttpApiDecodeError::class.java
-            )
-            dev.octri.showcase.vercel.sdkObjectBranch(
-                mapper,
-                node,
-                listOfNotNull(ownedType) + objectTypes
-            )?.let { return it }
+            val ownedType =
+                BuyDomainsBadRequestErrorOwnedTypes.firstOrNull { (keys, _) -> keys.any(node::has) }
+                    ?.second
+            val objectTypes: List<Class<out BuyDomainsBadRequestError>> =
+                listOf(
+                    DomainTooShort::class.java,
+                    OrderTooExpensive::class.java,
+                    TooManyDomains::class.java,
+                    InvalidAdditionalContactInfo::class.java,
+                    AdditionalContactInfoRequired::class.java,
+                    DuplicateDomains::class.java,
+                    ExpectedPriceMismatch::class.java,
+                    DomainNotAvailable::class.java,
+                    EmojiTldNotSupported::class.java,
+                    LanguageCodeRequired::class.java,
+                    TldNotSupported::class.java,
+                    HttpApiDecodeError::class.java,
+                )
+            dev.octri.showcase.vercel
+                .sdkObjectBranch(
+                    mapper,
+                    node,
+                    listOfNotNull(ownedType) + objectTypes,
+                )
+                ?.let {
+                    return it
+                }
             return when {
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    BuyDomainsBadRequestError::class.java,
-                    "no BuyDomainsBadRequestError branch accepts this payload")
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        BuyDomainsBadRequestError::class.java,
+                        "no BuyDomainsBadRequestError branch accepts this payload",
+                    )
             }
         }
     }
 }
 
-internal val BuyDomainsBadRequestErrorOwnedTypes: List<Pair<List<String>, Class<out BuyDomainsBadRequestError>>> =
-    listOf(
-    listOf("issues") to HttpApiDecodeError::class.java,
-)
+internal val BuyDomainsBadRequestErrorOwnedTypes:
+    List<Pair<List<String>, Class<out BuyDomainsBadRequestError>>> =
+    listOf(listOf("issues") to HttpApiDecodeError::class.java)
 
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "code",
     visible = true,
-    defaultImpl = BuyDomainsPermissionDeniedError.Unknown::class
+    defaultImpl = BuyDomainsPermissionDeniedError.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = Forbidden::class, name = "forbidden"),
-    JsonSubTypes.Type(value = NotAuthorizedForScope::class, name = "not_authorized_for_scope")
+    JsonSubTypes.Type(value = NotAuthorizedForScope::class, name = "not_authorized_for_scope"),
 )
 sealed interface BuyDomainsPermissionDeniedError : dev.octri.showcase.vercel.ErrorBody {
-    /** A [BuyDomainsPermissionDeniedError] whose `code` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : BuyDomainsPermissionDeniedError {
+    /**
+     * A [BuyDomainsPermissionDeniedError] whose `code` names no branch this SDK knows, kept as
+     * received.
+     */
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : BuyDomainsPermissionDeniedError {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("code").asText()
+        val tag: String
+            get() = raw.path("code").asText()
     }
 }
 
@@ -119,81 +134,95 @@ sealed interface BuySingleDomainBadRequestError : dev.octri.showcase.vercel.Erro
         ): BuySingleDomainBadRequestError {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val ownedType = BuySingleDomainBadRequestErrorOwnedTypes.firstOrNull {
-                (keys, _) -> keys.any(node::has)
-            }?.second
-            val objectTypes: List<Class<out BuySingleDomainBadRequestError>> = listOf(
-                DomainTooShort::class.java,
-                OrderTooExpensive::class.java,
-                InvalidAdditionalContactInfo::class.java,
-                AdditionalContactInfoRequired::class.java,
-                ExpectedPriceMismatch::class.java,
-                DomainNotAvailable::class.java,
-                EmojiTldNotSupported::class.java,
-                LanguageCodeRequired::class.java,
-                TldNotSupported::class.java,
-                HttpApiDecodeError::class.java
-            )
-            dev.octri.showcase.vercel.sdkObjectBranch(
-                mapper,
-                node,
-                listOfNotNull(ownedType) + objectTypes
-            )?.let { return it }
+            val ownedType =
+                BuySingleDomainBadRequestErrorOwnedTypes.firstOrNull { (keys, _) ->
+                        keys.any(node::has)
+                    }
+                    ?.second
+            val objectTypes: List<Class<out BuySingleDomainBadRequestError>> =
+                listOf(
+                    DomainTooShort::class.java,
+                    OrderTooExpensive::class.java,
+                    InvalidAdditionalContactInfo::class.java,
+                    AdditionalContactInfoRequired::class.java,
+                    ExpectedPriceMismatch::class.java,
+                    DomainNotAvailable::class.java,
+                    EmojiTldNotSupported::class.java,
+                    LanguageCodeRequired::class.java,
+                    TldNotSupported::class.java,
+                    HttpApiDecodeError::class.java,
+                )
+            dev.octri.showcase.vercel
+                .sdkObjectBranch(
+                    mapper,
+                    node,
+                    listOfNotNull(ownedType) + objectTypes,
+                )
+                ?.let {
+                    return it
+                }
             return when {
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    BuySingleDomainBadRequestError::class.java,
-                    "no BuySingleDomainBadRequestError branch accepts this payload")
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        BuySingleDomainBadRequestError::class.java,
+                        "no BuySingleDomainBadRequestError branch accepts this payload",
+                    )
             }
         }
     }
 }
 
-internal val BuySingleDomainBadRequestErrorOwnedTypes: List<Pair<List<String>, Class<out BuySingleDomainBadRequestError>>> =
-    listOf(
-    listOf("issues") to HttpApiDecodeError::class.java,
-)
+internal val BuySingleDomainBadRequestErrorOwnedTypes:
+    List<Pair<List<String>, Class<out BuySingleDomainBadRequestError>>> =
+    listOf(listOf("issues") to HttpApiDecodeError::class.java)
 
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "code",
     visible = true,
-    defaultImpl = BuySingleDomainPermissionDeniedError.Unknown::class
+    defaultImpl = BuySingleDomainPermissionDeniedError.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = Forbidden::class, name = "forbidden"),
-    JsonSubTypes.Type(value = NotAuthorizedForScope::class, name = "not_authorized_for_scope")
+    JsonSubTypes.Type(value = NotAuthorizedForScope::class, name = "not_authorized_for_scope"),
 )
 sealed interface BuySingleDomainPermissionDeniedError : dev.octri.showcase.vercel.ErrorBody {
-    /** A [BuySingleDomainPermissionDeniedError] whose `code` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : BuySingleDomainPermissionDeniedError {
+    /**
+     * A [BuySingleDomainPermissionDeniedError] whose `code` names no branch this SDK knows, kept as
+     * received.
+     */
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : BuySingleDomainPermissionDeniedError {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("code").asText()
+        val tag: String
+            get() = raw.path("code").asText()
     }
 }
 
-/**
- * The domain is not available.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** The domain is not available. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class DomainNotAvailable(
     val status: Long,
     val code: DomainNotAvailableCodeEnum,
-    val message: String
-) : SdkResource(),
-BuySingleDomainBadRequestError,
-BuyDomainsBadRequestError,
-TransferInDomainBadRequestError,
-RenewDomainBadRequestError
+    val message: String,
+) :
+    SdkResource(),
+    BuySingleDomainBadRequestError,
+    BuyDomainsBadRequestError,
+    TransferInDomainBadRequestError,
+    RenewDomainBadRequestError
 
-class DomainNotAvailableCodeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is DomainNotAvailableCodeEnum && value == other.value
+class DomainNotAvailableCodeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is DomainNotAvailableCodeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -201,31 +230,33 @@ class DomainNotAvailableCodeEnum private constructor(
         @JvmField val DOMAIN_NOT_AVAILABLE = DomainNotAvailableCodeEnum("domain_not_available")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = DomainNotAvailableCodeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = DomainNotAvailableCodeEnum(value)
     }
 }
 
-/**
- * The domain name (excluding the TLD) is too short.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** The domain name (excluding the TLD) is too short. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class DomainTooShort(
     val status: Long,
     val code: DomainTooShortCodeEnum,
-    val message: String
-) : SdkResource(),
-GetDomainPriceBadRequestError,
-GetBulkPriceBadRequestError,
-BuySingleDomainBadRequestError,
-BuyDomainsBadRequestError,
-TransferInDomainBadRequestError,
-RenewDomainBadRequestError
+    val message: String,
+) :
+    SdkResource(),
+    GetDomainPriceBadRequestError,
+    GetBulkPriceBadRequestError,
+    BuySingleDomainBadRequestError,
+    BuyDomainsBadRequestError,
+    TransferInDomainBadRequestError,
+    RenewDomainBadRequestError
 
-class DomainTooShortCodeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is DomainTooShortCodeEnum && value == other.value
+class DomainTooShortCodeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is DomainTooShortCodeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -233,25 +264,26 @@ class DomainTooShortCodeEnum private constructor(
         @JvmField val DOMAIN_TOO_SHORT = DomainTooShortCodeEnum("domain_too_short")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = DomainTooShortCodeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = DomainTooShortCodeEnum(value)
     }
 }
 
-/**
- * Duplicate domains were provided.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Duplicate domains were provided. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class DuplicateDomains(
     val status: Long,
     val code: DuplicateDomainsCodeEnum,
-    val message: String
+    val message: String,
 ) : SdkResource(), BuyDomainsBadRequestError
 
-class DuplicateDomainsCodeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is DuplicateDomainsCodeEnum && value == other.value
+class DuplicateDomainsCodeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is DuplicateDomainsCodeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -259,82 +291,90 @@ class DuplicateDomainsCodeEnum private constructor(
         @JvmField val DUPLICATE_DOMAINS = DuplicateDomainsCodeEnum("duplicate_domains")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = DuplicateDomainsCodeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = DuplicateDomainsCodeEnum(value)
     }
 }
 
-/**
- * The TLD does not support emoji domain names.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** The TLD does not support emoji domain names. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class EmojiTldNotSupported(
     val status: Long,
     val code: EmojiTldNotSupportedCodeEnum,
-    val message: String
+    val message: String,
 ) : SdkResource(), BuySingleDomainBadRequestError, BuyDomainsBadRequestError
 
-class EmojiTldNotSupportedCodeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is EmojiTldNotSupportedCodeEnum && value == other.value
+class EmojiTldNotSupportedCodeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is EmojiTldNotSupportedCodeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val EMOJI_TLD_NOT_SUPPORTED = EmojiTldNotSupportedCodeEnum("emoji_tld_not_supported")
+        @JvmField
+        val EMOJI_TLD_NOT_SUPPORTED = EmojiTldNotSupportedCodeEnum("emoji_tld_not_supported")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = EmojiTldNotSupportedCodeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = EmojiTldNotSupportedCodeEnum(value)
     }
 }
 
-/**
- * The expected price passed does not match the actual price.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** The expected price passed does not match the actual price. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ExpectedPriceMismatch(
     val status: Long,
     val code: ExpectedPriceMismatchCodeEnum,
-    val message: String
-) : SdkResource(),
-BuySingleDomainBadRequestError,
-BuyDomainsBadRequestError,
-TransferInDomainBadRequestError,
-RenewDomainBadRequestError
+    val message: String,
+) :
+    SdkResource(),
+    BuySingleDomainBadRequestError,
+    BuyDomainsBadRequestError,
+    TransferInDomainBadRequestError,
+    RenewDomainBadRequestError
 
-class ExpectedPriceMismatchCodeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is ExpectedPriceMismatchCodeEnum && value == other.value
+class ExpectedPriceMismatchCodeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is ExpectedPriceMismatchCodeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val EXPECTED_PRICE_MISMATCH = ExpectedPriceMismatchCodeEnum("expected_price_mismatch")
+        @JvmField
+        val EXPECTED_PRICE_MISMATCH = ExpectedPriceMismatchCodeEnum("expected_price_mismatch")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ExpectedPriceMismatchCodeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = ExpectedPriceMismatchCodeEnum(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class Forbidden(
     val status: Long,
     val code: ForbiddenCodeEnum,
-    val message: String
-) : SdkResource(),
-GetDomainAuthCodePermissionDeniedError,
-BuySingleDomainPermissionDeniedError,
-BuyDomainsPermissionDeniedError,
-GetDomainTransferInPermissionDeniedError,
-TransferInDomainPermissionDeniedError,
-RenewDomainPermissionDeniedError,
-UpdateDomainAutoRenewPermissionDeniedError,
-UpdateDomainNameserversPermissionDeniedError,
-GetDomainContactVerificationPermissionDeniedError,
-GetOrderPermissionDeniedError
+    val message: String,
+) :
+    SdkResource(),
+    GetDomainAuthCodePermissionDeniedError,
+    BuySingleDomainPermissionDeniedError,
+    BuyDomainsPermissionDeniedError,
+    GetDomainTransferInPermissionDeniedError,
+    TransferInDomainPermissionDeniedError,
+    RenewDomainPermissionDeniedError,
+    UpdateDomainAutoRenewPermissionDeniedError,
+    UpdateDomainNameserversPermissionDeniedError,
+    GetDomainContactVerificationPermissionDeniedError,
+    GetOrderPermissionDeniedError
 
 enum class ForbiddenCodeEnum(@JsonValue val value: String) {
     FORBIDDEN("forbidden");
@@ -344,104 +384,111 @@ enum class ForbiddenCodeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * The request did not match the expected schema
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** The request did not match the expected schema */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class HttpApiDecodeError(
     val issues: List<Issue>,
-    val message: String
-) : SdkResource(),
-GetTldBadRequestError,
-GetTldPriceBadRequestError,
-GetDomainPriceBadRequestError,
-GetBulkPriceBadRequestError,
-GetContactInfoSchemaBadRequestError,
-GetDomainAuthCodeBadRequestError,
-BuySingleDomainBadRequestError,
-BuyDomainsBadRequestError,
-TransferInDomainBadRequestError,
-RenewDomainBadRequestError,
-UpdateDomainAutoRenewBadRequestError,
-UpdateDomainNameserversBadRequestError,
-GetDomainContactVerificationBadRequestError,
-dev.octri.showcase.vercel.ErrorBody
+    val message: String,
+) :
+    SdkResource(),
+    GetTldBadRequestError,
+    GetTldPriceBadRequestError,
+    GetDomainPriceBadRequestError,
+    GetBulkPriceBadRequestError,
+    GetContactInfoSchemaBadRequestError,
+    GetDomainAuthCodeBadRequestError,
+    BuySingleDomainBadRequestError,
+    BuyDomainsBadRequestError,
+    TransferInDomainBadRequestError,
+    RenewDomainBadRequestError,
+    UpdateDomainAutoRenewBadRequestError,
+    UpdateDomainNameserversBadRequestError,
+    GetDomainContactVerificationBadRequestError,
+    dev.octri.showcase.vercel.ErrorBody
 
-/**
- * Additional contact information provided for the TLD is invalid.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Additional contact information provided for the TLD is invalid. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class InvalidAdditionalContactInfo(
     val status: Long,
     val code: InvalidAdditionalContactInfoCodeEnum,
-    val message: String
+    val message: String,
 ) : SdkResource(), BuySingleDomainBadRequestError, BuyDomainsBadRequestError
 
-class InvalidAdditionalContactInfoCodeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is InvalidAdditionalContactInfoCodeEnum && value == other.value
+class InvalidAdditionalContactInfoCodeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is InvalidAdditionalContactInfoCodeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val INVALID_ADDITIONAL_CONTACT_INFO = InvalidAdditionalContactInfoCodeEnum("invalid_additional_contact_info")
+        val INVALID_ADDITIONAL_CONTACT_INFO =
+            InvalidAdditionalContactInfoCodeEnum("invalid_additional_contact_info")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = InvalidAdditionalContactInfoCodeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = InvalidAdditionalContactInfoCodeEnum(value)
     }
 }
 
-/**
- * A language code is required for punycode domains.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** A language code is required for punycode domains. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class LanguageCodeRequired(
     val status: Long,
     val code: LanguageCodeRequiredCodeEnum,
-    val message: String
+    val message: String,
 ) : SdkResource(), BuySingleDomainBadRequestError, BuyDomainsBadRequestError
 
-class LanguageCodeRequiredCodeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is LanguageCodeRequiredCodeEnum && value == other.value
+class LanguageCodeRequiredCodeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is LanguageCodeRequiredCodeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val LANGUAGE_CODE_REQUIRED = LanguageCodeRequiredCodeEnum("language_code_required")
+        @JvmField
+        val LANGUAGE_CODE_REQUIRED = LanguageCodeRequiredCodeEnum("language_code_required")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = LanguageCodeRequiredCodeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = LanguageCodeRequiredCodeEnum(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class NotAuthorizedForScope(
     val status: Long,
     val code: NotAuthorizedForScopeCodeEnum,
-    val message: String
-) : SdkResource(),
-GetDomainAuthCodePermissionDeniedError,
-BuySingleDomainPermissionDeniedError,
-BuyDomainsPermissionDeniedError,
-GetDomainTransferInPermissionDeniedError,
-TransferInDomainPermissionDeniedError,
-RenewDomainPermissionDeniedError,
-UpdateDomainAutoRenewPermissionDeniedError,
-UpdateDomainNameserversPermissionDeniedError,
-GetDomainContactVerificationPermissionDeniedError,
-GetOrderPermissionDeniedError,
-dev.octri.showcase.vercel.ErrorBody
+    val message: String,
+) :
+    SdkResource(),
+    GetDomainAuthCodePermissionDeniedError,
+    BuySingleDomainPermissionDeniedError,
+    BuyDomainsPermissionDeniedError,
+    GetDomainTransferInPermissionDeniedError,
+    TransferInDomainPermissionDeniedError,
+    RenewDomainPermissionDeniedError,
+    UpdateDomainAutoRenewPermissionDeniedError,
+    UpdateDomainNameserversPermissionDeniedError,
+    GetDomainContactVerificationPermissionDeniedError,
+    GetOrderPermissionDeniedError,
+    dev.octri.showcase.vercel.ErrorBody
 
 enum class NotAuthorizedForScopeCodeEnum(@JsonValue val value: String) {
     NOT_AUTHORIZED_FOR_SCOPE("not_authorized_for_scope");
@@ -451,26 +498,27 @@ enum class NotAuthorizedForScopeCodeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * The total price of the order is too high.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** The total price of the order is too high. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class OrderTooExpensive(
     val status: Long,
     val code: OrderTooExpensiveCodeEnum,
-    val message: String
+    val message: String,
 ) : SdkResource(), BuySingleDomainBadRequestError, BuyDomainsBadRequestError
 
-class OrderTooExpensiveCodeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is OrderTooExpensiveCodeEnum && value == other.value
+class OrderTooExpensiveCodeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is OrderTooExpensiveCodeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -478,33 +526,35 @@ class OrderTooExpensiveCodeEnum private constructor(
         @JvmField val ORDER_TOO_EXPENSIVE = OrderTooExpensiveCodeEnum("order_too_expensive")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = OrderTooExpensiveCodeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = OrderTooExpensiveCodeEnum(value)
     }
 }
 
-/**
- * The TLD is not currently supported.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** The TLD is not currently supported. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class TldNotSupported(
     val status: Long,
     val code: TldNotSupportedCodeEnum,
-    val message: String
-) : SdkResource(),
-GetTldBadRequestError,
-GetTldPriceBadRequestError,
-GetDomainPriceBadRequestError,
-GetBulkPriceBadRequestError,
-BuySingleDomainBadRequestError,
-BuyDomainsBadRequestError,
-TransferInDomainBadRequestError,
-RenewDomainBadRequestError
+    val message: String,
+) :
+    SdkResource(),
+    GetTldBadRequestError,
+    GetTldPriceBadRequestError,
+    GetDomainPriceBadRequestError,
+    GetBulkPriceBadRequestError,
+    BuySingleDomainBadRequestError,
+    BuyDomainsBadRequestError,
+    TransferInDomainBadRequestError,
+    RenewDomainBadRequestError
 
-class TldNotSupportedCodeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is TldNotSupportedCodeEnum && value == other.value
+class TldNotSupportedCodeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is TldNotSupportedCodeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -512,25 +562,26 @@ class TldNotSupportedCodeEnum private constructor(
         @JvmField val TLD_NOT_SUPPORTED = TldNotSupportedCodeEnum("tld_not_supported")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = TldNotSupportedCodeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = TldNotSupportedCodeEnum(value)
     }
 }
 
-/**
- * The number of domains in the order is too high.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** The number of domains in the order is too high. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class TooManyDomains(
     val status: Long,
     val code: TooManyDomainsCodeEnum,
-    val message: String
+    val message: String,
 ) : SdkResource(), BuyDomainsBadRequestError
 
-class TooManyDomainsCodeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is TooManyDomainsCodeEnum && value == other.value
+class TooManyDomainsCodeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is TooManyDomainsCodeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -538,6 +589,7 @@ class TooManyDomainsCodeEnum private constructor(
         @JvmField val TOO_MANY_DOMAINS = TooManyDomainsCodeEnum("too_many_domains")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = TooManyDomainsCodeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = TooManyDomainsCodeEnum(value)
     }
 }

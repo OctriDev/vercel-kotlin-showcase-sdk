@@ -7,7 +7,7 @@ import dev.octri.showcase.vercel.SdkResource
 
 data class GetVercelCiRepositorySettingsInternalServerErrorError(
     val code: String,
-    val message: String
+    val message: String,
 ) : SdkResource()
 
 data class GetVercelCiRepositorySettingsInternalServerError(
@@ -16,7 +16,7 @@ data class GetVercelCiRepositorySettingsInternalServerError(
 
 data class GetVercelCiRepositorySettingsPermissionDeniedErrorError(
     val code: String,
-    val message: String
+    val message: String,
 ) : SdkResource()
 
 data class GetVercelCiRepositorySettingsPermissionDeniedError(
@@ -27,7 +27,7 @@ data class GetVercelCiRepositorySettingsRateLimitErrorError(
     val code: String,
     val name: String,
     val message: String,
-    val limit: Double
+    val limit: Double,
 ) : SdkResource()
 
 data class GetVercelCiRepositorySettingsRateLimitError(
@@ -36,7 +36,7 @@ data class GetVercelCiRepositorySettingsRateLimitError(
 
 data class GetVercelCiRepositorySettingsUnauthorizedErrorError(
     val code: String,
-    val message: String
+    val message: String,
 ) : SdkResource()
 
 data class GetVercelCiRepositorySettingsUnauthorizedError(

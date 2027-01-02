@@ -21,10 +21,11 @@ import dev.octri.showcase.vercel.SdkResource
 data class RegistrantFieldStringOptionsItem(
     val value: String,
     val label: String,
-    val fields: Map<String, Any>? = null
+    val fields: Map<String, Any>? = null,
 ) : SdkResource()
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class RegistrantFieldString(
     val description: String,
     val required: Boolean,
@@ -33,7 +34,7 @@ data class RegistrantFieldString(
     val validation: String? = null,
     @JsonProperty("required_when") val requiredWhen: RegistrantFieldStringRequiredWhen? = null,
     val options: List<RegistrantFieldStringOptionsItem>? = null,
-    val fields: Map<String, Any>? = null
+    val fields: Map<String, Any>? = null,
 ) : SdkResource(), RegistrantField
 
 enum class RegistrantFieldStringTypeEnum(@JsonValue val value: String) {
@@ -44,18 +45,20 @@ enum class RegistrantFieldStringTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 data class RegistrantFieldEnumOptionsItem(
     val value: String,
     val label: String,
-    val fields: Map<String, Any>? = null
+    val fields: Map<String, Any>? = null,
 ) : SdkResource()
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class RegistrantFieldEnum(
     val description: String,
     val required: Boolean,
@@ -64,7 +67,7 @@ data class RegistrantFieldEnum(
     val label: String? = null,
     val validation: String? = null,
     @JsonProperty("required_when") val requiredWhen: RegistrantFieldEnumRequiredWhen? = null,
-    val fields: Map<String, Any>? = null
+    val fields: Map<String, Any>? = null,
 ) : SdkResource(), RegistrantField
 
 enum class RegistrantFieldEnumTypeEnum(@JsonValue val value: String) {
@@ -75,20 +78,23 @@ enum class RegistrantFieldEnumTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class RegistrantFieldAcknowledgement(
     val description: String,
     val required: Boolean,
     val type: RegistrantFieldAcknowledgementTypeEnum,
     val label: String? = null,
     val validation: String? = null,
-    @JsonProperty("required_when") val requiredWhen: RegistrantFieldAcknowledgementRequiredWhen? = null,
-    val value: String? = null
+    @JsonProperty("required_when")
+    val requiredWhen: RegistrantFieldAcknowledgementRequiredWhen? = null,
+    val value: String? = null,
 ) : SdkResource(), RegistrantField
 
 enum class RegistrantFieldAcknowledgementTypeEnum(@JsonValue val value: String) {
@@ -99,19 +105,21 @@ enum class RegistrantFieldAcknowledgementTypeEnum(@JsonValue val value: String) 
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class RegistrantFieldNotice(
     val description: String,
     val required: Boolean,
     val type: RegistrantFieldNoticeTypeEnum,
     val label: String? = null,
     val validation: String? = null,
-    @JsonProperty("required_when") val requiredWhen: RegistrantFieldNoticeRequiredWhen? = null
+    @JsonProperty("required_when") val requiredWhen: RegistrantFieldNoticeRequiredWhen? = null,
 ) : SdkResource(), RegistrantField
 
 enum class RegistrantFieldNoticeTypeEnum(@JsonValue val value: String) {
@@ -122,24 +130,24 @@ enum class RegistrantFieldNoticeTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Schema definition for registrant fields.
- */
+/** Schema definition for registrant fields. */
 @JsonTypeInfo(use = JsonTypeInfo.Id.NAME, property = "type", visible = true)
 @JsonSubTypes(
     JsonSubTypes.Type(value = RegistrantFieldString::class, name = "string"),
     JsonSubTypes.Type(value = RegistrantFieldEnum::class, name = "enum"),
     JsonSubTypes.Type(value = RegistrantFieldAcknowledgement::class, name = "acknowledgement"),
-    JsonSubTypes.Type(value = RegistrantFieldNotice::class, name = "notice")
+    JsonSubTypes.Type(value = RegistrantFieldNotice::class, name = "notice"),
 )
 sealed interface RegistrantField
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class RegistrantFieldAcknowledgementRequiredWhenObject(
     @JsonProperty("value_in") val valueIn: List<String>
 ) : SdkResource(), RegistrantFieldAcknowledgementRequiredWhen
@@ -154,9 +162,8 @@ sealed interface RegistrantFieldAcknowledgementRequiredWhen {
         ): RegistrantFieldAcknowledgementRequiredWhen {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val objectTypes: List<Class<out RegistrantFieldAcknowledgementRequiredWhen>> = listOf(
-                RegistrantFieldAcknowledgementRequiredWhenObject::class.java
-            )
+            val objectTypes: List<Class<out RegistrantFieldAcknowledgementRequiredWhen>> =
+                listOf(RegistrantFieldAcknowledgementRequiredWhenObject::class.java)
             for (objectType in objectTypes) {
                 try {
                     return mapper.convertValue(node, objectType)
@@ -165,24 +172,30 @@ sealed interface RegistrantFieldAcknowledgementRequiredWhen {
                 }
             }
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    RegistrantFieldAcknowledgementRequiredWhen::class.java,
-                    "no RegistrantFieldAcknowledgementRequiredWhen branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        RegistrantFieldAcknowledgementRequiredWhen::class.java,
+                        "no RegistrantFieldAcknowledgementRequiredWhen branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class StringValue(@get:JsonValue val value: String) : RegistrantFieldAcknowledgementRequiredWhen
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class StringValue(@get:JsonValue val value: String) :
+        RegistrantFieldAcknowledgementRequiredWhen
 
     companion object {
         fun of(value: String): RegistrantFieldAcknowledgementRequiredWhen = StringValue(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class RegistrantFieldEnumRequiredWhenObject(
     @JsonProperty("value_in") val valueIn: List<String>
 ) : SdkResource(), RegistrantFieldEnumRequiredWhen
@@ -197,9 +210,8 @@ sealed interface RegistrantFieldEnumRequiredWhen {
         ): RegistrantFieldEnumRequiredWhen {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val objectTypes: List<Class<out RegistrantFieldEnumRequiredWhen>> = listOf(
-                RegistrantFieldEnumRequiredWhenObject::class.java
-            )
+            val objectTypes: List<Class<out RegistrantFieldEnumRequiredWhen>> =
+                listOf(RegistrantFieldEnumRequiredWhenObject::class.java)
             for (objectType in objectTypes) {
                 try {
                     return mapper.convertValue(node, objectType)
@@ -208,16 +220,20 @@ sealed interface RegistrantFieldEnumRequiredWhen {
                 }
             }
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    RegistrantFieldEnumRequiredWhen::class.java,
-                    "no RegistrantFieldEnumRequiredWhen branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        RegistrantFieldEnumRequiredWhen::class.java,
+                        "no RegistrantFieldEnumRequiredWhen branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class StringValue(@get:JsonValue val value: String) : RegistrantFieldEnumRequiredWhen
 
     companion object {
@@ -225,7 +241,8 @@ sealed interface RegistrantFieldEnumRequiredWhen {
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class RegistrantFieldNoticeRequiredWhenObject(
     @JsonProperty("value_in") val valueIn: List<String>
 ) : SdkResource(), RegistrantFieldNoticeRequiredWhen
@@ -240,9 +257,8 @@ sealed interface RegistrantFieldNoticeRequiredWhen {
         ): RegistrantFieldNoticeRequiredWhen {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val objectTypes: List<Class<out RegistrantFieldNoticeRequiredWhen>> = listOf(
-                RegistrantFieldNoticeRequiredWhenObject::class.java
-            )
+            val objectTypes: List<Class<out RegistrantFieldNoticeRequiredWhen>> =
+                listOf(RegistrantFieldNoticeRequiredWhenObject::class.java)
             for (objectType in objectTypes) {
                 try {
                     return mapper.convertValue(node, objectType)
@@ -251,16 +267,20 @@ sealed interface RegistrantFieldNoticeRequiredWhen {
                 }
             }
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    RegistrantFieldNoticeRequiredWhen::class.java,
-                    "no RegistrantFieldNoticeRequiredWhen branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        RegistrantFieldNoticeRequiredWhen::class.java,
+                        "no RegistrantFieldNoticeRequiredWhen branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class StringValue(@get:JsonValue val value: String) : RegistrantFieldNoticeRequiredWhen
 
     companion object {
@@ -268,7 +288,8 @@ sealed interface RegistrantFieldNoticeRequiredWhen {
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class RegistrantFieldStringRequiredWhenObject(
     @JsonProperty("value_in") val valueIn: List<String>
 ) : SdkResource(), RegistrantFieldStringRequiredWhen
@@ -283,9 +304,8 @@ sealed interface RegistrantFieldStringRequiredWhen {
         ): RegistrantFieldStringRequiredWhen {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val objectTypes: List<Class<out RegistrantFieldStringRequiredWhen>> = listOf(
-                RegistrantFieldStringRequiredWhenObject::class.java
-            )
+            val objectTypes: List<Class<out RegistrantFieldStringRequiredWhen>> =
+                listOf(RegistrantFieldStringRequiredWhenObject::class.java)
             for (objectType in objectTypes) {
                 try {
                     return mapper.convertValue(node, objectType)
@@ -294,16 +314,20 @@ sealed interface RegistrantFieldStringRequiredWhen {
                 }
             }
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    RegistrantFieldStringRequiredWhen::class.java,
-                    "no RegistrantFieldStringRequiredWhen branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        RegistrantFieldStringRequiredWhen::class.java,
+                        "no RegistrantFieldStringRequiredWhen branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class StringValue(@get:JsonValue val value: String) : RegistrantFieldStringRequiredWhen
 
     companion object {

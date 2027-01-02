@@ -18,45 +18,59 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import com.fasterxml.jackson.databind.exc.MismatchedInputException
 import dev.octri.showcase.vercel.SdkResource
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class CreateFlagSegmentRequestDataRulesItemConditionsItemLhsWithOnlyType(
     @get:JsonInclude val type: Any?
 ) : SdkResource(), CreateFlagSegmentRequestDataRulesItemConditionsItemLhs
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class CreateFlagSegmentRequestDataRulesItemConditionsItemLhsWithKind(
     @get:JsonInclude val type: Any?,
     val kind: String,
-    val attribute: String
+    val attribute: String,
 ) : SdkResource(), CreateFlagSegmentRequestDataRulesItemConditionsItemLhs
 
 @JsonDeserialize(using = CreateFlagSegmentRequestDataRulesItemConditionsItemLhs.Deserializer::class)
 sealed interface CreateFlagSegmentRequestDataRulesItemConditionsItemLhs {
     /** Chooses the branch this payload is shaped like. */
-    class Deserializer : JsonDeserializer<CreateFlagSegmentRequestDataRulesItemConditionsItemLhs>() {
+    class Deserializer :
+        JsonDeserializer<CreateFlagSegmentRequestDataRulesItemConditionsItemLhs>() {
         override fun deserialize(
             parser: JsonParser,
             context: DeserializationContext,
         ): CreateFlagSegmentRequestDataRulesItemConditionsItemLhs {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val ownedType = CreateFlagSegmentRequestDataRulesItemConditionsItemLhsOwnedTypes.firstOrNull {
-                (keys, _) -> keys.any(node::has)
-            }?.second
-            val objectTypes: List<Class<out CreateFlagSegmentRequestDataRulesItemConditionsItemLhs>> = listOf(
-                CreateFlagSegmentRequestDataRulesItemConditionsItemLhsWithOnlyType::class.java,
-                CreateFlagSegmentRequestDataRulesItemConditionsItemLhsWithKind::class.java
-            )
-            dev.octri.showcase.vercel.sdkObjectBranch(
-                mapper,
-                node,
-                listOfNotNull(ownedType) + objectTypes
-            )?.let { return it }
+            val ownedType =
+                CreateFlagSegmentRequestDataRulesItemConditionsItemLhsOwnedTypes.firstOrNull {
+                        (keys, _) ->
+                        keys.any(node::has)
+                    }
+                    ?.second
+            val objectTypes:
+                List<Class<out CreateFlagSegmentRequestDataRulesItemConditionsItemLhs>> =
+                listOf(
+                    CreateFlagSegmentRequestDataRulesItemConditionsItemLhsWithOnlyType::class.java,
+                    CreateFlagSegmentRequestDataRulesItemConditionsItemLhsWithKind::class.java,
+                )
+            dev.octri.showcase.vercel
+                .sdkObjectBranch(
+                    mapper,
+                    node,
+                    listOfNotNull(ownedType) + objectTypes,
+                )
+                ?.let {
+                    return it
+                }
             return when {
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    CreateFlagSegmentRequestDataRulesItemConditionsItemLhs::class.java,
-                    "no CreateFlagSegmentRequestDataRulesItemConditionsItemLhs branch accepts this payload")
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        CreateFlagSegmentRequestDataRulesItemConditionsItemLhs::class.java,
+                        "no CreateFlagSegmentRequestDataRulesItemConditionsItemLhs branch accepts this payload",
+                    )
             }
         }
     }
@@ -65,140 +79,197 @@ sealed interface CreateFlagSegmentRequestDataRulesItemConditionsItemLhs {
 internal val CreateFlagSegmentRequestDataRulesItemConditionsItemLhsOwnedTypes:
     List<Pair<List<String>, Class<out CreateFlagSegmentRequestDataRulesItemConditionsItemLhs>>> =
     listOf(
-    listOf("kind", "attribute") to CreateFlagSegmentRequestDataRulesItemConditionsItemLhsWithKind::class.java,
-)
+        listOf("kind", "attribute") to
+            CreateFlagSegmentRequestDataRulesItemConditionsItemLhsWithKind::class.java
+    )
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class CreateFlagSegmentRequestDataRulesItemConditionsItemRhsWithItems(
     val type: CreateFlagSegmentRequestDataRulesItemConditionsItemRhsWithItemsTypeEnum,
-    val items: List<CreateFlagSegmentRequestDataRulesItemConditionsItemRhsWithItemsItemsItem>
+    val items: List<CreateFlagSegmentRequestDataRulesItemConditionsItemRhsWithItemsItemsItem>,
 ) : SdkResource(), CreateFlagSegmentRequestDataRulesItemConditionsItemRhs
 
-class CreateFlagSegmentRequestDataRulesItemConditionsItemRhsWithItemsTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class CreateFlagSegmentRequestDataRulesItemConditionsItemRhsWithItemsTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is CreateFlagSegmentRequestDataRulesItemConditionsItemRhsWithItemsTypeEnum && value == other.value
+        other is CreateFlagSegmentRequestDataRulesItemConditionsItemRhsWithItemsTypeEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val LIST_INLINE = CreateFlagSegmentRequestDataRulesItemConditionsItemRhsWithItemsTypeEnum("list/inline")
-        @JvmField val LIST = CreateFlagSegmentRequestDataRulesItemConditionsItemRhsWithItemsTypeEnum("list")
+        val LIST_INLINE =
+            CreateFlagSegmentRequestDataRulesItemConditionsItemRhsWithItemsTypeEnum("list/inline")
+        @JvmField
+        val LIST = CreateFlagSegmentRequestDataRulesItemConditionsItemRhsWithItemsTypeEnum("list")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = CreateFlagSegmentRequestDataRulesItemConditionsItemRhsWithItemsTypeEnum(value)
+        fun fromValue(value: String) =
+            CreateFlagSegmentRequestDataRulesItemConditionsItemRhsWithItemsTypeEnum(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class CreateFlagSegmentRequestDataRulesItemConditionsItemRhsWithPattern(
     @get:JsonInclude val type: Any?,
     val pattern: String,
-    val flags: String
+    val flags: String,
 ) : SdkResource(), CreateFlagSegmentRequestDataRulesItemConditionsItemRhs
 
 @JsonDeserialize(using = CreateFlagSegmentRequestDataRulesItemConditionsItemRhs.Deserializer::class)
 sealed interface CreateFlagSegmentRequestDataRulesItemConditionsItemRhs {
     /** Chooses the branch this payload is shaped like. */
-    class Deserializer : JsonDeserializer<CreateFlagSegmentRequestDataRulesItemConditionsItemRhs>() {
+    class Deserializer :
+        JsonDeserializer<CreateFlagSegmentRequestDataRulesItemConditionsItemRhs>() {
         override fun deserialize(
             parser: JsonParser,
             context: DeserializationContext,
         ): CreateFlagSegmentRequestDataRulesItemConditionsItemRhs {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val ownedType = CreateFlagSegmentRequestDataRulesItemConditionsItemRhsOwnedTypes.firstOrNull {
-                (keys, _) -> keys.any(node::has)
-            }?.second
-            val objectTypes: List<Class<out CreateFlagSegmentRequestDataRulesItemConditionsItemRhs>> = listOf(
-                CreateFlagSegmentRequestDataRulesItemConditionsItemRhsWithItems::class.java,
-                CreateFlagSegmentRequestDataRulesItemConditionsItemRhsWithPattern::class.java
-            )
-            dev.octri.showcase.vercel.sdkObjectBranch(
-                mapper,
-                node,
-                listOfNotNull(ownedType) + objectTypes
-            )?.let { return it }
+            val ownedType =
+                CreateFlagSegmentRequestDataRulesItemConditionsItemRhsOwnedTypes.firstOrNull {
+                        (keys, _) ->
+                        keys.any(node::has)
+                    }
+                    ?.second
+            val objectTypes:
+                List<Class<out CreateFlagSegmentRequestDataRulesItemConditionsItemRhs>> =
+                listOf(
+                    CreateFlagSegmentRequestDataRulesItemConditionsItemRhsWithItems::class.java,
+                    CreateFlagSegmentRequestDataRulesItemConditionsItemRhsWithPattern::class.java,
+                )
+            dev.octri.showcase.vercel
+                .sdkObjectBranch(
+                    mapper,
+                    node,
+                    listOfNotNull(ownedType) + objectTypes,
+                )
+                ?.let {
+                    return it
+                }
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                node.isNumber -> DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
-                node.isBoolean -> BooleanValue(mapper.convertValue(node, object : TypeReference<Boolean>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    CreateFlagSegmentRequestDataRulesItemConditionsItemRhs::class.java,
-                    "no CreateFlagSegmentRequestDataRulesItemConditionsItemRhs branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                node.isNumber ->
+                    DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
+                node.isBoolean ->
+                    BooleanValue(mapper.convertValue(node, object : TypeReference<Boolean>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        CreateFlagSegmentRequestDataRulesItemConditionsItemRhs::class.java,
+                        "no CreateFlagSegmentRequestDataRulesItemConditionsItemRhs branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class StringValue(@get:JsonValue val value: String) : CreateFlagSegmentRequestDataRulesItemConditionsItemRhs
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class StringValue(@get:JsonValue val value: String) :
+        CreateFlagSegmentRequestDataRulesItemConditionsItemRhs
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class DoubleValue(@get:JsonValue val value: Double) : CreateFlagSegmentRequestDataRulesItemConditionsItemRhs
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class DoubleValue(@get:JsonValue val value: Double) :
+        CreateFlagSegmentRequestDataRulesItemConditionsItemRhs
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class BooleanValue(@get:JsonValue val value: Boolean) : CreateFlagSegmentRequestDataRulesItemConditionsItemRhs
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class BooleanValue(@get:JsonValue val value: Boolean) :
+        CreateFlagSegmentRequestDataRulesItemConditionsItemRhs
 
     companion object {
-        fun of(value: String): CreateFlagSegmentRequestDataRulesItemConditionsItemRhs = StringValue(value)
-        fun of(value: Double): CreateFlagSegmentRequestDataRulesItemConditionsItemRhs = DoubleValue(value)
-        fun of(value: Boolean): CreateFlagSegmentRequestDataRulesItemConditionsItemRhs = BooleanValue(value)
+        fun of(value: String): CreateFlagSegmentRequestDataRulesItemConditionsItemRhs =
+            StringValue(value)
+
+        fun of(value: Double): CreateFlagSegmentRequestDataRulesItemConditionsItemRhs =
+            DoubleValue(value)
+
+        fun of(value: Boolean): CreateFlagSegmentRequestDataRulesItemConditionsItemRhs =
+            BooleanValue(value)
     }
 }
 
 internal val CreateFlagSegmentRequestDataRulesItemConditionsItemRhsOwnedTypes:
     List<Pair<List<String>, Class<out CreateFlagSegmentRequestDataRulesItemConditionsItemRhs>>> =
     listOf(
-    listOf("items") to CreateFlagSegmentRequestDataRulesItemConditionsItemRhsWithItems::class.java,
-    listOf("pattern", "flags") to CreateFlagSegmentRequestDataRulesItemConditionsItemRhsWithPattern::class.java,
-)
+        listOf("items") to
+            CreateFlagSegmentRequestDataRulesItemConditionsItemRhsWithItems::class.java,
+        listOf("pattern", "flags") to
+            CreateFlagSegmentRequestDataRulesItemConditionsItemRhsWithPattern::class.java,
+    )
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class CreateFlagSegmentRequestDataRulesItemConditionsItemRhsWithItemsItemsItemWithNumberValue(
     val value: Double,
     val label: String? = null,
-    val note: String? = null
+    val note: String? = null,
 ) : SdkResource(), CreateFlagSegmentRequestDataRulesItemConditionsItemRhsWithItemsItemsItem
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class CreateFlagSegmentRequestDataRulesItemConditionsItemRhsWithItemsItemsItemWithStringValue(
     val value: String,
     val label: String? = null,
-    val note: String? = null
+    val note: String? = null,
 ) : SdkResource(), CreateFlagSegmentRequestDataRulesItemConditionsItemRhsWithItemsItemsItem
 
-@JsonDeserialize(using = CreateFlagSegmentRequestDataRulesItemConditionsItemRhsWithItemsItemsItem.Deserializer::class)
+@JsonDeserialize(
+    using =
+        CreateFlagSegmentRequestDataRulesItemConditionsItemRhsWithItemsItemsItem.Deserializer::class
+)
 sealed interface CreateFlagSegmentRequestDataRulesItemConditionsItemRhsWithItemsItemsItem {
     /** Chooses the branch this payload is shaped like. */
-    class Deserializer : JsonDeserializer<CreateFlagSegmentRequestDataRulesItemConditionsItemRhsWithItemsItemsItem>() {
+    class Deserializer :
+        JsonDeserializer<
+            CreateFlagSegmentRequestDataRulesItemConditionsItemRhsWithItemsItemsItem
+        >() {
         override fun deserialize(
             parser: JsonParser,
             context: DeserializationContext,
         ): CreateFlagSegmentRequestDataRulesItemConditionsItemRhsWithItemsItemsItem {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val objectTypes: List<Class<out CreateFlagSegmentRequestDataRulesItemConditionsItemRhsWithItemsItemsItem>> =
+            val objectTypes:
+                List<
+                    Class<
+                        out CreateFlagSegmentRequestDataRulesItemConditionsItemRhsWithItemsItemsItem
+                    >
+                > =
                 listOf(
-                CreateFlagSegmentRequestDataRulesItemConditionsItemRhsWithItemsItemsItemWithNumberValue::class.java,
-                CreateFlagSegmentRequestDataRulesItemConditionsItemRhsWithItemsItemsItemWithStringValue::class.java
-            )
-            dev.octri.showcase.vercel.sdkObjectBranch(mapper, node, objectTypes)?.let { return it }
+                    CreateFlagSegmentRequestDataRulesItemConditionsItemRhsWithItemsItemsItemWithNumberValue::class
+                        .java,
+                    CreateFlagSegmentRequestDataRulesItemConditionsItemRhsWithItemsItemsItemWithStringValue::class
+                        .java,
+                )
+            dev.octri.showcase.vercel.sdkObjectBranch(mapper, node, objectTypes)?.let {
+                return it
+            }
             return when {
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    CreateFlagSegmentRequestDataRulesItemConditionsItemRhsWithItemsItemsItem::class.java,
-                    "no CreateFlagSegmentRequestDataRulesItemConditionsItemRhsWithItemsItemsItem branch accepts this payload")
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        CreateFlagSegmentRequestDataRulesItemConditionsItemRhsWithItemsItemsItem::class
+                            .java,
+                        "no CreateFlagSegmentRequestDataRulesItemConditionsItemRhsWithItemsItemsItem branch accepts this payload",
+                    )
             }
         }
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class CreateFlagSegmentRequestDataRulesItemOutcomeWithOnlyType(
     @get:JsonInclude val type: Any?
 ) : SdkResource(), CreateFlagSegmentRequestDataRulesItemOutcome
@@ -206,14 +277,15 @@ data class CreateFlagSegmentRequestDataRulesItemOutcomeWithOnlyType(
 data class CreateFlagSegmentRequestDataRulesItemOutcomeWithBaseBase(
     @get:JsonInclude val type: Any?,
     val kind: String,
-    val attribute: String
+    val attribute: String,
 ) : SdkResource()
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class CreateFlagSegmentRequestDataRulesItemOutcomeWithBase(
     @get:JsonInclude val type: Any?,
     val base: CreateFlagSegmentRequestDataRulesItemOutcomeWithBaseBase,
-    val passPromille: Double
+    val passPromille: Double,
 ) : SdkResource(), CreateFlagSegmentRequestDataRulesItemOutcome
 
 @JsonDeserialize(using = CreateFlagSegmentRequestDataRulesItemOutcome.Deserializer::class)
@@ -226,39 +298,53 @@ sealed interface CreateFlagSegmentRequestDataRulesItemOutcome {
         ): CreateFlagSegmentRequestDataRulesItemOutcome {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val ownedType = CreateFlagSegmentRequestDataRulesItemOutcomeOwnedTypes.firstOrNull {
-                (keys, _) -> keys.any(node::has)
-            }?.second
-            val objectTypes: List<Class<out CreateFlagSegmentRequestDataRulesItemOutcome>> = listOf(
-                CreateFlagSegmentRequestDataRulesItemOutcomeWithOnlyType::class.java,
-                CreateFlagSegmentRequestDataRulesItemOutcomeWithBase::class.java
-            )
-            dev.octri.showcase.vercel.sdkObjectBranch(
-                mapper,
-                node,
-                listOfNotNull(ownedType) + objectTypes
-            )?.let { return it }
+            val ownedType =
+                CreateFlagSegmentRequestDataRulesItemOutcomeOwnedTypes.firstOrNull { (keys, _) ->
+                        keys.any(node::has)
+                    }
+                    ?.second
+            val objectTypes: List<Class<out CreateFlagSegmentRequestDataRulesItemOutcome>> =
+                listOf(
+                    CreateFlagSegmentRequestDataRulesItemOutcomeWithOnlyType::class.java,
+                    CreateFlagSegmentRequestDataRulesItemOutcomeWithBase::class.java,
+                )
+            dev.octri.showcase.vercel
+                .sdkObjectBranch(
+                    mapper,
+                    node,
+                    listOfNotNull(ownedType) + objectTypes,
+                )
+                ?.let {
+                    return it
+                }
             return when {
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    CreateFlagSegmentRequestDataRulesItemOutcome::class.java,
-                    "no CreateFlagSegmentRequestDataRulesItemOutcome branch accepts this payload")
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        CreateFlagSegmentRequestDataRulesItemOutcome::class.java,
+                        "no CreateFlagSegmentRequestDataRulesItemOutcome branch accepts this payload",
+                    )
             }
         }
     }
 }
 
-internal val CreateFlagSegmentRequestDataRulesItemOutcomeOwnedTypes: List<Pair<List<String>, Class<out CreateFlagSegmentRequestDataRulesItemOutcome>>> =
+internal val CreateFlagSegmentRequestDataRulesItemOutcomeOwnedTypes:
+    List<Pair<List<String>, Class<out CreateFlagSegmentRequestDataRulesItemOutcome>>> =
     listOf(
-    listOf("base", "passPromille") to CreateFlagSegmentRequestDataRulesItemOutcomeWithBase::class.java,
-)
+        listOf("base", "passPromille") to
+            CreateFlagSegmentRequestDataRulesItemOutcomeWithBase::class.java
+    )
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class CreateFlagSegmentResponseDataRulesItemConditionsItemLhsSegment(
     val type: CreateFlagSegmentResponseDataRulesItemConditionsItemLhsSegmentTypeEnum
 ) : SdkResource(), CreateFlagSegmentResponseDataRulesItemConditionsItemLhs
 
-enum class CreateFlagSegmentResponseDataRulesItemConditionsItemLhsSegmentTypeEnum(@JsonValue val value: String) {
+enum class CreateFlagSegmentResponseDataRulesItemConditionsItemLhsSegmentTypeEnum(
+    @JsonValue val value: String
+) {
     SEGMENT("segment");
 
     override fun toString() = value
@@ -266,19 +352,23 @@ enum class CreateFlagSegmentResponseDataRulesItemConditionsItemLhsSegmentTypeEnu
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class CreateFlagSegmentResponseDataRulesItemConditionsItemLhsEntity(
     val attribute: String,
     val kind: String,
-    val type: CreateFlagSegmentResponseDataRulesItemConditionsItemLhsEntityTypeEnum
+    val type: CreateFlagSegmentResponseDataRulesItemConditionsItemLhsEntityTypeEnum,
 ) : SdkResource(), CreateFlagSegmentResponseDataRulesItemConditionsItemLhs
 
-enum class CreateFlagSegmentResponseDataRulesItemConditionsItemLhsEntityTypeEnum(@JsonValue val value: String) {
+enum class CreateFlagSegmentResponseDataRulesItemConditionsItemLhsEntityTypeEnum(
+    @JsonValue val value: String
+) {
     ENTITY("entity");
 
     override fun toString() = value
@@ -286,153 +376,216 @@ enum class CreateFlagSegmentResponseDataRulesItemConditionsItemLhsEntityTypeEnum
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 @JsonTypeInfo(use = JsonTypeInfo.Id.NAME, property = "type", visible = true)
 @JsonSubTypes(
-    JsonSubTypes.Type(value = CreateFlagSegmentResponseDataRulesItemConditionsItemLhsSegment::class, name = "segment"),
-    JsonSubTypes.Type(value = CreateFlagSegmentResponseDataRulesItemConditionsItemLhsEntity::class, name = "entity")
+    JsonSubTypes.Type(
+        value = CreateFlagSegmentResponseDataRulesItemConditionsItemLhsSegment::class,
+        name = "segment",
+    ),
+    JsonSubTypes.Type(
+        value = CreateFlagSegmentResponseDataRulesItemConditionsItemLhsEntity::class,
+        name = "entity",
+    ),
 )
 sealed interface CreateFlagSegmentResponseDataRulesItemConditionsItemLhs
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class CreateFlagSegmentResponseDataRulesItemConditionsItemRhsWithItems(
     val items: List<CreateFlagSegmentResponseDataRulesItemConditionsItemRhsWithItemsItemsItem>,
-    val type: CreateFlagSegmentResponseDataRulesItemConditionsItemRhsWithItemsTypeEnum
+    val type: CreateFlagSegmentResponseDataRulesItemConditionsItemRhsWithItemsTypeEnum,
 ) : SdkResource(), CreateFlagSegmentResponseDataRulesItemConditionsItemRhs
 
-class CreateFlagSegmentResponseDataRulesItemConditionsItemRhsWithItemsTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class CreateFlagSegmentResponseDataRulesItemConditionsItemRhsWithItemsTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is CreateFlagSegmentResponseDataRulesItemConditionsItemRhsWithItemsTypeEnum && value == other.value
+        other is CreateFlagSegmentResponseDataRulesItemConditionsItemRhsWithItemsTypeEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val LIST = CreateFlagSegmentResponseDataRulesItemConditionsItemRhsWithItemsTypeEnum("list")
         @JvmField
-        val LIST_INLINE = CreateFlagSegmentResponseDataRulesItemConditionsItemRhsWithItemsTypeEnum("list/inline")
+        val LIST = CreateFlagSegmentResponseDataRulesItemConditionsItemRhsWithItemsTypeEnum("list")
+        @JvmField
+        val LIST_INLINE =
+            CreateFlagSegmentResponseDataRulesItemConditionsItemRhsWithItemsTypeEnum("list/inline")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = CreateFlagSegmentResponseDataRulesItemConditionsItemRhsWithItemsTypeEnum(value)
+        fun fromValue(value: String) =
+            CreateFlagSegmentResponseDataRulesItemConditionsItemRhsWithItemsTypeEnum(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class CreateFlagSegmentResponseDataRulesItemConditionsItemRhsRegex(
     val flags: String,
     val pattern: String,
-    val type: CreateFlagSegmentResponseDataRulesItemConditionsItemRhsRegexTypeEnum
+    val type: CreateFlagSegmentResponseDataRulesItemConditionsItemRhsRegexTypeEnum,
 ) : SdkResource(), CreateFlagSegmentResponseDataRulesItemConditionsItemRhs
 
-class CreateFlagSegmentResponseDataRulesItemConditionsItemRhsRegexTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class CreateFlagSegmentResponseDataRulesItemConditionsItemRhsRegexTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is CreateFlagSegmentResponseDataRulesItemConditionsItemRhsRegexTypeEnum && value == other.value
+        other is CreateFlagSegmentResponseDataRulesItemConditionsItemRhsRegexTypeEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val REGEX = CreateFlagSegmentResponseDataRulesItemConditionsItemRhsRegexTypeEnum("regex")
+        @JvmField
+        val REGEX = CreateFlagSegmentResponseDataRulesItemConditionsItemRhsRegexTypeEnum("regex")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = CreateFlagSegmentResponseDataRulesItemConditionsItemRhsRegexTypeEnum(value)
+        fun fromValue(value: String) =
+            CreateFlagSegmentResponseDataRulesItemConditionsItemRhsRegexTypeEnum(value)
     }
 }
 
-@JsonDeserialize(using = CreateFlagSegmentResponseDataRulesItemConditionsItemRhs.Deserializer::class)
+@JsonDeserialize(
+    using = CreateFlagSegmentResponseDataRulesItemConditionsItemRhs.Deserializer::class
+)
 sealed interface CreateFlagSegmentResponseDataRulesItemConditionsItemRhs {
     /** Chooses the branch this payload is shaped like. */
-    class Deserializer : JsonDeserializer<CreateFlagSegmentResponseDataRulesItemConditionsItemRhs>() {
+    class Deserializer :
+        JsonDeserializer<CreateFlagSegmentResponseDataRulesItemConditionsItemRhs>() {
         override fun deserialize(
             parser: JsonParser,
             context: DeserializationContext,
         ): CreateFlagSegmentResponseDataRulesItemConditionsItemRhs {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val objectTypes: List<Class<out CreateFlagSegmentResponseDataRulesItemConditionsItemRhs>> = listOf(
-                CreateFlagSegmentResponseDataRulesItemConditionsItemRhsWithItems::class.java,
-                CreateFlagSegmentResponseDataRulesItemConditionsItemRhsRegex::class.java
-            )
-            dev.octri.showcase.vercel.sdkObjectBranch(mapper, node, objectTypes)?.let { return it }
+            val objectTypes:
+                List<Class<out CreateFlagSegmentResponseDataRulesItemConditionsItemRhs>> =
+                listOf(
+                    CreateFlagSegmentResponseDataRulesItemConditionsItemRhsWithItems::class.java,
+                    CreateFlagSegmentResponseDataRulesItemConditionsItemRhsRegex::class.java,
+                )
+            dev.octri.showcase.vercel.sdkObjectBranch(mapper, node, objectTypes)?.let {
+                return it
+            }
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                node.isNumber -> DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
-                node.isBoolean -> BooleanValue(mapper.convertValue(node, object : TypeReference<Boolean>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    CreateFlagSegmentResponseDataRulesItemConditionsItemRhs::class.java,
-                    "no CreateFlagSegmentResponseDataRulesItemConditionsItemRhs branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                node.isNumber ->
+                    DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
+                node.isBoolean ->
+                    BooleanValue(mapper.convertValue(node, object : TypeReference<Boolean>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        CreateFlagSegmentResponseDataRulesItemConditionsItemRhs::class.java,
+                        "no CreateFlagSegmentResponseDataRulesItemConditionsItemRhs branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class StringValue(@get:JsonValue val value: String) : CreateFlagSegmentResponseDataRulesItemConditionsItemRhs
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class StringValue(@get:JsonValue val value: String) :
+        CreateFlagSegmentResponseDataRulesItemConditionsItemRhs
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class DoubleValue(@get:JsonValue val value: Double) : CreateFlagSegmentResponseDataRulesItemConditionsItemRhs
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class DoubleValue(@get:JsonValue val value: Double) :
+        CreateFlagSegmentResponseDataRulesItemConditionsItemRhs
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class BooleanValue(@get:JsonValue val value: Boolean) : CreateFlagSegmentResponseDataRulesItemConditionsItemRhs
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class BooleanValue(@get:JsonValue val value: Boolean) :
+        CreateFlagSegmentResponseDataRulesItemConditionsItemRhs
 
     companion object {
-        fun of(value: String): CreateFlagSegmentResponseDataRulesItemConditionsItemRhs = StringValue(value)
-        fun of(value: Double): CreateFlagSegmentResponseDataRulesItemConditionsItemRhs = DoubleValue(value)
-        fun of(value: Boolean): CreateFlagSegmentResponseDataRulesItemConditionsItemRhs = BooleanValue(value)
+        fun of(value: String): CreateFlagSegmentResponseDataRulesItemConditionsItemRhs =
+            StringValue(value)
+
+        fun of(value: Double): CreateFlagSegmentResponseDataRulesItemConditionsItemRhs =
+            DoubleValue(value)
+
+        fun of(value: Boolean): CreateFlagSegmentResponseDataRulesItemConditionsItemRhs =
+            BooleanValue(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class CreateFlagSegmentResponseDataRulesItemConditionsItemRhsWithItemsItemsItemWithNumberValue(
     val value: Double,
     val label: String? = null,
-    val note: String? = null
+    val note: String? = null,
 ) : SdkResource(), CreateFlagSegmentResponseDataRulesItemConditionsItemRhsWithItemsItemsItem
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class CreateFlagSegmentResponseDataRulesItemConditionsItemRhsWithItemsItemsItemWithStringValue(
     val value: String,
     val label: String? = null,
-    val note: String? = null
+    val note: String? = null,
 ) : SdkResource(), CreateFlagSegmentResponseDataRulesItemConditionsItemRhsWithItemsItemsItem
 
-@JsonDeserialize(using = CreateFlagSegmentResponseDataRulesItemConditionsItemRhsWithItemsItemsItem.Deserializer::class)
+@JsonDeserialize(
+    using =
+        CreateFlagSegmentResponseDataRulesItemConditionsItemRhsWithItemsItemsItem
+            .Deserializer::class
+)
 sealed interface CreateFlagSegmentResponseDataRulesItemConditionsItemRhsWithItemsItemsItem {
     /** Chooses the branch this payload is shaped like. */
-    class Deserializer : JsonDeserializer<CreateFlagSegmentResponseDataRulesItemConditionsItemRhsWithItemsItemsItem>() {
+    class Deserializer :
+        JsonDeserializer<
+            CreateFlagSegmentResponseDataRulesItemConditionsItemRhsWithItemsItemsItem
+        >() {
         override fun deserialize(
             parser: JsonParser,
             context: DeserializationContext,
         ): CreateFlagSegmentResponseDataRulesItemConditionsItemRhsWithItemsItemsItem {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val objectTypes: List<Class<out CreateFlagSegmentResponseDataRulesItemConditionsItemRhsWithItemsItemsItem>> =
+            val objectTypes:
+                List<
+                    Class<
+                        out CreateFlagSegmentResponseDataRulesItemConditionsItemRhsWithItemsItemsItem
+                    >
+                > =
                 listOf(
-                CreateFlagSegmentResponseDataRulesItemConditionsItemRhsWithItemsItemsItemWithNumberValue::class.java,
-                CreateFlagSegmentResponseDataRulesItemConditionsItemRhsWithItemsItemsItemWithStringValue::class.java
-            )
-            dev.octri.showcase.vercel.sdkObjectBranch(mapper, node, objectTypes)?.let { return it }
+                    CreateFlagSegmentResponseDataRulesItemConditionsItemRhsWithItemsItemsItemWithNumberValue::class
+                        .java,
+                    CreateFlagSegmentResponseDataRulesItemConditionsItemRhsWithItemsItemsItemWithStringValue::class
+                        .java,
+                )
+            dev.octri.showcase.vercel.sdkObjectBranch(mapper, node, objectTypes)?.let {
+                return it
+            }
             return when {
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    CreateFlagSegmentResponseDataRulesItemConditionsItemRhsWithItemsItemsItem::class.java,
-                    "no CreateFlagSegmentResponseDataRulesItemConditionsItemRhsWithItemsItemsItem branch accepts this payload")
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        CreateFlagSegmentResponseDataRulesItemConditionsItemRhsWithItemsItemsItem::class
+                            .java,
+                        "no CreateFlagSegmentResponseDataRulesItemConditionsItemRhsWithItemsItemsItem branch accepts this payload",
+                    )
             }
         }
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class CreateFlagSegmentResponseDataRulesItemOutcomeAll(
     val type: CreateFlagSegmentResponseDataRulesItemOutcomeAllTypeEnum
 ) : SdkResource(), CreateFlagSegmentResponseDataRulesItemOutcome
@@ -445,42 +598,51 @@ enum class CreateFlagSegmentResponseDataRulesItemOutcomeAllTypeEnum(@JsonValue v
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 data class CreateFlagSegmentResponseDataRulesItemOutcomeSplitBase(
     val attribute: String,
     val kind: String,
-    val type: CreateFlagSegmentResponseDataRulesItemOutcomeSplitBaseTypeEnum
+    val type: CreateFlagSegmentResponseDataRulesItemOutcomeSplitBaseTypeEnum,
 ) : SdkResource()
 
-class CreateFlagSegmentResponseDataRulesItemOutcomeSplitBaseTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class CreateFlagSegmentResponseDataRulesItemOutcomeSplitBaseTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is CreateFlagSegmentResponseDataRulesItemOutcomeSplitBaseTypeEnum && value == other.value
+        other is CreateFlagSegmentResponseDataRulesItemOutcomeSplitBaseTypeEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val ENTITY = CreateFlagSegmentResponseDataRulesItemOutcomeSplitBaseTypeEnum("entity")
+        @JvmField
+        val ENTITY = CreateFlagSegmentResponseDataRulesItemOutcomeSplitBaseTypeEnum("entity")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CreateFlagSegmentResponseDataRulesItemOutcomeSplitBaseTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            CreateFlagSegmentResponseDataRulesItemOutcomeSplitBaseTypeEnum(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class CreateFlagSegmentResponseDataRulesItemOutcomeSplit(
     val base: CreateFlagSegmentResponseDataRulesItemOutcomeSplitBase,
     val passPromille: Double,
-    val type: CreateFlagSegmentResponseDataRulesItemOutcomeSplitTypeEnum
+    val type: CreateFlagSegmentResponseDataRulesItemOutcomeSplitTypeEnum,
 ) : SdkResource(), CreateFlagSegmentResponseDataRulesItemOutcome
 
-enum class CreateFlagSegmentResponseDataRulesItemOutcomeSplitTypeEnum(@JsonValue val value: String) {
+enum class CreateFlagSegmentResponseDataRulesItemOutcomeSplitTypeEnum(
+    @JsonValue val value: String
+) {
     SPLIT("split");
 
     override fun toString() = value
@@ -488,14 +650,21 @@ enum class CreateFlagSegmentResponseDataRulesItemOutcomeSplitTypeEnum(@JsonValue
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 @JsonTypeInfo(use = JsonTypeInfo.Id.NAME, property = "type", visible = true)
 @JsonSubTypes(
-    JsonSubTypes.Type(value = CreateFlagSegmentResponseDataRulesItemOutcomeAll::class, name = "all"),
-    JsonSubTypes.Type(value = CreateFlagSegmentResponseDataRulesItemOutcomeSplit::class, name = "split")
+    JsonSubTypes.Type(
+        value = CreateFlagSegmentResponseDataRulesItemOutcomeAll::class,
+        name = "all",
+    ),
+    JsonSubTypes.Type(
+        value = CreateFlagSegmentResponseDataRulesItemOutcomeSplit::class,
+        name = "split",
+    ),
 )
 sealed interface CreateFlagSegmentResponseDataRulesItemOutcome

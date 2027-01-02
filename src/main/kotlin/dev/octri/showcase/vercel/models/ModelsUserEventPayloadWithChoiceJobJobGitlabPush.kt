@@ -10,11 +10,10 @@ import com.fasterxml.jackson.databind.JsonDeserializer
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import dev.octri.showcase.vercel.SdkResource
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 class UserEventPayloadWithChoiceJobJobGitlabPush(
-    /**
-     * GitLab
-     */
+    /** GitLab */
     val headInfo: UserEventPayloadWithChoiceJobJobGitlabPushHeadInfo,
     val project: UserEventPayloadWithChoiceJobJobGitlabPushProject,
     val provider: UserEventPayloadWithChoiceJobJobGitlabPushProviderEnum,
@@ -25,13 +24,15 @@ class UserEventPayloadWithChoiceJobJobGitlabPush(
     val authorizedBy: String? = null,
     val commit: UserEventPayloadWithChoiceJobJobGitlabPushCommit? = null,
     /**
-     * Since 6 Nov 2025 The verification status of the commit. - 'verified' if the commit is verified - 'unverified' if
-     * the commit is not verified - 'unknown' if the commit verification status is unknown or not supported
+     * Since 6 Nov 2025 The verification status of the commit. - 'verified' if the commit is
+     * verified - 'unverified' if the commit is not verified - 'unknown' if the commit verification
+     * status is unknown or not supported
      */
-    val commitVerification: UserEventPayloadWithChoiceJobJobGitlabPushCommitVerificationEnum? = null,
+    val commitVerification: UserEventPayloadWithChoiceJobJobGitlabPushCommitVerificationEnum? =
+        null,
     /**
-     * Since April 2023 Cached count of how many projects are connected to the repo. Saves a few Cosmos queries down the
-     * road in the main flow.
+     * Since April 2023 Cached count of how many projects are connected to the repo. Saves a few
+     * Cosmos queries down the road in the main flow.
      */
     val connectedProjectCount: Double? = null,
     val createdAt: Double? = null,
@@ -41,58 +42,62 @@ class UserEventPayloadWithChoiceJobJobGitlabPush(
     val eventful: Boolean? = null,
     val forceNew: Boolean? = null,
     /**
-     * Since June 2023 Determines if comments should be posted to the git host. Replaces `github.silent` in the
-     * vercel.json.
+     * Since June 2023 Determines if comments should be posted to the git host. Replaces
+     * `github.silent` in the vercel.json.
      */
     val gitComments: UserEventPayloadWithChoiceJobJobGitlabPushGitComments? = null,
     /**
-     * Since February 2022 All the hashtag-vercel tags found in the commit message triggering the deploy. For example, #VERCEL_DO_SOMETHING
+     * Since February 2022 All the hashtag-vercel tags found in the commit message triggering the
+     * deploy. For example, #VERCEL_DO_SOMETHING
      */
-    val gitHashtagVercel: List<UserEventPayloadWithChoiceJobJobGitlabPushGitHashtagVercelItemEnum>? = null,
+    val gitHashtagVercel:
+        List<UserEventPayloadWithChoiceJobJobGitlabPushGitHashtagVercelItemEnum>? =
+        null,
     /**
-     * Since 28 Feb 2024 If set to true, identifies that the git job was created for a manual git deployment
+     * Since 28 Feb 2024 If set to true, identifies that the git job was created for a manual git
+     * deployment
      */
     val isManualGitDeploy: Boolean? = null,
-    /**
-     * Since December 2022 Pairs of projects and owner ids to build for this build request.
-     */
+    /** Since December 2022 Pairs of projects and owner ids to build for this build request. */
     val jobPairs: List<List<String>>? = null,
     /**
-     * Since December 2022 All project ids associated to this job. Think monorepo. This job will be for one of these
-     * project.
+     * Since December 2022 All project ids associated to this job. Think monorepo. This job will be
+     * for one of these project.
      */
     val jobProjectIds: List<String>? = null,
     val linkedProjectId: String? = null,
     /**
-     * Since March 2026 Records a successful NSNB auto-add result so later GitHub PR comments can deterministically
-     * explain why this SHA was allowed to deploy.
+     * Since March 2026 Records a successful NSNB auto-add result so later GitHub PR comments can
+     * deterministically explain why this SHA was allowed to deploy.
      */
     val nsnbSideEffect: UserEventPayloadWithChoiceJobJobGitlabPushNsnbSideEffect? = null,
     val prId: Double? = null,
     /**
-     * Since April 2023 If set then it is a cached result of asking the remote for the PR ID the commit that triggered
-     * this Job. Or zero if it was not a PR. This prevents a few git round trips by the git updater.
+     * Since April 2023 If set then it is a cached result of asking the remote for the PR ID the
+     * commit that triggered this Job. Or zero if it was not a PR. This prevents a few git round
+     * trips by the git updater.
      */
     val prIdOrZero: Double? = null,
     val projectId: String? = null,
     val repoPushedAt: Double? = null,
     val silent: Boolean? = null,
     /**
-     * Since June 2024 Pairs of projects and owner ids to immediately finish (without building) because we want to
-     * create them in a skipped state.
+     * Since June 2024 Pairs of projects and owner ids to immediately finish (without building)
+     * because we want to create them in a skipped state.
      */
     val skippedJobPairs: List<List<String>>? = null,
     val target: String? = null,
     val url: String? = null,
-    val withCache: Boolean? = null
+    val withCache: Boolean? = null,
 ) : SdkResource(), UserEventPayloadWithChoiceJobJob
 
-class UserEventPayloadWithChoiceJobJobGitlabPushProviderEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class UserEventPayloadWithChoiceJobJobGitlabPushProviderEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is UserEventPayloadWithChoiceJobJobGitlabPushProviderEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -100,7 +105,8 @@ class UserEventPayloadWithChoiceJobJobGitlabPushProviderEnum private constructor
         @JvmField val GITLAB = UserEventPayloadWithChoiceJobJobGitlabPushProviderEnum("gitlab")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = UserEventPayloadWithChoiceJobJobGitlabPushProviderEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = UserEventPayloadWithChoiceJobJobGitlabPushProviderEnum(value)
     }
 }
 
@@ -112,102 +118,156 @@ enum class UserEventPayloadWithChoiceJobJobGitlabPushTypeEnum(@JsonValue val val
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 /**
- * Since 6 Nov 2025 The verification status of the commit. - 'verified' if the commit is verified - 'unverified' if the
- * commit is not verified - 'unknown' if the commit verification status is unknown or not supported
+ * Since 6 Nov 2025 The verification status of the commit. - 'verified' if the commit is verified -
+ * 'unverified' if the commit is not verified - 'unknown' if the commit verification status is
+ * unknown or not supported
  */
-class UserEventPayloadWithChoiceJobJobGitlabPushCommitVerificationEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class UserEventPayloadWithChoiceJobJobGitlabPushCommitVerificationEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is UserEventPayloadWithChoiceJobJobGitlabPushCommitVerificationEnum && value == other.value
+        other is UserEventPayloadWithChoiceJobJobGitlabPushCommitVerificationEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val UNKNOWN = UserEventPayloadWithChoiceJobJobGitlabPushCommitVerificationEnum("unknown")
-        @JvmField val UNVERIFIED = UserEventPayloadWithChoiceJobJobGitlabPushCommitVerificationEnum("unverified")
-        @JvmField val VERIFIED = UserEventPayloadWithChoiceJobJobGitlabPushCommitVerificationEnum("verified")
+        @JvmField
+        val UNKNOWN = UserEventPayloadWithChoiceJobJobGitlabPushCommitVerificationEnum("unknown")
+        @JvmField
+        val UNVERIFIED =
+            UserEventPayloadWithChoiceJobJobGitlabPushCommitVerificationEnum("unverified")
+        @JvmField
+        val VERIFIED = UserEventPayloadWithChoiceJobJobGitlabPushCommitVerificationEnum("verified")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = UserEventPayloadWithChoiceJobJobGitlabPushCommitVerificationEnum(value)
+        fun fromValue(value: String) =
+            UserEventPayloadWithChoiceJobJobGitlabPushCommitVerificationEnum(value)
     }
 }
 
 /**
- * Since February 2022 All the hashtag-vercel tags found in the commit message triggering the deploy. For example, #VERCEL_DO_SOMETHING
+ * Since February 2022 All the hashtag-vercel tags found in the commit message triggering the
+ * deploy. For example, #VERCEL_DO_SOMETHING
  */
-class UserEventPayloadWithChoiceJobJobGitlabPushGitHashtagVercelItemEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class UserEventPayloadWithChoiceJobJobGitlabPushGitHashtagVercelItemEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is UserEventPayloadWithChoiceJobJobGitlabPushGitHashtagVercelItemEnum && value == other.value
+        other is UserEventPayloadWithChoiceJobJobGitlabPushGitHashtagVercelItemEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
         val VERCEL_BUILD_MACHINE_TURBO =
-            UserEventPayloadWithChoiceJobJobGitlabPushGitHashtagVercelItemEnum("#VERCEL_BUILD_MACHINE=TURBO")
+            UserEventPayloadWithChoiceJobJobGitlabPushGitHashtagVercelItemEnum(
+                "#VERCEL_BUILD_MACHINE=TURBO"
+            )
         @JvmField
-        val VERCEL_BUILD_PRIO_1 = UserEventPayloadWithChoiceJobJobGitlabPushGitHashtagVercelItemEnum("#VERCEL_BUILD_PRIO_1")
+        val VERCEL_BUILD_PRIO_1 =
+            UserEventPayloadWithChoiceJobJobGitlabPushGitHashtagVercelItemEnum(
+                "#VERCEL_BUILD_PRIO_1"
+            )
         @JvmField
-        val VERCEL_BUILD_PRIO_10 = UserEventPayloadWithChoiceJobJobGitlabPushGitHashtagVercelItemEnum("#VERCEL_BUILD_PRIO_10")
+        val VERCEL_BUILD_PRIO_10 =
+            UserEventPayloadWithChoiceJobJobGitlabPushGitHashtagVercelItemEnum(
+                "#VERCEL_BUILD_PRIO_10"
+            )
         @JvmField
-        val VERCEL_BUILD_PRIO_2 = UserEventPayloadWithChoiceJobJobGitlabPushGitHashtagVercelItemEnum("#VERCEL_BUILD_PRIO_2")
+        val VERCEL_BUILD_PRIO_2 =
+            UserEventPayloadWithChoiceJobJobGitlabPushGitHashtagVercelItemEnum(
+                "#VERCEL_BUILD_PRIO_2"
+            )
         @JvmField
-        val VERCEL_BUILD_PRIO_3 = UserEventPayloadWithChoiceJobJobGitlabPushGitHashtagVercelItemEnum("#VERCEL_BUILD_PRIO_3")
+        val VERCEL_BUILD_PRIO_3 =
+            UserEventPayloadWithChoiceJobJobGitlabPushGitHashtagVercelItemEnum(
+                "#VERCEL_BUILD_PRIO_3"
+            )
         @JvmField
-        val VERCEL_BUILD_PRIO_4 = UserEventPayloadWithChoiceJobJobGitlabPushGitHashtagVercelItemEnum("#VERCEL_BUILD_PRIO_4")
+        val VERCEL_BUILD_PRIO_4 =
+            UserEventPayloadWithChoiceJobJobGitlabPushGitHashtagVercelItemEnum(
+                "#VERCEL_BUILD_PRIO_4"
+            )
         @JvmField
-        val VERCEL_BUILD_PRIO_5 = UserEventPayloadWithChoiceJobJobGitlabPushGitHashtagVercelItemEnum("#VERCEL_BUILD_PRIO_5")
+        val VERCEL_BUILD_PRIO_5 =
+            UserEventPayloadWithChoiceJobJobGitlabPushGitHashtagVercelItemEnum(
+                "#VERCEL_BUILD_PRIO_5"
+            )
         @JvmField
-        val VERCEL_BUILD_PRIO_6 = UserEventPayloadWithChoiceJobJobGitlabPushGitHashtagVercelItemEnum("#VERCEL_BUILD_PRIO_6")
+        val VERCEL_BUILD_PRIO_6 =
+            UserEventPayloadWithChoiceJobJobGitlabPushGitHashtagVercelItemEnum(
+                "#VERCEL_BUILD_PRIO_6"
+            )
         @JvmField
-        val VERCEL_BUILD_PRIO_7 = UserEventPayloadWithChoiceJobJobGitlabPushGitHashtagVercelItemEnum("#VERCEL_BUILD_PRIO_7")
+        val VERCEL_BUILD_PRIO_7 =
+            UserEventPayloadWithChoiceJobJobGitlabPushGitHashtagVercelItemEnum(
+                "#VERCEL_BUILD_PRIO_7"
+            )
         @JvmField
-        val VERCEL_BUILD_PRIO_8 = UserEventPayloadWithChoiceJobJobGitlabPushGitHashtagVercelItemEnum("#VERCEL_BUILD_PRIO_8")
+        val VERCEL_BUILD_PRIO_8 =
+            UserEventPayloadWithChoiceJobJobGitlabPushGitHashtagVercelItemEnum(
+                "#VERCEL_BUILD_PRIO_8"
+            )
         @JvmField
-        val VERCEL_BUILD_PRIO_9 = UserEventPayloadWithChoiceJobJobGitlabPushGitHashtagVercelItemEnum("#VERCEL_BUILD_PRIO_9")
+        val VERCEL_BUILD_PRIO_9 =
+            UserEventPayloadWithChoiceJobJobGitlabPushGitHashtagVercelItemEnum(
+                "#VERCEL_BUILD_PRIO_9"
+            )
         @JvmField
         val VERCEL_SDDJ_AFTER_GET_REPO_FORCE_CANCEL =
             UserEventPayloadWithChoiceJobJobGitlabPushGitHashtagVercelItemEnum(
-            "#VERCEL_SDDJ_AFTER_GET_REPO_FORCE_CANCEL"
-        )
+                "#VERCEL_SDDJ_AFTER_GET_REPO_FORCE_CANCEL"
+            )
         @JvmField
-        val VERCEL_SDDJ_AFTER_GET_REPO_FORCE_ERROR = UserEventPayloadWithChoiceJobJobGitlabPushGitHashtagVercelItemEnum(
-            "#VERCEL_SDDJ_AFTER_GET_REPO_FORCE_ERROR"
-        )
+        val VERCEL_SDDJ_AFTER_GET_REPO_FORCE_ERROR =
+            UserEventPayloadWithChoiceJobJobGitlabPushGitHashtagVercelItemEnum(
+                "#VERCEL_SDDJ_AFTER_GET_REPO_FORCE_ERROR"
+            )
         @JvmField
-        val VERCEL_SDDJ_AFTER_VERIFY_FORCE_CANCEL = UserEventPayloadWithChoiceJobJobGitlabPushGitHashtagVercelItemEnum(
-            "#VERCEL_SDDJ_AFTER_VERIFY_FORCE_CANCEL"
-        )
+        val VERCEL_SDDJ_AFTER_VERIFY_FORCE_CANCEL =
+            UserEventPayloadWithChoiceJobJobGitlabPushGitHashtagVercelItemEnum(
+                "#VERCEL_SDDJ_AFTER_VERIFY_FORCE_CANCEL"
+            )
         @JvmField
         val VERCEL_SDDJ_AFTER_VERIFY_FORCE_ERROR =
-            UserEventPayloadWithChoiceJobJobGitlabPushGitHashtagVercelItemEnum("#VERCEL_SDDJ_AFTER_VERIFY_FORCE_ERROR")
+            UserEventPayloadWithChoiceJobJobGitlabPushGitHashtagVercelItemEnum(
+                "#VERCEL_SDDJ_AFTER_VERIFY_FORCE_ERROR"
+            )
         @JvmField
         val VERCEL_SDDJ_BEFORE_BUILD_JOB_QUEUED_ERROR =
             UserEventPayloadWithChoiceJobJobGitlabPushGitHashtagVercelItemEnum(
-            "#VERCEL_SDDJ_BEFORE_BUILD_JOB_QUEUED_ERROR"
-        )
+                "#VERCEL_SDDJ_BEFORE_BUILD_JOB_QUEUED_ERROR"
+            )
         @JvmField
         val VERCEL_SDDJ_FORCE_GIT_FORK_ERROR =
-            UserEventPayloadWithChoiceJobJobGitlabPushGitHashtagVercelItemEnum("#VERCEL_SDDJ_FORCE_GIT_FORK_ERROR")
-        @JvmField val VERCEL_SKIP = UserEventPayloadWithChoiceJobJobGitlabPushGitHashtagVercelItemEnum("#VERCEL_SKIP")
+            UserEventPayloadWithChoiceJobJobGitlabPushGitHashtagVercelItemEnum(
+                "#VERCEL_SDDJ_FORCE_GIT_FORK_ERROR"
+            )
         @JvmField
-        val VERCEL_V0_MESSAGE = UserEventPayloadWithChoiceJobJobGitlabPushGitHashtagVercelItemEnum("#VERCEL_V0_MESSAGE")
+        val VERCEL_SKIP =
+            UserEventPayloadWithChoiceJobJobGitlabPushGitHashtagVercelItemEnum("#VERCEL_SKIP")
+        @JvmField
+        val VERCEL_V0_MESSAGE =
+            UserEventPayloadWithChoiceJobJobGitlabPushGitHashtagVercelItemEnum("#VERCEL_V0_MESSAGE")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = UserEventPayloadWithChoiceJobJobGitlabPushGitHashtagVercelItemEnum(value)
+        fun fromValue(value: String) =
+            UserEventPayloadWithChoiceJobJobGitlabPushGitHashtagVercelItemEnum(value)
     }
 }
 
@@ -217,16 +277,14 @@ data class UserEventPayloadWithChoiceJobJobGitlabNowCommentHeadInfoProject(
     val name: String? = null,
     val namespace: String? = null,
     val path: String? = null,
-    val url: String? = null
+    val url: String? = null,
 ) : SdkResource()
 
-/**
- * GitLab
- */
+/** GitLab */
 data class UserEventPayloadWithChoiceJobJobGitlabNowCommentHeadInfo(
     val project: UserEventPayloadWithChoiceJobJobGitlabNowCommentHeadInfoProject,
     val ref: String,
-    val sha: String
+    val sha: String,
 ) : SdkResource()
 
 data class UserEventPayloadWithChoiceJobJobGitlabNowCommentProject(
@@ -235,19 +293,18 @@ data class UserEventPayloadWithChoiceJobJobGitlabNowCommentProject(
     val name: String? = null,
     val namespace: String? = null,
     val path: String? = null,
-    val url: String? = null
+    val url: String? = null,
 ) : SdkResource()
 
 data class UserEventPayloadWithChoiceJobJobGitlabNowCommentGitComments(
     val onCommit: Boolean,
-    val onPullRequest: Boolean
+    val onPullRequest: Boolean,
 ) : SdkResource()
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class UserEventPayloadWithChoiceJobJobGitlabNowComment(
-    /**
-     * GitLab
-     */
+    /** GitLab */
     val headInfo: UserEventPayloadWithChoiceJobJobGitlabNowCommentHeadInfo,
     val prId: Double,
     val project: UserEventPayloadWithChoiceJobJobGitlabNowCommentProject,
@@ -260,23 +317,28 @@ data class UserEventPayloadWithChoiceJobJobGitlabNowComment(
     val eventful: Boolean? = null,
     val gitComments: UserEventPayloadWithChoiceJobJobGitlabNowCommentGitComments? = null,
     val linkedProjectId: String? = null,
-    val projectId: String? = null
+    val projectId: String? = null,
 ) : SdkResource(), UserEventPayloadWithChoiceJobJob
 
-class UserEventPayloadWithChoiceJobJobGitlabNowCommentProviderEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class UserEventPayloadWithChoiceJobJobGitlabNowCommentProviderEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is UserEventPayloadWithChoiceJobJobGitlabNowCommentProviderEnum && value == other.value
+        other is UserEventPayloadWithChoiceJobJobGitlabNowCommentProviderEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val GITLAB = UserEventPayloadWithChoiceJobJobGitlabNowCommentProviderEnum("gitlab")
+        @JvmField
+        val GITLAB = UserEventPayloadWithChoiceJobJobGitlabNowCommentProviderEnum("gitlab")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = UserEventPayloadWithChoiceJobJobGitlabNowCommentProviderEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            UserEventPayloadWithChoiceJobJobGitlabNowCommentProviderEnum(value)
     }
 }
 
@@ -288,91 +350,98 @@ enum class UserEventPayloadWithChoiceJobJobGitlabNowCommentTypeEnum(@JsonValue v
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 data class UserEventPayloadWithChoiceJobJobVercelPushHeadInfoCommitMetadataAuthor(
     val date: String,
     val email: String,
-    val name: String
+    val name: String,
 ) : SdkResource()
 
 data class UserEventPayloadWithChoiceJobJobVercelPushHeadInfoCommitMetadataCommitter(
     val date: String,
     val email: String,
-    val name: String
+    val name: String,
 ) : SdkResource()
 
 data class UserEventPayloadWithChoiceJobJobVercelPushHeadInfoCommitMetadata(
     val author: UserEventPayloadWithChoiceJobJobVercelPushHeadInfoCommitMetadataAuthor,
     val committer: UserEventPayloadWithChoiceJobJobVercelPushHeadInfoCommitMetadataCommitter,
-    val message: String
+    val message: String,
 ) : SdkResource()
 
-/**
- * Vercel
- */
+/** Vercel */
 data class UserEventPayloadWithChoiceJobJobVercelPushHeadInfo(
     val org: String,
     val ref: String,
     val repo: String,
     val sha: String,
-    val commitMetadata: UserEventPayloadWithChoiceJobJobVercelPushHeadInfoCommitMetadata? = null
+    val commitMetadata: UserEventPayloadWithChoiceJobJobVercelPushHeadInfoCommitMetadata? = null,
 ) : SdkResource()
 
 data class UserEventPayloadWithChoiceJobJobVercelPushDeployHook(
     val createdAt: Double,
     val id: String,
     val name: String,
-    val ref: String
+    val ref: String,
 ) : SdkResource()
 
 /**
- * Since June 2023 Determines if comments should be posted to the git host. Replaces `github.silent` in the vercel.json.
+ * Since June 2023 Determines if comments should be posted to the git host. Replaces `github.silent`
+ * in the vercel.json.
  */
 data class UserEventPayloadWithChoiceJobJobVercelPushGitComments(
     val onCommit: Boolean,
-    val onPullRequest: Boolean
+    val onPullRequest: Boolean,
 ) : SdkResource()
 
 /**
- * Since March 2026 Records a successful NSNB auto-add result so later GitHub PR comments can deterministically explain
- * why this SHA was allowed to deploy.
+ * Since March 2026 Records a successful NSNB auto-add result so later GitHub PR comments can
+ * deterministically explain why this SHA was allowed to deploy.
  */
 data class UserEventPayloadWithChoiceJobJobVercelPushNsnbSideEffect(
     val action: UserEventPayloadWithChoiceJobJobVercelPushNsnbSideEffectActionEnum,
-    val gitUserLogin: String
+    val gitUserLogin: String,
 ) : SdkResource()
 
-class UserEventPayloadWithChoiceJobJobVercelPushNsnbSideEffectActionEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class UserEventPayloadWithChoiceJobJobVercelPushNsnbSideEffectActionEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is UserEventPayloadWithChoiceJobJobVercelPushNsnbSideEffectActionEnum && value == other.value
+        other is UserEventPayloadWithChoiceJobJobVercelPushNsnbSideEffectActionEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val AUTO_APPROVED_MEMBER = UserEventPayloadWithChoiceJobJobVercelPushNsnbSideEffectActionEnum("auto-approved-member")
+        val AUTO_APPROVED_MEMBER =
+            UserEventPayloadWithChoiceJobJobVercelPushNsnbSideEffectActionEnum(
+                "auto-approved-member"
+            )
         @JvmField
         val AUTO_APPROVED_PENDING_INVITE =
-            UserEventPayloadWithChoiceJobJobVercelPushNsnbSideEffectActionEnum("auto-approved-pending-invite")
+            UserEventPayloadWithChoiceJobJobVercelPushNsnbSideEffectActionEnum(
+                "auto-approved-pending-invite"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = UserEventPayloadWithChoiceJobJobVercelPushNsnbSideEffectActionEnum(value)
+        fun fromValue(value: String) =
+            UserEventPayloadWithChoiceJobJobVercelPushNsnbSideEffectActionEnum(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class UserEventPayloadWithChoiceJobJobVercelPush(
-    /**
-     * Vercel
-     */
+    /** Vercel */
     val headInfo: UserEventPayloadWithChoiceJobJobVercelPushHeadInfo,
     val org: String,
     val provider: UserEventPayloadWithChoiceJobJobVercelPushProviderEnum,
@@ -384,69 +453,75 @@ data class UserEventPayloadWithChoiceJobJobVercelPush(
     val authorized: Boolean? = null,
     val authorizedBy: String? = null,
     /**
-     * Since 6 Nov 2025 The verification status of the commit. - 'verified' if the commit is verified - 'unverified' if
-     * the commit is not verified - 'unknown' if the commit verification status is unknown or not supported
+     * Since 6 Nov 2025 The verification status of the commit. - 'verified' if the commit is
+     * verified - 'unverified' if the commit is not verified - 'unknown' if the commit verification
+     * status is unknown or not supported
      */
-    val commitVerification: UserEventPayloadWithChoiceJobJobVercelPushCommitVerificationEnum? = null,
+    val commitVerification: UserEventPayloadWithChoiceJobJobVercelPushCommitVerificationEnum? =
+        null,
     /**
-     * Since April 2023 Cached count of how many projects are connected to the repo. Saves a few Cosmos queries down the
-     * road in the main flow.
+     * Since April 2023 Cached count of how many projects are connected to the repo. Saves a few
+     * Cosmos queries down the road in the main flow.
      */
     val connectedProjectCount: Double? = null,
     val customEnvId: String? = null,
     val deployHook: UserEventPayloadWithChoiceJobJobVercelPushDeployHook? = null,
     val deploymentId: String? = null,
     /**
-     * Since June 2023 Determines if comments should be posted to the git host. Replaces `github.silent` in the
-     * vercel.json.
+     * Since June 2023 Determines if comments should be posted to the git host. Replaces
+     * `github.silent` in the vercel.json.
      */
     val gitComments: UserEventPayloadWithChoiceJobJobVercelPushGitComments? = null,
     /**
-     * Since February 2022 All the hashtag-vercel tags found in the commit message triggering the deploy. For example, #VERCEL_DO_SOMETHING
+     * Since February 2022 All the hashtag-vercel tags found in the commit message triggering the
+     * deploy. For example, #VERCEL_DO_SOMETHING
      */
-    val gitHashtagVercel: List<UserEventPayloadWithChoiceJobJobVercelPushGitHashtagVercelItemEnum>? = null,
+    val gitHashtagVercel:
+        List<UserEventPayloadWithChoiceJobJobVercelPushGitHashtagVercelItemEnum>? =
+        null,
     /**
-     * Since 28 Feb 2024 If set to true, identifies that the git job was created for a manual git deployment
+     * Since 28 Feb 2024 If set to true, identifies that the git job was created for a manual git
+     * deployment
      */
     val isManualGitDeploy: Boolean? = null,
-    /**
-     * Since December 2022 Pairs of projects and owner ids to build for this build request.
-     */
+    /** Since December 2022 Pairs of projects and owner ids to build for this build request. */
     val jobPairs: List<List<String>>? = null,
     /**
-     * Since December 2022 All project ids associated to this job. Think monorepo. This job will be for one of these
-     * project.
+     * Since December 2022 All project ids associated to this job. Think monorepo. This job will be
+     * for one of these project.
      */
     val jobProjectIds: List<String>? = null,
     val linkedProjectId: String? = null,
     /**
-     * Since March 2026 Records a successful NSNB auto-add result so later GitHub PR comments can deterministically
-     * explain why this SHA was allowed to deploy.
+     * Since March 2026 Records a successful NSNB auto-add result so later GitHub PR comments can
+     * deterministically explain why this SHA was allowed to deploy.
      */
     val nsnbSideEffect: UserEventPayloadWithChoiceJobJobVercelPushNsnbSideEffect? = null,
     val prId: Double? = null,
     /**
-     * Since April 2023 If set then it is a cached result of asking the remote for the PR ID the commit that triggered
-     * this Job. Or zero if it was not a PR. This prevents a few git round trips by the git updater.
+     * Since April 2023 If set then it is a cached result of asking the remote for the PR ID the
+     * commit that triggered this Job. Or zero if it was not a PR. This prevents a few git round
+     * trips by the git updater.
      */
     val prIdOrZero: Double? = null,
     val projectId: String? = null,
     val repoPushedAt: Double? = null,
     /**
-     * Since June 2024 Pairs of projects and owner ids to immediately finish (without building) because we want to
-     * create them in a skipped state.
+     * Since June 2024 Pairs of projects and owner ids to immediately finish (without building)
+     * because we want to create them in a skipped state.
      */
     val skippedJobPairs: List<List<String>>? = null,
     val target: String? = null,
-    val url: String? = null
+    val url: String? = null,
 ) : SdkResource(), UserEventPayloadWithChoiceJobJob
 
-class UserEventPayloadWithChoiceJobJobVercelPushProviderEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class UserEventPayloadWithChoiceJobJobVercelPushProviderEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is UserEventPayloadWithChoiceJobJobVercelPushProviderEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -454,7 +529,8 @@ class UserEventPayloadWithChoiceJobJobVercelPushProviderEnum private constructor
         @JvmField val VERCEL = UserEventPayloadWithChoiceJobJobVercelPushProviderEnum("vercel")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = UserEventPayloadWithChoiceJobJobVercelPushProviderEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = UserEventPayloadWithChoiceJobJobVercelPushProviderEnum(value)
     }
 }
 
@@ -466,184 +542,234 @@ enum class UserEventPayloadWithChoiceJobJobVercelPushTypeEnum(@JsonValue val val
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 /**
- * Since 6 Nov 2025 The verification status of the commit. - 'verified' if the commit is verified - 'unverified' if the
- * commit is not verified - 'unknown' if the commit verification status is unknown or not supported
+ * Since 6 Nov 2025 The verification status of the commit. - 'verified' if the commit is verified -
+ * 'unverified' if the commit is not verified - 'unknown' if the commit verification status is
+ * unknown or not supported
  */
-class UserEventPayloadWithChoiceJobJobVercelPushCommitVerificationEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class UserEventPayloadWithChoiceJobJobVercelPushCommitVerificationEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is UserEventPayloadWithChoiceJobJobVercelPushCommitVerificationEnum && value == other.value
+        other is UserEventPayloadWithChoiceJobJobVercelPushCommitVerificationEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val UNKNOWN = UserEventPayloadWithChoiceJobJobVercelPushCommitVerificationEnum("unknown")
-        @JvmField val UNVERIFIED = UserEventPayloadWithChoiceJobJobVercelPushCommitVerificationEnum("unverified")
-        @JvmField val VERIFIED = UserEventPayloadWithChoiceJobJobVercelPushCommitVerificationEnum("verified")
+        @JvmField
+        val UNKNOWN = UserEventPayloadWithChoiceJobJobVercelPushCommitVerificationEnum("unknown")
+        @JvmField
+        val UNVERIFIED =
+            UserEventPayloadWithChoiceJobJobVercelPushCommitVerificationEnum("unverified")
+        @JvmField
+        val VERIFIED = UserEventPayloadWithChoiceJobJobVercelPushCommitVerificationEnum("verified")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = UserEventPayloadWithChoiceJobJobVercelPushCommitVerificationEnum(value)
+        fun fromValue(value: String) =
+            UserEventPayloadWithChoiceJobJobVercelPushCommitVerificationEnum(value)
     }
 }
 
 /**
- * Since February 2022 All the hashtag-vercel tags found in the commit message triggering the deploy. For example, #VERCEL_DO_SOMETHING
+ * Since February 2022 All the hashtag-vercel tags found in the commit message triggering the
+ * deploy. For example, #VERCEL_DO_SOMETHING
  */
-class UserEventPayloadWithChoiceJobJobVercelPushGitHashtagVercelItemEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class UserEventPayloadWithChoiceJobJobVercelPushGitHashtagVercelItemEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is UserEventPayloadWithChoiceJobJobVercelPushGitHashtagVercelItemEnum && value == other.value
+        other is UserEventPayloadWithChoiceJobJobVercelPushGitHashtagVercelItemEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
         val VERCEL_BUILD_MACHINE_TURBO =
-            UserEventPayloadWithChoiceJobJobVercelPushGitHashtagVercelItemEnum("#VERCEL_BUILD_MACHINE=TURBO")
+            UserEventPayloadWithChoiceJobJobVercelPushGitHashtagVercelItemEnum(
+                "#VERCEL_BUILD_MACHINE=TURBO"
+            )
         @JvmField
-        val VERCEL_BUILD_PRIO_1 = UserEventPayloadWithChoiceJobJobVercelPushGitHashtagVercelItemEnum("#VERCEL_BUILD_PRIO_1")
+        val VERCEL_BUILD_PRIO_1 =
+            UserEventPayloadWithChoiceJobJobVercelPushGitHashtagVercelItemEnum(
+                "#VERCEL_BUILD_PRIO_1"
+            )
         @JvmField
-        val VERCEL_BUILD_PRIO_10 = UserEventPayloadWithChoiceJobJobVercelPushGitHashtagVercelItemEnum("#VERCEL_BUILD_PRIO_10")
+        val VERCEL_BUILD_PRIO_10 =
+            UserEventPayloadWithChoiceJobJobVercelPushGitHashtagVercelItemEnum(
+                "#VERCEL_BUILD_PRIO_10"
+            )
         @JvmField
-        val VERCEL_BUILD_PRIO_2 = UserEventPayloadWithChoiceJobJobVercelPushGitHashtagVercelItemEnum("#VERCEL_BUILD_PRIO_2")
+        val VERCEL_BUILD_PRIO_2 =
+            UserEventPayloadWithChoiceJobJobVercelPushGitHashtagVercelItemEnum(
+                "#VERCEL_BUILD_PRIO_2"
+            )
         @JvmField
-        val VERCEL_BUILD_PRIO_3 = UserEventPayloadWithChoiceJobJobVercelPushGitHashtagVercelItemEnum("#VERCEL_BUILD_PRIO_3")
+        val VERCEL_BUILD_PRIO_3 =
+            UserEventPayloadWithChoiceJobJobVercelPushGitHashtagVercelItemEnum(
+                "#VERCEL_BUILD_PRIO_3"
+            )
         @JvmField
-        val VERCEL_BUILD_PRIO_4 = UserEventPayloadWithChoiceJobJobVercelPushGitHashtagVercelItemEnum("#VERCEL_BUILD_PRIO_4")
+        val VERCEL_BUILD_PRIO_4 =
+            UserEventPayloadWithChoiceJobJobVercelPushGitHashtagVercelItemEnum(
+                "#VERCEL_BUILD_PRIO_4"
+            )
         @JvmField
-        val VERCEL_BUILD_PRIO_5 = UserEventPayloadWithChoiceJobJobVercelPushGitHashtagVercelItemEnum("#VERCEL_BUILD_PRIO_5")
+        val VERCEL_BUILD_PRIO_5 =
+            UserEventPayloadWithChoiceJobJobVercelPushGitHashtagVercelItemEnum(
+                "#VERCEL_BUILD_PRIO_5"
+            )
         @JvmField
-        val VERCEL_BUILD_PRIO_6 = UserEventPayloadWithChoiceJobJobVercelPushGitHashtagVercelItemEnum("#VERCEL_BUILD_PRIO_6")
+        val VERCEL_BUILD_PRIO_6 =
+            UserEventPayloadWithChoiceJobJobVercelPushGitHashtagVercelItemEnum(
+                "#VERCEL_BUILD_PRIO_6"
+            )
         @JvmField
-        val VERCEL_BUILD_PRIO_7 = UserEventPayloadWithChoiceJobJobVercelPushGitHashtagVercelItemEnum("#VERCEL_BUILD_PRIO_7")
+        val VERCEL_BUILD_PRIO_7 =
+            UserEventPayloadWithChoiceJobJobVercelPushGitHashtagVercelItemEnum(
+                "#VERCEL_BUILD_PRIO_7"
+            )
         @JvmField
-        val VERCEL_BUILD_PRIO_8 = UserEventPayloadWithChoiceJobJobVercelPushGitHashtagVercelItemEnum("#VERCEL_BUILD_PRIO_8")
+        val VERCEL_BUILD_PRIO_8 =
+            UserEventPayloadWithChoiceJobJobVercelPushGitHashtagVercelItemEnum(
+                "#VERCEL_BUILD_PRIO_8"
+            )
         @JvmField
-        val VERCEL_BUILD_PRIO_9 = UserEventPayloadWithChoiceJobJobVercelPushGitHashtagVercelItemEnum("#VERCEL_BUILD_PRIO_9")
+        val VERCEL_BUILD_PRIO_9 =
+            UserEventPayloadWithChoiceJobJobVercelPushGitHashtagVercelItemEnum(
+                "#VERCEL_BUILD_PRIO_9"
+            )
         @JvmField
         val VERCEL_SDDJ_AFTER_GET_REPO_FORCE_CANCEL =
             UserEventPayloadWithChoiceJobJobVercelPushGitHashtagVercelItemEnum(
-            "#VERCEL_SDDJ_AFTER_GET_REPO_FORCE_CANCEL"
-        )
+                "#VERCEL_SDDJ_AFTER_GET_REPO_FORCE_CANCEL"
+            )
         @JvmField
-        val VERCEL_SDDJ_AFTER_GET_REPO_FORCE_ERROR = UserEventPayloadWithChoiceJobJobVercelPushGitHashtagVercelItemEnum(
-            "#VERCEL_SDDJ_AFTER_GET_REPO_FORCE_ERROR"
-        )
+        val VERCEL_SDDJ_AFTER_GET_REPO_FORCE_ERROR =
+            UserEventPayloadWithChoiceJobJobVercelPushGitHashtagVercelItemEnum(
+                "#VERCEL_SDDJ_AFTER_GET_REPO_FORCE_ERROR"
+            )
         @JvmField
-        val VERCEL_SDDJ_AFTER_VERIFY_FORCE_CANCEL = UserEventPayloadWithChoiceJobJobVercelPushGitHashtagVercelItemEnum(
-            "#VERCEL_SDDJ_AFTER_VERIFY_FORCE_CANCEL"
-        )
+        val VERCEL_SDDJ_AFTER_VERIFY_FORCE_CANCEL =
+            UserEventPayloadWithChoiceJobJobVercelPushGitHashtagVercelItemEnum(
+                "#VERCEL_SDDJ_AFTER_VERIFY_FORCE_CANCEL"
+            )
         @JvmField
         val VERCEL_SDDJ_AFTER_VERIFY_FORCE_ERROR =
-            UserEventPayloadWithChoiceJobJobVercelPushGitHashtagVercelItemEnum("#VERCEL_SDDJ_AFTER_VERIFY_FORCE_ERROR")
+            UserEventPayloadWithChoiceJobJobVercelPushGitHashtagVercelItemEnum(
+                "#VERCEL_SDDJ_AFTER_VERIFY_FORCE_ERROR"
+            )
         @JvmField
         val VERCEL_SDDJ_BEFORE_BUILD_JOB_QUEUED_ERROR =
             UserEventPayloadWithChoiceJobJobVercelPushGitHashtagVercelItemEnum(
-            "#VERCEL_SDDJ_BEFORE_BUILD_JOB_QUEUED_ERROR"
-        )
+                "#VERCEL_SDDJ_BEFORE_BUILD_JOB_QUEUED_ERROR"
+            )
         @JvmField
         val VERCEL_SDDJ_FORCE_GIT_FORK_ERROR =
-            UserEventPayloadWithChoiceJobJobVercelPushGitHashtagVercelItemEnum("#VERCEL_SDDJ_FORCE_GIT_FORK_ERROR")
-        @JvmField val VERCEL_SKIP = UserEventPayloadWithChoiceJobJobVercelPushGitHashtagVercelItemEnum("#VERCEL_SKIP")
+            UserEventPayloadWithChoiceJobJobVercelPushGitHashtagVercelItemEnum(
+                "#VERCEL_SDDJ_FORCE_GIT_FORK_ERROR"
+            )
         @JvmField
-        val VERCEL_V0_MESSAGE = UserEventPayloadWithChoiceJobJobVercelPushGitHashtagVercelItemEnum("#VERCEL_V0_MESSAGE")
+        val VERCEL_SKIP =
+            UserEventPayloadWithChoiceJobJobVercelPushGitHashtagVercelItemEnum("#VERCEL_SKIP")
+        @JvmField
+        val VERCEL_V0_MESSAGE =
+            UserEventPayloadWithChoiceJobJobVercelPushGitHashtagVercelItemEnum("#VERCEL_V0_MESSAGE")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = UserEventPayloadWithChoiceJobJobVercelPushGitHashtagVercelItemEnum(value)
+        fun fromValue(value: String) =
+            UserEventPayloadWithChoiceJobJobVercelPushGitHashtagVercelItemEnum(value)
     }
 }
 
-/**
- * Cursor Origin
- */
+/** Cursor Origin */
 data class UserEventPayloadWithChoiceJobJobCursorOriginPushHeadInfo(
-    /**
-     * Owner (namespace) slug, e.g. `acme`.
-     */
+    /** Owner (namespace) slug, e.g. `acme`. */
     val owner: String,
-    /**
-     * Origin namespace id (`ns_…`).
-     */
+    /** Origin namespace id (`ns_…`). */
     val ownerId: String,
     val ref: String,
-    /**
-     * Repository name, e.g. `api`.
-     */
+    /** Repository name, e.g. `api`. */
     val repo: String,
-    /**
-     * Origin repository id.
-     */
+    /** Origin repository id. */
     val repoId: String,
-    val sha: String
+    val sha: String,
 ) : SdkResource()
 
 data class UserEventPayloadWithChoiceJobJobCursorOriginPushDeployHook(
     val createdAt: Double,
     val id: String,
     val name: String,
-    val ref: String
+    val ref: String,
 ) : SdkResource()
 
 /**
- * Since June 2023 Determines if comments should be posted to the git host. Replaces `github.silent` in the vercel.json.
+ * Since June 2023 Determines if comments should be posted to the git host. Replaces `github.silent`
+ * in the vercel.json.
  */
 data class UserEventPayloadWithChoiceJobJobCursorOriginPushGitComments(
     val onCommit: Boolean,
-    val onPullRequest: Boolean
+    val onPullRequest: Boolean,
 ) : SdkResource()
 
 /**
- * Since March 2026 Records a successful NSNB auto-add result so later GitHub PR comments can deterministically explain
- * why this SHA was allowed to deploy.
+ * Since March 2026 Records a successful NSNB auto-add result so later GitHub PR comments can
+ * deterministically explain why this SHA was allowed to deploy.
  */
 data class UserEventPayloadWithChoiceJobJobCursorOriginPushNsnbSideEffect(
     val action: UserEventPayloadWithChoiceJobJobCursorOriginPushNsnbSideEffectActionEnum,
-    val gitUserLogin: String
+    val gitUserLogin: String,
 ) : SdkResource()
 
-class UserEventPayloadWithChoiceJobJobCursorOriginPushNsnbSideEffectActionEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class UserEventPayloadWithChoiceJobJobCursorOriginPushNsnbSideEffectActionEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is UserEventPayloadWithChoiceJobJobCursorOriginPushNsnbSideEffectActionEnum && value == other.value
+        other is UserEventPayloadWithChoiceJobJobCursorOriginPushNsnbSideEffectActionEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val AUTO_APPROVED_MEMBER = UserEventPayloadWithChoiceJobJobCursorOriginPushNsnbSideEffectActionEnum("auto-approved-member")
+        val AUTO_APPROVED_MEMBER =
+            UserEventPayloadWithChoiceJobJobCursorOriginPushNsnbSideEffectActionEnum(
+                "auto-approved-member"
+            )
         @JvmField
         val AUTO_APPROVED_PENDING_INVITE =
-            UserEventPayloadWithChoiceJobJobCursorOriginPushNsnbSideEffectActionEnum("auto-approved-pending-invite")
+            UserEventPayloadWithChoiceJobJobCursorOriginPushNsnbSideEffectActionEnum(
+                "auto-approved-pending-invite"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = UserEventPayloadWithChoiceJobJobCursorOriginPushNsnbSideEffectActionEnum(value)
+        fun fromValue(value: String) =
+            UserEventPayloadWithChoiceJobJobCursorOriginPushNsnbSideEffectActionEnum(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 class UserEventPayloadWithChoiceJobJobCursorOriginPush(
-    /**
-     * Cursor Origin
-     */
+    /** Cursor Origin */
     val headInfo: UserEventPayloadWithChoiceJobJobCursorOriginPushHeadInfo,
-    /**
-     * Origin installation id (`i_…`) used to resolve the credential.
-     */
+    /** Origin installation id (`i_…`) used to resolve the credential. */
     val installationId: String,
     val owner: String,
     val provider: UserEventPayloadWithChoiceJobJobCursorOriginPushProviderEnum,
@@ -656,13 +782,16 @@ class UserEventPayloadWithChoiceJobJobCursorOriginPush(
     val authorizedBy: String? = null,
     val beforeSha: String? = null,
     /**
-     * Since 6 Nov 2025 The verification status of the commit. - 'verified' if the commit is verified - 'unverified' if
-     * the commit is not verified - 'unknown' if the commit verification status is unknown or not supported
+     * Since 6 Nov 2025 The verification status of the commit. - 'verified' if the commit is
+     * verified - 'unverified' if the commit is not verified - 'unknown' if the commit verification
+     * status is unknown or not supported
      */
-    val commitVerification: UserEventPayloadWithChoiceJobJobCursorOriginPushCommitVerificationEnum? = null,
+    val commitVerification:
+        UserEventPayloadWithChoiceJobJobCursorOriginPushCommitVerificationEnum? =
+        null,
     /**
-     * Since April 2023 Cached count of how many projects are connected to the repo. Saves a few Cosmos queries down the
-     * road in the main flow.
+     * Since April 2023 Cached count of how many projects are connected to the repo. Saves a few
+     * Cosmos queries down the road in the main flow.
      */
     val connectedProjectCount: Double? = null,
     val createdAt: Double? = null,
@@ -674,46 +803,49 @@ class UserEventPayloadWithChoiceJobJobCursorOriginPush(
     val forced: Boolean? = null,
     val forceNew: Boolean? = null,
     /**
-     * Since June 2023 Determines if comments should be posted to the git host. Replaces `github.silent` in the
-     * vercel.json.
+     * Since June 2023 Determines if comments should be posted to the git host. Replaces
+     * `github.silent` in the vercel.json.
      */
     val gitComments: UserEventPayloadWithChoiceJobJobCursorOriginPushGitComments? = null,
     /**
-     * Since February 2022 All the hashtag-vercel tags found in the commit message triggering the deploy. For example, #VERCEL_DO_SOMETHING
+     * Since February 2022 All the hashtag-vercel tags found in the commit message triggering the
+     * deploy. For example, #VERCEL_DO_SOMETHING
      */
-    val gitHashtagVercel: List<UserEventPayloadWithChoiceJobJobCursorOriginPushGitHashtagVercelItemEnum>? = null,
+    val gitHashtagVercel:
+        List<UserEventPayloadWithChoiceJobJobCursorOriginPushGitHashtagVercelItemEnum>? =
+        null,
     /**
-     * Since 28 Feb 2024 If set to true, identifies that the git job was created for a manual git deployment
+     * Since 28 Feb 2024 If set to true, identifies that the git job was created for a manual git
+     * deployment
      */
     val isManualGitDeploy: Boolean? = null,
-    /**
-     * Since December 2022 Pairs of projects and owner ids to build for this build request.
-     */
+    /** Since December 2022 Pairs of projects and owner ids to build for this build request. */
     val jobPairs: List<List<String>>? = null,
     /**
-     * Since December 2022 All project ids associated to this job. Think monorepo. This job will be for one of these
-     * project.
+     * Since December 2022 All project ids associated to this job. Think monorepo. This job will be
+     * for one of these project.
      */
     val jobProjectIds: List<String>? = null,
     val linkedProjectId: String? = null,
     /**
-     * Since March 2026 Records a successful NSNB auto-add result so later GitHub PR comments can deterministically
-     * explain why this SHA was allowed to deploy.
+     * Since March 2026 Records a successful NSNB auto-add result so later GitHub PR comments can
+     * deterministically explain why this SHA was allowed to deploy.
      */
     val nsnbSideEffect: UserEventPayloadWithChoiceJobJobCursorOriginPushNsnbSideEffect? = null,
     val prId: Double? = null,
     /**
-     * Since April 2023 If set then it is a cached result of asking the remote for the PR ID the commit that triggered
-     * this Job. Or zero if it was not a PR. This prevents a few git round trips by the git updater.
+     * Since April 2023 If set then it is a cached result of asking the remote for the PR ID the
+     * commit that triggered this Job. Or zero if it was not a PR. This prevents a few git round
+     * trips by the git updater.
      */
     val prIdOrZero: Double? = null,
     val projectId: String? = null,
     val repoPushedAt: Double? = null,
     /**
-     * Since June 2024 Pairs of projects and owner ids to immediately finish (without building) because we want to
-     * create them in a skipped state.
+     * Since June 2024 Pairs of projects and owner ids to immediately finish (without building)
+     * because we want to create them in a skipped state.
      */
     val skippedJobPairs: List<List<String>>? = null,
     val target: String? = null,
-    val url: String? = null
+    val url: String? = null,
 ) : SdkResource(), UserEventPayloadWithChoiceJobJob

@@ -17,7 +17,7 @@ object Certs {
         val cns: List<String>,
         val createdAt: Double,
         val expiresAt: Double,
-        val id: String
+        val id: String,
     ) : SdkResource()
 
     data class GetCertsResponseCertsItem(
@@ -25,16 +25,16 @@ object Certs {
         val cns: List<String>,
         val createdAt: Double,
         val expiresAt: Double,
-        val id: String
+        val id: String,
     ) : SdkResource()
 
     data class GetCertsResponse(
         val certs: List<GetCertsResponseCertsItem>,
         /**
-         * This object contains information related to the pagination of the current request, including the necessary
-         * parameters to get the next or previous page of data.
+         * This object contains information related to the pagination of the current request,
+         * including the necessary parameters to get the next or previous page of data.
          */
-        val pagination: Pagination
+        val pagination: Pagination,
     ) : SdkResource()
 
     data class IssueCertResponse(
@@ -42,7 +42,7 @@ object Certs {
         val cns: List<String>,
         val createdAt: Double,
         val expiresAt: Double,
-        val id: String
+        val id: String,
     ) : SdkResource()
 
     data class UploadCertResponse(
@@ -50,12 +50,13 @@ object Certs {
         val cns: List<String>,
         val createdAt: Double,
         val expiresAt: Double,
-        val id: String
+        val id: String,
     ) : SdkResource()
 
     /**
-     * Retrieves a certificate by its identifier. Use `teamId` or `slug` to specify the team context for the request.
-     * The response includes the certificate's common names, renewal setting, and creation and expiration timestamps.
+     * Retrieves a certificate by its identifier. Use `teamId` or `slug` to specify the team context
+     * for the request. The response includes the certificate's common names, renewal setting, and
+     * creation and expiration timestamps.
      *
      * Get cert by id
      *
@@ -68,34 +69,41 @@ object Certs {
         id: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): GetCertByIdResponse {
         return getCertByIdWithRawResponse(clientConfig, id, teamId, slug, options).data
     }
 
-    /** [getCertById], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [getCertById], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun getCertByIdWithRawResponse(
         clientConfig: ClientConfig,
         id: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<GetCertByIdResponse> {
         return SdkClient.request<GetCertByIdResponse>(
             SdkClient.RequestSpec(
                 "GET",
                 "/v8/certs/${SdkClient.encodePathSegment(id, name = "id")}",
                 config = clientConfig,
-                query = mapOf("teamId" to SdkClient.queryValue(teamId), "slug" to SdkClient.queryValue(slug)),
+                query =
+                    mapOf(
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
                 operationId = "getCertById",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Deletes a certificate identified by its certificate ID. Use `teamId` or `slug` to scope the request to a team.
-     * The response object confirms the removal.
+     * Deletes a certificate identified by its certificate ID. Use `teamId` or `slug` to scope the
+     * request to a team. The response object confirms the removal.
      *
      * Remove cert
      *
@@ -108,34 +116,42 @@ object Certs {
         id: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Map<String, Any> {
         return removeCertWithRawResponse(clientConfig, id, teamId, slug, options).data
     }
 
-    /** [removeCert], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [removeCert], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun removeCertWithRawResponse(
         clientConfig: ClientConfig,
         id: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Map<String, Any>> {
         return SdkClient.request<Map<String, Any>>(
             SdkClient.RequestSpec(
                 "DELETE",
                 "/v8/certs/${SdkClient.encodePathSegment(id, name = "id")}",
                 config = clientConfig,
-                query = mapOf("teamId" to SdkClient.queryValue(teamId), "slug" to SdkClient.queryValue(slug)),
+                query =
+                    mapOf(
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
                 operationId = "removeCert",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Lists certificates available to the authenticated user or team. Use `teamId` or `slug` to scope the request to a
-     * team. The response includes certificate details and pagination information.
+     * Lists certificates available to the authenticated user or team. Use `teamId` or `slug` to
+     * scope the request to a team. The response includes certificate details and pagination
+     * information.
      *
      * Get certs
      *
@@ -146,34 +162,41 @@ object Certs {
         clientConfig: ClientConfig,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): GetCertsResponse {
         return getCertsWithRawResponse(clientConfig, teamId, slug, options).data
     }
 
-    /** [getCerts], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [getCerts], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun getCertsWithRawResponse(
         clientConfig: ClientConfig,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<GetCertsResponse> {
         return SdkClient.request<GetCertsResponse>(
             SdkClient.RequestSpec(
                 "GET",
                 "/v8/certs",
                 config = clientConfig,
-                query = mapOf("teamId" to SdkClient.queryValue(teamId), "slug" to SdkClient.queryValue(slug)),
+                query =
+                    mapOf(
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
                 operationId = "getCerts",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Issues a new certificate for the common names you provide. Supply `cns` to specify the common names for which the
-     * certificate should be issued. The response includes the certificate identifier, common names, and certificate
-     * dates.
+     * Issues a new certificate for the common names you provide. Supply `cns` to specify the common
+     * names for which the certificate should be issued. The response includes the certificate
+     * identifier, common names, and certificate dates.
      *
      * Issue a new cert
      *
@@ -186,36 +209,43 @@ object Certs {
         teamId: String? = null,
         slug: String? = null,
         cns: List<String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): IssueCertResponse {
         return issueCertWithRawResponse(clientConfig, teamId, slug, cns, options).data
     }
 
-    /** [issueCert], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [issueCert], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun issueCertWithRawResponse(
         clientConfig: ClientConfig,
         teamId: String? = null,
         slug: String? = null,
         cns: List<String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<IssueCertResponse> {
         return SdkClient.request<IssueCertResponse>(
             SdkClient.RequestSpec(
                 "POST",
                 "/v8/certs",
                 config = clientConfig,
-                query = mapOf("teamId" to SdkClient.queryValue(teamId), "slug" to SdkClient.queryValue(slug)),
+                query =
+                    mapOf(
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
                 body = SdkClient.bodyMap("cns" to SdkClient.omitIfNull(cns)),
                 operationId = "issueCert",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Uploads a certificate using its certificate authority, key, and certificate data. Provide `ca`, `key`, and `cert`
-     * in the request body; you can also set `skipValidation` to control certificate validation. The response includes
-     * the uploaded certificate details.
+     * Uploads a certificate using its certificate authority, key, and certificate data. Provide
+     * `ca`, `key`, and `cert` in the request body; you can also set `skipValidation` to control
+     * certificate validation. The response includes the uploaded certificate details.
      *
      * Upload a cert
      *
@@ -234,12 +264,25 @@ object Certs {
         teamId: String? = null,
         slug: String? = null,
         skipValidation: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): UploadCertResponse {
-        return uploadCertWithRawResponse(clientConfig, ca, key, cert, teamId, slug, skipValidation, options).data
+        return uploadCertWithRawResponse(
+                clientConfig,
+                ca,
+                key,
+                cert,
+                teamId,
+                slug,
+                skipValidation,
+                options,
+            )
+            .data
     }
 
-    /** [uploadCert], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [uploadCert], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun uploadCertWithRawResponse(
         clientConfig: ClientConfig,
         ca: String,
@@ -248,24 +291,28 @@ object Certs {
         teamId: String? = null,
         slug: String? = null,
         skipValidation: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<UploadCertResponse> {
         return SdkClient.request<UploadCertResponse>(
             SdkClient.RequestSpec(
                 "PUT",
                 "/v8/certs",
                 config = clientConfig,
-                query = mapOf("teamId" to SdkClient.queryValue(teamId), "slug" to SdkClient.queryValue(slug)),
-                body = SdkClient.bodyMap(
-                    "ca" to ca,
-                    "key" to key,
-                    "cert" to cert,
-                    "skipValidation" to SdkClient.omitIfNull(skipValidation)
-                ),
+                query =
+                    mapOf(
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
+                body =
+                    SdkClient.bodyMap(
+                        "ca" to ca,
+                        "key" to key,
+                        "cert" to cert,
+                        "skipValidation" to SdkClient.omitIfNull(skipValidation),
+                    ),
                 operationId = "uploadCert",
-                options = options
+                options = options,
             )
         )
     }
-
 }

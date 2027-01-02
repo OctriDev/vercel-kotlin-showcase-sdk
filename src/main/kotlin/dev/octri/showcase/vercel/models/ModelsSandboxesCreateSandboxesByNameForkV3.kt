@@ -23,8 +23,9 @@ import dev.octri.showcase.vercel.sdkNulls
 import kotlin.reflect.KProperty1
 
 /**
- * Default snapshot expiration time in milliseconds. Defaults to 7 days. Set to 0 to disable expiration. When set, this
- * value is used as the default expiration for all snapshots created for this sandbox.
+ * Default snapshot expiration time in milliseconds. Defaults to 7 days. Set to 0 to disable
+ * expiration. When set, this value is used as the default expiration for all snapshots created for
+ * this sandbox.
  */
 @JsonDeserialize(using = CreateSandboxesByNameForkV3BodySnapshotExpiration.Deserializer::class)
 sealed interface CreateSandboxesByNameForkV3BodySnapshotExpiration {
@@ -37,52 +38,55 @@ sealed interface CreateSandboxesByNameForkV3BodySnapshotExpiration {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isIntegralNumber -> LongValue(mapper.convertValue(node, object : TypeReference<Long>() {}))
+                node.isIntegralNumber ->
+                    LongValue(mapper.convertValue(node, object : TypeReference<Long>() {}))
                 else -> Value(mapper.convertValue(node, object : TypeReference<Any>() {}))
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Value(@get:JsonValue val value: Any) : CreateSandboxesByNameForkV3BodySnapshotExpiration
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Value(@get:JsonValue val value: Any) :
+        CreateSandboxesByNameForkV3BodySnapshotExpiration
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class LongValue(@get:JsonValue val value: Long) : CreateSandboxesByNameForkV3BodySnapshotExpiration
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class LongValue(@get:JsonValue val value: Long) :
+        CreateSandboxesByNameForkV3BodySnapshotExpiration
 
     companion object {
         fun of(value: Any): CreateSandboxesByNameForkV3BodySnapshotExpiration = Value(value)
+
         fun of(value: Long): CreateSandboxesByNameForkV3BodySnapshotExpiration = LongValue(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class CreateSandboxesByNameForkV3RequestKeepLastSnapshotsObject(
-    /**
-     * Number of most recent snapshots to keep.
-     */
+    /** Number of most recent snapshots to keep. */
     val count: Long,
-    /**
-     * Expiration time in milliseconds for kept snapshots. Falls back to snapshotExpiration.
-     */
+    /** Expiration time in milliseconds for kept snapshots. Falls back to snapshotExpiration. */
     val expiration: CreateSandboxesByNameForkV3RequestKeepLastSnapshotsObjectExpiration? = null,
-    /**
-     * Whether to immediately delete evicted snapshots. Defaults to true.
-     */
+    /** Whether to immediately delete evicted snapshots. Defaults to true. */
     val deleteEvicted: Boolean? = null,
     /**
-     * The fields to send as null, such as `CreateSandboxesByNameForkV3RequestKeepLastSnapshotsObject::expiration`. Any
-     * other null is left out.
+     * The fields to send as null, such as
+     * `CreateSandboxesByNameForkV3RequestKeepLastSnapshotsObject::expiration`. Any other null is
+     * left out.
      */
     @get:JsonIgnore
-    val clear: Set<KProperty1<CreateSandboxesByNameForkV3RequestKeepLastSnapshotsObject, Any?>> = emptySet()
+    val clear: Set<KProperty1<CreateSandboxesByNameForkV3RequestKeepLastSnapshotsObject, Any?>> =
+        emptySet(),
 ) : SdkResource(), CreateSandboxesByNameForkV3RequestKeepLastSnapshots {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
 /**
- * Protect the N most recent snapshots with different expiration/deletion behavior. Persistent sandboxes default to
- * keeping only the last snapshot (evicted snapshots are deleted). Set to null to disable the limit.
+ * Protect the N most recent snapshots with different expiration/deletion behavior. Persistent
+ * sandboxes default to keeping only the last snapshot (evicted snapshots are deleted). Set to null
+ * to disable the limit.
  */
 @JsonDeserialize(using = CreateSandboxesByNameForkV3RequestKeepLastSnapshots.Deserializer::class)
 sealed interface CreateSandboxesByNameForkV3RequestKeepLastSnapshots {
@@ -94,9 +98,8 @@ sealed interface CreateSandboxesByNameForkV3RequestKeepLastSnapshots {
         ): CreateSandboxesByNameForkV3RequestKeepLastSnapshots {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val objectTypes: List<Class<out CreateSandboxesByNameForkV3RequestKeepLastSnapshots>> = listOf(
-                CreateSandboxesByNameForkV3RequestKeepLastSnapshotsObject::class.java
-            )
+            val objectTypes: List<Class<out CreateSandboxesByNameForkV3RequestKeepLastSnapshots>> =
+                listOf(CreateSandboxesByNameForkV3RequestKeepLastSnapshotsObject::class.java)
             for (objectType in objectTypes) {
                 try {
                     return mapper.convertValue(node, objectType)
@@ -105,30 +108,37 @@ sealed interface CreateSandboxesByNameForkV3RequestKeepLastSnapshots {
                 }
             }
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    CreateSandboxesByNameForkV3RequestKeepLastSnapshots::class.java,
-                    "no CreateSandboxesByNameForkV3RequestKeepLastSnapshots branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        CreateSandboxesByNameForkV3RequestKeepLastSnapshots::class.java,
+                        "no CreateSandboxesByNameForkV3RequestKeepLastSnapshots branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class StringValue(@get:JsonValue val value: String) : CreateSandboxesByNameForkV3RequestKeepLastSnapshots
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class StringValue(@get:JsonValue val value: String) :
+        CreateSandboxesByNameForkV3RequestKeepLastSnapshots
 
     companion object {
-        fun of(value: String): CreateSandboxesByNameForkV3RequestKeepLastSnapshots = StringValue(value)
+        fun of(value: String): CreateSandboxesByNameForkV3RequestKeepLastSnapshots =
+            StringValue(value)
     }
 }
 
-/**
- * Expiration time in milliseconds for kept snapshots. Falls back to snapshotExpiration.
- */
-@JsonDeserialize(using = CreateSandboxesByNameForkV3RequestKeepLastSnapshotsObjectExpiration.Deserializer::class)
+/** Expiration time in milliseconds for kept snapshots. Falls back to snapshotExpiration. */
+@JsonDeserialize(
+    using = CreateSandboxesByNameForkV3RequestKeepLastSnapshotsObjectExpiration.Deserializer::class
+)
 sealed interface CreateSandboxesByNameForkV3RequestKeepLastSnapshotsObjectExpiration {
     /** Chooses the branch this payload is shaped like. */
-    class Deserializer : JsonDeserializer<CreateSandboxesByNameForkV3RequestKeepLastSnapshotsObjectExpiration>() {
+    class Deserializer :
+        JsonDeserializer<CreateSandboxesByNameForkV3RequestKeepLastSnapshotsObjectExpiration>() {
         override fun deserialize(
             parser: JsonParser,
             context: DeserializationContext,
@@ -136,244 +146,259 @@ sealed interface CreateSandboxesByNameForkV3RequestKeepLastSnapshotsObjectExpira
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isIntegralNumber -> LongValue(mapper.convertValue(node, object : TypeReference<Long>() {}))
+                node.isIntegralNumber ->
+                    LongValue(mapper.convertValue(node, object : TypeReference<Long>() {}))
                 else -> Value(mapper.convertValue(node, object : TypeReference<Any>() {}))
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Value(@get:JsonValue val value: Any) : CreateSandboxesByNameForkV3RequestKeepLastSnapshotsObjectExpiration
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Value(@get:JsonValue val value: Any) :
+        CreateSandboxesByNameForkV3RequestKeepLastSnapshotsObjectExpiration
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class LongValue(@get:JsonValue val value: Long) : CreateSandboxesByNameForkV3RequestKeepLastSnapshotsObjectExpiration
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class LongValue(@get:JsonValue val value: Long) :
+        CreateSandboxesByNameForkV3RequestKeepLastSnapshotsObjectExpiration
 
     companion object {
-        fun of(value: Any): CreateSandboxesByNameForkV3RequestKeepLastSnapshotsObjectExpiration = Value(value)
-        fun of(value: Long): CreateSandboxesByNameForkV3RequestKeepLastSnapshotsObjectExpiration = LongValue(value)
+        fun of(value: Any): CreateSandboxesByNameForkV3RequestKeepLastSnapshotsObjectExpiration =
+            Value(value)
+
+        fun of(value: Long): CreateSandboxesByNameForkV3RequestKeepLastSnapshotsObjectExpiration =
+            LongValue(value)
     }
 }
 
-/**
- * Match on the request path. Comparison is case-sensitive.
- */
+/** Match on the request path. Comparison is case-sensitive. */
 data class CreateSandboxesByNameForkV3RequestNetworkPolicyWithModeInjectionRulesItemMatchPath(
     /**
-     * Match the value exactly. Case-sensitive for paths, header values, and methods; case-insensitive for domains and
-     * header keys.
+     * Match the value exactly. Case-sensitive for paths, header values, and methods;
+     * case-insensitive for domains and header keys.
      */
     val exact: String? = null,
-    /**
-     * Match values that start with the given prefix.
-     */
-    val startsWith: String? = null
+    /** Match values that start with the given prefix. */
+    val startsWith: String? = null,
 ) : SdkResource()
 
-/**
- * Matcher for the entry key (header name or query key).
- */
+/** Matcher for the entry key (header name or query key). */
 data class CreateSandboxesByNameForkV3RequestNetworkPolicyWithModeInjectionRulesItemMatchQueryStringItemKey(
     /**
-     * Match the value exactly. Case-sensitive for paths, header values, and methods; case-insensitive for domains and
-     * header keys.
+     * Match the value exactly. Case-sensitive for paths, header values, and methods;
+     * case-insensitive for domains and header keys.
      */
     val exact: String? = null,
-    /**
-     * Match values that start with the given prefix.
-     */
-    val startsWith: String? = null
+    /** Match values that start with the given prefix. */
+    val startsWith: String? = null,
 ) : SdkResource()
 
-/**
- * Matcher for the entry value.
- */
+/** Matcher for the entry value. */
 data class CreateSandboxesByNameForkV3RequestNetworkPolicyWithModeInjectionRulesItemMatchQueryStringItemValue(
     /**
-     * Match the value exactly. Case-sensitive for paths, header values, and methods; case-insensitive for domains and
-     * header keys.
+     * Match the value exactly. Case-sensitive for paths, header values, and methods;
+     * case-insensitive for domains and header keys.
      */
     val exact: String? = null,
-    /**
-     * Match values that start with the given prefix.
-     */
-    val startsWith: String? = null
+    /** Match values that start with the given prefix. */
+    val startsWith: String? = null,
 ) : SdkResource()
 
 data class CreateSandboxesByNameForkV3RequestNetworkPolicyWithModeInjectionRulesItemMatchQueryStringItem(
-    /**
-     * Matcher for the entry key (header name or query key).
-     */
-    val key: CreateSandboxesByNameForkV3RequestNetworkPolicyWithModeInjectionRulesItemMatchQueryStringItemKey? = null,
-    /**
-     * Matcher for the entry value.
-     */
-    val value: CreateSandboxesByNameForkV3RequestNetworkPolicyWithModeInjectionRulesItemMatchQueryStringItemValue? =
-        null
+    /** Matcher for the entry key (header name or query key). */
+    val key:
+        CreateSandboxesByNameForkV3RequestNetworkPolicyWithModeInjectionRulesItemMatchQueryStringItemKey? =
+        null,
+    /** Matcher for the entry value. */
+    val value:
+        CreateSandboxesByNameForkV3RequestNetworkPolicyWithModeInjectionRulesItemMatchQueryStringItemValue? =
+        null,
 ) : SdkResource()
 
-/**
- * Matcher for the entry key (header name or query key).
- */
+/** Matcher for the entry key (header name or query key). */
 data class CreateSandboxesByNameForkV3RequestNetworkPolicyWithModeInjectionRulesItemMatchHeadersItemKey(
     /**
-     * Match the value exactly. Case-sensitive for paths, header values, and methods; case-insensitive for domains and
-     * header keys.
+     * Match the value exactly. Case-sensitive for paths, header values, and methods;
+     * case-insensitive for domains and header keys.
      */
     val exact: String? = null,
-    /**
-     * Match values that start with the given prefix.
-     */
-    val startsWith: String? = null
+    /** Match values that start with the given prefix. */
+    val startsWith: String? = null,
 ) : SdkResource()
 
-/**
- * Matcher for the entry value.
- */
+/** Matcher for the entry value. */
 data class CreateSandboxesByNameForkV3RequestNetworkPolicyWithModeInjectionRulesItemMatchHeadersItemValue(
     /**
-     * Match the value exactly. Case-sensitive for paths, header values, and methods; case-insensitive for domains and
-     * header keys.
+     * Match the value exactly. Case-sensitive for paths, header values, and methods;
+     * case-insensitive for domains and header keys.
      */
     val exact: String? = null,
-    /**
-     * Match values that start with the given prefix.
-     */
-    val startsWith: String? = null
+    /** Match values that start with the given prefix. */
+    val startsWith: String? = null,
 ) : SdkResource()
 
 data class CreateSandboxesByNameForkV3RequestNetworkPolicyWithModeInjectionRulesItemMatchHeadersItem(
-    /**
-     * Matcher for the entry key (header name or query key).
-     */
-    val key: CreateSandboxesByNameForkV3RequestNetworkPolicyWithModeInjectionRulesItemMatchHeadersItemKey? = null,
-    /**
-     * Matcher for the entry value.
-     */
-    val value: CreateSandboxesByNameForkV3RequestNetworkPolicyWithModeInjectionRulesItemMatchHeadersItemValue? = null
+    /** Matcher for the entry key (header name or query key). */
+    val key:
+        CreateSandboxesByNameForkV3RequestNetworkPolicyWithModeInjectionRulesItemMatchHeadersItemKey? =
+        null,
+    /** Matcher for the entry value. */
+    val value:
+        CreateSandboxesByNameForkV3RequestNetworkPolicyWithModeInjectionRulesItemMatchHeadersItemValue? =
+        null,
 ) : SdkResource()
 
 /**
- * Optional L7 match. When provided, the injection rule only applies to requests that satisfy every specified dimension.
- * When multiple injection rules target the same domain they are evaluated in order and the first match wins; a rule
- * without `match` matches any request and shadows later rules for the same domain.
+ * Optional L7 match. When provided, the injection rule only applies to requests that satisfy every
+ * specified dimension. When multiple injection rules target the same domain they are evaluated in
+ * order and the first match wins; a rule without `match` matches any request and shadows later
+ * rules for the same domain.
  */
 data class CreateSandboxesByNameForkV3RequestNetworkPolicyWithModeInjectionRulesItemMatch(
-    /**
-     * Match on the request path. Comparison is case-sensitive.
-     */
-    val path: CreateSandboxesByNameForkV3RequestNetworkPolicyWithModeInjectionRulesItemMatchPath? = null,
-    /**
-     * HTTP methods to match. Any single match succeeds (OR semantics).
-     */
+    /** Match on the request path. Comparison is case-sensitive. */
+    val path: CreateSandboxesByNameForkV3RequestNetworkPolicyWithModeInjectionRulesItemMatchPath? =
+        null,
+    /** HTTP methods to match. Any single match succeeds (OR semantics). */
     val method: List<String>? = null,
     /**
-     * Query-string entry matchers. Multiple entries are ANDed. Query parameter names and values are both compared
-     * case-sensitively (RFC 3986). When a request has multiple values for the same key, any matching value satisfies
-     * the matcher.
+     * Query-string entry matchers. Multiple entries are ANDed. Query parameter names and values are
+     * both compared case-sensitively (RFC 3986). When a request has multiple values for the same
+     * key, any matching value satisfies the matcher.
      */
-    val queryString: List<CreateSandboxesByNameForkV3RequestNetworkPolicyWithModeInjectionRulesItemMatchQueryStringItem>? =
+    val queryString:
+        List<
+            CreateSandboxesByNameForkV3RequestNetworkPolicyWithModeInjectionRulesItemMatchQueryStringItem
+        >? =
         null,
     /**
-     * Header matchers. Multiple entries are ANDed. Header names are compared case-insensitively (RFC 9110); header
-     * values are compared case-sensitively. When a request has multiple values for the same header, any matching value
-     * satisfies the matcher.
+     * Header matchers. Multiple entries are ANDed. Header names are compared case-insensitively
+     * (RFC 9110); header values are compared case-sensitively. When a request has multiple values
+     * for the same header, any matching value satisfies the matcher.
      */
-    val headers: List<CreateSandboxesByNameForkV3RequestNetworkPolicyWithModeInjectionRulesItemMatchHeadersItem>? = null
+    val headers:
+        List<
+            CreateSandboxesByNameForkV3RequestNetworkPolicyWithModeInjectionRulesItemMatchHeadersItem
+        >? =
+        null,
 ) : SdkResource()
 
 data class CreateSandboxesByNameForkV3RequestNetworkPolicyWithModeInjectionRulesItem(
     /**
-     * The domain (or pattern) of requests to add headers for. Supports wildcards like *.example.com.
+     * The domain (or pattern) of requests to add headers for. Supports wildcards like
+     * *.example.com.
      */
     val domain: String,
     /**
-     * HTTP headers to inject into requests for this domain. Existing headers with the same name will be overridden.
+     * HTTP headers to inject into requests for this domain. Existing headers with the same name
+     * will be overridden.
      */
     val headers: Map<String, String>,
     /**
-     * Optional L7 match. When provided, the injection rule only applies to requests that satisfy every specified
-     * dimension. When multiple injection rules target the same domain they are evaluated in order and the first match
-     * wins; a rule without `match` matches any request and shadows later rules for the same domain.
+     * Optional L7 match. When provided, the injection rule only applies to requests that satisfy
+     * every specified dimension. When multiple injection rules target the same domain they are
+     * evaluated in order and the first match wins; a rule without `match` matches any request and
+     * shadows later rules for the same domain.
      */
-    val match: CreateSandboxesByNameForkV3RequestNetworkPolicyWithModeInjectionRulesItemMatch? = null
+    val match: CreateSandboxesByNameForkV3RequestNetworkPolicyWithModeInjectionRulesItemMatch? =
+        null,
 ) : SdkResource()
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class CreateSandboxesByNameForkV3RequestNetworkPolicyWithMode(
     /**
-     * The network access policy mode. Use \"allow-all\" to permit all outbound traffic. Use \"deny-all\" to block all
-     * outbound traffic. Use \"custom\" to specify explicit allow/deny rules.
+     * The network access policy mode. Use \"allow-all\" to permit all outbound traffic. Use
+     * \"deny-all\" to block all outbound traffic. Use \"custom\" to specify explicit allow/deny
+     * rules.
      */
     val mode: CreateSandboxesByNameForkV3RequestNetworkPolicyWithModeModeEnum,
     /**
-     * List of domain names the sandbox is allowed to connect to. Only applies when mode is \"custom\". Supports
-     * wildcard patterns (e.g., \"*.example.com\" matches all subdomains).
+     * List of domain names the sandbox is allowed to connect to. Only applies when mode is
+     * \"custom\". Supports wildcard patterns (e.g., \"*.example.com\" matches all subdomains).
      */
     val allowedDomains: List<String>? = null,
     /**
-     * List of IP address ranges (in CIDR notation) the sandbox is allowed to connect to. Traffic to these addresses
-     * bypasses domain-based restrictions.
+     * List of IP address ranges (in CIDR notation) the sandbox is allowed to connect to. Traffic to
+     * these addresses bypasses domain-based restrictions.
      */
     @JsonProperty("allowedCIDRs") val allowedCidrs: List<String>? = null,
     /**
-     * List of IP address ranges (in CIDR notation) the sandbox is blocked from connecting to. These rules take
-     * precedence over all allowed rules.
+     * List of IP address ranges (in CIDR notation) the sandbox is blocked from connecting to. These
+     * rules take precedence over all allowed rules.
      */
     @JsonProperty("deniedCIDRs") val deniedCidrs: List<String>? = null,
     /**
-     * HTTP header injection rules for outgoing requests matching specific domains. Traffic to matching domains will be
-     * intercepted instead of proxied through encrypted connections.
+     * HTTP header injection rules for outgoing requests matching specific domains. Traffic to
+     * matching domains will be intercepted instead of proxied through encrypted connections.
      */
-    val injectionRules: List<CreateSandboxesByNameForkV3RequestNetworkPolicyWithModeInjectionRulesItem>? = null
+    val injectionRules:
+        List<CreateSandboxesByNameForkV3RequestNetworkPolicyWithModeInjectionRulesItem>? =
+        null,
 ) : SdkResource(), CreateSandboxesByNameForkV3RequestNetworkPolicy
 
 /**
- * The network access policy mode. Use \"allow-all\" to permit all outbound traffic. Use \"deny-all\" to block all
- * outbound traffic. Use \"custom\" to specify explicit allow/deny rules.
+ * The network access policy mode. Use \"allow-all\" to permit all outbound traffic. Use
+ * \"deny-all\" to block all outbound traffic. Use \"custom\" to specify explicit allow/deny rules.
  */
-class CreateSandboxesByNameForkV3RequestNetworkPolicyWithModeModeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class CreateSandboxesByNameForkV3RequestNetworkPolicyWithModeModeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is CreateSandboxesByNameForkV3RequestNetworkPolicyWithModeModeEnum && value == other.value
+        other is CreateSandboxesByNameForkV3RequestNetworkPolicyWithModeModeEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val ALLOW_ALL = CreateSandboxesByNameForkV3RequestNetworkPolicyWithModeModeEnum("allow-all")
-        @JvmField val DENY_ALL = CreateSandboxesByNameForkV3RequestNetworkPolicyWithModeModeEnum("deny-all")
-        @JvmField val CUSTOM = CreateSandboxesByNameForkV3RequestNetworkPolicyWithModeModeEnum("custom")
-        @JvmField val DEFAULT_ALLOW = CreateSandboxesByNameForkV3RequestNetworkPolicyWithModeModeEnum("default-allow")
-        @JvmField val DEFAULT_DENY = CreateSandboxesByNameForkV3RequestNetworkPolicyWithModeModeEnum("default-deny")
+        @JvmField
+        val ALLOW_ALL = CreateSandboxesByNameForkV3RequestNetworkPolicyWithModeModeEnum("allow-all")
+        @JvmField
+        val DENY_ALL = CreateSandboxesByNameForkV3RequestNetworkPolicyWithModeModeEnum("deny-all")
+        @JvmField
+        val CUSTOM = CreateSandboxesByNameForkV3RequestNetworkPolicyWithModeModeEnum("custom")
+        @JvmField
+        val DEFAULT_ALLOW =
+            CreateSandboxesByNameForkV3RequestNetworkPolicyWithModeModeEnum("default-allow")
+        @JvmField
+        val DEFAULT_DENY =
+            CreateSandboxesByNameForkV3RequestNetworkPolicyWithModeModeEnum("default-deny")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CreateSandboxesByNameForkV3RequestNetworkPolicyWithModeModeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            CreateSandboxesByNameForkV3RequestNetworkPolicyWithModeModeEnum(value)
     }
 }
 
 data class CreateSandboxesByNameForkV3RequestNetworkPolicyWithAllowSubnets(
     val allow: List<String>? = null,
-    val deny: List<String>? = null
+    val deny: List<String>? = null,
 ) : SdkResource()
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class CreateSandboxesByNameForkV3RequestNetworkPolicyWithAllow(
     val allow: CreateSandboxesByNameForkV3RequestNetworkPolicyWithAllowAllow? = null,
-    val subnets: CreateSandboxesByNameForkV3RequestNetworkPolicyWithAllowSubnets? = null
+    val subnets: CreateSandboxesByNameForkV3RequestNetworkPolicyWithAllowSubnets? = null,
 ) : SdkResource(), CreateSandboxesByNameForkV3RequestNetworkPolicy
 
 @JsonTypeInfo(use = JsonTypeInfo.Id.DEDUCTION)
 @JsonSubTypes(
     JsonSubTypes.Type(value = CreateSandboxesByNameForkV3RequestNetworkPolicyWithMode::class),
-    JsonSubTypes.Type(value = CreateSandboxesByNameForkV3RequestNetworkPolicyWithAllow::class)
+    JsonSubTypes.Type(value = CreateSandboxesByNameForkV3RequestNetworkPolicyWithAllow::class),
 )
 sealed interface CreateSandboxesByNameForkV3RequestNetworkPolicy
 
-@JsonDeserialize(using = CreateSandboxesByNameForkV3RequestNetworkPolicyWithAllowAllow.Deserializer::class)
+@JsonDeserialize(
+    using = CreateSandboxesByNameForkV3RequestNetworkPolicyWithAllowAllow.Deserializer::class
+)
 sealed interface CreateSandboxesByNameForkV3RequestNetworkPolicyWithAllowAllow {
     /** Chooses the branch this payload is shaped like. */
-    class Deserializer : JsonDeserializer<CreateSandboxesByNameForkV3RequestNetworkPolicyWithAllowAllow>() {
+    class Deserializer :
+        JsonDeserializer<CreateSandboxesByNameForkV3RequestNetworkPolicyWithAllowAllow>() {
         override fun deserialize(
             parser: JsonParser,
             context: DeserializationContext,
@@ -381,28 +406,39 @@ sealed interface CreateSandboxesByNameForkV3RequestNetworkPolicyWithAllowAllow {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isArray -> ListValue(mapper.convertValue(node, object : TypeReference<List<String>>() {}))
-                node.isObject -> MapValue(
-                    mapper.convertValue(node, object : TypeReference<Map<String, List<Map<String, Any>>>>() {})
-                )
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    CreateSandboxesByNameForkV3RequestNetworkPolicyWithAllowAllow::class.java,
-                    "no CreateSandboxesByNameForkV3RequestNetworkPolicyWithAllowAllow branch accepts this payload")
+                node.isArray ->
+                    ListValue(mapper.convertValue(node, object : TypeReference<List<String>>() {}))
+                node.isObject ->
+                    MapValue(
+                        mapper.convertValue(
+                            node,
+                            object : TypeReference<Map<String, List<Map<String, Any>>>>() {},
+                        )
+                    )
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        CreateSandboxesByNameForkV3RequestNetworkPolicyWithAllowAllow::class.java,
+                        "no CreateSandboxesByNameForkV3RequestNetworkPolicyWithAllowAllow branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class ListValue(@get:JsonValue val value: List<String>) : CreateSandboxesByNameForkV3RequestNetworkPolicyWithAllowAllow
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class ListValue(@get:JsonValue val value: List<String>) :
+        CreateSandboxesByNameForkV3RequestNetworkPolicyWithAllowAllow
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class MapValue(
-        @get:JsonValue val value: Map<String, List<Map<String, Any>>>
-    ) : CreateSandboxesByNameForkV3RequestNetworkPolicyWithAllowAllow
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class MapValue(@get:JsonValue val value: Map<String, List<Map<String, Any>>>) :
+        CreateSandboxesByNameForkV3RequestNetworkPolicyWithAllowAllow
 
     companion object {
-        fun of(value: List<String>): CreateSandboxesByNameForkV3RequestNetworkPolicyWithAllowAllow = ListValue(value)
+        fun of(value: List<String>): CreateSandboxesByNameForkV3RequestNetworkPolicyWithAllowAllow =
+            ListValue(value)
+
         fun of(
             value: Map<String, List<Map<String, Any>>>
         ): CreateSandboxesByNameForkV3RequestNetworkPolicyWithAllowAllow = MapValue(value)

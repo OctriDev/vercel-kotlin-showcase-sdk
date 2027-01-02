@@ -6,15 +6,14 @@ package dev.octri.showcase.vercel.models
 import com.fasterxml.jackson.annotation.JsonCreator
 import com.fasterxml.jackson.annotation.JsonValue
 
-/**
- * The version of the microfrontends config schema.
- */
-class GetMicrofrontendsConfigForProjectResponseConfigVersionEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The version of the microfrontends config schema. */
+class GetMicrofrontendsConfigForProjectResponseConfigVersionEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is GetMicrofrontendsConfigForProjectResponseConfigVersionEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -22,6 +21,8 @@ class GetMicrofrontendsConfigForProjectResponseConfigVersionEnum private constru
         @JvmField val V1 = GetMicrofrontendsConfigForProjectResponseConfigVersionEnum("1")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = GetMicrofrontendsConfigForProjectResponseConfigVersionEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            GetMicrofrontendsConfigForProjectResponseConfigVersionEnum(value)
     }
 }

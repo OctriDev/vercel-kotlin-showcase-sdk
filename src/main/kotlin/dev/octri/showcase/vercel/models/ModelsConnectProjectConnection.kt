@@ -8,129 +8,107 @@ import com.fasterxml.jackson.annotation.JsonValue
 import dev.octri.showcase.vercel.SdkResource
 
 /**
- * A connection between a connector and a Vercel project, including the environments where the connector is enabled.
+ * A connection between a connector and a Vercel project, including the environments where the
+ * connector is enabled.
  */
 data class ConnectProjectConnection(
-    /**
-     * Stable `scl_` connector ID, even when the request used a UID.
-     */
+    /** Stable `scl_` connector ID, even when the request used a UID. */
     val connectorId: String,
-    /**
-     * Time when the project connection was created, in epoch milliseconds.
-     */
+    /** Time when the project connection was created, in epoch milliseconds. */
     val createdAt: Double,
-    /**
-     * Environments where the connector is enabled for the project.
-     */
+    /** Environments where the connector is enabled for the project. */
     val enabledEnvironments: List<ConnectProjectConnectionEnabledEnvironmentsItemEnum>,
-    /**
-     * Vercel project connected to the connector.
-     */
+    /** Vercel project connected to the connector. */
     val project: ConnectProjectConnectionProject,
-    /**
-     * Time when the project connection was last updated, in epoch milliseconds.
-     */
-    val updatedAt: Double
+    /** Time when the project connection was last updated, in epoch milliseconds. */
+    val updatedAt: Double,
 ) : SdkResource()
 
-class ConnectProjectConnectionEnabledEnvironmentsItemEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class ConnectProjectConnectionEnabledEnvironmentsItemEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is ConnectProjectConnectionEnabledEnvironmentsItemEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val DEVELOPMENT = ConnectProjectConnectionEnabledEnvironmentsItemEnum("development")
+        @JvmField
+        val DEVELOPMENT = ConnectProjectConnectionEnabledEnvironmentsItemEnum("development")
         @JvmField val PREVIEW = ConnectProjectConnectionEnabledEnvironmentsItemEnum("preview")
         @JvmField val PRODUCTION = ConnectProjectConnectionEnabledEnvironmentsItemEnum("production")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ConnectProjectConnectionEnabledEnvironmentsItemEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = ConnectProjectConnectionEnabledEnvironmentsItemEnum(value)
     }
 }
 
-/**
- * Incoming trigger configuration. Only present when enabled.
- */
+/** Incoming trigger configuration. Only present when enabled. */
 data class ConnectTriggerConfiguration(
-    /**
-     * Whether incoming triggers are enabled for the connector.
-     */
+    /** Whether incoming triggers are enabled for the connector. */
     val enabled: Boolean
 ) : SdkResource()
 
 /**
- * Destinations that incoming triggers should be forwarded to. Limited to 3 entries. Set the initial destination with
- * `triggerDestination` during creation. Replace the complete set with `PATCH
+ * Destinations that incoming triggers should be forwarded to. Limited to 3 entries. Set the initial
+ * destination with `triggerDestination` during creation. Replace the complete set with `PATCH
  * /v1/connect/connectors/{connector}/trigger-destinations`.
  */
 data class ConnectTriggerDestination(
-    /**
-     * Vercel project that receives matching trigger requests.
-     */
+    /** Vercel project that receives matching trigger requests. */
     val projectId: String,
-    /**
-     * Git branch used to select a preview deployment.
-     */
+    /** Git branch used to select a preview deployment. */
     val branch: String? = null,
     /**
-     * Stable custom-environment ID to route this destination to. Mutually exclusive with `branch`; omitted destinations
-     * keep the legacy production behavior.
+     * Stable custom-environment ID to route this destination to. Mutually exclusive with `branch`;
+     * omitted destinations keep the legacy production behavior.
      */
     val customEnvironmentId: String? = null,
-    /**
-     * Route path that receives the forwarded trigger request.
-     */
-    val path: String? = null
+    /** Route path that receives the forwarded trigger request. */
+    val path: String? = null,
 ) : SdkResource()
 
-/**
- * Connector fields to update.
- */
+/** Connector fields to update. */
 data class ConnectUpdateConnectorRequest(
-    /**
-     * Whether the triggers are enabled for this connector.
-     */
+    /** Whether the triggers are enabled for this connector. */
     val triggers: Boolean? = null,
     /**
-     * Plaintext verification inputs, validated by the trigger driver and encrypted into stored triggerData. An empty
-     * object makes no changes.
+     * Plaintext verification inputs, validated by the trigger driver and encrypted into stored
+     * triggerData. An empty object makes no changes.
      */
     val triggerVerificationInput: Map<String, Any>? = null,
     /**
-     * Additional registration inputs, validated by the trigger driver. Requires triggers: true. Shared verification
-     * credentials are read from triggerData.
+     * Additional registration inputs, validated by the trigger driver. Requires triggers: true.
+     * Shared verification credentials are read from triggerData.
      */
     val triggerRegistrationInput: Map<String, Any>? = null,
-    /**
-     * Default trigger events for this connector.
-     */
+    /** Default trigger events for this connector. */
     val events: List<String>? = null,
-    /**
-     * Provider configuration fields to update.
-     */
+    /** Provider configuration fields to update. */
     val data: ConnectConnectorUpdateData? = null,
     /**
-     * SHA-1 digest of a PNG or JPEG icon that is at least 640 by 640 pixels. This field does not accept a URL or image
-     * bytes. First compute the digest and upload the raw image with POST /v2/files. Send `Content-Length` and the same
-     * 40-character digest in `x-vercel-digest`. Then set `icon` to that digest. ```js import { createHash } from
-     * 'node:crypto'; import { readFile } from 'node:fs/promises'; const VERCEL_TOKEN = process.env.VERCEL_TOKEN; const
-     * connectorId = 'scl_...'; const…
+     * SHA-1 digest of a PNG or JPEG icon that is at least 640 by 640 pixels. This field does not
+     * accept a URL or image bytes. First compute the digest and upload the raw image with POST
+     * /v2/files. Send `Content-Length` and the same 40-character digest in `x-vercel-digest`. Then
+     * set `icon` to that digest. ```js import { createHash } from 'node:crypto'; import { readFile
+     * } from 'node:fs/promises'; const VERCEL_TOKEN = process.env.VERCEL_TOKEN; const connectorId =
+     * 'scl_...'; const…
      */
     val icon: String? = null,
     val backgroundColor: String? = null,
     val accentColor: String? = null,
     /**
-     * Full team-scoped UID, such as `slack/my-bot`. It cannot contain whitespace, `%`, `#`, control characters, or
-     * Vercel-owned namespaces. Changing it breaks callers that use the old UID. The stable connector ID does not
-     * change.
+     * Full team-scoped UID, such as `slack/my-bot`. It cannot contain whitespace, `%`, `#`, control
+     * characters, or Vercel-owned namespaces. Changing it breaks callers that use the old UID. The
+     * stable connector ID does not change.
      */
     val uid: String? = null,
     /**
-     * Display name for the connector. It is trimmed and cannot be empty or contain control characters.
+     * Display name for the connector. It is trimmed and cannot be empty or contain control
+     * characters.
      */
-    val name: String? = null
+    val name: String? = null,
 ) : SdkResource()

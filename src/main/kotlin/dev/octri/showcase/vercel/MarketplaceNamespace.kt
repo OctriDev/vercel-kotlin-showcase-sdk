@@ -20,9 +20,9 @@ import kotlin.Deprecated
 
 class MarketplaceNamespace(private val clientConfig: ClientConfig) {
     /**
-     * Updates an integration installation's status, external identifier, billing plan, or notification. Supply only the
-     * fields you want to change; `status` must use one of the listed installation states, and sending `null` for
-     * `notification` clears it.
+     * Updates an integration installation's status, external identifier, billing plan, or
+     * notification. Supply only the fields you want to change; `status` must use one of the listed
+     * installation states, and sending `null` for `notification` clears it.
      *
      * This endpoint updates an integration installation.
      */
@@ -30,9 +30,10 @@ class MarketplaceNamespace(private val clientConfig: ClientConfig) {
         integrationConfigurationId: String,
         status: UpdateInstallationStatusEnum? = null,
         externalId: String? = null,
-        billingPlan: dev.octri.showcase.vercel.methods.Marketplace.UpdateInstallationBillingPlan? = null,
+        billingPlan: dev.octri.showcase.vercel.methods.Marketplace.UpdateInstallationBillingPlan? =
+            null,
         notification: UpdateInstallationRequestNotification? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return dev.octri.showcase.vercel.methods.Marketplace.updateInstallation(
             clientConfig,
@@ -41,90 +42,95 @@ class MarketplaceNamespace(private val clientConfig: ClientConfig) {
             externalId,
             billingPlan,
             notification,
-            options
+            options,
         )
     }
 
     /**
-     * Retrieves account contact information and the team name associated with an integration installation. Use the
-     * installation identifier to look up the best available contact, which can change as team members and their roles
-     * change.
+     * Retrieves account contact information and the team name associated with an integration
+     * installation. Use the installation identifier to look up the best available contact, which
+     * can change as team members and their roles change.
      *
      * Fetches the best account or user’s contact info
      */
     suspend fun getAccountInfo(
         integrationConfigurationId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.vercel.methods.Marketplace.GetAccountInfoResponse {
         return dev.octri.showcase.vercel.methods.Marketplace.getAccountInfo(
             clientConfig,
             integrationConfigurationId,
-            options
+            options,
         )
     }
 
     /**
-     * Retrieves the role and other available information for a member of an integration installation. Use the member's
-     * user ID from the SSO OIDC token's `user_id` claim to identify the member.
+     * Retrieves the role and other available information for a member of an integration
+     * installation. Use the member's user ID from the SSO OIDC token's `user_id` claim to identify
+     * the member.
      *
-     * Returns the member role and other information for a given member ID ("user_id" claim in the SSO OIDC token).
+     * Returns the member role and other information for a given member ID ("user_id" claim in the
+     * SSO OIDC token).
      */
     suspend fun getMember(
         integrationConfigurationId: String,
         memberId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.vercel.methods.Marketplace.GetMemberResponse {
         return dev.octri.showcase.vercel.methods.Marketplace.getMember(
             clientConfig,
             integrationConfigurationId,
             memberId,
-            options
+            options,
         )
     }
 
     /**
-     * Rotates an installation credential by issuing a replacement access token. Authenticate with the credential being
-     * replaced and the integration's client secret; the previous credential remains valid until you explicitly revoke
-     * it, so store the replacement before completing that step.
+     * Rotates an installation credential by issuing a replacement access token. Authenticate with
+     * the credential being replaced and the integration's client secret; the previous credential
+     * remains valid until you explicitly revoke it, so store the replacement before completing that
+     * step.
      *
-     * Issues a replacement access token for an installation, so a partner can rotate a credential it believes is
-     * compromised without the customer having to reinstall. Authenticated by the credential being replaced plus the
-     * integration's client secret: a leaked access token on its own cannot rotate itself, which would otherwise let an
-     * attacker take over the installation and lock the partner out. The previous credential intentionally stays valid
-     * so in-flight requests keep working.…
+     * Issues a replacement access token for an installation, so a partner can rotate a credential
+     * it believes is compromised without the customer having to reinstall. Authenticated by the
+     * credential being replaced plus the integration's client secret: a leaked access token on its
+     * own cannot rotate itself, which would otherwise let an attacker take over the installation
+     * and lock the partner out. The previous credential intentionally stays valid so in-flight
+     * requests keep working.…
      */
     suspend fun rotateInstallationCredential(
         integrationConfigurationId: String,
         clientSecret: String,
         clientId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.vercel.methods.Marketplace.RotateInstallationCredentialResponse {
         return dev.octri.showcase.vercel.methods.Marketplace.rotateInstallationCredential(
             clientConfig,
             integrationConfigurationId,
             clientSecret,
             clientId,
-            options
+            options,
         )
     }
 
     /**
-     * Revokes a superseded credential for an integration installation after you have rotated it. Authenticate with a
-     * live installation credential and the integration's client secret, then name the old credential in the request
-     * body; the last live credential cannot be revoked.
+     * Revokes a superseded credential for an integration installation after you have rotated it.
+     * Authenticate with a live installation credential and the integration's client secret, then
+     * name the old credential in the request body; the last live credential cannot be revoked.
      *
-     * Retires a superseded installation credential, so a partner can complete a rotation it started with `POST
-     * /credentials/rotate` — the leaked credential stops working without the customer having to reinstall.
-     * Authenticated by a live installation credential plus the integration's client secret. The credential to retire is
-     * named in the body rather than being the one that authenticates, so the ordinary flow is: rotate, store the
-     * replacement, then authenticate with the replacement…
+     * Retires a superseded installation credential, so a partner can complete a rotation it started
+     * with `POST /credentials/rotate` — the leaked credential stops working without the customer
+     * having to reinstall. Authenticated by a live installation credential plus the integration's
+     * client secret. The credential to retire is named in the body rather than being the one that
+     * authenticates, so the ordinary flow is: rotate, store the replacement, then authenticate with
+     * the replacement…
      */
     suspend fun revokeInstallationCredential(
         integrationConfigurationId: String,
         token: String,
         clientSecret: String,
         clientId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.vercel.methods.Marketplace.RevokeInstallationCredentialResponse {
         return dev.octri.showcase.vercel.methods.Marketplace.revokeInstallationCredential(
             clientConfig,
@@ -132,98 +138,104 @@ class MarketplaceNamespace(private val clientConfig: ClientConfig) {
             token,
             clientSecret,
             clientId,
-            options
+            options,
         )
     }
 
     /**
-     * Submits an event to notify Vercel about a change to an installation or one of its resources. Send an installation
-     * update when its billing plan changes outside Vercel, or a resource update when a linked resource's state changes;
-     * Vercel uses its read APIs to retrieve the updated state.
+     * Submits an event to notify Vercel about a change to an installation or one of its resources.
+     * Send an installation update when its billing plan changes outside Vercel, or a resource
+     * update when a linked resource's state changes; Vercel uses its read APIs to retrieve the
+     * updated state.
      *
-     * Partner notifies Vercel of any changes made to an Installation or a Resource. Vercel is expected to use
-     * `list-resources` and other read APIs to get the new state. `resource.updated` event should be dispatched when any
-     * state of a resource linked to Vercel is modified by the partner. `installation.updated` event should be
-     * dispatched when an installation's billing plan is changed via the provider instead of Vercel. Resource update use
-     * cases: - The user renames a database in the…
+     * Partner notifies Vercel of any changes made to an Installation or a Resource. Vercel is
+     * expected to use `list-resources` and other read APIs to get the new state. `resource.updated`
+     * event should be dispatched when any state of a resource linked to Vercel is modified by the
+     * partner. `installation.updated` event should be dispatched when an installation's billing
+     * plan is changed via the provider instead of Vercel. Resource update use cases: - The user
+     * renames a database in the…
      */
     suspend fun createEvent(
         integrationConfigurationId: String,
         event: CreateEventRequestEvent,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return dev.octri.showcase.vercel.methods.Marketplace.createEvent(
             clientConfig,
             integrationConfigurationId,
             event,
-            options
+            options,
         )
     }
 
     /**
-     * Lists the resources associated with an integration installation. Use the installation identifier to retrieve its
-     * resources, including each resource's partner and product identifiers and its name.
+     * Lists the resources associated with an integration installation. Use the installation
+     * identifier to retrieve its resources, including each resource's partner and product
+     * identifiers and its name.
      *
      * Get all resources for a given installation ID.
      */
     suspend fun getIntegrationResources(
         integrationConfigurationId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.vercel.methods.Marketplace.GetIntegrationResourcesResponse {
         return dev.octri.showcase.vercel.methods.Marketplace.getIntegrationResources(
             clientConfig,
             integrationConfigurationId,
-            options
+            options,
         )
     }
 
     /**
-     * Retrieves a resource associated with an integration installation by its partner-provided ID. Use both path
-     * identifiers to scope the lookup to the installation that owns the resource.
+     * Retrieves a resource associated with an integration installation by its partner-provided ID.
+     * Use both path identifiers to scope the lookup to the installation that owns the resource.
      *
      * Get a resource by its partner ID.
      */
     suspend fun getIntegrationResource(
         integrationConfigurationId: String,
         resourceId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.vercel.methods.Marketplace.GetIntegrationResourceResponse {
         return dev.octri.showcase.vercel.methods.Marketplace.getIntegrationResource(
             clientConfig,
             integrationConfigurationId,
             resourceId,
-            options
+            options,
         )
     }
 
     /**
-     * Deletes a resource owned by an installation. Use `integrationConfigurationId` and `resourceId` to identify the
-     * installation and resource to remove. A 204 response confirms the deletion without returning a response body.
+     * Deletes a resource owned by an installation. Use `integrationConfigurationId` and
+     * `resourceId` to identify the installation and resource to remove. A 204 response confirms the
+     * deletion without returning a response body.
      *
      * Delete a resource owned by the selected installation ID.
      */
     suspend fun deleteIntegrationResource(
         integrationConfigurationId: String,
         resourceId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return dev.octri.showcase.vercel.methods.Marketplace.deleteIntegrationResource(
             clientConfig,
             integrationConfigurationId,
             resourceId,
-            options
+            options,
         )
     }
 
     /**
-     * Imports or upserts a resource into an integration installation, including resources created independently in the
-     * provider's system. Use this operation to synchronize an existing resource to Vercel; for a user-initiated import,
-     * call it before redirecting the user back to Vercel.
+     * Imports or upserts a resource into an integration installation, including resources created
+     * independently in the provider's system. Use this operation to synchronize an existing
+     * resource to Vercel; for a user-initiated import, call it before redirecting the user back to
+     * Vercel.
      *
-     * This endpoint imports (upserts) a resource to Vercel's installation. This may be needed if resources can be
-     * independently created on the partner's side and need to be synchronized to Vercel. When importing as part of the
-     * user-initiated import flow, call this endpoint before redirecting the user back to Vercel. See the Import
-     * existing resources flow for the full contract.
+     * This endpoint imports (upserts) a resource to Vercel's installation. This may be needed if
+     * resources can be independently created on the partner's side and need to be synchronized to
+     * Vercel. When importing as part of the user-initiated import flow, call this endpoint before
+     * redirecting the user back to Vercel. See the Import existing resources flow for the full
+     * contract.
      */
     suspend fun importResource(
         integrationConfigurationId: String,
@@ -233,12 +245,16 @@ class MarketplaceNamespace(private val clientConfig: ClientConfig) {
         status: ImportResourceStatusEnum,
         ownership: ImportResourceOwnershipEnum? = null,
         metadata: Map<String, Any>? = null,
-        billingPlan: dev.octri.showcase.vercel.methods.Marketplace.ImportResourceBillingPlan? = null,
-        notification: dev.octri.showcase.vercel.methods.Marketplace.ImportResourceNotification? = null,
+        billingPlan: dev.octri.showcase.vercel.methods.Marketplace.ImportResourceBillingPlan? =
+            null,
+        notification: dev.octri.showcase.vercel.methods.Marketplace.ImportResourceNotification? =
+            null,
         extras: Map<String, Any>? = null,
-        secrets: List<dev.octri.showcase.vercel.methods.Marketplace.ImportResourceSecretsItem>? = null,
-        customClaims: dev.octri.showcase.vercel.methods.Marketplace.ImportResourceCustomClaims? = null,
-        options: RequestOptions? = null
+        secrets: List<dev.octri.showcase.vercel.methods.Marketplace.ImportResourceSecretsItem>? =
+            null,
+        customClaims: dev.octri.showcase.vercel.methods.Marketplace.ImportResourceCustomClaims? =
+            null,
+        options: RequestOptions? = null,
     ): dev.octri.showcase.vercel.methods.Marketplace.ImportResourceResponse {
         return dev.octri.showcase.vercel.methods.Marketplace.importResource(
             clientConfig,
@@ -254,16 +270,17 @@ class MarketplaceNamespace(private val clientConfig: ClientConfig) {
             extras,
             secrets,
             customClaims,
-            options
+            options,
         )
     }
 
     /**
-     * Updates selected properties of an existing resource in an integration installation. Send only the fields you want
-     * to change; use the path identifiers to target the resource within its installation.
+     * Updates selected properties of an existing resource in an integration installation. Send only
+     * the fields you want to change; use the path identifiers to target the resource within its
+     * installation.
      *
-     * This endpoint updates an existing resource in the installation. All parameters are optional, allowing partial
-     * updates.
+     * This endpoint updates an existing resource in the installation. All parameters are optional,
+     * allowing partial updates.
      */
     suspend fun updateResource(
         integrationConfigurationId: String,
@@ -272,12 +289,14 @@ class MarketplaceNamespace(private val clientConfig: ClientConfig) {
         name: String? = null,
         status: UpdateResourceStatusEnum? = null,
         metadata: Map<String, Any>? = null,
-        billingPlan: dev.octri.showcase.vercel.methods.Marketplace.UpdateResourceBillingPlan? = null,
+        billingPlan: dev.octri.showcase.vercel.methods.Marketplace.UpdateResourceBillingPlan? =
+            null,
         notification: UpdateResourceRequestNotification? = null,
         extras: Map<String, Any>? = null,
         secrets: UpdateResourceBodySecrets? = null,
-        customClaims: dev.octri.showcase.vercel.methods.Marketplace.UpdateResourceCustomClaims? = null,
-        options: RequestOptions? = null
+        customClaims: dev.octri.showcase.vercel.methods.Marketplace.UpdateResourceCustomClaims? =
+            null,
+        options: RequestOptions? = null,
     ): dev.octri.showcase.vercel.methods.Marketplace.UpdateResourceResponse {
         return dev.octri.showcase.vercel.methods.Marketplace.updateResource(
             clientConfig,
@@ -292,17 +311,18 @@ class MarketplaceNamespace(private val clientConfig: ClientConfig) {
             extras,
             secrets,
             customClaims,
-            options
+            options,
         )
     }
 
     /**
-     * Submits billing and usage data for an installation. Send the latest data at least daily, and ideally hourly,
-     * using the installation's billing period, billing entries, and usage metrics. Authorize the request with the
-     * installation's `credentials.access_token`.
+     * Submits billing and usage data for an installation. Send the latest data at least daily, and
+     * ideally hourly, using the installation's billing period, billing entries, and usage metrics.
+     * Authorize the request with the installation's `credentials.access_token`.
      *
-     * Sends the billing and usage data. The partner should do this at least once a day and ideally once per hour. Use
-     * the `credentials.access_token` we provided in the Upsert Installation body to authorize this request.
+     * Sends the billing and usage data. The partner should do this at least once a day and ideally
+     * once per hour. Use the `credentials.access_token` we provided in the Upsert Installation body
+     * to authorize this request.
      */
     suspend fun submitBillingData(
         integrationConfigurationId: String,
@@ -311,7 +331,7 @@ class MarketplaceNamespace(private val clientConfig: ClientConfig) {
         period: dev.octri.showcase.vercel.methods.Marketplace.SubmitBillingDataPeriod,
         billing: SubmitBillingDataBodyBilling,
         usage: List<dev.octri.showcase.vercel.methods.Marketplace.SubmitBillingDataUsageItem>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return dev.octri.showcase.vercel.methods.Marketplace.submitBillingData(
             clientConfig,
@@ -321,20 +341,22 @@ class MarketplaceNamespace(private val clientConfig: ClientConfig) {
             period,
             billing,
             usage,
-            options
+            options,
         )
     }
 
     /**
-     * Submits an invoice for an installation to the billing system for delivery to the customer. Include the invoice
-     * date, billing period, and invoice items; the resource must be eligible for the selected active subscription plan
-     * during that period. Send interim subscription usage data hourly before submitting the invoice.
+     * Submits an invoice for an installation to the billing system for delivery to the customer.
+     * Include the invoice date, billing period, and invoice items; the resource must be eligible
+     * for the selected active subscription plan during that period. Send interim subscription usage
+     * data hourly before submitting the invoice.
      *
-     * This endpoint allows the partner to submit an invoice to Vercel. The invoice is created in Vercel's billing
-     * system and sent to the customer. Depending on the type of billing plan, the invoice can be sent at a time of
-     * signup, at the start of the billing period, or at the end of the billing period. Use the
-     * `credentials.access_token` we provided in the Upsert Installation body to authorize this request. There are
-     * several limitations to the invoice submission: 1. A resource can…
+     * This endpoint allows the partner to submit an invoice to Vercel. The invoice is created in
+     * Vercel's billing system and sent to the customer. Depending on the type of billing plan, the
+     * invoice can be sent at a time of signup, at the start of the billing period, or at the end of
+     * the billing period. Use the `credentials.access_token` we provided in the Upsert Installation
+     * body to authorize this request. There are several limitations to the invoice submission: 1. A
+     * resource can…
      */
     suspend fun submitInvoice(
         integrationConfigurationId: String,
@@ -343,10 +365,11 @@ class MarketplaceNamespace(private val clientConfig: ClientConfig) {
         items: List<dev.octri.showcase.vercel.methods.Marketplace.SubmitInvoiceItemsItem>,
         externalId: String? = null,
         memo: String? = null,
-        discounts: List<dev.octri.showcase.vercel.methods.Marketplace.SubmitInvoiceDiscountsItem>? = null,
+        discounts: List<dev.octri.showcase.vercel.methods.Marketplace.SubmitInvoiceDiscountsItem>? =
+            null,
         final: Boolean? = null,
         test: dev.octri.showcase.vercel.methods.Marketplace.SubmitInvoiceTest? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.vercel.methods.Marketplace.SubmitInvoiceResponse {
         return dev.octri.showcase.vercel.methods.Marketplace.submitInvoice(
             clientConfig,
@@ -359,55 +382,63 @@ class MarketplaceNamespace(private val clientConfig: ClientConfig) {
             discounts,
             final,
             test,
-            options
+            options,
         )
     }
 
     /**
-     * Finalizes an installation after a customer requests uninstall and you have submitted any remaining invoices.
-     * Finalization indicates that you will submit no further invoices and allows uninstall to proceed after outstanding
-     * invoices are paid. Authorize the request with the installation's `credentials.access_token`.
+     * Finalizes an installation after a customer requests uninstall and you have submitted any
+     * remaining invoices. Finalization indicates that you will submit no further invoices and
+     * allows uninstall to proceed after outstanding invoices are paid. Authorize the request with
+     * the installation's `credentials.access_token`.
      *
-     * This endpoint allows the partner to mark an installation as finalized. This means you will not send any more
-     * invoices for the installation. Use this after a customer has requested uninstall and you have sent any remaining
-     * invoices. This will allow the uninstall process to proceed immediately after all invoices have been paid. Use the
-     * `credentials.access_token` we provided in the Upsert Installation body to authorize this request.
+     * This endpoint allows the partner to mark an installation as finalized. This means you will
+     * not send any more invoices for the installation. Use this after a customer has requested
+     * uninstall and you have sent any remaining invoices. This will allow the uninstall process to
+     * proceed immediately after all invoices have been paid. Use the `credentials.access_token` we
+     * provided in the Upsert Installation body to authorize this request.
      */
-    suspend fun finalizeInstallation(integrationConfigurationId: String, options: RequestOptions? = null): Unit {
+    suspend fun finalizeInstallation(
+        integrationConfigurationId: String,
+        options: RequestOptions? = null,
+    ): Unit {
         return dev.octri.showcase.vercel.methods.Marketplace.finalizeInstallation(
             clientConfig,
             integrationConfigurationId,
-            options
+            options,
         )
     }
 
     /**
-     * Retrieves invoice details and status for an installation. Use the installation and invoice identifiers to select
-     * the invoice, and use the returned state and timestamps to track its billing lifecycle. Consult billing events
-     * through webhooks when you need invoice event notifications.
+     * Retrieves invoice details and status for an installation. Use the installation and invoice
+     * identifiers to select the invoice, and use the returned state and timestamps to track its
+     * billing lifecycle. Consult billing events through webhooks when you need invoice event
+     * notifications.
      *
-     * Get Invoice details and status for a given invoice ID. See Billing Events with Webhooks documentation on how to
-     * receive invoice events. This endpoint is used to retrieve the invoice details.
+     * Get Invoice details and status for a given invoice ID. See Billing Events with Webhooks
+     * documentation on how to receive invoice events. This endpoint is used to retrieve the invoice
+     * details.
      */
     suspend fun getInvoice(
         integrationConfigurationId: String,
         invoiceId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.vercel.methods.Marketplace.GetInvoiceResponse {
         return dev.octri.showcase.vercel.methods.Marketplace.getInvoice(
             clientConfig,
             integrationConfigurationId,
             invoiceId,
-            options
+            options,
         )
     }
 
     /**
-     * Submits a refund request for an invoice previously created through the invoice submission operation. Provide the
-     * refund reason and amount along with the `refund` action. The requested amount cannot exceed the invoice total.
+     * Submits a refund request for an invoice previously created through the invoice submission
+     * operation. Provide the refund reason and amount along with the `refund` action. The requested
+     * amount cannot exceed the invoice total.
      *
-     * This endpoint allows the partner to request a refund for an invoice to Vercel. The invoice is created using the
-     * Submit Invoice API.
+     * This endpoint allows the partner to request a refund for an invoice to Vercel. The invoice is
+     * created using the Submit Invoice API.
      */
     suspend fun updateInvoice(
         integrationConfigurationId: String,
@@ -415,7 +446,7 @@ class MarketplaceNamespace(private val clientConfig: ClientConfig) {
         action: UpdateInvoiceActionEnum,
         reason: String,
         total: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return dev.octri.showcase.vercel.methods.Marketplace.updateInvoice(
             clientConfig,
@@ -424,47 +455,53 @@ class MarketplaceNamespace(private val clientConfig: ClientConfig) {
             action,
             reason,
             total,
-            options
+            options,
         )
     }
 
     /**
-     * Submits prepayment credit balances for an installation. Send the latest balances at least daily, and ideally
-     * hourly, so the billing system can use their USD values to evaluate automatic purchase thresholds. Authorize the
-     * request with the installation's `credentials.access_token`.
+     * Submits prepayment credit balances for an installation. Send the latest balances at least
+     * daily, and ideally hourly, so the billing system can use their USD values to evaluate
+     * automatic purchase thresholds. Authorize the request with the installation's
+     * `credentials.access_token`.
      *
-     * Sends the prepayment balances. The partner should do this at least once a day and ideally once per hour. Use the
-     * `credentials.access_token` we provided in the Upsert Installation body to authorize this request.
+     * Sends the prepayment balances. The partner should do this at least once a day and ideally
+     * once per hour. Use the `credentials.access_token` we provided in the Upsert Installation body
+     * to authorize this request.
      */
     suspend fun submitPrepaymentBalances(
         integrationConfigurationId: String,
         timestamp: OffsetDateTime,
-        balances: List<dev.octri.showcase.vercel.methods.Marketplace.SubmitPrepaymentBalancesBalancesItem>,
-        options: RequestOptions? = null
+        balances:
+            List<
+                dev.octri.showcase.vercel.methods.Marketplace.SubmitPrepaymentBalancesBalancesItem
+            >,
+        options: RequestOptions? = null,
     ): Unit {
         return dev.octri.showcase.vercel.methods.Marketplace.submitPrepaymentBalances(
             clientConfig,
             integrationConfigurationId,
             timestamp,
             balances,
-            options
+            options,
         )
     }
 
     /**
-     * Replaces the secrets for a resource connected to an installation. This operation is deprecated and has been
-     * replaced by PUT /v1/installations/{integrationConfigurationId}/resources/{resourceId}/secrets; existing connected
-     * projects may continue using old secrets until you redeploy them. Use `partial` to update only the supplied
-     * secrets instead of replacing the full set.
+     * Replaces the secrets for a resource connected to an installation. This operation is
+     * deprecated and has been replaced by PUT
+     * /v1/installations/{integrationConfigurationId}/resources/{resourceId}/secrets; existing
+     * connected projects may continue using old secrets until you redeploy them. Use `partial` to
+     * update only the supplied secrets instead of replacing the full set.
      *
-     * This endpoint is deprecated and replaced with the endpoint Update Resource Secrets. This endpoint updates the
-     * secrets of a resource. If a resource has projects connected, the connected secrets are updated with the new
-     * secrets. The old secrets may still be used by existing connected projects because they are not automatically
-     * redeployed. Redeployment is a manual action and must be completed by the user. All new project connections will
-     * use the new secrets. Use cases for this…
+     * This endpoint is deprecated and replaced with the endpoint Update Resource Secrets. This
+     * endpoint updates the secrets of a resource. If a resource has projects connected, the
+     * connected secrets are updated with the new secrets. The old secrets may still be used by
+     * existing connected projects because they are not automatically redeployed. Redeployment is a
+     * manual action and must be completed by the user. All new project connections will use the new
+     * secrets. Use cases for this…
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -472,9 +509,10 @@ class MarketplaceNamespace(private val clientConfig: ClientConfig) {
         integrationConfigurationId: String,
         integrationProductIdOrSlug: String,
         resourceId: String,
-        secrets: List<dev.octri.showcase.vercel.methods.Marketplace.UpdateResourceSecretsSecretsItem>,
+        secrets:
+            List<dev.octri.showcase.vercel.methods.Marketplace.UpdateResourceSecretsSecretsItem>,
         partial: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return dev.octri.showcase.vercel.methods.Marketplace.updateResourceSecrets(
             clientConfig,
@@ -483,27 +521,32 @@ class MarketplaceNamespace(private val clientConfig: ClientConfig) {
             resourceId,
             secrets,
             partial,
-            options
+            options,
         )
     }
 
     /**
-     * Replaces the secrets for a resource connected to an installation. Existing connected projects may continue using
-     * old secrets because they are not redeployed automatically, while new project connections use the updated secrets.
-     * Set `partial` to `true` to overwrite only the supplied secrets rather than replacing all secrets.
+     * Replaces the secrets for a resource connected to an installation. Existing connected projects
+     * may continue using old secrets because they are not redeployed automatically, while new
+     * project connections use the updated secrets. Set `partial` to `true` to overwrite only the
+     * supplied secrets rather than replacing all secrets.
      *
-     * This endpoint updates the secrets of a resource. If a resource has projects connected, the connected secrets are
-     * updated with the new secrets. The old secrets may still be used by existing connected projects because they are
-     * not automatically redeployed. Redeployment is a manual action and must be completed by the user. All new project
-     * connections will use the new secrets. Use cases for this endpoint: - Resetting the credentials of a database in
-     * the partner. If the user…
+     * This endpoint updates the secrets of a resource. If a resource has projects connected, the
+     * connected secrets are updated with the new secrets. The old secrets may still be used by
+     * existing connected projects because they are not automatically redeployed. Redeployment is a
+     * manual action and must be completed by the user. All new project connections will use the new
+     * secrets. Use cases for this endpoint: - Resetting the credentials of a database in the
+     * partner. If the user…
      */
     suspend fun updateResourceSecretsById(
         integrationConfigurationId: String,
         resourceId: String,
-        secrets: List<dev.octri.showcase.vercel.methods.Marketplace.UpdateResourceSecretsByIdSecretsItem>,
+        secrets:
+            List<
+                dev.octri.showcase.vercel.methods.Marketplace.UpdateResourceSecretsByIdSecretsItem
+            >,
         partial: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return dev.octri.showcase.vercel.methods.Marketplace.updateResourceSecretsById(
             clientConfig,
@@ -511,34 +554,40 @@ class MarketplaceNamespace(private val clientConfig: ClientConfig) {
             resourceId,
             secrets,
             partial,
-            options
+            options,
         )
     }
 
     /**
-     * Creates one or more experimentation items for an integration resource. Supply an `items` array whose entries
-     * identify each item with `id`, `slug`, and `origin`; each item can also include category and descriptive metadata.
+     * Creates one or more experimentation items for an integration resource. Supply an `items`
+     * array whose entries identify each item with `id`, `slug`, and `origin`; each item can also
+     * include category and descriptive metadata.
      *
      * Create one or multiple experimentation items
      */
     suspend fun createInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationItems(
         integrationConfigurationId: String,
         resourceId: String,
-        items: List<dev.octri.showcase.vercel.methods.Marketplace.CreateInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationItemsItemsItem>,
-        options: RequestOptions? = null
+        items:
+            List<
+                dev.octri.showcase.vercel.methods.Marketplace.CreateInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationItemsItemsItem
+            >,
+        options: RequestOptions? = null,
     ): Unit {
-        return dev.octri.showcase.vercel.methods.Marketplace.createInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationItems(
-            clientConfig,
-            integrationConfigurationId,
-            resourceId,
-            items,
-            options
-        )
+        return dev.octri.showcase.vercel.methods.Marketplace
+            .createInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationItems(
+                clientConfig,
+                integrationConfigurationId,
+                resourceId,
+                items,
+                options,
+            )
     }
 
     /**
-     * Updates an existing experimentation item for an integration resource. Identify the item with `itemId` and provide
-     * its required `slug` and `origin`, along with any other fields you want to change.
+     * Updates an existing experimentation item for an integration resource. Identify the item with
+     * `itemId` and provide its required `slug` and `origin`, along with any other fields you want
+     * to change.
      *
      * Patch an existing experimentation item
      */
@@ -549,34 +598,36 @@ class MarketplaceNamespace(private val clientConfig: ClientConfig) {
         slug: String,
         origin: String,
         name: String? = null,
-        category: UpdateInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationItemsByItemIdCategoryEnum? =
+        category:
+            UpdateInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationItemsByItemIdCategoryEnum? =
             null,
         description: String? = null,
         isArchived: Boolean? = null,
         createdAt: Double? = null,
         updatedAt: Double? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
-        return dev.octri.showcase.vercel.methods.Marketplace.updateInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationItemsByItemId(
-            clientConfig,
-            integrationConfigurationId,
-            resourceId,
-            itemId,
-            slug,
-            origin,
-            name,
-            category,
-            description,
-            isArchived,
-            createdAt,
-            updatedAt,
-            options
-        )
+        return dev.octri.showcase.vercel.methods.Marketplace
+            .updateInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationItemsByItemId(
+                clientConfig,
+                integrationConfigurationId,
+                resourceId,
+                itemId,
+                slug,
+                origin,
+                name,
+                category,
+                description,
+                isArchived,
+                createdAt,
+                updatedAt,
+                options,
+            )
     }
 
     /**
-     * Deletes an experimentation item from an integration resource. Use `integrationConfigurationId`, `resourceId`, and
-     * `itemId` to identify the item to remove.
+     * Deletes an experimentation item from an integration resource. Use
+     * `integrationConfigurationId`, `resourceId`, and `itemId` to identify the item to remove.
      *
      * Delete an existing experimentation item
      */
@@ -584,91 +635,101 @@ class MarketplaceNamespace(private val clientConfig: ClientConfig) {
         integrationConfigurationId: String,
         resourceId: String,
         itemId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
-        return dev.octri.showcase.vercel.methods.Marketplace.deleteInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationItemsByItemId(
-            clientConfig,
-            integrationConfigurationId,
-            resourceId,
-            itemId,
-            options
-        )
+        return dev.octri.showcase.vercel.methods.Marketplace
+            .deleteInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationItemsByItemId(
+                clientConfig,
+                integrationConfigurationId,
+                resourceId,
+                itemId,
+                options,
+            )
     }
 
     /**
-     * Checks whether the user-provided Global Config associated with an integration resource is available. Use this
-     * operation when the user has enabled Global Config syncing to check the configuration; the documented response
-     * schema includes `digest`, `items`, and `updatedAt`.
+     * Checks whether the user-provided Global Config associated with an integration resource is
+     * available. Use this operation when the user has enabled Global Config syncing to check the
+     * configuration; the documented response schema includes `digest`, `items`, and `updatedAt`.
      *
-     * When the user enabled Global Config syncing, then this endpoint can be used by the partner to fetch the contents
-     * of the Global Config.
+     * When the user enabled Global Config syncing, then this endpoint can be used by the partner to
+     * fetch the contents of the Global Config.
      */
     suspend fun headInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationGlobalConfig(
         integrationConfigurationId: String,
         resourceId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
-        return dev.octri.showcase.vercel.methods.Marketplace.headInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationGlobalConfig(
-            clientConfig,
-            integrationConfigurationId,
-            resourceId,
-            options
-        )
+        return dev.octri.showcase.vercel.methods.Marketplace
+            .headInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationGlobalConfig(
+                clientConfig,
+                integrationConfigurationId,
+                resourceId,
+                options,
+            )
     }
 
     /**
-     * Retrieves the user-provided Global Config associated with an integration resource. Use this operation when the
-     * user has enabled Global Config syncing to read the current configuration; the response includes `digest`,
-     * `items`, and `updatedAt`.
+     * Retrieves the user-provided Global Config associated with an integration resource. Use this
+     * operation when the user has enabled Global Config syncing to read the current configuration;
+     * the response includes `digest`, `items`, and `updatedAt`.
      *
-     * When the user enabled Global Config syncing, then this endpoint can be used by the partner to fetch the contents
-     * of the Global Config.
+     * When the user enabled Global Config syncing, then this endpoint can be used by the partner to
+     * fetch the contents of the Global Config.
      */
     suspend fun getInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationGlobalConfig(
         integrationConfigurationId: String,
         resourceId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.vercel.methods.Marketplace.GetInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationGlobalConfigResponse {
-        return dev.octri.showcase.vercel.methods.Marketplace.getInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationGlobalConfig(
-            clientConfig,
-            integrationConfigurationId,
-            resourceId,
-            options
-        )
+        return dev.octri.showcase.vercel.methods.Marketplace
+            .getInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationGlobalConfig(
+                clientConfig,
+                integrationConfigurationId,
+                resourceId,
+                options,
+            )
     }
 
     /**
-     * Replaces the data in a user-provided Global Config associated with an integration resource. Use this operation
-     * when the user has enabled Global Config syncing and send the configuration in the `data` field. A 200 response
-     * returns the updated Global Config.
+     * Replaces the data in a user-provided Global Config associated with an integration resource.
+     * Use this operation when the user has enabled Global Config syncing and send the configuration
+     * in the `data` field. A 200 response returns the updated Global Config.
      *
-     * When the user enabled Global Config syncing, then this endpoint can be used by the partner to push their
-     * configuration data into the relevant Global Config.
+     * When the user enabled Global Config syncing, then this endpoint can be used by the partner to
+     * push their configuration data into the relevant Global Config.
      */
     suspend fun replaceInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationGlobalConfig(
         integrationConfigurationId: String,
         resourceId: String,
         data: Map<String, Any>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.vercel.methods.Marketplace.ReplaceInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationGlobalConfigResponse {
-        return dev.octri.showcase.vercel.methods.Marketplace.replaceInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationGlobalConfig(
-            clientConfig,
-            integrationConfigurationId,
-            resourceId,
-            data,
-            options
-        )
+        return dev.octri.showcase.vercel.methods.Marketplace
+            .replaceInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationGlobalConfig(
+                clientConfig,
+                integrationConfigurationId,
+                resourceId,
+                data,
+                options,
+            )
     }
 
-    /** These operations, each returning its [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * These operations, each returning its [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun withRawResponse(): WithRawResponse = WithRawResponse(clientConfig)
 
-    /** The operations of [MarketplaceNamespace], returning the [SdkResponse] envelope around each result. */
+    /**
+     * The operations of [MarketplaceNamespace], returning the [SdkResponse] envelope around each
+     * result.
+     */
     class WithRawResponse internal constructor(private val clientConfig: ClientConfig) {
         /**
-         * Updates an integration installation's status, external identifier, billing plan, or notification. Supply only
-         * the fields you want to change; `status` must use one of the listed installation states, and sending `null`
-         * for `notification` clears it.
+         * Updates an integration installation's status, external identifier, billing plan, or
+         * notification. Supply only the fields you want to change; `status` must use one of the
+         * listed installation states, and sending `null` for `notification` clears it.
          *
          * This endpoint updates an integration installation.
          */
@@ -676,9 +737,11 @@ class MarketplaceNamespace(private val clientConfig: ClientConfig) {
             integrationConfigurationId: String,
             status: UpdateInstallationStatusEnum? = null,
             externalId: String? = null,
-            billingPlan: dev.octri.showcase.vercel.methods.Marketplace.UpdateInstallationBillingPlan? = null,
+            billingPlan:
+                dev.octri.showcase.vercel.methods.Marketplace.UpdateInstallationBillingPlan? =
+                null,
             notification: UpdateInstallationRequestNotification? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Unit> {
             return dev.octri.showcase.vercel.methods.Marketplace.updateInstallationWithRawResponse(
                 clientConfig,
@@ -687,190 +750,215 @@ class MarketplaceNamespace(private val clientConfig: ClientConfig) {
                 externalId,
                 billingPlan,
                 notification,
-                options
+                options,
             )
         }
 
         /**
-         * Retrieves account contact information and the team name associated with an integration installation. Use the
-         * installation identifier to look up the best available contact, which can change as team members and their
-         * roles change.
+         * Retrieves account contact information and the team name associated with an integration
+         * installation. Use the installation identifier to look up the best available contact,
+         * which can change as team members and their roles change.
          *
          * Fetches the best account or user’s contact info
          */
         suspend fun getAccountInfo(
             integrationConfigurationId: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<dev.octri.showcase.vercel.methods.Marketplace.GetAccountInfoResponse> {
             return dev.octri.showcase.vercel.methods.Marketplace.getAccountInfoWithRawResponse(
                 clientConfig,
                 integrationConfigurationId,
-                options
+                options,
             )
         }
 
         /**
-         * Retrieves the role and other available information for a member of an integration installation. Use the
-         * member's user ID from the SSO OIDC token's `user_id` claim to identify the member.
+         * Retrieves the role and other available information for a member of an integration
+         * installation. Use the member's user ID from the SSO OIDC token's `user_id` claim to
+         * identify the member.
          *
-         * Returns the member role and other information for a given member ID ("user_id" claim in the SSO OIDC token).
+         * Returns the member role and other information for a given member ID ("user_id" claim in
+         * the SSO OIDC token).
          */
         suspend fun getMember(
             integrationConfigurationId: String,
             memberId: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<dev.octri.showcase.vercel.methods.Marketplace.GetMemberResponse> {
             return dev.octri.showcase.vercel.methods.Marketplace.getMemberWithRawResponse(
                 clientConfig,
                 integrationConfigurationId,
                 memberId,
-                options
+                options,
             )
         }
 
         /**
-         * Rotates an installation credential by issuing a replacement access token. Authenticate with the credential
-         * being replaced and the integration's client secret; the previous credential remains valid until you
-         * explicitly revoke it, so store the replacement before completing that step.
+         * Rotates an installation credential by issuing a replacement access token. Authenticate
+         * with the credential being replaced and the integration's client secret; the previous
+         * credential remains valid until you explicitly revoke it, so store the replacement before
+         * completing that step.
          *
-         * Issues a replacement access token for an installation, so a partner can rotate a credential it believes is
-         * compromised without the customer having to reinstall. Authenticated by the credential being replaced plus the
-         * integration's client secret: a leaked access token on its own cannot rotate itself, which would otherwise let
-         * an attacker take over the installation and lock the partner out. The previous credential intentionally stays
-         * valid so in-flight requests keep working.…
+         * Issues a replacement access token for an installation, so a partner can rotate a
+         * credential it believes is compromised without the customer having to reinstall.
+         * Authenticated by the credential being replaced plus the integration's client secret: a
+         * leaked access token on its own cannot rotate itself, which would otherwise let an
+         * attacker take over the installation and lock the partner out. The previous credential
+         * intentionally stays valid so in-flight requests keep working.…
          */
         suspend fun rotateInstallationCredential(
             integrationConfigurationId: String,
             clientSecret: String,
             clientId: String? = null,
-            options: RequestOptions? = null
-        ): SdkResponse<dev.octri.showcase.vercel.methods.Marketplace.RotateInstallationCredentialResponse> {
-            return dev.octri.showcase.vercel.methods.Marketplace.rotateInstallationCredentialWithRawResponse(
-                clientConfig,
-                integrationConfigurationId,
-                clientSecret,
-                clientId,
-                options
-            )
+            options: RequestOptions? = null,
+        ): SdkResponse<
+            dev.octri.showcase.vercel.methods.Marketplace.RotateInstallationCredentialResponse
+        > {
+            return dev.octri.showcase.vercel.methods.Marketplace
+                .rotateInstallationCredentialWithRawResponse(
+                    clientConfig,
+                    integrationConfigurationId,
+                    clientSecret,
+                    clientId,
+                    options,
+                )
         }
 
         /**
-         * Revokes a superseded credential for an integration installation after you have rotated it. Authenticate with
-         * a live installation credential and the integration's client secret, then name the old credential in the
-         * request body; the last live credential cannot be revoked.
+         * Revokes a superseded credential for an integration installation after you have rotated
+         * it. Authenticate with a live installation credential and the integration's client secret,
+         * then name the old credential in the request body; the last live credential cannot be
+         * revoked.
          *
-         * Retires a superseded installation credential, so a partner can complete a rotation it started with `POST
-         * /credentials/rotate` — the leaked credential stops working without the customer having to reinstall.
-         * Authenticated by a live installation credential plus the integration's client secret. The credential to
-         * retire is named in the body rather than being the one that authenticates, so the ordinary flow is: rotate,
-         * store the replacement, then authenticate with the replacement…
+         * Retires a superseded installation credential, so a partner can complete a rotation it
+         * started with `POST /credentials/rotate` — the leaked credential stops working without the
+         * customer having to reinstall. Authenticated by a live installation credential plus the
+         * integration's client secret. The credential to retire is named in the body rather than
+         * being the one that authenticates, so the ordinary flow is: rotate, store the replacement,
+         * then authenticate with the replacement…
          */
         suspend fun revokeInstallationCredential(
             integrationConfigurationId: String,
             token: String,
             clientSecret: String,
             clientId: String? = null,
-            options: RequestOptions? = null
-        ): SdkResponse<dev.octri.showcase.vercel.methods.Marketplace.RevokeInstallationCredentialResponse> {
-            return dev.octri.showcase.vercel.methods.Marketplace.revokeInstallationCredentialWithRawResponse(
-                clientConfig,
-                integrationConfigurationId,
-                token,
-                clientSecret,
-                clientId,
-                options
-            )
+            options: RequestOptions? = null,
+        ): SdkResponse<
+            dev.octri.showcase.vercel.methods.Marketplace.RevokeInstallationCredentialResponse
+        > {
+            return dev.octri.showcase.vercel.methods.Marketplace
+                .revokeInstallationCredentialWithRawResponse(
+                    clientConfig,
+                    integrationConfigurationId,
+                    token,
+                    clientSecret,
+                    clientId,
+                    options,
+                )
         }
 
         /**
-         * Submits an event to notify Vercel about a change to an installation or one of its resources. Send an
-         * installation update when its billing plan changes outside Vercel, or a resource update when a linked
-         * resource's state changes; Vercel uses its read APIs to retrieve the updated state.
+         * Submits an event to notify Vercel about a change to an installation or one of its
+         * resources. Send an installation update when its billing plan changes outside Vercel, or a
+         * resource update when a linked resource's state changes; Vercel uses its read APIs to
+         * retrieve the updated state.
          *
-         * Partner notifies Vercel of any changes made to an Installation or a Resource. Vercel is expected to use
-         * `list-resources` and other read APIs to get the new state. `resource.updated` event should be dispatched when
-         * any state of a resource linked to Vercel is modified by the partner. `installation.updated` event should be
-         * dispatched when an installation's billing plan is changed via the provider instead of Vercel. Resource update
-         * use cases: - The user renames a database in the…
+         * Partner notifies Vercel of any changes made to an Installation or a Resource. Vercel is
+         * expected to use `list-resources` and other read APIs to get the new state.
+         * `resource.updated` event should be dispatched when any state of a resource linked to
+         * Vercel is modified by the partner. `installation.updated` event should be dispatched when
+         * an installation's billing plan is changed via the provider instead of Vercel. Resource
+         * update use cases: - The user renames a database in the…
          */
         suspend fun createEvent(
             integrationConfigurationId: String,
             event: CreateEventRequestEvent,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Unit> {
             return dev.octri.showcase.vercel.methods.Marketplace.createEventWithRawResponse(
                 clientConfig,
                 integrationConfigurationId,
                 event,
-                options
+                options,
             )
         }
 
         /**
-         * Lists the resources associated with an integration installation. Use the installation identifier to retrieve
-         * its resources, including each resource's partner and product identifiers and its name.
+         * Lists the resources associated with an integration installation. Use the installation
+         * identifier to retrieve its resources, including each resource's partner and product
+         * identifiers and its name.
          *
          * Get all resources for a given installation ID.
          */
         suspend fun getIntegrationResources(
             integrationConfigurationId: String,
-            options: RequestOptions? = null
-        ): SdkResponse<dev.octri.showcase.vercel.methods.Marketplace.GetIntegrationResourcesResponse> {
-            return dev.octri.showcase.vercel.methods.Marketplace.getIntegrationResourcesWithRawResponse(
-                clientConfig,
-                integrationConfigurationId,
-                options
-            )
+            options: RequestOptions? = null,
+        ): SdkResponse<
+            dev.octri.showcase.vercel.methods.Marketplace.GetIntegrationResourcesResponse
+        > {
+            return dev.octri.showcase.vercel.methods.Marketplace
+                .getIntegrationResourcesWithRawResponse(
+                    clientConfig,
+                    integrationConfigurationId,
+                    options,
+                )
         }
 
         /**
-         * Retrieves a resource associated with an integration installation by its partner-provided ID. Use both path
-         * identifiers to scope the lookup to the installation that owns the resource.
+         * Retrieves a resource associated with an integration installation by its partner-provided
+         * ID. Use both path identifiers to scope the lookup to the installation that owns the
+         * resource.
          *
          * Get a resource by its partner ID.
          */
         suspend fun getIntegrationResource(
             integrationConfigurationId: String,
             resourceId: String,
-            options: RequestOptions? = null
-        ): SdkResponse<dev.octri.showcase.vercel.methods.Marketplace.GetIntegrationResourceResponse> {
-            return dev.octri.showcase.vercel.methods.Marketplace.getIntegrationResourceWithRawResponse(
-                clientConfig,
-                integrationConfigurationId,
-                resourceId,
-                options
-            )
+            options: RequestOptions? = null,
+        ): SdkResponse<
+            dev.octri.showcase.vercel.methods.Marketplace.GetIntegrationResourceResponse
+        > {
+            return dev.octri.showcase.vercel.methods.Marketplace
+                .getIntegrationResourceWithRawResponse(
+                    clientConfig,
+                    integrationConfigurationId,
+                    resourceId,
+                    options,
+                )
         }
 
         /**
-         * Deletes a resource owned by an installation. Use `integrationConfigurationId` and `resourceId` to identify
-         * the installation and resource to remove. A 204 response confirms the deletion without returning a response
-         * body.
+         * Deletes a resource owned by an installation. Use `integrationConfigurationId` and
+         * `resourceId` to identify the installation and resource to remove. A 204 response confirms
+         * the deletion without returning a response body.
          *
          * Delete a resource owned by the selected installation ID.
          */
         suspend fun deleteIntegrationResource(
             integrationConfigurationId: String,
             resourceId: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Unit> {
-            return dev.octri.showcase.vercel.methods.Marketplace.deleteIntegrationResourceWithRawResponse(
-                clientConfig,
-                integrationConfigurationId,
-                resourceId,
-                options
-            )
+            return dev.octri.showcase.vercel.methods.Marketplace
+                .deleteIntegrationResourceWithRawResponse(
+                    clientConfig,
+                    integrationConfigurationId,
+                    resourceId,
+                    options,
+                )
         }
 
         /**
-         * Imports or upserts a resource into an integration installation, including resources created independently in
-         * the provider's system. Use this operation to synchronize an existing resource to Vercel; for a user-initiated
-         * import, call it before redirecting the user back to Vercel.
+         * Imports or upserts a resource into an integration installation, including resources
+         * created independently in the provider's system. Use this operation to synchronize an
+         * existing resource to Vercel; for a user-initiated import, call it before redirecting the
+         * user back to Vercel.
          *
-         * This endpoint imports (upserts) a resource to Vercel's installation. This may be needed if resources can be
-         * independently created on the partner's side and need to be synchronized to Vercel. When importing as part of
-         * the user-initiated import flow, call this endpoint before redirecting the user back to Vercel. See the Import
-         * existing resources flow for the full contract.
+         * This endpoint imports (upserts) a resource to Vercel's installation. This may be needed
+         * if resources can be independently created on the partner's side and need to be
+         * synchronized to Vercel. When importing as part of the user-initiated import flow, call
+         * this endpoint before redirecting the user back to Vercel. See the Import existing
+         * resources flow for the full contract.
          */
         suspend fun importResource(
             integrationConfigurationId: String,
@@ -880,12 +968,19 @@ class MarketplaceNamespace(private val clientConfig: ClientConfig) {
             status: ImportResourceStatusEnum,
             ownership: ImportResourceOwnershipEnum? = null,
             metadata: Map<String, Any>? = null,
-            billingPlan: dev.octri.showcase.vercel.methods.Marketplace.ImportResourceBillingPlan? = null,
-            notification: dev.octri.showcase.vercel.methods.Marketplace.ImportResourceNotification? = null,
+            billingPlan: dev.octri.showcase.vercel.methods.Marketplace.ImportResourceBillingPlan? =
+                null,
+            notification:
+                dev.octri.showcase.vercel.methods.Marketplace.ImportResourceNotification? =
+                null,
             extras: Map<String, Any>? = null,
-            secrets: List<dev.octri.showcase.vercel.methods.Marketplace.ImportResourceSecretsItem>? = null,
-            customClaims: dev.octri.showcase.vercel.methods.Marketplace.ImportResourceCustomClaims? = null,
-            options: RequestOptions? = null
+            secrets:
+                List<dev.octri.showcase.vercel.methods.Marketplace.ImportResourceSecretsItem>? =
+                null,
+            customClaims:
+                dev.octri.showcase.vercel.methods.Marketplace.ImportResourceCustomClaims? =
+                null,
+            options: RequestOptions? = null,
         ): SdkResponse<dev.octri.showcase.vercel.methods.Marketplace.ImportResourceResponse> {
             return dev.octri.showcase.vercel.methods.Marketplace.importResourceWithRawResponse(
                 clientConfig,
@@ -901,16 +996,17 @@ class MarketplaceNamespace(private val clientConfig: ClientConfig) {
                 extras,
                 secrets,
                 customClaims,
-                options
+                options,
             )
         }
 
         /**
-         * Updates selected properties of an existing resource in an integration installation. Send only the fields you
-         * want to change; use the path identifiers to target the resource within its installation.
+         * Updates selected properties of an existing resource in an integration installation. Send
+         * only the fields you want to change; use the path identifiers to target the resource
+         * within its installation.
          *
-         * This endpoint updates an existing resource in the installation. All parameters are optional, allowing partial
-         * updates.
+         * This endpoint updates an existing resource in the installation. All parameters are
+         * optional, allowing partial updates.
          */
         suspend fun updateResource(
             integrationConfigurationId: String,
@@ -919,12 +1015,15 @@ class MarketplaceNamespace(private val clientConfig: ClientConfig) {
             name: String? = null,
             status: UpdateResourceStatusEnum? = null,
             metadata: Map<String, Any>? = null,
-            billingPlan: dev.octri.showcase.vercel.methods.Marketplace.UpdateResourceBillingPlan? = null,
+            billingPlan: dev.octri.showcase.vercel.methods.Marketplace.UpdateResourceBillingPlan? =
+                null,
             notification: UpdateResourceRequestNotification? = null,
             extras: Map<String, Any>? = null,
             secrets: UpdateResourceBodySecrets? = null,
-            customClaims: dev.octri.showcase.vercel.methods.Marketplace.UpdateResourceCustomClaims? = null,
-            options: RequestOptions? = null
+            customClaims:
+                dev.octri.showcase.vercel.methods.Marketplace.UpdateResourceCustomClaims? =
+                null,
+            options: RequestOptions? = null,
         ): SdkResponse<dev.octri.showcase.vercel.methods.Marketplace.UpdateResourceResponse> {
             return dev.octri.showcase.vercel.methods.Marketplace.updateResourceWithRawResponse(
                 clientConfig,
@@ -939,17 +1038,18 @@ class MarketplaceNamespace(private val clientConfig: ClientConfig) {
                 extras,
                 secrets,
                 customClaims,
-                options
+                options,
             )
         }
 
         /**
-         * Submits billing and usage data for an installation. Send the latest data at least daily, and ideally hourly,
-         * using the installation's billing period, billing entries, and usage metrics. Authorize the request with the
-         * installation's `credentials.access_token`.
+         * Submits billing and usage data for an installation. Send the latest data at least daily,
+         * and ideally hourly, using the installation's billing period, billing entries, and usage
+         * metrics. Authorize the request with the installation's `credentials.access_token`.
          *
-         * Sends the billing and usage data. The partner should do this at least once a day and ideally once per hour.
-         * Use the `credentials.access_token` we provided in the Upsert Installation body to authorize this request.
+         * Sends the billing and usage data. The partner should do this at least once a day and
+         * ideally once per hour. Use the `credentials.access_token` we provided in the Upsert
+         * Installation body to authorize this request.
          */
         suspend fun submitBillingData(
             integrationConfigurationId: String,
@@ -958,7 +1058,7 @@ class MarketplaceNamespace(private val clientConfig: ClientConfig) {
             period: dev.octri.showcase.vercel.methods.Marketplace.SubmitBillingDataPeriod,
             billing: SubmitBillingDataBodyBilling,
             usage: List<dev.octri.showcase.vercel.methods.Marketplace.SubmitBillingDataUsageItem>,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Unit> {
             return dev.octri.showcase.vercel.methods.Marketplace.submitBillingDataWithRawResponse(
                 clientConfig,
@@ -968,21 +1068,22 @@ class MarketplaceNamespace(private val clientConfig: ClientConfig) {
                 period,
                 billing,
                 usage,
-                options
+                options,
             )
         }
 
         /**
-         * Submits an invoice for an installation to the billing system for delivery to the customer. Include the
-         * invoice date, billing period, and invoice items; the resource must be eligible for the selected active
-         * subscription plan during that period. Send interim subscription usage data hourly before submitting the
-         * invoice.
+         * Submits an invoice for an installation to the billing system for delivery to the
+         * customer. Include the invoice date, billing period, and invoice items; the resource must
+         * be eligible for the selected active subscription plan during that period. Send interim
+         * subscription usage data hourly before submitting the invoice.
          *
-         * This endpoint allows the partner to submit an invoice to Vercel. The invoice is created in Vercel's billing
-         * system and sent to the customer. Depending on the type of billing plan, the invoice can be sent at a time of
-         * signup, at the start of the billing period, or at the end of the billing period. Use the
-         * `credentials.access_token` we provided in the Upsert Installation body to authorize this request. There are
-         * several limitations to the invoice submission: 1. A resource can…
+         * This endpoint allows the partner to submit an invoice to Vercel. The invoice is created
+         * in Vercel's billing system and sent to the customer. Depending on the type of billing
+         * plan, the invoice can be sent at a time of signup, at the start of the billing period, or
+         * at the end of the billing period. Use the `credentials.access_token` we provided in the
+         * Upsert Installation body to authorize this request. There are several limitations to the
+         * invoice submission: 1. A resource can…
          */
         suspend fun submitInvoice(
             integrationConfigurationId: String,
@@ -991,10 +1092,12 @@ class MarketplaceNamespace(private val clientConfig: ClientConfig) {
             items: List<dev.octri.showcase.vercel.methods.Marketplace.SubmitInvoiceItemsItem>,
             externalId: String? = null,
             memo: String? = null,
-            discounts: List<dev.octri.showcase.vercel.methods.Marketplace.SubmitInvoiceDiscountsItem>? = null,
+            discounts:
+                List<dev.octri.showcase.vercel.methods.Marketplace.SubmitInvoiceDiscountsItem>? =
+                null,
             final: Boolean? = null,
             test: dev.octri.showcase.vercel.methods.Marketplace.SubmitInvoiceTest? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<dev.octri.showcase.vercel.methods.Marketplace.SubmitInvoiceResponse> {
             return dev.octri.showcase.vercel.methods.Marketplace.submitInvoiceWithRawResponse(
                 clientConfig,
@@ -1007,60 +1110,65 @@ class MarketplaceNamespace(private val clientConfig: ClientConfig) {
                 discounts,
                 final,
                 test,
-                options
+                options,
             )
         }
 
         /**
-         * Finalizes an installation after a customer requests uninstall and you have submitted any remaining invoices.
-         * Finalization indicates that you will submit no further invoices and allows uninstall to proceed after
-         * outstanding invoices are paid. Authorize the request with the installation's `credentials.access_token`.
+         * Finalizes an installation after a customer requests uninstall and you have submitted any
+         * remaining invoices. Finalization indicates that you will submit no further invoices and
+         * allows uninstall to proceed after outstanding invoices are paid. Authorize the request
+         * with the installation's `credentials.access_token`.
          *
-         * This endpoint allows the partner to mark an installation as finalized. This means you will not send any more
-         * invoices for the installation. Use this after a customer has requested uninstall and you have sent any
-         * remaining invoices. This will allow the uninstall process to proceed immediately after all invoices have been
-         * paid. Use the `credentials.access_token` we provided in the Upsert Installation body to authorize this
+         * This endpoint allows the partner to mark an installation as finalized. This means you
+         * will not send any more invoices for the installation. Use this after a customer has
+         * requested uninstall and you have sent any remaining invoices. This will allow the
+         * uninstall process to proceed immediately after all invoices have been paid. Use the
+         * `credentials.access_token` we provided in the Upsert Installation body to authorize this
          * request.
          */
         suspend fun finalizeInstallation(
             integrationConfigurationId: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Unit> {
-            return dev.octri.showcase.vercel.methods.Marketplace.finalizeInstallationWithRawResponse(
-                clientConfig,
-                integrationConfigurationId,
-                options
-            )
+            return dev.octri.showcase.vercel.methods.Marketplace
+                .finalizeInstallationWithRawResponse(
+                    clientConfig,
+                    integrationConfigurationId,
+                    options,
+                )
         }
 
         /**
-         * Retrieves invoice details and status for an installation. Use the installation and invoice identifiers to
-         * select the invoice, and use the returned state and timestamps to track its billing lifecycle. Consult billing
-         * events through webhooks when you need invoice event notifications.
+         * Retrieves invoice details and status for an installation. Use the installation and
+         * invoice identifiers to select the invoice, and use the returned state and timestamps to
+         * track its billing lifecycle. Consult billing events through webhooks when you need
+         * invoice event notifications.
          *
-         * Get Invoice details and status for a given invoice ID. See Billing Events with Webhooks documentation on how
-         * to receive invoice events. This endpoint is used to retrieve the invoice details.
+         * Get Invoice details and status for a given invoice ID. See Billing Events with Webhooks
+         * documentation on how to receive invoice events. This endpoint is used to retrieve the
+         * invoice details.
          */
         suspend fun getInvoice(
             integrationConfigurationId: String,
             invoiceId: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<dev.octri.showcase.vercel.methods.Marketplace.GetInvoiceResponse> {
             return dev.octri.showcase.vercel.methods.Marketplace.getInvoiceWithRawResponse(
                 clientConfig,
                 integrationConfigurationId,
                 invoiceId,
-                options
+                options,
             )
         }
 
         /**
-         * Submits a refund request for an invoice previously created through the invoice submission operation. Provide
-         * the refund reason and amount along with the `refund` action. The requested amount cannot exceed the invoice
-         * total.
+         * Submits a refund request for an invoice previously created through the invoice submission
+         * operation. Provide the refund reason and amount along with the `refund` action. The
+         * requested amount cannot exceed the invoice total.
          *
-         * This endpoint allows the partner to request a refund for an invoice to Vercel. The invoice is created using
-         * the Submit Invoice API.
+         * This endpoint allows the partner to request a refund for an invoice to Vercel. The
+         * invoice is created using the Submit Invoice API.
          */
         suspend fun updateInvoice(
             integrationConfigurationId: String,
@@ -1068,7 +1176,7 @@ class MarketplaceNamespace(private val clientConfig: ClientConfig) {
             action: UpdateInvoiceActionEnum,
             reason: String,
             total: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Unit> {
             return dev.octri.showcase.vercel.methods.Marketplace.updateInvoiceWithRawResponse(
                 clientConfig,
@@ -1077,47 +1185,54 @@ class MarketplaceNamespace(private val clientConfig: ClientConfig) {
                 action,
                 reason,
                 total,
-                options
+                options,
             )
         }
 
         /**
-         * Submits prepayment credit balances for an installation. Send the latest balances at least daily, and ideally
-         * hourly, so the billing system can use their USD values to evaluate automatic purchase thresholds. Authorize
-         * the request with the installation's `credentials.access_token`.
+         * Submits prepayment credit balances for an installation. Send the latest balances at least
+         * daily, and ideally hourly, so the billing system can use their USD values to evaluate
+         * automatic purchase thresholds. Authorize the request with the installation's
+         * `credentials.access_token`.
          *
-         * Sends the prepayment balances. The partner should do this at least once a day and ideally once per hour. Use
-         * the `credentials.access_token` we provided in the Upsert Installation body to authorize this request.
+         * Sends the prepayment balances. The partner should do this at least once a day and ideally
+         * once per hour. Use the `credentials.access_token` we provided in the Upsert Installation
+         * body to authorize this request.
          */
         suspend fun submitPrepaymentBalances(
             integrationConfigurationId: String,
             timestamp: OffsetDateTime,
-            balances: List<dev.octri.showcase.vercel.methods.Marketplace.SubmitPrepaymentBalancesBalancesItem>,
-            options: RequestOptions? = null
+            balances:
+                List<
+                    dev.octri.showcase.vercel.methods.Marketplace.SubmitPrepaymentBalancesBalancesItem
+                >,
+            options: RequestOptions? = null,
         ): SdkResponse<Unit> {
-            return dev.octri.showcase.vercel.methods.Marketplace.submitPrepaymentBalancesWithRawResponse(
-                clientConfig,
-                integrationConfigurationId,
-                timestamp,
-                balances,
-                options
-            )
+            return dev.octri.showcase.vercel.methods.Marketplace
+                .submitPrepaymentBalancesWithRawResponse(
+                    clientConfig,
+                    integrationConfigurationId,
+                    timestamp,
+                    balances,
+                    options,
+                )
         }
 
         /**
-         * Replaces the secrets for a resource connected to an installation. This operation is deprecated and has been
-         * replaced by PUT /v1/installations/{integrationConfigurationId}/resources/{resourceId}/secrets; existing
-         * connected projects may continue using old secrets until you redeploy them. Use `partial` to update only the
-         * supplied secrets instead of replacing the full set.
+         * Replaces the secrets for a resource connected to an installation. This operation is
+         * deprecated and has been replaced by PUT
+         * /v1/installations/{integrationConfigurationId}/resources/{resourceId}/secrets; existing
+         * connected projects may continue using old secrets until you redeploy them. Use `partial`
+         * to update only the supplied secrets instead of replacing the full set.
          *
-         * This endpoint is deprecated and replaced with the endpoint Update Resource Secrets. This endpoint updates the
-         * secrets of a resource. If a resource has projects connected, the connected secrets are updated with the new
-         * secrets. The old secrets may still be used by existing connected projects because they are not automatically
-         * redeployed. Redeployment is a manual action and must be completed by the user. All new project connections
-         * will use the new secrets. Use cases for this…
+         * This endpoint is deprecated and replaced with the endpoint Update Resource Secrets. This
+         * endpoint updates the secrets of a resource. If a resource has projects connected, the
+         * connected secrets are updated with the new secrets. The old secrets may still be used by
+         * existing connected projects because they are not automatically redeployed. Redeployment
+         * is a manual action and must be completed by the user. All new project connections will
+         * use the new secrets. Use cases for this…
          *
-         * @deprecated This operation is deprecated and may be removed in a future
-         *   release.
+         * @deprecated This operation is deprecated and may be removed in a future release.
          */
         @Deprecated("This operation is deprecated and may be removed in a future release.")
         @Suppress("DEPRECATION")
@@ -1125,75 +1240,89 @@ class MarketplaceNamespace(private val clientConfig: ClientConfig) {
             integrationConfigurationId: String,
             integrationProductIdOrSlug: String,
             resourceId: String,
-            secrets: List<dev.octri.showcase.vercel.methods.Marketplace.UpdateResourceSecretsSecretsItem>,
+            secrets:
+                List<
+                    dev.octri.showcase.vercel.methods.Marketplace.UpdateResourceSecretsSecretsItem
+                >,
             partial: Boolean? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Unit> {
-            return dev.octri.showcase.vercel.methods.Marketplace.updateResourceSecretsWithRawResponse(
-                clientConfig,
-                integrationConfigurationId,
-                integrationProductIdOrSlug,
-                resourceId,
-                secrets,
-                partial,
-                options
-            )
+            return dev.octri.showcase.vercel.methods.Marketplace
+                .updateResourceSecretsWithRawResponse(
+                    clientConfig,
+                    integrationConfigurationId,
+                    integrationProductIdOrSlug,
+                    resourceId,
+                    secrets,
+                    partial,
+                    options,
+                )
         }
 
         /**
-         * Replaces the secrets for a resource connected to an installation. Existing connected projects may continue
-         * using old secrets because they are not redeployed automatically, while new project connections use the
-         * updated secrets. Set `partial` to `true` to overwrite only the supplied secrets rather than replacing all
-         * secrets.
+         * Replaces the secrets for a resource connected to an installation. Existing connected
+         * projects may continue using old secrets because they are not redeployed automatically,
+         * while new project connections use the updated secrets. Set `partial` to `true` to
+         * overwrite only the supplied secrets rather than replacing all secrets.
          *
-         * This endpoint updates the secrets of a resource. If a resource has projects connected, the connected secrets
-         * are updated with the new secrets. The old secrets may still be used by existing connected projects because
-         * they are not automatically redeployed. Redeployment is a manual action and must be completed by the user. All
-         * new project connections will use the new secrets. Use cases for this endpoint: - Resetting the credentials of
-         * a database in the partner. If the user…
+         * This endpoint updates the secrets of a resource. If a resource has projects connected,
+         * the connected secrets are updated with the new secrets. The old secrets may still be used
+         * by existing connected projects because they are not automatically redeployed.
+         * Redeployment is a manual action and must be completed by the user. All new project
+         * connections will use the new secrets. Use cases for this endpoint: - Resetting the
+         * credentials of a database in the partner. If the user…
          */
         suspend fun updateResourceSecretsById(
             integrationConfigurationId: String,
             resourceId: String,
-            secrets: List<dev.octri.showcase.vercel.methods.Marketplace.UpdateResourceSecretsByIdSecretsItem>,
+            secrets:
+                List<
+                    dev.octri.showcase.vercel.methods.Marketplace.UpdateResourceSecretsByIdSecretsItem
+                >,
             partial: Boolean? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Unit> {
-            return dev.octri.showcase.vercel.methods.Marketplace.updateResourceSecretsByIdWithRawResponse(
-                clientConfig,
-                integrationConfigurationId,
-                resourceId,
-                secrets,
-                partial,
-                options
-            )
+            return dev.octri.showcase.vercel.methods.Marketplace
+                .updateResourceSecretsByIdWithRawResponse(
+                    clientConfig,
+                    integrationConfigurationId,
+                    resourceId,
+                    secrets,
+                    partial,
+                    options,
+                )
         }
 
         /**
-         * Creates one or more experimentation items for an integration resource. Supply an `items` array whose entries
-         * identify each item with `id`, `slug`, and `origin`; each item can also include category and descriptive
-         * metadata.
+         * Creates one or more experimentation items for an integration resource. Supply an `items`
+         * array whose entries identify each item with `id`, `slug`, and `origin`; each item can
+         * also include category and descriptive metadata.
          *
          * Create one or multiple experimentation items
          */
         suspend fun createInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationItems(
             integrationConfigurationId: String,
             resourceId: String,
-            items: List<dev.octri.showcase.vercel.methods.Marketplace.CreateInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationItemsItemsItem>,
-            options: RequestOptions? = null
+            items:
+                List<
+                    dev.octri.showcase.vercel.methods.Marketplace.CreateInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationItemsItemsItem
+                >,
+            options: RequestOptions? = null,
         ): SdkResponse<Unit> {
-            return dev.octri.showcase.vercel.methods.Marketplace.createInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationItemsWithRawResponse(
-                clientConfig,
-                integrationConfigurationId,
-                resourceId,
-                items,
-                options
-            )
+            return dev.octri.showcase.vercel.methods.Marketplace
+                .createInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationItemsWithRawResponse(
+                    clientConfig,
+                    integrationConfigurationId,
+                    resourceId,
+                    items,
+                    options,
+                )
         }
 
         /**
-         * Updates an existing experimentation item for an integration resource. Identify the item with `itemId` and
-         * provide its required `slug` and `origin`, along with any other fields you want to change.
+         * Updates an existing experimentation item for an integration resource. Identify the item
+         * with `itemId` and provide its required `slug` and `origin`, along with any other fields
+         * you want to change.
          *
          * Patch an existing experimentation item
          */
@@ -1204,34 +1333,36 @@ class MarketplaceNamespace(private val clientConfig: ClientConfig) {
             slug: String,
             origin: String,
             name: String? = null,
-            category: UpdateInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationItemsByItemIdCategoryEnum? =
+            category:
+                UpdateInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationItemsByItemIdCategoryEnum? =
                 null,
             description: String? = null,
             isArchived: Boolean? = null,
             createdAt: Double? = null,
             updatedAt: Double? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Unit> {
-            return dev.octri.showcase.vercel.methods.Marketplace.updateInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationItemsByItemIdWithRawResponse(
-                clientConfig,
-                integrationConfigurationId,
-                resourceId,
-                itemId,
-                slug,
-                origin,
-                name,
-                category,
-                description,
-                isArchived,
-                createdAt,
-                updatedAt,
-                options
-            )
+            return dev.octri.showcase.vercel.methods.Marketplace
+                .updateInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationItemsByItemIdWithRawResponse(
+                    clientConfig,
+                    integrationConfigurationId,
+                    resourceId,
+                    itemId,
+                    slug,
+                    origin,
+                    name,
+                    category,
+                    description,
+                    isArchived,
+                    createdAt,
+                    updatedAt,
+                    options,
+                )
         }
 
         /**
-         * Deletes an experimentation item from an integration resource. Use `integrationConfigurationId`, `resourceId`,
-         * and `itemId` to identify the item to remove.
+         * Deletes an experimentation item from an integration resource. Use
+         * `integrationConfigurationId`, `resourceId`, and `itemId` to identify the item to remove.
          *
          * Delete an existing experimentation item
          */
@@ -1239,81 +1370,89 @@ class MarketplaceNamespace(private val clientConfig: ClientConfig) {
             integrationConfigurationId: String,
             resourceId: String,
             itemId: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Unit> {
-            return dev.octri.showcase.vercel.methods.Marketplace.deleteInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationItemsByItemIdWithRawResponse(
-                clientConfig,
-                integrationConfigurationId,
-                resourceId,
-                itemId,
-                options
-            )
+            return dev.octri.showcase.vercel.methods.Marketplace
+                .deleteInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationItemsByItemIdWithRawResponse(
+                    clientConfig,
+                    integrationConfigurationId,
+                    resourceId,
+                    itemId,
+                    options,
+                )
         }
 
         /**
-         * Checks whether the user-provided Global Config associated with an integration resource is available. Use this
-         * operation when the user has enabled Global Config syncing to check the configuration; the documented response
-         * schema includes `digest`, `items`, and `updatedAt`.
+         * Checks whether the user-provided Global Config associated with an integration resource is
+         * available. Use this operation when the user has enabled Global Config syncing to check
+         * the configuration; the documented response schema includes `digest`, `items`, and
+         * `updatedAt`.
          *
-         * When the user enabled Global Config syncing, then this endpoint can be used by the partner to fetch the
-         * contents of the Global Config.
+         * When the user enabled Global Config syncing, then this endpoint can be used by the
+         * partner to fetch the contents of the Global Config.
          */
         suspend fun headInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationGlobalConfig(
             integrationConfigurationId: String,
             resourceId: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Unit> {
-            return dev.octri.showcase.vercel.methods.Marketplace.headInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationGlobalConfigWithRawResponse(
-                clientConfig,
-                integrationConfigurationId,
-                resourceId,
-                options
-            )
+            return dev.octri.showcase.vercel.methods.Marketplace
+                .headInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationGlobalConfigWithRawResponse(
+                    clientConfig,
+                    integrationConfigurationId,
+                    resourceId,
+                    options,
+                )
         }
 
         /**
-         * Retrieves the user-provided Global Config associated with an integration resource. Use this operation when
-         * the user has enabled Global Config syncing to read the current configuration; the response includes `digest`,
-         * `items`, and `updatedAt`.
+         * Retrieves the user-provided Global Config associated with an integration resource. Use
+         * this operation when the user has enabled Global Config syncing to read the current
+         * configuration; the response includes `digest`, `items`, and `updatedAt`.
          *
-         * When the user enabled Global Config syncing, then this endpoint can be used by the partner to fetch the
-         * contents of the Global Config.
+         * When the user enabled Global Config syncing, then this endpoint can be used by the
+         * partner to fetch the contents of the Global Config.
          */
         suspend fun getInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationGlobalConfig(
             integrationConfigurationId: String,
             resourceId: String,
-            options: RequestOptions? = null
-        ): SdkResponse<dev.octri.showcase.vercel.methods.Marketplace.GetInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationGlobalConfigResponse> {
-            return dev.octri.showcase.vercel.methods.Marketplace.getInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationGlobalConfigWithRawResponse(
-                clientConfig,
-                integrationConfigurationId,
-                resourceId,
-                options
-            )
+            options: RequestOptions? = null,
+        ): SdkResponse<
+            dev.octri.showcase.vercel.methods.Marketplace.GetInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationGlobalConfigResponse
+        > {
+            return dev.octri.showcase.vercel.methods.Marketplace
+                .getInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationGlobalConfigWithRawResponse(
+                    clientConfig,
+                    integrationConfigurationId,
+                    resourceId,
+                    options,
+                )
         }
 
         /**
-         * Replaces the data in a user-provided Global Config associated with an integration resource. Use this
-         * operation when the user has enabled Global Config syncing and send the configuration in the `data` field. A
-         * 200 response returns the updated Global Config.
+         * Replaces the data in a user-provided Global Config associated with an integration
+         * resource. Use this operation when the user has enabled Global Config syncing and send the
+         * configuration in the `data` field. A 200 response returns the updated Global Config.
          *
-         * When the user enabled Global Config syncing, then this endpoint can be used by the partner to push their
-         * configuration data into the relevant Global Config.
+         * When the user enabled Global Config syncing, then this endpoint can be used by the
+         * partner to push their configuration data into the relevant Global Config.
          */
         suspend fun replaceInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationGlobalConfig(
             integrationConfigurationId: String,
             resourceId: String,
             data: Map<String, Any>,
-            options: RequestOptions? = null
-        ): SdkResponse<dev.octri.showcase.vercel.methods.Marketplace.ReplaceInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationGlobalConfigResponse> {
-            return dev.octri.showcase.vercel.methods.Marketplace.replaceInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationGlobalConfigWithRawResponse(
-                clientConfig,
-                integrationConfigurationId,
-                resourceId,
-                data,
-                options
-            )
+            options: RequestOptions? = null,
+        ): SdkResponse<
+            dev.octri.showcase.vercel.methods.Marketplace.ReplaceInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationGlobalConfigResponse
+        > {
+            return dev.octri.showcase.vercel.methods.Marketplace
+                .replaceInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationGlobalConfigWithRawResponse(
+                    clientConfig,
+                    integrationConfigurationId,
+                    resourceId,
+                    data,
+                    options,
+                )
         }
-
     }
 }

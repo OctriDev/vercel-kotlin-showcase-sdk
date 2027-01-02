@@ -194,7 +194,7 @@ import kotlinx.coroutines.flow.Flow
 object Security {
     data class UpdateAttackChallengeModeResponse(
         val attackModeEnabled: Boolean,
-        val attackModeUpdatedAt: Double
+        val attackModeUpdatedAt: Double,
     ) : SdkResource()
 
     data class GetSecurityFirewallConfigResponseActiveIpsItem(
@@ -202,82 +202,90 @@ object Security {
         val hostname: String,
         val id: String,
         val ip: String,
-        val notes: String? = null
+        val notes: String? = null,
     ) : SdkResource()
 
     data class GetSecurityFirewallConfigResponseActiveConditionsItemConditionGroupItemConditionsItem(
-        val op: GetSecurityFirewallConfigResponseActiveConditionsItemConditionGroupItemConditionsItemOpEnum,
-        val type: GetSecurityFirewallConfigResponseActiveConditionsItemConditionGroupItemConditionsItemTypeEnum,
+        val op:
+            GetSecurityFirewallConfigResponseActiveConditionsItemConditionGroupItemConditionsItemOpEnum,
+        val type:
+            GetSecurityFirewallConfigResponseActiveConditionsItemConditionGroupItemConditionsItemTypeEnum,
         val key: String? = null,
         val neg: Boolean? = null,
-        val value: GetSecurityFirewallConfigResponseActiveConditionsItemConditionGroupItemConditionsItemValue? = null
+        val value:
+            GetSecurityFirewallConfigResponseActiveConditionsItemConditionGroupItemConditionsItemValue? =
+            null,
     ) : SdkResource()
 
     data class GetSecurityFirewallConfigResponseActiveConditionsItemConditionGroupItem(
-        val conditions: List<GetSecurityFirewallConfigResponseActiveConditionsItemConditionGroupItemConditionsItem>
+        val conditions:
+            List<
+                GetSecurityFirewallConfigResponseActiveConditionsItemConditionGroupItemConditionsItem
+            >
     ) : SdkResource()
 
     data class GetSecurityFirewallConfigResponseActiveConditionsItem(
         val active: Boolean,
-        val conditionGroup: List<GetSecurityFirewallConfigResponseActiveConditionsItemConditionGroupItem>,
+        val conditionGroup:
+            List<GetSecurityFirewallConfigResponseActiveConditionsItemConditionGroupItem>,
         val id: String,
         val name: String,
-        val description: String? = null
+        val description: String? = null,
     ) : SdkResource()
 
     data class GetSecurityFirewallConfigResponseActiveCrsGen(
         val action: GetSecurityFirewallConfigResponseActiveCrsGenActionEnum,
-        val active: Boolean
+        val active: Boolean,
     ) : SdkResource()
 
     data class GetSecurityFirewallConfigResponseActiveCrsJava(
         val action: GetSecurityFirewallConfigResponseActiveCrsJavaActionEnum,
-        val active: Boolean
+        val active: Boolean,
     ) : SdkResource()
 
     data class GetSecurityFirewallConfigResponseActiveCrsLfi(
         val action: GetSecurityFirewallConfigResponseActiveCrsLfiActionEnum,
-        val active: Boolean
+        val active: Boolean,
     ) : SdkResource()
 
     data class GetSecurityFirewallConfigResponseActiveCrsMa(
         val action: GetSecurityFirewallConfigResponseActiveCrsMaActionEnum,
-        val active: Boolean
+        val active: Boolean,
     ) : SdkResource()
 
     data class GetSecurityFirewallConfigResponseActiveCrsPhp(
         val action: GetSecurityFirewallConfigResponseActiveCrsPhpActionEnum,
-        val active: Boolean
+        val active: Boolean,
     ) : SdkResource()
 
     data class GetSecurityFirewallConfigResponseActiveCrsRce(
         val action: GetSecurityFirewallConfigResponseActiveCrsRceActionEnum,
-        val active: Boolean
+        val active: Boolean,
     ) : SdkResource()
 
     data class GetSecurityFirewallConfigResponseActiveCrsRfi(
         val action: GetSecurityFirewallConfigResponseActiveCrsRfiActionEnum,
-        val active: Boolean
+        val active: Boolean,
     ) : SdkResource()
 
     data class GetSecurityFirewallConfigResponseActiveCrsSd(
         val action: GetSecurityFirewallConfigResponseActiveCrsSdActionEnum,
-        val active: Boolean
+        val active: Boolean,
     ) : SdkResource()
 
     data class GetSecurityFirewallConfigResponseActiveCrsSf(
         val action: GetSecurityFirewallConfigResponseActiveCrsSfActionEnum,
-        val active: Boolean
+        val active: Boolean,
     ) : SdkResource()
 
     data class GetSecurityFirewallConfigResponseActiveCrsSqli(
         val action: GetSecurityFirewallConfigResponseActiveCrsSqliActionEnum,
-        val active: Boolean
+        val active: Boolean,
     ) : SdkResource()
 
     data class GetSecurityFirewallConfigResponseActiveCrsXss(
         val action: GetSecurityFirewallConfigResponseActiveCrsXssActionEnum,
-        val active: Boolean
+        val active: Boolean,
     ) : SdkResource()
 
     data class GetSecurityFirewallConfigResponseActiveCrs(
@@ -291,7 +299,7 @@ object Security {
         val sd: GetSecurityFirewallConfigResponseActiveCrsSd,
         val sf: GetSecurityFirewallConfigResponseActiveCrsSf,
         val sqli: GetSecurityFirewallConfigResponseActiveCrsSqli,
-        val xss: GetSecurityFirewallConfigResponseActiveCrsXss
+        val xss: GetSecurityFirewallConfigResponseActiveCrsXss,
     ) : SdkResource()
 
     data class GetSecurityFirewallConfigResponseActiveManagedRulesAiBots(
@@ -299,15 +307,16 @@ object Security {
         val action: GetSecurityFirewallConfigResponseActiveManagedRulesAiBotsActionEnum? = null,
         val updatedAt: String? = null,
         val userId: String? = null,
-        val username: String? = null
+        val username: String? = null,
     ) : SdkResource()
 
     data class GetSecurityFirewallConfigResponseActiveManagedRulesBotProtection(
         val active: Boolean,
-        val action: GetSecurityFirewallConfigResponseActiveManagedRulesBotProtectionActionEnum? = null,
+        val action: GetSecurityFirewallConfigResponseActiveManagedRulesBotProtectionActionEnum? =
+            null,
         val updatedAt: String? = null,
         val userId: String? = null,
-        val username: String? = null
+        val username: String? = null,
     ) : SdkResource()
 
     data class GetSecurityFirewallConfigResponseActiveManagedRulesOwasp(
@@ -315,34 +324,38 @@ object Security {
         val action: GetSecurityFirewallConfigResponseActiveManagedRulesOwaspActionEnum? = null,
         val updatedAt: String? = null,
         val userId: String? = null,
-        val username: String? = null
+        val username: String? = null,
     ) : SdkResource()
 
     data class GetSecurityFirewallConfigResponseActiveManagedRulesTrafficSources(
         val active: Boolean,
-        val action: GetSecurityFirewallConfigResponseActiveManagedRulesTrafficSourcesActionEnum? = null,
+        val action: GetSecurityFirewallConfigResponseActiveManagedRulesTrafficSourcesActionEnum? =
+            null,
         val updatedAt: String? = null,
         val userId: String? = null,
-        val username: String? = null
+        val username: String? = null,
     ) : SdkResource()
 
     data class GetSecurityFirewallConfigResponseActiveManagedRulesVercelRuleset(
         val active: Boolean,
-        val action: GetSecurityFirewallConfigResponseActiveManagedRulesVercelRulesetActionEnum? = null,
+        val action: GetSecurityFirewallConfigResponseActiveManagedRulesVercelRulesetActionEnum? =
+            null,
         val updatedAt: String? = null,
         val userId: String? = null,
-        val username: String? = null
+        val username: String? = null,
     ) : SdkResource()
 
     data class GetSecurityFirewallConfigResponseActiveManagedRules(
-        @JsonProperty("ai_bots") val aiBots: GetSecurityFirewallConfigResponseActiveManagedRulesAiBots? = null,
+        @JsonProperty("ai_bots")
+        val aiBots: GetSecurityFirewallConfigResponseActiveManagedRulesAiBots? = null,
         @JsonProperty("bot_protection")
         val botProtection: GetSecurityFirewallConfigResponseActiveManagedRulesBotProtection? = null,
         val owasp: GetSecurityFirewallConfigResponseActiveManagedRulesOwasp? = null,
         @JsonProperty("traffic_sources")
-        val trafficSources: GetSecurityFirewallConfigResponseActiveManagedRulesTrafficSources? = null,
+        val trafficSources: GetSecurityFirewallConfigResponseActiveManagedRulesTrafficSources? =
+            null,
         @JsonProperty("vercel_ruleset")
-        val vercelRuleset: GetSecurityFirewallConfigResponseActiveManagedRulesVercelRuleset? = null
+        val vercelRuleset: GetSecurityFirewallConfigResponseActiveManagedRulesVercelRuleset? = null,
     ) : SdkResource()
 
     data class GetSecurityFirewallConfigResponseActive(
@@ -360,7 +373,7 @@ object Security {
         val crs: GetSecurityFirewallConfigResponseActiveCrs? = null,
         val logHeaders: GetSecurityFirewallConfigResponseActiveLogHeaders? = null,
         val managedRules: GetSecurityFirewallConfigResponseActiveManagedRules? = null,
-        val rulesets: GetSecurityFirewallConfigResponseActiveRulesets? = null
+        val rulesets: GetSecurityFirewallConfigResponseActiveRulesets? = null,
     ) : SdkResource()
 
     data class GetSecurityFirewallConfigResponseDraftIpsItem(
@@ -368,82 +381,90 @@ object Security {
         val hostname: String,
         val id: String,
         val ip: String,
-        val notes: String? = null
+        val notes: String? = null,
     ) : SdkResource()
 
     data class GetSecurityFirewallConfigResponseDraftConditionsItemConditionGroupItemConditionsItem(
-        val op: GetSecurityFirewallConfigResponseDraftConditionsItemConditionGroupItemConditionsItemOpEnum,
-        val type: GetSecurityFirewallConfigResponseDraftConditionsItemConditionGroupItemConditionsItemTypeEnum,
+        val op:
+            GetSecurityFirewallConfigResponseDraftConditionsItemConditionGroupItemConditionsItemOpEnum,
+        val type:
+            GetSecurityFirewallConfigResponseDraftConditionsItemConditionGroupItemConditionsItemTypeEnum,
         val key: String? = null,
         val neg: Boolean? = null,
-        val value: GetSecurityFirewallConfigResponseDraftConditionsItemConditionGroupItemConditionsItemValue? = null
+        val value:
+            GetSecurityFirewallConfigResponseDraftConditionsItemConditionGroupItemConditionsItemValue? =
+            null,
     ) : SdkResource()
 
     data class GetSecurityFirewallConfigResponseDraftConditionsItemConditionGroupItem(
-        val conditions: List<GetSecurityFirewallConfigResponseDraftConditionsItemConditionGroupItemConditionsItem>
+        val conditions:
+            List<
+                GetSecurityFirewallConfigResponseDraftConditionsItemConditionGroupItemConditionsItem
+            >
     ) : SdkResource()
 
     data class GetSecurityFirewallConfigResponseDraftConditionsItem(
         val active: Boolean,
-        val conditionGroup: List<GetSecurityFirewallConfigResponseDraftConditionsItemConditionGroupItem>,
+        val conditionGroup:
+            List<GetSecurityFirewallConfigResponseDraftConditionsItemConditionGroupItem>,
         val id: String,
         val name: String,
-        val description: String? = null
+        val description: String? = null,
     ) : SdkResource()
 
     data class GetSecurityFirewallConfigResponseDraftCrsGen(
         val action: GetSecurityFirewallConfigResponseDraftCrsGenActionEnum,
-        val active: Boolean
+        val active: Boolean,
     ) : SdkResource()
 
     data class GetSecurityFirewallConfigResponseDraftCrsJava(
         val action: GetSecurityFirewallConfigResponseDraftCrsJavaActionEnum,
-        val active: Boolean
+        val active: Boolean,
     ) : SdkResource()
 
     data class GetSecurityFirewallConfigResponseDraftCrsLfi(
         val action: GetSecurityFirewallConfigResponseDraftCrsLfiActionEnum,
-        val active: Boolean
+        val active: Boolean,
     ) : SdkResource()
 
     data class GetSecurityFirewallConfigResponseDraftCrsMa(
         val action: GetSecurityFirewallConfigResponseDraftCrsMaActionEnum,
-        val active: Boolean
+        val active: Boolean,
     ) : SdkResource()
 
     data class GetSecurityFirewallConfigResponseDraftCrsPhp(
         val action: GetSecurityFirewallConfigResponseDraftCrsPhpActionEnum,
-        val active: Boolean
+        val active: Boolean,
     ) : SdkResource()
 
     data class GetSecurityFirewallConfigResponseDraftCrsRce(
         val action: GetSecurityFirewallConfigResponseDraftCrsRceActionEnum,
-        val active: Boolean
+        val active: Boolean,
     ) : SdkResource()
 
     data class GetSecurityFirewallConfigResponseDraftCrsRfi(
         val action: GetSecurityFirewallConfigResponseDraftCrsRfiActionEnum,
-        val active: Boolean
+        val active: Boolean,
     ) : SdkResource()
 
     data class GetSecurityFirewallConfigResponseDraftCrsSd(
         val action: GetSecurityFirewallConfigResponseDraftCrsSdActionEnum,
-        val active: Boolean
+        val active: Boolean,
     ) : SdkResource()
 
     data class GetSecurityFirewallConfigResponseDraftCrsSf(
         val action: GetSecurityFirewallConfigResponseDraftCrsSfActionEnum,
-        val active: Boolean
+        val active: Boolean,
     ) : SdkResource()
 
     data class GetSecurityFirewallConfigResponseDraftCrsSqli(
         val action: GetSecurityFirewallConfigResponseDraftCrsSqliActionEnum,
-        val active: Boolean
+        val active: Boolean,
     ) : SdkResource()
 
     data class GetSecurityFirewallConfigResponseDraftCrsXss(
         val action: GetSecurityFirewallConfigResponseDraftCrsXssActionEnum,
-        val active: Boolean
+        val active: Boolean,
     ) : SdkResource()
 
     data class GetSecurityFirewallConfigResponseDraftCrs(
@@ -457,7 +478,7 @@ object Security {
         val sd: GetSecurityFirewallConfigResponseDraftCrsSd,
         val sf: GetSecurityFirewallConfigResponseDraftCrsSf,
         val sqli: GetSecurityFirewallConfigResponseDraftCrsSqli,
-        val xss: GetSecurityFirewallConfigResponseDraftCrsXss
+        val xss: GetSecurityFirewallConfigResponseDraftCrsXss,
     ) : SdkResource()
 
     data class GetSecurityFirewallConfigResponseDraftManagedRulesAiBots(
@@ -465,15 +486,16 @@ object Security {
         val action: GetSecurityFirewallConfigResponseDraftManagedRulesAiBotsActionEnum? = null,
         val updatedAt: String? = null,
         val userId: String? = null,
-        val username: String? = null
+        val username: String? = null,
     ) : SdkResource()
 
     data class GetSecurityFirewallConfigResponseDraftManagedRulesBotProtection(
         val active: Boolean,
-        val action: GetSecurityFirewallConfigResponseDraftManagedRulesBotProtectionActionEnum? = null,
+        val action: GetSecurityFirewallConfigResponseDraftManagedRulesBotProtectionActionEnum? =
+            null,
         val updatedAt: String? = null,
         val userId: String? = null,
-        val username: String? = null
+        val username: String? = null,
     ) : SdkResource()
 
     data class GetSecurityFirewallConfigResponseDraftManagedRulesOwasp(
@@ -481,34 +503,38 @@ object Security {
         val action: GetSecurityFirewallConfigResponseDraftManagedRulesOwaspActionEnum? = null,
         val updatedAt: String? = null,
         val userId: String? = null,
-        val username: String? = null
+        val username: String? = null,
     ) : SdkResource()
 
     data class GetSecurityFirewallConfigResponseDraftManagedRulesTrafficSources(
         val active: Boolean,
-        val action: GetSecurityFirewallConfigResponseDraftManagedRulesTrafficSourcesActionEnum? = null,
+        val action: GetSecurityFirewallConfigResponseDraftManagedRulesTrafficSourcesActionEnum? =
+            null,
         val updatedAt: String? = null,
         val userId: String? = null,
-        val username: String? = null
+        val username: String? = null,
     ) : SdkResource()
 
     data class GetSecurityFirewallConfigResponseDraftManagedRulesVercelRuleset(
         val active: Boolean,
-        val action: GetSecurityFirewallConfigResponseDraftManagedRulesVercelRulesetActionEnum? = null,
+        val action: GetSecurityFirewallConfigResponseDraftManagedRulesVercelRulesetActionEnum? =
+            null,
         val updatedAt: String? = null,
         val userId: String? = null,
-        val username: String? = null
+        val username: String? = null,
     ) : SdkResource()
 
     data class GetSecurityFirewallConfigResponseDraftManagedRules(
-        @JsonProperty("ai_bots") val aiBots: GetSecurityFirewallConfigResponseDraftManagedRulesAiBots? = null,
+        @JsonProperty("ai_bots")
+        val aiBots: GetSecurityFirewallConfigResponseDraftManagedRulesAiBots? = null,
         @JsonProperty("bot_protection")
         val botProtection: GetSecurityFirewallConfigResponseDraftManagedRulesBotProtection? = null,
         val owasp: GetSecurityFirewallConfigResponseDraftManagedRulesOwasp? = null,
         @JsonProperty("traffic_sources")
-        val trafficSources: GetSecurityFirewallConfigResponseDraftManagedRulesTrafficSources? = null,
+        val trafficSources: GetSecurityFirewallConfigResponseDraftManagedRulesTrafficSources? =
+            null,
         @JsonProperty("vercel_ruleset")
-        val vercelRuleset: GetSecurityFirewallConfigResponseDraftManagedRulesVercelRuleset? = null
+        val vercelRuleset: GetSecurityFirewallConfigResponseDraftManagedRulesVercelRuleset? = null,
     ) : SdkResource()
 
     data class GetSecurityFirewallConfigResponseDraft(
@@ -526,7 +552,7 @@ object Security {
         val crs: GetSecurityFirewallConfigResponseDraftCrs? = null,
         val logHeaders: GetSecurityFirewallConfigResponseDraftLogHeaders? = null,
         val managedRules: GetSecurityFirewallConfigResponseDraftManagedRules? = null,
-        val rulesets: GetSecurityFirewallConfigResponseDraftRulesets? = null
+        val rulesets: GetSecurityFirewallConfigResponseDraftRulesets? = null,
     ) : SdkResource()
 
     data class GetSecurityFirewallConfigResponseVersionsItemIpsItem(
@@ -534,83 +560,90 @@ object Security {
         val hostname: String,
         val id: String,
         val ip: String,
-        val notes: String? = null
+        val notes: String? = null,
     ) : SdkResource()
 
     data class GetSecurityFirewallConfigResponseVersionsItemConditionsItemConditionGroupItemConditionsItem(
-        val op: GetSecurityFirewallConfigResponseVersionsItemConditionsItemConditionGroupItemConditionsItemOpEnum,
-        val type: GetSecurityFirewallConfigResponseVersionsItemConditionsItemConditionGroupItemConditionsItemTypeEnum,
+        val op:
+            GetSecurityFirewallConfigResponseVersionsItemConditionsItemConditionGroupItemConditionsItemOpEnum,
+        val type:
+            GetSecurityFirewallConfigResponseVersionsItemConditionsItemConditionGroupItemConditionsItemTypeEnum,
         val key: String? = null,
         val neg: Boolean? = null,
-        val value: GetSecurityFirewallConfigResponseVersionsItemConditionsItemConditionGroupItemConditionsItemValue? =
-            null
+        val value:
+            GetSecurityFirewallConfigResponseVersionsItemConditionsItemConditionGroupItemConditionsItemValue? =
+            null,
     ) : SdkResource()
 
     data class GetSecurityFirewallConfigResponseVersionsItemConditionsItemConditionGroupItem(
-        val conditions: List<GetSecurityFirewallConfigResponseVersionsItemConditionsItemConditionGroupItemConditionsItem>
+        val conditions:
+            List<
+                GetSecurityFirewallConfigResponseVersionsItemConditionsItemConditionGroupItemConditionsItem
+            >
     ) : SdkResource()
 
     data class GetSecurityFirewallConfigResponseVersionsItemConditionsItem(
         val active: Boolean,
-        val conditionGroup: List<GetSecurityFirewallConfigResponseVersionsItemConditionsItemConditionGroupItem>,
+        val conditionGroup:
+            List<GetSecurityFirewallConfigResponseVersionsItemConditionsItemConditionGroupItem>,
         val id: String,
         val name: String,
-        val description: String? = null
+        val description: String? = null,
     ) : SdkResource()
 
     data class GetSecurityFirewallConfigResponseVersionsItemCrsGen(
         val action: GetSecurityFirewallConfigResponseVersionsItemCrsGenActionEnum,
-        val active: Boolean
+        val active: Boolean,
     ) : SdkResource()
 
     data class GetSecurityFirewallConfigResponseVersionsItemCrsJava(
         val action: GetSecurityFirewallConfigResponseVersionsItemCrsJavaActionEnum,
-        val active: Boolean
+        val active: Boolean,
     ) : SdkResource()
 
     data class GetSecurityFirewallConfigResponseVersionsItemCrsLfi(
         val action: GetSecurityFirewallConfigResponseVersionsItemCrsLfiActionEnum,
-        val active: Boolean
+        val active: Boolean,
     ) : SdkResource()
 
     data class GetSecurityFirewallConfigResponseVersionsItemCrsMa(
         val action: GetSecurityFirewallConfigResponseVersionsItemCrsMaActionEnum,
-        val active: Boolean
+        val active: Boolean,
     ) : SdkResource()
 
     data class GetSecurityFirewallConfigResponseVersionsItemCrsPhp(
         val action: GetSecurityFirewallConfigResponseVersionsItemCrsPhpActionEnum,
-        val active: Boolean
+        val active: Boolean,
     ) : SdkResource()
 
     data class GetSecurityFirewallConfigResponseVersionsItemCrsRce(
         val action: GetSecurityFirewallConfigResponseVersionsItemCrsRceActionEnum,
-        val active: Boolean
+        val active: Boolean,
     ) : SdkResource()
 
     data class GetSecurityFirewallConfigResponseVersionsItemCrsRfi(
         val action: GetSecurityFirewallConfigResponseVersionsItemCrsRfiActionEnum,
-        val active: Boolean
+        val active: Boolean,
     ) : SdkResource()
 
     data class GetSecurityFirewallConfigResponseVersionsItemCrsSd(
         val action: GetSecurityFirewallConfigResponseVersionsItemCrsSdActionEnum,
-        val active: Boolean
+        val active: Boolean,
     ) : SdkResource()
 
     data class GetSecurityFirewallConfigResponseVersionsItemCrsSf(
         val action: GetSecurityFirewallConfigResponseVersionsItemCrsSfActionEnum,
-        val active: Boolean
+        val active: Boolean,
     ) : SdkResource()
 
     data class GetSecurityFirewallConfigResponseVersionsItemCrsSqli(
         val action: GetSecurityFirewallConfigResponseVersionsItemCrsSqliActionEnum,
-        val active: Boolean
+        val active: Boolean,
     ) : SdkResource()
 
     data class GetSecurityFirewallConfigResponseVersionsItemCrsXss(
         val action: GetSecurityFirewallConfigResponseVersionsItemCrsXssActionEnum,
-        val active: Boolean
+        val active: Boolean,
     ) : SdkResource()
 
     data class GetSecurityFirewallConfigResponseVersionsItemCrs(
@@ -624,58 +657,71 @@ object Security {
         val sd: GetSecurityFirewallConfigResponseVersionsItemCrsSd,
         val sf: GetSecurityFirewallConfigResponseVersionsItemCrsSf,
         val sqli: GetSecurityFirewallConfigResponseVersionsItemCrsSqli,
-        val xss: GetSecurityFirewallConfigResponseVersionsItemCrsXss
+        val xss: GetSecurityFirewallConfigResponseVersionsItemCrsXss,
     ) : SdkResource()
 
     data class GetSecurityFirewallConfigResponseVersionsItemManagedRulesAiBots(
         val active: Boolean,
-        val action: GetSecurityFirewallConfigResponseVersionsItemManagedRulesAiBotsActionEnum? = null,
+        val action: GetSecurityFirewallConfigResponseVersionsItemManagedRulesAiBotsActionEnum? =
+            null,
         val updatedAt: String? = null,
         val userId: String? = null,
-        val username: String? = null
+        val username: String? = null,
     ) : SdkResource()
 
     data class GetSecurityFirewallConfigResponseVersionsItemManagedRulesBotProtection(
         val active: Boolean,
-        val action: GetSecurityFirewallConfigResponseVersionsItemManagedRulesBotProtectionActionEnum? = null,
+        val action:
+            GetSecurityFirewallConfigResponseVersionsItemManagedRulesBotProtectionActionEnum? =
+            null,
         val updatedAt: String? = null,
         val userId: String? = null,
-        val username: String? = null
+        val username: String? = null,
     ) : SdkResource()
 
     data class GetSecurityFirewallConfigResponseVersionsItemManagedRulesOwasp(
         val active: Boolean,
-        val action: GetSecurityFirewallConfigResponseVersionsItemManagedRulesOwaspActionEnum? = null,
+        val action: GetSecurityFirewallConfigResponseVersionsItemManagedRulesOwaspActionEnum? =
+            null,
         val updatedAt: String? = null,
         val userId: String? = null,
-        val username: String? = null
+        val username: String? = null,
     ) : SdkResource()
 
     data class GetSecurityFirewallConfigResponseVersionsItemManagedRulesTrafficSources(
         val active: Boolean,
-        val action: GetSecurityFirewallConfigResponseVersionsItemManagedRulesTrafficSourcesActionEnum? = null,
+        val action:
+            GetSecurityFirewallConfigResponseVersionsItemManagedRulesTrafficSourcesActionEnum? =
+            null,
         val updatedAt: String? = null,
         val userId: String? = null,
-        val username: String? = null
+        val username: String? = null,
     ) : SdkResource()
 
     data class GetSecurityFirewallConfigResponseVersionsItemManagedRulesVercelRuleset(
         val active: Boolean,
-        val action: GetSecurityFirewallConfigResponseVersionsItemManagedRulesVercelRulesetActionEnum? = null,
+        val action:
+            GetSecurityFirewallConfigResponseVersionsItemManagedRulesVercelRulesetActionEnum? =
+            null,
         val updatedAt: String? = null,
         val userId: String? = null,
-        val username: String? = null
+        val username: String? = null,
     ) : SdkResource()
 
     data class GetSecurityFirewallConfigResponseVersionsItemManagedRules(
-        @JsonProperty("ai_bots") val aiBots: GetSecurityFirewallConfigResponseVersionsItemManagedRulesAiBots? = null,
+        @JsonProperty("ai_bots")
+        val aiBots: GetSecurityFirewallConfigResponseVersionsItemManagedRulesAiBots? = null,
         @JsonProperty("bot_protection")
-        val botProtection: GetSecurityFirewallConfigResponseVersionsItemManagedRulesBotProtection? = null,
+        val botProtection: GetSecurityFirewallConfigResponseVersionsItemManagedRulesBotProtection? =
+            null,
         val owasp: GetSecurityFirewallConfigResponseVersionsItemManagedRulesOwasp? = null,
         @JsonProperty("traffic_sources")
-        val trafficSources: GetSecurityFirewallConfigResponseVersionsItemManagedRulesTrafficSources? = null,
+        val trafficSources:
+            GetSecurityFirewallConfigResponseVersionsItemManagedRulesTrafficSources? =
+            null,
         @JsonProperty("vercel_ruleset")
-        val vercelRuleset: GetSecurityFirewallConfigResponseVersionsItemManagedRulesVercelRuleset? = null
+        val vercelRuleset: GetSecurityFirewallConfigResponseVersionsItemManagedRulesVercelRuleset? =
+            null,
     ) : SdkResource()
 
     data class GetSecurityFirewallConfigResponseVersionsItem(
@@ -693,13 +739,13 @@ object Security {
         val crs: GetSecurityFirewallConfigResponseVersionsItemCrs? = null,
         val logHeaders: GetSecurityFirewallConfigResponseVersionsItemLogHeaders? = null,
         val managedRules: GetSecurityFirewallConfigResponseVersionsItemManagedRules? = null,
-        val rulesets: GetSecurityFirewallConfigResponseVersionsItemRulesets? = null
+        val rulesets: GetSecurityFirewallConfigResponseVersionsItemRulesets? = null,
     ) : SdkResource()
 
     data class GetSecurityFirewallConfigResponse(
         @get:JsonInclude val active: GetSecurityFirewallConfigResponseActive?,
         @get:JsonInclude val draft: GetSecurityFirewallConfigResponseDraft?,
-        val versions: List<GetSecurityFirewallConfigResponseVersionsItem>
+        val versions: List<GetSecurityFirewallConfigResponseVersionsItem>,
     ) : SdkResource()
 
     /**
@@ -707,79 +753,70 @@ object Security {
      */
     data class PutFirewallConfigCrsSd(
         val active: Boolean,
-        val action: PutFirewallConfigCrsSdActionEnum
+        val action: PutFirewallConfigCrsSdActionEnum,
     ) : SdkResource()
 
     /**
-     * Multipart Attack - Block attempts to bypass security controls using multipart/form-data encoding.
+     * Multipart Attack - Block attempts to bypass security controls using multipart/form-data
+     * encoding.
      */
     data class PutFirewallConfigCrsMa(
         val active: Boolean,
-        val action: PutFirewallConfigCrsMaActionEnum
+        val action: PutFirewallConfigCrsMaActionEnum,
     ) : SdkResource()
 
     /**
-     * Local File Inclusion Attack - Prevent unauthorized access to local files through web applications.
+     * Local File Inclusion Attack - Prevent unauthorized access to local files through web
+     * applications.
      */
     data class PutFirewallConfigCrsLfi(
         val active: Boolean,
-        val action: PutFirewallConfigCrsLfiActionEnum
+        val action: PutFirewallConfigCrsLfiActionEnum,
     ) : SdkResource()
 
-    /**
-     * Remote File Inclusion Attack - Prohibit unauthorized upload or execution of remote files.
-     */
+    /** Remote File Inclusion Attack - Prohibit unauthorized upload or execution of remote files. */
     data class PutFirewallConfigCrsRfi(
         val active: Boolean,
-        val action: PutFirewallConfigCrsRfiActionEnum
+        val action: PutFirewallConfigCrsRfiActionEnum,
     ) : SdkResource()
 
-    /**
-     * Remote Execution Attack - Prevent unauthorized execution of remote scripts or commands.
-     */
+    /** Remote Execution Attack - Prevent unauthorized execution of remote scripts or commands. */
     data class PutFirewallConfigCrsRce(
         val active: Boolean,
-        val action: PutFirewallConfigCrsRceActionEnum
+        val action: PutFirewallConfigCrsRceActionEnum,
     ) : SdkResource()
 
-    /**
-     * PHP Attack - Safeguard against vulnerability exploits in PHP-based applications.
-     */
+    /** PHP Attack - Safeguard against vulnerability exploits in PHP-based applications. */
     data class PutFirewallConfigCrsPhp(
         val active: Boolean,
-        val action: PutFirewallConfigCrsPhpActionEnum
+        val action: PutFirewallConfigCrsPhpActionEnum,
     ) : SdkResource()
 
-    /**
-     * Generic Attack - Provide broad protection from various undefined or novel attack vectors.
-     */
+    /** Generic Attack - Provide broad protection from various undefined or novel attack vectors. */
     data class PutFirewallConfigCrsGen(
         val active: Boolean,
-        val action: PutFirewallConfigCrsGenActionEnum
+        val action: PutFirewallConfigCrsGenActionEnum,
     ) : SdkResource()
 
-    /**
-     * XSS Attack - Prevent injection of malicious scripts into trusted webpages.
-     */
+    /** XSS Attack - Prevent injection of malicious scripts into trusted webpages. */
     data class PutFirewallConfigCrsXss(
         val active: Boolean,
-        val action: PutFirewallConfigCrsXssActionEnum
+        val action: PutFirewallConfigCrsXssActionEnum,
     ) : SdkResource()
 
-    /**
-     * SQL Injection Attack - Prohibit unauthorized use of SQL commands to manipulate databases.
-     */
+    /** SQL Injection Attack - Prohibit unauthorized use of SQL commands to manipulate databases. */
     data class PutFirewallConfigCrsSqli(
         val active: Boolean,
-        val action: PutFirewallConfigCrsSqliActionEnum
+        val action: PutFirewallConfigCrsSqliActionEnum,
     ) : SdkResource()
 
     /**
-     * Session Fixation Attack - Prevent unauthorized takeover of user sessions by enforcing unique session IDs.
+     * Session Fixation Attack - Prevent unauthorized takeover of user sessions by enforcing unique
+     * session IDs.
      */
     data class PutFirewallConfigCrsSf(
         val active: Boolean,
-        val action: PutFirewallConfigCrsSfActionEnum
+        val action: PutFirewallConfigCrsSfActionEnum,
     ) : SdkResource()
 
     /**
@@ -787,23 +824,24 @@ object Security {
      */
     data class PutFirewallConfigCrsJava(
         val active: Boolean,
-        val action: PutFirewallConfigCrsJavaActionEnum
+        val action: PutFirewallConfigCrsJavaActionEnum,
     ) : SdkResource()
 
-    /**
-     * Custom Ruleset
-     */
+    /** Custom Ruleset */
     data class PutFirewallConfigCrs(
         /**
-         * Scanner Detection - Detect and prevent reconnaissance activities from network scanning tools.
+         * Scanner Detection - Detect and prevent reconnaissance activities from network scanning
+         * tools.
          */
         val sd: PutFirewallConfigCrsSd? = null,
         /**
-         * Multipart Attack - Block attempts to bypass security controls using multipart/form-data encoding.
+         * Multipart Attack - Block attempts to bypass security controls using multipart/form-data
+         * encoding.
          */
         val ma: PutFirewallConfigCrsMa? = null,
         /**
-         * Local File Inclusion Attack - Prevent unauthorized access to local files through web applications.
+         * Local File Inclusion Attack - Prevent unauthorized access to local files through web
+         * applications.
          */
         val lfi: PutFirewallConfigCrsLfi? = null,
         /**
@@ -814,41 +852,37 @@ object Security {
          * Remote Execution Attack - Prevent unauthorized execution of remote scripts or commands.
          */
         val rce: PutFirewallConfigCrsRce? = null,
-        /**
-         * PHP Attack - Safeguard against vulnerability exploits in PHP-based applications.
-         */
+        /** PHP Attack - Safeguard against vulnerability exploits in PHP-based applications. */
         val php: PutFirewallConfigCrsPhp? = null,
         /**
          * Generic Attack - Provide broad protection from various undefined or novel attack vectors.
          */
         val gen: PutFirewallConfigCrsGen? = null,
-        /**
-         * XSS Attack - Prevent injection of malicious scripts into trusted webpages.
-         */
+        /** XSS Attack - Prevent injection of malicious scripts into trusted webpages. */
         val xss: PutFirewallConfigCrsXss? = null,
         /**
          * SQL Injection Attack - Prohibit unauthorized use of SQL commands to manipulate databases.
          */
         val sqli: PutFirewallConfigCrsSqli? = null,
         /**
-         * Session Fixation Attack - Prevent unauthorized takeover of user sessions by enforcing unique session IDs.
+         * Session Fixation Attack - Prevent unauthorized takeover of user sessions by enforcing
+         * unique session IDs.
          */
         val sf: PutFirewallConfigCrsSf? = null,
         /**
-         * Java Attack - Mitigate risks of exploitation targeting Java-based applications or components.
+         * Java Attack - Mitigate risks of exploitation targeting Java-based applications or
+         * components.
          */
-        val java: PutFirewallConfigCrsJava? = null
+        val java: PutFirewallConfigCrsJava? = null,
     ) : SdkResource()
 
     data class PutFirewallConfigRulesItemConditionGroupItemConditionsItem(
-        /**
-         * Parameter from the incoming traffic.
-         */
+        /** Parameter from the incoming traffic. */
         val type: PutFirewallConfigRulesItemConditionGroupItemConditionsItemTypeEnum,
         val op: PutFirewallConfigRulesItemConditionGroupItemConditionsItemOpEnum,
         val neg: Boolean? = null,
         val key: String? = null,
-        val value: PutFirewallConfigBodyRulesItemConditionGroupItemConditionsItemValue? = null
+        val value: PutFirewallConfigBodyRulesItemConditionGroupItemConditionsItemValue? = null,
     ) : SdkResource()
 
     data class PutFirewallConfigRulesItemConditionGroupItem(
@@ -863,14 +897,13 @@ object Security {
         val bypassSystem: Boolean? = null,
         val logHeaders: List<String>? = null,
         /**
-         * The fields to send as null, such as `PutFirewallConfigRulesItemActionMitigate::rateLimit`. Any other null is
-         * left out.
+         * The fields to send as null, such as
+         * `PutFirewallConfigRulesItemActionMitigate::rateLimit`. Any other null is left out.
          */
         @get:JsonIgnore
-        val clear: Set<KProperty1<PutFirewallConfigRulesItemActionMitigate, Any?>> = emptySet()
+        val clear: Set<KProperty1<PutFirewallConfigRulesItemActionMitigate, Any?>> = emptySet(),
     ) : SdkResource() {
-        @JsonAnyGetter
-        internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+        @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
     }
 
     data class PutFirewallConfigRulesItemAction(
@@ -885,7 +918,7 @@ object Security {
         val id: String? = null,
         val description: String? = null,
         val valid: Boolean? = null,
-        val validationErrors: List<String>? = null
+        val validationErrors: List<String>? = null,
     ) : SdkResource()
 
     data class PutFirewallConfigIpsItem(
@@ -893,7 +926,7 @@ object Security {
         val ip: String,
         val action: PutFirewallConfigIpsItemActionEnum,
         val id: String? = null,
-        val notes: String? = null
+        val notes: String? = null,
     ) : SdkResource()
 
     data class PutFirewallConfigResponseActiveIpsItem(
@@ -901,19 +934,23 @@ object Security {
         val hostname: String,
         val id: String,
         val ip: String,
-        val notes: String? = null
+        val notes: String? = null,
     ) : SdkResource()
 
     data class PutFirewallConfigResponseActiveConditionsItemConditionGroupItemConditionsItem(
         val op: PutFirewallConfigResponseActiveConditionsItemConditionGroupItemConditionsItemOpEnum,
-        val type: PutFirewallConfigResponseActiveConditionsItemConditionGroupItemConditionsItemTypeEnum,
+        val type:
+            PutFirewallConfigResponseActiveConditionsItemConditionGroupItemConditionsItemTypeEnum,
         val key: String? = null,
         val neg: Boolean? = null,
-        val value: PutFirewallConfigResponseActiveConditionsItemConditionGroupItemConditionsItemValue? = null
+        val value:
+            PutFirewallConfigResponseActiveConditionsItemConditionGroupItemConditionsItemValue? =
+            null,
     ) : SdkResource()
 
     data class PutFirewallConfigResponseActiveConditionsItemConditionGroupItem(
-        val conditions: List<PutFirewallConfigResponseActiveConditionsItemConditionGroupItemConditionsItem>
+        val conditions:
+            List<PutFirewallConfigResponseActiveConditionsItemConditionGroupItemConditionsItem>
     ) : SdkResource()
 
     data class PutFirewallConfigResponseActiveConditionsItem(
@@ -921,15 +958,13 @@ object Security {
         val conditionGroup: List<PutFirewallConfigResponseActiveConditionsItemConditionGroupItem>,
         val id: String,
         val name: String,
-        val description: String? = null
+        val description: String? = null,
     ) : SdkResource()
 
-    /**
-     * Generic Attack - Provide broad protection from various undefined or novel attack vectors.
-     */
+    /** Generic Attack - Provide broad protection from various undefined or novel attack vectors. */
     data class PutFirewallConfigResponseActiveCrsGen(
         val action: PutFirewallConfigResponseActiveCrsGenActionEnum,
-        val active: Boolean
+        val active: Boolean,
     ) : SdkResource()
 
     /**
@@ -937,47 +972,43 @@ object Security {
      */
     data class PutFirewallConfigResponseActiveCrsJava(
         val action: PutFirewallConfigResponseActiveCrsJavaActionEnum,
-        val active: Boolean
+        val active: Boolean,
     ) : SdkResource()
 
     /**
-     * Local File Inclusion Attack - Prevent unauthorized access to local files through web applications.
+     * Local File Inclusion Attack - Prevent unauthorized access to local files through web
+     * applications.
      */
     data class PutFirewallConfigResponseActiveCrsLfi(
         val action: PutFirewallConfigResponseActiveCrsLfiActionEnum,
-        val active: Boolean
+        val active: Boolean,
     ) : SdkResource()
 
     /**
-     * Multipart Attack - Block attempts to bypass security controls using multipart/form-data encoding.
+     * Multipart Attack - Block attempts to bypass security controls using multipart/form-data
+     * encoding.
      */
     data class PutFirewallConfigResponseActiveCrsMa(
         val action: PutFirewallConfigResponseActiveCrsMaActionEnum,
-        val active: Boolean
+        val active: Boolean,
     ) : SdkResource()
 
-    /**
-     * PHP Attack - Safeguard against vulnerability exploits in PHP-based applications.
-     */
+    /** PHP Attack - Safeguard against vulnerability exploits in PHP-based applications. */
     data class PutFirewallConfigResponseActiveCrsPhp(
         val action: PutFirewallConfigResponseActiveCrsPhpActionEnum,
-        val active: Boolean
+        val active: Boolean,
     ) : SdkResource()
 
-    /**
-     * Remote Execution Attack - Prevent unauthorized execution of remote scripts or commands.
-     */
+    /** Remote Execution Attack - Prevent unauthorized execution of remote scripts or commands. */
     data class PutFirewallConfigResponseActiveCrsRce(
         val action: PutFirewallConfigResponseActiveCrsRceActionEnum,
-        val active: Boolean
+        val active: Boolean,
     ) : SdkResource()
 
-    /**
-     * Remote File Inclusion Attack - Prohibit unauthorized upload or execution of remote files.
-     */
+    /** Remote File Inclusion Attack - Prohibit unauthorized upload or execution of remote files. */
     data class PutFirewallConfigResponseActiveCrsRfi(
         val action: PutFirewallConfigResponseActiveCrsRfiActionEnum,
-        val active: Boolean
+        val active: Boolean,
     ) : SdkResource()
 
     /**
@@ -985,56 +1016,52 @@ object Security {
      */
     data class PutFirewallConfigResponseActiveCrsSd(
         val action: PutFirewallConfigResponseActiveCrsSdActionEnum,
-        val active: Boolean
+        val active: Boolean,
     ) : SdkResource()
 
     /**
-     * Session Fixation Attack - Prevent unauthorized takeover of user sessions by enforcing unique session IDs.
+     * Session Fixation Attack - Prevent unauthorized takeover of user sessions by enforcing unique
+     * session IDs.
      */
     data class PutFirewallConfigResponseActiveCrsSf(
         val action: PutFirewallConfigResponseActiveCrsSfActionEnum,
-        val active: Boolean
+        val active: Boolean,
     ) : SdkResource()
 
-    /**
-     * SQL Injection Attack - Prohibit unauthorized use of SQL commands to manipulate databases.
-     */
+    /** SQL Injection Attack - Prohibit unauthorized use of SQL commands to manipulate databases. */
     data class PutFirewallConfigResponseActiveCrsSqli(
         val action: PutFirewallConfigResponseActiveCrsSqliActionEnum,
-        val active: Boolean
+        val active: Boolean,
     ) : SdkResource()
 
-    /**
-     * XSS Attack - Prevent injection of malicious scripts into trusted webpages.
-     */
+    /** XSS Attack - Prevent injection of malicious scripts into trusted webpages. */
     data class PutFirewallConfigResponseActiveCrsXss(
         val action: PutFirewallConfigResponseActiveCrsXssActionEnum,
-        val active: Boolean
+        val active: Boolean,
     ) : SdkResource()
 
-    /**
-     * Custom Ruleset
-     */
+    /** Custom Ruleset */
     data class PutFirewallConfigResponseActiveCrs(
         /**
          * Generic Attack - Provide broad protection from various undefined or novel attack vectors.
          */
         val gen: PutFirewallConfigResponseActiveCrsGen,
         /**
-         * Java Attack - Mitigate risks of exploitation targeting Java-based applications or components.
+         * Java Attack - Mitigate risks of exploitation targeting Java-based applications or
+         * components.
          */
         val java: PutFirewallConfigResponseActiveCrsJava,
         /**
-         * Local File Inclusion Attack - Prevent unauthorized access to local files through web applications.
+         * Local File Inclusion Attack - Prevent unauthorized access to local files through web
+         * applications.
          */
         val lfi: PutFirewallConfigResponseActiveCrsLfi,
         /**
-         * Multipart Attack - Block attempts to bypass security controls using multipart/form-data encoding.
+         * Multipart Attack - Block attempts to bypass security controls using multipart/form-data
+         * encoding.
          */
         val ma: PutFirewallConfigResponseActiveCrsMa,
-        /**
-         * PHP Attack - Safeguard against vulnerability exploits in PHP-based applications.
-         */
+        /** PHP Attack - Safeguard against vulnerability exploits in PHP-based applications. */
         val php: PutFirewallConfigResponseActiveCrsPhp,
         /**
          * Remote Execution Attack - Prevent unauthorized execution of remote scripts or commands.
@@ -1045,21 +1072,21 @@ object Security {
          */
         val rfi: PutFirewallConfigResponseActiveCrsRfi,
         /**
-         * Scanner Detection - Detect and prevent reconnaissance activities from network scanning tools.
+         * Scanner Detection - Detect and prevent reconnaissance activities from network scanning
+         * tools.
          */
         val sd: PutFirewallConfigResponseActiveCrsSd,
         /**
-         * Session Fixation Attack - Prevent unauthorized takeover of user sessions by enforcing unique session IDs.
+         * Session Fixation Attack - Prevent unauthorized takeover of user sessions by enforcing
+         * unique session IDs.
          */
         val sf: PutFirewallConfigResponseActiveCrsSf,
         /**
          * SQL Injection Attack - Prohibit unauthorized use of SQL commands to manipulate databases.
          */
         val sqli: PutFirewallConfigResponseActiveCrsSqli,
-        /**
-         * XSS Attack - Prevent injection of malicious scripts into trusted webpages.
-         */
-        val xss: PutFirewallConfigResponseActiveCrsXss
+        /** XSS Attack - Prevent injection of malicious scripts into trusted webpages. */
+        val xss: PutFirewallConfigResponseActiveCrsXss,
     ) : SdkResource()
 
     data class PutFirewallConfigResponseActiveManagedRulesAiBots(
@@ -1067,7 +1094,7 @@ object Security {
         val action: PutFirewallConfigResponseActiveManagedRulesAiBotsActionEnum? = null,
         val updatedAt: String? = null,
         val userId: String? = null,
-        val username: String? = null
+        val username: String? = null,
     ) : SdkResource()
 
     data class PutFirewallConfigResponseActiveManagedRulesBotProtection(
@@ -1075,7 +1102,7 @@ object Security {
         val action: PutFirewallConfigResponseActiveManagedRulesBotProtectionActionEnum? = null,
         val updatedAt: String? = null,
         val userId: String? = null,
-        val username: String? = null
+        val username: String? = null,
     ) : SdkResource()
 
     data class PutFirewallConfigResponseActiveManagedRulesOwasp(
@@ -1083,7 +1110,7 @@ object Security {
         val action: PutFirewallConfigResponseActiveManagedRulesOwaspActionEnum? = null,
         val updatedAt: String? = null,
         val userId: String? = null,
-        val username: String? = null
+        val username: String? = null,
     ) : SdkResource()
 
     data class PutFirewallConfigResponseActiveManagedRulesTrafficSources(
@@ -1091,7 +1118,7 @@ object Security {
         val action: PutFirewallConfigResponseActiveManagedRulesTrafficSourcesActionEnum? = null,
         val updatedAt: String? = null,
         val userId: String? = null,
-        val username: String? = null
+        val username: String? = null,
     ) : SdkResource()
 
     data class PutFirewallConfigResponseActiveManagedRulesVercelRuleset(
@@ -1099,18 +1126,19 @@ object Security {
         val action: PutFirewallConfigResponseActiveManagedRulesVercelRulesetActionEnum? = null,
         val updatedAt: String? = null,
         val userId: String? = null,
-        val username: String? = null
+        val username: String? = null,
     ) : SdkResource()
 
     data class PutFirewallConfigResponseActiveManagedRules(
-        @JsonProperty("ai_bots") val aiBots: PutFirewallConfigResponseActiveManagedRulesAiBots? = null,
+        @JsonProperty("ai_bots")
+        val aiBots: PutFirewallConfigResponseActiveManagedRulesAiBots? = null,
         @JsonProperty("bot_protection")
         val botProtection: PutFirewallConfigResponseActiveManagedRulesBotProtection? = null,
         val owasp: PutFirewallConfigResponseActiveManagedRulesOwasp? = null,
         @JsonProperty("traffic_sources")
         val trafficSources: PutFirewallConfigResponseActiveManagedRulesTrafficSources? = null,
         @JsonProperty("vercel_ruleset")
-        val vercelRuleset: PutFirewallConfigResponseActiveManagedRulesVercelRuleset? = null
+        val vercelRuleset: PutFirewallConfigResponseActiveManagedRulesVercelRuleset? = null,
     ) : SdkResource()
 
     data class PutFirewallConfigResponseActive(
@@ -1125,25 +1153,22 @@ object Security {
         val version: Double,
         val botIdEnabled: Boolean? = null,
         val conditions: List<PutFirewallConfigResponseActiveConditionsItem>? = null,
-        /**
-         * Custom Ruleset
-         */
+        /** Custom Ruleset */
         val crs: PutFirewallConfigResponseActiveCrs? = null,
         val logHeaders: PutFirewallConfigResponseActiveLogHeaders? = null,
         val managedRules: PutFirewallConfigResponseActiveManagedRules? = null,
-        val rulesets: PutFirewallConfigResponseActiveRulesets? = null
+        val rulesets: PutFirewallConfigResponseActiveRulesets? = null,
     ) : SdkResource()
 
-    data class PutFirewallConfigResponse(
-        val active: PutFirewallConfigResponseActive
-    ) : SdkResource()
+    data class PutFirewallConfigResponse(val active: PutFirewallConfigResponseActive) :
+        SdkResource()
 
     data class GetFirewallConfigResponseIpsItem(
         val action: GetFirewallConfigResponseIpsItemActionEnum,
         val hostname: String,
         val id: String,
         val ip: String,
-        val notes: String? = null
+        val notes: String? = null,
     ) : SdkResource()
 
     data class GetFirewallConfigResponseConditionsItemConditionGroupItemConditionsItem(
@@ -1151,11 +1176,13 @@ object Security {
         val type: GetFirewallConfigResponseConditionsItemConditionGroupItemConditionsItemTypeEnum,
         val key: String? = null,
         val neg: Boolean? = null,
-        val value: GetFirewallConfigResponseConditionsItemConditionGroupItemConditionsItemValue? = null
+        val value: GetFirewallConfigResponseConditionsItemConditionGroupItemConditionsItemValue? =
+            null,
     ) : SdkResource()
 
     data class GetFirewallConfigResponseConditionsItemConditionGroupItem(
-        val conditions: List<GetFirewallConfigResponseConditionsItemConditionGroupItemConditionsItem>
+        val conditions:
+            List<GetFirewallConfigResponseConditionsItemConditionGroupItemConditionsItem>
     ) : SdkResource()
 
     data class GetFirewallConfigResponseConditionsItem(
@@ -1163,15 +1190,13 @@ object Security {
         val conditionGroup: List<GetFirewallConfigResponseConditionsItemConditionGroupItem>,
         val id: String,
         val name: String,
-        val description: String? = null
+        val description: String? = null,
     ) : SdkResource()
 
-    /**
-     * Generic Attack - Provide broad protection from various undefined or novel attack vectors.
-     */
+    /** Generic Attack - Provide broad protection from various undefined or novel attack vectors. */
     data class GetFirewallConfigResponseCrsGen(
         val action: GetFirewallConfigResponseCrsGenActionEnum,
-        val active: Boolean
+        val active: Boolean,
     ) : SdkResource()
 
     /**
@@ -1179,47 +1204,43 @@ object Security {
      */
     data class GetFirewallConfigResponseCrsJava(
         val action: GetFirewallConfigResponseCrsJavaActionEnum,
-        val active: Boolean
+        val active: Boolean,
     ) : SdkResource()
 
     /**
-     * Local File Inclusion Attack - Prevent unauthorized access to local files through web applications.
+     * Local File Inclusion Attack - Prevent unauthorized access to local files through web
+     * applications.
      */
     data class GetFirewallConfigResponseCrsLfi(
         val action: GetFirewallConfigResponseCrsLfiActionEnum,
-        val active: Boolean
+        val active: Boolean,
     ) : SdkResource()
 
     /**
-     * Multipart Attack - Block attempts to bypass security controls using multipart/form-data encoding.
+     * Multipart Attack - Block attempts to bypass security controls using multipart/form-data
+     * encoding.
      */
     data class GetFirewallConfigResponseCrsMa(
         val action: GetFirewallConfigResponseCrsMaActionEnum,
-        val active: Boolean
+        val active: Boolean,
     ) : SdkResource()
 
-    /**
-     * PHP Attack - Safeguard against vulnerability exploits in PHP-based applications.
-     */
+    /** PHP Attack - Safeguard against vulnerability exploits in PHP-based applications. */
     data class GetFirewallConfigResponseCrsPhp(
         val action: GetFirewallConfigResponseCrsPhpActionEnum,
-        val active: Boolean
+        val active: Boolean,
     ) : SdkResource()
 
-    /**
-     * Remote Execution Attack - Prevent unauthorized execution of remote scripts or commands.
-     */
+    /** Remote Execution Attack - Prevent unauthorized execution of remote scripts or commands. */
     data class GetFirewallConfigResponseCrsRce(
         val action: GetFirewallConfigResponseCrsRceActionEnum,
-        val active: Boolean
+        val active: Boolean,
     ) : SdkResource()
 
-    /**
-     * Remote File Inclusion Attack - Prohibit unauthorized upload or execution of remote files.
-     */
+    /** Remote File Inclusion Attack - Prohibit unauthorized upload or execution of remote files. */
     data class GetFirewallConfigResponseCrsRfi(
         val action: GetFirewallConfigResponseCrsRfiActionEnum,
-        val active: Boolean
+        val active: Boolean,
     ) : SdkResource()
 
     /**
@@ -1227,56 +1248,52 @@ object Security {
      */
     data class GetFirewallConfigResponseCrsSd(
         val action: GetFirewallConfigResponseCrsSdActionEnum,
-        val active: Boolean
+        val active: Boolean,
     ) : SdkResource()
 
     /**
-     * Session Fixation Attack - Prevent unauthorized takeover of user sessions by enforcing unique session IDs.
+     * Session Fixation Attack - Prevent unauthorized takeover of user sessions by enforcing unique
+     * session IDs.
      */
     data class GetFirewallConfigResponseCrsSf(
         val action: GetFirewallConfigResponseCrsSfActionEnum,
-        val active: Boolean
+        val active: Boolean,
     ) : SdkResource()
 
-    /**
-     * SQL Injection Attack - Prohibit unauthorized use of SQL commands to manipulate databases.
-     */
+    /** SQL Injection Attack - Prohibit unauthorized use of SQL commands to manipulate databases. */
     data class GetFirewallConfigResponseCrsSqli(
         val action: GetFirewallConfigResponseCrsSqliActionEnum,
-        val active: Boolean
+        val active: Boolean,
     ) : SdkResource()
 
-    /**
-     * XSS Attack - Prevent injection of malicious scripts into trusted webpages.
-     */
+    /** XSS Attack - Prevent injection of malicious scripts into trusted webpages. */
     data class GetFirewallConfigResponseCrsXss(
         val action: GetFirewallConfigResponseCrsXssActionEnum,
-        val active: Boolean
+        val active: Boolean,
     ) : SdkResource()
 
-    /**
-     * Custom Ruleset
-     */
+    /** Custom Ruleset */
     data class GetFirewallConfigResponseCrs(
         /**
          * Generic Attack - Provide broad protection from various undefined or novel attack vectors.
          */
         val gen: GetFirewallConfigResponseCrsGen,
         /**
-         * Java Attack - Mitigate risks of exploitation targeting Java-based applications or components.
+         * Java Attack - Mitigate risks of exploitation targeting Java-based applications or
+         * components.
          */
         val java: GetFirewallConfigResponseCrsJava,
         /**
-         * Local File Inclusion Attack - Prevent unauthorized access to local files through web applications.
+         * Local File Inclusion Attack - Prevent unauthorized access to local files through web
+         * applications.
          */
         val lfi: GetFirewallConfigResponseCrsLfi,
         /**
-         * Multipart Attack - Block attempts to bypass security controls using multipart/form-data encoding.
+         * Multipart Attack - Block attempts to bypass security controls using multipart/form-data
+         * encoding.
          */
         val ma: GetFirewallConfigResponseCrsMa,
-        /**
-         * PHP Attack - Safeguard against vulnerability exploits in PHP-based applications.
-         */
+        /** PHP Attack - Safeguard against vulnerability exploits in PHP-based applications. */
         val php: GetFirewallConfigResponseCrsPhp,
         /**
          * Remote Execution Attack - Prevent unauthorized execution of remote scripts or commands.
@@ -1287,21 +1304,21 @@ object Security {
          */
         val rfi: GetFirewallConfigResponseCrsRfi,
         /**
-         * Scanner Detection - Detect and prevent reconnaissance activities from network scanning tools.
+         * Scanner Detection - Detect and prevent reconnaissance activities from network scanning
+         * tools.
          */
         val sd: GetFirewallConfigResponseCrsSd,
         /**
-         * Session Fixation Attack - Prevent unauthorized takeover of user sessions by enforcing unique session IDs.
+         * Session Fixation Attack - Prevent unauthorized takeover of user sessions by enforcing
+         * unique session IDs.
          */
         val sf: GetFirewallConfigResponseCrsSf,
         /**
          * SQL Injection Attack - Prohibit unauthorized use of SQL commands to manipulate databases.
          */
         val sqli: GetFirewallConfigResponseCrsSqli,
-        /**
-         * XSS Attack - Prevent injection of malicious scripts into trusted webpages.
-         */
-        val xss: GetFirewallConfigResponseCrsXss
+        /** XSS Attack - Prevent injection of malicious scripts into trusted webpages. */
+        val xss: GetFirewallConfigResponseCrsXss,
     ) : SdkResource()
 
     data class GetFirewallConfigResponseManagedRulesAiBots(
@@ -1309,7 +1326,7 @@ object Security {
         val action: GetFirewallConfigResponseManagedRulesAiBotsActionEnum? = null,
         val updatedAt: String? = null,
         val userId: String? = null,
-        val username: String? = null
+        val username: String? = null,
     ) : SdkResource()
 
     data class GetFirewallConfigResponseManagedRulesBotProtection(
@@ -1317,7 +1334,7 @@ object Security {
         val action: GetFirewallConfigResponseManagedRulesBotProtectionActionEnum? = null,
         val updatedAt: String? = null,
         val userId: String? = null,
-        val username: String? = null
+        val username: String? = null,
     ) : SdkResource()
 
     data class GetFirewallConfigResponseManagedRulesOwasp(
@@ -1325,7 +1342,7 @@ object Security {
         val action: GetFirewallConfigResponseManagedRulesOwaspActionEnum? = null,
         val updatedAt: String? = null,
         val userId: String? = null,
-        val username: String? = null
+        val username: String? = null,
     ) : SdkResource()
 
     data class GetFirewallConfigResponseManagedRulesTrafficSources(
@@ -1333,7 +1350,7 @@ object Security {
         val action: GetFirewallConfigResponseManagedRulesTrafficSourcesActionEnum? = null,
         val updatedAt: String? = null,
         val userId: String? = null,
-        val username: String? = null
+        val username: String? = null,
     ) : SdkResource()
 
     data class GetFirewallConfigResponseManagedRulesVercelRuleset(
@@ -1341,16 +1358,18 @@ object Security {
         val action: GetFirewallConfigResponseManagedRulesVercelRulesetActionEnum? = null,
         val updatedAt: String? = null,
         val userId: String? = null,
-        val username: String? = null
+        val username: String? = null,
     ) : SdkResource()
 
     data class GetFirewallConfigResponseManagedRules(
         @JsonProperty("ai_bots") val aiBots: GetFirewallConfigResponseManagedRulesAiBots? = null,
-        @JsonProperty("bot_protection") val botProtection: GetFirewallConfigResponseManagedRulesBotProtection? = null,
+        @JsonProperty("bot_protection")
+        val botProtection: GetFirewallConfigResponseManagedRulesBotProtection? = null,
         val owasp: GetFirewallConfigResponseManagedRulesOwasp? = null,
         @JsonProperty("traffic_sources")
         val trafficSources: GetFirewallConfigResponseManagedRulesTrafficSources? = null,
-        @JsonProperty("vercel_ruleset") val vercelRuleset: GetFirewallConfigResponseManagedRulesVercelRuleset? = null
+        @JsonProperty("vercel_ruleset")
+        val vercelRuleset: GetFirewallConfigResponseManagedRulesVercelRuleset? = null,
     ) : SdkResource()
 
     data class GetFirewallConfigResponse(
@@ -1365,13 +1384,11 @@ object Security {
         val version: Double,
         val botIdEnabled: Boolean? = null,
         val conditions: List<GetFirewallConfigResponseConditionsItem>? = null,
-        /**
-         * Custom Ruleset
-         */
+        /** Custom Ruleset */
         val crs: GetFirewallConfigResponseCrs? = null,
         val logHeaders: GetFirewallConfigResponseLogHeaders? = null,
         val managedRules: GetFirewallConfigResponseManagedRules? = null,
-        val rulesets: GetFirewallConfigResponseRulesets? = null
+        val rulesets: GetFirewallConfigResponseRulesets? = null,
     ) : SdkResource()
 
     data class CreateSecurityFirewallConfigByConfigVersionActivateResponseIpsItem(
@@ -1379,83 +1396,92 @@ object Security {
         val hostname: String,
         val id: String,
         val ip: String,
-        val notes: String? = null
+        val notes: String? = null,
     ) : SdkResource()
 
     data class CreateSecurityFirewallConfigByConfigVersionActivateResponseConditionsItemConditionGroupItemConditionsItem(
-        val op: CreateSecurityFirewallConfigByConfigVersionActivateResponseConditionsConditionGroupItemConditionsItemOpEnum,
-        val type: CreateSecurityFirewallConfigByConfigVersionActivateResponseConditionsConditionGroupItemConditionsItemTypeEnum,
+        val op:
+            CreateSecurityFirewallConfigByConfigVersionActivateResponseConditionsConditionGroupItemConditionsItemOpEnum,
+        val type:
+            CreateSecurityFirewallConfigByConfigVersionActivateResponseConditionsConditionGroupItemConditionsItemTypeEnum,
         val key: String? = null,
         val neg: Boolean? = null,
-        val value: CreateSecurityFirewallConfigByConfigVersionActivateResponseConditionsItemConditionGroupItemConditionsItemValue? =
-            null
+        val value:
+            CreateSecurityFirewallConfigByConfigVersionActivateResponseConditionsItemConditionGroupItemConditionsItemValue? =
+            null,
     ) : SdkResource()
 
     data class CreateSecurityFirewallConfigByConfigVersionActivateResponseConditionsItemConditionGroupItem(
-        val conditions: List<CreateSecurityFirewallConfigByConfigVersionActivateResponseConditionsItemConditionGroupItemConditionsItem>
+        val conditions:
+            List<
+                CreateSecurityFirewallConfigByConfigVersionActivateResponseConditionsItemConditionGroupItemConditionsItem
+            >
     ) : SdkResource()
 
     data class CreateSecurityFirewallConfigByConfigVersionActivateResponseConditionsItem(
         val active: Boolean,
-        val conditionGroup: List<CreateSecurityFirewallConfigByConfigVersionActivateResponseConditionsItemConditionGroupItem>,
+        val conditionGroup:
+            List<
+                CreateSecurityFirewallConfigByConfigVersionActivateResponseConditionsItemConditionGroupItem
+            >,
         val id: String,
         val name: String,
-        val description: String? = null
+        val description: String? = null,
     ) : SdkResource()
 
     data class CreateSecurityFirewallConfigByConfigVersionActivateResponseCrsGen(
         val action: CreateSecurityFirewallConfigByConfigVersionActivateResponseCrsGenActionEnum,
-        val active: Boolean
+        val active: Boolean,
     ) : SdkResource()
 
     data class CreateSecurityFirewallConfigByConfigVersionActivateResponseCrsJava(
         val action: CreateSecurityFirewallConfigByConfigVersionActivateResponseCrsJavaActionEnum,
-        val active: Boolean
+        val active: Boolean,
     ) : SdkResource()
 
     data class CreateSecurityFirewallConfigByConfigVersionActivateResponseCrsLfi(
         val action: CreateSecurityFirewallConfigByConfigVersionActivateResponseCrsLfiActionEnum,
-        val active: Boolean
+        val active: Boolean,
     ) : SdkResource()
 
     data class CreateSecurityFirewallConfigByConfigVersionActivateResponseCrsMa(
         val action: CreateSecurityFirewallConfigByConfigVersionActivateResponseCrsMaActionEnum,
-        val active: Boolean
+        val active: Boolean,
     ) : SdkResource()
 
     data class CreateSecurityFirewallConfigByConfigVersionActivateResponseCrsPhp(
         val action: CreateSecurityFirewallConfigByConfigVersionActivateResponseCrsPhpActionEnum,
-        val active: Boolean
+        val active: Boolean,
     ) : SdkResource()
 
     data class CreateSecurityFirewallConfigByConfigVersionActivateResponseCrsRce(
         val action: CreateSecurityFirewallConfigByConfigVersionActivateResponseCrsRceActionEnum,
-        val active: Boolean
+        val active: Boolean,
     ) : SdkResource()
 
     data class CreateSecurityFirewallConfigByConfigVersionActivateResponseCrsRfi(
         val action: CreateSecurityFirewallConfigByConfigVersionActivateResponseCrsRfiActionEnum,
-        val active: Boolean
+        val active: Boolean,
     ) : SdkResource()
 
     data class CreateSecurityFirewallConfigByConfigVersionActivateResponseCrsSd(
         val action: CreateSecurityFirewallConfigByConfigVersionActivateResponseCrsSdActionEnum,
-        val active: Boolean
+        val active: Boolean,
     ) : SdkResource()
 
     data class CreateSecurityFirewallConfigByConfigVersionActivateResponseCrsSf(
         val action: CreateSecurityFirewallConfigByConfigVersionActivateResponseCrsSfActionEnum,
-        val active: Boolean
+        val active: Boolean,
     ) : SdkResource()
 
     data class CreateSecurityFirewallConfigByConfigVersionActivateResponseCrsSqli(
         val action: CreateSecurityFirewallConfigByConfigVersionActivateResponseCrsSqliActionEnum,
-        val active: Boolean
+        val active: Boolean,
     ) : SdkResource()
 
     data class CreateSecurityFirewallConfigByConfigVersionActivateResponseCrsXss(
         val action: CreateSecurityFirewallConfigByConfigVersionActivateResponseCrsXssActionEnum,
-        val active: Boolean
+        val active: Boolean,
     ) : SdkResource()
 
     data class CreateSecurityFirewallConfigByConfigVersionActivateResponseCrs(
@@ -1469,63 +1495,77 @@ object Security {
         val sd: CreateSecurityFirewallConfigByConfigVersionActivateResponseCrsSd,
         val sf: CreateSecurityFirewallConfigByConfigVersionActivateResponseCrsSf,
         val sqli: CreateSecurityFirewallConfigByConfigVersionActivateResponseCrsSqli,
-        val xss: CreateSecurityFirewallConfigByConfigVersionActivateResponseCrsXss
+        val xss: CreateSecurityFirewallConfigByConfigVersionActivateResponseCrsXss,
     ) : SdkResource()
 
     data class CreateSecurityFirewallConfigByConfigVersionActivateResponseManagedRulesAiBots(
         val active: Boolean,
-        val action: CreateSecurityFirewallConfigByConfigVersionActivateResponseManagedRulesAiBotsActionEnum? = null,
+        val action:
+            CreateSecurityFirewallConfigByConfigVersionActivateResponseManagedRulesAiBotsActionEnum? =
+            null,
         val updatedAt: String? = null,
         val userId: String? = null,
-        val username: String? = null
+        val username: String? = null,
     ) : SdkResource()
 
     data class CreateSecurityFirewallConfigByConfigVersionActivateResponseManagedRulesBotProtection(
         val active: Boolean,
-        val action: CreateSecurityFirewallConfigByConfigVersionActivateResponseManagedRulesBotProtectionActionEnum? =
+        val action:
+            CreateSecurityFirewallConfigByConfigVersionActivateResponseManagedRulesBotProtectionActionEnum? =
             null,
         val updatedAt: String? = null,
         val userId: String? = null,
-        val username: String? = null
+        val username: String? = null,
     ) : SdkResource()
 
     data class CreateSecurityFirewallConfigByConfigVersionActivateResponseManagedRulesOwasp(
         val active: Boolean,
-        val action: CreateSecurityFirewallConfigByConfigVersionActivateResponseManagedRulesOwaspActionEnum? = null,
+        val action:
+            CreateSecurityFirewallConfigByConfigVersionActivateResponseManagedRulesOwaspActionEnum? =
+            null,
         val updatedAt: String? = null,
         val userId: String? = null,
-        val username: String? = null
+        val username: String? = null,
     ) : SdkResource()
 
     data class CreateSecurityFirewallConfigByConfigVersionActivateResponseManagedRulesTrafficSources(
         val active: Boolean,
-        val action: CreateSecurityFirewallConfigByConfigVersionActivateResponseManagedRulesTrafficSourcesActionEnum? =
+        val action:
+            CreateSecurityFirewallConfigByConfigVersionActivateResponseManagedRulesTrafficSourcesActionEnum? =
             null,
         val updatedAt: String? = null,
         val userId: String? = null,
-        val username: String? = null
+        val username: String? = null,
     ) : SdkResource()
 
     data class CreateSecurityFirewallConfigByConfigVersionActivateResponseManagedRulesVercelRuleset(
         val active: Boolean,
-        val action: CreateSecurityFirewallConfigByConfigVersionActivateResponseManagedRulesVercelRulesetActionEnum? =
+        val action:
+            CreateSecurityFirewallConfigByConfigVersionActivateResponseManagedRulesVercelRulesetActionEnum? =
             null,
         val updatedAt: String? = null,
         val userId: String? = null,
-        val username: String? = null
+        val username: String? = null,
     ) : SdkResource()
 
     data class CreateSecurityFirewallConfigByConfigVersionActivateResponseManagedRules(
         @JsonProperty("ai_bots")
-        val aiBots: CreateSecurityFirewallConfigByConfigVersionActivateResponseManagedRulesAiBots? = null,
+        val aiBots: CreateSecurityFirewallConfigByConfigVersionActivateResponseManagedRulesAiBots? =
+            null,
         @JsonProperty("bot_protection")
-        val botProtection: CreateSecurityFirewallConfigByConfigVersionActivateResponseManagedRulesBotProtection? = null,
-        val owasp: CreateSecurityFirewallConfigByConfigVersionActivateResponseManagedRulesOwasp? = null,
+        val botProtection:
+            CreateSecurityFirewallConfigByConfigVersionActivateResponseManagedRulesBotProtection? =
+            null,
+        val owasp: CreateSecurityFirewallConfigByConfigVersionActivateResponseManagedRulesOwasp? =
+            null,
         @JsonProperty("traffic_sources")
-        val trafficSources: CreateSecurityFirewallConfigByConfigVersionActivateResponseManagedRulesTrafficSources? =
+        val trafficSources:
+            CreateSecurityFirewallConfigByConfigVersionActivateResponseManagedRulesTrafficSources? =
             null,
         @JsonProperty("vercel_ruleset")
-        val vercelRuleset: CreateSecurityFirewallConfigByConfigVersionActivateResponseManagedRulesVercelRuleset? = null
+        val vercelRuleset:
+            CreateSecurityFirewallConfigByConfigVersionActivateResponseManagedRulesVercelRuleset? =
+            null,
     ) : SdkResource()
 
     data class CreateSecurityFirewallConfigByConfigVersionActivateResponse(
@@ -1539,11 +1579,15 @@ object Security {
         val updatedAt: String,
         val version: Double,
         val botIdEnabled: Boolean? = null,
-        val conditions: List<CreateSecurityFirewallConfigByConfigVersionActivateResponseConditionsItem>? = null,
+        val conditions:
+            List<CreateSecurityFirewallConfigByConfigVersionActivateResponseConditionsItem>? =
+            null,
         val crs: CreateSecurityFirewallConfigByConfigVersionActivateResponseCrs? = null,
-        val logHeaders: CreateSecurityFirewallConfigByConfigVersionActivateResponseLogHeaders? = null,
-        val managedRules: CreateSecurityFirewallConfigByConfigVersionActivateResponseManagedRules? = null,
-        val rulesets: CreateSecurityFirewallConfigByConfigVersionActivateResponseRulesets? = null
+        val logHeaders: CreateSecurityFirewallConfigByConfigVersionActivateResponseLogHeaders? =
+            null,
+        val managedRules: CreateSecurityFirewallConfigByConfigVersionActivateResponseManagedRules? =
+            null,
+        val rulesets: CreateSecurityFirewallConfigByConfigVersionActivateResponseRulesets? = null,
     ) : SdkResource()
 
     data class GetBypassIpResponseResultItem(
@@ -1560,22 +1604,20 @@ object Security {
         @JsonProperty("ExpiresAt") val expiresAt: Double? = null,
         @JsonProperty("IsProjectRule") val isProjectRule: Boolean? = null,
         @JsonProperty("Note") val note: String? = null,
-        @JsonProperty("ProjectId") val projectId: String? = null
+        @JsonProperty("ProjectId") val projectId: String? = null,
     ) : SdkResource()
 
     data class GetBypassIpResponsePagination(
         @JsonProperty("Id") val id: String,
-        @JsonProperty("OwnerId") val ownerId: String
+        @JsonProperty("OwnerId") val ownerId: String,
     ) : SdkResource()
 
     data class GetBypassIpResponse(
         val result: List<GetBypassIpResponseResultItem>,
-        val pagination: GetBypassIpResponsePagination? = null
+        val pagination: GetBypassIpResponsePagination? = null,
     ) : SdkResource()
 
-    data class RemoveBypassIpResponse(
-        val ok: Boolean
-    ) : SdkResource()
+    data class RemoveBypassIpResponse(val ok: Boolean) : SdkResource()
 
     data class CreateConditionalBypassConditionGroupItem(
         val conditions: List<CreateConditionalBypassRequestConditionGroupItemConditionsItem>
@@ -1586,7 +1628,8 @@ object Security {
         val type: CreateConditionalBypassResponseResultConditionGroupItemConditionsItemTypeEnum,
         val key: String? = null,
         val neg: Boolean? = null,
-        val value: CreateConditionalBypassResponseResultConditionGroupItemConditionsItemValue? = null
+        val value: CreateConditionalBypassResponseResultConditionGroupItemConditionsItemValue? =
+            null,
     ) : SdkResource()
 
     data class CreateConditionalBypassResponseResultConditionGroupItem(
@@ -1601,16 +1644,13 @@ object Security {
         val id: String,
         val projectId: String,
         val updatedAt: String,
-        val note: String? = null
+        val note: String? = null,
     ) : SdkResource()
 
-    data class CreateConditionalBypassResponse(
-        val result: CreateConditionalBypassResponseResult
-    ) : SdkResource()
+    data class CreateConditionalBypassResponse(val result: CreateConditionalBypassResponseResult) :
+        SdkResource()
 
-    data class DeleteConditionalBypassResponse(
-        val ok: Boolean
-    ) : SdkResource()
+    data class DeleteConditionalBypassResponse(val ok: Boolean) : SdkResource()
 
     data class GetSecurityFirewallEventsResponseActionsItem(
         val action: String,
@@ -1622,20 +1662,18 @@ object Security {
         @JsonProperty("public_ip") val publicIp: String,
         @get:JsonInclude val ruleId: String?,
         @get:JsonInclude val ruleName: String?,
-        val startTime: String
+        val startTime: String,
     ) : SdkResource()
 
     data class GetSecurityFirewallEventsResponsePagination(
         val hasMore: Boolean,
-        /**
-         * Pass as `cursor` to fetch the next page; null when there are no more.
-         */
-        @get:JsonInclude val next: String?
+        /** Pass as `cursor` to fetch the next page; null when there are no more. */
+        @get:JsonInclude val next: String?,
     ) : SdkResource()
 
     data class GetSecurityFirewallEventsResponse(
         val actions: List<GetSecurityFirewallEventsResponseActionsItem>,
-        val pagination: GetSecurityFirewallEventsResponsePagination
+        val pagination: GetSecurityFirewallEventsResponsePagination,
     ) : SdkResource()
 
     data class GetSecurityFirewallEventsSummaryResponse(
@@ -1644,7 +1682,7 @@ object Security {
         val byActionType: Map<String, Double>,
         val challengingIps: Double,
         val other: Double,
-        val total: Double
+        val total: Double,
     ) : SdkResource()
 
     data class GenerateFirewallRuleResponseRuleActionMitigateRateLimit(
@@ -1652,19 +1690,19 @@ object Security {
         val keys: List<String>,
         val limit: Double,
         val window: Double,
-        val action: String? = null
+        val action: String? = null,
     ) : SdkResource()
 
     data class GenerateFirewallRuleResponseRuleActionMitigateRedirect(
         val location: String,
-        val permanent: Boolean
+        val permanent: Boolean,
     ) : SdkResource()
 
     data class GenerateFirewallRuleResponseRuleActionMitigate(
         val action: String,
         val actionDuration: String? = null,
         val rateLimit: GenerateFirewallRuleResponseRuleActionMitigateRateLimit? = null,
-        val redirect: GenerateFirewallRuleResponseRuleActionMitigateRedirect? = null
+        val redirect: GenerateFirewallRuleResponseRuleActionMitigateRedirect? = null,
     ) : SdkResource()
 
     data class GenerateFirewallRuleResponseRuleAction(
@@ -1676,7 +1714,7 @@ object Security {
         val type: String,
         val key: String? = null,
         val neg: Boolean? = null,
-        val value: GenerateFirewallRuleResponseRuleConditionGroupItemConditionsItemValue? = null
+        val value: GenerateFirewallRuleResponseRuleConditionGroupItemConditionsItemValue? = null,
     ) : SdkResource()
 
     data class GenerateFirewallRuleResponseRuleConditionGroupItem(
@@ -1688,86 +1726,90 @@ object Security {
         val active: Boolean,
         val conditionGroup: List<GenerateFirewallRuleResponseRuleConditionGroupItem>,
         val name: String,
-        val description: String? = null
+        val description: String? = null,
     ) : SdkResource()
 
     data class GenerateFirewallRuleResponse(
         val error: String? = null,
-        val rule: GenerateFirewallRuleResponseRule? = null
+        val rule: GenerateFirewallRuleResponseRule? = null,
     ) : SdkResource()
 
     /**
-     * Updates whether Attack Challenge mode is enabled for a project. Supply `projectId` and `attackModeEnabled`;
-     * include `attackModeActiveUntil` when using the request variant that sets an active-until time. The response
-     * includes the updated setting and its update timestamp.
+     * Updates whether Attack Challenge mode is enabled for a project. Supply `projectId` and
+     * `attackModeEnabled`; include `attackModeActiveUntil` when using the request variant that sets
+     * an active-until time. The response includes the updated setting and its update timestamp.
      */
     suspend fun updateAttackChallengeMode(
         clientConfig: ClientConfig,
         body: UpdateAttackChallengeModeBody,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): UpdateAttackChallengeModeResponse =
-        dev.octri.showcase.vercel.methods.SecurityUpdateAttackChallengeModeOperation.updateAttackChallengeMode(
-            clientConfig,
-            body,
-            teamId,
-            slug,
-            options,
-        )
+        dev.octri.showcase.vercel.methods.SecurityUpdateAttackChallengeModeOperation
+            .updateAttackChallengeMode(
+                clientConfig,
+                body,
+                teamId,
+                slug,
+                options,
+            )
 
     /**
-     * Updates whether Attack Challenge mode is enabled for a project. Supply `projectId` and `attackModeEnabled`;
-     * include `attackModeActiveUntil` when using the request variant that sets an active-until time. The response
-     * includes the updated setting and its update timestamp.
+     * Updates whether Attack Challenge mode is enabled for a project. Supply `projectId` and
+     * `attackModeEnabled`; include `attackModeActiveUntil` when using the request variant that sets
+     * an active-until time. The response includes the updated setting and its update timestamp.
      */
     suspend fun updateAttackChallengeModeWithRawResponse(
         clientConfig: ClientConfig,
         body: UpdateAttackChallengeModeBody,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<UpdateAttackChallengeModeResponse> =
-        dev.octri.showcase.vercel.methods.SecurityUpdateAttackChallengeModeOperation.updateAttackChallengeModeWithRawResponse(
-            clientConfig,
-            body,
-            teamId,
-            slug,
-            options,
-        )
+        dev.octri.showcase.vercel.methods.SecurityUpdateAttackChallengeModeOperation
+            .updateAttackChallengeModeWithRawResponse(
+                clientConfig,
+                body,
+                teamId,
+                slug,
+                options,
+            )
 
     /**
-     * Retrieves the active and draft firewall configurations for a project, along with its configuration versions. Use
-     * this operation to inspect the current WAF settings and review available versions before changing or activating a
-     * configuration.
+     * Retrieves the active and draft firewall configurations for a project, along with its
+     * configuration versions. Use this operation to inspect the current WAF settings and review
+     * available versions before changing or activating a configuration.
      */
     suspend fun getSecurityFirewallConfig(
         clientConfig: ClientConfig,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): GetSecurityFirewallConfigResponse =
-        dev.octri.showcase.vercel.methods.SecurityGetSecurityFirewallConfigOperation.getSecurityFirewallConfig(
-            clientConfig,
-            options,
-        )
+        dev.octri.showcase.vercel.methods.SecurityGetSecurityFirewallConfigOperation
+            .getSecurityFirewallConfig(
+                clientConfig,
+                options,
+            )
 
     /**
-     * Retrieves the active and draft firewall configurations for a project, along with its configuration versions. Use
-     * this operation to inspect the current WAF settings and review available versions before changing or activating a
-     * configuration.
+     * Retrieves the active and draft firewall configurations for a project, along with its
+     * configuration versions. Use this operation to inspect the current WAF settings and review
+     * available versions before changing or activating a configuration.
      */
     suspend fun getSecurityFirewallConfigWithRawResponse(
         clientConfig: ClientConfig,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<GetSecurityFirewallConfigResponse> =
-        dev.octri.showcase.vercel.methods.SecurityGetSecurityFirewallConfigOperation.getSecurityFirewallConfigWithRawResponse(
-            clientConfig,
-            options,
-        )
+        dev.octri.showcase.vercel.methods.SecurityGetSecurityFirewallConfigOperation
+            .getSecurityFirewallConfigWithRawResponse(
+                clientConfig,
+                options,
+            )
 
     /**
-     * Replaces the firewall configuration for a project, creating a configuration if one does not already exist. Supply
-     * `firewallEnabled` and any firewall settings you want applied, including rules, rulesets, IP rules, or managed
-     * rules.
+     * Replaces the firewall configuration for a project, creating a configuration if one does not
+     * already exist. Supply `firewallEnabled` and any firewall settings you want applied, including
+     * rules, rulesets, IP rules, or managed rules.
      */
     suspend fun putFirewallConfig(
         clientConfig: ClientConfig,
@@ -1782,7 +1824,7 @@ object Security {
         ips: List<PutFirewallConfigIpsItem>? = null,
         botIdEnabled: Boolean? = null,
         logHeaders: List<String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): PutFirewallConfigResponse =
         dev.octri.showcase.vercel.methods.SecurityPutFirewallConfigOperation.putFirewallConfig(
             clientConfig,
@@ -1801,9 +1843,9 @@ object Security {
         )
 
     /**
-     * Replaces the firewall configuration for a project, creating a configuration if one does not already exist. Supply
-     * `firewallEnabled` and any firewall settings you want applied, including rules, rulesets, IP rules, or managed
-     * rules.
+     * Replaces the firewall configuration for a project, creating a configuration if one does not
+     * already exist. Supply `firewallEnabled` and any firewall settings you want applied, including
+     * rules, rulesets, IP rules, or managed rules.
      */
     suspend fun putFirewallConfigWithRawResponse(
         clientConfig: ClientConfig,
@@ -1818,27 +1860,29 @@ object Security {
         ips: List<PutFirewallConfigIpsItem>? = null,
         botIdEnabled: Boolean? = null,
         logHeaders: List<String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<PutFirewallConfigResponse> =
-        dev.octri.showcase.vercel.methods.SecurityPutFirewallConfigOperation.putFirewallConfigWithRawResponse(
-            clientConfig,
-            projectId,
-            firewallEnabled,
-            teamId,
-            slug,
-            managedRules,
-            crs,
-            rules,
-            rulesets,
-            ips,
-            botIdEnabled,
-            logHeaders,
-            options,
-        )
+        dev.octri.showcase.vercel.methods.SecurityPutFirewallConfigOperation
+            .putFirewallConfigWithRawResponse(
+                clientConfig,
+                projectId,
+                firewallEnabled,
+                teamId,
+                slug,
+                managedRules,
+                crs,
+                rules,
+                rulesets,
+                ips,
+                botIdEnabled,
+                logHeaders,
+                options,
+            )
 
     /**
-     * Updates an existing firewall configuration by applying configuration changes. Supply the appropriate action and
-     * values for each change; the accepted body uses action-specific shapes for firewall settings and rulesets.
+     * Updates an existing firewall configuration by applying configuration changes. Supply the
+     * appropriate action and values for each change; the accepted body uses action-specific shapes
+     * for firewall settings and rulesets.
      */
     suspend fun updateFirewallConfig(
         clientConfig: ClientConfig,
@@ -1846,20 +1890,22 @@ object Security {
         body: UpdateFirewallConfigBody,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Map<String, Any> =
-        dev.octri.showcase.vercel.methods.SecurityUpdateFirewallConfigOperation.updateFirewallConfig(
-            clientConfig,
-            projectId,
-            body,
-            teamId,
-            slug,
-            options,
-        )
+        dev.octri.showcase.vercel.methods.SecurityUpdateFirewallConfigOperation
+            .updateFirewallConfig(
+                clientConfig,
+                projectId,
+                body,
+                teamId,
+                slug,
+                options,
+            )
 
     /**
-     * Updates an existing firewall configuration by applying configuration changes. Supply the appropriate action and
-     * values for each change; the accepted body uses action-specific shapes for firewall settings and rulesets.
+     * Updates an existing firewall configuration by applying configuration changes. Supply the
+     * appropriate action and values for each change; the accepted body uses action-specific shapes
+     * for firewall settings and rulesets.
      */
     suspend fun updateFirewallConfigWithRawResponse(
         clientConfig: ClientConfig,
@@ -1867,20 +1913,21 @@ object Security {
         body: UpdateFirewallConfigBody,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Map<String, Any>> =
-        dev.octri.showcase.vercel.methods.SecurityUpdateFirewallConfigOperation.updateFirewallConfigWithRawResponse(
-            clientConfig,
-            projectId,
-            body,
-            teamId,
-            slug,
-            options,
-        )
+        dev.octri.showcase.vercel.methods.SecurityUpdateFirewallConfigOperation
+            .updateFirewallConfigWithRawResponse(
+                clientConfig,
+                projectId,
+                body,
+                teamId,
+                slug,
+                options,
+            )
 
     /**
-     * Retrieves a specific firewall configuration version for a project. Use `configVersion` to select the version to
-     * inspect; the deployed version is identified as `active`.
+     * Retrieves a specific firewall configuration version for a project. Use `configVersion` to
+     * select the version to inspect; the deployed version is identified as `active`.
      */
     suspend fun getFirewallConfig(
         clientConfig: ClientConfig,
@@ -1888,7 +1935,7 @@ object Security {
         projectId: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): GetFirewallConfigResponse =
         dev.octri.showcase.vercel.methods.SecurityGetFirewallConfigOperation.getFirewallConfig(
             clientConfig,
@@ -1900,8 +1947,8 @@ object Security {
         )
 
     /**
-     * Retrieves a specific firewall configuration version for a project. Use `configVersion` to select the version to
-     * inspect; the deployed version is identified as `active`.
+     * Retrieves a specific firewall configuration version for a project. Use `configVersion` to
+     * select the version to inspect; the deployed version is identified as `active`.
      */
     suspend fun getFirewallConfigWithRawResponse(
         clientConfig: ClientConfig,
@@ -1909,80 +1956,89 @@ object Security {
         projectId: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<GetFirewallConfigResponse> =
-        dev.octri.showcase.vercel.methods.SecurityGetFirewallConfigOperation.getFirewallConfigWithRawResponse(
-            clientConfig,
-            configVersion,
-            projectId,
-            teamId,
-            slug,
-            options,
-        )
+        dev.octri.showcase.vercel.methods.SecurityGetFirewallConfigOperation
+            .getFirewallConfigWithRawResponse(
+                clientConfig,
+                configVersion,
+                projectId,
+                teamId,
+                slug,
+                options,
+            )
 
     /**
-     * Deletes a firewall configuration version. Supply `configVersion` to identify the version to remove; use this
-     * operation when that version should no longer be available.
+     * Deletes a firewall configuration version. Supply `configVersion` to identify the version to
+     * remove; use this operation when that version should no longer be available.
      */
     suspend fun deleteSecurityFirewallConfigByConfigVersion(
         clientConfig: ClientConfig,
         configVersion: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit =
-        dev.octri.showcase.vercel.methods.SecurityDeleteSecurityFirewallConfigByConfigVersionOperation.deleteSecurityFirewallConfigByConfigVersion(
-            clientConfig,
-            configVersion,
-            options,
-        )
+        dev.octri.showcase.vercel.methods
+            .SecurityDeleteSecurityFirewallConfigByConfigVersionOperation
+            .deleteSecurityFirewallConfigByConfigVersion(
+                clientConfig,
+                configVersion,
+                options,
+            )
 
     /**
-     * Deletes a firewall configuration version. Supply `configVersion` to identify the version to remove; use this
-     * operation when that version should no longer be available.
+     * Deletes a firewall configuration version. Supply `configVersion` to identify the version to
+     * remove; use this operation when that version should no longer be available.
      */
     suspend fun deleteSecurityFirewallConfigByConfigVersionWithRawResponse(
         clientConfig: ClientConfig,
         configVersion: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> =
-        dev.octri.showcase.vercel.methods.SecurityDeleteSecurityFirewallConfigByConfigVersionOperation.deleteSecurityFirewallConfigByConfigVersionWithRawResponse(
-            clientConfig,
-            configVersion,
-            options,
-        )
+        dev.octri.showcase.vercel.methods
+            .SecurityDeleteSecurityFirewallConfigByConfigVersionOperation
+            .deleteSecurityFirewallConfigByConfigVersionWithRawResponse(
+                clientConfig,
+                configVersion,
+                options,
+            )
 
     /**
-     * Triggers activation of a draft firewall configuration version. Supply `configVersion` to select the draft to
-     * promote; the response contains the activated configuration.
+     * Triggers activation of a draft firewall configuration version. Supply `configVersion` to
+     * select the draft to promote; the response contains the activated configuration.
      */
     suspend fun createSecurityFirewallConfigByConfigVersionActivate(
         clientConfig: ClientConfig,
         configVersion: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CreateSecurityFirewallConfigByConfigVersionActivateResponse =
-        dev.octri.showcase.vercel.methods.SecurityCreateSecurityFirewallConfigByConfigVersionActivateOperation.createSecurityFirewallConfigByConfigVersionActivate(
-            clientConfig,
-            configVersion,
-            options,
-        )
+        dev.octri.showcase.vercel.methods
+            .SecurityCreateSecurityFirewallConfigByConfigVersionActivateOperation
+            .createSecurityFirewallConfigByConfigVersionActivate(
+                clientConfig,
+                configVersion,
+                options,
+            )
 
     /**
-     * Triggers activation of a draft firewall configuration version. Supply `configVersion` to select the draft to
-     * promote; the response contains the activated configuration.
+     * Triggers activation of a draft firewall configuration version. Supply `configVersion` to
+     * select the draft to promote; the response contains the activated configuration.
      */
     suspend fun createSecurityFirewallConfigByConfigVersionActivateWithRawResponse(
         clientConfig: ClientConfig,
         configVersion: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<CreateSecurityFirewallConfigByConfigVersionActivateResponse> =
-        dev.octri.showcase.vercel.methods.SecurityCreateSecurityFirewallConfigByConfigVersionActivateOperation.createSecurityFirewallConfigByConfigVersionActivateWithRawResponse(
-            clientConfig,
-            configVersion,
-            options,
-        )
+        dev.octri.showcase.vercel.methods
+            .SecurityCreateSecurityFirewallConfigByConfigVersionActivateOperation
+            .createSecurityFirewallConfigByConfigVersionActivateWithRawResponse(
+                clientConfig,
+                configVersion,
+                options,
+            )
 
     /**
-     * Retrieves recent active attack data for a project. Use `since` to set the lookback period in days; it defaults to
-     * one day when omitted.
+     * Retrieves recent active attack data for a project. Use `since` to set the lookback period in
+     * days; it defaults to one day when omitted.
      */
     suspend fun getActiveAttackStatus(
         clientConfig: ClientConfig,
@@ -1990,20 +2046,21 @@ object Security {
         since: Double? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): GetActiveAttackStatusResponse =
-        dev.octri.showcase.vercel.methods.SecurityGetActiveAttackStatusOperation.getActiveAttackStatus(
-            clientConfig,
-            projectId,
-            since,
-            teamId,
-            slug,
-            options,
-        )
+        dev.octri.showcase.vercel.methods.SecurityGetActiveAttackStatusOperation
+            .getActiveAttackStatus(
+                clientConfig,
+                projectId,
+                since,
+                teamId,
+                slug,
+                options,
+            )
 
     /**
-     * Retrieves recent active attack data for a project. Use `since` to set the lookback period in days; it defaults to
-     * one day when omitted.
+     * Retrieves recent active attack data for a project. Use `since` to set the lookback period in
+     * days; it defaults to one day when omitted.
      */
     suspend fun getActiveAttackStatusWithRawResponse(
         clientConfig: ClientConfig,
@@ -2011,20 +2068,21 @@ object Security {
         since: Double? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<GetActiveAttackStatusResponse> =
-        dev.octri.showcase.vercel.methods.SecurityGetActiveAttackStatusOperation.getActiveAttackStatusWithRawResponse(
-            clientConfig,
-            projectId,
-            since,
-            teamId,
-            slug,
-            options,
-        )
+        dev.octri.showcase.vercel.methods.SecurityGetActiveAttackStatusOperation
+            .getActiveAttackStatusWithRawResponse(
+                clientConfig,
+                projectId,
+                since,
+                teamId,
+                slug,
+                options,
+            )
 
     /**
-     * Lists system bypass rules configured for a project. Filter the results with `sourceIp`, `domain`, or
-     * `projectScope`, and use `offset` and `limit` to page through matching rules.
+     * Lists system bypass rules configured for a project. Filter the results with `sourceIp`,
+     * `domain`, or `projectScope`, and use `offset` and `limit` to page through matching rules.
      */
     suspend fun getBypassIp(
         clientConfig: ClientConfig,
@@ -2036,7 +2094,7 @@ object Security {
         offset: String? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): GetBypassIpResponse =
         dev.octri.showcase.vercel.methods.SecurityGetBypassIpOperation.getBypassIp(
             clientConfig,
@@ -2052,8 +2110,8 @@ object Security {
         )
 
     /**
-     * Lists system bypass rules configured for a project. Filter the results with `sourceIp`, `domain`, or
-     * `projectScope`, and use `offset` and `limit` to page through matching rules.
+     * Lists system bypass rules configured for a project. Filter the results with `sourceIp`,
+     * `domain`, or `projectScope`, and use `offset` and `limit` to page through matching rules.
      */
     suspend fun getBypassIpWithRawResponse(
         clientConfig: ClientConfig,
@@ -2065,7 +2123,7 @@ object Security {
         offset: String? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<GetBypassIpResponse> =
         dev.octri.showcase.vercel.methods.SecurityGetBypassIpOperation.getBypassIpWithRawResponse(
             clientConfig,
@@ -2081,8 +2139,9 @@ object Security {
         )
 
     /**
-     * Creates a system bypass rule for a project. Supply either `domain` to scope the rule to a domain or
-     * `projectScope` to apply it across project domains; you can also set a source IP, expiry, and note.
+     * Creates a system bypass rule for a project. Supply either `domain` to scope the rule to a
+     * domain or `projectScope` to apply it across project domains; you can also set a source IP,
+     * expiry, and note.
      */
     suspend fun addBypassIp(
         clientConfig: ClientConfig,
@@ -2095,7 +2154,7 @@ object Security {
         allSources: Boolean? = null,
         ttl: Double? = null,
         note: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): AddBypassIpResponse =
         dev.octri.showcase.vercel.methods.SecurityAddBypassIpOperation.addBypassIp(
             clientConfig,
@@ -2112,8 +2171,9 @@ object Security {
         )
 
     /**
-     * Creates a system bypass rule for a project. Supply either `domain` to scope the rule to a domain or
-     * `projectScope` to apply it across project domains; you can also set a source IP, expiry, and note.
+     * Creates a system bypass rule for a project. Supply either `domain` to scope the rule to a
+     * domain or `projectScope` to apply it across project domains; you can also set a source IP,
+     * expiry, and note.
      */
     suspend fun addBypassIpWithRawResponse(
         clientConfig: ClientConfig,
@@ -2126,7 +2186,7 @@ object Security {
         allSources: Boolean? = null,
         ttl: Double? = null,
         note: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<AddBypassIpResponse> =
         dev.octri.showcase.vercel.methods.SecurityAddBypassIpOperation.addBypassIpWithRawResponse(
             clientConfig,
@@ -2143,8 +2203,9 @@ object Security {
         )
 
     /**
-     * Deletes system bypass rules for a project. Specify either `domain` or `projectScope` to identify the scope of the
-     * rules to remove, and optionally narrow the selection with source details.
+     * Deletes system bypass rules for a project. Specify either `domain` or `projectScope` to
+     * identify the scope of the rules to remove, and optionally narrow the selection with source
+     * details.
      */
     suspend fun removeBypassIp(
         clientConfig: ClientConfig,
@@ -2156,7 +2217,7 @@ object Security {
         sourceIp: String? = null,
         allSources: Boolean? = null,
         note: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): RemoveBypassIpResponse =
         dev.octri.showcase.vercel.methods.SecurityRemoveBypassIpOperation.removeBypassIp(
             clientConfig,
@@ -2172,8 +2233,9 @@ object Security {
         )
 
     /**
-     * Deletes system bypass rules for a project. Specify either `domain` or `projectScope` to identify the scope of the
-     * rules to remove, and optionally narrow the selection with source details.
+     * Deletes system bypass rules for a project. Specify either `domain` or `projectScope` to
+     * identify the scope of the rules to remove, and optionally narrow the selection with source
+     * details.
      */
     suspend fun removeBypassIpWithRawResponse(
         clientConfig: ClientConfig,
@@ -2185,25 +2247,26 @@ object Security {
         sourceIp: String? = null,
         allSources: Boolean? = null,
         note: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<RemoveBypassIpResponse> =
-        dev.octri.showcase.vercel.methods.SecurityRemoveBypassIpOperation.removeBypassIpWithRawResponse(
-            clientConfig,
-            projectId,
-            teamId,
-            slug,
-            domain,
-            projectScope,
-            sourceIp,
-            allSources,
-            note,
-            options,
-        )
+        dev.octri.showcase.vercel.methods.SecurityRemoveBypassIpOperation
+            .removeBypassIpWithRawResponse(
+                clientConfig,
+                projectId,
+                teamId,
+                slug,
+                domain,
+                projectScope,
+                sourceIp,
+                allSources,
+                note,
+                options,
+            )
 
     /**
-     * Lists conditional firewall bypass rules for a project. Use `projectId` to select the project and optionally
-     * filter by `slug` or `domain`; `limit` and `offset` control the returned results. The response includes the rules
-     * and may include pagination metadata.
+     * Lists conditional firewall bypass rules for a project. Use `projectId` to select the project
+     * and optionally filter by `slug` or `domain`; `limit` and `offset` control the returned
+     * results. The response includes the rules and may include pagination metadata.
      */
     suspend fun getConditionalBypass(
         clientConfig: ClientConfig,
@@ -2213,23 +2276,24 @@ object Security {
         limit: Double? = null,
         offset: String? = null,
         teamId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): GetConditionalBypassResponse =
-        dev.octri.showcase.vercel.methods.SecurityGetConditionalBypassOperation.getConditionalBypass(
-            clientConfig,
-            projectId,
-            slug,
-            domain,
-            limit,
-            offset,
-            teamId,
-            options,
-        )
+        dev.octri.showcase.vercel.methods.SecurityGetConditionalBypassOperation
+            .getConditionalBypass(
+                clientConfig,
+                projectId,
+                slug,
+                domain,
+                limit,
+                offset,
+                teamId,
+                options,
+            )
 
     /**
-     * Lists conditional firewall bypass rules for a project. Use `projectId` to select the project and optionally
-     * filter by `slug` or `domain`; `limit` and `offset` control the returned results. The response includes the rules
-     * and may include pagination metadata.
+     * Lists conditional firewall bypass rules for a project. Use `projectId` to select the project
+     * and optionally filter by `slug` or `domain`; `limit` and `offset` control the returned
+     * results. The response includes the rules and may include pagination metadata.
      */
     suspend fun getConditionalBypassWithRawResponse(
         clientConfig: ClientConfig,
@@ -2239,23 +2303,24 @@ object Security {
         limit: Double? = null,
         offset: String? = null,
         teamId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<GetConditionalBypassResponse> =
-        dev.octri.showcase.vercel.methods.SecurityGetConditionalBypassOperation.getConditionalBypassWithRawResponse(
-            clientConfig,
-            projectId,
-            slug,
-            domain,
-            limit,
-            offset,
-            teamId,
-            options,
-        )
+        dev.octri.showcase.vercel.methods.SecurityGetConditionalBypassOperation
+            .getConditionalBypassWithRawResponse(
+                clientConfig,
+                projectId,
+                slug,
+                domain,
+                limit,
+                offset,
+                teamId,
+                options,
+            )
 
     /**
-     * Creates a conditional firewall bypass rule for a project domain. Provide the domain and a `conditionGroup`
-     * containing the conditions that determine when the bypass applies. You can add an optional note to describe the
-     * rule.
+     * Creates a conditional firewall bypass rule for a project domain. Provide the domain and a
+     * `conditionGroup` containing the conditions that determine when the bypass applies. You can
+     * add an optional note to describe the rule.
      */
     suspend fun createConditionalBypass(
         clientConfig: ClientConfig,
@@ -2265,23 +2330,24 @@ object Security {
         slug: String? = null,
         teamId: String? = null,
         note: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CreateConditionalBypassResponse =
-        dev.octri.showcase.vercel.methods.SecurityCreateConditionalBypassOperation.createConditionalBypass(
-            clientConfig,
-            projectId,
-            domain,
-            conditionGroup,
-            slug,
-            teamId,
-            note,
-            options,
-        )
+        dev.octri.showcase.vercel.methods.SecurityCreateConditionalBypassOperation
+            .createConditionalBypass(
+                clientConfig,
+                projectId,
+                domain,
+                conditionGroup,
+                slug,
+                teamId,
+                note,
+                options,
+            )
 
     /**
-     * Creates a conditional firewall bypass rule for a project domain. Provide the domain and a `conditionGroup`
-     * containing the conditions that determine when the bypass applies. You can add an optional note to describe the
-     * rule.
+     * Creates a conditional firewall bypass rule for a project domain. Provide the domain and a
+     * `conditionGroup` containing the conditions that determine when the bypass applies. You can
+     * add an optional note to describe the rule.
      */
     suspend fun createConditionalBypassWithRawResponse(
         clientConfig: ClientConfig,
@@ -2291,22 +2357,24 @@ object Security {
         slug: String? = null,
         teamId: String? = null,
         note: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<CreateConditionalBypassResponse> =
-        dev.octri.showcase.vercel.methods.SecurityCreateConditionalBypassOperation.createConditionalBypassWithRawResponse(
-            clientConfig,
-            projectId,
-            domain,
-            conditionGroup,
-            slug,
-            teamId,
-            note,
-            options,
-        )
+        dev.octri.showcase.vercel.methods.SecurityCreateConditionalBypassOperation
+            .createConditionalBypassWithRawResponse(
+                clientConfig,
+                projectId,
+                domain,
+                conditionGroup,
+                slug,
+                teamId,
+                note,
+                options,
+            )
 
     /**
-     * Deletes a conditional firewall bypass rule for a project domain. Specify the project with `projectId` and the
-     * rule's domain with `domain`. You can use `slug` or `teamId` to perform the request in a team context.
+     * Deletes a conditional firewall bypass rule for a project domain. Specify the project with
+     * `projectId` and the rule's domain with `domain`. You can use `slug` or `teamId` to perform
+     * the request in a team context.
      */
     suspend fun deleteConditionalBypass(
         clientConfig: ClientConfig,
@@ -2314,20 +2382,22 @@ object Security {
         domain: String,
         slug: String? = null,
         teamId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): DeleteConditionalBypassResponse =
-        dev.octri.showcase.vercel.methods.SecurityDeleteConditionalBypassOperation.deleteConditionalBypass(
-            clientConfig,
-            projectId,
-            domain,
-            slug,
-            teamId,
-            options,
-        )
+        dev.octri.showcase.vercel.methods.SecurityDeleteConditionalBypassOperation
+            .deleteConditionalBypass(
+                clientConfig,
+                projectId,
+                domain,
+                slug,
+                teamId,
+                options,
+            )
 
     /**
-     * Deletes a conditional firewall bypass rule for a project domain. Specify the project with `projectId` and the
-     * rule's domain with `domain`. You can use `slug` or `teamId` to perform the request in a team context.
+     * Deletes a conditional firewall bypass rule for a project domain. Specify the project with
+     * `projectId` and the rule's domain with `domain`. You can use `slug` or `teamId` to perform
+     * the request in a team context.
      */
     suspend fun deleteConditionalBypassWithRawResponse(
         clientConfig: ClientConfig,
@@ -2335,22 +2405,24 @@ object Security {
         domain: String,
         slug: String? = null,
         teamId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<DeleteConditionalBypassResponse> =
-        dev.octri.showcase.vercel.methods.SecurityDeleteConditionalBypassOperation.deleteConditionalBypassWithRawResponse(
-            clientConfig,
-            projectId,
-            domain,
-            slug,
-            teamId,
-            options,
-        )
+        dev.octri.showcase.vercel.methods.SecurityDeleteConditionalBypassOperation
+            .deleteConditionalBypassWithRawResponse(
+                clientConfig,
+                projectId,
+                domain,
+                slug,
+                teamId,
+                options,
+            )
 
     /**
-     * Lists firewall actions for a project, with optional filters for time, host, IP address, activity, action, and
-     * rule. Filters are combined across parameters and matched as alternatives within repeated parameters; use the
-     * returned pagination cursor to fetch subsequent results. Rule names reflect the project's current active firewall
-     * configuration and active team rulesets.
+     * Lists firewall actions for a project, with optional filters for time, host, IP address,
+     * activity, action, and rule. Filters are combined across parameters and matched as
+     * alternatives within repeated parameters; use the returned pagination cursor to fetch
+     * subsequent results. Rule names reflect the project's current active firewall configuration
+     * and active team rulesets.
      */
     suspend fun getSecurityFirewallEvents(
         clientConfig: ClientConfig,
@@ -2369,33 +2441,35 @@ object Security {
         ruleId: List<String>? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): GetSecurityFirewallEventsResponse =
-        dev.octri.showcase.vercel.methods.SecurityGetSecurityFirewallEventsOperation.getSecurityFirewallEvents(
-            clientConfig,
-            projectId,
-            sort,
-            limit,
-            cursor,
-            startTimestamp,
-            endTimestamp,
-            hosts,
-            ip,
-            isActive,
-            action,
-            actionType,
-            ruleKind,
-            ruleId,
-            teamId,
-            slug,
-            options,
-        )
+        dev.octri.showcase.vercel.methods.SecurityGetSecurityFirewallEventsOperation
+            .getSecurityFirewallEvents(
+                clientConfig,
+                projectId,
+                sort,
+                limit,
+                cursor,
+                startTimestamp,
+                endTimestamp,
+                hosts,
+                ip,
+                isActive,
+                action,
+                actionType,
+                ruleKind,
+                ruleId,
+                teamId,
+                slug,
+                options,
+            )
 
     /**
-     * Lists firewall actions for a project, with optional filters for time, host, IP address, activity, action, and
-     * rule. Filters are combined across parameters and matched as alternatives within repeated parameters; use the
-     * returned pagination cursor to fetch subsequent results. Rule names reflect the project's current active firewall
-     * configuration and active team rulesets.
+     * Lists firewall actions for a project, with optional filters for time, host, IP address,
+     * activity, action, and rule. Filters are combined across parameters and matched as
+     * alternatives within repeated parameters; use the returned pagination cursor to fetch
+     * subsequent results. Rule names reflect the project's current active firewall configuration
+     * and active team rulesets.
      */
     suspend fun getSecurityFirewallEventsWithRawResponse(
         clientConfig: ClientConfig,
@@ -2414,33 +2488,35 @@ object Security {
         ruleId: List<String>? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<GetSecurityFirewallEventsResponse> =
-        dev.octri.showcase.vercel.methods.SecurityGetSecurityFirewallEventsOperation.getSecurityFirewallEventsWithRawResponse(
-            clientConfig,
-            projectId,
-            sort,
-            limit,
-            cursor,
-            startTimestamp,
-            endTimestamp,
-            hosts,
-            ip,
-            isActive,
-            action,
-            actionType,
-            ruleKind,
-            ruleId,
-            teamId,
-            slug,
-            options,
-        )
+        dev.octri.showcase.vercel.methods.SecurityGetSecurityFirewallEventsOperation
+            .getSecurityFirewallEventsWithRawResponse(
+                clientConfig,
+                projectId,
+                sort,
+                limit,
+                cursor,
+                startTimestamp,
+                endTimestamp,
+                hosts,
+                ip,
+                isActive,
+                action,
+                actionType,
+                ruleKind,
+                ruleId,
+                teamId,
+                slug,
+                options,
+            )
 
     /**
-     * Iterates through all pages: Lists firewall actions for a project, with optional filters for time, host, IP
-     * address, activity, action, and rule. Filters are combined across parameters and matched as alternatives within
-     * repeated parameters; use the returned pagination cursor to fetch subsequent results. Rule names reflect the
-     * project's current active firewall configuration and active team rulesets.
+     * Iterates through all pages: Lists firewall actions for a project, with optional filters for
+     * time, host, IP address, activity, action, and rule. Filters are combined across parameters
+     * and matched as alternatives within repeated parameters; use the returned pagination cursor to
+     * fetch subsequent results. Rule names reflect the project's current active firewall
+     * configuration and active team rulesets.
      */
     fun getSecurityFirewallEventsPaginated(
         clientConfig: ClientConfig,
@@ -2459,33 +2535,35 @@ object Security {
         ruleId: List<String>? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<GetSecurityFirewallEventsResponseActionsItem> =
-        dev.octri.showcase.vercel.methods.SecurityGetSecurityFirewallEventsOperation.getSecurityFirewallEventsPaginated(
-            clientConfig,
-            projectId,
-            sort,
-            limit,
-            cursor,
-            startTimestamp,
-            endTimestamp,
-            hosts,
-            ip,
-            isActive,
-            action,
-            actionType,
-            ruleKind,
-            ruleId,
-            teamId,
-            slug,
-            options,
-        )
+        dev.octri.showcase.vercel.methods.SecurityGetSecurityFirewallEventsOperation
+            .getSecurityFirewallEventsPaginated(
+                clientConfig,
+                projectId,
+                sort,
+                limit,
+                cursor,
+                startTimestamp,
+                endTimestamp,
+                hosts,
+                ip,
+                isActive,
+                action,
+                actionType,
+                ruleKind,
+                ruleId,
+                teamId,
+                slug,
+                options,
+            )
 
     /**
-     * Lists firewall actions for a project, with optional filters for time, host, IP address, activity, action, and
-     * rule. Filters are combined across parameters and matched as alternatives within repeated parameters; use the
-     * returned pagination cursor to fetch subsequent results. Rule names reflect the project's current active firewall
-     * configuration and active team rulesets.
+     * Lists firewall actions for a project, with optional filters for time, host, IP address,
+     * activity, action, and rule. Filters are combined across parameters and matched as
+     * alternatives within repeated parameters; use the returned pagination cursor to fetch
+     * subsequent results. Rule names reflect the project's current active firewall configuration
+     * and active team rulesets.
      */
     fun getSecurityFirewallEventsPages(
         clientConfig: ClientConfig,
@@ -2504,32 +2582,36 @@ object Security {
         ruleId: List<String>? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<GetSecurityFirewallEventsResponse, GetSecurityFirewallEventsResponseActionsItem>> =
-        dev.octri.showcase.vercel.methods.SecurityGetSecurityFirewallEventsOperation.getSecurityFirewallEventsPages(
-            clientConfig,
-            projectId,
-            sort,
-            limit,
-            cursor,
-            startTimestamp,
-            endTimestamp,
-            hosts,
-            ip,
-            isActive,
-            action,
-            actionType,
-            ruleKind,
-            ruleId,
-            teamId,
-            slug,
-            options,
-        )
+        options: RequestOptions? = null,
+    ): Flow<
+        SdkPage<GetSecurityFirewallEventsResponse, GetSecurityFirewallEventsResponseActionsItem>
+    > =
+        dev.octri.showcase.vercel.methods.SecurityGetSecurityFirewallEventsOperation
+            .getSecurityFirewallEventsPages(
+                clientConfig,
+                projectId,
+                sort,
+                limit,
+                cursor,
+                startTimestamp,
+                endTimestamp,
+                hosts,
+                ip,
+                isActive,
+                action,
+                actionType,
+                ruleKind,
+                ruleId,
+                teamId,
+                slug,
+                options,
+            )
 
     /**
-     * Returns aggregate counts for firewall actions matching the specified project and filters, without returning
-     * individual action rows. The counts represent policies, including policies that matched no requests. Use the same
-     * filter parameters as the firewall actions listing to scope the summary.
+     * Returns aggregate counts for firewall actions matching the specified project and filters,
+     * without returning individual action rows. The counts represent policies, including policies
+     * that matched no requests. Use the same filter parameters as the firewall actions listing to
+     * scope the summary.
      */
     suspend fun getSecurityFirewallEventsSummary(
         clientConfig: ClientConfig,
@@ -2545,29 +2627,31 @@ object Security {
         ruleId: List<String>? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): GetSecurityFirewallEventsSummaryResponse =
-        dev.octri.showcase.vercel.methods.SecurityGetSecurityFirewallEventsSummaryOperation.getSecurityFirewallEventsSummary(
-            clientConfig,
-            projectId,
-            startTimestamp,
-            endTimestamp,
-            hosts,
-            ip,
-            isActive,
-            action,
-            actionType,
-            ruleKind,
-            ruleId,
-            teamId,
-            slug,
-            options,
-        )
+        dev.octri.showcase.vercel.methods.SecurityGetSecurityFirewallEventsSummaryOperation
+            .getSecurityFirewallEventsSummary(
+                clientConfig,
+                projectId,
+                startTimestamp,
+                endTimestamp,
+                hosts,
+                ip,
+                isActive,
+                action,
+                actionType,
+                ruleKind,
+                ruleId,
+                teamId,
+                slug,
+                options,
+            )
 
     /**
-     * Returns aggregate counts for firewall actions matching the specified project and filters, without returning
-     * individual action rows. The counts represent policies, including policies that matched no requests. Use the same
-     * filter parameters as the firewall actions listing to scope the summary.
+     * Returns aggregate counts for firewall actions matching the specified project and filters,
+     * without returning individual action rows. The counts represent policies, including policies
+     * that matched no requests. Use the same filter parameters as the firewall actions listing to
+     * scope the summary.
      */
     suspend fun getSecurityFirewallEventsSummaryWithRawResponse(
         clientConfig: ClientConfig,
@@ -2583,60 +2667,65 @@ object Security {
         ruleId: List<String>? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<GetSecurityFirewallEventsSummaryResponse> =
-        dev.octri.showcase.vercel.methods.SecurityGetSecurityFirewallEventsSummaryOperation.getSecurityFirewallEventsSummaryWithRawResponse(
-            clientConfig,
-            projectId,
-            startTimestamp,
-            endTimestamp,
-            hosts,
-            ip,
-            isActive,
-            action,
-            actionType,
-            ruleKind,
-            ruleId,
-            teamId,
-            slug,
-            options,
-        )
+        dev.octri.showcase.vercel.methods.SecurityGetSecurityFirewallEventsSummaryOperation
+            .getSecurityFirewallEventsSummaryWithRawResponse(
+                clientConfig,
+                projectId,
+                startTimestamp,
+                endTimestamp,
+                hosts,
+                ip,
+                isActive,
+                action,
+                actionType,
+                ruleKind,
+                ruleId,
+                teamId,
+                slug,
+                options,
+            )
 
     /**
-     * Generates a firewall rule from a natural-language description for the selected project or team context. Use
-     * `projectId`, `teamId`, or `slug` to scope the request, then inspect the returned `rule` or `error`.
+     * Generates a firewall rule from a natural-language description for the selected project or
+     * team context. Use `projectId`, `teamId`, or `slug` to scope the request, then inspect the
+     * returned `rule` or `error`.
      */
     suspend fun generateFirewallRule(
         clientConfig: ClientConfig,
         projectId: String? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): GenerateFirewallRuleResponse =
-        dev.octri.showcase.vercel.methods.SecurityGenerateFirewallRuleOperation.generateFirewallRule(
-            clientConfig,
-            projectId,
-            teamId,
-            slug,
-            options,
-        )
+        dev.octri.showcase.vercel.methods.SecurityGenerateFirewallRuleOperation
+            .generateFirewallRule(
+                clientConfig,
+                projectId,
+                teamId,
+                slug,
+                options,
+            )
 
     /**
-     * Generates a firewall rule from a natural-language description for the selected project or team context. Use
-     * `projectId`, `teamId`, or `slug` to scope the request, then inspect the returned `rule` or `error`.
+     * Generates a firewall rule from a natural-language description for the selected project or
+     * team context. Use `projectId`, `teamId`, or `slug` to scope the request, then inspect the
+     * returned `rule` or `error`.
      */
     suspend fun generateFirewallRuleWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<GenerateFirewallRuleResponse> =
-        dev.octri.showcase.vercel.methods.SecurityGenerateFirewallRuleOperation.generateFirewallRuleWithRawResponse(
-            clientConfig,
-            projectId,
-            teamId,
-            slug,
-            options,
-        )
+        dev.octri.showcase.vercel.methods.SecurityGenerateFirewallRuleOperation
+            .generateFirewallRuleWithRawResponse(
+                clientConfig,
+                projectId,
+                teamId,
+                slug,
+                options,
+            )
 }

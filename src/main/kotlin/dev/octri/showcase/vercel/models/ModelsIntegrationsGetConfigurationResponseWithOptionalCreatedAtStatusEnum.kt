@@ -16,47 +16,54 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import com.fasterxml.jackson.databind.exc.MismatchedInputException
 import dev.octri.showcase.vercel.SdkResource
 
-/**
- * The configuration status. Optional. If not defined, assume 'ready'.
- */
-class GetConfigurationResponseWithOptionalCreatedAtStatusEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The configuration status. Optional. If not defined, assume 'ready'. */
+class GetConfigurationResponseWithOptionalCreatedAtStatusEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is GetConfigurationResponseWithOptionalCreatedAtStatusEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField val ERROR = GetConfigurationResponseWithOptionalCreatedAtStatusEnum("error")
-        @JvmField val ONBOARDING = GetConfigurationResponseWithOptionalCreatedAtStatusEnum("onboarding")
+        @JvmField
+        val ONBOARDING = GetConfigurationResponseWithOptionalCreatedAtStatusEnum("onboarding")
         @JvmField val PENDING = GetConfigurationResponseWithOptionalCreatedAtStatusEnum("pending")
         @JvmField val READY = GetConfigurationResponseWithOptionalCreatedAtStatusEnum("ready")
         @JvmField val RESUMED = GetConfigurationResponseWithOptionalCreatedAtStatusEnum("resumed")
-        @JvmField val SUSPENDED = GetConfigurationResponseWithOptionalCreatedAtStatusEnum("suspended")
-        @JvmField val UNINSTALLED = GetConfigurationResponseWithOptionalCreatedAtStatusEnum("uninstalled")
+        @JvmField
+        val SUSPENDED = GetConfigurationResponseWithOptionalCreatedAtStatusEnum("suspended")
+        @JvmField
+        val UNINSTALLED = GetConfigurationResponseWithOptionalCreatedAtStatusEnum("uninstalled")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = GetConfigurationResponseWithOptionalCreatedAtStatusEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            GetConfigurationResponseWithOptionalCreatedAtStatusEnum(value)
     }
 }
 
-class GetConfigurationResponseWithOptionalCreatedAtTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class GetConfigurationResponseWithOptionalCreatedAtTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is GetConfigurationResponseWithOptionalCreatedAtTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val INTEGRATION_CONFIGURATION = GetConfigurationResponseWithOptionalCreatedAtTypeEnum("integration-configuration")
+        val INTEGRATION_CONFIGURATION =
+            GetConfigurationResponseWithOptionalCreatedAtTypeEnum("integration-configuration")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = GetConfigurationResponseWithOptionalCreatedAtTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = GetConfigurationResponseWithOptionalCreatedAtTypeEnum(value)
     }
 }
 
@@ -70,113 +77,155 @@ sealed interface GetConfigurationResponse {
         ): GetConfigurationResponse {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val ownedType = GetConfigurationResponseOwnedTypes.firstOrNull { (keys, _) -> keys.any(node::has) }?.second
-            val objectTypes: List<Class<out GetConfigurationResponse>> = listOf(
-                GetConfigurationResponseWithNotification::class.java,
-                GetConfigurationResponseWithCreatedAtWithoutNotification::class.java,
-                GetConfigurationResponseWithOptionalCreatedAt::class.java
-            )
-            dev.octri.showcase.vercel.sdkObjectBranch(
-                mapper,
-                node,
-                listOfNotNull(ownedType) + objectTypes
-            )?.let { return it }
+            val ownedType =
+                GetConfigurationResponseOwnedTypes.firstOrNull { (keys, _) -> keys.any(node::has) }
+                    ?.second
+            val objectTypes: List<Class<out GetConfigurationResponse>> =
+                listOf(
+                    GetConfigurationResponseWithNotification::class.java,
+                    GetConfigurationResponseWithCreatedAtWithoutNotification::class.java,
+                    GetConfigurationResponseWithOptionalCreatedAt::class.java,
+                )
+            dev.octri.showcase.vercel
+                .sdkObjectBranch(
+                    mapper,
+                    node,
+                    listOfNotNull(ownedType) + objectTypes,
+                )
+                ?.let {
+                    return it
+                }
             return when {
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    GetConfigurationResponse::class.java,
-                    "no GetConfigurationResponse branch accepts this payload")
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        GetConfigurationResponse::class.java,
+                        "no GetConfigurationResponse branch accepts this payload",
+                    )
             }
         }
     }
 }
 
-internal val GetConfigurationResponseOwnedTypes: List<Pair<List<String>, Class<out GetConfigurationResponse>>> = listOf(
+internal val GetConfigurationResponseOwnedTypes:
+    List<Pair<List<String>, Class<out GetConfigurationResponse>>> =
     listOf(
-        "canConfigureOpenTelemetry",
-        "notification",
-        "projectSelection",
-        "transferRequest"
-    ) to GetConfigurationResponseWithNotification::class.java,
-)
+        listOf(
+            "canConfigureOpenTelemetry",
+            "notification",
+            "projectSelection",
+            "transferRequest",
+        ) to GetConfigurationResponseWithNotification::class.java
+    )
 
 data class GetConfigurationResponseWithNotificationTransferRequestTransferToMarketplaceRequester(
     val name: String,
-    val email: String? = null
+    val email: String? = null,
 ) : SdkResource()
 
 data class GetConfigurationResponseWithNotificationTransferRequestTransferToMarketplaceBillingPlan(
     val description: String,
     val id: String,
     val name: String,
-    val type: GetConfigurationResponseWithNotificationTransferRequestTransferToMarketplaceBillingPlanTypeEnum,
+    val type:
+        GetConfigurationResponseWithNotificationTransferRequestTransferToMarketplaceBillingPlanTypeEnum,
     val paymentMethodRequired: Boolean? = null,
     val preauthorizationAmount: Double? = null,
-    val scope: GetConfigurationResponseWithNotificationTransferRequestTransferToMarketplaceBillingPlanScopeEnum? = null
+    val scope:
+        GetConfigurationResponseWithNotificationTransferRequestTransferToMarketplaceBillingPlanScopeEnum? =
+        null,
 ) : SdkResource()
 
-class GetConfigurationResponseWithNotificationTransferRequestTransferToMarketplaceBillingPlanTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class GetConfigurationResponseWithNotificationTransferRequestTransferToMarketplaceBillingPlanTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is GetConfigurationResponseWithNotificationTransferRequestTransferToMarketplaceBillingPlanTypeEnum &&
+        other is
+            GetConfigurationResponseWithNotificationTransferRequestTransferToMarketplaceBillingPlanTypeEnum &&
             value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val PREPAYMENT = GetConfigurationResponseWithNotificationTransferRequestTransferToMarketplaceBillingPlanTypeEnum("prepayment")
+        val PREPAYMENT =
+            GetConfigurationResponseWithNotificationTransferRequestTransferToMarketplaceBillingPlanTypeEnum(
+                "prepayment"
+            )
         @JvmField
-        val SUBSCRIPTION = GetConfigurationResponseWithNotificationTransferRequestTransferToMarketplaceBillingPlanTypeEnum("subscription")
+        val SUBSCRIPTION =
+            GetConfigurationResponseWithNotificationTransferRequestTransferToMarketplaceBillingPlanTypeEnum(
+                "subscription"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = GetConfigurationResponseWithNotificationTransferRequestTransferToMarketplaceBillingPlanTypeEnum(value)
+        fun fromValue(value: String) =
+            GetConfigurationResponseWithNotificationTransferRequestTransferToMarketplaceBillingPlanTypeEnum(
+                value
+            )
     }
 }
 
-class GetConfigurationResponseWithNotificationTransferRequestTransferToMarketplaceBillingPlanScopeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class GetConfigurationResponseWithNotificationTransferRequestTransferToMarketplaceBillingPlanScopeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is GetConfigurationResponseWithNotificationTransferRequestTransferToMarketplaceBillingPlanScopeEnum &&
+        other is
+            GetConfigurationResponseWithNotificationTransferRequestTransferToMarketplaceBillingPlanScopeEnum &&
             value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val INSTALLATION = GetConfigurationResponseWithNotificationTransferRequestTransferToMarketplaceBillingPlanScopeEnum("installation")
+        val INSTALLATION =
+            GetConfigurationResponseWithNotificationTransferRequestTransferToMarketplaceBillingPlanScopeEnum(
+                "installation"
+            )
         @JvmField
-        val RESOURCE = GetConfigurationResponseWithNotificationTransferRequestTransferToMarketplaceBillingPlanScopeEnum("resource")
+        val RESOURCE =
+            GetConfigurationResponseWithNotificationTransferRequestTransferToMarketplaceBillingPlanScopeEnum(
+                "resource"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = GetConfigurationResponseWithNotificationTransferRequestTransferToMarketplaceBillingPlanScopeEnum(value)
+        fun fromValue(value: String) =
+            GetConfigurationResponseWithNotificationTransferRequestTransferToMarketplaceBillingPlanScopeEnum(
+                value
+            )
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class GetConfigurationResponseWithNotificationTransferRequestTransferToMarketplace(
     val createdAt: Double,
     val expiresAt: Double,
     val kind: GetConfigurationResponseWithNotificationTransferRequestTransferToMarketplaceKindEnum,
-    val requester: GetConfigurationResponseWithNotificationTransferRequestTransferToMarketplaceRequester,
+    val requester:
+        GetConfigurationResponseWithNotificationTransferRequestTransferToMarketplaceRequester,
     val requestId: String,
     val transferId: String,
     val approvedAt: Double? = null,
     val approvedBy: String? = null,
     val authorizationId: String? = null,
-    val billingPlan: GetConfigurationResponseWithNotificationTransferRequestTransferToMarketplaceBillingPlan? = null,
+    val billingPlan:
+        GetConfigurationResponseWithNotificationTransferRequestTransferToMarketplaceBillingPlan? =
+        null,
     val discardedAt: Double? = null,
     val discardedBy: String? = null,
-    val metadata: Map<String, Any>? = null
+    val metadata: Map<String, Any>? = null,
 ) : SdkResource(), GetConfigurationResponseWithNotificationTransferRequest
 
-enum class GetConfigurationResponseWithNotificationTransferRequestTransferToMarketplaceKindEnum(@JsonValue val value: String) {
+enum class GetConfigurationResponseWithNotificationTransferRequestTransferToMarketplaceKindEnum(
+    @JsonValue val value: String
+) {
     TRANSFER_TO_MARKETPLACE("transfer-to-marketplace");
 
     override fun toString() = value
@@ -184,32 +233,38 @@ enum class GetConfigurationResponseWithNotificationTransferRequestTransferToMark
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 data class GetConfigurationResponseWithNotificationTransferRequestTransferFromMarketplaceRequester(
     val name: String,
-    val email: String? = null
+    val email: String? = null,
 ) : SdkResource()
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class GetConfigurationResponseWithNotificationTransferRequestTransferFromMarketplace(
     val createdAt: Double,
     val expiresAt: Double,
-    val kind: GetConfigurationResponseWithNotificationTransferRequestTransferFromMarketplaceKindEnum,
-    val requester: GetConfigurationResponseWithNotificationTransferRequestTransferFromMarketplaceRequester,
+    val kind:
+        GetConfigurationResponseWithNotificationTransferRequestTransferFromMarketplaceKindEnum,
+    val requester:
+        GetConfigurationResponseWithNotificationTransferRequestTransferFromMarketplaceRequester,
     val requestId: String,
     val transferId: String,
     val approvedAt: Double? = null,
     val approvedBy: String? = null,
     val authorizationId: String? = null,
     val discardedAt: Double? = null,
-    val discardedBy: String? = null
+    val discardedBy: String? = null,
 ) : SdkResource(), GetConfigurationResponseWithNotificationTransferRequest
 
-enum class GetConfigurationResponseWithNotificationTransferRequestTransferFromMarketplaceKindEnum(@JsonValue val value: String) {
+enum class GetConfigurationResponseWithNotificationTransferRequestTransferFromMarketplaceKindEnum(
+    @JsonValue val value: String
+) {
     TRANSFER_FROM_MARKETPLACE("transfer-from-marketplace");
 
     override fun toString() = value
@@ -217,8 +272,9 @@ enum class GetConfigurationResponseWithNotificationTransferRequestTransferFromMa
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
@@ -226,11 +282,12 @@ enum class GetConfigurationResponseWithNotificationTransferRequestTransferFromMa
 @JsonSubTypes(
     JsonSubTypes.Type(
         value = GetConfigurationResponseWithNotificationTransferRequestTransferToMarketplace::class,
-        name = "transfer-to-marketplace"
+        name = "transfer-to-marketplace",
     ),
     JsonSubTypes.Type(
-        value = GetConfigurationResponseWithNotificationTransferRequestTransferFromMarketplace::class,
-        name = "transfer-from-marketplace"
-    )
+        value =
+            GetConfigurationResponseWithNotificationTransferRequestTransferFromMarketplace::class,
+        name = "transfer-from-marketplace",
+    ),
 )
 sealed interface GetConfigurationResponseWithNotificationTransferRequest

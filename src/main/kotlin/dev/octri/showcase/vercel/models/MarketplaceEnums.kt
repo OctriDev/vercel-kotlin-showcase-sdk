@@ -6,11 +6,12 @@ package dev.octri.showcase.vercel.models
 import com.fasterxml.jackson.annotation.JsonCreator
 import com.fasterxml.jackson.annotation.JsonValue
 
-class UpdateInstallationBillingPlanTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is UpdateInstallationBillingPlanTypeEnum && value == other.value
+class UpdateInstallationBillingPlanTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is UpdateInstallationBillingPlanTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -19,15 +20,17 @@ class UpdateInstallationBillingPlanTypeEnum private constructor(
         @JvmField val SUBSCRIPTION = UpdateInstallationBillingPlanTypeEnum("subscription")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = UpdateInstallationBillingPlanTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = UpdateInstallationBillingPlanTypeEnum(value)
     }
 }
 
-class UpdateInstallationStatusEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is UpdateInstallationStatusEnum && value == other.value
+class UpdateInstallationStatusEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is UpdateInstallationStatusEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -41,19 +44,21 @@ class UpdateInstallationStatusEnum private constructor(
         @JvmField val ERROR = UpdateInstallationStatusEnum("error")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = UpdateInstallationStatusEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = UpdateInstallationStatusEnum(value)
     }
 }
 
 /**
- * Type of the metric. - total: measured total value, such as Database size - interval: usage during the period, such as
- * i/o or number of queries. - rate: rate of usage, such as queries per second.
+ * Type of the metric. - total: measured total value, such as Database size - interval: usage during
+ * the period, such as i/o or number of queries. - rate: rate of usage, such as queries per second.
  */
-class SubmitBillingDataUsageItemTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is SubmitBillingDataUsageItemTypeEnum && value == other.value
+class SubmitBillingDataUsageItemTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is SubmitBillingDataUsageItemTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -63,15 +68,17 @@ class SubmitBillingDataUsageItemTypeEnum private constructor(
         @JvmField val RATE = SubmitBillingDataUsageItemTypeEnum("rate")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = SubmitBillingDataUsageItemTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = SubmitBillingDataUsageItemTypeEnum(value)
     }
 }
 
-class SubmitInvoiceTestResultEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is SubmitInvoiceTestResultEnum && value == other.value
+class SubmitInvoiceTestResultEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is SubmitInvoiceTestResultEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -81,18 +88,18 @@ class SubmitInvoiceTestResultEnum private constructor(
         @JvmField val OVERDUE = SubmitInvoiceTestResultEnum("overdue")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = SubmitInvoiceTestResultEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = SubmitInvoiceTestResultEnum(value)
     }
 }
 
-/**
- * Invoice state.
- */
-class GetInvoiceResponseStateEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is GetInvoiceResponseStateEnum && value == other.value
+/** Invoice state. */
+class GetInvoiceResponseStateEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is GetInvoiceResponseStateEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -108,15 +115,17 @@ class GetInvoiceResponseStateEnum private constructor(
         @JvmField val SCHEDULED = GetInvoiceResponseStateEnum("scheduled")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = GetInvoiceResponseStateEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = GetInvoiceResponseStateEnum(value)
     }
 }
 
-class UpdateInvoiceActionEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is UpdateInvoiceActionEnum && value == other.value
+class UpdateInvoiceActionEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is UpdateInvoiceActionEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -124,37 +133,42 @@ class UpdateInvoiceActionEnum private constructor(
         @JvmField val REFUND = UpdateInvoiceActionEnum("refund")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = UpdateInvoiceActionEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = UpdateInvoiceActionEnum(value)
     }
 }
 
-class RotateInstallationCredentialResponseTokenTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class RotateInstallationCredentialResponseTokenTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is RotateInstallationCredentialResponseTokenTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val OAUTH2_TOKEN = RotateInstallationCredentialResponseTokenTypeEnum("oauth2-token")
+        @JvmField
+        val OAUTH2_TOKEN = RotateInstallationCredentialResponseTokenTypeEnum("oauth2-token")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = RotateInstallationCredentialResponseTokenTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = RotateInstallationCredentialResponseTokenTypeEnum(value)
     }
 }
 
 /**
- * "The `ADMIN` role, by default, is provided to users capable of installing integrations, while the `USER` role can be
- * granted to Vercel users with the Vercel `Billing` or Vercel `Viewer` role, which are considered to be Read-Only
- * roles."
+ * "The `ADMIN` role, by default, is provided to users capable of installing integrations, while the
+ * `USER` role can be granted to Vercel users with the Vercel `Billing` or Vercel `Viewer` role,
+ * which are considered to be Read-Only roles."
  */
-class GetMemberResponseRoleEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is GetMemberResponseRoleEnum && value == other.value
+class GetMemberResponseRoleEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is GetMemberResponseRoleEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -163,86 +177,111 @@ class GetMemberResponseRoleEnum private constructor(
         @JvmField val USER = GetMemberResponseRoleEnum("USER")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = GetMemberResponseRoleEnum(value)
-    }
-}
-
-class GetIntegrationResourcesResponseResourcesItemNotificationLevelEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean =
-        other is GetIntegrationResourcesResponseResourcesItemNotificationLevelEnum && value == other.value
-    override fun hashCode(): Int = value.hashCode()
-    override fun toString(): String = value
-
-    companion object {
-
-        @JvmField val ERROR = GetIntegrationResourcesResponseResourcesItemNotificationLevelEnum("error")
-        @JvmField val INFO = GetIntegrationResourcesResponseResourcesItemNotificationLevelEnum("info")
-        @JvmField val WARN = GetIntegrationResourcesResponseResourcesItemNotificationLevelEnum("warn")
-
-        @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = GetIntegrationResourcesResponseResourcesItemNotificationLevelEnum(value)
+        fun fromValue(value: String) = GetMemberResponseRoleEnum(value)
     }
 }
 
-class GetIntegrationResourcesResponseResourcesItemProtocolSettingsAuthenticationAppUrlsItemTargetEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class GetIntegrationResourcesResponseResourcesItemNotificationLevelEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is GetIntegrationResourcesResponseResourcesItemProtocolSettingsAuthenticationAppUrlsItemTargetEnum &&
+        other is GetIntegrationResourcesResponseResourcesItemNotificationLevelEnum &&
             value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val DEVELOPMENT = GetIntegrationResourcesResponseResourcesItemProtocolSettingsAuthenticationAppUrlsItemTargetEnum("development")
+        val ERROR = GetIntegrationResourcesResponseResourcesItemNotificationLevelEnum("error")
         @JvmField
-        val PREVIEW = GetIntegrationResourcesResponseResourcesItemProtocolSettingsAuthenticationAppUrlsItemTargetEnum("preview")
+        val INFO = GetIntegrationResourcesResponseResourcesItemNotificationLevelEnum("info")
         @JvmField
-        val PRODUCTION = GetIntegrationResourcesResponseResourcesItemProtocolSettingsAuthenticationAppUrlsItemTargetEnum("production")
+        val WARN = GetIntegrationResourcesResponseResourcesItemNotificationLevelEnum("warn")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = GetIntegrationResourcesResponseResourcesItemProtocolSettingsAuthenticationAppUrlsItemTargetEnum(value)
+        fun fromValue(value: String) =
+            GetIntegrationResourcesResponseResourcesItemNotificationLevelEnum(value)
     }
 }
 
-/**
- * The current status of the resource
- */
-class GetIntegrationResourcesResponseResourcesItemStatusEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class GetIntegrationResourcesResponseResourcesItemProtocolSettingsAuthenticationAppUrlsItemTargetEnum
+private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is
+            GetIntegrationResourcesResponseResourcesItemProtocolSettingsAuthenticationAppUrlsItemTargetEnum &&
+            value == other.value
+
+    override fun hashCode(): Int = value.hashCode()
+
+    override fun toString(): String = value
+
+    companion object {
+
+        @JvmField
+        val DEVELOPMENT =
+            GetIntegrationResourcesResponseResourcesItemProtocolSettingsAuthenticationAppUrlsItemTargetEnum(
+                "development"
+            )
+        @JvmField
+        val PREVIEW =
+            GetIntegrationResourcesResponseResourcesItemProtocolSettingsAuthenticationAppUrlsItemTargetEnum(
+                "preview"
+            )
+        @JvmField
+        val PRODUCTION =
+            GetIntegrationResourcesResponseResourcesItemProtocolSettingsAuthenticationAppUrlsItemTargetEnum(
+                "production"
+            )
+
+        @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+        @JvmStatic
+        fun fromValue(value: String) =
+            GetIntegrationResourcesResponseResourcesItemProtocolSettingsAuthenticationAppUrlsItemTargetEnum(
+                value
+            )
+    }
+}
+
+/** The current status of the resource */
+class GetIntegrationResourcesResponseResourcesItemStatusEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is GetIntegrationResourcesResponseResourcesItemStatusEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField val ERROR = GetIntegrationResourcesResponseResourcesItemStatusEnum("error")
-        @JvmField val ONBOARDING = GetIntegrationResourcesResponseResourcesItemStatusEnum("onboarding")
+        @JvmField
+        val ONBOARDING = GetIntegrationResourcesResponseResourcesItemStatusEnum("onboarding")
         @JvmField val PENDING = GetIntegrationResourcesResponseResourcesItemStatusEnum("pending")
         @JvmField val READY = GetIntegrationResourcesResponseResourcesItemStatusEnum("ready")
         @JvmField val RESUMED = GetIntegrationResourcesResponseResourcesItemStatusEnum("resumed")
-        @JvmField val SUSPENDED = GetIntegrationResourcesResponseResourcesItemStatusEnum("suspended")
-        @JvmField val UNINSTALLED = GetIntegrationResourcesResponseResourcesItemStatusEnum("uninstalled")
+        @JvmField
+        val SUSPENDED = GetIntegrationResourcesResponseResourcesItemStatusEnum("suspended")
+        @JvmField
+        val UNINSTALLED = GetIntegrationResourcesResponseResourcesItemStatusEnum("uninstalled")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = GetIntegrationResourcesResponseResourcesItemStatusEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = GetIntegrationResourcesResponseResourcesItemStatusEnum(value)
     }
 }
 
-class GetIntegrationResourceResponseNotificationLevelEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class GetIntegrationResourceResponseNotificationLevelEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is GetIntegrationResourceResponseNotificationLevelEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -252,43 +291,55 @@ class GetIntegrationResourceResponseNotificationLevelEnum private constructor(
         @JvmField val WARN = GetIntegrationResourceResponseNotificationLevelEnum("warn")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = GetIntegrationResourceResponseNotificationLevelEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = GetIntegrationResourceResponseNotificationLevelEnum(value)
     }
 }
 
-class GetIntegrationResourceResponseProtocolSettingsAuthenticationAppUrlsItemTargetEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class GetIntegrationResourceResponseProtocolSettingsAuthenticationAppUrlsItemTargetEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is GetIntegrationResourceResponseProtocolSettingsAuthenticationAppUrlsItemTargetEnum &&
+        other is
+            GetIntegrationResourceResponseProtocolSettingsAuthenticationAppUrlsItemTargetEnum &&
             value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val DEVELOPMENT = GetIntegrationResourceResponseProtocolSettingsAuthenticationAppUrlsItemTargetEnum("development")
+        val DEVELOPMENT =
+            GetIntegrationResourceResponseProtocolSettingsAuthenticationAppUrlsItemTargetEnum(
+                "development"
+            )
         @JvmField
-        val PREVIEW = GetIntegrationResourceResponseProtocolSettingsAuthenticationAppUrlsItemTargetEnum("preview")
+        val PREVIEW =
+            GetIntegrationResourceResponseProtocolSettingsAuthenticationAppUrlsItemTargetEnum(
+                "preview"
+            )
         @JvmField
-        val PRODUCTION = GetIntegrationResourceResponseProtocolSettingsAuthenticationAppUrlsItemTargetEnum("production")
+        val PRODUCTION =
+            GetIntegrationResourceResponseProtocolSettingsAuthenticationAppUrlsItemTargetEnum(
+                "production"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = GetIntegrationResourceResponseProtocolSettingsAuthenticationAppUrlsItemTargetEnum(value)
+        fun fromValue(value: String) =
+            GetIntegrationResourceResponseProtocolSettingsAuthenticationAppUrlsItemTargetEnum(value)
     }
 }
 
-/**
- * The current status of the resource
- */
-class GetIntegrationResourceResponseStatusEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The current status of the resource */
+class GetIntegrationResourceResponseStatusEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is GetIntegrationResourceResponseStatusEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -302,15 +353,17 @@ class GetIntegrationResourceResponseStatusEnum private constructor(
         @JvmField val UNINSTALLED = GetIntegrationResourceResponseStatusEnum("uninstalled")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = GetIntegrationResourceResponseStatusEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = GetIntegrationResourceResponseStatusEnum(value)
     }
 }
 
-class UpdateResourceBillingPlanTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is UpdateResourceBillingPlanTypeEnum && value == other.value
+class UpdateResourceBillingPlanTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is UpdateResourceBillingPlanTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -319,15 +372,17 @@ class UpdateResourceBillingPlanTypeEnum private constructor(
         @JvmField val SUBSCRIPTION = UpdateResourceBillingPlanTypeEnum("subscription")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = UpdateResourceBillingPlanTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = UpdateResourceBillingPlanTypeEnum(value)
     }
 }
 
-class UpdateResourceOwnershipEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is UpdateResourceOwnershipEnum && value == other.value
+class UpdateResourceOwnershipEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is UpdateResourceOwnershipEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -337,15 +392,17 @@ class UpdateResourceOwnershipEnum private constructor(
         @JvmField val SANDBOX = UpdateResourceOwnershipEnum("sandbox")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = UpdateResourceOwnershipEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = UpdateResourceOwnershipEnum(value)
     }
 }
 
-class UpdateResourceStatusEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is UpdateResourceStatusEnum && value == other.value
+class UpdateResourceStatusEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is UpdateResourceStatusEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -359,15 +416,17 @@ class UpdateResourceStatusEnum private constructor(
         @JvmField val ERROR = UpdateResourceStatusEnum("error")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = UpdateResourceStatusEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = UpdateResourceStatusEnum(value)
     }
 }
 
-class ImportResourceBillingPlanTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is ImportResourceBillingPlanTypeEnum && value == other.value
+class ImportResourceBillingPlanTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is ImportResourceBillingPlanTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -376,15 +435,17 @@ class ImportResourceBillingPlanTypeEnum private constructor(
         @JvmField val SUBSCRIPTION = ImportResourceBillingPlanTypeEnum("subscription")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ImportResourceBillingPlanTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = ImportResourceBillingPlanTypeEnum(value)
     }
 }
 
-class ImportResourceNotificationLevelEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is ImportResourceNotificationLevelEnum && value == other.value
+class ImportResourceNotificationLevelEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is ImportResourceNotificationLevelEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -394,15 +455,17 @@ class ImportResourceNotificationLevelEnum private constructor(
         @JvmField val ERROR = ImportResourceNotificationLevelEnum("error")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ImportResourceNotificationLevelEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = ImportResourceNotificationLevelEnum(value)
     }
 }
 
-class ImportResourceOwnershipEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is ImportResourceOwnershipEnum && value == other.value
+class ImportResourceOwnershipEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is ImportResourceOwnershipEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -412,15 +475,17 @@ class ImportResourceOwnershipEnum private constructor(
         @JvmField val SANDBOX = ImportResourceOwnershipEnum("sandbox")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ImportResourceOwnershipEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = ImportResourceOwnershipEnum(value)
     }
 }
 
-class ImportResourceStatusEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is ImportResourceStatusEnum && value == other.value
+class ImportResourceStatusEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is ImportResourceStatusEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -434,116 +499,172 @@ class ImportResourceStatusEnum private constructor(
         @JvmField val ERROR = ImportResourceStatusEnum("error")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ImportResourceStatusEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = ImportResourceStatusEnum(value)
     }
 }
 
-class GetInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationGlobalConfigPurposeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class GetInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationGlobalConfigPurposeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is GetInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationGlobalConfigPurposeEnum &&
+        other is
+            GetInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationGlobalConfigPurposeEnum &&
             value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val EXPERIMENTATION = GetInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationGlobalConfigPurposeEnum("experimentation")
+        val EXPERIMENTATION =
+            GetInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationGlobalConfigPurposeEnum(
+                "experimentation"
+            )
         @JvmField
-        val FLAGS = GetInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationGlobalConfigPurposeEnum("flags")
+        val FLAGS =
+            GetInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationGlobalConfigPurposeEnum(
+                "flags"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = GetInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationGlobalConfigPurposeEnum(value)
+        fun fromValue(value: String) =
+            GetInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationGlobalConfigPurposeEnum(
+                value
+            )
     }
 }
 
-class HeadInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationGlobalConfigPurposeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class HeadInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationGlobalConfigPurposeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is HeadInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationGlobalConfigPurposeEnum &&
+        other is
+            HeadInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationGlobalConfigPurposeEnum &&
             value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val EXPERIMENTATION = HeadInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationGlobalConfigPurposeEnum("experimentation")
+        val EXPERIMENTATION =
+            HeadInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationGlobalConfigPurposeEnum(
+                "experimentation"
+            )
         @JvmField
-        val FLAGS = HeadInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationGlobalConfigPurposeEnum("flags")
+        val FLAGS =
+            HeadInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationGlobalConfigPurposeEnum(
+                "flags"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = HeadInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationGlobalConfigPurposeEnum(value)
+        fun fromValue(value: String) =
+            HeadInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationGlobalConfigPurposeEnum(
+                value
+            )
     }
 }
 
-class ReplaceInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationGlobalConfigPurposeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class ReplaceInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationGlobalConfigPurposeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is ReplaceInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationGlobalConfigPurposeEnum &&
+        other is
+            ReplaceInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationGlobalConfigPurposeEnum &&
             value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val EXPERIMENTATION = ReplaceInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationGlobalConfigPurposeEnum("experimentation")
+        val EXPERIMENTATION =
+            ReplaceInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationGlobalConfigPurposeEnum(
+                "experimentation"
+            )
         @JvmField
-        val FLAGS = ReplaceInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationGlobalConfigPurposeEnum("flags")
+        val FLAGS =
+            ReplaceInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationGlobalConfigPurposeEnum(
+                "flags"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = ReplaceInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationGlobalConfigPurposeEnum(value)
+        fun fromValue(value: String) =
+            ReplaceInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationGlobalConfigPurposeEnum(
+                value
+            )
     }
 }
 
-class CreateInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationItemsItemsItemCategoryEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class CreateInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationItemsItemsItemCategoryEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is CreateInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationItemsItemsItemCategoryEnum &&
+        other is
+            CreateInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationItemsItemsItemCategoryEnum &&
             value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val EXPERIMENT = CreateInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationItemsItemsItemCategoryEnum("experiment")
+        val EXPERIMENT =
+            CreateInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationItemsItemsItemCategoryEnum(
+                "experiment"
+            )
         @JvmField
-        val FLAG = CreateInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationItemsItemsItemCategoryEnum("flag")
+        val FLAG =
+            CreateInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationItemsItemsItemCategoryEnum(
+                "flag"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = CreateInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationItemsItemsItemCategoryEnum(value)
+        fun fromValue(value: String) =
+            CreateInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationItemsItemsItemCategoryEnum(
+                value
+            )
     }
 }
 
-class UpdateInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationItemsByItemIdCategoryEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class UpdateInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationItemsByItemIdCategoryEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is UpdateInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationItemsByItemIdCategoryEnum &&
+        other is
+            UpdateInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationItemsByItemIdCategoryEnum &&
             value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val EXPERIMENT = UpdateInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationItemsByItemIdCategoryEnum("experiment")
+        val EXPERIMENT =
+            UpdateInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationItemsByItemIdCategoryEnum(
+                "experiment"
+            )
         @JvmField
-        val FLAG = UpdateInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationItemsByItemIdCategoryEnum("flag")
+        val FLAG =
+            UpdateInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationItemsByItemIdCategoryEnum(
+                "flag"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = UpdateInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationItemsByItemIdCategoryEnum(value)
+        fun fromValue(value: String) =
+            UpdateInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationItemsByItemIdCategoryEnum(
+                value
+            )
     }
 }

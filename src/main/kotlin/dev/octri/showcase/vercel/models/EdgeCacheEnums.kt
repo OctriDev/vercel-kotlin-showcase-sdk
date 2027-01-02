@@ -6,11 +6,12 @@ package dev.octri.showcase.vercel.models
 import com.fasterxml.jackson.annotation.JsonCreator
 import com.fasterxml.jackson.annotation.JsonValue
 
-class DangerouslyDeleteByTagsTargetEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is DangerouslyDeleteByTagsTargetEnum && value == other.value
+class DangerouslyDeleteByTagsTargetEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is DangerouslyDeleteByTagsTargetEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -19,15 +20,17 @@ class DangerouslyDeleteByTagsTargetEnum private constructor(
         @JvmField val PREVIEW = DangerouslyDeleteByTagsTargetEnum("preview")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = DangerouslyDeleteByTagsTargetEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = DangerouslyDeleteByTagsTargetEnum(value)
     }
 }
 
-class InvalidateByTagsTargetEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is InvalidateByTagsTargetEnum && value == other.value
+class InvalidateByTagsTargetEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is InvalidateByTagsTargetEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -36,6 +39,7 @@ class InvalidateByTagsTargetEnum private constructor(
         @JvmField val PREVIEW = InvalidateByTagsTargetEnum("preview")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = InvalidateByTagsTargetEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = InvalidateByTagsTargetEnum(value)
     }
 }

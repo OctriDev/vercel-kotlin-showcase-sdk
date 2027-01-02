@@ -17,16 +17,19 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import com.fasterxml.jackson.databind.exc.MismatchedInputException
 import dev.octri.showcase.vercel.SdkResource
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class CreateSharedEnvVariableResponseCreatedItemLastEditedByPrincipalUser(
     val id: String,
     val type: CreateSharedEnvVariableResponseCreatedItemLastEditedByPrincipalUserTypeEnum,
     val username: String,
     val avatar: String? = null,
-    val name: String? = null
+    val name: String? = null,
 ) : SdkResource(), CreateSharedEnvVariableResponseCreatedItemLastEditedByPrincipal
 
-enum class CreateSharedEnvVariableResponseCreatedItemLastEditedByPrincipalUserTypeEnum(@JsonValue val value: String) {
+enum class CreateSharedEnvVariableResponseCreatedItemLastEditedByPrincipalUserTypeEnum(
+    @JsonValue val value: String
+) {
     USER("user");
 
     override fun toString() = value
@@ -34,20 +37,24 @@ enum class CreateSharedEnvVariableResponseCreatedItemLastEditedByPrincipalUserTy
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class CreateSharedEnvVariableResponseCreatedItemLastEditedByPrincipalApp(
     val id: String,
     val name: String,
     val type: CreateSharedEnvVariableResponseCreatedItemLastEditedByPrincipalAppTypeEnum,
-    val avatar: String? = null
+    val avatar: String? = null,
 ) : SdkResource(), CreateSharedEnvVariableResponseCreatedItemLastEditedByPrincipal
 
-enum class CreateSharedEnvVariableResponseCreatedItemLastEditedByPrincipalAppTypeEnum(@JsonValue val value: String) {
+enum class CreateSharedEnvVariableResponseCreatedItemLastEditedByPrincipalAppTypeEnum(
+    @JsonValue val value: String
+) {
     APP("app");
 
     override fun toString() = value
@@ -55,8 +62,9 @@ enum class CreateSharedEnvVariableResponseCreatedItemLastEditedByPrincipalAppTyp
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
@@ -64,9 +72,12 @@ enum class CreateSharedEnvVariableResponseCreatedItemLastEditedByPrincipalAppTyp
 @JsonSubTypes(
     JsonSubTypes.Type(
         value = CreateSharedEnvVariableResponseCreatedItemLastEditedByPrincipalUser::class,
-        name = "user"
+        name = "user",
     ),
-    JsonSubTypes.Type(value = CreateSharedEnvVariableResponseCreatedItemLastEditedByPrincipalApp::class, name = "app")
+    JsonSubTypes.Type(
+        value = CreateSharedEnvVariableResponseCreatedItemLastEditedByPrincipalApp::class,
+        name = "app",
+    ),
 )
 sealed interface CreateSharedEnvVariableResponseCreatedItemLastEditedByPrincipal
 
@@ -81,25 +92,36 @@ sealed interface CreateSharedEnvVariableResponseFailedItemErrorTarget {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isArray -> ListValue(mapper.convertValue(node, object : TypeReference<List<String>>() {}))
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    CreateSharedEnvVariableResponseFailedItemErrorTarget::class.java,
-                    "no CreateSharedEnvVariableResponseFailedItemErrorTarget branch accepts this payload")
+                node.isArray ->
+                    ListValue(mapper.convertValue(node, object : TypeReference<List<String>>() {}))
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        CreateSharedEnvVariableResponseFailedItemErrorTarget::class.java,
+                        "no CreateSharedEnvVariableResponseFailedItemErrorTarget branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class ListValue(@get:JsonValue val value: List<String>) : CreateSharedEnvVariableResponseFailedItemErrorTarget
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class ListValue(@get:JsonValue val value: List<String>) :
+        CreateSharedEnvVariableResponseFailedItemErrorTarget
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class StringValue(@get:JsonValue val value: String) : CreateSharedEnvVariableResponseFailedItemErrorTarget
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class StringValue(@get:JsonValue val value: String) :
+        CreateSharedEnvVariableResponseFailedItemErrorTarget
 
     companion object {
-        fun of(value: List<String>): CreateSharedEnvVariableResponseFailedItemErrorTarget = ListValue(value)
-        fun of(value: String): CreateSharedEnvVariableResponseFailedItemErrorTarget = StringValue(value)
+        fun of(value: List<String>): CreateSharedEnvVariableResponseFailedItemErrorTarget =
+            ListValue(value)
+
+        fun of(value: String): CreateSharedEnvVariableResponseFailedItemErrorTarget =
+            StringValue(value)
     }
 }
 
@@ -114,25 +136,36 @@ sealed interface CreateSharedEnvVariableResponseFailedItemErrorValue {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                node.isArray -> ListValue(mapper.convertValue(node, object : TypeReference<List<String>>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    CreateSharedEnvVariableResponseFailedItemErrorValue::class.java,
-                    "no CreateSharedEnvVariableResponseFailedItemErrorValue branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                node.isArray ->
+                    ListValue(mapper.convertValue(node, object : TypeReference<List<String>>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        CreateSharedEnvVariableResponseFailedItemErrorValue::class.java,
+                        "no CreateSharedEnvVariableResponseFailedItemErrorValue branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class StringValue(@get:JsonValue val value: String) : CreateSharedEnvVariableResponseFailedItemErrorValue
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class StringValue(@get:JsonValue val value: String) :
+        CreateSharedEnvVariableResponseFailedItemErrorValue
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class ListValue(@get:JsonValue val value: List<String>) : CreateSharedEnvVariableResponseFailedItemErrorValue
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class ListValue(@get:JsonValue val value: List<String>) :
+        CreateSharedEnvVariableResponseFailedItemErrorValue
 
     companion object {
-        fun of(value: String): CreateSharedEnvVariableResponseFailedItemErrorValue = StringValue(value)
-        fun of(value: List<String>): CreateSharedEnvVariableResponseFailedItemErrorValue = ListValue(value)
+        fun of(value: String): CreateSharedEnvVariableResponseFailedItemErrorValue =
+            StringValue(value)
+
+        fun of(value: List<String>): CreateSharedEnvVariableResponseFailedItemErrorValue =
+            ListValue(value)
     }
 }
 
@@ -147,25 +180,36 @@ sealed interface DeleteSharedEnvVariableResponseFailedItemErrorTarget {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isArray -> ListValue(mapper.convertValue(node, object : TypeReference<List<String>>() {}))
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    DeleteSharedEnvVariableResponseFailedItemErrorTarget::class.java,
-                    "no DeleteSharedEnvVariableResponseFailedItemErrorTarget branch accepts this payload")
+                node.isArray ->
+                    ListValue(mapper.convertValue(node, object : TypeReference<List<String>>() {}))
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        DeleteSharedEnvVariableResponseFailedItemErrorTarget::class.java,
+                        "no DeleteSharedEnvVariableResponseFailedItemErrorTarget branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class ListValue(@get:JsonValue val value: List<String>) : DeleteSharedEnvVariableResponseFailedItemErrorTarget
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class ListValue(@get:JsonValue val value: List<String>) :
+        DeleteSharedEnvVariableResponseFailedItemErrorTarget
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class StringValue(@get:JsonValue val value: String) : DeleteSharedEnvVariableResponseFailedItemErrorTarget
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class StringValue(@get:JsonValue val value: String) :
+        DeleteSharedEnvVariableResponseFailedItemErrorTarget
 
     companion object {
-        fun of(value: List<String>): DeleteSharedEnvVariableResponseFailedItemErrorTarget = ListValue(value)
-        fun of(value: String): DeleteSharedEnvVariableResponseFailedItemErrorTarget = StringValue(value)
+        fun of(value: List<String>): DeleteSharedEnvVariableResponseFailedItemErrorTarget =
+            ListValue(value)
+
+        fun of(value: String): DeleteSharedEnvVariableResponseFailedItemErrorTarget =
+            StringValue(value)
     }
 }
 
@@ -180,35 +224,47 @@ sealed interface DeleteSharedEnvVariableResponseFailedItemErrorValue {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                node.isArray -> ListValue(mapper.convertValue(node, object : TypeReference<List<String>>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    DeleteSharedEnvVariableResponseFailedItemErrorValue::class.java,
-                    "no DeleteSharedEnvVariableResponseFailedItemErrorValue branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                node.isArray ->
+                    ListValue(mapper.convertValue(node, object : TypeReference<List<String>>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        DeleteSharedEnvVariableResponseFailedItemErrorValue::class.java,
+                        "no DeleteSharedEnvVariableResponseFailedItemErrorValue branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class StringValue(@get:JsonValue val value: String) : DeleteSharedEnvVariableResponseFailedItemErrorValue
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class StringValue(@get:JsonValue val value: String) :
+        DeleteSharedEnvVariableResponseFailedItemErrorValue
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class ListValue(@get:JsonValue val value: List<String>) : DeleteSharedEnvVariableResponseFailedItemErrorValue
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class ListValue(@get:JsonValue val value: List<String>) :
+        DeleteSharedEnvVariableResponseFailedItemErrorValue
 
     companion object {
-        fun of(value: String): DeleteSharedEnvVariableResponseFailedItemErrorValue = StringValue(value)
-        fun of(value: List<String>): DeleteSharedEnvVariableResponseFailedItemErrorValue = ListValue(value)
+        fun of(value: String): DeleteSharedEnvVariableResponseFailedItemErrorValue =
+            StringValue(value)
+
+        fun of(value: List<String>): DeleteSharedEnvVariableResponseFailedItemErrorValue =
+            ListValue(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class GetSharedEnvVarResponseLastEditedByPrincipalUser(
     val id: String,
     val type: GetSharedEnvVarResponseLastEditedByPrincipalUserTypeEnum,
     val username: String,
     val avatar: String? = null,
-    val name: String? = null
+    val name: String? = null,
 ) : SdkResource(), GetSharedEnvVarResponseLastEditedByPrincipal
 
 enum class GetSharedEnvVarResponseLastEditedByPrincipalUserTypeEnum(@JsonValue val value: String) {
@@ -219,17 +275,19 @@ enum class GetSharedEnvVarResponseLastEditedByPrincipalUserTypeEnum(@JsonValue v
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class GetSharedEnvVarResponseLastEditedByPrincipalApp(
     val id: String,
     val name: String,
     val type: GetSharedEnvVarResponseLastEditedByPrincipalAppTypeEnum,
-    val avatar: String? = null
+    val avatar: String? = null,
 ) : SdkResource(), GetSharedEnvVarResponseLastEditedByPrincipal
 
 enum class GetSharedEnvVarResponseLastEditedByPrincipalAppTypeEnum(@JsonValue val value: String) {
@@ -240,28 +298,35 @@ enum class GetSharedEnvVarResponseLastEditedByPrincipalAppTypeEnum(@JsonValue va
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 @JsonTypeInfo(use = JsonTypeInfo.Id.NAME, property = "type", visible = true)
 @JsonSubTypes(
-    JsonSubTypes.Type(value = GetSharedEnvVarResponseLastEditedByPrincipalUser::class, name = "user"),
-    JsonSubTypes.Type(value = GetSharedEnvVarResponseLastEditedByPrincipalApp::class, name = "app")
+    JsonSubTypes.Type(
+        value = GetSharedEnvVarResponseLastEditedByPrincipalUser::class,
+        name = "user",
+    ),
+    JsonSubTypes.Type(value = GetSharedEnvVarResponseLastEditedByPrincipalApp::class, name = "app"),
 )
 sealed interface GetSharedEnvVarResponseLastEditedByPrincipal
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ListSharedEnvVariableResponseDataItemLastEditedByPrincipalUser(
     val id: String,
     val type: ListSharedEnvVariableResponseDataItemLastEditedByPrincipalUserTypeEnum,
     val username: String,
     val avatar: String? = null,
-    val name: String? = null
+    val name: String? = null,
 ) : SdkResource(), ListSharedEnvVariableResponseDataItemLastEditedByPrincipal
 
-enum class ListSharedEnvVariableResponseDataItemLastEditedByPrincipalUserTypeEnum(@JsonValue val value: String) {
+enum class ListSharedEnvVariableResponseDataItemLastEditedByPrincipalUserTypeEnum(
+    @JsonValue val value: String
+) {
     USER("user");
 
     override fun toString() = value
@@ -269,20 +334,24 @@ enum class ListSharedEnvVariableResponseDataItemLastEditedByPrincipalUserTypeEnu
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ListSharedEnvVariableResponseDataItemLastEditedByPrincipalApp(
     val id: String,
     val name: String,
     val type: ListSharedEnvVariableResponseDataItemLastEditedByPrincipalAppTypeEnum,
-    val avatar: String? = null
+    val avatar: String? = null,
 ) : SdkResource(), ListSharedEnvVariableResponseDataItemLastEditedByPrincipal
 
-enum class ListSharedEnvVariableResponseDataItemLastEditedByPrincipalAppTypeEnum(@JsonValue val value: String) {
+enum class ListSharedEnvVariableResponseDataItemLastEditedByPrincipalAppTypeEnum(
+    @JsonValue val value: String
+) {
     APP("app");
 
     override fun toString() = value
@@ -290,15 +359,22 @@ enum class ListSharedEnvVariableResponseDataItemLastEditedByPrincipalAppTypeEnum
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 @JsonTypeInfo(use = JsonTypeInfo.Id.NAME, property = "type", visible = true)
 @JsonSubTypes(
-    JsonSubTypes.Type(value = ListSharedEnvVariableResponseDataItemLastEditedByPrincipalUser::class, name = "user"),
-    JsonSubTypes.Type(value = ListSharedEnvVariableResponseDataItemLastEditedByPrincipalApp::class, name = "app")
+    JsonSubTypes.Type(
+        value = ListSharedEnvVariableResponseDataItemLastEditedByPrincipalUser::class,
+        name = "user",
+    ),
+    JsonSubTypes.Type(
+        value = ListSharedEnvVariableResponseDataItemLastEditedByPrincipalApp::class,
+        name = "app",
+    ),
 )
 sealed interface ListSharedEnvVariableResponseDataItemLastEditedByPrincipal
 
@@ -313,25 +389,36 @@ sealed interface UpdateSharedEnvVariableResponseFailedItemErrorTarget {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isArray -> ListValue(mapper.convertValue(node, object : TypeReference<List<String>>() {}))
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    UpdateSharedEnvVariableResponseFailedItemErrorTarget::class.java,
-                    "no UpdateSharedEnvVariableResponseFailedItemErrorTarget branch accepts this payload")
+                node.isArray ->
+                    ListValue(mapper.convertValue(node, object : TypeReference<List<String>>() {}))
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        UpdateSharedEnvVariableResponseFailedItemErrorTarget::class.java,
+                        "no UpdateSharedEnvVariableResponseFailedItemErrorTarget branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class ListValue(@get:JsonValue val value: List<String>) : UpdateSharedEnvVariableResponseFailedItemErrorTarget
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class ListValue(@get:JsonValue val value: List<String>) :
+        UpdateSharedEnvVariableResponseFailedItemErrorTarget
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class StringValue(@get:JsonValue val value: String) : UpdateSharedEnvVariableResponseFailedItemErrorTarget
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class StringValue(@get:JsonValue val value: String) :
+        UpdateSharedEnvVariableResponseFailedItemErrorTarget
 
     companion object {
-        fun of(value: List<String>): UpdateSharedEnvVariableResponseFailedItemErrorTarget = ListValue(value)
-        fun of(value: String): UpdateSharedEnvVariableResponseFailedItemErrorTarget = StringValue(value)
+        fun of(value: List<String>): UpdateSharedEnvVariableResponseFailedItemErrorTarget =
+            ListValue(value)
+
+        fun of(value: String): UpdateSharedEnvVariableResponseFailedItemErrorTarget =
+            StringValue(value)
     }
 }
 
@@ -346,38 +433,52 @@ sealed interface UpdateSharedEnvVariableResponseFailedItemErrorValue {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                node.isArray -> ListValue(mapper.convertValue(node, object : TypeReference<List<String>>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    UpdateSharedEnvVariableResponseFailedItemErrorValue::class.java,
-                    "no UpdateSharedEnvVariableResponseFailedItemErrorValue branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                node.isArray ->
+                    ListValue(mapper.convertValue(node, object : TypeReference<List<String>>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        UpdateSharedEnvVariableResponseFailedItemErrorValue::class.java,
+                        "no UpdateSharedEnvVariableResponseFailedItemErrorValue branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class StringValue(@get:JsonValue val value: String) : UpdateSharedEnvVariableResponseFailedItemErrorValue
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class StringValue(@get:JsonValue val value: String) :
+        UpdateSharedEnvVariableResponseFailedItemErrorValue
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class ListValue(@get:JsonValue val value: List<String>) : UpdateSharedEnvVariableResponseFailedItemErrorValue
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class ListValue(@get:JsonValue val value: List<String>) :
+        UpdateSharedEnvVariableResponseFailedItemErrorValue
 
     companion object {
-        fun of(value: String): UpdateSharedEnvVariableResponseFailedItemErrorValue = StringValue(value)
-        fun of(value: List<String>): UpdateSharedEnvVariableResponseFailedItemErrorValue = ListValue(value)
+        fun of(value: String): UpdateSharedEnvVariableResponseFailedItemErrorValue =
+            StringValue(value)
+
+        fun of(value: List<String>): UpdateSharedEnvVariableResponseFailedItemErrorValue =
+            ListValue(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class UpdateSharedEnvVariableResponseUpdatedItemLastEditedByPrincipalUser(
     val id: String,
     val type: UpdateSharedEnvVariableResponseUpdatedItemLastEditedByPrincipalUserTypeEnum,
     val username: String,
     val avatar: String? = null,
-    val name: String? = null
+    val name: String? = null,
 ) : SdkResource(), UpdateSharedEnvVariableResponseUpdatedItemLastEditedByPrincipal
 
-enum class UpdateSharedEnvVariableResponseUpdatedItemLastEditedByPrincipalUserTypeEnum(@JsonValue val value: String) {
+enum class UpdateSharedEnvVariableResponseUpdatedItemLastEditedByPrincipalUserTypeEnum(
+    @JsonValue val value: String
+) {
     USER("user");
 
     override fun toString() = value
@@ -385,20 +486,24 @@ enum class UpdateSharedEnvVariableResponseUpdatedItemLastEditedByPrincipalUserTy
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class UpdateSharedEnvVariableResponseUpdatedItemLastEditedByPrincipalApp(
     val id: String,
     val name: String,
     val type: UpdateSharedEnvVariableResponseUpdatedItemLastEditedByPrincipalAppTypeEnum,
-    val avatar: String? = null
+    val avatar: String? = null,
 ) : SdkResource(), UpdateSharedEnvVariableResponseUpdatedItemLastEditedByPrincipal
 
-enum class UpdateSharedEnvVariableResponseUpdatedItemLastEditedByPrincipalAppTypeEnum(@JsonValue val value: String) {
+enum class UpdateSharedEnvVariableResponseUpdatedItemLastEditedByPrincipalAppTypeEnum(
+    @JsonValue val value: String
+) {
     APP("app");
 
     override fun toString() = value
@@ -406,8 +511,9 @@ enum class UpdateSharedEnvVariableResponseUpdatedItemLastEditedByPrincipalAppTyp
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
@@ -415,8 +521,11 @@ enum class UpdateSharedEnvVariableResponseUpdatedItemLastEditedByPrincipalAppTyp
 @JsonSubTypes(
     JsonSubTypes.Type(
         value = UpdateSharedEnvVariableResponseUpdatedItemLastEditedByPrincipalUser::class,
-        name = "user"
+        name = "user",
     ),
-    JsonSubTypes.Type(value = UpdateSharedEnvVariableResponseUpdatedItemLastEditedByPrincipalApp::class, name = "app")
+    JsonSubTypes.Type(
+        value = UpdateSharedEnvVariableResponseUpdatedItemLastEditedByPrincipalApp::class,
+        name = "app",
+    ),
 )
 sealed interface UpdateSharedEnvVariableResponseUpdatedItemLastEditedByPrincipal

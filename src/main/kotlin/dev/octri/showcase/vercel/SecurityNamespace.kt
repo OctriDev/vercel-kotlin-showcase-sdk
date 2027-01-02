@@ -20,9 +20,9 @@ import kotlinx.coroutines.flow.Flow
 
 class SecurityNamespace(private val clientConfig: ClientConfig) {
     /**
-     * Updates whether Attack Challenge mode is enabled for a project. Supply `projectId` and `attackModeEnabled`;
-     * include `attackModeActiveUntil` when using the request variant that sets an active-until time. The response
-     * includes the updated setting and its update timestamp.
+     * Updates whether Attack Challenge mode is enabled for a project. Supply `projectId` and
+     * `attackModeEnabled`; include `attackModeActiveUntil` when using the request variant that sets
+     * an active-until time. The response includes the updated setting and its update timestamp.
      *
      * Update the setting for determining if the project has Attack Challenge mode enabled.
      */
@@ -30,35 +30,40 @@ class SecurityNamespace(private val clientConfig: ClientConfig) {
         body: UpdateAttackChallengeModeBody,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.vercel.methods.Security.UpdateAttackChallengeModeResponse {
         return dev.octri.showcase.vercel.methods.Security.updateAttackChallengeMode(
             clientConfig,
             body,
             teamId,
             slug,
-            options
+            options,
         )
     }
 
     /**
-     * Retrieves the active and draft firewall configurations for a project, along with its configuration versions. Use
-     * this operation to inspect the current WAF settings and review available versions before changing or activating a
-     * configuration.
+     * Retrieves the active and draft firewall configurations for a project, along with its
+     * configuration versions. Use this operation to inspect the current WAF settings and review
+     * available versions before changing or activating a configuration.
      *
      * Lists WAF configs for a project
      */
-    suspend fun getFirewallConfig(options: RequestOptions? = null): dev.octri.showcase.vercel.methods.Security.GetSecurityFirewallConfigResponse {
-        return dev.octri.showcase.vercel.methods.Security.getSecurityFirewallConfig(clientConfig, options)
+    suspend fun getFirewallConfig(
+        options: RequestOptions? = null
+    ): dev.octri.showcase.vercel.methods.Security.GetSecurityFirewallConfigResponse {
+        return dev.octri.showcase.vercel.methods.Security.getSecurityFirewallConfig(
+            clientConfig,
+            options,
+        )
     }
 
     /**
-     * Replaces the firewall configuration for a project, creating a configuration if one does not already exist. Supply
-     * `firewallEnabled` and any firewall settings you want applied, including rules, rulesets, IP rules, or managed
-     * rules.
+     * Replaces the firewall configuration for a project, creating a configuration if one does not
+     * already exist. Supply `firewallEnabled` and any firewall settings you want applied, including
+     * rules, rulesets, IP rules, or managed rules.
      *
-     * Set the firewall configuration to provided rules and settings. Creates or overwrite the existing firewall
-     * configuration.
+     * Set the firewall configuration to provided rules and settings. Creates or overwrite the
+     * existing firewall configuration.
      */
     suspend fun putFirewallConfig(
         projectId: String,
@@ -72,7 +77,7 @@ class SecurityNamespace(private val clientConfig: ClientConfig) {
         ips: List<dev.octri.showcase.vercel.methods.Security.PutFirewallConfigIpsItem>? = null,
         botIdEnabled: Boolean? = null,
         logHeaders: List<String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.vercel.methods.Security.PutFirewallConfigResponse {
         return dev.octri.showcase.vercel.methods.Security.putFirewallConfig(
             clientConfig,
@@ -87,13 +92,14 @@ class SecurityNamespace(private val clientConfig: ClientConfig) {
             ips,
             botIdEnabled,
             logHeaders,
-            options
+            options,
         )
     }
 
     /**
-     * Updates an existing firewall configuration by applying configuration changes. Supply the appropriate action and
-     * values for each change; the accepted body uses action-specific shapes for firewall settings and rulesets.
+     * Updates an existing firewall configuration by applying configuration changes. Supply the
+     * appropriate action and values for each change; the accepted body uses action-specific shapes
+     * for firewall settings and rulesets.
      *
      * Process updates to modify the existing firewall config for a project
      */
@@ -102,7 +108,7 @@ class SecurityNamespace(private val clientConfig: ClientConfig) {
         body: UpdateFirewallConfigBody,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Map<String, Any> {
         return dev.octri.showcase.vercel.methods.Security.updateFirewallConfig(
             clientConfig,
@@ -110,22 +116,23 @@ class SecurityNamespace(private val clientConfig: ClientConfig) {
             body,
             teamId,
             slug,
-            options
+            options,
         )
     }
 
     /**
-     * Retrieves a specific firewall configuration version for a project. Use `configVersion` to select the version to
-     * inspect; the deployed version is identified as `active`.
+     * Retrieves a specific firewall configuration version for a project. Use `configVersion` to
+     * select the version to inspect; the deployed version is identified as `active`.
      *
-     * Retrieve the specified firewall configuration for a project. The deployed configVersion will be `active`
+     * Retrieve the specified firewall configuration for a project. The deployed configVersion will
+     * be `active`
      */
     suspend fun getFirewallConfigByConfigVersion(
         configVersion: String,
         projectId: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.vercel.methods.Security.GetFirewallConfigResponse {
         return dev.octri.showcase.vercel.methods.Security.getFirewallConfig(
             clientConfig,
@@ -133,44 +140,49 @@ class SecurityNamespace(private val clientConfig: ClientConfig) {
             projectId,
             teamId,
             slug,
-            options
+            options,
         )
     }
 
     /**
-     * Deletes a firewall configuration version. Supply `configVersion` to identify the version to remove; use this
-     * operation when that version should no longer be available.
+     * Deletes a firewall configuration version. Supply `configVersion` to identify the version to
+     * remove; use this operation when that version should no longer be available.
      *
      * Promotes a draft WAF config to an active config
      */
-    suspend fun deleteFirewallConfigByConfigVersion(configVersion: String, options: RequestOptions? = null): Unit {
-        return dev.octri.showcase.vercel.methods.Security.deleteSecurityFirewallConfigByConfigVersion(
-            clientConfig,
-            configVersion,
-            options
-        )
+    suspend fun deleteFirewallConfigByConfigVersion(
+        configVersion: String,
+        options: RequestOptions? = null,
+    ): Unit {
+        return dev.octri.showcase.vercel.methods.Security
+            .deleteSecurityFirewallConfigByConfigVersion(
+                clientConfig,
+                configVersion,
+                options,
+            )
     }
 
     /**
-     * Triggers activation of a draft firewall configuration version. Supply `configVersion` to select the draft to
-     * promote; the response contains the activated configuration.
+     * Triggers activation of a draft firewall configuration version. Supply `configVersion` to
+     * select the draft to promote; the response contains the activated configuration.
      *
      * Promotes a draft WAF config to an active config
      */
     suspend fun createFirewallConfigByConfigVersionActivate(
         configVersion: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.vercel.methods.Security.CreateSecurityFirewallConfigByConfigVersionActivateResponse {
-        return dev.octri.showcase.vercel.methods.Security.createSecurityFirewallConfigByConfigVersionActivate(
-            clientConfig,
-            configVersion,
-            options
-        )
+        return dev.octri.showcase.vercel.methods.Security
+            .createSecurityFirewallConfigByConfigVersionActivate(
+                clientConfig,
+                configVersion,
+                options,
+            )
     }
 
     /**
-     * Retrieves recent active attack data for a project. Use `since` to set the lookback period in days; it defaults to
-     * one day when omitted.
+     * Retrieves recent active attack data for a project. Use `since` to set the lookback period in
+     * days; it defaults to one day when omitted.
      *
      * Retrieve active attack data within the last N days (default: 1 day)
      */
@@ -179,7 +191,7 @@ class SecurityNamespace(private val clientConfig: ClientConfig) {
         since: Double? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): GetActiveAttackStatusResponse {
         return dev.octri.showcase.vercel.methods.Security.getActiveAttackStatus(
             clientConfig,
@@ -187,13 +199,13 @@ class SecurityNamespace(private val clientConfig: ClientConfig) {
             since,
             teamId,
             slug,
-            options
+            options,
         )
     }
 
     /**
-     * Lists system bypass rules configured for a project. Filter the results with `sourceIp`, `domain`, or
-     * `projectScope`, and use `offset` and `limit` to page through matching rules.
+     * Lists system bypass rules configured for a project. Filter the results with `sourceIp`,
+     * `domain`, or `projectScope`, and use `offset` and `limit` to page through matching rules.
      *
      * Retrieve the system bypass rules configured for the specified project
      */
@@ -206,7 +218,7 @@ class SecurityNamespace(private val clientConfig: ClientConfig) {
         offset: String? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.vercel.methods.Security.GetBypassIpResponse {
         return dev.octri.showcase.vercel.methods.Security.getBypassIp(
             clientConfig,
@@ -218,13 +230,14 @@ class SecurityNamespace(private val clientConfig: ClientConfig) {
             offset,
             teamId,
             slug,
-            options
+            options,
         )
     }
 
     /**
-     * Creates a system bypass rule for a project. Supply either `domain` to scope the rule to a domain or
-     * `projectScope` to apply it across project domains; you can also set a source IP, expiry, and note.
+     * Creates a system bypass rule for a project. Supply either `domain` to scope the rule to a
+     * domain or `projectScope` to apply it across project domains; you can also set a source IP,
+     * expiry, and note.
      *
      * Create new system bypass rules
      */
@@ -238,7 +251,7 @@ class SecurityNamespace(private val clientConfig: ClientConfig) {
         allSources: Boolean? = null,
         ttl: Double? = null,
         note: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): AddBypassIpResponse {
         return dev.octri.showcase.vercel.methods.Security.addBypassIp(
             clientConfig,
@@ -251,13 +264,14 @@ class SecurityNamespace(private val clientConfig: ClientConfig) {
             allSources,
             ttl,
             note,
-            options
+            options,
         )
     }
 
     /**
-     * Deletes system bypass rules for a project. Specify either `domain` or `projectScope` to identify the scope of the
-     * rules to remove, and optionally narrow the selection with source details.
+     * Deletes system bypass rules for a project. Specify either `domain` or `projectScope` to
+     * identify the scope of the rules to remove, and optionally narrow the selection with source
+     * details.
      *
      * Remove system bypass rules
      */
@@ -270,7 +284,7 @@ class SecurityNamespace(private val clientConfig: ClientConfig) {
         sourceIp: String? = null,
         allSources: Boolean? = null,
         note: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.vercel.methods.Security.RemoveBypassIpResponse {
         return dev.octri.showcase.vercel.methods.Security.removeBypassIp(
             clientConfig,
@@ -282,14 +296,14 @@ class SecurityNamespace(private val clientConfig: ClientConfig) {
             sourceIp,
             allSources,
             note,
-            options
+            options,
         )
     }
 
     /**
-     * Lists conditional firewall bypass rules for a project. Use `projectId` to select the project and optionally
-     * filter by `slug` or `domain`; `limit` and `offset` control the returned results. The response includes the rules
-     * and may include pagination metadata.
+     * Lists conditional firewall bypass rules for a project. Use `projectId` to select the project
+     * and optionally filter by `slug` or `domain`; `limit` and `offset` control the returned
+     * results. The response includes the rules and may include pagination metadata.
      *
      * Retrieve conditional firewall bypass rules for a project.
      */
@@ -300,7 +314,7 @@ class SecurityNamespace(private val clientConfig: ClientConfig) {
         limit: Double? = null,
         offset: String? = null,
         teamId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): GetConditionalBypassResponse {
         return dev.octri.showcase.vercel.methods.Security.getConditionalBypass(
             clientConfig,
@@ -310,25 +324,28 @@ class SecurityNamespace(private val clientConfig: ClientConfig) {
             limit,
             offset,
             teamId,
-            options
+            options,
         )
     }
 
     /**
-     * Creates a conditional firewall bypass rule for a project domain. Provide the domain and a `conditionGroup`
-     * containing the conditions that determine when the bypass applies. You can add an optional note to describe the
-     * rule.
+     * Creates a conditional firewall bypass rule for a project domain. Provide the domain and a
+     * `conditionGroup` containing the conditions that determine when the bypass applies. You can
+     * add an optional note to describe the rule.
      *
      * Create a conditional firewall bypass rule for a project domain.
      */
     suspend fun createConditionalBypass(
         projectId: String,
         domain: String,
-        conditionGroup: List<dev.octri.showcase.vercel.methods.Security.CreateConditionalBypassConditionGroupItem>,
+        conditionGroup:
+            List<
+                dev.octri.showcase.vercel.methods.Security.CreateConditionalBypassConditionGroupItem
+            >,
         slug: String? = null,
         teamId: String? = null,
         note: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.vercel.methods.Security.CreateConditionalBypassResponse {
         return dev.octri.showcase.vercel.methods.Security.createConditionalBypass(
             clientConfig,
@@ -338,13 +355,14 @@ class SecurityNamespace(private val clientConfig: ClientConfig) {
             slug,
             teamId,
             note,
-            options
+            options,
         )
     }
 
     /**
-     * Deletes a conditional firewall bypass rule for a project domain. Specify the project with `projectId` and the
-     * rule's domain with `domain`. You can use `slug` or `teamId` to perform the request in a team context.
+     * Deletes a conditional firewall bypass rule for a project domain. Specify the project with
+     * `projectId` and the rule's domain with `domain`. You can use `slug` or `teamId` to perform
+     * the request in a team context.
      *
      * Delete a conditional firewall bypass rule from a project domain.
      */
@@ -353,7 +371,7 @@ class SecurityNamespace(private val clientConfig: ClientConfig) {
         domain: String,
         slug: String? = null,
         teamId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.vercel.methods.Security.DeleteConditionalBypassResponse {
         return dev.octri.showcase.vercel.methods.Security.deleteConditionalBypass(
             clientConfig,
@@ -361,21 +379,23 @@ class SecurityNamespace(private val clientConfig: ClientConfig) {
             domain,
             slug,
             teamId,
-            options
+            options,
         )
     }
 
     /**
-     * Lists firewall actions for a project, with optional filters for time, host, IP address, activity, action, and
-     * rule. Filters are combined across parameters and matched as alternatives within repeated parameters; use the
-     * returned pagination cursor to fetch subsequent results. Rule names reflect the project's current active firewall
-     * configuration and active team rulesets.
+     * Lists firewall actions for a project, with optional filters for time, host, IP address,
+     * activity, action, and rule. Filters are combined across parameters and matched as
+     * alternatives within repeated parameters; use the returned pagination cursor to fetch
+     * subsequent results. Rule names reflect the project's current active firewall configuration
+     * and active team rulesets.
      *
-     * Retrieve firewall actions for a project Rule names are resolved against the project's *current* active firewall
-     * configuration and the team's active rulesets, so a rule that has since been renamed reports its new name and one
-     * that has been deleted reports `null`. System rules such as `sys_dos_mitigation` and `ip_blocking` have no
-     * configured name and always report `null`. Filters (`ip`, `isActive`, `action`, `actionType`, `ruleKind`,
-     * `ruleId`, `hosts`) are ANDed across params…
+     * Retrieve firewall actions for a project Rule names are resolved against the project's
+     * *current* active firewall configuration and the team's active rulesets, so a rule that has
+     * since been renamed reports its new name and one that has been deleted reports `null`. System
+     * rules such as `sys_dos_mitigation` and `ip_blocking` have no configured name and always
+     * report `null`. Filters (`ip`, `isActive`, `action`, `actionType`, `ruleKind`, `ruleId`,
+     * `hosts`) are ANDed across params…
      */
     suspend fun getFirewallEvents(
         projectId: String,
@@ -393,7 +413,7 @@ class SecurityNamespace(private val clientConfig: ClientConfig) {
         ruleId: List<String>? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.vercel.methods.Security.GetSecurityFirewallEventsResponse {
         return dev.octri.showcase.vercel.methods.Security.getSecurityFirewallEvents(
             clientConfig,
@@ -412,21 +432,23 @@ class SecurityNamespace(private val clientConfig: ClientConfig) {
             ruleId,
             teamId,
             slug,
-            options
+            options,
         )
     }
 
     /**
-     * Lists firewall actions for a project, with optional filters for time, host, IP address, activity, action, and
-     * rule. Filters are combined across parameters and matched as alternatives within repeated parameters; use the
-     * returned pagination cursor to fetch subsequent results. Rule names reflect the project's current active firewall
-     * configuration and active team rulesets.
+     * Lists firewall actions for a project, with optional filters for time, host, IP address,
+     * activity, action, and rule. Filters are combined across parameters and matched as
+     * alternatives within repeated parameters; use the returned pagination cursor to fetch
+     * subsequent results. Rule names reflect the project's current active firewall configuration
+     * and active team rulesets.
      *
-     * Retrieve firewall actions for a project Rule names are resolved against the project's *current* active firewall
-     * configuration and the team's active rulesets, so a rule that has since been renamed reports its new name and one
-     * that has been deleted reports `null`. System rules such as `sys_dos_mitigation` and `ip_blocking` have no
-     * configured name and always report `null`. Filters (`ip`, `isActive`, `action`, `actionType`, `ruleKind`,
-     * `ruleId`, `hosts`) are ANDed across params…
+     * Retrieve firewall actions for a project Rule names are resolved against the project's
+     * *current* active firewall configuration and the team's active rulesets, so a rule that has
+     * since been renamed reports its new name and one that has been deleted reports `null`. System
+     * rules such as `sys_dos_mitigation` and `ip_blocking` have no configured name and always
+     * report `null`. Filters (`ip`, `isActive`, `action`, `actionType`, `ruleKind`, `ruleId`,
+     * `hosts`) are ANDed across params…
      */
     fun getFirewallEventsPaginated(
         projectId: String,
@@ -444,8 +466,10 @@ class SecurityNamespace(private val clientConfig: ClientConfig) {
         ruleId: List<String>? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
-    ): Flow<dev.octri.showcase.vercel.methods.Security.GetSecurityFirewallEventsResponseActionsItem> {
+        options: RequestOptions? = null,
+    ): Flow<
+        dev.octri.showcase.vercel.methods.Security.GetSecurityFirewallEventsResponseActionsItem
+    > {
         return dev.octri.showcase.vercel.methods.Security.getSecurityFirewallEventsPaginated(
             clientConfig,
             projectId,
@@ -463,21 +487,23 @@ class SecurityNamespace(private val clientConfig: ClientConfig) {
             ruleId,
             teamId,
             slug,
-            options
+            options,
         )
     }
 
     /**
-     * Lists firewall actions for a project, with optional filters for time, host, IP address, activity, action, and
-     * rule. Filters are combined across parameters and matched as alternatives within repeated parameters; use the
-     * returned pagination cursor to fetch subsequent results. Rule names reflect the project's current active firewall
-     * configuration and active team rulesets.
+     * Lists firewall actions for a project, with optional filters for time, host, IP address,
+     * activity, action, and rule. Filters are combined across parameters and matched as
+     * alternatives within repeated parameters; use the returned pagination cursor to fetch
+     * subsequent results. Rule names reflect the project's current active firewall configuration
+     * and active team rulesets.
      *
-     * Retrieve firewall actions for a project Rule names are resolved against the project's *current* active firewall
-     * configuration and the team's active rulesets, so a rule that has since been renamed reports its new name and one
-     * that has been deleted reports `null`. System rules such as `sys_dos_mitigation` and `ip_blocking` have no
-     * configured name and always report `null`. Filters (`ip`, `isActive`, `action`, `actionType`, `ruleKind`,
-     * `ruleId`, `hosts`) are ANDed across params…
+     * Retrieve firewall actions for a project Rule names are resolved against the project's
+     * *current* active firewall configuration and the team's active rulesets, so a rule that has
+     * since been renamed reports its new name and one that has been deleted reports `null`. System
+     * rules such as `sys_dos_mitigation` and `ip_blocking` have no configured name and always
+     * report `null`. Filters (`ip`, `isActive`, `action`, `actionType`, `ruleKind`, `ruleId`,
+     * `hosts`) are ANDed across params…
      */
     fun getFirewallEventsPages(
         projectId: String,
@@ -495,8 +521,13 @@ class SecurityNamespace(private val clientConfig: ClientConfig) {
         ruleId: List<String>? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<dev.octri.showcase.vercel.methods.Security.GetSecurityFirewallEventsResponse, dev.octri.showcase.vercel.methods.Security.GetSecurityFirewallEventsResponseActionsItem>> {
+        options: RequestOptions? = null,
+    ): Flow<
+        SdkPage<
+            dev.octri.showcase.vercel.methods.Security.GetSecurityFirewallEventsResponse,
+            dev.octri.showcase.vercel.methods.Security.GetSecurityFirewallEventsResponseActionsItem,
+        >
+    > {
         return dev.octri.showcase.vercel.methods.Security.getSecurityFirewallEventsPages(
             clientConfig,
             projectId,
@@ -514,17 +545,19 @@ class SecurityNamespace(private val clientConfig: ClientConfig) {
             ruleId,
             teamId,
             slug,
-            options
+            options,
         )
     }
 
     /**
-     * Returns aggregate counts for firewall actions matching the specified project and filters, without returning
-     * individual action rows. The counts represent policies, including policies that matched no requests. Use the same
-     * filter parameters as the firewall actions listing to scope the summary.
+     * Returns aggregate counts for firewall actions matching the specified project and filters,
+     * without returning individual action rows. The counts represent policies, including policies
+     * that matched no requests. Use the same filter parameters as the firewall actions listing to
+     * scope the summary.
      *
-     * Aggregate counts over the firewall actions matched by the same filters as `GET /v1/security/firewall/events`,
-     * without fetching any rows. Counts are of policies (mitigations), including ones that matched no requests.
+     * Aggregate counts over the firewall actions matched by the same filters as `GET
+     * /v1/security/firewall/events`, without fetching any rows. Counts are of policies
+     * (mitigations), including ones that matched no requests.
      */
     suspend fun getFirewallEventsSummary(
         projectId: String,
@@ -539,7 +572,7 @@ class SecurityNamespace(private val clientConfig: ClientConfig) {
         ruleId: List<String>? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.vercel.methods.Security.GetSecurityFirewallEventsSummaryResponse {
         return dev.octri.showcase.vercel.methods.Security.getSecurityFirewallEventsSummary(
             clientConfig,
@@ -555,13 +588,14 @@ class SecurityNamespace(private val clientConfig: ClientConfig) {
             ruleId,
             teamId,
             slug,
-            options
+            options,
         )
     }
 
     /**
-     * Generates a firewall rule from a natural-language description for the selected project or team context. Use
-     * `projectId`, `teamId`, or `slug` to scope the request, then inspect the returned `rule` or `error`.
+     * Generates a firewall rule from a natural-language description for the selected project or
+     * team context. Use `projectId`, `teamId`, or `slug` to scope the request, then inspect the
+     * returned `rule` or `error`.
      *
      * Generate a firewall rule from a natural language description.
      */
@@ -569,26 +603,33 @@ class SecurityNamespace(private val clientConfig: ClientConfig) {
         projectId: String? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.vercel.methods.Security.GenerateFirewallRuleResponse {
         return dev.octri.showcase.vercel.methods.Security.generateFirewallRule(
             clientConfig,
             projectId,
             teamId,
             slug,
-            options
+            options,
         )
     }
 
-    /** These operations, each returning its [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * These operations, each returning its [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun withRawResponse(): WithRawResponse = WithRawResponse(clientConfig)
 
-    /** The operations of [SecurityNamespace], returning the [SdkResponse] envelope around each result. */
+    /**
+     * The operations of [SecurityNamespace], returning the [SdkResponse] envelope around each
+     * result.
+     */
     class WithRawResponse internal constructor(private val clientConfig: ClientConfig) {
         /**
-         * Updates whether Attack Challenge mode is enabled for a project. Supply `projectId` and `attackModeEnabled`;
-         * include `attackModeActiveUntil` when using the request variant that sets an active-until time. The response
-         * includes the updated setting and its update timestamp.
+         * Updates whether Attack Challenge mode is enabled for a project. Supply `projectId` and
+         * `attackModeEnabled`; include `attackModeActiveUntil` when using the request variant that
+         * sets an active-until time. The response includes the updated setting and its update
+         * timestamp.
          *
          * Update the setting for determining if the project has Attack Challenge mode enabled.
          */
@@ -596,38 +637,46 @@ class SecurityNamespace(private val clientConfig: ClientConfig) {
             body: UpdateAttackChallengeModeBody,
             teamId: String? = null,
             slug: String? = null,
-            options: RequestOptions? = null
-        ): SdkResponse<dev.octri.showcase.vercel.methods.Security.UpdateAttackChallengeModeResponse> {
-            return dev.octri.showcase.vercel.methods.Security.updateAttackChallengeModeWithRawResponse(
-                clientConfig,
-                body,
-                teamId,
-                slug,
-                options
-            )
+            options: RequestOptions? = null,
+        ): SdkResponse<
+            dev.octri.showcase.vercel.methods.Security.UpdateAttackChallengeModeResponse
+        > {
+            return dev.octri.showcase.vercel.methods.Security
+                .updateAttackChallengeModeWithRawResponse(
+                    clientConfig,
+                    body,
+                    teamId,
+                    slug,
+                    options,
+                )
         }
 
         /**
-         * Retrieves the active and draft firewall configurations for a project, along with its configuration versions.
-         * Use this operation to inspect the current WAF settings and review available versions before changing or
-         * activating a configuration.
+         * Retrieves the active and draft firewall configurations for a project, along with its
+         * configuration versions. Use this operation to inspect the current WAF settings and review
+         * available versions before changing or activating a configuration.
          *
          * Lists WAF configs for a project
          */
-        suspend fun getFirewallConfig(options: RequestOptions? = null): SdkResponse<dev.octri.showcase.vercel.methods.Security.GetSecurityFirewallConfigResponse> {
-            return dev.octri.showcase.vercel.methods.Security.getSecurityFirewallConfigWithRawResponse(
-                clientConfig,
-                options
-            )
+        suspend fun getFirewallConfig(
+            options: RequestOptions? = null
+        ): SdkResponse<
+            dev.octri.showcase.vercel.methods.Security.GetSecurityFirewallConfigResponse
+        > {
+            return dev.octri.showcase.vercel.methods.Security
+                .getSecurityFirewallConfigWithRawResponse(
+                    clientConfig,
+                    options,
+                )
         }
 
         /**
-         * Replaces the firewall configuration for a project, creating a configuration if one does not already exist.
-         * Supply `firewallEnabled` and any firewall settings you want applied, including rules, rulesets, IP rules, or
-         * managed rules.
+         * Replaces the firewall configuration for a project, creating a configuration if one does
+         * not already exist. Supply `firewallEnabled` and any firewall settings you want applied,
+         * including rules, rulesets, IP rules, or managed rules.
          *
-         * Set the firewall configuration to provided rules and settings. Creates or overwrite the existing firewall
-         * configuration.
+         * Set the firewall configuration to provided rules and settings. Creates or overwrite the
+         * existing firewall configuration.
          */
         suspend fun putFirewallConfig(
             projectId: String,
@@ -636,12 +685,13 @@ class SecurityNamespace(private val clientConfig: ClientConfig) {
             slug: String? = null,
             managedRules: Map<String, Any>? = null,
             crs: dev.octri.showcase.vercel.methods.Security.PutFirewallConfigCrs? = null,
-            rules: List<dev.octri.showcase.vercel.methods.Security.PutFirewallConfigRulesItem>? = null,
+            rules: List<dev.octri.showcase.vercel.methods.Security.PutFirewallConfigRulesItem>? =
+                null,
             rulesets: PutFirewallConfigBodyRulesets? = null,
             ips: List<dev.octri.showcase.vercel.methods.Security.PutFirewallConfigIpsItem>? = null,
             botIdEnabled: Boolean? = null,
             logHeaders: List<String>? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<dev.octri.showcase.vercel.methods.Security.PutFirewallConfigResponse> {
             return dev.octri.showcase.vercel.methods.Security.putFirewallConfigWithRawResponse(
                 clientConfig,
@@ -656,13 +706,14 @@ class SecurityNamespace(private val clientConfig: ClientConfig) {
                 ips,
                 botIdEnabled,
                 logHeaders,
-                options
+                options,
             )
         }
 
         /**
-         * Updates an existing firewall configuration by applying configuration changes. Supply the appropriate action
-         * and values for each change; the accepted body uses action-specific shapes for firewall settings and rulesets.
+         * Updates an existing firewall configuration by applying configuration changes. Supply the
+         * appropriate action and values for each change; the accepted body uses action-specific
+         * shapes for firewall settings and rulesets.
          *
          * Process updates to modify the existing firewall config for a project
          */
@@ -671,7 +722,7 @@ class SecurityNamespace(private val clientConfig: ClientConfig) {
             body: UpdateFirewallConfigBody,
             teamId: String? = null,
             slug: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Map<String, Any>> {
             return dev.octri.showcase.vercel.methods.Security.updateFirewallConfigWithRawResponse(
                 clientConfig,
@@ -679,22 +730,23 @@ class SecurityNamespace(private val clientConfig: ClientConfig) {
                 body,
                 teamId,
                 slug,
-                options
+                options,
             )
         }
 
         /**
-         * Retrieves a specific firewall configuration version for a project. Use `configVersion` to select the version
-         * to inspect; the deployed version is identified as `active`.
+         * Retrieves a specific firewall configuration version for a project. Use `configVersion` to
+         * select the version to inspect; the deployed version is identified as `active`.
          *
-         * Retrieve the specified firewall configuration for a project. The deployed configVersion will be `active`
+         * Retrieve the specified firewall configuration for a project. The deployed configVersion
+         * will be `active`
          */
         suspend fun getFirewallConfigByConfigVersion(
             configVersion: String,
             projectId: String,
             teamId: String? = null,
             slug: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<dev.octri.showcase.vercel.methods.Security.GetFirewallConfigResponse> {
             return dev.octri.showcase.vercel.methods.Security.getFirewallConfigWithRawResponse(
                 clientConfig,
@@ -702,47 +754,51 @@ class SecurityNamespace(private val clientConfig: ClientConfig) {
                 projectId,
                 teamId,
                 slug,
-                options
+                options,
             )
         }
 
         /**
-         * Deletes a firewall configuration version. Supply `configVersion` to identify the version to remove; use this
-         * operation when that version should no longer be available.
+         * Deletes a firewall configuration version. Supply `configVersion` to identify the version
+         * to remove; use this operation when that version should no longer be available.
          *
          * Promotes a draft WAF config to an active config
          */
         suspend fun deleteFirewallConfigByConfigVersion(
             configVersion: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Unit> {
-            return dev.octri.showcase.vercel.methods.Security.deleteSecurityFirewallConfigByConfigVersionWithRawResponse(
-                clientConfig,
-                configVersion,
-                options
-            )
+            return dev.octri.showcase.vercel.methods.Security
+                .deleteSecurityFirewallConfigByConfigVersionWithRawResponse(
+                    clientConfig,
+                    configVersion,
+                    options,
+                )
         }
 
         /**
-         * Triggers activation of a draft firewall configuration version. Supply `configVersion` to select the draft to
-         * promote; the response contains the activated configuration.
+         * Triggers activation of a draft firewall configuration version. Supply `configVersion` to
+         * select the draft to promote; the response contains the activated configuration.
          *
          * Promotes a draft WAF config to an active config
          */
         suspend fun createFirewallConfigByConfigVersionActivate(
             configVersion: String,
-            options: RequestOptions? = null
-        ): SdkResponse<dev.octri.showcase.vercel.methods.Security.CreateSecurityFirewallConfigByConfigVersionActivateResponse> {
-            return dev.octri.showcase.vercel.methods.Security.createSecurityFirewallConfigByConfigVersionActivateWithRawResponse(
-                clientConfig,
-                configVersion,
-                options
-            )
+            options: RequestOptions? = null,
+        ): SdkResponse<
+            dev.octri.showcase.vercel.methods.Security.CreateSecurityFirewallConfigByConfigVersionActivateResponse
+        > {
+            return dev.octri.showcase.vercel.methods.Security
+                .createSecurityFirewallConfigByConfigVersionActivateWithRawResponse(
+                    clientConfig,
+                    configVersion,
+                    options,
+                )
         }
 
         /**
-         * Retrieves recent active attack data for a project. Use `since` to set the lookback period in days; it
-         * defaults to one day when omitted.
+         * Retrieves recent active attack data for a project. Use `since` to set the lookback period
+         * in days; it defaults to one day when omitted.
          *
          * Retrieve active attack data within the last N days (default: 1 day)
          */
@@ -751,7 +807,7 @@ class SecurityNamespace(private val clientConfig: ClientConfig) {
             since: Double? = null,
             teamId: String? = null,
             slug: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<GetActiveAttackStatusResponse> {
             return dev.octri.showcase.vercel.methods.Security.getActiveAttackStatusWithRawResponse(
                 clientConfig,
@@ -759,13 +815,13 @@ class SecurityNamespace(private val clientConfig: ClientConfig) {
                 since,
                 teamId,
                 slug,
-                options
+                options,
             )
         }
 
         /**
-         * Lists system bypass rules configured for a project. Filter the results with `sourceIp`, `domain`, or
-         * `projectScope`, and use `offset` and `limit` to page through matching rules.
+         * Lists system bypass rules configured for a project. Filter the results with `sourceIp`,
+         * `domain`, or `projectScope`, and use `offset` and `limit` to page through matching rules.
          *
          * Retrieve the system bypass rules configured for the specified project
          */
@@ -778,7 +834,7 @@ class SecurityNamespace(private val clientConfig: ClientConfig) {
             offset: String? = null,
             teamId: String? = null,
             slug: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<dev.octri.showcase.vercel.methods.Security.GetBypassIpResponse> {
             return dev.octri.showcase.vercel.methods.Security.getBypassIpWithRawResponse(
                 clientConfig,
@@ -790,13 +846,14 @@ class SecurityNamespace(private val clientConfig: ClientConfig) {
                 offset,
                 teamId,
                 slug,
-                options
+                options,
             )
         }
 
         /**
-         * Creates a system bypass rule for a project. Supply either `domain` to scope the rule to a domain or
-         * `projectScope` to apply it across project domains; you can also set a source IP, expiry, and note.
+         * Creates a system bypass rule for a project. Supply either `domain` to scope the rule to a
+         * domain or `projectScope` to apply it across project domains; you can also set a source
+         * IP, expiry, and note.
          *
          * Create new system bypass rules
          */
@@ -810,7 +867,7 @@ class SecurityNamespace(private val clientConfig: ClientConfig) {
             allSources: Boolean? = null,
             ttl: Double? = null,
             note: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<AddBypassIpResponse> {
             return dev.octri.showcase.vercel.methods.Security.addBypassIpWithRawResponse(
                 clientConfig,
@@ -823,13 +880,14 @@ class SecurityNamespace(private val clientConfig: ClientConfig) {
                 allSources,
                 ttl,
                 note,
-                options
+                options,
             )
         }
 
         /**
-         * Deletes system bypass rules for a project. Specify either `domain` or `projectScope` to identify the scope of
-         * the rules to remove, and optionally narrow the selection with source details.
+         * Deletes system bypass rules for a project. Specify either `domain` or `projectScope` to
+         * identify the scope of the rules to remove, and optionally narrow the selection with
+         * source details.
          *
          * Remove system bypass rules
          */
@@ -842,7 +900,7 @@ class SecurityNamespace(private val clientConfig: ClientConfig) {
             sourceIp: String? = null,
             allSources: Boolean? = null,
             note: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<dev.octri.showcase.vercel.methods.Security.RemoveBypassIpResponse> {
             return dev.octri.showcase.vercel.methods.Security.removeBypassIpWithRawResponse(
                 clientConfig,
@@ -854,14 +912,14 @@ class SecurityNamespace(private val clientConfig: ClientConfig) {
                 sourceIp,
                 allSources,
                 note,
-                options
+                options,
             )
         }
 
         /**
-         * Lists conditional firewall bypass rules for a project. Use `projectId` to select the project and optionally
-         * filter by `slug` or `domain`; `limit` and `offset` control the returned results. The response includes the
-         * rules and may include pagination metadata.
+         * Lists conditional firewall bypass rules for a project. Use `projectId` to select the
+         * project and optionally filter by `slug` or `domain`; `limit` and `offset` control the
+         * returned results. The response includes the rules and may include pagination metadata.
          *
          * Retrieve conditional firewall bypass rules for a project.
          */
@@ -872,7 +930,7 @@ class SecurityNamespace(private val clientConfig: ClientConfig) {
             limit: Double? = null,
             offset: String? = null,
             teamId: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<GetConditionalBypassResponse> {
             return dev.octri.showcase.vercel.methods.Security.getConditionalBypassWithRawResponse(
                 clientConfig,
@@ -882,41 +940,46 @@ class SecurityNamespace(private val clientConfig: ClientConfig) {
                 limit,
                 offset,
                 teamId,
-                options
+                options,
             )
         }
 
         /**
-         * Creates a conditional firewall bypass rule for a project domain. Provide the domain and a `conditionGroup`
-         * containing the conditions that determine when the bypass applies. You can add an optional note to describe
-         * the rule.
+         * Creates a conditional firewall bypass rule for a project domain. Provide the domain and a
+         * `conditionGroup` containing the conditions that determine when the bypass applies. You
+         * can add an optional note to describe the rule.
          *
          * Create a conditional firewall bypass rule for a project domain.
          */
         suspend fun createConditionalBypass(
             projectId: String,
             domain: String,
-            conditionGroup: List<dev.octri.showcase.vercel.methods.Security.CreateConditionalBypassConditionGroupItem>,
+            conditionGroup:
+                List<
+                    dev.octri.showcase.vercel.methods.Security.CreateConditionalBypassConditionGroupItem
+                >,
             slug: String? = null,
             teamId: String? = null,
             note: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<dev.octri.showcase.vercel.methods.Security.CreateConditionalBypassResponse> {
-            return dev.octri.showcase.vercel.methods.Security.createConditionalBypassWithRawResponse(
-                clientConfig,
-                projectId,
-                domain,
-                conditionGroup,
-                slug,
-                teamId,
-                note,
-                options
-            )
+            return dev.octri.showcase.vercel.methods.Security
+                .createConditionalBypassWithRawResponse(
+                    clientConfig,
+                    projectId,
+                    domain,
+                    conditionGroup,
+                    slug,
+                    teamId,
+                    note,
+                    options,
+                )
         }
 
         /**
-         * Deletes a conditional firewall bypass rule for a project domain. Specify the project with `projectId` and the
-         * rule's domain with `domain`. You can use `slug` or `teamId` to perform the request in a team context.
+         * Deletes a conditional firewall bypass rule for a project domain. Specify the project with
+         * `projectId` and the rule's domain with `domain`. You can use `slug` or `teamId` to
+         * perform the request in a team context.
          *
          * Delete a conditional firewall bypass rule from a project domain.
          */
@@ -925,29 +988,32 @@ class SecurityNamespace(private val clientConfig: ClientConfig) {
             domain: String,
             slug: String? = null,
             teamId: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<dev.octri.showcase.vercel.methods.Security.DeleteConditionalBypassResponse> {
-            return dev.octri.showcase.vercel.methods.Security.deleteConditionalBypassWithRawResponse(
-                clientConfig,
-                projectId,
-                domain,
-                slug,
-                teamId,
-                options
-            )
+            return dev.octri.showcase.vercel.methods.Security
+                .deleteConditionalBypassWithRawResponse(
+                    clientConfig,
+                    projectId,
+                    domain,
+                    slug,
+                    teamId,
+                    options,
+                )
         }
 
         /**
-         * Lists firewall actions for a project, with optional filters for time, host, IP address, activity, action, and
-         * rule. Filters are combined across parameters and matched as alternatives within repeated parameters; use the
-         * returned pagination cursor to fetch subsequent results. Rule names reflect the project's current active
-         * firewall configuration and active team rulesets.
+         * Lists firewall actions for a project, with optional filters for time, host, IP address,
+         * activity, action, and rule. Filters are combined across parameters and matched as
+         * alternatives within repeated parameters; use the returned pagination cursor to fetch
+         * subsequent results. Rule names reflect the project's current active firewall
+         * configuration and active team rulesets.
          *
-         * Retrieve firewall actions for a project Rule names are resolved against the project's *current* active
-         * firewall configuration and the team's active rulesets, so a rule that has since been renamed reports its new
-         * name and one that has been deleted reports `null`. System rules such as `sys_dos_mitigation` and
-         * `ip_blocking` have no configured name and always report `null`. Filters (`ip`, `isActive`, `action`,
-         * `actionType`, `ruleKind`, `ruleId`, `hosts`) are ANDed across params…
+         * Retrieve firewall actions for a project Rule names are resolved against the project's
+         * *current* active firewall configuration and the team's active rulesets, so a rule that
+         * has since been renamed reports its new name and one that has been deleted reports `null`.
+         * System rules such as `sys_dos_mitigation` and `ip_blocking` have no configured name and
+         * always report `null`. Filters (`ip`, `isActive`, `action`, `actionType`, `ruleKind`,
+         * `ruleId`, `hosts`) are ANDed across params…
          */
         suspend fun getFirewallEvents(
             projectId: String,
@@ -965,36 +1031,41 @@ class SecurityNamespace(private val clientConfig: ClientConfig) {
             ruleId: List<String>? = null,
             teamId: String? = null,
             slug: String? = null,
-            options: RequestOptions? = null
-        ): SdkResponse<dev.octri.showcase.vercel.methods.Security.GetSecurityFirewallEventsResponse> {
-            return dev.octri.showcase.vercel.methods.Security.getSecurityFirewallEventsWithRawResponse(
-                clientConfig,
-                projectId,
-                sort,
-                limit,
-                cursor,
-                startTimestamp,
-                endTimestamp,
-                hosts,
-                ip,
-                isActive,
-                action,
-                actionType,
-                ruleKind,
-                ruleId,
-                teamId,
-                slug,
-                options
-            )
+            options: RequestOptions? = null,
+        ): SdkResponse<
+            dev.octri.showcase.vercel.methods.Security.GetSecurityFirewallEventsResponse
+        > {
+            return dev.octri.showcase.vercel.methods.Security
+                .getSecurityFirewallEventsWithRawResponse(
+                    clientConfig,
+                    projectId,
+                    sort,
+                    limit,
+                    cursor,
+                    startTimestamp,
+                    endTimestamp,
+                    hosts,
+                    ip,
+                    isActive,
+                    action,
+                    actionType,
+                    ruleKind,
+                    ruleId,
+                    teamId,
+                    slug,
+                    options,
+                )
         }
 
         /**
-         * Returns aggregate counts for firewall actions matching the specified project and filters, without returning
-         * individual action rows. The counts represent policies, including policies that matched no requests. Use the
-         * same filter parameters as the firewall actions listing to scope the summary.
+         * Returns aggregate counts for firewall actions matching the specified project and filters,
+         * without returning individual action rows. The counts represent policies, including
+         * policies that matched no requests. Use the same filter parameters as the firewall actions
+         * listing to scope the summary.
          *
-         * Aggregate counts over the firewall actions matched by the same filters as `GET /v1/security/firewall/events`,
-         * without fetching any rows. Counts are of policies (mitigations), including ones that matched no requests.
+         * Aggregate counts over the firewall actions matched by the same filters as `GET
+         * /v1/security/firewall/events`, without fetching any rows. Counts are of policies
+         * (mitigations), including ones that matched no requests.
          */
         suspend fun getFirewallEventsSummary(
             projectId: String,
@@ -1009,29 +1080,33 @@ class SecurityNamespace(private val clientConfig: ClientConfig) {
             ruleId: List<String>? = null,
             teamId: String? = null,
             slug: String? = null,
-            options: RequestOptions? = null
-        ): SdkResponse<dev.octri.showcase.vercel.methods.Security.GetSecurityFirewallEventsSummaryResponse> {
-            return dev.octri.showcase.vercel.methods.Security.getSecurityFirewallEventsSummaryWithRawResponse(
-                clientConfig,
-                projectId,
-                startTimestamp,
-                endTimestamp,
-                hosts,
-                ip,
-                isActive,
-                action,
-                actionType,
-                ruleKind,
-                ruleId,
-                teamId,
-                slug,
-                options
-            )
+            options: RequestOptions? = null,
+        ): SdkResponse<
+            dev.octri.showcase.vercel.methods.Security.GetSecurityFirewallEventsSummaryResponse
+        > {
+            return dev.octri.showcase.vercel.methods.Security
+                .getSecurityFirewallEventsSummaryWithRawResponse(
+                    clientConfig,
+                    projectId,
+                    startTimestamp,
+                    endTimestamp,
+                    hosts,
+                    ip,
+                    isActive,
+                    action,
+                    actionType,
+                    ruleKind,
+                    ruleId,
+                    teamId,
+                    slug,
+                    options,
+                )
         }
 
         /**
-         * Generates a firewall rule from a natural-language description for the selected project or team context. Use
-         * `projectId`, `teamId`, or `slug` to scope the request, then inspect the returned `rule` or `error`.
+         * Generates a firewall rule from a natural-language description for the selected project or
+         * team context. Use `projectId`, `teamId`, or `slug` to scope the request, then inspect the
+         * returned `rule` or `error`.
          *
          * Generate a firewall rule from a natural language description.
          */
@@ -1039,16 +1114,15 @@ class SecurityNamespace(private val clientConfig: ClientConfig) {
             projectId: String? = null,
             teamId: String? = null,
             slug: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<dev.octri.showcase.vercel.methods.Security.GenerateFirewallRuleResponse> {
             return dev.octri.showcase.vercel.methods.Security.generateFirewallRuleWithRawResponse(
                 clientConfig,
                 projectId,
                 teamId,
                 slug,
-                options
+                options,
             )
         }
-
     }
 }

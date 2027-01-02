@@ -18,10 +18,13 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import com.fasterxml.jackson.databind.exc.MismatchedInputException
 import dev.octri.showcase.vercel.SdkResource
 
-@JsonDeserialize(using = UpdateMicrofrontendsResponseAliasItemDeploymentAliasAssigned.Deserializer::class)
+@JsonDeserialize(
+    using = UpdateMicrofrontendsResponseAliasItemDeploymentAliasAssigned.Deserializer::class
+)
 sealed interface UpdateMicrofrontendsResponseAliasItemDeploymentAliasAssigned {
     /** Chooses the branch this payload is shaped like. */
-    class Deserializer : JsonDeserializer<UpdateMicrofrontendsResponseAliasItemDeploymentAliasAssigned>() {
+    class Deserializer :
+        JsonDeserializer<UpdateMicrofrontendsResponseAliasItemDeploymentAliasAssigned>() {
         override fun deserialize(
             parser: JsonParser,
             context: DeserializationContext,
@@ -29,37 +32,47 @@ sealed interface UpdateMicrofrontendsResponseAliasItemDeploymentAliasAssigned {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isNumber -> DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
-                node.isBoolean -> BooleanValue(mapper.convertValue(node, object : TypeReference<Boolean>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    UpdateMicrofrontendsResponseAliasItemDeploymentAliasAssigned::class.java,
-                    "no UpdateMicrofrontendsResponseAliasItemDeploymentAliasAssigned branch accepts this payload")
+                node.isNumber ->
+                    DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
+                node.isBoolean ->
+                    BooleanValue(mapper.convertValue(node, object : TypeReference<Boolean>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        UpdateMicrofrontendsResponseAliasItemDeploymentAliasAssigned::class.java,
+                        "no UpdateMicrofrontendsResponseAliasItemDeploymentAliasAssigned branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class DoubleValue(@get:JsonValue val value: Double) : UpdateMicrofrontendsResponseAliasItemDeploymentAliasAssigned
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class DoubleValue(@get:JsonValue val value: Double) :
+        UpdateMicrofrontendsResponseAliasItemDeploymentAliasAssigned
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class BooleanValue(@get:JsonValue val value: Boolean) : UpdateMicrofrontendsResponseAliasItemDeploymentAliasAssigned
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class BooleanValue(@get:JsonValue val value: Boolean) :
+        UpdateMicrofrontendsResponseAliasItemDeploymentAliasAssigned
 
     companion object {
-        fun of(value: Double): UpdateMicrofrontendsResponseAliasItemDeploymentAliasAssigned = DoubleValue(value)
-        fun of(value: Boolean): UpdateMicrofrontendsResponseAliasItemDeploymentAliasAssigned = BooleanValue(value)
+        fun of(value: Double): UpdateMicrofrontendsResponseAliasItemDeploymentAliasAssigned =
+            DoubleValue(value)
+
+        fun of(value: Boolean): UpdateMicrofrontendsResponseAliasItemDeploymentAliasAssigned =
+            BooleanValue(value)
     }
 }
 
-data class UpdateMicrofrontendsResponseCreatorUserUser(
-    val id: String
-) : SdkResource()
+data class UpdateMicrofrontendsResponseCreatorUserUser(val id: String) : SdkResource()
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class UpdateMicrofrontendsResponseCreatorUser(
     val type: UpdateMicrofrontendsResponseCreatorUserTypeEnum,
     @get:JsonInclude val via: UpdateMicrofrontendsResponseCreatorUserVia?,
-    val user: UpdateMicrofrontendsResponseCreatorUserUser
+    val user: UpdateMicrofrontendsResponseCreatorUserUser,
 ) : SdkResource(), UpdateMicrofrontendsResponseCreator
 
 enum class UpdateMicrofrontendsResponseCreatorUserTypeEnum(@JsonValue val value: String) {
@@ -70,27 +83,27 @@ enum class UpdateMicrofrontendsResponseCreatorUserTypeEnum(@JsonValue val value:
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 data class UpdateMicrofrontendsResponseCreatorAppApp(
-    /**
-     * The internal ID of the Vercel App backing this principal.
-     */
+    /** The internal ID of the Vercel App backing this principal. */
     val id: String,
     /**
-     * The protocol-facing OAuth client ID. This may differ from {@link id} when Client ID Metadata Documents (CIMD) are
-     * used.
+     * The protocol-facing OAuth client ID. This may differ from {@link id} when Client ID Metadata
+     * Documents (CIMD) are used.
      */
-    val clientId: String? = null
+    val clientId: String? = null,
 ) : SdkResource()
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class UpdateMicrofrontendsResponseCreatorApp(
     val app: UpdateMicrofrontendsResponseCreatorAppApp,
-    val type: UpdateMicrofrontendsResponseCreatorAppTypeEnum
+    val type: UpdateMicrofrontendsResponseCreatorAppTypeEnum,
 ) : SdkResource(), UpdateMicrofrontendsResponseCreator
 
 enum class UpdateMicrofrontendsResponseCreatorAppTypeEnum(@JsonValue val value: String) {
@@ -101,20 +114,22 @@ enum class UpdateMicrofrontendsResponseCreatorAppTypeEnum(@JsonValue val value: 
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 data class UpdateMicrofrontendsResponseCreatorIntegrationIntegration(
     val configurationId: String,
-    val integrationId: String
+    val integrationId: String,
 ) : SdkResource()
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class UpdateMicrofrontendsResponseCreatorIntegration(
     val integration: UpdateMicrofrontendsResponseCreatorIntegrationIntegration,
-    val type: UpdateMicrofrontendsResponseCreatorIntegrationTypeEnum
+    val type: UpdateMicrofrontendsResponseCreatorIntegrationTypeEnum,
 ) : SdkResource(), UpdateMicrofrontendsResponseCreator
 
 enum class UpdateMicrofrontendsResponseCreatorIntegrationTypeEnum(@JsonValue val value: String) {
@@ -125,12 +140,14 @@ enum class UpdateMicrofrontendsResponseCreatorIntegrationTypeEnum(@JsonValue val
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class UpdateMicrofrontendsResponseCreatorSystem(
     val type: UpdateMicrofrontendsResponseCreatorSystemTypeEnum
 ) : SdkResource(), UpdateMicrofrontendsResponseCreator
@@ -143,8 +160,9 @@ enum class UpdateMicrofrontendsResponseCreatorSystemTypeEnum(@JsonValue val valu
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
@@ -152,27 +170,29 @@ enum class UpdateMicrofrontendsResponseCreatorSystemTypeEnum(@JsonValue val valu
 @JsonSubTypes(
     JsonSubTypes.Type(value = UpdateMicrofrontendsResponseCreatorUser::class, name = "user"),
     JsonSubTypes.Type(value = UpdateMicrofrontendsResponseCreatorApp::class, name = "app"),
-    JsonSubTypes.Type(value = UpdateMicrofrontendsResponseCreatorIntegration::class, name = "integration"),
-    JsonSubTypes.Type(value = UpdateMicrofrontendsResponseCreatorSystem::class, name = "system")
+    JsonSubTypes.Type(
+        value = UpdateMicrofrontendsResponseCreatorIntegration::class,
+        name = "integration",
+    ),
+    JsonSubTypes.Type(value = UpdateMicrofrontendsResponseCreatorSystem::class, name = "system"),
 )
 sealed interface UpdateMicrofrontendsResponseCreator
 
 data class UpdateMicrofrontendsResponseCreatorUserViaAppApp(
-    /**
-     * The internal ID of the Vercel App backing this principal.
-     */
+    /** The internal ID of the Vercel App backing this principal. */
     val id: String,
     /**
-     * The protocol-facing OAuth client ID. This may differ from {@link id} when Client ID Metadata Documents (CIMD) are
-     * used.
+     * The protocol-facing OAuth client ID. This may differ from {@link id} when Client ID Metadata
+     * Documents (CIMD) are used.
      */
-    val clientId: String? = null
+    val clientId: String? = null,
 ) : SdkResource()
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class UpdateMicrofrontendsResponseCreatorUserViaApp(
     val app: UpdateMicrofrontendsResponseCreatorUserViaAppApp,
-    val type: UpdateMicrofrontendsResponseCreatorUserViaAppTypeEnum
+    val type: UpdateMicrofrontendsResponseCreatorUserViaAppTypeEnum,
 ) : SdkResource(), UpdateMicrofrontendsResponseCreatorUserVia
 
 enum class UpdateMicrofrontendsResponseCreatorUserViaAppTypeEnum(@JsonValue val value: String) {
@@ -183,23 +203,27 @@ enum class UpdateMicrofrontendsResponseCreatorUserViaAppTypeEnum(@JsonValue val 
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 data class UpdateMicrofrontendsResponseCreatorUserViaIntegrationIntegration(
     val configurationId: String,
-    val integrationId: String
+    val integrationId: String,
 ) : SdkResource()
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class UpdateMicrofrontendsResponseCreatorUserViaIntegration(
     val integration: UpdateMicrofrontendsResponseCreatorUserViaIntegrationIntegration,
-    val type: UpdateMicrofrontendsResponseCreatorUserViaIntegrationTypeEnum
+    val type: UpdateMicrofrontendsResponseCreatorUserViaIntegrationTypeEnum,
 ) : SdkResource(), UpdateMicrofrontendsResponseCreatorUserVia
 
-enum class UpdateMicrofrontendsResponseCreatorUserViaIntegrationTypeEnum(@JsonValue val value: String) {
+enum class UpdateMicrofrontendsResponseCreatorUserViaIntegrationTypeEnum(
+    @JsonValue val value: String
+) {
     INTEGRATION("integration");
 
     override fun toString() = value
@@ -207,47 +231,67 @@ enum class UpdateMicrofrontendsResponseCreatorUserViaIntegrationTypeEnum(@JsonVa
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 @JsonTypeInfo(use = JsonTypeInfo.Id.NAME, property = "type", visible = true)
 @JsonSubTypes(
     JsonSubTypes.Type(value = UpdateMicrofrontendsResponseCreatorUserViaApp::class, name = "app"),
-    JsonSubTypes.Type(value = UpdateMicrofrontendsResponseCreatorUserViaIntegration::class, name = "integration")
+    JsonSubTypes.Type(
+        value = UpdateMicrofrontendsResponseCreatorUserViaIntegration::class,
+        name = "integration",
+    ),
 )
 sealed interface UpdateMicrofrontendsResponseCreatorUserVia
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class UpdateMicrofrontendsResponseDeploymentPolicyDeploymentSourcesItemEnvironmentsItemSystem(
-    val target: UpdateMicrofrontendsResponseDeploymentPolicyDeploymentSourcesItemEnvironmentsItemSystemTargetEnum,
-    val type: UpdateMicrofrontendsResponseDeploymentPolicyDeploymentSourcesItemEnvironmentsItemSystemTypeEnum
+    val target:
+        UpdateMicrofrontendsResponseDeploymentPolicyDeploymentSourcesItemEnvironmentsItemSystemTargetEnum,
+    val type:
+        UpdateMicrofrontendsResponseDeploymentPolicyDeploymentSourcesItemEnvironmentsItemSystemTypeEnum,
 ) : SdkResource(), UpdateMicrofrontendsResponseDeploymentPolicyDeploymentSourcesItemEnvironmentsItem
 
-class UpdateMicrofrontendsResponseDeploymentPolicyDeploymentSourcesItemEnvironmentsItemSystemTargetEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class UpdateMicrofrontendsResponseDeploymentPolicyDeploymentSourcesItemEnvironmentsItemSystemTargetEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is UpdateMicrofrontendsResponseDeploymentPolicyDeploymentSourcesItemEnvironmentsItemSystemTargetEnum &&
+        other is
+            UpdateMicrofrontendsResponseDeploymentPolicyDeploymentSourcesItemEnvironmentsItemSystemTargetEnum &&
             value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val PREVIEW = UpdateMicrofrontendsResponseDeploymentPolicyDeploymentSourcesItemEnvironmentsItemSystemTargetEnum("preview")
+        val PREVIEW =
+            UpdateMicrofrontendsResponseDeploymentPolicyDeploymentSourcesItemEnvironmentsItemSystemTargetEnum(
+                "preview"
+            )
         @JvmField
-        val PRODUCTION = UpdateMicrofrontendsResponseDeploymentPolicyDeploymentSourcesItemEnvironmentsItemSystemTargetEnum("production")
+        val PRODUCTION =
+            UpdateMicrofrontendsResponseDeploymentPolicyDeploymentSourcesItemEnvironmentsItemSystemTargetEnum(
+                "production"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = UpdateMicrofrontendsResponseDeploymentPolicyDeploymentSourcesItemEnvironmentsItemSystemTargetEnum(value)
+        fun fromValue(value: String) =
+            UpdateMicrofrontendsResponseDeploymentPolicyDeploymentSourcesItemEnvironmentsItemSystemTargetEnum(
+                value
+            )
     }
 }
 
-enum class UpdateMicrofrontendsResponseDeploymentPolicyDeploymentSourcesItemEnvironmentsItemSystemTypeEnum(@JsonValue val value: String) {
+enum class UpdateMicrofrontendsResponseDeploymentPolicyDeploymentSourcesItemEnvironmentsItemSystemTypeEnum(
+    @JsonValue val value: String
+) {
     SYSTEM("system");
 
     override fun toString() = value
@@ -255,18 +299,23 @@ enum class UpdateMicrofrontendsResponseDeploymentPolicyDeploymentSourcesItemEnvi
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class UpdateMicrofrontendsResponseDeploymentPolicyDeploymentSourcesItemEnvironmentsItemCustom(
     val environmentId: String,
-    val type: UpdateMicrofrontendsResponseDeploymentPolicyDeploymentSourcesItemEnvironmentsItemCustomTypeEnum
+    val type:
+        UpdateMicrofrontendsResponseDeploymentPolicyDeploymentSourcesItemEnvironmentsItemCustomTypeEnum,
 ) : SdkResource(), UpdateMicrofrontendsResponseDeploymentPolicyDeploymentSourcesItemEnvironmentsItem
 
-enum class UpdateMicrofrontendsResponseDeploymentPolicyDeploymentSourcesItemEnvironmentsItemCustomTypeEnum(@JsonValue val value: String) {
+enum class UpdateMicrofrontendsResponseDeploymentPolicyDeploymentSourcesItemEnvironmentsItemCustomTypeEnum(
+    @JsonValue val value: String
+) {
     CUSTOM("custom");
 
     override fun toString() = value
@@ -274,53 +323,72 @@ enum class UpdateMicrofrontendsResponseDeploymentPolicyDeploymentSourcesItemEnvi
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 @JsonTypeInfo(use = JsonTypeInfo.Id.NAME, property = "type", visible = true)
 @JsonSubTypes(
     JsonSubTypes.Type(
-        value = UpdateMicrofrontendsResponseDeploymentPolicyDeploymentSourcesItemEnvironmentsItemSystem::class,
-        name = "system"
+        value =
+            UpdateMicrofrontendsResponseDeploymentPolicyDeploymentSourcesItemEnvironmentsItemSystem::class,
+        name = "system",
     ),
     JsonSubTypes.Type(
-        value = UpdateMicrofrontendsResponseDeploymentPolicyDeploymentSourcesItemEnvironmentsItemCustom::class,
-        name = "custom"
-    )
+        value =
+            UpdateMicrofrontendsResponseDeploymentPolicyDeploymentSourcesItemEnvironmentsItemCustom::class,
+        name = "custom",
+    ),
 )
 sealed interface UpdateMicrofrontendsResponseDeploymentPolicyDeploymentSourcesItemEnvironmentsItem
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class UpdateMicrofrontendsResponseDeploymentPolicyGitSourcesItemEnvironmentsItemSystem(
-    val target: UpdateMicrofrontendsResponseDeploymentPolicyGitSourcesItemEnvironmentsItemSystemTargetEnum,
-    val type: UpdateMicrofrontendsResponseDeploymentPolicyGitSourcesItemEnvironmentsItemSystemTypeEnum
+    val target:
+        UpdateMicrofrontendsResponseDeploymentPolicyGitSourcesItemEnvironmentsItemSystemTargetEnum,
+    val type:
+        UpdateMicrofrontendsResponseDeploymentPolicyGitSourcesItemEnvironmentsItemSystemTypeEnum,
 ) : SdkResource(), UpdateMicrofrontendsResponseDeploymentPolicyGitSourcesItemEnvironmentsItem
 
-class UpdateMicrofrontendsResponseDeploymentPolicyGitSourcesItemEnvironmentsItemSystemTargetEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class UpdateMicrofrontendsResponseDeploymentPolicyGitSourcesItemEnvironmentsItemSystemTargetEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is UpdateMicrofrontendsResponseDeploymentPolicyGitSourcesItemEnvironmentsItemSystemTargetEnum &&
+        other is
+            UpdateMicrofrontendsResponseDeploymentPolicyGitSourcesItemEnvironmentsItemSystemTargetEnum &&
             value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val PREVIEW = UpdateMicrofrontendsResponseDeploymentPolicyGitSourcesItemEnvironmentsItemSystemTargetEnum("preview")
+        val PREVIEW =
+            UpdateMicrofrontendsResponseDeploymentPolicyGitSourcesItemEnvironmentsItemSystemTargetEnum(
+                "preview"
+            )
         @JvmField
-        val PRODUCTION = UpdateMicrofrontendsResponseDeploymentPolicyGitSourcesItemEnvironmentsItemSystemTargetEnum("production")
+        val PRODUCTION =
+            UpdateMicrofrontendsResponseDeploymentPolicyGitSourcesItemEnvironmentsItemSystemTargetEnum(
+                "production"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = UpdateMicrofrontendsResponseDeploymentPolicyGitSourcesItemEnvironmentsItemSystemTargetEnum(value)
+        fun fromValue(value: String) =
+            UpdateMicrofrontendsResponseDeploymentPolicyGitSourcesItemEnvironmentsItemSystemTargetEnum(
+                value
+            )
     }
 }
 
-enum class UpdateMicrofrontendsResponseDeploymentPolicyGitSourcesItemEnvironmentsItemSystemTypeEnum(@JsonValue val value: String) {
+enum class UpdateMicrofrontendsResponseDeploymentPolicyGitSourcesItemEnvironmentsItemSystemTypeEnum(
+    @JsonValue val value: String
+) {
     SYSTEM("system");
 
     override fun toString() = value
@@ -328,18 +396,23 @@ enum class UpdateMicrofrontendsResponseDeploymentPolicyGitSourcesItemEnvironment
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class UpdateMicrofrontendsResponseDeploymentPolicyGitSourcesItemEnvironmentsItemCustom(
     val environmentId: String,
-    val type: UpdateMicrofrontendsResponseDeploymentPolicyGitSourcesItemEnvironmentsItemCustomTypeEnum
+    val type:
+        UpdateMicrofrontendsResponseDeploymentPolicyGitSourcesItemEnvironmentsItemCustomTypeEnum,
 ) : SdkResource(), UpdateMicrofrontendsResponseDeploymentPolicyGitSourcesItemEnvironmentsItem
 
-enum class UpdateMicrofrontendsResponseDeploymentPolicyGitSourcesItemEnvironmentsItemCustomTypeEnum(@JsonValue val value: String) {
+enum class UpdateMicrofrontendsResponseDeploymentPolicyGitSourcesItemEnvironmentsItemCustomTypeEnum(
+    @JsonValue val value: String
+) {
     CUSTOM("custom");
 
     override fun toString() = value
@@ -347,91 +420,122 @@ enum class UpdateMicrofrontendsResponseDeploymentPolicyGitSourcesItemEnvironment
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 @JsonTypeInfo(use = JsonTypeInfo.Id.NAME, property = "type", visible = true)
 @JsonSubTypes(
     JsonSubTypes.Type(
-        value = UpdateMicrofrontendsResponseDeploymentPolicyGitSourcesItemEnvironmentsItemSystem::class,
-        name = "system"
+        value =
+            UpdateMicrofrontendsResponseDeploymentPolicyGitSourcesItemEnvironmentsItemSystem::class,
+        name = "system",
     ),
     JsonSubTypes.Type(
-        value = UpdateMicrofrontendsResponseDeploymentPolicyGitSourcesItemEnvironmentsItemCustom::class,
-        name = "custom"
-    )
+        value =
+            UpdateMicrofrontendsResponseDeploymentPolicyGitSourcesItemEnvironmentsItemCustom::class,
+        name = "custom",
+    ),
 )
 sealed interface UpdateMicrofrontendsResponseDeploymentPolicyGitSourcesItemEnvironmentsItem
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class UpdateMicrofrontendsResponseDeploymentPolicyGitSourcesItemSourcesItemWithOrg(
     val org: String,
-    val provider: UpdateMicrofrontendsResponseDeploymentPolicyGitSourcesItemSourcesItemWithOrgProviderEnum,
-    val repo: String? = null
+    val provider:
+        UpdateMicrofrontendsResponseDeploymentPolicyGitSourcesItemSourcesItemWithOrgProviderEnum,
+    val repo: String? = null,
 ) : SdkResource(), UpdateMicrofrontendsResponseDeploymentPolicyGitSourcesItemSourcesItem
 
-class UpdateMicrofrontendsResponseDeploymentPolicyGitSourcesItemSourcesItemWithOrgProviderEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class UpdateMicrofrontendsResponseDeploymentPolicyGitSourcesItemSourcesItemWithOrgProviderEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is UpdateMicrofrontendsResponseDeploymentPolicyGitSourcesItemSourcesItemWithOrgProviderEnum &&
+        other is
+            UpdateMicrofrontendsResponseDeploymentPolicyGitSourcesItemSourcesItemWithOrgProviderEnum &&
             value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val BITBUCKET = UpdateMicrofrontendsResponseDeploymentPolicyGitSourcesItemSourcesItemWithOrgProviderEnum("bitbucket")
+        val BITBUCKET =
+            UpdateMicrofrontendsResponseDeploymentPolicyGitSourcesItemSourcesItemWithOrgProviderEnum(
+                "bitbucket"
+            )
         @JvmField
-        val GITHUB = UpdateMicrofrontendsResponseDeploymentPolicyGitSourcesItemSourcesItemWithOrgProviderEnum("github")
+        val GITHUB =
+            UpdateMicrofrontendsResponseDeploymentPolicyGitSourcesItemSourcesItemWithOrgProviderEnum(
+                "github"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = UpdateMicrofrontendsResponseDeploymentPolicyGitSourcesItemSourcesItemWithOrgProviderEnum(value)
+        fun fromValue(value: String) =
+            UpdateMicrofrontendsResponseDeploymentPolicyGitSourcesItemSourcesItemWithOrgProviderEnum(
+                value
+            )
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class UpdateMicrofrontendsResponseDeploymentPolicyGitSourcesItemSourcesItemGitlab(
     val namespace: String,
-    val provider: UpdateMicrofrontendsResponseDeploymentPolicyGitSourcesItemSourcesItemGitlabProviderEnum,
-    val project: String? = null
+    val provider:
+        UpdateMicrofrontendsResponseDeploymentPolicyGitSourcesItemSourcesItemGitlabProviderEnum,
+    val project: String? = null,
 ) : SdkResource(), UpdateMicrofrontendsResponseDeploymentPolicyGitSourcesItemSourcesItem
 
-class UpdateMicrofrontendsResponseDeploymentPolicyGitSourcesItemSourcesItemGitlabProviderEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class UpdateMicrofrontendsResponseDeploymentPolicyGitSourcesItemSourcesItemGitlabProviderEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is UpdateMicrofrontendsResponseDeploymentPolicyGitSourcesItemSourcesItemGitlabProviderEnum &&
+        other is
+            UpdateMicrofrontendsResponseDeploymentPolicyGitSourcesItemSourcesItemGitlabProviderEnum &&
             value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val GITLAB = UpdateMicrofrontendsResponseDeploymentPolicyGitSourcesItemSourcesItemGitlabProviderEnum("gitlab")
+        val GITLAB =
+            UpdateMicrofrontendsResponseDeploymentPolicyGitSourcesItemSourcesItemGitlabProviderEnum(
+                "gitlab"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = UpdateMicrofrontendsResponseDeploymentPolicyGitSourcesItemSourcesItemGitlabProviderEnum(value)
+        fun fromValue(value: String) =
+            UpdateMicrofrontendsResponseDeploymentPolicyGitSourcesItemSourcesItemGitlabProviderEnum(
+                value
+            )
     }
 }
 
 @JsonTypeInfo(use = JsonTypeInfo.Id.DEDUCTION)
 @JsonSubTypes(
-    JsonSubTypes.Type(value = UpdateMicrofrontendsResponseDeploymentPolicyGitSourcesItemSourcesItemWithOrg::class),
-    JsonSubTypes.Type(value = UpdateMicrofrontendsResponseDeploymentPolicyGitSourcesItemSourcesItemGitlab::class)
+    JsonSubTypes.Type(
+        value = UpdateMicrofrontendsResponseDeploymentPolicyGitSourcesItemSourcesItemWithOrg::class
+    ),
+    JsonSubTypes.Type(
+        value = UpdateMicrofrontendsResponseDeploymentPolicyGitSourcesItemSourcesItemGitlab::class
+    ),
 )
 sealed interface UpdateMicrofrontendsResponseDeploymentPolicyGitSourcesItemSourcesItem
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class UpdateMicrofrontendsResponseDismissedToastsItemValueObject(
     val currentValue: UpdateMicrofrontendsResponseDismissedToastsItemValueObjectCurrentValue,
-    val previousValue: UpdateMicrofrontendsResponseDismissedToastsItemValueObjectPreviousValue
+    val previousValue: UpdateMicrofrontendsResponseDismissedToastsItemValueObjectPreviousValue,
 ) : SdkResource(), UpdateMicrofrontendsResponseDismissedToastsItemValue
 
 @JsonDeserialize(using = UpdateMicrofrontendsResponseDismissedToastsItemValue.Deserializer::class)
@@ -444,9 +548,8 @@ sealed interface UpdateMicrofrontendsResponseDismissedToastsItemValue {
         ): UpdateMicrofrontendsResponseDismissedToastsItemValue {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val objectTypes: List<Class<out UpdateMicrofrontendsResponseDismissedToastsItemValue>> = listOf(
-                UpdateMicrofrontendsResponseDismissedToastsItemValueObject::class.java
-            )
+            val objectTypes: List<Class<out UpdateMicrofrontendsResponseDismissedToastsItemValue>> =
+                listOf(UpdateMicrofrontendsResponseDismissedToastsItemValueObject::class.java)
             for (objectType in objectTypes) {
                 try {
                     return mapper.convertValue(node, objectType)
@@ -455,37 +558,57 @@ sealed interface UpdateMicrofrontendsResponseDismissedToastsItemValue {
                 }
             }
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                node.isNumber -> DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
-                node.isBoolean -> BooleanValue(mapper.convertValue(node, object : TypeReference<Boolean>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    UpdateMicrofrontendsResponseDismissedToastsItemValue::class.java,
-                    "no UpdateMicrofrontendsResponseDismissedToastsItemValue branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                node.isNumber ->
+                    DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
+                node.isBoolean ->
+                    BooleanValue(mapper.convertValue(node, object : TypeReference<Boolean>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        UpdateMicrofrontendsResponseDismissedToastsItemValue::class.java,
+                        "no UpdateMicrofrontendsResponseDismissedToastsItemValue branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class StringValue(@get:JsonValue val value: String) : UpdateMicrofrontendsResponseDismissedToastsItemValue
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class StringValue(@get:JsonValue val value: String) :
+        UpdateMicrofrontendsResponseDismissedToastsItemValue
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class DoubleValue(@get:JsonValue val value: Double) : UpdateMicrofrontendsResponseDismissedToastsItemValue
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class DoubleValue(@get:JsonValue val value: Double) :
+        UpdateMicrofrontendsResponseDismissedToastsItemValue
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class BooleanValue(@get:JsonValue val value: Boolean) : UpdateMicrofrontendsResponseDismissedToastsItemValue
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class BooleanValue(@get:JsonValue val value: Boolean) :
+        UpdateMicrofrontendsResponseDismissedToastsItemValue
 
     companion object {
-        fun of(value: String): UpdateMicrofrontendsResponseDismissedToastsItemValue = StringValue(value)
-        fun of(value: Double): UpdateMicrofrontendsResponseDismissedToastsItemValue = DoubleValue(value)
-        fun of(value: Boolean): UpdateMicrofrontendsResponseDismissedToastsItemValue = BooleanValue(value)
+        fun of(value: String): UpdateMicrofrontendsResponseDismissedToastsItemValue =
+            StringValue(value)
+
+        fun of(value: Double): UpdateMicrofrontendsResponseDismissedToastsItemValue =
+            DoubleValue(value)
+
+        fun of(value: Boolean): UpdateMicrofrontendsResponseDismissedToastsItemValue =
+            BooleanValue(value)
     }
 }
 
-@JsonDeserialize(using = UpdateMicrofrontendsResponseDismissedToastsItemValueObjectCurrentValue.Deserializer::class)
+@JsonDeserialize(
+    using =
+        UpdateMicrofrontendsResponseDismissedToastsItemValueObjectCurrentValue.Deserializer::class
+)
 sealed interface UpdateMicrofrontendsResponseDismissedToastsItemValueObjectCurrentValue {
     /** Chooses the branch this payload is shaped like. */
-    class Deserializer : JsonDeserializer<UpdateMicrofrontendsResponseDismissedToastsItemValueObjectCurrentValue>() {
+    class Deserializer :
+        JsonDeserializer<UpdateMicrofrontendsResponseDismissedToastsItemValueObjectCurrentValue>() {
         override fun deserialize(
             parser: JsonParser,
             context: DeserializationContext,
@@ -493,40 +616,66 @@ sealed interface UpdateMicrofrontendsResponseDismissedToastsItemValueObjectCurre
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                node.isNumber -> DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
-                node.isBoolean -> BooleanValue(mapper.convertValue(node, object : TypeReference<Boolean>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    UpdateMicrofrontendsResponseDismissedToastsItemValueObjectCurrentValue::class.java,
-                    "no UpdateMicrofrontendsResponseDismissedToastsItemValueObjectCurrentValue branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                node.isNumber ->
+                    DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
+                node.isBoolean ->
+                    BooleanValue(mapper.convertValue(node, object : TypeReference<Boolean>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        UpdateMicrofrontendsResponseDismissedToastsItemValueObjectCurrentValue::class
+                            .java,
+                        "no UpdateMicrofrontendsResponseDismissedToastsItemValueObjectCurrentValue branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class StringValue(@get:JsonValue val value: String) : UpdateMicrofrontendsResponseDismissedToastsItemValueObjectCurrentValue
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class StringValue(@get:JsonValue val value: String) :
+        UpdateMicrofrontendsResponseDismissedToastsItemValueObjectCurrentValue
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class DoubleValue(@get:JsonValue val value: Double) : UpdateMicrofrontendsResponseDismissedToastsItemValueObjectCurrentValue
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class DoubleValue(@get:JsonValue val value: Double) :
+        UpdateMicrofrontendsResponseDismissedToastsItemValueObjectCurrentValue
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class BooleanValue(@get:JsonValue val value: Boolean) : UpdateMicrofrontendsResponseDismissedToastsItemValueObjectCurrentValue
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class BooleanValue(@get:JsonValue val value: Boolean) :
+        UpdateMicrofrontendsResponseDismissedToastsItemValueObjectCurrentValue
 
     companion object {
-        fun of(value: String): UpdateMicrofrontendsResponseDismissedToastsItemValueObjectCurrentValue =
+        fun of(
+            value: String
+        ): UpdateMicrofrontendsResponseDismissedToastsItemValueObjectCurrentValue =
             StringValue(value)
-        fun of(value: Double): UpdateMicrofrontendsResponseDismissedToastsItemValueObjectCurrentValue =
+
+        fun of(
+            value: Double
+        ): UpdateMicrofrontendsResponseDismissedToastsItemValueObjectCurrentValue =
             DoubleValue(value)
-        fun of(value: Boolean): UpdateMicrofrontendsResponseDismissedToastsItemValueObjectCurrentValue =
+
+        fun of(
+            value: Boolean
+        ): UpdateMicrofrontendsResponseDismissedToastsItemValueObjectCurrentValue =
             BooleanValue(value)
     }
 }
 
-@JsonDeserialize(using = UpdateMicrofrontendsResponseDismissedToastsItemValueObjectPreviousValue.Deserializer::class)
+@JsonDeserialize(
+    using =
+        UpdateMicrofrontendsResponseDismissedToastsItemValueObjectPreviousValue.Deserializer::class
+)
 sealed interface UpdateMicrofrontendsResponseDismissedToastsItemValueObjectPreviousValue {
     /** Chooses the branch this payload is shaped like. */
-    class Deserializer : JsonDeserializer<UpdateMicrofrontendsResponseDismissedToastsItemValueObjectPreviousValue>() {
+    class Deserializer :
+        JsonDeserializer<
+            UpdateMicrofrontendsResponseDismissedToastsItemValueObjectPreviousValue
+        >() {
         override fun deserialize(
             parser: JsonParser,
             context: DeserializationContext,
@@ -534,43 +683,66 @@ sealed interface UpdateMicrofrontendsResponseDismissedToastsItemValueObjectPrevi
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                node.isNumber -> DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
-                node.isBoolean -> BooleanValue(mapper.convertValue(node, object : TypeReference<Boolean>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    UpdateMicrofrontendsResponseDismissedToastsItemValueObjectPreviousValue::class.java,
-                    "no UpdateMicrofrontendsResponseDismissedToastsItemValueObjectPreviousValue branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                node.isNumber ->
+                    DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
+                node.isBoolean ->
+                    BooleanValue(mapper.convertValue(node, object : TypeReference<Boolean>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        UpdateMicrofrontendsResponseDismissedToastsItemValueObjectPreviousValue::class
+                            .java,
+                        "no UpdateMicrofrontendsResponseDismissedToastsItemValueObjectPreviousValue branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class StringValue(@get:JsonValue val value: String) : UpdateMicrofrontendsResponseDismissedToastsItemValueObjectPreviousValue
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class StringValue(@get:JsonValue val value: String) :
+        UpdateMicrofrontendsResponseDismissedToastsItemValueObjectPreviousValue
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class DoubleValue(@get:JsonValue val value: Double) : UpdateMicrofrontendsResponseDismissedToastsItemValueObjectPreviousValue
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class DoubleValue(@get:JsonValue val value: Double) :
+        UpdateMicrofrontendsResponseDismissedToastsItemValueObjectPreviousValue
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class BooleanValue(@get:JsonValue val value: Boolean) : UpdateMicrofrontendsResponseDismissedToastsItemValueObjectPreviousValue
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class BooleanValue(@get:JsonValue val value: Boolean) :
+        UpdateMicrofrontendsResponseDismissedToastsItemValueObjectPreviousValue
 
     companion object {
-        fun of(value: String): UpdateMicrofrontendsResponseDismissedToastsItemValueObjectPreviousValue =
+        fun of(
+            value: String
+        ): UpdateMicrofrontendsResponseDismissedToastsItemValueObjectPreviousValue =
             StringValue(value)
-        fun of(value: Double): UpdateMicrofrontendsResponseDismissedToastsItemValueObjectPreviousValue =
+
+        fun of(
+            value: Double
+        ): UpdateMicrofrontendsResponseDismissedToastsItemValueObjectPreviousValue =
             DoubleValue(value)
-        fun of(value: Boolean): UpdateMicrofrontendsResponseDismissedToastsItemValueObjectPreviousValue =
+
+        fun of(
+            value: Boolean
+        ): UpdateMicrofrontendsResponseDismissedToastsItemValueObjectPreviousValue =
             BooleanValue(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class UpdateMicrofrontendsResponseEnvItemContentHintRedisUrl(
     val storeId: String,
-    val type: UpdateMicrofrontendsResponseEnvItemContentHintRedisUrlTypeEnum
+    val type: UpdateMicrofrontendsResponseEnvItemContentHintRedisUrlTypeEnum,
 ) : SdkResource(), UpdateMicrofrontendsResponseEnvItemContentHint
 
-enum class UpdateMicrofrontendsResponseEnvItemContentHintRedisUrlTypeEnum(@JsonValue val value: String) {
+enum class UpdateMicrofrontendsResponseEnvItemContentHintRedisUrlTypeEnum(
+    @JsonValue val value: String
+) {
     REDIS_URL("redis-url");
 
     override fun toString() = value
@@ -578,18 +750,22 @@ enum class UpdateMicrofrontendsResponseEnvItemContentHintRedisUrlTypeEnum(@JsonV
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class UpdateMicrofrontendsResponseEnvItemContentHintRedisRestApiUrl(
     val storeId: String,
-    val type: UpdateMicrofrontendsResponseEnvItemContentHintRedisRestApiUrlTypeEnum
+    val type: UpdateMicrofrontendsResponseEnvItemContentHintRedisRestApiUrlTypeEnum,
 ) : SdkResource(), UpdateMicrofrontendsResponseEnvItemContentHint
 
-enum class UpdateMicrofrontendsResponseEnvItemContentHintRedisRestApiUrlTypeEnum(@JsonValue val value: String) {
+enum class UpdateMicrofrontendsResponseEnvItemContentHintRedisRestApiUrlTypeEnum(
+    @JsonValue val value: String
+) {
     REDIS_REST_API_URL("redis-rest-api-url");
 
     override fun toString() = value
@@ -597,18 +773,22 @@ enum class UpdateMicrofrontendsResponseEnvItemContentHintRedisRestApiUrlTypeEnum
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class UpdateMicrofrontendsResponseEnvItemContentHintRedisRestApiToken(
     val storeId: String,
-    val type: UpdateMicrofrontendsResponseEnvItemContentHintRedisRestApiTokenTypeEnum
+    val type: UpdateMicrofrontendsResponseEnvItemContentHintRedisRestApiTokenTypeEnum,
 ) : SdkResource(), UpdateMicrofrontendsResponseEnvItemContentHint
 
-enum class UpdateMicrofrontendsResponseEnvItemContentHintRedisRestApiTokenTypeEnum(@JsonValue val value: String) {
+enum class UpdateMicrofrontendsResponseEnvItemContentHintRedisRestApiTokenTypeEnum(
+    @JsonValue val value: String
+) {
     REDIS_REST_API_TOKEN("redis-rest-api-token");
 
     override fun toString() = value
@@ -616,18 +796,22 @@ enum class UpdateMicrofrontendsResponseEnvItemContentHintRedisRestApiTokenTypeEn
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class UpdateMicrofrontendsResponseEnvItemContentHintRedisRestApiReadOnlyToken(
     val storeId: String,
-    val type: UpdateMicrofrontendsResponseEnvItemContentHintRedisRestApiReadOnlyTokenTypeEnum
+    val type: UpdateMicrofrontendsResponseEnvItemContentHintRedisRestApiReadOnlyTokenTypeEnum,
 ) : SdkResource(), UpdateMicrofrontendsResponseEnvItemContentHint
 
-enum class UpdateMicrofrontendsResponseEnvItemContentHintRedisRestApiReadOnlyTokenTypeEnum(@JsonValue val value: String) {
+enum class UpdateMicrofrontendsResponseEnvItemContentHintRedisRestApiReadOnlyTokenTypeEnum(
+    @JsonValue val value: String
+) {
     REDIS_REST_API_READ_ONLY_TOKEN("redis-rest-api-read-only-token");
 
     override fun toString() = value
@@ -635,18 +819,22 @@ enum class UpdateMicrofrontendsResponseEnvItemContentHintRedisRestApiReadOnlyTok
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class UpdateMicrofrontendsResponseEnvItemContentHintBlobReadWriteToken(
     val storeId: String,
-    val type: UpdateMicrofrontendsResponseEnvItemContentHintBlobReadWriteTokenTypeEnum
+    val type: UpdateMicrofrontendsResponseEnvItemContentHintBlobReadWriteTokenTypeEnum,
 ) : SdkResource(), UpdateMicrofrontendsResponseEnvItemContentHint
 
-enum class UpdateMicrofrontendsResponseEnvItemContentHintBlobReadWriteTokenTypeEnum(@JsonValue val value: String) {
+enum class UpdateMicrofrontendsResponseEnvItemContentHintBlobReadWriteTokenTypeEnum(
+    @JsonValue val value: String
+) {
     BLOB_READ_WRITE_TOKEN("blob-read-write-token");
 
     override fun toString() = value
@@ -654,7 +842,8 @@ enum class UpdateMicrofrontendsResponseEnvItemContentHintBlobReadWriteTokenTypeE
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }

@@ -20,20 +20,19 @@ import dev.octri.showcase.vercel.models.UpdateProjectDomainRedirectStatusCodeEnu
 
 internal object ProjectsListProjectsDomainsOperation {
     /**
-     * Lists domains associated with a project. Use the query parameters to filter by environment, branch, redirect, or
-     * verification status, and to control the result limit and sort order.
+     * Lists domains associated with a project. Use the query parameters to filter by environment,
+     * branch, redirect, or verification status, and to control the result limit and sort order.
      *
-     * Retrieve the domains associated with a given project by passing either the project `id` or `name` in the URL.
+     * Retrieve the domains associated with a given project by passing either the project `id` or
+     * `name` in the URL.
      *
      * @param idOrName The unique project identifier or the project name
      * @param production Filters only production domains when set to `true`.
-     * @param target Filters on the target of the domain. Can be either "production",
-     *   "preview"
-     * @param customEnvironmentId The unique custom environment identifier within the
-     *   project
+     * @param target Filters on the target of the domain. Can be either "production", "preview"
+     * @param customEnvironmentId The unique custom environment identifier within the project
      * @param gitBranch Filters domains based on specific branch.
-     * @param redirects Excludes redirect project domains when "false". Includes
-     *   redirect project domains when "true" (default).
+     * @param redirects Excludes redirect project domains when "false". Includes redirect project
+     *   domains when "true" (default).
      * @param redirect Filters domains based on their redirect target.
      * @param verified Filters domains based on their verification status.
      * @param limit Maximum number of domains to list from a request (max 100).
@@ -59,29 +58,33 @@ internal object ProjectsListProjectsDomainsOperation {
         order: ListProjectsDomainsOrder? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ListProjectsDomainsResponse {
         return listProjectsDomainsWithRawResponse(
-            clientConfig,
-            idOrName,
-            production,
-            target,
-            customEnvironmentId,
-            gitBranch,
-            redirects,
-            redirect,
-            verified,
-            limit,
-            since,
-            until,
-            order,
-            teamId,
-            slug,
-            options
-        ).data
+                clientConfig,
+                idOrName,
+                production,
+                target,
+                customEnvironmentId,
+                gitBranch,
+                redirects,
+                redirect,
+                verified,
+                limit,
+                since,
+                until,
+                order,
+                teamId,
+                slug,
+                options,
+            )
+            .data
     }
 
-    /** [listProjectsDomains], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [listProjectsDomains], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun listProjectsDomainsWithRawResponse(
         clientConfig: ClientConfig,
         idOrName: String,
@@ -98,30 +101,31 @@ internal object ProjectsListProjectsDomainsOperation {
         order: ListProjectsDomainsOrder? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ListProjectsDomainsResponse> {
         return SdkClient.request<ListProjectsDomainsResponse>(
             SdkClient.RequestSpec(
                 "GET",
                 "/v9/projects/${SdkClient.encodePathSegment(idOrName, name = "idOrName")}/domains",
                 config = clientConfig,
-                query = mapOf(
-                    "production" to SdkClient.queryValue(production),
-                    "target" to SdkClient.queryValue(target),
-                    "customEnvironmentId" to
-                            SdkClient.queryValue(customEnvironmentId),
-                            "gitBranch" to SdkClient.queryValue(gitBranch),
-                            "redirects" to SdkClient.queryValue(redirects),
-                            "redirect" to SdkClient.queryValue(redirect),
-                            "verified" to SdkClient.queryValue(verified),
-                            "limit" to SdkClient.queryValue(limit),
-                            "since" to SdkClient.queryValue(since),
-                            "until" to SdkClient.queryValue(until),
-                            "order" to SdkClient.queryValue(order),
-                            "teamId" to SdkClient.queryValue(teamId),
-                            "slug" to SdkClient.queryValue(slug)),
+                query =
+                    mapOf(
+                        "production" to SdkClient.queryValue(production),
+                        "target" to SdkClient.queryValue(target),
+                        "customEnvironmentId" to SdkClient.queryValue(customEnvironmentId),
+                        "gitBranch" to SdkClient.queryValue(gitBranch),
+                        "redirects" to SdkClient.queryValue(redirects),
+                        "redirect" to SdkClient.queryValue(redirect),
+                        "verified" to SdkClient.queryValue(verified),
+                        "limit" to SdkClient.queryValue(limit),
+                        "since" to SdkClient.queryValue(since),
+                        "until" to SdkClient.queryValue(until),
+                        "order" to SdkClient.queryValue(order),
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
                 operationId = "listProjectsDomains",
-                options = options
+                options = options,
             )
         )
     }
@@ -129,8 +133,8 @@ internal object ProjectsListProjectsDomainsOperation {
 
 internal object ProjectsGetProjectDomainOperation {
     /**
-     * Retrieves a domain associated with a project. Use the project identifier or name and the domain name to identify
-     * the domain and inspect its configuration and verification status.
+     * Retrieves a domain associated with a project. Use the project identifier or name and the
+     * domain name to identify the domain and inspect its configuration and verification status.
      *
      * Get project domain by project id/name and domain name.
      *
@@ -145,19 +149,30 @@ internal object ProjectsGetProjectDomainOperation {
         domain: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Projects.GetProjectDomainResponse {
-        return getProjectDomainWithRawResponse(clientConfig, idOrName, domain, teamId, slug, options).data
+        return getProjectDomainWithRawResponse(
+                clientConfig,
+                idOrName,
+                domain,
+                teamId,
+                slug,
+                options,
+            )
+            .data
     }
 
-    /** [getProjectDomain], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [getProjectDomain], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun getProjectDomainWithRawResponse(
         clientConfig: ClientConfig,
         idOrName: String,
         domain: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Projects.GetProjectDomainResponse> {
         return SdkClient.request<Projects.GetProjectDomainResponse>(
             SdkClient.RequestSpec(
@@ -165,9 +180,13 @@ internal object ProjectsGetProjectDomainOperation {
                 "/v9/projects/${SdkClient.encodePathSegment(idOrName, name = "idOrName")}/domains" +
                     "/${SdkClient.encodePathSegment(domain, name = "domain")}",
                 config = clientConfig,
-                query = mapOf("teamId" to SdkClient.queryValue(teamId), "slug" to SdkClient.queryValue(slug)),
+                query =
+                    mapOf(
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
                 operationId = "getProjectDomain",
-                options = options
+                options = options,
             )
         )
     }
@@ -175,10 +194,12 @@ internal object ProjectsGetProjectDomainOperation {
 
 internal object ProjectsUpdateProjectDomainOperation {
     /**
-     * Updates a project domain’s configuration, including its Git branch association and redirect settings. Supply only
-     * the configuration fields you want to change; `redirectStatusCode` accepts 301, 302, 307, 308, or null.
+     * Updates a project domain’s configuration, including its Git branch association and redirect
+     * settings. Supply only the configuration fields you want to change; `redirectStatusCode`
+     * accepts 301, 302, 307, 308, or null.
      *
-     * Update a project domain's configuration, including the name, git branch and redirect of the domain.
+     * Update a project domain's configuration, including the name, git branch and redirect of the
+     * domain.
      *
      * @param idOrName The unique project identifier or the project name
      * @param domain The project domain name
@@ -197,22 +218,26 @@ internal object ProjectsUpdateProjectDomainOperation {
         gitBranch: String? = null,
         redirect: String? = null,
         redirectStatusCode: UpdateProjectDomainRedirectStatusCodeEnum? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Projects.UpdateProjectDomainResponse {
         return updateProjectDomainWithRawResponse(
-            clientConfig,
-            idOrName,
-            domain,
-            teamId,
-            slug,
-            gitBranch,
-            redirect,
-            redirectStatusCode,
-            options
-        ).data
+                clientConfig,
+                idOrName,
+                domain,
+                teamId,
+                slug,
+                gitBranch,
+                redirect,
+                redirectStatusCode,
+                options,
+            )
+            .data
     }
 
-    /** [updateProjectDomain], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [updateProjectDomain], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun updateProjectDomainWithRawResponse(
         clientConfig: ClientConfig,
         idOrName: String,
@@ -222,7 +247,7 @@ internal object ProjectsUpdateProjectDomainOperation {
         gitBranch: String? = null,
         redirect: String? = null,
         redirectStatusCode: UpdateProjectDomainRedirectStatusCodeEnum? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Projects.UpdateProjectDomainResponse> {
         if (gitBranch != null) {
             Validation.validateLength("gitBranch", gitBranch, Validation.LengthOpts(max = 250))
@@ -234,14 +259,19 @@ internal object ProjectsUpdateProjectDomainOperation {
                 "/v9/projects/${SdkClient.encodePathSegment(idOrName, name = "idOrName")}/domains" +
                     "/${SdkClient.encodePathSegment(domain, name = "domain")}",
                 config = clientConfig,
-                query = mapOf("teamId" to SdkClient.queryValue(teamId), "slug" to SdkClient.queryValue(slug)),
-                body = SdkClient.bodyMap(
-                    "gitBranch" to SdkClient.omitIfNull(gitBranch),
-                    "redirect" to SdkClient.omitIfNull(redirect),
-                    "redirectStatusCode" to
-                            SdkClient.omitIfNull(redirectStatusCode)),
+                query =
+                    mapOf(
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
+                body =
+                    SdkClient.bodyMap(
+                        "gitBranch" to SdkClient.omitIfNull(gitBranch),
+                        "redirect" to SdkClient.omitIfNull(redirect),
+                        "redirectStatusCode" to SdkClient.omitIfNull(redirectStatusCode),
+                    ),
                 operationId = "updateProjectDomain",
-                options = options
+                options = options,
             )
         )
     }
@@ -249,18 +279,18 @@ internal object ProjectsUpdateProjectDomainOperation {
 
 internal object ProjectsRemoveProjectDomainOperation {
     /**
-     * Removes a domain from a project. Set `removeRedirects` to also remove project domains that redirect to the domain
-     * being deleted.
+     * Removes a domain from a project. Set `removeRedirects` to also remove project domains that
+     * redirect to the domain being deleted.
      *
-     * Remove a domain from a project by passing the domain name and by specifying the project by either passing the
-     * project `id` or `name` in the URL.
+     * Remove a domain from a project by passing the domain name and by specifying the project by
+     * either passing the project `id` or `name` in the URL.
      *
      * @param idOrName The unique project identifier or the project name
      * @param domain The project domain name
      * @param teamId The Team identifier to perform the request on behalf of.
      * @param slug The Team slug to perform the request on behalf of.
-     * @param removeRedirects Whether to remove all domains from this project that
-     *   redirect to the domain being removed.
+     * @param removeRedirects Whether to remove all domains from this project that redirect to the
+     *   domain being removed.
      */
     suspend fun removeProjectDomain(
         clientConfig: ClientConfig,
@@ -269,20 +299,24 @@ internal object ProjectsRemoveProjectDomainOperation {
         teamId: String? = null,
         slug: String? = null,
         removeRedirects: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Map<String, Any> {
         return removeProjectDomainWithRawResponse(
-            clientConfig,
-            idOrName,
-            domain,
-            teamId,
-            slug,
-            removeRedirects,
-            options
-        ).data
+                clientConfig,
+                idOrName,
+                domain,
+                teamId,
+                slug,
+                removeRedirects,
+                options,
+            )
+            .data
     }
 
-    /** [removeProjectDomain], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [removeProjectDomain], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun removeProjectDomainWithRawResponse(
         clientConfig: ClientConfig,
         idOrName: String,
@@ -290,7 +324,7 @@ internal object ProjectsRemoveProjectDomainOperation {
         teamId: String? = null,
         slug: String? = null,
         removeRedirects: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Map<String, Any>> {
         return SdkClient.request<Map<String, Any>>(
             SdkClient.RequestSpec(
@@ -298,10 +332,15 @@ internal object ProjectsRemoveProjectDomainOperation {
                 "/v9/projects/${SdkClient.encodePathSegment(idOrName, name = "idOrName")}/domains" +
                     "/${SdkClient.encodePathSegment(domain, name = "domain")}",
                 config = clientConfig,
-                query = mapOf("teamId" to SdkClient.queryValue(teamId), "slug" to SdkClient.queryValue(slug)),
-                body = SdkClient.bodyMap("removeRedirects" to SdkClient.omitIfNull(removeRedirects)),
+                query =
+                    mapOf(
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
+                body =
+                    SdkClient.bodyMap("removeRedirects" to SdkClient.omitIfNull(removeRedirects)),
                 operationId = "removeProjectDomain",
-                options = options
+                options = options,
             )
         )
     }
@@ -309,23 +348,23 @@ internal object ProjectsRemoveProjectDomainOperation {
 
 internal object ProjectsAddProjectDomainOperation {
     /**
-     * Creates a project-domain association for a project. Provide the domain name and optionally configure its Git
-     * branch, custom environment, or redirect; an unverified domain must complete the returned verification challenge
-     * before it can be used as an alias.
+     * Creates a project-domain association for a project. Provide the domain name and optionally
+     * configure its Git branch, custom environment, or redirect; an unverified domain must complete
+     * the returned verification challenge before it can be used as an alias.
      *
-     * Add a domain to the project by passing its domain name and by specifying the project by either passing the
-     * project `id` or `name` in the URL. If the domain is not yet verified to be used on this project, the request will
-     * return `verified = false`, and the domain will need to be verified according to the `verification` challenge via
-     * `POST /projects/:idOrName/domains/:domain/verify`. If the domain already exists on the project, the request will
-     * fail with a `400` status code.
+     * Add a domain to the project by passing its domain name and by specifying the project by
+     * either passing the project `id` or `name` in the URL. If the domain is not yet verified to be
+     * used on this project, the request will return `verified = false`, and the domain will need to
+     * be verified according to the `verification` challenge via `POST
+     * /projects/:idOrName/domains/:domain/verify`. If the domain already exists on the project, the
+     * request will fail with a `400` status code.
      *
      * @param idOrName The unique project identifier or the project name
      * @param name The project domain name
      * @param teamId The Team identifier to perform the request on behalf of.
      * @param slug The Team slug to perform the request on behalf of.
      * @param gitBranch Git branch to link the project domain
-     * @param customEnvironmentId The unique custom environment identifier within the
-     *   project
+     * @param customEnvironmentId The unique custom environment identifier within the project
      * @param redirect Target destination domain for redirect
      * @param redirectStatusCode Status code for domain redirect
      */
@@ -339,23 +378,27 @@ internal object ProjectsAddProjectDomainOperation {
         customEnvironmentId: String? = null,
         redirect: String? = null,
         redirectStatusCode: AddProjectDomainRedirectStatusCodeEnum? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Projects.AddProjectDomainResponse {
         return addProjectDomainWithRawResponse(
-            clientConfig,
-            idOrName,
-            name,
-            teamId,
-            slug,
-            gitBranch,
-            customEnvironmentId,
-            redirect,
-            redirectStatusCode,
-            options
-        ).data
+                clientConfig,
+                idOrName,
+                name,
+                teamId,
+                slug,
+                gitBranch,
+                customEnvironmentId,
+                redirect,
+                redirectStatusCode,
+                options,
+            )
+            .data
     }
 
-    /** [addProjectDomain], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [addProjectDomain], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun addProjectDomainWithRawResponse(
         clientConfig: ClientConfig,
         idOrName: String,
@@ -366,7 +409,7 @@ internal object ProjectsAddProjectDomainOperation {
         customEnvironmentId: String? = null,
         redirect: String? = null,
         redirectStatusCode: AddProjectDomainRedirectStatusCodeEnum? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Projects.AddProjectDomainResponse> {
         if (gitBranch != null) {
             Validation.validateLength("gitBranch", gitBranch, Validation.LengthOpts(max = 250))
@@ -378,17 +421,21 @@ internal object ProjectsAddProjectDomainOperation {
                 "/v10/projects/${SdkClient.encodePathSegment(idOrName, name = "idOrName")}" +
                     "/domains",
                 config = clientConfig,
-                query = mapOf("teamId" to SdkClient.queryValue(teamId), "slug" to SdkClient.queryValue(slug)),
-                body = SdkClient.bodyMap(
-                    "name" to name,
-                    "gitBranch" to SdkClient.omitIfNull(gitBranch),
-                    "customEnvironmentId" to
-                            SdkClient.omitIfNull(customEnvironmentId),
-                            "redirect" to SdkClient.omitIfNull(redirect),
-                            "redirectStatusCode" to
-                            SdkClient.omitIfNull(redirectStatusCode)),
+                query =
+                    mapOf(
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
+                body =
+                    SdkClient.bodyMap(
+                        "name" to name,
+                        "gitBranch" to SdkClient.omitIfNull(gitBranch),
+                        "customEnvironmentId" to SdkClient.omitIfNull(customEnvironmentId),
+                        "redirect" to SdkClient.omitIfNull(redirect),
+                        "redirectStatusCode" to SdkClient.omitIfNull(redirectStatusCode),
+                    ),
                 operationId = "addProjectDomain",
-                options = options
+                options = options,
             )
         )
     }
@@ -396,12 +443,12 @@ internal object ProjectsAddProjectDomainOperation {
 
 internal object ProjectsMoveProjectDomainOperation {
     /**
-     * Moves a domain from one project to another and can move the domain's redirects with it. Supply the target
-     * `projectId`; optionally set `gitBranch`, `redirect`, or `redirectStatusCode` to configure the domain on the
-     * destination project.
+     * Moves a domain from one project to another and can move the domain's redirects with it.
+     * Supply the target `projectId`; optionally set `gitBranch`, `redirect`, or
+     * `redirectStatusCode` to configure the domain on the destination project.
      *
-     * Move one project's domain to another project. Also allows the move of all redirects pointed to that domain in the
-     * same project.
+     * Move one project's domain to another project. Also allows the move of all redirects pointed
+     * to that domain in the same project.
      *
      * @param idOrName The unique project identifier or the project name
      * @param domain The project domain name
@@ -422,23 +469,27 @@ internal object ProjectsMoveProjectDomainOperation {
         gitBranch: String? = null,
         redirect: String? = null,
         redirectStatusCode: MoveProjectDomainRedirectStatusCodeEnum? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Projects.MoveProjectDomainResponse {
         return moveProjectDomainWithRawResponse(
-            clientConfig,
-            idOrName,
-            domain,
-            projectId,
-            teamId,
-            slug,
-            gitBranch,
-            redirect,
-            redirectStatusCode,
-            options
-        ).data
+                clientConfig,
+                idOrName,
+                domain,
+                projectId,
+                teamId,
+                slug,
+                gitBranch,
+                redirect,
+                redirectStatusCode,
+                options,
+            )
+            .data
     }
 
-    /** [moveProjectDomain], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [moveProjectDomain], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun moveProjectDomainWithRawResponse(
         clientConfig: ClientConfig,
         idOrName: String,
@@ -449,7 +500,7 @@ internal object ProjectsMoveProjectDomainOperation {
         gitBranch: String? = null,
         redirect: String? = null,
         redirectStatusCode: MoveProjectDomainRedirectStatusCodeEnum? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Projects.MoveProjectDomainResponse> {
         if (gitBranch != null) {
             Validation.validateLength("gitBranch", gitBranch, Validation.LengthOpts(max = 250))
@@ -461,15 +512,20 @@ internal object ProjectsMoveProjectDomainOperation {
                 "/v1/projects/${SdkClient.encodePathSegment(idOrName, name = "idOrName")}/domains" +
                     "/${SdkClient.encodePathSegment(domain, name = "domain")}/move",
                 config = clientConfig,
-                query = mapOf("teamId" to SdkClient.queryValue(teamId), "slug" to SdkClient.queryValue(slug)),
-                body = SdkClient.bodyMap(
-                    "projectId" to projectId,
-                    "gitBranch" to SdkClient.omitIfNull(gitBranch),
-                    "redirect" to SdkClient.omitIfNull(redirect),
-                    "redirectStatusCode" to
-                            SdkClient.omitIfNull(redirectStatusCode)),
+                query =
+                    mapOf(
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
+                body =
+                    SdkClient.bodyMap(
+                        "projectId" to projectId,
+                        "gitBranch" to SdkClient.omitIfNull(gitBranch),
+                        "redirect" to SdkClient.omitIfNull(redirect),
+                        "redirectStatusCode" to SdkClient.omitIfNull(redirectStatusCode),
+                    ),
                 operationId = "moveProjectDomain",
-                options = options
+                options = options,
             )
         )
     }
@@ -477,11 +533,12 @@ internal object ProjectsMoveProjectDomainOperation {
 
 internal object ProjectsVerifyProjectDomainOperation {
     /**
-     * Verifies a project domain by checking its verification challenge when the domain is not yet verified. Use this
-     * operation after completing one of the challenges associated with the domain.
+     * Verifies a project domain by checking its verification challenge when the domain is not yet
+     * verified. Use this operation after completing one of the challenges associated with the
+     * domain.
      *
-     * Attempts to verify a project domain with `verified = false` by checking the correctness of the project domain's
-     * `verification` challenge.
+     * Attempts to verify a project domain with `verified = false` by checking the correctness of
+     * the project domain's `verification` challenge.
      *
      * @param idOrName The unique project identifier or the project name
      * @param domain The domain name you want to verify
@@ -494,19 +551,30 @@ internal object ProjectsVerifyProjectDomainOperation {
         domain: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Projects.VerifyProjectDomainResponse {
-        return verifyProjectDomainWithRawResponse(clientConfig, idOrName, domain, teamId, slug, options).data
+        return verifyProjectDomainWithRawResponse(
+                clientConfig,
+                idOrName,
+                domain,
+                teamId,
+                slug,
+                options,
+            )
+            .data
     }
 
-    /** [verifyProjectDomain], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [verifyProjectDomain], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun verifyProjectDomainWithRawResponse(
         clientConfig: ClientConfig,
         idOrName: String,
         domain: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Projects.VerifyProjectDomainResponse> {
         return SdkClient.request<Projects.VerifyProjectDomainResponse>(
             SdkClient.RequestSpec(
@@ -514,9 +582,13 @@ internal object ProjectsVerifyProjectDomainOperation {
                 "/v9/projects/${SdkClient.encodePathSegment(idOrName, name = "idOrName")}/domains" +
                     "/${SdkClient.encodePathSegment(domain, name = "domain")}/verify",
                 config = clientConfig,
-                query = mapOf("teamId" to SdkClient.queryValue(teamId), "slug" to SdkClient.queryValue(slug)),
+                query =
+                    mapOf(
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
                 operationId = "verifyProjectDomain",
-                options = options
+                options = options,
             )
         )
     }

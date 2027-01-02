@@ -7,44 +7,29 @@ import com.fasterxml.jackson.annotation.JsonCreator
 import com.fasterxml.jackson.annotation.JsonValue
 import dev.octri.showcase.vercel.SdkResource
 
-/**
- * The member was successfully added to the team.
- */
+/** The member was successfully added to the team. */
 data class InvitedTeamMember(
-    /**
-     * The email of the invited user.
-     */
+    /** The email of the invited user. */
     val email: String,
-    /**
-     * The role used for the invitation
-     */
+    /** The role used for the invitation */
     val role: InvitedTeamMemberRoleEnum,
-    /**
-     * The ID of the invited user
-     */
+    /** The ID of the invited user */
     val uid: String,
-    /**
-     * The username of the invited user
-     */
+    /** The username of the invited user */
     val username: String,
-    /**
-     * The team permissions of the user
-     */
+    /** The team permissions of the user */
     val teamPermissions: List<InvitedTeamMemberTeamPermissionsItemEnum>? = null,
-    /**
-     * The team roles of the user
-     */
-    val teamRoles: List<InvitedTeamMemberTeamRolesItemEnum>? = null
+    /** The team roles of the user */
+    val teamRoles: List<InvitedTeamMemberTeamRolesItemEnum>? = null,
 ) : SdkResource()
 
-/**
- * The role used for the invitation
- */
-class InvitedTeamMemberRoleEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is InvitedTeamMemberRoleEnum && value == other.value
+/** The role used for the invitation */
+class InvitedTeamMemberRoleEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is InvitedTeamMemberRoleEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -59,58 +44,71 @@ class InvitedTeamMemberRoleEnum private constructor(
         @JvmField val VIEWER_FOR_PLUS = InvitedTeamMemberRoleEnum("VIEWER_FOR_PLUS")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = InvitedTeamMemberRoleEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = InvitedTeamMemberRoleEnum(value)
     }
 }
 
-/**
- * The team permissions of the user
- */
-class InvitedTeamMemberTeamPermissionsItemEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The team permissions of the user */
+class InvitedTeamMemberTeamPermissionsItemEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is InvitedTeamMemberTeamPermissionsItemEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val AIGATEWAYBUDGETMANAGER = InvitedTeamMemberTeamPermissionsItemEnum("AiGatewayBudgetManager")
-        @JvmField val AIGATEWAYCREDITS = InvitedTeamMemberTeamPermissionsItemEnum("AiGatewayCredits")
-        @JvmField val AIGATEWAYSETTINGS = InvitedTeamMemberTeamPermissionsItemEnum("AiGatewaySettings")
         @JvmField
-        val AIGATEWAYTRANSCRIPTSMANAGER = InvitedTeamMemberTeamPermissionsItemEnum("AiGatewayTranscriptsManager")
+        val AIGATEWAYBUDGETMANAGER =
+            InvitedTeamMemberTeamPermissionsItemEnum("AiGatewayBudgetManager")
         @JvmField
-        val AIGATEWAYTRANSCRIPTSVIEWER = InvitedTeamMemberTeamPermissionsItemEnum("AiGatewayTranscriptsViewer")
+        val AIGATEWAYCREDITS = InvitedTeamMemberTeamPermissionsItemEnum("AiGatewayCredits")
+        @JvmField
+        val AIGATEWAYSETTINGS = InvitedTeamMemberTeamPermissionsItemEnum("AiGatewaySettings")
+        @JvmField
+        val AIGATEWAYTRANSCRIPTSMANAGER =
+            InvitedTeamMemberTeamPermissionsItemEnum("AiGatewayTranscriptsManager")
+        @JvmField
+        val AIGATEWAYTRANSCRIPTSVIEWER =
+            InvitedTeamMemberTeamPermissionsItemEnum("AiGatewayTranscriptsViewer")
         @JvmField val AIGATEWAYUSER = InvitedTeamMemberTeamPermissionsItemEnum("AiGatewayUser")
-        @JvmField val CONNECTORMANAGER = InvitedTeamMemberTeamPermissionsItemEnum("ConnectorManager")
+        @JvmField
+        val CONNECTORMANAGER = InvitedTeamMemberTeamPermissionsItemEnum("ConnectorManager")
         @JvmField val CREATEPROJECT = InvitedTeamMemberTeamPermissionsItemEnum("CreateProject")
-        @JvmField val ENVVARIABLEMANAGER = InvitedTeamMemberTeamPermissionsItemEnum("EnvVariableManager")
-        @JvmField val ENVIRONMENTMANAGER = InvitedTeamMemberTeamPermissionsItemEnum("EnvironmentManager")
-        @JvmField val FULLPRODUCTIONDEPLOYMENT = InvitedTeamMemberTeamPermissionsItemEnum("FullProductionDeployment")
-        @JvmField val INTEGRATIONMANAGER = InvitedTeamMemberTeamPermissionsItemEnum("IntegrationManager")
+        @JvmField
+        val ENVVARIABLEMANAGER = InvitedTeamMemberTeamPermissionsItemEnum("EnvVariableManager")
+        @JvmField
+        val ENVIRONMENTMANAGER = InvitedTeamMemberTeamPermissionsItemEnum("EnvironmentManager")
+        @JvmField
+        val FULLPRODUCTIONDEPLOYMENT =
+            InvitedTeamMemberTeamPermissionsItemEnum("FullProductionDeployment")
+        @JvmField
+        val INTEGRATIONMANAGER = InvitedTeamMemberTeamPermissionsItemEnum("IntegrationManager")
         @JvmField val ORGADMIN = InvitedTeamMemberTeamPermissionsItemEnum("OrgAdmin")
         @JvmField val ORGVIEWER = InvitedTeamMemberTeamPermissionsItemEnum("OrgViewer")
         @JvmField val USAGEVIEWER = InvitedTeamMemberTeamPermissionsItemEnum("UsageViewer")
         @JvmField val V0BUILDER = InvitedTeamMemberTeamPermissionsItemEnum("V0Builder")
         @JvmField val V0CHATTER = InvitedTeamMemberTeamPermissionsItemEnum("V0Chatter")
         @JvmField val V0VIEWER = InvitedTeamMemberTeamPermissionsItemEnum("V0Viewer")
-        @JvmField val WORKFLOWDECRYPTOR = InvitedTeamMemberTeamPermissionsItemEnum("WorkflowDecryptor")
+        @JvmField
+        val WORKFLOWDECRYPTOR = InvitedTeamMemberTeamPermissionsItemEnum("WorkflowDecryptor")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = InvitedTeamMemberTeamPermissionsItemEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = InvitedTeamMemberTeamPermissionsItemEnum(value)
     }
 }
 
-/**
- * The team roles of the user
- */
-class InvitedTeamMemberTeamRolesItemEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is InvitedTeamMemberTeamRolesItemEnum && value == other.value
+/** The team roles of the user */
+class InvitedTeamMemberTeamRolesItemEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is InvitedTeamMemberTeamRolesItemEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -125,6 +123,7 @@ class InvitedTeamMemberTeamRolesItemEnum private constructor(
         @JvmField val VIEWER_FOR_PLUS = InvitedTeamMemberTeamRolesItemEnum("VIEWER_FOR_PLUS")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = InvitedTeamMemberTeamRolesItemEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = InvitedTeamMemberTeamRolesItemEnum(value)
     }
 }

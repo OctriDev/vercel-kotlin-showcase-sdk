@@ -14,13 +14,17 @@ import com.fasterxml.jackson.databind.ObjectMapper
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 
 /**
- * The number of milliseconds after which the snapshot will expire and be deleted. Defaults to 7 days when neither this
- * field nor the sandbox configuration specifies an expiration. Use 0 for no expiration.
+ * The number of milliseconds after which the snapshot will expire and be deleted. Defaults to 7
+ * days when neither this field nor the sandbox configuration specifies an expiration. Use 0 for no
+ * expiration.
  */
-@JsonDeserialize(using = CreateSandboxesSessionsBySessionIdSnapshotV3BodyExpiration.Deserializer::class)
+@JsonDeserialize(
+    using = CreateSandboxesSessionsBySessionIdSnapshotV3BodyExpiration.Deserializer::class
+)
 sealed interface CreateSandboxesSessionsBySessionIdSnapshotV3BodyExpiration {
     /** Chooses the branch this payload is shaped like. */
-    class Deserializer : JsonDeserializer<CreateSandboxesSessionsBySessionIdSnapshotV3BodyExpiration>() {
+    class Deserializer :
+        JsonDeserializer<CreateSandboxesSessionsBySessionIdSnapshotV3BodyExpiration>() {
         override fun deserialize(
             parser: JsonParser,
             context: DeserializationContext,
@@ -28,20 +32,28 @@ sealed interface CreateSandboxesSessionsBySessionIdSnapshotV3BodyExpiration {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isIntegralNumber -> LongValue(mapper.convertValue(node, object : TypeReference<Long>() {}))
+                node.isIntegralNumber ->
+                    LongValue(mapper.convertValue(node, object : TypeReference<Long>() {}))
                 else -> Value(mapper.convertValue(node, object : TypeReference<Any>() {}))
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Value(@get:JsonValue val value: Any) : CreateSandboxesSessionsBySessionIdSnapshotV3BodyExpiration
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Value(@get:JsonValue val value: Any) :
+        CreateSandboxesSessionsBySessionIdSnapshotV3BodyExpiration
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class LongValue(@get:JsonValue val value: Long) : CreateSandboxesSessionsBySessionIdSnapshotV3BodyExpiration
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class LongValue(@get:JsonValue val value: Long) :
+        CreateSandboxesSessionsBySessionIdSnapshotV3BodyExpiration
 
     companion object {
-        fun of(value: Any): CreateSandboxesSessionsBySessionIdSnapshotV3BodyExpiration = Value(value)
-        fun of(value: Long): CreateSandboxesSessionsBySessionIdSnapshotV3BodyExpiration = LongValue(value)
+        fun of(value: Any): CreateSandboxesSessionsBySessionIdSnapshotV3BodyExpiration =
+            Value(value)
+
+        fun of(value: Long): CreateSandboxesSessionsBySessionIdSnapshotV3BodyExpiration =
+            LongValue(value)
     }
 }

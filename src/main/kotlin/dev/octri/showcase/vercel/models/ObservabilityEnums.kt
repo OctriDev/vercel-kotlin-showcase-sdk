@@ -6,15 +6,14 @@ package dev.octri.showcase.vercel.models
 import com.fasterxml.jackson.annotation.JsonCreator
 import com.fasterxml.jackson.annotation.JsonValue
 
-/**
- * Direction to order grouped results by. Defaults to desc.
- */
-class CreateObservabilityQueryOrderDirectionEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** Direction to order grouped results by. Defaults to desc. */
+class CreateObservabilityQueryOrderDirectionEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is CreateObservabilityQueryOrderDirectionEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -23,6 +22,7 @@ class CreateObservabilityQueryOrderDirectionEnum private constructor(
         @JvmField val DESC = CreateObservabilityQueryOrderDirectionEnum("desc")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CreateObservabilityQueryOrderDirectionEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CreateObservabilityQueryOrderDirectionEnum(value)
     }
 }

@@ -8,9 +8,9 @@ import dev.octri.showcase.vercel.models.PrivateLinkEndpoint
 
 class NetworkingNamespace(private val clientConfig: ClientConfig) {
     /**
-     * Lists Secure Compute networks. Use the inclusion parameters to control whether hosted zones, peering connections,
-     * and associated projects appear in the results, and use `search` to filter networks. The inclusion parameters
-     * default to `true` when omitted.
+     * Lists Secure Compute networks. Use the inclusion parameters to control whether hosted zones,
+     * peering connections, and associated projects appear in the results, and use `search` to
+     * filter networks. The inclusion parameters default to `true` when omitted.
      *
      * Allows to list Secure Compute networks.
      */
@@ -21,7 +21,7 @@ class NetworkingNamespace(private val clientConfig: ClientConfig) {
         search: String? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<Network> {
         return dev.octri.showcase.vercel.methods.Networking.listNetworks(
             clientConfig,
@@ -31,13 +31,14 @@ class NetworkingNamespace(private val clientConfig: ClientConfig) {
             search,
             teamId,
             slug,
-            options
+            options,
         )
     }
 
     /**
-     * Creates a Secure Compute network. Supply `cidr`, `name`, and `region`; optionally provide two AWS availability
-     * zone IDs for the network. A 201 response returns the created network while it is being provisioned.
+     * Creates a Secure Compute network. Supply `cidr`, `name`, and `region`; optionally provide two
+     * AWS availability zone IDs for the network. A 201 response returns the created network while
+     * it is being provisioned.
      *
      * Allows to create a Secure Compute network.
      */
@@ -48,7 +49,7 @@ class NetworkingNamespace(private val clientConfig: ClientConfig) {
         teamId: String? = null,
         slug: String? = null,
         awsAvailabilityZoneIds: List<String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Network {
         return dev.octri.showcase.vercel.methods.Networking.createNetwork(
             clientConfig,
@@ -58,14 +59,14 @@ class NetworkingNamespace(private val clientConfig: ClientConfig) {
             teamId,
             slug,
             awsAvailabilityZoneIds,
-            options
+            options,
         )
     }
 
     /**
-     * Deletes a Secure Compute network by its identifier. Use `networkId` to select the network and the optional team
-     * parameters to make the request on behalf of a team. A 204 response confirms the deletion without returning a
-     * response body.
+     * Deletes a Secure Compute network by its identifier. Use `networkId` to select the network and
+     * the optional team parameters to make the request on behalf of a team. A 204 response confirms
+     * the deletion without returning a response body.
      *
      * Allows to delete a Secure Compute network.
      */
@@ -73,20 +74,21 @@ class NetworkingNamespace(private val clientConfig: ClientConfig) {
         networkId: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return dev.octri.showcase.vercel.methods.Networking.deleteNetwork(
             clientConfig,
             networkId,
             teamId,
             slug,
-            options
+            options,
         )
     }
 
     /**
-     * Updates the name of a Secure Compute network. Supply the new `name` in the request body; the network's other
-     * configuration is not changed by this operation. A 200 response returns the updated network object.
+     * Updates the name of a Secure Compute network. Supply the new `name` in the request body; the
+     * network's other configuration is not changed by this operation. A 200 response returns the
+     * updated network object.
      *
      * Allows to update a Secure Compute network.
      */
@@ -95,7 +97,7 @@ class NetworkingNamespace(private val clientConfig: ClientConfig) {
         name: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Network {
         return dev.octri.showcase.vercel.methods.Networking.updateNetwork(
             clientConfig,
@@ -103,14 +105,14 @@ class NetworkingNamespace(private val clientConfig: ClientConfig) {
             name,
             teamId,
             slug,
-            options
+            options,
         )
     }
 
     /**
-     * Retrieves a Secure Compute network by its identifier. Use `networkId` to select the network and the optional team
-     * parameters to make the request on behalf of a team. The response includes network configuration, status, and
-     * associated-resource metadata.
+     * Retrieves a Secure Compute network by its identifier. Use `networkId` to select the network
+     * and the optional team parameters to make the request on behalf of a team. The response
+     * includes network configuration, status, and associated-resource metadata.
      *
      * Allows to read a Secure Compute network.
      */
@@ -118,15 +120,22 @@ class NetworkingNamespace(private val clientConfig: ClientConfig) {
         networkId: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Network {
-        return dev.octri.showcase.vercel.methods.Networking.readNetwork(clientConfig, networkId, teamId, slug, options)
+        return dev.octri.showcase.vercel.methods.Networking.readNetwork(
+            clientConfig,
+            networkId,
+            teamId,
+            slug,
+            options,
+        )
     }
 
     /**
-     * Creates a PrivateLink endpoint connecting a project to an AWS VPC endpoint service. Supply `projectId`, `name`,
-     * `vercelRegion`, and `awsServiceName`; Advanced Networking must be enabled for the project in the selected Vercel
-     * region. The endpoint is provisioned asynchronously, and the 201 response includes its current status.
+     * Creates a PrivateLink endpoint connecting a project to an AWS VPC endpoint service. Supply
+     * `projectId`, `name`, `vercelRegion`, and `awsServiceName`; Advanced Networking must be
+     * enabled for the project in the selected Vercel region. The endpoint is provisioned
+     * asynchronously, and the 201 response includes its current status.
      *
      * Creates a PrivateLink endpoint for a project.
      */
@@ -138,7 +147,7 @@ class NetworkingNamespace(private val clientConfig: ClientConfig) {
         teamId: String? = null,
         slug: String? = null,
         enablePrivateDns: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): PrivateLinkEndpoint {
         return dev.octri.showcase.vercel.methods.Networking.createPrivateLinkEndpoint(
             clientConfig,
@@ -149,14 +158,14 @@ class NetworkingNamespace(private val clientConfig: ClientConfig) {
             teamId,
             slug,
             enablePrivateDns,
-            options
+            options,
         )
     }
 
     /**
-     * Lists PrivateLink endpoints associated with a project. Supply `projectId` to scope the results, and use the
-     * optional team parameters to make the request on behalf of a team. Each result includes the endpoint's status and
-     * connection details.
+     * Lists PrivateLink endpoints associated with a project. Supply `projectId` to scope the
+     * results, and use the optional team parameters to make the request on behalf of a team. Each
+     * result includes the endpoint's status and connection details.
      *
      * Lists all PrivateLink endpoints for a project.
      */
@@ -164,21 +173,22 @@ class NetworkingNamespace(private val clientConfig: ClientConfig) {
         projectId: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<PrivateLinkEndpoint> {
         return dev.octri.showcase.vercel.methods.Networking.listPrivateLinkEndpoints(
             clientConfig,
             projectId,
             teamId,
             slug,
-            options
+            options,
         )
     }
 
     /**
-     * Retrieves a PrivateLink endpoint for a project. Supply `projectId` and `endpointId` to identify the endpoint, and
-     * use the optional team parameters to make the request on behalf of a team. The response includes endpoint status,
-     * service configuration, and available DNS names.
+     * Retrieves a PrivateLink endpoint for a project. Supply `projectId` and `endpointId` to
+     * identify the endpoint, and use the optional team parameters to make the request on behalf of
+     * a team. The response includes endpoint status, service configuration, and available DNS
+     * names.
      *
      * Reads a single PrivateLink endpoint.
      */
@@ -187,7 +197,7 @@ class NetworkingNamespace(private val clientConfig: ClientConfig) {
         projectId: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): PrivateLinkEndpoint {
         return dev.octri.showcase.vercel.methods.Networking.readPrivateLinkEndpoint(
             clientConfig,
@@ -195,13 +205,13 @@ class NetworkingNamespace(private val clientConfig: ClientConfig) {
             projectId,
             teamId,
             slug,
-            options
+            options,
         )
     }
 
     /**
-     * Deletes a PrivateLink endpoint, including its project connections and installation records. Use this operation
-     * when you no longer need the endpoint or its associated records.
+     * Deletes a PrivateLink endpoint, including its project connections and installation records.
+     * Use this operation when you no longer need the endpoint or its associated records.
      *
      * Deletes a PrivateLink endpoint.
      */
@@ -210,7 +220,7 @@ class NetworkingNamespace(private val clientConfig: ClientConfig) {
         projectId: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return dev.octri.showcase.vercel.methods.Networking.deletePrivateLinkEndpoint(
             clientConfig,
@@ -218,14 +228,14 @@ class NetworkingNamespace(private val clientConfig: ClientConfig) {
             projectId,
             teamId,
             slug,
-            options
+            options,
         )
     }
 
     /**
-     * Updates a PrivateLink endpoint's name or private DNS setting. Supply `name`, `enablePrivateDns`, or both; omitted
-     * values keep their current settings. When `enablePrivateDns` is true, the response includes the endpoint service's
-     * private DNS names.
+     * Updates a PrivateLink endpoint's name or private DNS setting. Supply `name`,
+     * `enablePrivateDns`, or both; omitted values keep their current settings. When
+     * `enablePrivateDns` is true, the response includes the endpoint service's private DNS names.
      *
      * Updates a PrivateLink endpoint (name, privateDns).
      */
@@ -236,7 +246,7 @@ class NetworkingNamespace(private val clientConfig: ClientConfig) {
         slug: String? = null,
         name: String? = null,
         enablePrivateDns: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): PrivateLinkEndpoint {
         return dev.octri.showcase.vercel.methods.Networking.updatePrivateLinkEndpoint(
             clientConfig,
@@ -246,14 +256,14 @@ class NetworkingNamespace(private val clientConfig: ClientConfig) {
             slug,
             name,
             enablePrivateDns,
-            options
+            options,
         )
     }
 
     /**
-     * Configures Static IP settings for a project identified by its ID or name. Set `builds` to control Static IP usage
-     * for builds, or provide `regions` to select up to three regions. Include at least one of these fields to submit a
-     * configuration update.
+     * Configures Static IP settings for a project identified by its ID or name. Set `builds` to
+     * control Static IP usage for builds, or provide `regions` to select up to three regions.
+     * Include at least one of these fields to submit a configuration update.
      *
      * Allows configuring Static IPs for a project
      */
@@ -263,7 +273,7 @@ class NetworkingNamespace(private val clientConfig: ClientConfig) {
         slug: String? = null,
         builds: Boolean? = null,
         regions: List<String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<dev.octri.showcase.vercel.methods.Networking.UpdateStaticIpsResponseItem> {
         return dev.octri.showcase.vercel.methods.Networking.updateStaticIps(
             clientConfig,
@@ -272,19 +282,25 @@ class NetworkingNamespace(private val clientConfig: ClientConfig) {
             slug,
             builds,
             regions,
-            options
+            options,
         )
     }
 
-    /** These operations, each returning its [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * These operations, each returning its [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun withRawResponse(): WithRawResponse = WithRawResponse(clientConfig)
 
-    /** The operations of [NetworkingNamespace], returning the [SdkResponse] envelope around each result. */
+    /**
+     * The operations of [NetworkingNamespace], returning the [SdkResponse] envelope around each
+     * result.
+     */
     class WithRawResponse internal constructor(private val clientConfig: ClientConfig) {
         /**
-         * Lists Secure Compute networks. Use the inclusion parameters to control whether hosted zones, peering
-         * connections, and associated projects appear in the results, and use `search` to filter networks. The
-         * inclusion parameters default to `true` when omitted.
+         * Lists Secure Compute networks. Use the inclusion parameters to control whether hosted
+         * zones, peering connections, and associated projects appear in the results, and use
+         * `search` to filter networks. The inclusion parameters default to `true` when omitted.
          *
          * Allows to list Secure Compute networks.
          */
@@ -295,7 +311,7 @@ class NetworkingNamespace(private val clientConfig: ClientConfig) {
             search: String? = null,
             teamId: String? = null,
             slug: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<List<Network>> {
             return dev.octri.showcase.vercel.methods.Networking.listNetworksWithRawResponse(
                 clientConfig,
@@ -305,14 +321,14 @@ class NetworkingNamespace(private val clientConfig: ClientConfig) {
                 search,
                 teamId,
                 slug,
-                options
+                options,
             )
         }
 
         /**
-         * Creates a Secure Compute network. Supply `cidr`, `name`, and `region`; optionally provide two AWS
-         * availability zone IDs for the network. A 201 response returns the created network while it is being
-         * provisioned.
+         * Creates a Secure Compute network. Supply `cidr`, `name`, and `region`; optionally provide
+         * two AWS availability zone IDs for the network. A 201 response returns the created network
+         * while it is being provisioned.
          *
          * Allows to create a Secure Compute network.
          */
@@ -323,7 +339,7 @@ class NetworkingNamespace(private val clientConfig: ClientConfig) {
             teamId: String? = null,
             slug: String? = null,
             awsAvailabilityZoneIds: List<String>? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Network> {
             return dev.octri.showcase.vercel.methods.Networking.createNetworkWithRawResponse(
                 clientConfig,
@@ -333,14 +349,14 @@ class NetworkingNamespace(private val clientConfig: ClientConfig) {
                 teamId,
                 slug,
                 awsAvailabilityZoneIds,
-                options
+                options,
             )
         }
 
         /**
-         * Deletes a Secure Compute network by its identifier. Use `networkId` to select the network and the optional
-         * team parameters to make the request on behalf of a team. A 204 response confirms the deletion without
-         * returning a response body.
+         * Deletes a Secure Compute network by its identifier. Use `networkId` to select the network
+         * and the optional team parameters to make the request on behalf of a team. A 204 response
+         * confirms the deletion without returning a response body.
          *
          * Allows to delete a Secure Compute network.
          */
@@ -348,20 +364,21 @@ class NetworkingNamespace(private val clientConfig: ClientConfig) {
             networkId: String,
             teamId: String? = null,
             slug: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Unit> {
             return dev.octri.showcase.vercel.methods.Networking.deleteNetworkWithRawResponse(
                 clientConfig,
                 networkId,
                 teamId,
                 slug,
-                options
+                options,
             )
         }
 
         /**
-         * Updates the name of a Secure Compute network. Supply the new `name` in the request body; the network's other
-         * configuration is not changed by this operation. A 200 response returns the updated network object.
+         * Updates the name of a Secure Compute network. Supply the new `name` in the request body;
+         * the network's other configuration is not changed by this operation. A 200 response
+         * returns the updated network object.
          *
          * Allows to update a Secure Compute network.
          */
@@ -370,7 +387,7 @@ class NetworkingNamespace(private val clientConfig: ClientConfig) {
             name: String,
             teamId: String? = null,
             slug: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Network> {
             return dev.octri.showcase.vercel.methods.Networking.updateNetworkWithRawResponse(
                 clientConfig,
@@ -378,14 +395,14 @@ class NetworkingNamespace(private val clientConfig: ClientConfig) {
                 name,
                 teamId,
                 slug,
-                options
+                options,
             )
         }
 
         /**
-         * Retrieves a Secure Compute network by its identifier. Use `networkId` to select the network and the optional
-         * team parameters to make the request on behalf of a team. The response includes network configuration, status,
-         * and associated-resource metadata.
+         * Retrieves a Secure Compute network by its identifier. Use `networkId` to select the
+         * network and the optional team parameters to make the request on behalf of a team. The
+         * response includes network configuration, status, and associated-resource metadata.
          *
          * Allows to read a Secure Compute network.
          */
@@ -393,22 +410,22 @@ class NetworkingNamespace(private val clientConfig: ClientConfig) {
             networkId: String,
             teamId: String? = null,
             slug: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Network> {
             return dev.octri.showcase.vercel.methods.Networking.readNetworkWithRawResponse(
                 clientConfig,
                 networkId,
                 teamId,
                 slug,
-                options
+                options,
             )
         }
 
         /**
-         * Creates a PrivateLink endpoint connecting a project to an AWS VPC endpoint service. Supply `projectId`,
-         * `name`, `vercelRegion`, and `awsServiceName`; Advanced Networking must be enabled for the project in the
-         * selected Vercel region. The endpoint is provisioned asynchronously, and the 201 response includes its current
-         * status.
+         * Creates a PrivateLink endpoint connecting a project to an AWS VPC endpoint service.
+         * Supply `projectId`, `name`, `vercelRegion`, and `awsServiceName`; Advanced Networking
+         * must be enabled for the project in the selected Vercel region. The endpoint is
+         * provisioned asynchronously, and the 201 response includes its current status.
          *
          * Creates a PrivateLink endpoint for a project.
          */
@@ -420,25 +437,26 @@ class NetworkingNamespace(private val clientConfig: ClientConfig) {
             teamId: String? = null,
             slug: String? = null,
             enablePrivateDns: Boolean? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<PrivateLinkEndpoint> {
-            return dev.octri.showcase.vercel.methods.Networking.createPrivateLinkEndpointWithRawResponse(
-                clientConfig,
-                projectId,
-                name,
-                vercelRegion,
-                awsServiceName,
-                teamId,
-                slug,
-                enablePrivateDns,
-                options
-            )
+            return dev.octri.showcase.vercel.methods.Networking
+                .createPrivateLinkEndpointWithRawResponse(
+                    clientConfig,
+                    projectId,
+                    name,
+                    vercelRegion,
+                    awsServiceName,
+                    teamId,
+                    slug,
+                    enablePrivateDns,
+                    options,
+                )
         }
 
         /**
-         * Lists PrivateLink endpoints associated with a project. Supply `projectId` to scope the results, and use the
-         * optional team parameters to make the request on behalf of a team. Each result includes the endpoint's status
-         * and connection details.
+         * Lists PrivateLink endpoints associated with a project. Supply `projectId` to scope the
+         * results, and use the optional team parameters to make the request on behalf of a team.
+         * Each result includes the endpoint's status and connection details.
          *
          * Lists all PrivateLink endpoints for a project.
          */
@@ -446,21 +464,23 @@ class NetworkingNamespace(private val clientConfig: ClientConfig) {
             projectId: String,
             teamId: String? = null,
             slug: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<List<PrivateLinkEndpoint>> {
-            return dev.octri.showcase.vercel.methods.Networking.listPrivateLinkEndpointsWithRawResponse(
-                clientConfig,
-                projectId,
-                teamId,
-                slug,
-                options
-            )
+            return dev.octri.showcase.vercel.methods.Networking
+                .listPrivateLinkEndpointsWithRawResponse(
+                    clientConfig,
+                    projectId,
+                    teamId,
+                    slug,
+                    options,
+                )
         }
 
         /**
-         * Retrieves a PrivateLink endpoint for a project. Supply `projectId` and `endpointId` to identify the endpoint,
-         * and use the optional team parameters to make the request on behalf of a team. The response includes endpoint
-         * status, service configuration, and available DNS names.
+         * Retrieves a PrivateLink endpoint for a project. Supply `projectId` and `endpointId` to
+         * identify the endpoint, and use the optional team parameters to make the request on behalf
+         * of a team. The response includes endpoint status, service configuration, and available
+         * DNS names.
          *
          * Reads a single PrivateLink endpoint.
          */
@@ -469,21 +489,23 @@ class NetworkingNamespace(private val clientConfig: ClientConfig) {
             projectId: String,
             teamId: String? = null,
             slug: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<PrivateLinkEndpoint> {
-            return dev.octri.showcase.vercel.methods.Networking.readPrivateLinkEndpointWithRawResponse(
-                clientConfig,
-                endpointId,
-                projectId,
-                teamId,
-                slug,
-                options
-            )
+            return dev.octri.showcase.vercel.methods.Networking
+                .readPrivateLinkEndpointWithRawResponse(
+                    clientConfig,
+                    endpointId,
+                    projectId,
+                    teamId,
+                    slug,
+                    options,
+                )
         }
 
         /**
-         * Deletes a PrivateLink endpoint, including its project connections and installation records. Use this
-         * operation when you no longer need the endpoint or its associated records.
+         * Deletes a PrivateLink endpoint, including its project connections and installation
+         * records. Use this operation when you no longer need the endpoint or its associated
+         * records.
          *
          * Deletes a PrivateLink endpoint.
          */
@@ -492,22 +514,24 @@ class NetworkingNamespace(private val clientConfig: ClientConfig) {
             projectId: String,
             teamId: String? = null,
             slug: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Unit> {
-            return dev.octri.showcase.vercel.methods.Networking.deletePrivateLinkEndpointWithRawResponse(
-                clientConfig,
-                endpointId,
-                projectId,
-                teamId,
-                slug,
-                options
-            )
+            return dev.octri.showcase.vercel.methods.Networking
+                .deletePrivateLinkEndpointWithRawResponse(
+                    clientConfig,
+                    endpointId,
+                    projectId,
+                    teamId,
+                    slug,
+                    options,
+                )
         }
 
         /**
-         * Updates a PrivateLink endpoint's name or private DNS setting. Supply `name`, `enablePrivateDns`, or both;
-         * omitted values keep their current settings. When `enablePrivateDns` is true, the response includes the
-         * endpoint service's private DNS names.
+         * Updates a PrivateLink endpoint's name or private DNS setting. Supply `name`,
+         * `enablePrivateDns`, or both; omitted values keep their current settings. When
+         * `enablePrivateDns` is true, the response includes the endpoint service's private DNS
+         * names.
          *
          * Updates a PrivateLink endpoint (name, privateDns).
          */
@@ -518,24 +542,25 @@ class NetworkingNamespace(private val clientConfig: ClientConfig) {
             slug: String? = null,
             name: String? = null,
             enablePrivateDns: Boolean? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<PrivateLinkEndpoint> {
-            return dev.octri.showcase.vercel.methods.Networking.updatePrivateLinkEndpointWithRawResponse(
-                clientConfig,
-                endpointId,
-                projectId,
-                teamId,
-                slug,
-                name,
-                enablePrivateDns,
-                options
-            )
+            return dev.octri.showcase.vercel.methods.Networking
+                .updatePrivateLinkEndpointWithRawResponse(
+                    clientConfig,
+                    endpointId,
+                    projectId,
+                    teamId,
+                    slug,
+                    name,
+                    enablePrivateDns,
+                    options,
+                )
         }
 
         /**
-         * Configures Static IP settings for a project identified by its ID or name. Set `builds` to control Static IP
-         * usage for builds, or provide `regions` to select up to three regions. Include at least one of these fields to
-         * submit a configuration update.
+         * Configures Static IP settings for a project identified by its ID or name. Set `builds` to
+         * control Static IP usage for builds, or provide `regions` to select up to three regions.
+         * Include at least one of these fields to submit a configuration update.
          *
          * Allows configuring Static IPs for a project
          */
@@ -545,8 +570,10 @@ class NetworkingNamespace(private val clientConfig: ClientConfig) {
             slug: String? = null,
             builds: Boolean? = null,
             regions: List<String>? = null,
-            options: RequestOptions? = null
-        ): SdkResponse<List<dev.octri.showcase.vercel.methods.Networking.UpdateStaticIpsResponseItem>> {
+            options: RequestOptions? = null,
+        ): SdkResponse<
+            List<dev.octri.showcase.vercel.methods.Networking.UpdateStaticIpsResponseItem>
+        > {
             return dev.octri.showcase.vercel.methods.Networking.updateStaticIpsWithRawResponse(
                 clientConfig,
                 idOrName,
@@ -554,9 +581,8 @@ class NetworkingNamespace(private val clientConfig: ClientConfig) {
                 slug,
                 builds,
                 regions,
-                options
+                options,
             )
         }
-
     }
 }

@@ -15,159 +15,220 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import com.fasterxml.jackson.databind.exc.MismatchedInputException
 import dev.octri.showcase.vercel.SdkResource
 
-class GetOrderResponseDomainsItemRenewalErrorCannotTransferInUntilCodeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class GetOrderResponseDomainsItemRenewalErrorCannotTransferInUntilCodeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is GetOrderResponseDomainsItemRenewalErrorCannotTransferInUntilCodeEnum && value == other.value
+        other is GetOrderResponseDomainsItemRenewalErrorCannotTransferInUntilCodeEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val CANNOT_TRANSFER_IN_UNTIL = GetOrderResponseDomainsItemRenewalErrorCannotTransferInUntilCodeEnum("cannot-transfer-in-until")
+        val CANNOT_TRANSFER_IN_UNTIL =
+            GetOrderResponseDomainsItemRenewalErrorCannotTransferInUntilCodeEnum(
+                "cannot-transfer-in-until"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = GetOrderResponseDomainsItemRenewalErrorCannotTransferInUntilCodeEnum(value)
+        fun fromValue(value: String) =
+            GetOrderResponseDomainsItemRenewalErrorCannotTransferInUntilCodeEnum(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class GetOrderResponseDomainsItemRenewalErrorAccountTransferRequired(
     val code: GetOrderResponseDomainsItemRenewalErrorAccountTransferRequiredCodeEnum
 ) : SdkResource(), GetOrderResponseDomainsItemRenewalError
 
-class GetOrderResponseDomainsItemRenewalErrorAccountTransferRequiredCodeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class GetOrderResponseDomainsItemRenewalErrorAccountTransferRequiredCodeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is GetOrderResponseDomainsItemRenewalErrorAccountTransferRequiredCodeEnum && value == other.value
+        other is GetOrderResponseDomainsItemRenewalErrorAccountTransferRequiredCodeEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val ACCOUNT_TRANSFER_REQUIRED = GetOrderResponseDomainsItemRenewalErrorAccountTransferRequiredCodeEnum("account-transfer-required")
+        val ACCOUNT_TRANSFER_REQUIRED =
+            GetOrderResponseDomainsItemRenewalErrorAccountTransferRequiredCodeEnum(
+                "account-transfer-required"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = GetOrderResponseDomainsItemRenewalErrorAccountTransferRequiredCodeEnum(value)
+        fun fromValue(value: String) =
+            GetOrderResponseDomainsItemRenewalErrorAccountTransferRequiredCodeEnum(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class GetOrderResponseDomainsItemRenewalErrorPriceChange(
     val code: GetOrderResponseDomainsItemRenewalErrorPriceChangeCodeEnum
 ) : SdkResource(), GetOrderResponseDomainsItemRenewalError
 
-class GetOrderResponseDomainsItemRenewalErrorPriceChangeCodeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class GetOrderResponseDomainsItemRenewalErrorPriceChangeCodeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is GetOrderResponseDomainsItemRenewalErrorPriceChangeCodeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val PRICE_CHANGE = GetOrderResponseDomainsItemRenewalErrorPriceChangeCodeEnum("price-change")
+        @JvmField
+        val PRICE_CHANGE =
+            GetOrderResponseDomainsItemRenewalErrorPriceChangeCodeEnum("price-change")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = GetOrderResponseDomainsItemRenewalErrorPriceChangeCodeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            GetOrderResponseDomainsItemRenewalErrorPriceChangeCodeEnum(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class GetOrderResponseDomainsItemRenewalErrorUnavailableLegal(
     val code: GetOrderResponseDomainsItemRenewalErrorUnavailableLegalCodeEnum
 ) : SdkResource(), GetOrderResponseDomainsItemRenewalError
 
-class GetOrderResponseDomainsItemRenewalErrorUnavailableLegalCodeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class GetOrderResponseDomainsItemRenewalErrorUnavailableLegalCodeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is GetOrderResponseDomainsItemRenewalErrorUnavailableLegalCodeEnum && value == other.value
+        other is GetOrderResponseDomainsItemRenewalErrorUnavailableLegalCodeEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val UNAVAILABLE_LEGAL = GetOrderResponseDomainsItemRenewalErrorUnavailableLegalCodeEnum("unavailable-legal")
+        val UNAVAILABLE_LEGAL =
+            GetOrderResponseDomainsItemRenewalErrorUnavailableLegalCodeEnum("unavailable-legal")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = GetOrderResponseDomainsItemRenewalErrorUnavailableLegalCodeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            GetOrderResponseDomainsItemRenewalErrorUnavailableLegalCodeEnum(value)
     }
 }
 
 data class GetOrderResponseDomainsItemRenewalErrorInvalidContactDetails(
-    val invalidField: GetOrderResponseDomainsItemRenewalErrorInvalidContactDetailsInvalidFieldEnum? = null
+    val invalidField:
+        GetOrderResponseDomainsItemRenewalErrorInvalidContactDetailsInvalidFieldEnum? =
+        null
 ) : SdkResource()
 
-class GetOrderResponseDomainsItemRenewalErrorInvalidContactDetailsInvalidFieldEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class GetOrderResponseDomainsItemRenewalErrorInvalidContactDetailsInvalidFieldEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is GetOrderResponseDomainsItemRenewalErrorInvalidContactDetailsInvalidFieldEnum && value == other.value
+        other is GetOrderResponseDomainsItemRenewalErrorInvalidContactDetailsInvalidFieldEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val FIRSTNAME = GetOrderResponseDomainsItemRenewalErrorInvalidContactDetailsInvalidFieldEnum("firstName")
+        val FIRSTNAME =
+            GetOrderResponseDomainsItemRenewalErrorInvalidContactDetailsInvalidFieldEnum(
+                "firstName"
+            )
         @JvmField
-        val LASTNAME = GetOrderResponseDomainsItemRenewalErrorInvalidContactDetailsInvalidFieldEnum("lastName")
-        @JvmField val EMAIL = GetOrderResponseDomainsItemRenewalErrorInvalidContactDetailsInvalidFieldEnum("email")
-        @JvmField val PHONE = GetOrderResponseDomainsItemRenewalErrorInvalidContactDetailsInvalidFieldEnum("phone")
+        val LASTNAME =
+            GetOrderResponseDomainsItemRenewalErrorInvalidContactDetailsInvalidFieldEnum("lastName")
         @JvmField
-        val ADDRESS1 = GetOrderResponseDomainsItemRenewalErrorInvalidContactDetailsInvalidFieldEnum("address1")
+        val EMAIL =
+            GetOrderResponseDomainsItemRenewalErrorInvalidContactDetailsInvalidFieldEnum("email")
         @JvmField
-        val ADDRESS2 = GetOrderResponseDomainsItemRenewalErrorInvalidContactDetailsInvalidFieldEnum("address2")
-        @JvmField val CITY = GetOrderResponseDomainsItemRenewalErrorInvalidContactDetailsInvalidFieldEnum("city")
-        @JvmField val STATE = GetOrderResponseDomainsItemRenewalErrorInvalidContactDetailsInvalidFieldEnum("state")
-        @JvmField val ZIP = GetOrderResponseDomainsItemRenewalErrorInvalidContactDetailsInvalidFieldEnum("zip")
-        @JvmField val COUNTRY = GetOrderResponseDomainsItemRenewalErrorInvalidContactDetailsInvalidFieldEnum("country")
+        val PHONE =
+            GetOrderResponseDomainsItemRenewalErrorInvalidContactDetailsInvalidFieldEnum("phone")
         @JvmField
-        val COMPANYNAME = GetOrderResponseDomainsItemRenewalErrorInvalidContactDetailsInvalidFieldEnum("companyName")
-        @JvmField val FAX = GetOrderResponseDomainsItemRenewalErrorInvalidContactDetailsInvalidFieldEnum("fax")
+        val ADDRESS1 =
+            GetOrderResponseDomainsItemRenewalErrorInvalidContactDetailsInvalidFieldEnum("address1")
+        @JvmField
+        val ADDRESS2 =
+            GetOrderResponseDomainsItemRenewalErrorInvalidContactDetailsInvalidFieldEnum("address2")
+        @JvmField
+        val CITY =
+            GetOrderResponseDomainsItemRenewalErrorInvalidContactDetailsInvalidFieldEnum("city")
+        @JvmField
+        val STATE =
+            GetOrderResponseDomainsItemRenewalErrorInvalidContactDetailsInvalidFieldEnum("state")
+        @JvmField
+        val ZIP =
+            GetOrderResponseDomainsItemRenewalErrorInvalidContactDetailsInvalidFieldEnum("zip")
+        @JvmField
+        val COUNTRY =
+            GetOrderResponseDomainsItemRenewalErrorInvalidContactDetailsInvalidFieldEnum("country")
+        @JvmField
+        val COMPANYNAME =
+            GetOrderResponseDomainsItemRenewalErrorInvalidContactDetailsInvalidFieldEnum(
+                "companyName"
+            )
+        @JvmField
+        val FAX =
+            GetOrderResponseDomainsItemRenewalErrorInvalidContactDetailsInvalidFieldEnum("fax")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = GetOrderResponseDomainsItemRenewalErrorInvalidContactDetailsInvalidFieldEnum(value)
+        fun fromValue(value: String) =
+            GetOrderResponseDomainsItemRenewalErrorInvalidContactDetailsInvalidFieldEnum(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class GetOrderResponseDomainsItemRenewalErrorInvalidContact(
     val code: GetOrderResponseDomainsItemRenewalErrorInvalidContactCodeEnum,
-    val details: GetOrderResponseDomainsItemRenewalErrorInvalidContactDetails
+    val details: GetOrderResponseDomainsItemRenewalErrorInvalidContactDetails,
 ) : SdkResource(), GetOrderResponseDomainsItemRenewalError
 
-class GetOrderResponseDomainsItemRenewalErrorInvalidContactCodeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class GetOrderResponseDomainsItemRenewalErrorInvalidContactCodeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is GetOrderResponseDomainsItemRenewalErrorInvalidContactCodeEnum && value == other.value
+        other is GetOrderResponseDomainsItemRenewalErrorInvalidContactCodeEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val INVALID_CONTACT = GetOrderResponseDomainsItemRenewalErrorInvalidContactCodeEnum("invalid-contact")
+        @JvmField
+        val INVALID_CONTACT =
+            GetOrderResponseDomainsItemRenewalErrorInvalidContactCodeEnum("invalid-contact")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = GetOrderResponseDomainsItemRenewalErrorInvalidContactCodeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            GetOrderResponseDomainsItemRenewalErrorInvalidContactCodeEnum(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class GetOrderResponseDomainsItemRenewalErrorWithStringCode(
     val code: String,
-    val details: Any? = null
+    val details: Any? = null,
 ) : SdkResource(), GetOrderResponseDomainsItemRenewalError
 
 @JsonDeserialize(using = GetOrderResponseDomainsItemRenewalError.Deserializer::class)
@@ -180,25 +241,30 @@ sealed interface GetOrderResponseDomainsItemRenewalError {
         ): GetOrderResponseDomainsItemRenewalError {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val objectTypes: List<Class<out GetOrderResponseDomainsItemRenewalError>> = listOf(
-                GetOrderResponseDomainsItemRenewalErrorUnsupportedLanguageCode::class.java,
-                GetOrderResponseDomainsItemRenewalErrorIncorrectLanguageCode::class.java,
-                GetOrderResponseDomainsItemRenewalErrorClientTransferProhibited::class.java,
-                GetOrderResponseDomainsItemRenewalErrorIncorrectAuthCode::class.java,
-                GetOrderResponseDomainsItemRenewalErrorClaimsNoticeRequired::class.java,
-                GetOrderResponseDomainsItemRenewalErrorCannotTransferInUntil::class.java,
-                GetOrderResponseDomainsItemRenewalErrorAccountTransferRequired::class.java,
-                GetOrderResponseDomainsItemRenewalErrorPriceChange::class.java,
-                GetOrderResponseDomainsItemRenewalErrorUnavailableLegal::class.java,
-                GetOrderResponseDomainsItemRenewalErrorInvalidContact::class.java,
-                GetOrderResponseDomainsItemRenewalErrorWithStringCode::class.java
-            )
-            dev.octri.showcase.vercel.sdkObjectBranch(mapper, node, objectTypes)?.let { return it }
+            val objectTypes: List<Class<out GetOrderResponseDomainsItemRenewalError>> =
+                listOf(
+                    GetOrderResponseDomainsItemRenewalErrorUnsupportedLanguageCode::class.java,
+                    GetOrderResponseDomainsItemRenewalErrorIncorrectLanguageCode::class.java,
+                    GetOrderResponseDomainsItemRenewalErrorClientTransferProhibited::class.java,
+                    GetOrderResponseDomainsItemRenewalErrorIncorrectAuthCode::class.java,
+                    GetOrderResponseDomainsItemRenewalErrorClaimsNoticeRequired::class.java,
+                    GetOrderResponseDomainsItemRenewalErrorCannotTransferInUntil::class.java,
+                    GetOrderResponseDomainsItemRenewalErrorAccountTransferRequired::class.java,
+                    GetOrderResponseDomainsItemRenewalErrorPriceChange::class.java,
+                    GetOrderResponseDomainsItemRenewalErrorUnavailableLegal::class.java,
+                    GetOrderResponseDomainsItemRenewalErrorInvalidContact::class.java,
+                    GetOrderResponseDomainsItemRenewalErrorWithStringCode::class.java,
+                )
+            dev.octri.showcase.vercel.sdkObjectBranch(mapper, node, objectTypes)?.let {
+                return it
+            }
             return when {
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    GetOrderResponseDomainsItemRenewalError::class.java,
-                    "no GetOrderResponseDomainsItemRenewalError branch accepts this payload")
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        GetOrderResponseDomainsItemRenewalError::class.java,
+                        "no GetOrderResponseDomainsItemRenewalError branch accepts this payload",
+                    )
             }
         }
     }
@@ -208,28 +274,35 @@ data class GetOrderResponseDomainsItemTransferErrorUnsupportedLanguageCodeDetail
     val detectedLanguageCode: String
 ) : SdkResource()
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class GetOrderResponseDomainsItemTransferErrorUnsupportedLanguageCode(
     val code: GetOrderResponseDomainsItemTransferErrorUnsupportedLanguageCodeCodeEnum,
-    val details: GetOrderResponseDomainsItemTransferErrorUnsupportedLanguageCodeDetails
+    val details: GetOrderResponseDomainsItemTransferErrorUnsupportedLanguageCodeDetails,
 ) : SdkResource(), GetOrderResponseDomainsItemTransferError
 
-class GetOrderResponseDomainsItemTransferErrorUnsupportedLanguageCodeCodeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class GetOrderResponseDomainsItemTransferErrorUnsupportedLanguageCodeCodeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is GetOrderResponseDomainsItemTransferErrorUnsupportedLanguageCodeCodeEnum && value == other.value
+        other is GetOrderResponseDomainsItemTransferErrorUnsupportedLanguageCodeCodeEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val UNSUPPORTED_LANGUAGE_CODE = GetOrderResponseDomainsItemTransferErrorUnsupportedLanguageCodeCodeEnum("unsupported-language-code")
+        val UNSUPPORTED_LANGUAGE_CODE =
+            GetOrderResponseDomainsItemTransferErrorUnsupportedLanguageCodeCodeEnum(
+                "unsupported-language-code"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = GetOrderResponseDomainsItemTransferErrorUnsupportedLanguageCodeCodeEnum(value)
+        fun fromValue(value: String) =
+            GetOrderResponseDomainsItemTransferErrorUnsupportedLanguageCodeCodeEnum(value)
     }
 }
 
@@ -237,101 +310,126 @@ data class GetOrderResponseDomainsItemTransferErrorIncorrectLanguageCodeDetails(
     val detectedLanguageCode: String
 ) : SdkResource()
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class GetOrderResponseDomainsItemTransferErrorIncorrectLanguageCode(
     val code: GetOrderResponseDomainsItemTransferErrorIncorrectLanguageCodeCodeEnum,
-    val details: GetOrderResponseDomainsItemTransferErrorIncorrectLanguageCodeDetails
+    val details: GetOrderResponseDomainsItemTransferErrorIncorrectLanguageCodeDetails,
 ) : SdkResource(), GetOrderResponseDomainsItemTransferError
 
-class GetOrderResponseDomainsItemTransferErrorIncorrectLanguageCodeCodeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class GetOrderResponseDomainsItemTransferErrorIncorrectLanguageCodeCodeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is GetOrderResponseDomainsItemTransferErrorIncorrectLanguageCodeCodeEnum && value == other.value
+        other is GetOrderResponseDomainsItemTransferErrorIncorrectLanguageCodeCodeEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val INCORRECT_LANGUAGE_CODE = GetOrderResponseDomainsItemTransferErrorIncorrectLanguageCodeCodeEnum("incorrect-language-code")
+        val INCORRECT_LANGUAGE_CODE =
+            GetOrderResponseDomainsItemTransferErrorIncorrectLanguageCodeCodeEnum(
+                "incorrect-language-code"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = GetOrderResponseDomainsItemTransferErrorIncorrectLanguageCodeCodeEnum(value)
+        fun fromValue(value: String) =
+            GetOrderResponseDomainsItemTransferErrorIncorrectLanguageCodeCodeEnum(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class GetOrderResponseDomainsItemTransferErrorClientTransferProhibited(
     val code: GetOrderResponseDomainsItemTransferErrorClientTransferProhibitedCodeEnum
 ) : SdkResource(), GetOrderResponseDomainsItemTransferError
 
-class GetOrderResponseDomainsItemTransferErrorClientTransferProhibitedCodeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class GetOrderResponseDomainsItemTransferErrorClientTransferProhibitedCodeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is GetOrderResponseDomainsItemTransferErrorClientTransferProhibitedCodeEnum && value == other.value
+        other is GetOrderResponseDomainsItemTransferErrorClientTransferProhibitedCodeEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
         val CLIENT_TRANSFER_PROHIBITED =
-            GetOrderResponseDomainsItemTransferErrorClientTransferProhibitedCodeEnum("client-transfer-prohibited")
+            GetOrderResponseDomainsItemTransferErrorClientTransferProhibitedCodeEnum(
+                "client-transfer-prohibited"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = GetOrderResponseDomainsItemTransferErrorClientTransferProhibitedCodeEnum(value)
+        fun fromValue(value: String) =
+            GetOrderResponseDomainsItemTransferErrorClientTransferProhibitedCodeEnum(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class GetOrderResponseDomainsItemTransferErrorIncorrectAuthCode(
     val code: GetOrderResponseDomainsItemTransferErrorIncorrectAuthCodeCodeEnum
 ) : SdkResource(), GetOrderResponseDomainsItemTransferError
 
-class GetOrderResponseDomainsItemTransferErrorIncorrectAuthCodeCodeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class GetOrderResponseDomainsItemTransferErrorIncorrectAuthCodeCodeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is GetOrderResponseDomainsItemTransferErrorIncorrectAuthCodeCodeEnum && value == other.value
+        other is GetOrderResponseDomainsItemTransferErrorIncorrectAuthCodeCodeEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val INCORRECT_AUTH_CODE = GetOrderResponseDomainsItemTransferErrorIncorrectAuthCodeCodeEnum("incorrect-auth-code")
+        val INCORRECT_AUTH_CODE =
+            GetOrderResponseDomainsItemTransferErrorIncorrectAuthCodeCodeEnum("incorrect-auth-code")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = GetOrderResponseDomainsItemTransferErrorIncorrectAuthCodeCodeEnum(value)
+        fun fromValue(value: String) =
+            GetOrderResponseDomainsItemTransferErrorIncorrectAuthCodeCodeEnum(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class GetOrderResponseDomainsItemTransferErrorClaimsNoticeRequired(
     val code: GetOrderResponseDomainsItemTransferErrorClaimsNoticeRequiredCodeEnum
 ) : SdkResource(), GetOrderResponseDomainsItemTransferError
 
-class GetOrderResponseDomainsItemTransferErrorClaimsNoticeRequiredCodeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class GetOrderResponseDomainsItemTransferErrorClaimsNoticeRequiredCodeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is GetOrderResponseDomainsItemTransferErrorClaimsNoticeRequiredCodeEnum && value == other.value
+        other is GetOrderResponseDomainsItemTransferErrorClaimsNoticeRequiredCodeEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val CLAIMS_NOTICE_REQUIRED = GetOrderResponseDomainsItemTransferErrorClaimsNoticeRequiredCodeEnum("claims-notice-required")
+        val CLAIMS_NOTICE_REQUIRED =
+            GetOrderResponseDomainsItemTransferErrorClaimsNoticeRequiredCodeEnum(
+                "claims-notice-required"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = GetOrderResponseDomainsItemTransferErrorClaimsNoticeRequiredCodeEnum(value)
+        fun fromValue(value: String) =
+            GetOrderResponseDomainsItemTransferErrorClaimsNoticeRequiredCodeEnum(value)
     }
 }
 
@@ -339,167 +437,233 @@ data class GetOrderResponseDomainsItemTransferErrorCannotTransferInUntilDetails(
     val numDaysUntilTransferrable: Double
 ) : SdkResource()
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class GetOrderResponseDomainsItemTransferErrorCannotTransferInUntil(
     val code: GetOrderResponseDomainsItemTransferErrorCannotTransferInUntilCodeEnum,
-    val details: GetOrderResponseDomainsItemTransferErrorCannotTransferInUntilDetails
+    val details: GetOrderResponseDomainsItemTransferErrorCannotTransferInUntilDetails,
 ) : SdkResource(), GetOrderResponseDomainsItemTransferError
 
-class GetOrderResponseDomainsItemTransferErrorCannotTransferInUntilCodeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class GetOrderResponseDomainsItemTransferErrorCannotTransferInUntilCodeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is GetOrderResponseDomainsItemTransferErrorCannotTransferInUntilCodeEnum && value == other.value
+        other is GetOrderResponseDomainsItemTransferErrorCannotTransferInUntilCodeEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val CANNOT_TRANSFER_IN_UNTIL = GetOrderResponseDomainsItemTransferErrorCannotTransferInUntilCodeEnum("cannot-transfer-in-until")
+        val CANNOT_TRANSFER_IN_UNTIL =
+            GetOrderResponseDomainsItemTransferErrorCannotTransferInUntilCodeEnum(
+                "cannot-transfer-in-until"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = GetOrderResponseDomainsItemTransferErrorCannotTransferInUntilCodeEnum(value)
+        fun fromValue(value: String) =
+            GetOrderResponseDomainsItemTransferErrorCannotTransferInUntilCodeEnum(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class GetOrderResponseDomainsItemTransferErrorAccountTransferRequired(
     val code: GetOrderResponseDomainsItemTransferErrorAccountTransferRequiredCodeEnum
 ) : SdkResource(), GetOrderResponseDomainsItemTransferError
 
-class GetOrderResponseDomainsItemTransferErrorAccountTransferRequiredCodeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class GetOrderResponseDomainsItemTransferErrorAccountTransferRequiredCodeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is GetOrderResponseDomainsItemTransferErrorAccountTransferRequiredCodeEnum && value == other.value
+        other is GetOrderResponseDomainsItemTransferErrorAccountTransferRequiredCodeEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val ACCOUNT_TRANSFER_REQUIRED = GetOrderResponseDomainsItemTransferErrorAccountTransferRequiredCodeEnum("account-transfer-required")
+        val ACCOUNT_TRANSFER_REQUIRED =
+            GetOrderResponseDomainsItemTransferErrorAccountTransferRequiredCodeEnum(
+                "account-transfer-required"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = GetOrderResponseDomainsItemTransferErrorAccountTransferRequiredCodeEnum(value)
+        fun fromValue(value: String) =
+            GetOrderResponseDomainsItemTransferErrorAccountTransferRequiredCodeEnum(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class GetOrderResponseDomainsItemTransferErrorPriceChange(
     val code: GetOrderResponseDomainsItemTransferErrorPriceChangeCodeEnum
 ) : SdkResource(), GetOrderResponseDomainsItemTransferError
 
-class GetOrderResponseDomainsItemTransferErrorPriceChangeCodeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class GetOrderResponseDomainsItemTransferErrorPriceChangeCodeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is GetOrderResponseDomainsItemTransferErrorPriceChangeCodeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val PRICE_CHANGE = GetOrderResponseDomainsItemTransferErrorPriceChangeCodeEnum("price-change")
+        @JvmField
+        val PRICE_CHANGE =
+            GetOrderResponseDomainsItemTransferErrorPriceChangeCodeEnum("price-change")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = GetOrderResponseDomainsItemTransferErrorPriceChangeCodeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            GetOrderResponseDomainsItemTransferErrorPriceChangeCodeEnum(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class GetOrderResponseDomainsItemTransferErrorUnavailableLegal(
     val code: GetOrderResponseDomainsItemTransferErrorUnavailableLegalCodeEnum
 ) : SdkResource(), GetOrderResponseDomainsItemTransferError
 
-class GetOrderResponseDomainsItemTransferErrorUnavailableLegalCodeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class GetOrderResponseDomainsItemTransferErrorUnavailableLegalCodeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is GetOrderResponseDomainsItemTransferErrorUnavailableLegalCodeEnum && value == other.value
+        other is GetOrderResponseDomainsItemTransferErrorUnavailableLegalCodeEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val UNAVAILABLE_LEGAL = GetOrderResponseDomainsItemTransferErrorUnavailableLegalCodeEnum("unavailable-legal")
+        val UNAVAILABLE_LEGAL =
+            GetOrderResponseDomainsItemTransferErrorUnavailableLegalCodeEnum("unavailable-legal")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = GetOrderResponseDomainsItemTransferErrorUnavailableLegalCodeEnum(value)
+        fun fromValue(value: String) =
+            GetOrderResponseDomainsItemTransferErrorUnavailableLegalCodeEnum(value)
     }
 }
 
 data class GetOrderResponseDomainsItemTransferErrorInvalidContactDetails(
-    val invalidField: GetOrderResponseDomainsItemTransferErrorInvalidContactDetailsInvalidFieldEnum? = null
+    val invalidField:
+        GetOrderResponseDomainsItemTransferErrorInvalidContactDetailsInvalidFieldEnum? =
+        null
 ) : SdkResource()
 
-class GetOrderResponseDomainsItemTransferErrorInvalidContactDetailsInvalidFieldEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class GetOrderResponseDomainsItemTransferErrorInvalidContactDetailsInvalidFieldEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is GetOrderResponseDomainsItemTransferErrorInvalidContactDetailsInvalidFieldEnum && value == other.value
+        other is GetOrderResponseDomainsItemTransferErrorInvalidContactDetailsInvalidFieldEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val FIRSTNAME = GetOrderResponseDomainsItemTransferErrorInvalidContactDetailsInvalidFieldEnum("firstName")
+        val FIRSTNAME =
+            GetOrderResponseDomainsItemTransferErrorInvalidContactDetailsInvalidFieldEnum(
+                "firstName"
+            )
         @JvmField
-        val LASTNAME = GetOrderResponseDomainsItemTransferErrorInvalidContactDetailsInvalidFieldEnum("lastName")
-        @JvmField val EMAIL = GetOrderResponseDomainsItemTransferErrorInvalidContactDetailsInvalidFieldEnum("email")
-        @JvmField val PHONE = GetOrderResponseDomainsItemTransferErrorInvalidContactDetailsInvalidFieldEnum("phone")
+        val LASTNAME =
+            GetOrderResponseDomainsItemTransferErrorInvalidContactDetailsInvalidFieldEnum(
+                "lastName"
+            )
         @JvmField
-        val ADDRESS1 = GetOrderResponseDomainsItemTransferErrorInvalidContactDetailsInvalidFieldEnum("address1")
+        val EMAIL =
+            GetOrderResponseDomainsItemTransferErrorInvalidContactDetailsInvalidFieldEnum("email")
         @JvmField
-        val ADDRESS2 = GetOrderResponseDomainsItemTransferErrorInvalidContactDetailsInvalidFieldEnum("address2")
-        @JvmField val CITY = GetOrderResponseDomainsItemTransferErrorInvalidContactDetailsInvalidFieldEnum("city")
-        @JvmField val STATE = GetOrderResponseDomainsItemTransferErrorInvalidContactDetailsInvalidFieldEnum("state")
-        @JvmField val ZIP = GetOrderResponseDomainsItemTransferErrorInvalidContactDetailsInvalidFieldEnum("zip")
-        @JvmField val COUNTRY = GetOrderResponseDomainsItemTransferErrorInvalidContactDetailsInvalidFieldEnum("country")
+        val PHONE =
+            GetOrderResponseDomainsItemTransferErrorInvalidContactDetailsInvalidFieldEnum("phone")
         @JvmField
-        val COMPANYNAME = GetOrderResponseDomainsItemTransferErrorInvalidContactDetailsInvalidFieldEnum("companyName")
-        @JvmField val FAX = GetOrderResponseDomainsItemTransferErrorInvalidContactDetailsInvalidFieldEnum("fax")
+        val ADDRESS1 =
+            GetOrderResponseDomainsItemTransferErrorInvalidContactDetailsInvalidFieldEnum(
+                "address1"
+            )
+        @JvmField
+        val ADDRESS2 =
+            GetOrderResponseDomainsItemTransferErrorInvalidContactDetailsInvalidFieldEnum(
+                "address2"
+            )
+        @JvmField
+        val CITY =
+            GetOrderResponseDomainsItemTransferErrorInvalidContactDetailsInvalidFieldEnum("city")
+        @JvmField
+        val STATE =
+            GetOrderResponseDomainsItemTransferErrorInvalidContactDetailsInvalidFieldEnum("state")
+        @JvmField
+        val ZIP =
+            GetOrderResponseDomainsItemTransferErrorInvalidContactDetailsInvalidFieldEnum("zip")
+        @JvmField
+        val COUNTRY =
+            GetOrderResponseDomainsItemTransferErrorInvalidContactDetailsInvalidFieldEnum("country")
+        @JvmField
+        val COMPANYNAME =
+            GetOrderResponseDomainsItemTransferErrorInvalidContactDetailsInvalidFieldEnum(
+                "companyName"
+            )
+        @JvmField
+        val FAX =
+            GetOrderResponseDomainsItemTransferErrorInvalidContactDetailsInvalidFieldEnum("fax")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = GetOrderResponseDomainsItemTransferErrorInvalidContactDetailsInvalidFieldEnum(value)
+        fun fromValue(value: String) =
+            GetOrderResponseDomainsItemTransferErrorInvalidContactDetailsInvalidFieldEnum(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class GetOrderResponseDomainsItemTransferErrorInvalidContact(
     val code: GetOrderResponseDomainsItemTransferErrorInvalidContactCodeEnum,
-    val details: GetOrderResponseDomainsItemTransferErrorInvalidContactDetails
+    val details: GetOrderResponseDomainsItemTransferErrorInvalidContactDetails,
 ) : SdkResource(), GetOrderResponseDomainsItemTransferError
 
-class GetOrderResponseDomainsItemTransferErrorInvalidContactCodeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class GetOrderResponseDomainsItemTransferErrorInvalidContactCodeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is GetOrderResponseDomainsItemTransferErrorInvalidContactCodeEnum && value == other.value
+        other is GetOrderResponseDomainsItemTransferErrorInvalidContactCodeEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val INVALID_CONTACT = GetOrderResponseDomainsItemTransferErrorInvalidContactCodeEnum("invalid-contact")
+        val INVALID_CONTACT =
+            GetOrderResponseDomainsItemTransferErrorInvalidContactCodeEnum("invalid-contact")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = GetOrderResponseDomainsItemTransferErrorInvalidContactCodeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            GetOrderResponseDomainsItemTransferErrorInvalidContactCodeEnum(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class GetOrderResponseDomainsItemTransferErrorWithStringCode(
     val code: String,
-    val details: Any? = null
+    val details: Any? = null,
 ) : SdkResource(), GetOrderResponseDomainsItemTransferError
 
 @JsonDeserialize(using = GetOrderResponseDomainsItemTransferError.Deserializer::class)
@@ -512,41 +676,48 @@ sealed interface GetOrderResponseDomainsItemTransferError {
         ): GetOrderResponseDomainsItemTransferError {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val objectTypes: List<Class<out GetOrderResponseDomainsItemTransferError>> = listOf(
-                GetOrderResponseDomainsItemTransferErrorUnsupportedLanguageCode::class.java,
-                GetOrderResponseDomainsItemTransferErrorIncorrectLanguageCode::class.java,
-                GetOrderResponseDomainsItemTransferErrorClientTransferProhibited::class.java,
-                GetOrderResponseDomainsItemTransferErrorIncorrectAuthCode::class.java,
-                GetOrderResponseDomainsItemTransferErrorClaimsNoticeRequired::class.java,
-                GetOrderResponseDomainsItemTransferErrorCannotTransferInUntil::class.java,
-                GetOrderResponseDomainsItemTransferErrorAccountTransferRequired::class.java,
-                GetOrderResponseDomainsItemTransferErrorPriceChange::class.java,
-                GetOrderResponseDomainsItemTransferErrorUnavailableLegal::class.java,
-                GetOrderResponseDomainsItemTransferErrorInvalidContact::class.java,
-                GetOrderResponseDomainsItemTransferErrorWithStringCode::class.java
-            )
-            dev.octri.showcase.vercel.sdkObjectBranch(mapper, node, objectTypes)?.let { return it }
+            val objectTypes: List<Class<out GetOrderResponseDomainsItemTransferError>> =
+                listOf(
+                    GetOrderResponseDomainsItemTransferErrorUnsupportedLanguageCode::class.java,
+                    GetOrderResponseDomainsItemTransferErrorIncorrectLanguageCode::class.java,
+                    GetOrderResponseDomainsItemTransferErrorClientTransferProhibited::class.java,
+                    GetOrderResponseDomainsItemTransferErrorIncorrectAuthCode::class.java,
+                    GetOrderResponseDomainsItemTransferErrorClaimsNoticeRequired::class.java,
+                    GetOrderResponseDomainsItemTransferErrorCannotTransferInUntil::class.java,
+                    GetOrderResponseDomainsItemTransferErrorAccountTransferRequired::class.java,
+                    GetOrderResponseDomainsItemTransferErrorPriceChange::class.java,
+                    GetOrderResponseDomainsItemTransferErrorUnavailableLegal::class.java,
+                    GetOrderResponseDomainsItemTransferErrorInvalidContact::class.java,
+                    GetOrderResponseDomainsItemTransferErrorWithStringCode::class.java,
+                )
+            dev.octri.showcase.vercel.sdkObjectBranch(mapper, node, objectTypes)?.let {
+                return it
+            }
             return when {
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    GetOrderResponseDomainsItemTransferError::class.java,
-                    "no GetOrderResponseDomainsItemTransferError branch accepts this payload")
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        GetOrderResponseDomainsItemTransferError::class.java,
+                        "no GetOrderResponseDomainsItemTransferError branch accepts this payload",
+                    )
             }
         }
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class GetOrderResponseErrorPaymentFailed(
     val code: GetOrderResponseErrorPaymentFailedCodeEnum
 ) : SdkResource(), GetOrderResponseError
 
-class GetOrderResponseErrorPaymentFailedCodeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class GetOrderResponseErrorPaymentFailedCodeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is GetOrderResponseErrorPaymentFailedCodeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -554,30 +725,33 @@ class GetOrderResponseErrorPaymentFailedCodeEnum private constructor(
         @JvmField val PAYMENT_FAILED = GetOrderResponseErrorPaymentFailedCodeEnum("payment-failed")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = GetOrderResponseErrorPaymentFailedCodeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = GetOrderResponseErrorPaymentFailedCodeEnum(value)
     }
 }
 
 data class GetOrderResponseErrorTldOutageDetailsTldsItem(
     val tldName: String,
-    val endsAt: String
+    val endsAt: String,
 ) : SdkResource()
 
 data class GetOrderResponseErrorTldOutageDetails(
     val tlds: List<GetOrderResponseErrorTldOutageDetailsTldsItem>
 ) : SdkResource()
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class GetOrderResponseErrorTldOutage(
     val code: GetOrderResponseErrorTldOutageCodeEnum,
-    val details: GetOrderResponseErrorTldOutageDetails
+    val details: GetOrderResponseErrorTldOutageDetails,
 ) : SdkResource(), GetOrderResponseError
 
-class GetOrderResponseErrorTldOutageCodeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is GetOrderResponseErrorTldOutageCodeEnum && value == other.value
+class GetOrderResponseErrorTldOutageCodeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is GetOrderResponseErrorTldOutageCodeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -585,27 +759,30 @@ class GetOrderResponseErrorTldOutageCodeEnum private constructor(
         @JvmField val TLD_OUTAGE = GetOrderResponseErrorTldOutageCodeEnum("tld-outage")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = GetOrderResponseErrorTldOutageCodeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = GetOrderResponseErrorTldOutageCodeEnum(value)
     }
 }
 
 data class GetOrderResponseErrorPriceMismatchDetails(
     val expectedPrice: Double,
-    val actualPrice: Double? = null
+    val actualPrice: Double? = null,
 ) : SdkResource()
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class GetOrderResponseErrorPriceMismatch(
     val code: GetOrderResponseErrorPriceMismatchCodeEnum,
-    val details: GetOrderResponseErrorPriceMismatchDetails
+    val details: GetOrderResponseErrorPriceMismatchDetails,
 ) : SdkResource(), GetOrderResponseError
 
-class GetOrderResponseErrorPriceMismatchCodeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class GetOrderResponseErrorPriceMismatchCodeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is GetOrderResponseErrorPriceMismatchCodeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -613,61 +790,71 @@ class GetOrderResponseErrorPriceMismatchCodeEnum private constructor(
         @JvmField val PRICE_MISMATCH = GetOrderResponseErrorPriceMismatchCodeEnum("price-mismatch")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = GetOrderResponseErrorPriceMismatchCodeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = GetOrderResponseErrorPriceMismatchCodeEnum(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class GetOrderResponseErrorUnexpectedError(
     val code: GetOrderResponseErrorUnexpectedErrorCodeEnum
 ) : SdkResource(), GetOrderResponseError
 
-class GetOrderResponseErrorUnexpectedErrorCodeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class GetOrderResponseErrorUnexpectedErrorCodeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is GetOrderResponseErrorUnexpectedErrorCodeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val UNEXPECTED_ERROR = GetOrderResponseErrorUnexpectedErrorCodeEnum("unexpected-error")
+        @JvmField
+        val UNEXPECTED_ERROR = GetOrderResponseErrorUnexpectedErrorCodeEnum("unexpected-error")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = GetOrderResponseErrorUnexpectedErrorCodeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = GetOrderResponseErrorUnexpectedErrorCodeEnum(value)
     }
 }
 
 data class GetOrderResponseErrorClaimsRequiredDetails(
     val message: String,
-    val domainNames: List<String>
+    val domainNames: List<String>,
 ) : SdkResource()
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class GetOrderResponseErrorClaimsRequired(
     val code: GetOrderResponseErrorClaimsRequiredCodeEnum,
-    val details: GetOrderResponseErrorClaimsRequiredDetails
+    val details: GetOrderResponseErrorClaimsRequiredDetails,
 ) : SdkResource(), GetOrderResponseError
 
-class GetOrderResponseErrorClaimsRequiredCodeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class GetOrderResponseErrorClaimsRequiredCodeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is GetOrderResponseErrorClaimsRequiredCodeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val CLAIMS_REQUIRED = GetOrderResponseErrorClaimsRequiredCodeEnum("claims-required")
+        @JvmField
+        val CLAIMS_REQUIRED = GetOrderResponseErrorClaimsRequiredCodeEnum("claims-required")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = GetOrderResponseErrorClaimsRequiredCodeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = GetOrderResponseErrorClaimsRequiredCodeEnum(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class GetOrderResponseErrorDomainMismatch(
     val code: GetOrderResponseErrorDomainMismatchCodeEnum
 ) : SdkResource(), GetOrderResponseError

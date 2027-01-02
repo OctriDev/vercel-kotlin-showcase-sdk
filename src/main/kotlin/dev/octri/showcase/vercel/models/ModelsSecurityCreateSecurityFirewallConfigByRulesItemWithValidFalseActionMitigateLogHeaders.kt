@@ -15,11 +15,16 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import com.fasterxml.jackson.databind.exc.MismatchedInputException
 
 @JsonDeserialize(
-    using = CreateSecurityFirewallConfigByConfigVersionActivateResponseRulesItemWithValidFalseActionMitigateLogHeaders.Deserializer::class
+    using =
+        CreateSecurityFirewallConfigByConfigVersionActivateResponseRulesItemWithValidFalseActionMitigateLogHeaders
+            .Deserializer::class
 )
 sealed interface CreateSecurityFirewallConfigByConfigVersionActivateResponseRulesItemWithValidFalseActionMitigateLogHeaders {
     /** Chooses the branch this payload is shaped like. */
-    class Deserializer : JsonDeserializer<CreateSecurityFirewallConfigByConfigVersionActivateResponseRulesItemWithValidFalseActionMitigateLogHeaders>() {
+    class Deserializer :
+        JsonDeserializer<
+            CreateSecurityFirewallConfigByConfigVersionActivateResponseRulesItemWithValidFalseActionMitigateLogHeaders
+        >() {
         override fun deserialize(
             parser: JsonParser,
             context: DeserializationContext,
@@ -27,36 +32,55 @@ sealed interface CreateSecurityFirewallConfigByConfigVersionActivateResponseRule
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isArray -> ListValue(mapper.convertValue(node, object : TypeReference<List<String>>() {}))
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    CreateSecurityFirewallConfigByConfigVersionActivateResponseRulesItemWithValidFalseActionMitigateLogHeaders::class.java,
-                    "no CreateSecurityFirewallConfigByConfigVersionActivateResponseRulesItemWithValidFalseActionMitigateLogHeaders branch accepts this payload")
+                node.isArray ->
+                    ListValue(mapper.convertValue(node, object : TypeReference<List<String>>() {}))
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        CreateSecurityFirewallConfigByConfigVersionActivateResponseRulesItemWithValidFalseActionMitigateLogHeaders::class
+                            .java,
+                        "no CreateSecurityFirewallConfigByConfigVersionActivateResponseRulesItemWithValidFalseActionMitigateLogHeaders branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class ListValue(@get:JsonValue val value: List<String>) : CreateSecurityFirewallConfigByConfigVersionActivateResponseRulesItemWithValidFalseActionMitigateLogHeaders
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class ListValue(@get:JsonValue val value: List<String>) :
+        CreateSecurityFirewallConfigByConfigVersionActivateResponseRulesItemWithValidFalseActionMitigateLogHeaders
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class StringValue(@get:JsonValue val value: String) : CreateSecurityFirewallConfigByConfigVersionActivateResponseRulesItemWithValidFalseActionMitigateLogHeaders
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class StringValue(@get:JsonValue val value: String) :
+        CreateSecurityFirewallConfigByConfigVersionActivateResponseRulesItemWithValidFalseActionMitigateLogHeaders
 
     companion object {
-        fun of(value: List<String>): CreateSecurityFirewallConfigByConfigVersionActivateResponseRulesItemWithValidFalseActionMitigateLogHeaders =
+        fun of(
+            value: List<String>
+        ): CreateSecurityFirewallConfigByConfigVersionActivateResponseRulesItemWithValidFalseActionMitigateLogHeaders =
             ListValue(value)
-        fun of(value: String): CreateSecurityFirewallConfigByConfigVersionActivateResponseRulesItemWithValidFalseActionMitigateLogHeaders =
+
+        fun of(
+            value: String
+        ): CreateSecurityFirewallConfigByConfigVersionActivateResponseRulesItemWithValidFalseActionMitigateLogHeaders =
             StringValue(value)
     }
 }
 
 @JsonDeserialize(
-    using = CreateSecurityFirewallConfigByConfigVersionActivateRulesWithValidFalseConditionGroupConditionsItemValue.Deserializer::class
+    using =
+        CreateSecurityFirewallConfigByConfigVersionActivateRulesWithValidFalseConditionGroupConditionsItemValue
+            .Deserializer::class
 )
 sealed interface CreateSecurityFirewallConfigByConfigVersionActivateRulesWithValidFalseConditionGroupConditionsItemValue {
     /** Chooses the branch this payload is shaped like. */
-    class Deserializer : JsonDeserializer<CreateSecurityFirewallConfigByConfigVersionActivateRulesWithValidFalseConditionGroupConditionsItemValue>() {
+    class Deserializer :
+        JsonDeserializer<
+            CreateSecurityFirewallConfigByConfigVersionActivateRulesWithValidFalseConditionGroupConditionsItemValue
+        >() {
         override fun deserialize(
             parser: JsonParser,
             context: DeserializationContext,
@@ -64,42 +88,67 @@ sealed interface CreateSecurityFirewallConfigByConfigVersionActivateRulesWithVal
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                node.isNumber -> DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
-                node.isArray -> ListValue(mapper.convertValue(node, object : TypeReference<List<String>>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    CreateSecurityFirewallConfigByConfigVersionActivateRulesWithValidFalseConditionGroupConditionsItemValue::class.java,
-                    "no CreateSecurityFirewallConfigByConfigVersionActivateRulesWithValidFalseConditionGroupConditionsItemValue branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                node.isNumber ->
+                    DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
+                node.isArray ->
+                    ListValue(mapper.convertValue(node, object : TypeReference<List<String>>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        CreateSecurityFirewallConfigByConfigVersionActivateRulesWithValidFalseConditionGroupConditionsItemValue::class
+                            .java,
+                        "no CreateSecurityFirewallConfigByConfigVersionActivateRulesWithValidFalseConditionGroupConditionsItemValue branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class StringValue(@get:JsonValue val value: String) : CreateSecurityFirewallConfigByConfigVersionActivateRulesWithValidFalseConditionGroupConditionsItemValue
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class StringValue(@get:JsonValue val value: String) :
+        CreateSecurityFirewallConfigByConfigVersionActivateRulesWithValidFalseConditionGroupConditionsItemValue
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class DoubleValue(@get:JsonValue val value: Double) : CreateSecurityFirewallConfigByConfigVersionActivateRulesWithValidFalseConditionGroupConditionsItemValue
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class DoubleValue(@get:JsonValue val value: Double) :
+        CreateSecurityFirewallConfigByConfigVersionActivateRulesWithValidFalseConditionGroupConditionsItemValue
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class ListValue(@get:JsonValue val value: List<String>) : CreateSecurityFirewallConfigByConfigVersionActivateRulesWithValidFalseConditionGroupConditionsItemValue
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class ListValue(@get:JsonValue val value: List<String>) :
+        CreateSecurityFirewallConfigByConfigVersionActivateRulesWithValidFalseConditionGroupConditionsItemValue
 
     companion object {
-        fun of(value: String): CreateSecurityFirewallConfigByConfigVersionActivateRulesWithValidFalseConditionGroupConditionsItemValue =
+        fun of(
+            value: String
+        ): CreateSecurityFirewallConfigByConfigVersionActivateRulesWithValidFalseConditionGroupConditionsItemValue =
             StringValue(value)
-        fun of(value: Double): CreateSecurityFirewallConfigByConfigVersionActivateRulesWithValidFalseConditionGroupConditionsItemValue =
+
+        fun of(
+            value: Double
+        ): CreateSecurityFirewallConfigByConfigVersionActivateRulesWithValidFalseConditionGroupConditionsItemValue =
             DoubleValue(value)
-        fun of(value: List<String>): CreateSecurityFirewallConfigByConfigVersionActivateRulesWithValidFalseConditionGroupConditionsItemValue =
+
+        fun of(
+            value: List<String>
+        ): CreateSecurityFirewallConfigByConfigVersionActivateRulesWithValidFalseConditionGroupConditionsItemValue =
             ListValue(value)
     }
 }
 
 @JsonDeserialize(
-    using = CreateSecurityFirewallConfigByConfigVersionActivateResponseRulesItemWithValidTrueActionMitigateLogHeaders.Deserializer::class
+    using =
+        CreateSecurityFirewallConfigByConfigVersionActivateResponseRulesItemWithValidTrueActionMitigateLogHeaders
+            .Deserializer::class
 )
 sealed interface CreateSecurityFirewallConfigByConfigVersionActivateResponseRulesItemWithValidTrueActionMitigateLogHeaders {
     /** Chooses the branch this payload is shaped like. */
-    class Deserializer : JsonDeserializer<CreateSecurityFirewallConfigByConfigVersionActivateResponseRulesItemWithValidTrueActionMitigateLogHeaders>() {
+    class Deserializer :
+        JsonDeserializer<
+            CreateSecurityFirewallConfigByConfigVersionActivateResponseRulesItemWithValidTrueActionMitigateLogHeaders
+        >() {
         override fun deserialize(
             parser: JsonParser,
             context: DeserializationContext,
@@ -107,36 +156,55 @@ sealed interface CreateSecurityFirewallConfigByConfigVersionActivateResponseRule
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isArray -> ListValue(mapper.convertValue(node, object : TypeReference<List<String>>() {}))
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    CreateSecurityFirewallConfigByConfigVersionActivateResponseRulesItemWithValidTrueActionMitigateLogHeaders::class.java,
-                    "no CreateSecurityFirewallConfigByConfigVersionActivateResponseRulesItemWithValidTrueActionMitigateLogHeaders branch accepts this payload")
+                node.isArray ->
+                    ListValue(mapper.convertValue(node, object : TypeReference<List<String>>() {}))
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        CreateSecurityFirewallConfigByConfigVersionActivateResponseRulesItemWithValidTrueActionMitigateLogHeaders::class
+                            .java,
+                        "no CreateSecurityFirewallConfigByConfigVersionActivateResponseRulesItemWithValidTrueActionMitigateLogHeaders branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class ListValue(@get:JsonValue val value: List<String>) : CreateSecurityFirewallConfigByConfigVersionActivateResponseRulesItemWithValidTrueActionMitigateLogHeaders
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class ListValue(@get:JsonValue val value: List<String>) :
+        CreateSecurityFirewallConfigByConfigVersionActivateResponseRulesItemWithValidTrueActionMitigateLogHeaders
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class StringValue(@get:JsonValue val value: String) : CreateSecurityFirewallConfigByConfigVersionActivateResponseRulesItemWithValidTrueActionMitigateLogHeaders
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class StringValue(@get:JsonValue val value: String) :
+        CreateSecurityFirewallConfigByConfigVersionActivateResponseRulesItemWithValidTrueActionMitigateLogHeaders
 
     companion object {
-        fun of(value: List<String>): CreateSecurityFirewallConfigByConfigVersionActivateResponseRulesItemWithValidTrueActionMitigateLogHeaders =
+        fun of(
+            value: List<String>
+        ): CreateSecurityFirewallConfigByConfigVersionActivateResponseRulesItemWithValidTrueActionMitigateLogHeaders =
             ListValue(value)
-        fun of(value: String): CreateSecurityFirewallConfigByConfigVersionActivateResponseRulesItemWithValidTrueActionMitigateLogHeaders =
+
+        fun of(
+            value: String
+        ): CreateSecurityFirewallConfigByConfigVersionActivateResponseRulesItemWithValidTrueActionMitigateLogHeaders =
             StringValue(value)
     }
 }
 
 @JsonDeserialize(
-    using = CreateSecurityFirewallConfigByConfigVersionActivateResponseRulesWithValidTrueConditionGroupConditionsItemValue.Deserializer::class
+    using =
+        CreateSecurityFirewallConfigByConfigVersionActivateResponseRulesWithValidTrueConditionGroupConditionsItemValue
+            .Deserializer::class
 )
 sealed interface CreateSecurityFirewallConfigByConfigVersionActivateResponseRulesWithValidTrueConditionGroupConditionsItemValue {
     /** Chooses the branch this payload is shaped like. */
-    class Deserializer : JsonDeserializer<CreateSecurityFirewallConfigByConfigVersionActivateResponseRulesWithValidTrueConditionGroupConditionsItemValue>() {
+    class Deserializer :
+        JsonDeserializer<
+            CreateSecurityFirewallConfigByConfigVersionActivateResponseRulesWithValidTrueConditionGroupConditionsItemValue
+        >() {
         override fun deserialize(
             parser: JsonParser,
             context: DeserializationContext,
@@ -144,32 +212,52 @@ sealed interface CreateSecurityFirewallConfigByConfigVersionActivateResponseRule
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                node.isNumber -> DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
-                node.isArray -> ListValue(mapper.convertValue(node, object : TypeReference<List<String>>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    CreateSecurityFirewallConfigByConfigVersionActivateResponseRulesWithValidTrueConditionGroupConditionsItemValue::class.java,
-                    "no CreateSecurityFirewallConfigByConfigVersionActivateResponseRulesWithValidTrueConditionGroupConditionsItemValue branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                node.isNumber ->
+                    DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
+                node.isArray ->
+                    ListValue(mapper.convertValue(node, object : TypeReference<List<String>>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        CreateSecurityFirewallConfigByConfigVersionActivateResponseRulesWithValidTrueConditionGroupConditionsItemValue::class
+                            .java,
+                        "no CreateSecurityFirewallConfigByConfigVersionActivateResponseRulesWithValidTrueConditionGroupConditionsItemValue branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class StringValue(@get:JsonValue val value: String) : CreateSecurityFirewallConfigByConfigVersionActivateResponseRulesWithValidTrueConditionGroupConditionsItemValue
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class StringValue(@get:JsonValue val value: String) :
+        CreateSecurityFirewallConfigByConfigVersionActivateResponseRulesWithValidTrueConditionGroupConditionsItemValue
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class DoubleValue(@get:JsonValue val value: Double) : CreateSecurityFirewallConfigByConfigVersionActivateResponseRulesWithValidTrueConditionGroupConditionsItemValue
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class DoubleValue(@get:JsonValue val value: Double) :
+        CreateSecurityFirewallConfigByConfigVersionActivateResponseRulesWithValidTrueConditionGroupConditionsItemValue
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class ListValue(@get:JsonValue val value: List<String>) : CreateSecurityFirewallConfigByConfigVersionActivateResponseRulesWithValidTrueConditionGroupConditionsItemValue
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class ListValue(@get:JsonValue val value: List<String>) :
+        CreateSecurityFirewallConfigByConfigVersionActivateResponseRulesWithValidTrueConditionGroupConditionsItemValue
 
     companion object {
-        fun of(value: String): CreateSecurityFirewallConfigByConfigVersionActivateResponseRulesWithValidTrueConditionGroupConditionsItemValue =
+        fun of(
+            value: String
+        ): CreateSecurityFirewallConfigByConfigVersionActivateResponseRulesWithValidTrueConditionGroupConditionsItemValue =
             StringValue(value)
-        fun of(value: Double): CreateSecurityFirewallConfigByConfigVersionActivateResponseRulesWithValidTrueConditionGroupConditionsItemValue =
+
+        fun of(
+            value: Double
+        ): CreateSecurityFirewallConfigByConfigVersionActivateResponseRulesWithValidTrueConditionGroupConditionsItemValue =
             DoubleValue(value)
-        fun of(value: List<String>): CreateSecurityFirewallConfigByConfigVersionActivateResponseRulesWithValidTrueConditionGroupConditionsItemValue =
+
+        fun of(
+            value: List<String>
+        ): CreateSecurityFirewallConfigByConfigVersionActivateResponseRulesWithValidTrueConditionGroupConditionsItemValue =
             ListValue(value)
     }
 }

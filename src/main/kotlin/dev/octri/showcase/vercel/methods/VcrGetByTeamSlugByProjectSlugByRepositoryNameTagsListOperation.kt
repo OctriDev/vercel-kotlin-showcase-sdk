@@ -11,13 +11,13 @@ import dev.octri.showcase.vercel.Validation
 
 internal object VcrGetByTeamSlugByProjectSlugByRepositoryNameTagsListOperation {
     /**
-     * Lists image tags in a Docker repository. Use `teamSlug`, `projectSlug`, and `repositoryName` to identify the
-     * repository, and `n` to control the page size. Pass the opaque cursor from a previous response's `Link` header in
-     * `last` to continue listing.
+     * Lists image tags in a Docker repository. Use `teamSlug`, `projectSlug`, and `repositoryName`
+     * to identify the repository, and `n` to control the page size. Pass the opaque cursor from a
+     * previous response's `Link` header in `last` to continue listing.
      *
-     * GET /v2/:teamSlug/:projectSlug/:repositoryName/tags/list List the tags in a repository. The `last` parameter
-     * accepts the opaque cursor from a previous response's `Link` header. Unparseable cursors return HTTP 400 with code
-     * `invalid_cursor`.
+     * GET /v2/:teamSlug/:projectSlug/:repositoryName/tags/list List the tags in a repository. The
+     * `last` parameter accepts the opaque cursor from a previous response's `Link` header.
+     * Unparseable cursors return HTTP 400 with code `invalid_cursor`.
      *
      * @param teamSlug Single Docker repository team slug component.
      * @param projectSlug Single Docker repository project slug component.
@@ -31,22 +31,23 @@ internal object VcrGetByTeamSlugByProjectSlugByRepositoryNameTagsListOperation {
         repositoryName: String,
         n: Long? = null,
         last: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Vcr.GetByTeamSlugByProjectSlugByRepositoryNameTagsListResponse {
         return getByTeamSlugByProjectSlugByRepositoryNameTagsListWithRawResponse(
-            clientConfig,
-            teamSlug,
-            projectSlug,
-            repositoryName,
-            n,
-            last,
-            options
-        ).data
+                clientConfig,
+                teamSlug,
+                projectSlug,
+                repositoryName,
+                n,
+                last,
+                options,
+            )
+            .data
     }
 
     /**
-     * [getByTeamSlugByProjectSlugByRepositoryNameTagsList], returning the [SdkResponse] envelope: status code, headers,
-     * request ID and latency.
+     * [getByTeamSlugByProjectSlugByRepositoryNameTagsList], returning the [SdkResponse] envelope:
+     * status code, headers, request ID and latency.
      */
     suspend fun getByTeamSlugByProjectSlugByRepositoryNameTagsListWithRawResponse(
         clientConfig: ClientConfig,
@@ -55,16 +56,28 @@ internal object VcrGetByTeamSlugByProjectSlugByRepositoryNameTagsListOperation {
         repositoryName: String,
         n: Long? = null,
         last: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Vcr.GetByTeamSlugByProjectSlugByRepositoryNameTagsListResponse> {
         Validation.validateLength("teamSlug", teamSlug, Validation.LengthOpts(max = 255))
         Validation.validatePattern("teamSlug", teamSlug, "^[a-z0-9](?:[a-z0-9-]{0,46}[a-z0-9])?$")
 
         Validation.validateLength("projectSlug", projectSlug, Validation.LengthOpts(max = 255))
-        Validation.validatePattern("projectSlug", projectSlug, "^[a-z0-9](?:[a-z0-9-]{0,46}[a-z0-9])?$")
+        Validation.validatePattern(
+            "projectSlug",
+            projectSlug,
+            "^[a-z0-9](?:[a-z0-9-]{0,46}[a-z0-9])?$",
+        )
 
-        Validation.validateLength("repositoryName", repositoryName, Validation.LengthOpts(max = 255))
-        Validation.validatePattern("repositoryName", repositoryName, "^[a-z0-9]+(?:(?:\\\\.|_|__|-+)[a-z0-9]+)*$")
+        Validation.validateLength(
+            "repositoryName",
+            repositoryName,
+            Validation.LengthOpts(max = 255),
+        )
+        Validation.validatePattern(
+            "repositoryName",
+            repositoryName,
+            "^[a-z0-9]+(?:(?:\\\\.|_|__|-+)[a-z0-9]+)*$",
+        )
 
         if (n != null) {
             Validation.validateRange("n", n, Validation.RangeOpts(min = 1.0, max = 1000.0))
@@ -84,7 +97,7 @@ internal object VcrGetByTeamSlugByProjectSlugByRepositoryNameTagsListOperation {
                 config = clientConfig,
                 query = mapOf("n" to SdkClient.queryValue(n), "last" to SdkClient.queryValue(last)),
                 operationId = "getByTeamSlugByProjectSlugByRepositoryNameTagsList",
-                options = options
+                options = options,
             )
         )
     }

@@ -21,25 +21,38 @@ sealed interface GetTldBadRequestError : dev.octri.showcase.vercel.ErrorBody {
         ): GetTldBadRequestError {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val ownedType = GetTldBadRequestErrorOwnedTypes.firstOrNull { (keys, _) -> keys.any(node::has) }?.second
-            val objectTypes: List<Class<out GetTldBadRequestError>> = listOf(
-                TldNotSupported::class.java,
-                HttpApiDecodeError::class.java
-            )
-            dev.octri.showcase.vercel.sdkObjectBranch(
-                mapper,
-                node,
-                listOfNotNull(ownedType) + objectTypes
-            )?.let { return it }
+            val ownedType =
+                GetTldBadRequestErrorOwnedTypes.firstOrNull { (keys, _) -> keys.any(node::has) }
+                    ?.second
+            val objectTypes: List<Class<out GetTldBadRequestError>> =
+                listOf(
+                    TldNotSupported::class.java,
+                    HttpApiDecodeError::class.java,
+                )
+            dev.octri.showcase.vercel
+                .sdkObjectBranch(
+                    mapper,
+                    node,
+                    listOfNotNull(ownedType) + objectTypes,
+                )
+                ?.let {
+                    return it
+                }
             return when {
-                else -> throw MismatchedInputException.from(
-                    parser, GetTldBadRequestError::class.java, "no GetTldBadRequestError branch accepts this payload")
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        GetTldBadRequestError::class.java,
+                        "no GetTldBadRequestError branch accepts this payload",
+                    )
             }
         }
     }
 }
 
-internal val GetTldBadRequestErrorOwnedTypes: List<Pair<List<String>, Class<out GetTldBadRequestError>>> = listOf(
-    listOf("status", "code") to TldNotSupported::class.java,
-    listOf("issues") to HttpApiDecodeError::class.java,
-)
+internal val GetTldBadRequestErrorOwnedTypes:
+    List<Pair<List<String>, Class<out GetTldBadRequestError>>> =
+    listOf(
+        listOf("status", "code") to TldNotSupported::class.java,
+        listOf("issues") to HttpApiDecodeError::class.java,
+    )

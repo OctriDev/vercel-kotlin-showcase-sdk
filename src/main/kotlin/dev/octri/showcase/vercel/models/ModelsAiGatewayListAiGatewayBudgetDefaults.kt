@@ -5,6 +5,4 @@ package dev.octri.showcase.vercel.models
 
 import dev.octri.showcase.vercel.SdkResource
 
-data class AiGatewayBudgetDefaultList(
-    val defaults: List<AiGatewayBudgetDefault>
-) : SdkResource()
+data class AiGatewayBudgetDefaultList(val defaults: List<AiGatewayBudgetDefault>) : SdkResource()

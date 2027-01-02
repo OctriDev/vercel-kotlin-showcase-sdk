@@ -13,64 +13,49 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import com.fasterxml.jackson.databind.exc.MismatchedInputException
 import dev.octri.showcase.vercel.SdkResource
 
-/**
- * Complete replacement set of trigger destinations.
- */
+/** Complete replacement set of trigger destinations. */
 data class ConnectReplaceTriggerDestinationsRequest(
     /**
-     * Complete replacement set of trigger destinations. An empty array removes all destinations. Connector get and list
-     * responses expose the saved set as triggerDestinations.
+     * Complete replacement set of trigger destinations. An empty array removes all destinations.
+     * Connector get and list responses expose the saved set as triggerDestinations.
      */
     val destinations: List<ConnectTriggerDestinationInput>
 ) : SdkResource()
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ConnectTriggerDestinationInputDefaultDeployment(
-    /**
-     * Project that receives matching trigger requests.
-     */
+    /** Project that receives matching trigger requests. */
     val projectId: String,
-    /**
-     * Route path on the linked project that receives forwarded trigger requests.
-     */
-    val path: String? = null
+    /** Route path on the linked project that receives forwarded trigger requests. */
+    val path: String? = null,
 ) : SdkResource(), ConnectTriggerDestinationInput
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ConnectTriggerDestinationInputBranch(
-    /**
-     * Project that receives matching trigger requests.
-     */
+    /** Project that receives matching trigger requests. */
     val projectId: String,
-    /**
-     * Git branch used to select a preview deployment.
-     */
+    /** Git branch used to select a preview deployment. */
     val branch: String,
-    /**
-     * Route path on the linked project that receives forwarded trigger requests.
-     */
-    val path: String? = null
+    /** Route path on the linked project that receives forwarded trigger requests. */
+    val path: String? = null,
 ) : SdkResource(), ConnectTriggerDestinationInput
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ConnectTriggerDestinationInputCustomEnvironment(
-    /**
-     * Project that receives matching trigger requests.
-     */
+    /** Project that receives matching trigger requests. */
     val projectId: String,
-    /**
-     * Stable custom environment ID that belongs to the destination project.
-     */
+    /** Stable custom environment ID that belongs to the destination project. */
     val customEnvironmentId: String,
-    /**
-     * Route path on the linked project that receives forwarded trigger requests.
-     */
-    val path: String? = null
+    /** Route path on the linked project that receives forwarded trigger requests. */
+    val path: String? = null,
 ) : SdkResource(), ConnectTriggerDestinationInput
 
 /**
- * A destination in the complete replacement set. Each destination targets the default deployment, a branch, or a custom
- * environment.
+ * A destination in the complete replacement set. Each destination targets the default deployment, a
+ * branch, or a custom environment.
  */
 @JsonDeserialize(using = ConnectTriggerDestinationInput.Deserializer::class)
 sealed interface ConnectTriggerDestinationInput {
@@ -82,31 +67,42 @@ sealed interface ConnectTriggerDestinationInput {
         ): ConnectTriggerDestinationInput {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val ownedType = ConnectTriggerDestinationInputOwnedTypes.firstOrNull {
-                (keys, _) -> keys.any(node::has)
-            }?.second
-            val objectTypes: List<Class<out ConnectTriggerDestinationInput>> = listOf(
-                ConnectTriggerDestinationInputDefaultDeployment::class.java,
-                ConnectTriggerDestinationInputBranch::class.java,
-                ConnectTriggerDestinationInputCustomEnvironment::class.java
-            )
-            dev.octri.showcase.vercel.sdkObjectBranch(
-                mapper,
-                node,
-                listOfNotNull(ownedType) + objectTypes
-            )?.let { return it }
+            val ownedType =
+                ConnectTriggerDestinationInputOwnedTypes.firstOrNull { (keys, _) ->
+                        keys.any(node::has)
+                    }
+                    ?.second
+            val objectTypes: List<Class<out ConnectTriggerDestinationInput>> =
+                listOf(
+                    ConnectTriggerDestinationInputDefaultDeployment::class.java,
+                    ConnectTriggerDestinationInputBranch::class.java,
+                    ConnectTriggerDestinationInputCustomEnvironment::class.java,
+                )
+            dev.octri.showcase.vercel
+                .sdkObjectBranch(
+                    mapper,
+                    node,
+                    listOfNotNull(ownedType) + objectTypes,
+                )
+                ?.let {
+                    return it
+                }
             return when {
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    ConnectTriggerDestinationInput::class.java,
-                    "no ConnectTriggerDestinationInput branch accepts this payload")
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        ConnectTriggerDestinationInput::class.java,
+                        "no ConnectTriggerDestinationInput branch accepts this payload",
+                    )
             }
         }
     }
 }
 
-internal val ConnectTriggerDestinationInputOwnedTypes: List<Pair<List<String>, Class<out ConnectTriggerDestinationInput>>> =
+internal val ConnectTriggerDestinationInputOwnedTypes:
+    List<Pair<List<String>, Class<out ConnectTriggerDestinationInput>>> =
     listOf(
-    listOf("branch") to ConnectTriggerDestinationInputBranch::class.java,
-    listOf("customEnvironmentId") to ConnectTriggerDestinationInputCustomEnvironment::class.java,
-)
+        listOf("branch") to ConnectTriggerDestinationInputBranch::class.java,
+        listOf("customEnvironmentId") to
+            ConnectTriggerDestinationInputCustomEnvironment::class.java,
+    )

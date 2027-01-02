@@ -6,17 +6,19 @@ package dev.octri.showcase.vercel.models
 import com.fasterxml.jackson.annotation.JsonCreator
 import com.fasterxml.jackson.annotation.JsonValue
 
-class GetTeamAccessRequestResponseJoinedFromOriginEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class GetTeamAccessRequestResponseJoinedFromOriginEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is GetTeamAccessRequestResponseJoinedFromOriginEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val ACCOUNT_UPDATE = GetTeamAccessRequestResponseJoinedFromOriginEnum("account-update")
+        @JvmField
+        val ACCOUNT_UPDATE = GetTeamAccessRequestResponseJoinedFromOriginEnum("account-update")
         @JvmField val BITBUCKET = GetTeamAccessRequestResponseJoinedFromOriginEnum("bitbucket")
         @JvmField val DSYNC = GetTeamAccessRequestResponseJoinedFromOriginEnum("dsync")
         @JvmField val FEEDBACK = GetTeamAccessRequestResponseJoinedFromOriginEnum("feedback")
@@ -25,20 +27,32 @@ class GetTeamAccessRequestResponseJoinedFromOriginEnum private constructor(
         @JvmField val IMPORT = GetTeamAccessRequestResponseJoinedFromOriginEnum("import")
         @JvmField val LINK = GetTeamAccessRequestResponseJoinedFromOriginEnum("link")
         @JvmField val MAIL = GetTeamAccessRequestResponseJoinedFromOriginEnum("mail")
-        @JvmField val NSNB_AUTO_APPROVE = GetTeamAccessRequestResponseJoinedFromOriginEnum("nsnb-auto-approve")
-        @JvmField val NSNB_HOBBY_UPGRADE = GetTeamAccessRequestResponseJoinedFromOriginEnum("nsnb-hobby-upgrade")
+        @JvmField
+        val NSNB_AUTO_APPROVE =
+            GetTeamAccessRequestResponseJoinedFromOriginEnum("nsnb-auto-approve")
+        @JvmField
+        val NSNB_HOBBY_UPGRADE =
+            GetTeamAccessRequestResponseJoinedFromOriginEnum("nsnb-hobby-upgrade")
         @JvmField val NSNB_INVITE = GetTeamAccessRequestResponseJoinedFromOriginEnum("nsnb-invite")
-        @JvmField val NSNB_REDEPLOY = GetTeamAccessRequestResponseJoinedFromOriginEnum("nsnb-redeploy")
+        @JvmField
+        val NSNB_REDEPLOY = GetTeamAccessRequestResponseJoinedFromOriginEnum("nsnb-redeploy")
         @JvmField
         val NSNB_REDEPLOY_ATTRIBUTION_CARD =
             GetTeamAccessRequestResponseJoinedFromOriginEnum("nsnb-redeploy-attribution-card")
-        @JvmField val NSNB_REQUEST_ACCESS = GetTeamAccessRequestResponseJoinedFromOriginEnum("nsnb-request-access")
-        @JvmField val NSNB_VIEWER_UPGRADE = GetTeamAccessRequestResponseJoinedFromOriginEnum("nsnb-viewer-upgrade")
-        @JvmField val ORGANIZATION_TEAMS = GetTeamAccessRequestResponseJoinedFromOriginEnum("organization-teams")
+        @JvmField
+        val NSNB_REQUEST_ACCESS =
+            GetTeamAccessRequestResponseJoinedFromOriginEnum("nsnb-request-access")
+        @JvmField
+        val NSNB_VIEWER_UPGRADE =
+            GetTeamAccessRequestResponseJoinedFromOriginEnum("nsnb-viewer-upgrade")
+        @JvmField
+        val ORGANIZATION_TEAMS =
+            GetTeamAccessRequestResponseJoinedFromOriginEnum("organization-teams")
         @JvmField val SAML = GetTeamAccessRequestResponseJoinedFromOriginEnum("saml")
         @JvmField val TEAMS = GetTeamAccessRequestResponseJoinedFromOriginEnum("teams")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = GetTeamAccessRequestResponseJoinedFromOriginEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = GetTeamAccessRequestResponseJoinedFromOriginEnum(value)
     }
 }

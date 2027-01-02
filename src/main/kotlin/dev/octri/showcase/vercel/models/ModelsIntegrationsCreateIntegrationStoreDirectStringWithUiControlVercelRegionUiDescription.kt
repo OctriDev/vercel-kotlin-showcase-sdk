@@ -16,21 +16,32 @@ import com.fasterxml.jackson.databind.exc.MismatchedInputException
 import dev.octri.showcase.vercel.SdkResource
 
 @JsonDeserialize(
-    using = CreateIntegrationStoreDirectResponseStoreProductMetadataValueStringWithUiControlVercelRegionUiDescription.Deserializer::class
+    using =
+        CreateIntegrationStoreDirectResponseStoreProductMetadataValueStringWithUiControlVercelRegionUiDescription
+            .Deserializer::class
 )
 sealed interface CreateIntegrationStoreDirectResponseStoreProductMetadataValueStringWithUiControlVercelRegionUiDescription {
     /** Chooses the branch this payload is shaped like. */
-    class Deserializer : JsonDeserializer<CreateIntegrationStoreDirectResponseStoreProductMetadataValueStringWithUiControlVercelRegionUiDescription>() {
+    class Deserializer :
+        JsonDeserializer<
+            CreateIntegrationStoreDirectResponseStoreProductMetadataValueStringWithUiControlVercelRegionUiDescription
+        >() {
         override fun deserialize(
             parser: JsonParser,
             context: DeserializationContext,
         ): CreateIntegrationStoreDirectResponseStoreProductMetadataValueStringWithUiControlVercelRegionUiDescription {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val objectTypes: List<Class<out CreateIntegrationStoreDirectResponseStoreProductMetadataValueStringWithUiControlVercelRegionUiDescription>> =
+            val objectTypes:
+                List<
+                    Class<
+                        out CreateIntegrationStoreDirectResponseStoreProductMetadataValueStringWithUiControlVercelRegionUiDescription
+                    >
+                > =
                 listOf(
-                CreateIntegrationStoreDirectResponseStoreProductValueStringWithUiControlVercelRegionUiDescriptionObject::class.java
-            )
+                    CreateIntegrationStoreDirectResponseStoreProductValueStringWithUiControlVercelRegionUiDescriptionObject::class
+                        .java
+                )
             for (objectType in objectTypes) {
                 try {
                     return mapper.convertValue(node, objectType)
@@ -39,46 +50,67 @@ sealed interface CreateIntegrationStoreDirectResponseStoreProductMetadataValueSt
                 }
             }
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    CreateIntegrationStoreDirectResponseStoreProductMetadataValueStringWithUiControlVercelRegionUiDescription::class.java,
-                    "no CreateIntegrationStoreDirectResponseStoreProductMetadataValueStringWithUiControlVercelRegionUiDescription branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        CreateIntegrationStoreDirectResponseStoreProductMetadataValueStringWithUiControlVercelRegionUiDescription::class
+                            .java,
+                        "no CreateIntegrationStoreDirectResponseStoreProductMetadataValueStringWithUiControlVercelRegionUiDescription branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class StringValue(@get:JsonValue val value: String) : CreateIntegrationStoreDirectResponseStoreProductMetadataValueStringWithUiControlVercelRegionUiDescription
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class StringValue(@get:JsonValue val value: String) :
+        CreateIntegrationStoreDirectResponseStoreProductMetadataValueStringWithUiControlVercelRegionUiDescription
 
     companion object {
-        fun of(value: String): CreateIntegrationStoreDirectResponseStoreProductMetadataValueStringWithUiControlVercelRegionUiDescription =
+        fun of(
+            value: String
+        ): CreateIntegrationStoreDirectResponseStoreProductMetadataValueStringWithUiControlVercelRegionUiDescription =
             StringValue(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class CreateIntegrationStoreDirectResponseStoreProductMetadataValueStringWithUiControlVercelRegionUiDisabledObject(
     val expr: String
-) : SdkResource(),
-CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaValueStringWithUiControlVercelRegionUiDisabled
+) :
+    SdkResource(),
+    CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaValueStringWithUiControlVercelRegionUiDisabled
 
 @JsonDeserialize(
-    using = CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaValueStringWithUiControlVercelRegionUiDisabled.Deserializer::class
+    using =
+        CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaValueStringWithUiControlVercelRegionUiDisabled
+            .Deserializer::class
 )
 sealed interface CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaValueStringWithUiControlVercelRegionUiDisabled {
     /** Chooses the branch this payload is shaped like. */
-    class Deserializer : JsonDeserializer<CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaValueStringWithUiControlVercelRegionUiDisabled>() {
+    class Deserializer :
+        JsonDeserializer<
+            CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaValueStringWithUiControlVercelRegionUiDisabled
+        >() {
         override fun deserialize(
             parser: JsonParser,
             context: DeserializationContext,
         ): CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaValueStringWithUiControlVercelRegionUiDisabled {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val objectTypes: List<Class<out CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaValueStringWithUiControlVercelRegionUiDisabled>> =
+            val objectTypes:
+                List<
+                    Class<
+                        out CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaValueStringWithUiControlVercelRegionUiDisabled
+                    >
+                > =
                 listOf(
-                CreateIntegrationStoreDirectResponseStoreProductMetadataValueStringWithUiControlVercelRegionUiDisabledObject::class.java
-            )
+                    CreateIntegrationStoreDirectResponseStoreProductMetadataValueStringWithUiControlVercelRegionUiDisabledObject::class
+                        .java
+                )
             for (objectType in objectTypes) {
                 try {
                     return mapper.convertValue(node, objectType)
@@ -87,52 +119,79 @@ sealed interface CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaV
                 }
             }
             return when {
-                node.isBoolean -> BooleanValue(mapper.convertValue(node, object : TypeReference<Boolean>() {}))
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaValueStringWithUiControlVercelRegionUiDisabled::class.java,
-                    "no CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaValueStringWithUiControlVercelRegionUiDisabled branch accepts this payload")
+                node.isBoolean ->
+                    BooleanValue(mapper.convertValue(node, object : TypeReference<Boolean>() {}))
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaValueStringWithUiControlVercelRegionUiDisabled::class
+                            .java,
+                        "no CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaValueStringWithUiControlVercelRegionUiDisabled branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class BooleanValue(@get:JsonValue val value: Boolean) : CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaValueStringWithUiControlVercelRegionUiDisabled
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class BooleanValue(@get:JsonValue val value: Boolean) :
+        CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaValueStringWithUiControlVercelRegionUiDisabled
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class StringValue(@get:JsonValue val value: String) : CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaValueStringWithUiControlVercelRegionUiDisabled
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class StringValue(@get:JsonValue val value: String) :
+        CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaValueStringWithUiControlVercelRegionUiDisabled
 
     companion object {
-        fun of(value: Boolean): CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaValueStringWithUiControlVercelRegionUiDisabled =
+        fun of(
+            value: Boolean
+        ): CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaValueStringWithUiControlVercelRegionUiDisabled =
             BooleanValue(value)
-        fun of(value: String): CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaValueStringWithUiControlVercelRegionUiDisabled =
+
+        fun of(
+            value: String
+        ): CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaValueStringWithUiControlVercelRegionUiDisabled =
             StringValue(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class CreateIntegrationStoreDirectResponseStoreProductMetadataValueStringWithUiControlVercelRegionUiHiddenObject(
     val expr: String
-) : SdkResource(),
-CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaValueStringWithUiControlVercelRegionUiHidden
+) :
+    SdkResource(),
+    CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaValueStringWithUiControlVercelRegionUiHidden
 
 @JsonDeserialize(
-    using = CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaValueStringWithUiControlVercelRegionUiHidden.Deserializer::class
+    using =
+        CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaValueStringWithUiControlVercelRegionUiHidden
+            .Deserializer::class
 )
 sealed interface CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaValueStringWithUiControlVercelRegionUiHidden {
     /** Chooses the branch this payload is shaped like. */
-    class Deserializer : JsonDeserializer<CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaValueStringWithUiControlVercelRegionUiHidden>() {
+    class Deserializer :
+        JsonDeserializer<
+            CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaValueStringWithUiControlVercelRegionUiHidden
+        >() {
         override fun deserialize(
             parser: JsonParser,
             context: DeserializationContext,
         ): CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaValueStringWithUiControlVercelRegionUiHidden {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val objectTypes: List<Class<out CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaValueStringWithUiControlVercelRegionUiHidden>> =
+            val objectTypes:
+                List<
+                    Class<
+                        out CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaValueStringWithUiControlVercelRegionUiHidden
+                    >
+                > =
                 listOf(
-                CreateIntegrationStoreDirectResponseStoreProductMetadataValueStringWithUiControlVercelRegionUiHiddenObject::class.java
-            )
+                    CreateIntegrationStoreDirectResponseStoreProductMetadataValueStringWithUiControlVercelRegionUiHiddenObject::class
+                        .java
+                )
             for (objectType in objectTypes) {
                 try {
                     return mapper.convertValue(node, objectType)
@@ -141,125 +200,196 @@ sealed interface CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaV
                 }
             }
             return when {
-                node.isBoolean -> BooleanValue(mapper.convertValue(node, object : TypeReference<Boolean>() {}))
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaValueStringWithUiControlVercelRegionUiHidden::class.java,
-                    "no CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaValueStringWithUiControlVercelRegionUiHidden branch accepts this payload")
+                node.isBoolean ->
+                    BooleanValue(mapper.convertValue(node, object : TypeReference<Boolean>() {}))
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaValueStringWithUiControlVercelRegionUiHidden::class
+                            .java,
+                        "no CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaValueStringWithUiControlVercelRegionUiHidden branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class BooleanValue(@get:JsonValue val value: Boolean) : CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaValueStringWithUiControlVercelRegionUiHidden
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class BooleanValue(@get:JsonValue val value: Boolean) :
+        CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaValueStringWithUiControlVercelRegionUiHidden
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class StringValue(@get:JsonValue val value: String) : CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaValueStringWithUiControlVercelRegionUiHidden
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class StringValue(@get:JsonValue val value: String) :
+        CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaValueStringWithUiControlVercelRegionUiHidden
 
     companion object {
-        fun of(value: Boolean): CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaValueStringWithUiControlVercelRegionUiHidden =
+        fun of(
+            value: Boolean
+        ): CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaValueStringWithUiControlVercelRegionUiHidden =
             BooleanValue(value)
-        fun of(value: String): CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaValueStringWithUiControlVercelRegionUiHidden =
+
+        fun of(
+            value: String
+        ): CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaValueStringWithUiControlVercelRegionUiHidden =
             StringValue(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class CreateIntegrationStoreDirectResponseStoreProductMetadataValueStringWithUiControlVercelRegionUiOptionsWithLabel(
     val label: String,
     val value: String,
     val description: String? = null,
-    val disabled: CreateIntegrationStoreDirectResponseStoreProductValueStringWithUiControlVercelRegionUiOptionsWithLabelDisabled? =
+    val disabled:
+        CreateIntegrationStoreDirectResponseStoreProductValueStringWithUiControlVercelRegionUiOptionsWithLabelDisabled? =
         null,
-    val hidden: CreateIntegrationStoreDirectResponseStoreProductValueStringWithUiControlVercelRegionUiOptionsWithLabelHidden? =
-        null
-) : SdkResource(),
-CreateIntegrationStoreDirectResponseStoreProductMetadataValueStringWithUiControlVercelRegionUiOptionsItem
+    val hidden:
+        CreateIntegrationStoreDirectResponseStoreProductValueStringWithUiControlVercelRegionUiOptionsWithLabelHidden? =
+        null,
+) :
+    SdkResource(),
+    CreateIntegrationStoreDirectResponseStoreProductMetadataValueStringWithUiControlVercelRegionUiOptionsItem
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class CreateIntegrationStoreDirectResponseStoreProductValueStringWithUiControlVercelRegionUiOptionsWithoutLabel(
     val value: String,
     val description: String? = null,
-    val disabled: CreateIntegrationStoreDirectResponseStoreProductStringWithUiControlVercelRegionUiOptionsWithoutLabelDisabled? =
+    val disabled:
+        CreateIntegrationStoreDirectResponseStoreProductStringWithUiControlVercelRegionUiOptionsWithoutLabelDisabled? =
         null,
-    val hidden: CreateIntegrationStoreDirectResponseStoreProductStringWithUiControlVercelRegionUiOptionsWithoutLabelHidden? =
-        null
-) : SdkResource(),
-CreateIntegrationStoreDirectResponseStoreProductMetadataValueStringWithUiControlVercelRegionUiOptionsItem
+    val hidden:
+        CreateIntegrationStoreDirectResponseStoreProductStringWithUiControlVercelRegionUiOptionsWithoutLabelHidden? =
+        null,
+) :
+    SdkResource(),
+    CreateIntegrationStoreDirectResponseStoreProductMetadataValueStringWithUiControlVercelRegionUiOptionsItem
 
 @JsonDeserialize(
-    using = CreateIntegrationStoreDirectResponseStoreProductMetadataValueStringWithUiControlVercelRegionUiOptionsItem.Deserializer::class
+    using =
+        CreateIntegrationStoreDirectResponseStoreProductMetadataValueStringWithUiControlVercelRegionUiOptionsItem
+            .Deserializer::class
 )
 sealed interface CreateIntegrationStoreDirectResponseStoreProductMetadataValueStringWithUiControlVercelRegionUiOptionsItem {
     /** Chooses the branch this payload is shaped like. */
-    class Deserializer : JsonDeserializer<CreateIntegrationStoreDirectResponseStoreProductMetadataValueStringWithUiControlVercelRegionUiOptionsItem>() {
+    class Deserializer :
+        JsonDeserializer<
+            CreateIntegrationStoreDirectResponseStoreProductMetadataValueStringWithUiControlVercelRegionUiOptionsItem
+        >() {
         override fun deserialize(
             parser: JsonParser,
             context: DeserializationContext,
         ): CreateIntegrationStoreDirectResponseStoreProductMetadataValueStringWithUiControlVercelRegionUiOptionsItem {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val ownedType = CreateIntegrationStoreDirectResponseStoreProductMetadataValueStringWithUiControlVercelRegionUiOptionsItemOwnedTypes.firstOrNull {
-                (keys, _) -> keys.any(node::has)
-            }?.second
-            val objectTypes: List<Class<out CreateIntegrationStoreDirectResponseStoreProductMetadataValueStringWithUiControlVercelRegionUiOptionsItem>> =
+            val ownedType =
+                CreateIntegrationStoreDirectResponseStoreProductMetadataValueStringWithUiControlVercelRegionUiOptionsItemOwnedTypes
+                    .firstOrNull { (keys, _) ->
+                        keys.any(node::has)
+                    }
+                    ?.second
+            val objectTypes:
+                List<
+                    Class<
+                        out CreateIntegrationStoreDirectResponseStoreProductMetadataValueStringWithUiControlVercelRegionUiOptionsItem
+                    >
+                > =
                 listOf(
-                CreateIntegrationStoreDirectResponseStoreProductMetadataValueStringWithUiControlVercelRegionUiOptionsWithLabel::class.java,
-                CreateIntegrationStoreDirectResponseStoreProductValueStringWithUiControlVercelRegionUiOptionsWithoutLabel::class.java
-            )
-            dev.octri.showcase.vercel.sdkObjectBranch(
-                mapper,
-                node,
-                listOfNotNull(ownedType) + objectTypes
-            )?.let { return it }
+                    CreateIntegrationStoreDirectResponseStoreProductMetadataValueStringWithUiControlVercelRegionUiOptionsWithLabel::class
+                        .java,
+                    CreateIntegrationStoreDirectResponseStoreProductValueStringWithUiControlVercelRegionUiOptionsWithoutLabel::class
+                        .java,
+                )
+            dev.octri.showcase.vercel
+                .sdkObjectBranch(
+                    mapper,
+                    node,
+                    listOfNotNull(ownedType) + objectTypes,
+                )
+                ?.let {
+                    return it
+                }
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    CreateIntegrationStoreDirectResponseStoreProductMetadataValueStringWithUiControlVercelRegionUiOptionsItem::class.java,
-                    "no CreateIntegrationStoreDirectResponseStoreProductMetadataValueStringWithUiControlVercelRegionUiOptionsItem branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        CreateIntegrationStoreDirectResponseStoreProductMetadataValueStringWithUiControlVercelRegionUiOptionsItem::class
+                            .java,
+                        "no CreateIntegrationStoreDirectResponseStoreProductMetadataValueStringWithUiControlVercelRegionUiOptionsItem branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class StringValue(@get:JsonValue val value: String) : CreateIntegrationStoreDirectResponseStoreProductMetadataValueStringWithUiControlVercelRegionUiOptionsItem
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class StringValue(@get:JsonValue val value: String) :
+        CreateIntegrationStoreDirectResponseStoreProductMetadataValueStringWithUiControlVercelRegionUiOptionsItem
 
     companion object {
-        fun of(value: String): CreateIntegrationStoreDirectResponseStoreProductMetadataValueStringWithUiControlVercelRegionUiOptionsItem =
+        fun of(
+            value: String
+        ): CreateIntegrationStoreDirectResponseStoreProductMetadataValueStringWithUiControlVercelRegionUiOptionsItem =
             StringValue(value)
     }
 }
 
 internal val CreateIntegrationStoreDirectResponseStoreProductMetadataValueStringWithUiControlVercelRegionUiOptionsItemOwnedTypes:
-    List<Pair<List<String>, Class<out CreateIntegrationStoreDirectResponseStoreProductMetadataValueStringWithUiControlVercelRegionUiOptionsItem>>> =
+    List<
+        Pair<
+            List<String>,
+            Class<
+                out CreateIntegrationStoreDirectResponseStoreProductMetadataValueStringWithUiControlVercelRegionUiOptionsItem
+            >,
+        >
+    > =
     listOf(
-    listOf("label") to CreateIntegrationStoreDirectResponseStoreProductMetadataValueStringWithUiControlVercelRegionUiOptionsWithLabel::class.java,
-)
+        listOf("label") to
+            CreateIntegrationStoreDirectResponseStoreProductMetadataValueStringWithUiControlVercelRegionUiOptionsWithLabel::class
+                .java
+    )
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class CreateIntegrationStoreDirectStoreProductStringWithUiControlVercelRegionUiOptionsWithLabelDisabledObject(
     val expr: String
-) : SdkResource(),
-CreateIntegrationStoreDirectResponseStoreProductValueStringWithUiControlVercelRegionUiOptionsWithLabelDisabled
+) :
+    SdkResource(),
+    CreateIntegrationStoreDirectResponseStoreProductValueStringWithUiControlVercelRegionUiOptionsWithLabelDisabled
 
 @JsonDeserialize(
-    using = CreateIntegrationStoreDirectResponseStoreProductValueStringWithUiControlVercelRegionUiOptionsWithLabelDisabled.Deserializer::class
+    using =
+        CreateIntegrationStoreDirectResponseStoreProductValueStringWithUiControlVercelRegionUiOptionsWithLabelDisabled
+            .Deserializer::class
 )
 sealed interface CreateIntegrationStoreDirectResponseStoreProductValueStringWithUiControlVercelRegionUiOptionsWithLabelDisabled {
     /** Chooses the branch this payload is shaped like. */
-    class Deserializer : JsonDeserializer<CreateIntegrationStoreDirectResponseStoreProductValueStringWithUiControlVercelRegionUiOptionsWithLabelDisabled>() {
+    class Deserializer :
+        JsonDeserializer<
+            CreateIntegrationStoreDirectResponseStoreProductValueStringWithUiControlVercelRegionUiOptionsWithLabelDisabled
+        >() {
         override fun deserialize(
             parser: JsonParser,
             context: DeserializationContext,
         ): CreateIntegrationStoreDirectResponseStoreProductValueStringWithUiControlVercelRegionUiOptionsWithLabelDisabled {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val objectTypes: List<Class<out CreateIntegrationStoreDirectResponseStoreProductValueStringWithUiControlVercelRegionUiOptionsWithLabelDisabled>> =
+            val objectTypes:
+                List<
+                    Class<
+                        out CreateIntegrationStoreDirectResponseStoreProductValueStringWithUiControlVercelRegionUiOptionsWithLabelDisabled
+                    >
+                > =
                 listOf(
-                CreateIntegrationStoreDirectStoreProductStringWithUiControlVercelRegionUiOptionsWithLabelDisabledObject::class.java
-            )
+                    CreateIntegrationStoreDirectStoreProductStringWithUiControlVercelRegionUiOptionsWithLabelDisabledObject::class
+                        .java
+                )
             for (objectType in objectTypes) {
                 try {
                     return mapper.convertValue(node, objectType)
@@ -268,52 +398,79 @@ sealed interface CreateIntegrationStoreDirectResponseStoreProductValueStringWith
                 }
             }
             return when {
-                node.isBoolean -> BooleanValue(mapper.convertValue(node, object : TypeReference<Boolean>() {}))
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    CreateIntegrationStoreDirectResponseStoreProductValueStringWithUiControlVercelRegionUiOptionsWithLabelDisabled::class.java,
-                    "no CreateIntegrationStoreDirectResponseStoreProductValueStringWithUiControlVercelRegionUiOptionsWithLabelDisabled branch accepts this payload")
+                node.isBoolean ->
+                    BooleanValue(mapper.convertValue(node, object : TypeReference<Boolean>() {}))
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        CreateIntegrationStoreDirectResponseStoreProductValueStringWithUiControlVercelRegionUiOptionsWithLabelDisabled::class
+                            .java,
+                        "no CreateIntegrationStoreDirectResponseStoreProductValueStringWithUiControlVercelRegionUiOptionsWithLabelDisabled branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class BooleanValue(@get:JsonValue val value: Boolean) : CreateIntegrationStoreDirectResponseStoreProductValueStringWithUiControlVercelRegionUiOptionsWithLabelDisabled
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class BooleanValue(@get:JsonValue val value: Boolean) :
+        CreateIntegrationStoreDirectResponseStoreProductValueStringWithUiControlVercelRegionUiOptionsWithLabelDisabled
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class StringValue(@get:JsonValue val value: String) : CreateIntegrationStoreDirectResponseStoreProductValueStringWithUiControlVercelRegionUiOptionsWithLabelDisabled
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class StringValue(@get:JsonValue val value: String) :
+        CreateIntegrationStoreDirectResponseStoreProductValueStringWithUiControlVercelRegionUiOptionsWithLabelDisabled
 
     companion object {
-        fun of(value: Boolean): CreateIntegrationStoreDirectResponseStoreProductValueStringWithUiControlVercelRegionUiOptionsWithLabelDisabled =
+        fun of(
+            value: Boolean
+        ): CreateIntegrationStoreDirectResponseStoreProductValueStringWithUiControlVercelRegionUiOptionsWithLabelDisabled =
             BooleanValue(value)
-        fun of(value: String): CreateIntegrationStoreDirectResponseStoreProductValueStringWithUiControlVercelRegionUiOptionsWithLabelDisabled =
+
+        fun of(
+            value: String
+        ): CreateIntegrationStoreDirectResponseStoreProductValueStringWithUiControlVercelRegionUiOptionsWithLabelDisabled =
             StringValue(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class CreateIntegrationStoreDirectResponseStoreProductStringWithUiControlVercelRegionUiOptionsWithLabelHiddenObject(
     val expr: String
-) : SdkResource(),
-CreateIntegrationStoreDirectResponseStoreProductValueStringWithUiControlVercelRegionUiOptionsWithLabelHidden
+) :
+    SdkResource(),
+    CreateIntegrationStoreDirectResponseStoreProductValueStringWithUiControlVercelRegionUiOptionsWithLabelHidden
 
 @JsonDeserialize(
-    using = CreateIntegrationStoreDirectResponseStoreProductValueStringWithUiControlVercelRegionUiOptionsWithLabelHidden.Deserializer::class
+    using =
+        CreateIntegrationStoreDirectResponseStoreProductValueStringWithUiControlVercelRegionUiOptionsWithLabelHidden
+            .Deserializer::class
 )
 sealed interface CreateIntegrationStoreDirectResponseStoreProductValueStringWithUiControlVercelRegionUiOptionsWithLabelHidden {
     /** Chooses the branch this payload is shaped like. */
-    class Deserializer : JsonDeserializer<CreateIntegrationStoreDirectResponseStoreProductValueStringWithUiControlVercelRegionUiOptionsWithLabelHidden>() {
+    class Deserializer :
+        JsonDeserializer<
+            CreateIntegrationStoreDirectResponseStoreProductValueStringWithUiControlVercelRegionUiOptionsWithLabelHidden
+        >() {
         override fun deserialize(
             parser: JsonParser,
             context: DeserializationContext,
         ): CreateIntegrationStoreDirectResponseStoreProductValueStringWithUiControlVercelRegionUiOptionsWithLabelHidden {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val objectTypes: List<Class<out CreateIntegrationStoreDirectResponseStoreProductValueStringWithUiControlVercelRegionUiOptionsWithLabelHidden>> =
+            val objectTypes:
+                List<
+                    Class<
+                        out CreateIntegrationStoreDirectResponseStoreProductValueStringWithUiControlVercelRegionUiOptionsWithLabelHidden
+                    >
+                > =
                 listOf(
-                CreateIntegrationStoreDirectResponseStoreProductStringWithUiControlVercelRegionUiOptionsWithLabelHiddenObject::class.java
-            )
+                    CreateIntegrationStoreDirectResponseStoreProductStringWithUiControlVercelRegionUiOptionsWithLabelHiddenObject::class
+                        .java
+                )
             for (objectType in objectTypes) {
                 try {
                     return mapper.convertValue(node, objectType)
@@ -322,52 +479,79 @@ sealed interface CreateIntegrationStoreDirectResponseStoreProductValueStringWith
                 }
             }
             return when {
-                node.isBoolean -> BooleanValue(mapper.convertValue(node, object : TypeReference<Boolean>() {}))
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    CreateIntegrationStoreDirectResponseStoreProductValueStringWithUiControlVercelRegionUiOptionsWithLabelHidden::class.java,
-                    "no CreateIntegrationStoreDirectResponseStoreProductValueStringWithUiControlVercelRegionUiOptionsWithLabelHidden branch accepts this payload")
+                node.isBoolean ->
+                    BooleanValue(mapper.convertValue(node, object : TypeReference<Boolean>() {}))
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        CreateIntegrationStoreDirectResponseStoreProductValueStringWithUiControlVercelRegionUiOptionsWithLabelHidden::class
+                            .java,
+                        "no CreateIntegrationStoreDirectResponseStoreProductValueStringWithUiControlVercelRegionUiOptionsWithLabelHidden branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class BooleanValue(@get:JsonValue val value: Boolean) : CreateIntegrationStoreDirectResponseStoreProductValueStringWithUiControlVercelRegionUiOptionsWithLabelHidden
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class BooleanValue(@get:JsonValue val value: Boolean) :
+        CreateIntegrationStoreDirectResponseStoreProductValueStringWithUiControlVercelRegionUiOptionsWithLabelHidden
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class StringValue(@get:JsonValue val value: String) : CreateIntegrationStoreDirectResponseStoreProductValueStringWithUiControlVercelRegionUiOptionsWithLabelHidden
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class StringValue(@get:JsonValue val value: String) :
+        CreateIntegrationStoreDirectResponseStoreProductValueStringWithUiControlVercelRegionUiOptionsWithLabelHidden
 
     companion object {
-        fun of(value: Boolean): CreateIntegrationStoreDirectResponseStoreProductValueStringWithUiControlVercelRegionUiOptionsWithLabelHidden =
+        fun of(
+            value: Boolean
+        ): CreateIntegrationStoreDirectResponseStoreProductValueStringWithUiControlVercelRegionUiOptionsWithLabelHidden =
             BooleanValue(value)
-        fun of(value: String): CreateIntegrationStoreDirectResponseStoreProductValueStringWithUiControlVercelRegionUiOptionsWithLabelHidden =
+
+        fun of(
+            value: String
+        ): CreateIntegrationStoreDirectResponseStoreProductValueStringWithUiControlVercelRegionUiOptionsWithLabelHidden =
             StringValue(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class CreateIntegrationStoreDirectStoreProductStringWithUiControlVercelRegionUiOptionsWithoutLabelDisabledObject(
     val expr: String
-) : SdkResource(),
-CreateIntegrationStoreDirectResponseStoreProductStringWithUiControlVercelRegionUiOptionsWithoutLabelDisabled
+) :
+    SdkResource(),
+    CreateIntegrationStoreDirectResponseStoreProductStringWithUiControlVercelRegionUiOptionsWithoutLabelDisabled
 
 @JsonDeserialize(
-    using = CreateIntegrationStoreDirectResponseStoreProductStringWithUiControlVercelRegionUiOptionsWithoutLabelDisabled.Deserializer::class
+    using =
+        CreateIntegrationStoreDirectResponseStoreProductStringWithUiControlVercelRegionUiOptionsWithoutLabelDisabled
+            .Deserializer::class
 )
 sealed interface CreateIntegrationStoreDirectResponseStoreProductStringWithUiControlVercelRegionUiOptionsWithoutLabelDisabled {
     /** Chooses the branch this payload is shaped like. */
-    class Deserializer : JsonDeserializer<CreateIntegrationStoreDirectResponseStoreProductStringWithUiControlVercelRegionUiOptionsWithoutLabelDisabled>() {
+    class Deserializer :
+        JsonDeserializer<
+            CreateIntegrationStoreDirectResponseStoreProductStringWithUiControlVercelRegionUiOptionsWithoutLabelDisabled
+        >() {
         override fun deserialize(
             parser: JsonParser,
             context: DeserializationContext,
         ): CreateIntegrationStoreDirectResponseStoreProductStringWithUiControlVercelRegionUiOptionsWithoutLabelDisabled {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val objectTypes: List<Class<out CreateIntegrationStoreDirectResponseStoreProductStringWithUiControlVercelRegionUiOptionsWithoutLabelDisabled>> =
+            val objectTypes:
+                List<
+                    Class<
+                        out CreateIntegrationStoreDirectResponseStoreProductStringWithUiControlVercelRegionUiOptionsWithoutLabelDisabled
+                    >
+                > =
                 listOf(
-                CreateIntegrationStoreDirectStoreProductStringWithUiControlVercelRegionUiOptionsWithoutLabelDisabledObject::class.java
-            )
+                    CreateIntegrationStoreDirectStoreProductStringWithUiControlVercelRegionUiOptionsWithoutLabelDisabledObject::class
+                        .java
+                )
             for (objectType in objectTypes) {
                 try {
                     return mapper.convertValue(node, objectType)
@@ -376,52 +560,79 @@ sealed interface CreateIntegrationStoreDirectResponseStoreProductStringWithUiCon
                 }
             }
             return when {
-                node.isBoolean -> BooleanValue(mapper.convertValue(node, object : TypeReference<Boolean>() {}))
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    CreateIntegrationStoreDirectResponseStoreProductStringWithUiControlVercelRegionUiOptionsWithoutLabelDisabled::class.java,
-                    "no CreateIntegrationStoreDirectResponseStoreProductStringWithUiControlVercelRegionUiOptionsWithoutLabelDisabled branch accepts this payload")
+                node.isBoolean ->
+                    BooleanValue(mapper.convertValue(node, object : TypeReference<Boolean>() {}))
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        CreateIntegrationStoreDirectResponseStoreProductStringWithUiControlVercelRegionUiOptionsWithoutLabelDisabled::class
+                            .java,
+                        "no CreateIntegrationStoreDirectResponseStoreProductStringWithUiControlVercelRegionUiOptionsWithoutLabelDisabled branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class BooleanValue(@get:JsonValue val value: Boolean) : CreateIntegrationStoreDirectResponseStoreProductStringWithUiControlVercelRegionUiOptionsWithoutLabelDisabled
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class BooleanValue(@get:JsonValue val value: Boolean) :
+        CreateIntegrationStoreDirectResponseStoreProductStringWithUiControlVercelRegionUiOptionsWithoutLabelDisabled
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class StringValue(@get:JsonValue val value: String) : CreateIntegrationStoreDirectResponseStoreProductStringWithUiControlVercelRegionUiOptionsWithoutLabelDisabled
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class StringValue(@get:JsonValue val value: String) :
+        CreateIntegrationStoreDirectResponseStoreProductStringWithUiControlVercelRegionUiOptionsWithoutLabelDisabled
 
     companion object {
-        fun of(value: Boolean): CreateIntegrationStoreDirectResponseStoreProductStringWithUiControlVercelRegionUiOptionsWithoutLabelDisabled =
+        fun of(
+            value: Boolean
+        ): CreateIntegrationStoreDirectResponseStoreProductStringWithUiControlVercelRegionUiOptionsWithoutLabelDisabled =
             BooleanValue(value)
-        fun of(value: String): CreateIntegrationStoreDirectResponseStoreProductStringWithUiControlVercelRegionUiOptionsWithoutLabelDisabled =
+
+        fun of(
+            value: String
+        ): CreateIntegrationStoreDirectResponseStoreProductStringWithUiControlVercelRegionUiOptionsWithoutLabelDisabled =
             StringValue(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class CreateIntegrationStoreDirectStoreProductStringWithUiControlVercelRegionUiOptionsWithoutLabelHiddenObject(
     val expr: String
-) : SdkResource(),
-CreateIntegrationStoreDirectResponseStoreProductStringWithUiControlVercelRegionUiOptionsWithoutLabelHidden
+) :
+    SdkResource(),
+    CreateIntegrationStoreDirectResponseStoreProductStringWithUiControlVercelRegionUiOptionsWithoutLabelHidden
 
 @JsonDeserialize(
-    using = CreateIntegrationStoreDirectResponseStoreProductStringWithUiControlVercelRegionUiOptionsWithoutLabelHidden.Deserializer::class
+    using =
+        CreateIntegrationStoreDirectResponseStoreProductStringWithUiControlVercelRegionUiOptionsWithoutLabelHidden
+            .Deserializer::class
 )
 sealed interface CreateIntegrationStoreDirectResponseStoreProductStringWithUiControlVercelRegionUiOptionsWithoutLabelHidden {
     /** Chooses the branch this payload is shaped like. */
-    class Deserializer : JsonDeserializer<CreateIntegrationStoreDirectResponseStoreProductStringWithUiControlVercelRegionUiOptionsWithoutLabelHidden>() {
+    class Deserializer :
+        JsonDeserializer<
+            CreateIntegrationStoreDirectResponseStoreProductStringWithUiControlVercelRegionUiOptionsWithoutLabelHidden
+        >() {
         override fun deserialize(
             parser: JsonParser,
             context: DeserializationContext,
         ): CreateIntegrationStoreDirectResponseStoreProductStringWithUiControlVercelRegionUiOptionsWithoutLabelHidden {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val objectTypes: List<Class<out CreateIntegrationStoreDirectResponseStoreProductStringWithUiControlVercelRegionUiOptionsWithoutLabelHidden>> =
+            val objectTypes:
+                List<
+                    Class<
+                        out CreateIntegrationStoreDirectResponseStoreProductStringWithUiControlVercelRegionUiOptionsWithoutLabelHidden
+                    >
+                > =
                 listOf(
-                CreateIntegrationStoreDirectStoreProductStringWithUiControlVercelRegionUiOptionsWithoutLabelHiddenObject::class.java
-            )
+                    CreateIntegrationStoreDirectStoreProductStringWithUiControlVercelRegionUiOptionsWithoutLabelHiddenObject::class
+                        .java
+                )
             for (objectType in objectTypes) {
                 try {
                     return mapper.convertValue(node, objectType)
@@ -430,52 +641,79 @@ sealed interface CreateIntegrationStoreDirectResponseStoreProductStringWithUiCon
                 }
             }
             return when {
-                node.isBoolean -> BooleanValue(mapper.convertValue(node, object : TypeReference<Boolean>() {}))
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    CreateIntegrationStoreDirectResponseStoreProductStringWithUiControlVercelRegionUiOptionsWithoutLabelHidden::class.java,
-                    "no CreateIntegrationStoreDirectResponseStoreProductStringWithUiControlVercelRegionUiOptionsWithoutLabelHidden branch accepts this payload")
+                node.isBoolean ->
+                    BooleanValue(mapper.convertValue(node, object : TypeReference<Boolean>() {}))
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        CreateIntegrationStoreDirectResponseStoreProductStringWithUiControlVercelRegionUiOptionsWithoutLabelHidden::class
+                            .java,
+                        "no CreateIntegrationStoreDirectResponseStoreProductStringWithUiControlVercelRegionUiOptionsWithoutLabelHidden branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class BooleanValue(@get:JsonValue val value: Boolean) : CreateIntegrationStoreDirectResponseStoreProductStringWithUiControlVercelRegionUiOptionsWithoutLabelHidden
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class BooleanValue(@get:JsonValue val value: Boolean) :
+        CreateIntegrationStoreDirectResponseStoreProductStringWithUiControlVercelRegionUiOptionsWithoutLabelHidden
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class StringValue(@get:JsonValue val value: String) : CreateIntegrationStoreDirectResponseStoreProductStringWithUiControlVercelRegionUiOptionsWithoutLabelHidden
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class StringValue(@get:JsonValue val value: String) :
+        CreateIntegrationStoreDirectResponseStoreProductStringWithUiControlVercelRegionUiOptionsWithoutLabelHidden
 
     companion object {
-        fun of(value: Boolean): CreateIntegrationStoreDirectResponseStoreProductStringWithUiControlVercelRegionUiOptionsWithoutLabelHidden =
+        fun of(
+            value: Boolean
+        ): CreateIntegrationStoreDirectResponseStoreProductStringWithUiControlVercelRegionUiOptionsWithoutLabelHidden =
             BooleanValue(value)
-        fun of(value: String): CreateIntegrationStoreDirectResponseStoreProductStringWithUiControlVercelRegionUiOptionsWithoutLabelHidden =
+
+        fun of(
+            value: String
+        ): CreateIntegrationStoreDirectResponseStoreProductStringWithUiControlVercelRegionUiOptionsWithoutLabelHidden =
             StringValue(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class CreateIntegrationStoreDirectResponseStoreProductMetadataValueStringWithUiControlVercelRegionUiReadOnlyObject(
     val expr: String
-) : SdkResource(),
-CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaValueStringWithUiControlVercelRegionUiReadOnly
+) :
+    SdkResource(),
+    CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaValueStringWithUiControlVercelRegionUiReadOnly
 
 @JsonDeserialize(
-    using = CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaValueStringWithUiControlVercelRegionUiReadOnly.Deserializer::class
+    using =
+        CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaValueStringWithUiControlVercelRegionUiReadOnly
+            .Deserializer::class
 )
 sealed interface CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaValueStringWithUiControlVercelRegionUiReadOnly {
     /** Chooses the branch this payload is shaped like. */
-    class Deserializer : JsonDeserializer<CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaValueStringWithUiControlVercelRegionUiReadOnly>() {
+    class Deserializer :
+        JsonDeserializer<
+            CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaValueStringWithUiControlVercelRegionUiReadOnly
+        >() {
         override fun deserialize(
             parser: JsonParser,
             context: DeserializationContext,
         ): CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaValueStringWithUiControlVercelRegionUiReadOnly {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val objectTypes: List<Class<out CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaValueStringWithUiControlVercelRegionUiReadOnly>> =
+            val objectTypes:
+                List<
+                    Class<
+                        out CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaValueStringWithUiControlVercelRegionUiReadOnly
+                    >
+                > =
                 listOf(
-                CreateIntegrationStoreDirectResponseStoreProductMetadataValueStringWithUiControlVercelRegionUiReadOnlyObject::class.java
-            )
+                    CreateIntegrationStoreDirectResponseStoreProductMetadataValueStringWithUiControlVercelRegionUiReadOnlyObject::class
+                        .java
+                )
             for (objectType in objectTypes) {
                 try {
                     return mapper.convertValue(node, objectType)
@@ -484,34 +722,51 @@ sealed interface CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaV
                 }
             }
             return when {
-                node.isBoolean -> BooleanValue(mapper.convertValue(node, object : TypeReference<Boolean>() {}))
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaValueStringWithUiControlVercelRegionUiReadOnly::class.java,
-                    "no CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaValueStringWithUiControlVercelRegionUiReadOnly branch accepts this payload")
+                node.isBoolean ->
+                    BooleanValue(mapper.convertValue(node, object : TypeReference<Boolean>() {}))
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaValueStringWithUiControlVercelRegionUiReadOnly::class
+                            .java,
+                        "no CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaValueStringWithUiControlVercelRegionUiReadOnly branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class BooleanValue(@get:JsonValue val value: Boolean) : CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaValueStringWithUiControlVercelRegionUiReadOnly
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class BooleanValue(@get:JsonValue val value: Boolean) :
+        CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaValueStringWithUiControlVercelRegionUiReadOnly
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class StringValue(@get:JsonValue val value: String) : CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaValueStringWithUiControlVercelRegionUiReadOnly
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class StringValue(@get:JsonValue val value: String) :
+        CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaValueStringWithUiControlVercelRegionUiReadOnly
 
     companion object {
-        fun of(value: Boolean): CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaValueStringWithUiControlVercelRegionUiReadOnly =
+        fun of(
+            value: Boolean
+        ): CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaValueStringWithUiControlVercelRegionUiReadOnly =
             BooleanValue(value)
-        fun of(value: String): CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaValueStringWithUiControlVercelRegionUiReadOnly =
+
+        fun of(
+            value: String
+        ): CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaValueStringWithUiControlVercelRegionUiReadOnly =
             StringValue(value)
     }
 }
 
-@JsonDeserialize(using = CreateIntegrationStoreDirectResponseStoreProjectFilterGitProviders.Deserializer::class)
+@JsonDeserialize(
+    using = CreateIntegrationStoreDirectResponseStoreProjectFilterGitProviders.Deserializer::class
+)
 sealed interface CreateIntegrationStoreDirectResponseStoreProjectFilterGitProviders {
     /** Chooses the branch this payload is shaped like. */
-    class Deserializer : JsonDeserializer<CreateIntegrationStoreDirectResponseStoreProjectFilterGitProviders>() {
+    class Deserializer :
+        JsonDeserializer<CreateIntegrationStoreDirectResponseStoreProjectFilterGitProviders>() {
         override fun deserialize(
             parser: JsonParser,
             context: DeserializationContext,
@@ -519,25 +774,37 @@ sealed interface CreateIntegrationStoreDirectResponseStoreProjectFilterGitProvid
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isArray -> ListValue(mapper.convertValue(node, object : TypeReference<List<String>>() {}))
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    CreateIntegrationStoreDirectResponseStoreProjectFilterGitProviders::class.java,
-                    "no CreateIntegrationStoreDirectResponseStoreProjectFilterGitProviders branch accepts this payload")
+                node.isArray ->
+                    ListValue(mapper.convertValue(node, object : TypeReference<List<String>>() {}))
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        CreateIntegrationStoreDirectResponseStoreProjectFilterGitProviders::class
+                            .java,
+                        "no CreateIntegrationStoreDirectResponseStoreProjectFilterGitProviders branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class ListValue(@get:JsonValue val value: List<String>) : CreateIntegrationStoreDirectResponseStoreProjectFilterGitProviders
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class ListValue(@get:JsonValue val value: List<String>) :
+        CreateIntegrationStoreDirectResponseStoreProjectFilterGitProviders
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class StringValue(@get:JsonValue val value: String) : CreateIntegrationStoreDirectResponseStoreProjectFilterGitProviders
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class StringValue(@get:JsonValue val value: String) :
+        CreateIntegrationStoreDirectResponseStoreProjectFilterGitProviders
 
     companion object {
-        fun of(value: List<String>): CreateIntegrationStoreDirectResponseStoreProjectFilterGitProviders =
-            ListValue(value)
-        fun of(value: String): CreateIntegrationStoreDirectResponseStoreProjectFilterGitProviders = StringValue(value)
+        fun of(
+            value: List<String>
+        ): CreateIntegrationStoreDirectResponseStoreProjectFilterGitProviders = ListValue(value)
+
+        fun of(value: String): CreateIntegrationStoreDirectResponseStoreProjectFilterGitProviders =
+            StringValue(value)
     }
 }

@@ -8,75 +8,58 @@ import com.fasterxml.jackson.annotation.JsonInclude
 import com.fasterxml.jackson.annotation.JsonValue
 import dev.octri.showcase.vercel.SdkResource
 
-/**
- * A paginated list of images for a repository.
- */
+/** A paginated list of images for a repository. */
 data class VcrImageList(
     val images: List<VcrImageListItem>,
-    /**
-     * Cursor to fetch the next page of results, when more are available.
-     */
-    val nextCursor: String? = null
+    /** Cursor to fetch the next page of results, when more are available. */
+    val nextCursor: String? = null,
 ) : SdkResource()
 
 /**
- * An image enriched with its tags and VHS-readiness status, as returned when listing a repository's images.
+ * An image enriched with its tags and VHS-readiness status, as returned when listing a repository's
+ * images.
  */
 data class VcrImageListItem(
-    /**
-     * ISO 8601 timestamp of when the image was created.
-     */
+    /** ISO 8601 timestamp of when the image was created. */
     val createdAt: String,
-    /**
-     * Internal identifier of the image.
-     */
+    /** Internal identifier of the image. */
     val id: String,
     /**
-     * Whether the manifest is a multi-platform image index, a single-platform image manifest or an attestation.
+     * Whether the manifest is a multi-platform image index, a single-platform image manifest or an
+     * attestation.
      */
     val kind: VcrImageListItemKindEnum,
-    /**
-     * SHA-256 digest of the image manifest.
-     */
+    /** SHA-256 digest of the image manifest. */
     val manifestDigest: String,
-    /**
-     * Identifier of the repository the image belongs to.
-     */
+    /** Identifier of the repository the image belongs to. */
     val repositoryId: String,
     /**
-     * Total size in bytes of the image's resources (manifest, config and layer blobs) stored by the registry.
+     * Total size in bytes of the image's resources (manifest, config and layer blobs) stored by the
+     * registry.
      */
     val sizeInBytes: Double,
-    /**
-     * VHS-readiness status, or `null` for a multi-platform index.
-     */
+    /** VHS-readiness status, or `null` for a multi-platform index. */
     @get:JsonInclude val status: VcrImageListItemStatusEnum?,
-    /**
-     * Tags pointing at this image's manifest.
-     */
+    /** Tags pointing at this image's manifest. */
     val tags: List<String>,
-    /**
-     * CPU architecture the manifest targets. Only present for single-platform manifests.
-     */
+    /** CPU architecture the manifest targets. Only present for single-platform manifests. */
     val arch: String? = null,
-    /**
-     * Operating system the manifest targets. Only present for single-platform manifests.
-     */
+    /** Operating system the manifest targets. Only present for single-platform manifests. */
     val platform: String? = null,
-    /**
-     * Identifier of the actor that pushed the image.
-     */
-    val pushedBy: String? = null
+    /** Identifier of the actor that pushed the image. */
+    val pushedBy: String? = null,
 ) : SdkResource()
 
 /**
- * Whether the manifest is a multi-platform image index, a single-platform image manifest or an attestation.
+ * Whether the manifest is a multi-platform image index, a single-platform image manifest or an
+ * attestation.
  */
-class VcrImageListItemKindEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is VcrImageListItemKindEnum && value == other.value
+class VcrImageListItemKindEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is VcrImageListItemKindEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -86,18 +69,18 @@ class VcrImageListItemKindEnum private constructor(
         @JvmField val MANIFEST = VcrImageListItemKindEnum("manifest")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = VcrImageListItemKindEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = VcrImageListItemKindEnum(value)
     }
 }
 
-/**
- * VHS-readiness status, or `null` for a multi-platform index.
- */
-class VcrImageListItemStatusEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is VcrImageListItemStatusEnum && value == other.value
+/** VHS-readiness status, or `null` for a multi-platform index. */
+class VcrImageListItemStatusEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is VcrImageListItemStatusEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -108,6 +91,7 @@ class VcrImageListItemStatusEnum private constructor(
         @JvmField val UNOPTIMIZED = VcrImageListItemStatusEnum("unoptimized")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = VcrImageListItemStatusEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = VcrImageListItemStatusEnum(value)
     }
 }

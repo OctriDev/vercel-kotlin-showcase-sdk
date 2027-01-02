@@ -28,80 +28,80 @@ sealed interface AuthUserImportFlowGitNamespaceId {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                node.isNumber -> DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    AuthUserImportFlowGitNamespaceId::class.java,
-                    "no AuthUserImportFlowGitNamespaceId branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                node.isNumber ->
+                    DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        AuthUserImportFlowGitNamespaceId::class.java,
+                        "no AuthUserImportFlowGitNamespaceId branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class StringValue(@get:JsonValue val value: String) : AuthUserImportFlowGitNamespaceId
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class DoubleValue(@get:JsonValue val value: Double) : AuthUserImportFlowGitNamespaceId
 
     companion object {
         fun of(value: String): AuthUserImportFlowGitNamespaceId = StringValue(value)
+
         fun of(value: Double): AuthUserImportFlowGitNamespaceId = DoubleValue(value)
     }
 }
 
 /**
- * A limited form of data for the currently authenticated User, due to the authentication token missing privileges to
- * read the full User data.
+ * A limited form of data for the currently authenticated User, due to the authentication token
+ * missing privileges to read the full User data.
  */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class AuthUserLimited(
     /**
-     * SHA1 hash of the avatar for the User account. Can be used in conjuction with the ... endpoint to retrieve the
-     * avatar image.
+     * SHA1 hash of the avatar for the User account. Can be used in conjuction with the ... endpoint
+     * to retrieve the avatar image.
      */
     @get:JsonInclude val avatar: String?,
-    /**
-     * The user's default team.
-     */
+    /** The user's default team. */
     @get:JsonInclude val defaultTeamId: String?,
-    /**
-     * Email address associated with the User account.
-     */
+    /** Email address associated with the User account. */
     val email: String,
-    /**
-     * The User's unique identifier.
-     */
+    /** The User's unique identifier. */
     val id: String,
     /**
-     * Property indicating that this User data contains only limited information, due to the authentication token
-     * missing privileges to read the full User data. Re-login with email, GitHub, GitLab or Bitbucket in order to
-     * upgrade the authentication token with the necessary privileges.
+     * Property indicating that this User data contains only limited information, due to the
+     * authentication token missing privileges to read the full User data. Re-login with email,
+     * GitHub, GitLab or Bitbucket in order to upgrade the authentication token with the necessary
+     * privileges.
      */
     val limited: Boolean,
-    /**
-     * Name associated with the User account, or `null` if none has been provided.
-     */
+    /** Name associated with the User account, or `null` if none has been provided. */
     @get:JsonInclude val name: String?,
-    /**
-     * Unique username associated with the User account.
-     */
+    /** Unique username associated with the User account. */
     val username: String,
-    /**
-     * Indicates whether the user is managed by an enterprise.
-     */
+    /** Indicates whether the user is managed by an enterprise. */
     val isEnterpriseManaged: Boolean? = null,
     /**
-     * Whether the Enterprise Managed User joined the current team through the Update Account flow and should see its
-     * welcome experience.
+     * Whether the Enterprise Managed User joined the current team through the Update Account flow
+     * and should see its welcome experience.
      */
-    val shouldShowEnterpriseManagedWelcome: Boolean? = null
+    val shouldShowEnterpriseManagedWelcome: Boolean? = null,
 ) : SdkResource(), GetAuthUserResponseUser
 
-@JsonDeserialize(using = AuthUserPreferredScopesAndGitNamespacesItemGitNamespaceId.Deserializer::class)
+@JsonDeserialize(
+    using = AuthUserPreferredScopesAndGitNamespacesItemGitNamespaceId.Deserializer::class
+)
 sealed interface AuthUserPreferredScopesAndGitNamespacesItemGitNamespaceId {
     /** Chooses the branch this payload is shaped like. */
-    class Deserializer : JsonDeserializer<AuthUserPreferredScopesAndGitNamespacesItemGitNamespaceId>() {
+    class Deserializer :
+        JsonDeserializer<AuthUserPreferredScopesAndGitNamespacesItemGitNamespaceId>() {
         override fun deserialize(
             parser: JsonParser,
             context: DeserializationContext,
@@ -109,31 +109,42 @@ sealed interface AuthUserPreferredScopesAndGitNamespacesItemGitNamespaceId {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                node.isNumber -> DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    AuthUserPreferredScopesAndGitNamespacesItemGitNamespaceId::class.java,
-                    "no AuthUserPreferredScopesAndGitNamespacesItemGitNamespaceId branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                node.isNumber ->
+                    DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        AuthUserPreferredScopesAndGitNamespacesItemGitNamespaceId::class.java,
+                        "no AuthUserPreferredScopesAndGitNamespacesItemGitNamespaceId branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class StringValue(@get:JsonValue val value: String) : AuthUserPreferredScopesAndGitNamespacesItemGitNamespaceId
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class StringValue(@get:JsonValue val value: String) :
+        AuthUserPreferredScopesAndGitNamespacesItemGitNamespaceId
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class DoubleValue(@get:JsonValue val value: Double) : AuthUserPreferredScopesAndGitNamespacesItemGitNamespaceId
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class DoubleValue(@get:JsonValue val value: Double) :
+        AuthUserPreferredScopesAndGitNamespacesItemGitNamespaceId
 
     companion object {
-        fun of(value: String): AuthUserPreferredScopesAndGitNamespacesItemGitNamespaceId = StringValue(value)
-        fun of(value: Double): AuthUserPreferredScopesAndGitNamespacesItemGitNamespaceId = DoubleValue(value)
+        fun of(value: String): AuthUserPreferredScopesAndGitNamespacesItemGitNamespaceId =
+            StringValue(value)
+
+        fun of(value: Double): AuthUserPreferredScopesAndGitNamespacesItemGitNamespaceId =
+            DoubleValue(value)
     }
 }
 
 @JsonTypeInfo(use = JsonTypeInfo.Id.DEDUCTION)
 @JsonSubTypes(
     JsonSubTypes.Type(value = AuthUser::class),
-    JsonSubTypes.Type(value = AuthUserLimited::class)
+    JsonSubTypes.Type(value = AuthUserLimited::class),
 )
 sealed interface GetAuthUserResponseUser

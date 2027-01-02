@@ -6,37 +6,37 @@ package dev.octri.showcase.vercel.models
 import com.fasterxml.jackson.annotation.JsonCreator
 import com.fasterxml.jackson.annotation.JsonValue
 
-/**
- * Sets the project roles for the invited user
- */
-class InviteUserToTeamItemProjectsItemRoleEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** Sets the project roles for the invited user */
+class InviteUserToTeamItemProjectsItemRoleEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is InviteUserToTeamItemProjectsItemRoleEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField val ADMIN = InviteUserToTeamItemProjectsItemRoleEnum("ADMIN")
         @JvmField val PROJECT_VIEWER = InviteUserToTeamItemProjectsItemRoleEnum("PROJECT_VIEWER")
-        @JvmField val PROJECT_DEVELOPER = InviteUserToTeamItemProjectsItemRoleEnum("PROJECT_DEVELOPER")
+        @JvmField
+        val PROJECT_DEVELOPER = InviteUserToTeamItemProjectsItemRoleEnum("PROJECT_DEVELOPER")
         @JvmField val PROJECT_GUEST = InviteUserToTeamItemProjectsItemRoleEnum("PROJECT_GUEST")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = InviteUserToTeamItemProjectsItemRoleEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = InviteUserToTeamItemProjectsItemRoleEnum(value)
     }
 }
 
-/**
- * The role of the user to invite
- */
-class InviteUserToTeamItemRoleEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is InviteUserToTeamItemRoleEnum && value == other.value
+/** The role of the user to invite */
+class InviteUserToTeamItemRoleEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is InviteUserToTeamItemRoleEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -51,6 +51,7 @@ class InviteUserToTeamItemRoleEnum private constructor(
         @JvmField val CONTRIBUTOR = InviteUserToTeamItemRoleEnum("CONTRIBUTOR")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = InviteUserToTeamItemRoleEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = InviteUserToTeamItemRoleEnum(value)
     }
 }

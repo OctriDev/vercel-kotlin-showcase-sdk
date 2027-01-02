@@ -9,35 +9,38 @@ import kotlinx.coroutines.flow.Flow
 
 class AliasesNamespace(private val clientConfig: ClientConfig) {
     /**
-     * Lists aliases assigned to a deployment. Use `teamId` or `slug` to specify the team context, and provide the
-     * deployment ID in `id`. The authenticated user or team must own the deployment.
-     *
-     * Retrieves all Aliases for the Deployment with the given ID. The authenticated user or team must own the
+     * Lists aliases assigned to a deployment. Use `teamId` or `slug` to specify the team context,
+     * and provide the deployment ID in `id`. The authenticated user or team must own the
      * deployment.
+     *
+     * Retrieves all Aliases for the Deployment with the given ID. The authenticated user or team
+     * must own the deployment.
      */
     suspend fun listForDeployment(
         id: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.vercel.methods.Aliases.ListAliasesForDeploymentResponse {
         return dev.octri.showcase.vercel.methods.Aliases.listAliasesForDeployment(
             clientConfig,
             id,
             teamId,
             slug,
-            options
+            options,
         )
     }
 
     /**
-     * Creates an alias for the deployment identified by a deployment or alias ID or URL. Provide the alias name in
-     * `alias`, and optionally set `redirect` to route the alias to another hostname with a 307 status code. If the
-     * alias is already assigned to another deployment, it is removed from that deployment and assigned to this one.
+     * Creates an alias for the deployment identified by a deployment or alias ID or URL. Provide
+     * the alias name in `alias`, and optionally set `redirect` to route the alias to another
+     * hostname with a 307 status code. If the alias is already assigned to another deployment, it
+     * is removed from that deployment and assigned to this one.
      *
-     * Creates a new alias for the deployment resolved from the given deployment or alias ID or URL. The authenticated
-     * user or team must own this deployment. If the desired alias is already assigned to another deployment, then it
-     * will be removed from the old deployment and assigned to the new one.
+     * Creates a new alias for the deployment resolved from the given deployment or alias ID or URL.
+     * The authenticated user or team must own this deployment. If the desired alias is already
+     * assigned to another deployment, then it will be removed from the old deployment and assigned
+     * to the new one.
      */
     suspend fun assignAlias(
         id: String,
@@ -45,7 +48,7 @@ class AliasesNamespace(private val clientConfig: ClientConfig) {
         slug: String? = null,
         alias: String? = null,
         redirect: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.vercel.methods.Aliases.AssignAliasResponse {
         return dev.octri.showcase.vercel.methods.Aliases.assignAlias(
             clientConfig,
@@ -54,17 +57,18 @@ class AliasesNamespace(private val clientConfig: ClientConfig) {
             slug,
             alias,
             redirect,
-            options
+            options,
         )
     }
 
     /**
-     * Lists aliases for the authenticated user or team, with optional filters for domain, project, creation time, or
-     * rollback deployment. Use `limit` to control the number of aliases returned, and inspect `pagination` for the
-     * previous and next page values.
+     * Lists aliases for the authenticated user or team, with optional filters for domain, project,
+     * creation time, or rollback deployment. Use `limit` to control the number of aliases returned,
+     * and inspect `pagination` for the previous and next page values.
      *
-     * Retrieves a list of aliases for the authenticated User or Team. When `domain` is provided, only aliases for that
-     * domain will be returned. When `projectId` is provided, it will only return the given project aliases.
+     * Retrieves a list of aliases for the authenticated User or Team. When `domain` is provided,
+     * only aliases for that domain will be returned. When `projectId` is provided, it will only
+     * return the given project aliases.
      */
     suspend fun list(
         domain: ListAliasesDomain? = null,
@@ -76,7 +80,7 @@ class AliasesNamespace(private val clientConfig: ClientConfig) {
         rollbackDeploymentId: String? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.vercel.methods.Aliases.ListAliasesResponse {
         return dev.octri.showcase.vercel.methods.Aliases.listAliases(
             clientConfig,
@@ -89,17 +93,18 @@ class AliasesNamespace(private val clientConfig: ClientConfig) {
             rollbackDeploymentId,
             teamId,
             slug,
-            options
+            options,
         )
     }
 
     /**
-     * Lists aliases for the authenticated user or team, with optional filters for domain, project, creation time, or
-     * rollback deployment. Use `limit` to control the number of aliases returned, and inspect `pagination` for the
-     * previous and next page values.
+     * Lists aliases for the authenticated user or team, with optional filters for domain, project,
+     * creation time, or rollback deployment. Use `limit` to control the number of aliases returned,
+     * and inspect `pagination` for the previous and next page values.
      *
-     * Retrieves a list of aliases for the authenticated User or Team. When `domain` is provided, only aliases for that
-     * domain will be returned. When `projectId` is provided, it will only return the given project aliases.
+     * Retrieves a list of aliases for the authenticated User or Team. When `domain` is provided,
+     * only aliases for that domain will be returned. When `projectId` is provided, it will only
+     * return the given project aliases.
      */
     fun listPaginated(
         domain: ListAliasesDomain? = null,
@@ -111,7 +116,7 @@ class AliasesNamespace(private val clientConfig: ClientConfig) {
         rollbackDeploymentId: String? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<dev.octri.showcase.vercel.methods.Aliases.ListAliasesResponseAliasesItem> {
         return dev.octri.showcase.vercel.methods.Aliases.listAliasesPaginated(
             clientConfig,
@@ -124,17 +129,18 @@ class AliasesNamespace(private val clientConfig: ClientConfig) {
             rollbackDeploymentId,
             teamId,
             slug,
-            options
+            options,
         )
     }
 
     /**
-     * Lists aliases for the authenticated user or team, with optional filters for domain, project, creation time, or
-     * rollback deployment. Use `limit` to control the number of aliases returned, and inspect `pagination` for the
-     * previous and next page values.
+     * Lists aliases for the authenticated user or team, with optional filters for domain, project,
+     * creation time, or rollback deployment. Use `limit` to control the number of aliases returned,
+     * and inspect `pagination` for the previous and next page values.
      *
-     * Retrieves a list of aliases for the authenticated User or Team. When `domain` is provided, only aliases for that
-     * domain will be returned. When `projectId` is provided, it will only return the given project aliases.
+     * Retrieves a list of aliases for the authenticated User or Team. When `domain` is provided,
+     * only aliases for that domain will be returned. When `projectId` is provided, it will only
+     * return the given project aliases.
      */
     fun listPages(
         domain: ListAliasesDomain? = null,
@@ -146,8 +152,13 @@ class AliasesNamespace(private val clientConfig: ClientConfig) {
         rollbackDeploymentId: String? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<dev.octri.showcase.vercel.methods.Aliases.ListAliasesResponse, dev.octri.showcase.vercel.methods.Aliases.ListAliasesResponseAliasesItem>> {
+        options: RequestOptions? = null,
+    ): Flow<
+        SdkPage<
+            dev.octri.showcase.vercel.methods.Aliases.ListAliasesResponse,
+            dev.octri.showcase.vercel.methods.Aliases.ListAliasesResponseAliasesItem,
+        >
+    > {
         return dev.octri.showcase.vercel.methods.Aliases.listAliasesPages(
             clientConfig,
             domain,
@@ -159,13 +170,13 @@ class AliasesNamespace(private val clientConfig: ClientConfig) {
             rollbackDeploymentId,
             teamId,
             slug,
-            options
+            options,
         )
     }
 
     /**
-     * Retrieves an alias by its hostname or alias ID. Use `projectId` to restrict the result to an alias assigned to a
-     * specific project, or use `since` and `until` to filter by creation time.
+     * Retrieves an alias by its hostname or alias ID. Use `projectId` to restrict the result to an
+     * alias assigned to a specific project, or use `since` and `until` to filter by creation time.
      *
      * Retrieves an Alias for the given host name or alias ID.
      */
@@ -177,7 +188,7 @@ class AliasesNamespace(private val clientConfig: ClientConfig) {
         until: Double? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.vercel.methods.Aliases.GetAliasResponse {
         return dev.octri.showcase.vercel.methods.Aliases.getAlias(
             clientConfig,
@@ -188,13 +199,13 @@ class AliasesNamespace(private val clientConfig: ClientConfig) {
             until,
             teamId,
             slug,
-            options
+            options,
         )
     }
 
     /**
-     * Deletes an alias by its ID or alias name. Use `teamId` or `slug` to specify the team context for the request. A
-     * successful response confirms that the alias was removed.
+     * Deletes an alias by its ID or alias name. Use `teamId` or `slug` to specify the team context
+     * for the request. A successful response confirms that the alias was removed.
      *
      * Delete an Alias with the specified ID.
      */
@@ -202,26 +213,33 @@ class AliasesNamespace(private val clientConfig: ClientConfig) {
         aliasId: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.vercel.methods.Aliases.DeleteAliasResponse {
-        return dev.octri.showcase.vercel.methods.Aliases.deleteAlias(clientConfig, aliasId, teamId, slug, options)
+        return dev.octri.showcase.vercel.methods.Aliases.deleteAlias(
+            clientConfig,
+            aliasId,
+            teamId,
+            slug,
+            options,
+        )
     }
 
     /**
-     * Updates protection-bypass settings for an alias or deployment URL. Use the request body to configure a shareable
-     * link, user-scoped access, or an override for access behavior. The `ttl` value for a shareable link cannot exceed
-     * 63,072,000 seconds.
+     * Updates protection-bypass settings for an alias or deployment URL. Use the request body to
+     * configure a shareable link, user-scoped access, or an override for access behavior. The `ttl`
+     * value for a shareable link cannot exceed 63,072,000 seconds.
      *
-     * Update the protection bypass for the alias or deployment URL (used for user access & comment access for
-     * deployments). Used as shareable links and user scoped access for Vercel Authentication and also to allow external
-     * (logged in) people to comment on previews for Preview Comments (next-live-mode).
+     * Update the protection bypass for the alias or deployment URL (used for user access & comment
+     * access for deployments). Used as shareable links and user scoped access for Vercel
+     * Authentication and also to allow external (logged in) people to comment on previews for
+     * Preview Comments (next-live-mode).
      */
     suspend fun patchUrlProtectionBypass(
         id: String,
         teamId: String? = null,
         slug: String? = null,
         body: PatchUrlProtectionBypassBody? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Map<String, Any> {
         return dev.octri.showcase.vercel.methods.Aliases.patchUrlProtectionBypass(
             clientConfig,
@@ -229,45 +247,55 @@ class AliasesNamespace(private val clientConfig: ClientConfig) {
             teamId,
             slug,
             body,
-            options
+            options,
         )
     }
 
-    /** These operations, each returning its [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * These operations, each returning its [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun withRawResponse(): WithRawResponse = WithRawResponse(clientConfig)
 
-    /** The operations of [AliasesNamespace], returning the [SdkResponse] envelope around each result. */
+    /**
+     * The operations of [AliasesNamespace], returning the [SdkResponse] envelope around each
+     * result.
+     */
     class WithRawResponse internal constructor(private val clientConfig: ClientConfig) {
         /**
-         * Lists aliases assigned to a deployment. Use `teamId` or `slug` to specify the team context, and provide the
-         * deployment ID in `id`. The authenticated user or team must own the deployment.
+         * Lists aliases assigned to a deployment. Use `teamId` or `slug` to specify the team
+         * context, and provide the deployment ID in `id`. The authenticated user or team must own
+         * the deployment.
          *
-         * Retrieves all Aliases for the Deployment with the given ID. The authenticated user or team must own the
-         * deployment.
+         * Retrieves all Aliases for the Deployment with the given ID. The authenticated user or
+         * team must own the deployment.
          */
         suspend fun listForDeployment(
             id: String,
             teamId: String? = null,
             slug: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<dev.octri.showcase.vercel.methods.Aliases.ListAliasesForDeploymentResponse> {
-            return dev.octri.showcase.vercel.methods.Aliases.listAliasesForDeploymentWithRawResponse(
-                clientConfig,
-                id,
-                teamId,
-                slug,
-                options
-            )
+            return dev.octri.showcase.vercel.methods.Aliases
+                .listAliasesForDeploymentWithRawResponse(
+                    clientConfig,
+                    id,
+                    teamId,
+                    slug,
+                    options,
+                )
         }
 
         /**
-         * Creates an alias for the deployment identified by a deployment or alias ID or URL. Provide the alias name in
-         * `alias`, and optionally set `redirect` to route the alias to another hostname with a 307 status code. If the
-         * alias is already assigned to another deployment, it is removed from that deployment and assigned to this one.
+         * Creates an alias for the deployment identified by a deployment or alias ID or URL.
+         * Provide the alias name in `alias`, and optionally set `redirect` to route the alias to
+         * another hostname with a 307 status code. If the alias is already assigned to another
+         * deployment, it is removed from that deployment and assigned to this one.
          *
-         * Creates a new alias for the deployment resolved from the given deployment or alias ID or URL. The
-         * authenticated user or team must own this deployment. If the desired alias is already assigned to another
-         * deployment, then it will be removed from the old deployment and assigned to the new one.
+         * Creates a new alias for the deployment resolved from the given deployment or alias ID or
+         * URL. The authenticated user or team must own this deployment. If the desired alias is
+         * already assigned to another deployment, then it will be removed from the old deployment
+         * and assigned to the new one.
          */
         suspend fun assignAlias(
             id: String,
@@ -275,7 +303,7 @@ class AliasesNamespace(private val clientConfig: ClientConfig) {
             slug: String? = null,
             alias: String? = null,
             redirect: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<dev.octri.showcase.vercel.methods.Aliases.AssignAliasResponse> {
             return dev.octri.showcase.vercel.methods.Aliases.assignAliasWithRawResponse(
                 clientConfig,
@@ -284,17 +312,18 @@ class AliasesNamespace(private val clientConfig: ClientConfig) {
                 slug,
                 alias,
                 redirect,
-                options
+                options,
             )
         }
 
         /**
-         * Lists aliases for the authenticated user or team, with optional filters for domain, project, creation time,
-         * or rollback deployment. Use `limit` to control the number of aliases returned, and inspect `pagination` for
-         * the previous and next page values.
+         * Lists aliases for the authenticated user or team, with optional filters for domain,
+         * project, creation time, or rollback deployment. Use `limit` to control the number of
+         * aliases returned, and inspect `pagination` for the previous and next page values.
          *
-         * Retrieves a list of aliases for the authenticated User or Team. When `domain` is provided, only aliases for
-         * that domain will be returned. When `projectId` is provided, it will only return the given project aliases.
+         * Retrieves a list of aliases for the authenticated User or Team. When `domain` is
+         * provided, only aliases for that domain will be returned. When `projectId` is provided, it
+         * will only return the given project aliases.
          */
         suspend fun list(
             domain: ListAliasesDomain? = null,
@@ -306,7 +335,7 @@ class AliasesNamespace(private val clientConfig: ClientConfig) {
             rollbackDeploymentId: String? = null,
             teamId: String? = null,
             slug: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<dev.octri.showcase.vercel.methods.Aliases.ListAliasesResponse> {
             return dev.octri.showcase.vercel.methods.Aliases.listAliasesWithRawResponse(
                 clientConfig,
@@ -319,13 +348,14 @@ class AliasesNamespace(private val clientConfig: ClientConfig) {
                 rollbackDeploymentId,
                 teamId,
                 slug,
-                options
+                options,
             )
         }
 
         /**
-         * Retrieves an alias by its hostname or alias ID. Use `projectId` to restrict the result to an alias assigned
-         * to a specific project, or use `since` and `until` to filter by creation time.
+         * Retrieves an alias by its hostname or alias ID. Use `projectId` to restrict the result to
+         * an alias assigned to a specific project, or use `since` and `until` to filter by creation
+         * time.
          *
          * Retrieves an Alias for the given host name or alias ID.
          */
@@ -337,7 +367,7 @@ class AliasesNamespace(private val clientConfig: ClientConfig) {
             until: Double? = null,
             teamId: String? = null,
             slug: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<dev.octri.showcase.vercel.methods.Aliases.GetAliasResponse> {
             return dev.octri.showcase.vercel.methods.Aliases.getAliasWithRawResponse(
                 clientConfig,
@@ -348,13 +378,13 @@ class AliasesNamespace(private val clientConfig: ClientConfig) {
                 until,
                 teamId,
                 slug,
-                options
+                options,
             )
         }
 
         /**
-         * Deletes an alias by its ID or alias name. Use `teamId` or `slug` to specify the team context for the request.
-         * A successful response confirms that the alias was removed.
+         * Deletes an alias by its ID or alias name. Use `teamId` or `slug` to specify the team
+         * context for the request. A successful response confirms that the alias was removed.
          *
          * Delete an Alias with the specified ID.
          */
@@ -362,42 +392,43 @@ class AliasesNamespace(private val clientConfig: ClientConfig) {
             aliasId: String,
             teamId: String? = null,
             slug: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<dev.octri.showcase.vercel.methods.Aliases.DeleteAliasResponse> {
             return dev.octri.showcase.vercel.methods.Aliases.deleteAliasWithRawResponse(
                 clientConfig,
                 aliasId,
                 teamId,
                 slug,
-                options
+                options,
             )
         }
 
         /**
-         * Updates protection-bypass settings for an alias or deployment URL. Use the request body to configure a
-         * shareable link, user-scoped access, or an override for access behavior. The `ttl` value for a shareable link
-         * cannot exceed 63,072,000 seconds.
+         * Updates protection-bypass settings for an alias or deployment URL. Use the request body
+         * to configure a shareable link, user-scoped access, or an override for access behavior.
+         * The `ttl` value for a shareable link cannot exceed 63,072,000 seconds.
          *
-         * Update the protection bypass for the alias or deployment URL (used for user access & comment access for
-         * deployments). Used as shareable links and user scoped access for Vercel Authentication and also to allow
-         * external (logged in) people to comment on previews for Preview Comments (next-live-mode).
+         * Update the protection bypass for the alias or deployment URL (used for user access &
+         * comment access for deployments). Used as shareable links and user scoped access for
+         * Vercel Authentication and also to allow external (logged in) people to comment on
+         * previews for Preview Comments (next-live-mode).
          */
         suspend fun patchUrlProtectionBypass(
             id: String,
             teamId: String? = null,
             slug: String? = null,
             body: PatchUrlProtectionBypassBody? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Map<String, Any>> {
-            return dev.octri.showcase.vercel.methods.Aliases.patchUrlProtectionBypassWithRawResponse(
-                clientConfig,
-                id,
-                teamId,
-                slug,
-                body,
-                options
-            )
+            return dev.octri.showcase.vercel.methods.Aliases
+                .patchUrlProtectionBypassWithRawResponse(
+                    clientConfig,
+                    id,
+                    teamId,
+                    slug,
+                    body,
+                    options,
+                )
         }
-
     }
 }

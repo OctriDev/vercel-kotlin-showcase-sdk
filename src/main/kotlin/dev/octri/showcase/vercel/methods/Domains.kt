@@ -29,9 +29,7 @@ import dev.octri.showcase.vercel.models.UpdateDomainsResponse
 import kotlinx.coroutines.flow.Flow
 
 object Domains {
-    data class ReplaceDomainsByDomainRecordsResponse(
-        val recordIds: List<String>
-    ) : SdkResource()
+    data class ReplaceDomainsByDomainRecordsResponse(val recordIds: List<String>) : SdkResource()
 
     data class GetDomainsRecordsByRecordIdResponse(
         val creator: String,
@@ -43,66 +41,64 @@ object Domains {
         val value: String,
         val comment: String? = null,
         val createdAt: Double? = null,
-        val ttl: Double? = null
+        val ttl: Double? = null,
     ) : SdkResource()
 
-    /**
-     * Recommended CNAMEs for the domain. rank=1 is the preferred value to use.
-     */
+    /** Recommended CNAMEs for the domain. rank=1 is the preferred value to use. */
     data class GetDomainConfigResponseRecommendedCNAMEItem(
         val rank: Double,
-        val value: String
+        val value: String,
     ) : SdkResource()
 
     /**
-     * Recommended IPv4s for the domain. rank=1 is the preferred value(s) to use. Only using 1 ip value is acceptable.
+     * Recommended IPv4s for the domain. rank=1 is the preferred value(s) to use. Only using 1 ip
+     * value is acceptable.
      */
     data class GetDomainConfigResponseRecommendedIPv4Item(
         val rank: Double,
-        val value: List<String>
+        val value: List<String>,
     ) : SdkResource()
 
     data class GetDomainConfigResponse(
-        /**
-         * Which challenge types the domain can use for issuing certs.
-         */
+        /** Which challenge types the domain can use for issuing certs. */
         val acceptedChallenges: List<GetDomainConfigResponseAcceptedChallengesItemEnum>,
         /**
-         * How we see the domain's configuration. - `CNAME`: Domain has a CNAME pointing to Vercel. - `A`: Domain's A
-         * record is resolving to Vercel. - `http`: Domain is resolving to Vercel but may be behind a Proxy. - `dns-01`:
-         * Domain is not resolving to Vercel but dns-01 challenge is enabled. - `null`: Domain is not resolving to
-         * Vercel.
+         * How we see the domain's configuration. - `CNAME`: Domain has a CNAME pointing to
+         * Vercel. - `A`: Domain's A record is resolving to Vercel. - `http`: Domain is resolving to
+         * Vercel but may be behind a Proxy. - `dns-01`: Domain is not resolving to Vercel but
+         * dns-01 challenge is enabled. - `null`: Domain is not resolving to Vercel.
          */
         @get:JsonInclude val configuredBy: GetDomainConfigResponseConfiguredByEnum?,
+        /** Recommended CNAMEs for the domain. rank=1 is the preferred value to use. */
+        @JsonProperty("recommendedCNAME")
+        val recommendedCname: List<GetDomainConfigResponseRecommendedCNAMEItem>,
         /**
-         * Recommended CNAMEs for the domain. rank=1 is the preferred value to use.
-         */
-        @JsonProperty("recommendedCNAME") val recommendedCname: List<GetDomainConfigResponseRecommendedCNAMEItem>,
-        /**
-         * Recommended IPv4s for the domain. rank=1 is the preferred value(s) to use. Only using 1 ip value is
-         * acceptable.
+         * Recommended IPv4s for the domain. rank=1 is the preferred value(s) to use. Only using 1
+         * ip value is acceptable.
          */
         val recommendedIPv4: List<GetDomainConfigResponseRecommendedIPv4Item>,
         /**
-         * Whether or not the domain is configured AND we can automatically generate a TLS certificate.
+         * Whether or not the domain is configured AND we can automatically generate a TLS
+         * certificate.
          */
-        val misconfigured: Boolean
+        val misconfigured: Boolean,
     ) : SdkResource()
 
     data class GetDomainVerificationRecordResponse(
         val txtRecord: String,
-        val verificationDomain: String
+        val verificationDomain: String,
     ) : SdkResource()
 
     /**
-     * An object containing information of the domain creator, including the user's id, username, and email.
+     * An object containing information of the domain creator, including the user's id, username,
+     * and email.
      */
     data class ClaimDomainOwnershipResponseDomainCreator(
         val email: String,
         val id: String,
         val username: String,
         val customerId: String? = null,
-        val isDomainReseller: Boolean? = null
+        val isDomainReseller: Boolean? = null,
     ) : SdkResource()
 
     data class ClaimDomainOwnershipResponseDomain(
@@ -110,84 +106,75 @@ object Domains {
          * If it was purchased through Vercel, the timestamp in milliseconds when it was purchased.
          */
         @get:JsonInclude val boughtAt: Double?,
-        /**
-         * Timestamp in milliseconds when the domain was created in the registry.
-         */
+        /** Timestamp in milliseconds when the domain was created in the registry. */
         val createdAt: Double,
         /**
-         * An object containing information of the domain creator, including the user's id, username, and email.
+         * An object containing information of the domain creator, including the user's id,
+         * username, and email.
          */
         val creator: ClaimDomainOwnershipResponseDomainCreator,
         /**
-         * Whether the domain is enrolled in Encrypted Client Hello. `auto` leaves the decision to Vercel, `enabled`
-         * always enrolls, and `disabled` never enrolls and opts out of automatic enrollment.
+         * Whether the domain is enrolled in Encrypted Client Hello. `auto` leaves the decision to
+         * Vercel, `enabled` always enrolls, and `disabled` never enrolls and opts out of automatic
+         * enrollment.
          */
         val echMode: ClaimDomainOwnershipResponseDomainEchModeEnum,
         /**
-         * Timestamp in milliseconds at which the domain is set to expire. null if not bought with Vercel.
+         * Timestamp in milliseconds at which the domain is set to expire. null if not bought with
+         * Vercel.
          */
         @get:JsonInclude val expiresAt: Double?,
-        /**
-         * The unique identifier of the domain.
-         */
+        /** The unique identifier of the domain. */
         val id: String,
-        /**
-         * A list of the intended nameservers for the domain to point to Vercel DNS.
-         */
+        /** A list of the intended nameservers for the domain to point to Vercel DNS. */
         val intendedNameservers: List<String>,
-        /**
-         * The domain name.
-         */
+        /** The domain name. */
         val name: String,
-        /**
-         * A list of the current nameservers of the domain.
-         */
+        /** A list of the current nameservers of the domain. */
         val nameservers: List<String>,
         /**
-         * The type of service the domain is handled by. `external` if the DNS is externally handled, `zeit.world` if
-         * handled with Vercel, or `na` if the service is not available.
+         * The type of service the domain is handled by. `external` if the DNS is externally
+         * handled, `zeit.world` if handled with Vercel, or `na` if the service is not available.
          */
         val serviceType: ClaimDomainOwnershipResponseDomainServiceTypeEnum,
         @get:JsonInclude val teamId: String?,
         val userId: String,
-        /**
-         * If the domain has the ownership verified.
-         */
+        /** If the domain has the ownership verified. */
         val verified: Boolean,
         /**
-         * A list of custom nameservers for the domain to point to. Only applies to domains purchased with Vercel.
+         * A list of custom nameservers for the domain to point to. Only applies to domains
+         * purchased with Vercel.
          */
         val customNameservers: List<String>? = null,
-        /**
-         * Indicates whether the domain is set to automatically renew.
-         */
+        /** Indicates whether the domain is set to automatically renew. */
         val renew: Boolean? = null,
         /**
-         * Timestamp in milliseconds at which the domain was successfully transferred into Vercel. `null` if the
-         * transfer is still processing or was never transferred in.
+         * Timestamp in milliseconds at which the domain was successfully transferred into Vercel.
+         * `null` if the transfer is still processing or was never transferred in.
          */
         val transferredAt: Double? = null,
         /**
-         * If transferred into Vercel, timestamp in milliseconds when the domain transfer was initiated.
+         * If transferred into Vercel, timestamp in milliseconds when the domain transfer was
+         * initiated.
          */
-        val transferStartedAt: Double? = null
+        val transferStartedAt: Double? = null,
     ) : SdkResource()
 
-    data class ClaimDomainOwnershipResponse(
-        val domain: ClaimDomainOwnershipResponseDomain
-    ) : SdkResource()
+    data class ClaimDomainOwnershipResponse(val domain: ClaimDomainOwnershipResponseDomain) :
+        SdkResource()
 
     /**
-     * A list of verification challenges, one of which must be completed to verify the domain for use on the project.
-     * After the challenge is complete `POST /projects/:idOrName/domains/:domain/verify` to verify the domain. Possible
-     * challenges: - If `verification.type = TXT` the `verification.domain` will be checked for a TXT record matching
+     * A list of verification challenges, one of which must be completed to verify the domain for
+     * use on the project. After the challenge is complete `POST
+     * /projects/:idOrName/domains/:domain/verify` to verify the domain. Possible challenges: - If
+     * `verification.type = TXT` the `verification.domain` will be checked for a TXT record matching
      * `verification.value`.
      */
     data class GetDomainProjectDomainsResponseProjectDomainsItemVerificationItem(
         val domain: String,
         val reason: String,
         val type: String,
-        val value: String
+        val value: String,
     ) : SdkResource()
 
     data class GetDomainProjectDomainsResponseProjectDomainsItem(
@@ -195,8 +182,8 @@ object Domains {
         val name: String,
         val projectId: String,
         /**
-         * `true` if the domain is verified for use with the project. If `false` it will not be used as an alias on this
-         * project until the challenge in `verification` is completed.
+         * `true` if the domain is verified for use with the project. If `false` it will not be used
+         * as an alias on this project until the challenge in `verification` is completed.
          */
         val verified: Boolean,
         val createdAt: Double? = null,
@@ -206,32 +193,35 @@ object Domains {
         val redirectStatusCode: Double? = null,
         val updatedAt: Double? = null,
         /**
-         * A list of verification challenges, one of which must be completed to verify the domain for use on the
-         * project. After the challenge is complete `POST /projects/:idOrName/domains/:domain/verify` to verify the
-         * domain. Possible challenges: - If `verification.type = TXT` the `verification.domain` will be checked for a
-         * TXT record matching `verification.value`.
+         * A list of verification challenges, one of which must be completed to verify the domain
+         * for use on the project. After the challenge is complete `POST
+         * /projects/:idOrName/domains/:domain/verify` to verify the domain. Possible challenges: -
+         * If `verification.type = TXT` the `verification.domain` will be checked for a TXT record
+         * matching `verification.value`.
          */
-        val verification: List<GetDomainProjectDomainsResponseProjectDomainsItemVerificationItem>? = null
+        val verification: List<GetDomainProjectDomainsResponseProjectDomainsItemVerificationItem>? =
+            null,
     ) : SdkResource()
 
     data class GetDomainProjectDomainsResponse(
         /**
-         * This object contains information related to the pagination of the current request, including the necessary
-         * parameters to get the next or previous page of data.
+         * This object contains information related to the pagination of the current request,
+         * including the necessary parameters to get the next or previous page of data.
          */
         val pagination: Pagination,
-        val projectDomains: List<GetDomainProjectDomainsResponseProjectDomainsItem>
+        val projectDomains: List<GetDomainProjectDomainsResponseProjectDomainsItem>,
     ) : SdkResource()
 
     /**
-     * An object containing information of the domain creator, including the user's id, username, and email.
+     * An object containing information of the domain creator, including the user's id, username,
+     * and email.
      */
     data class GetDomainsResponseDomainCreator(
         val email: String,
         val id: String,
         val username: String,
         val customerId: String? = null,
-        val isDomainReseller: Boolean? = null
+        val isDomainReseller: Boolean? = null,
     ) : SdkResource()
 
     data class GetDomainsResponseDomain(
@@ -239,83 +229,73 @@ object Domains {
          * If it was purchased through Vercel, the timestamp in milliseconds when it was purchased.
          */
         @get:JsonInclude val boughtAt: Double?,
-        /**
-         * Timestamp in milliseconds when the domain was created in the registry.
-         */
+        /** Timestamp in milliseconds when the domain was created in the registry. */
         val createdAt: Double,
         /**
-         * An object containing information of the domain creator, including the user's id, username, and email.
+         * An object containing information of the domain creator, including the user's id,
+         * username, and email.
          */
         val creator: GetDomainsResponseDomainCreator,
         /**
-         * Whether the domain is enrolled in Encrypted Client Hello. `auto` leaves the decision to Vercel, `enabled`
-         * always enrolls, and `disabled` never enrolls and opts out of automatic enrollment.
+         * Whether the domain is enrolled in Encrypted Client Hello. `auto` leaves the decision to
+         * Vercel, `enabled` always enrolls, and `disabled` never enrolls and opts out of automatic
+         * enrollment.
          */
         val echMode: GetDomainsResponseDomainEchModeEnum,
         /**
-         * Timestamp in milliseconds at which the domain is set to expire. null if not bought with Vercel.
+         * Timestamp in milliseconds at which the domain is set to expire. null if not bought with
+         * Vercel.
          */
         @get:JsonInclude val expiresAt: Double?,
-        /**
-         * The unique identifier of the domain.
-         */
+        /** The unique identifier of the domain. */
         val id: String,
-        /**
-         * A list of the intended nameservers for the domain to point to Vercel DNS.
-         */
+        /** A list of the intended nameservers for the domain to point to Vercel DNS. */
         val intendedNameservers: List<String>,
-        /**
-         * The domain name.
-         */
+        /** The domain name. */
         val name: String,
-        /**
-         * A list of the current nameservers of the domain.
-         */
+        /** A list of the current nameservers of the domain. */
         val nameservers: List<String>,
         /**
-         * The type of service the domain is handled by. `external` if the DNS is externally handled, `zeit.world` if
-         * handled with Vercel, or `na` if the service is not available.
+         * The type of service the domain is handled by. `external` if the DNS is externally
+         * handled, `zeit.world` if handled with Vercel, or `na` if the service is not available.
          */
         val serviceType: GetDomainsResponseDomainServiceTypeEnum,
         val suffix: Boolean,
         @get:JsonInclude val teamId: String?,
         val userId: String,
-        /**
-         * If the domain has the ownership verified.
-         */
+        /** If the domain has the ownership verified. */
         val verified: Boolean,
         /**
-         * A list of custom nameservers for the domain to point to. Only applies to domains purchased with Vercel.
+         * A list of custom nameservers for the domain to point to. Only applies to domains
+         * purchased with Vercel.
          */
         val customNameservers: List<String>? = null,
-        /**
-         * Indicates whether the domain is set to automatically renew.
-         */
+        /** Indicates whether the domain is set to automatically renew. */
         val renew: Boolean? = null,
         /**
-         * Timestamp in milliseconds at which the domain was successfully transferred into Vercel. `null` if the
-         * transfer is still processing or was never transferred in.
+         * Timestamp in milliseconds at which the domain was successfully transferred into Vercel.
+         * `null` if the transfer is still processing or was never transferred in.
          */
         val transferredAt: Double? = null,
         /**
-         * If transferred into Vercel, timestamp in milliseconds when the domain transfer was initiated.
+         * If transferred into Vercel, timestamp in milliseconds when the domain transfer was
+         * initiated.
          */
-        val transferStartedAt: Double? = null
+        val transferStartedAt: Double? = null,
     ) : SdkResource()
 
-    data class GetDomainsResponse(
-        val domain: GetDomainsResponseDomain
-    ) : SdkResource()
+    data class GetDomainsResponse(val domain: GetDomainsResponseDomain) : SdkResource()
 
     /**
-     * An object containing information of the domain creator, including the user's id, username, and email.
+     * An object containing information of the domain creator, including the user's id, username,
+     * and email.
      */
     data class ListDomainsResponseDomainsItemCreator(
         val email: String,
         val id: String,
         val username: String,
         val customerId: String? = null,
-        val isDomainReseller: Boolean? = null
+        val isDomainReseller: Boolean? = null,
     ) : SdkResource()
 
     data class ListDomainsResponseDomainsItem(
@@ -323,87 +303,79 @@ object Domains {
          * If it was purchased through Vercel, the timestamp in milliseconds when it was purchased.
          */
         @get:JsonInclude val boughtAt: Double?,
-        /**
-         * Timestamp in milliseconds when the domain was created in the registry.
-         */
+        /** Timestamp in milliseconds when the domain was created in the registry. */
         val createdAt: Double,
         /**
-         * An object containing information of the domain creator, including the user's id, username, and email.
+         * An object containing information of the domain creator, including the user's id,
+         * username, and email.
          */
         val creator: ListDomainsResponseDomainsItemCreator,
         /**
-         * Whether the domain is enrolled in Encrypted Client Hello. `auto` leaves the decision to Vercel, `enabled`
-         * always enrolls, and `disabled` never enrolls and opts out of automatic enrollment.
+         * Whether the domain is enrolled in Encrypted Client Hello. `auto` leaves the decision to
+         * Vercel, `enabled` always enrolls, and `disabled` never enrolls and opts out of automatic
+         * enrollment.
          */
         val echMode: ListDomainsResponseDomainsItemEchModeEnum,
         /**
-         * Timestamp in milliseconds at which the domain is set to expire. null if not bought with Vercel.
+         * Timestamp in milliseconds at which the domain is set to expire. null if not bought with
+         * Vercel.
          */
         @get:JsonInclude val expiresAt: Double?,
-        /**
-         * The unique identifier of the domain.
-         */
+        /** The unique identifier of the domain. */
         val id: String,
-        /**
-         * A list of the intended nameservers for the domain to point to Vercel DNS.
-         */
+        /** A list of the intended nameservers for the domain to point to Vercel DNS. */
         val intendedNameservers: List<String>,
-        /**
-         * The domain name.
-         */
+        /** The domain name. */
         val name: String,
-        /**
-         * A list of the current nameservers of the domain.
-         */
+        /** A list of the current nameservers of the domain. */
         val nameservers: List<String>,
         /**
-         * The type of service the domain is handled by. `external` if the DNS is externally handled, `zeit.world` if
-         * handled with Vercel, or `na` if the service is not available.
+         * The type of service the domain is handled by. `external` if the DNS is externally
+         * handled, `zeit.world` if handled with Vercel, or `na` if the service is not available.
          */
         val serviceType: ListDomainsResponseDomainsItemServiceTypeEnum,
         @get:JsonInclude val teamId: String?,
         val userId: String,
-        /**
-         * If the domain has the ownership verified.
-         */
+        /** If the domain has the ownership verified. */
         val verified: Boolean,
         /**
-         * A list of custom nameservers for the domain to point to. Only applies to domains purchased with Vercel.
+         * A list of custom nameservers for the domain to point to. Only applies to domains
+         * purchased with Vercel.
          */
         val customNameservers: List<String>? = null,
-        /**
-         * Indicates whether the domain is set to automatically renew.
-         */
+        /** Indicates whether the domain is set to automatically renew. */
         val renew: Boolean? = null,
         /**
-         * Timestamp in milliseconds at which the domain was successfully transferred into Vercel. `null` if the
-         * transfer is still processing or was never transferred in.
+         * Timestamp in milliseconds at which the domain was successfully transferred into Vercel.
+         * `null` if the transfer is still processing or was never transferred in.
          */
         val transferredAt: Double? = null,
         /**
-         * If transferred into Vercel, timestamp in milliseconds when the domain transfer was initiated.
+         * If transferred into Vercel, timestamp in milliseconds when the domain transfer was
+         * initiated.
          */
-        val transferStartedAt: Double? = null
+        val transferStartedAt: Double? = null,
     ) : SdkResource()
 
     data class ListDomainsResponse(
         val domains: List<ListDomainsResponseDomainsItem>,
         /**
-         * This object contains information related to the pagination of the current request, including the necessary
-         * parameters to get the next or previous page of data.
+         * This object contains information related to the pagination of the current request,
+         * including the necessary parameters to get the next or previous page of data.
          */
-        val pagination: Pagination
+        val pagination: Pagination,
     ) : SdkResource()
 
     /**
-     * An object containing information of the domain creator, including the user's id, username, and email.
+     * An object containing information of the domain creator, including the user's id, username,
+     * and email.
      */
     data class CreateOrTransferDomainResponseDomainCreator(
         val email: String,
         val id: String,
         val username: String,
         val customerId: String? = null,
-        val isDomainReseller: Boolean? = null
+        val isDomainReseller: Boolean? = null,
     ) : SdkResource()
 
     data class CreateOrTransferDomainResponseDomain(
@@ -411,142 +383,139 @@ object Domains {
          * If it was purchased through Vercel, the timestamp in milliseconds when it was purchased.
          */
         @get:JsonInclude val boughtAt: Double?,
-        /**
-         * Timestamp in milliseconds when the domain was created in the registry.
-         */
+        /** Timestamp in milliseconds when the domain was created in the registry. */
         val createdAt: Double,
         /**
-         * An object containing information of the domain creator, including the user's id, username, and email.
+         * An object containing information of the domain creator, including the user's id,
+         * username, and email.
          */
         val creator: CreateOrTransferDomainResponseDomainCreator,
         /**
-         * Whether the domain is enrolled in Encrypted Client Hello. `auto` leaves the decision to Vercel, `enabled`
-         * always enrolls, and `disabled` never enrolls and opts out of automatic enrollment.
+         * Whether the domain is enrolled in Encrypted Client Hello. `auto` leaves the decision to
+         * Vercel, `enabled` always enrolls, and `disabled` never enrolls and opts out of automatic
+         * enrollment.
          */
         val echMode: CreateOrTransferDomainResponseDomainEchModeEnum,
         /**
-         * Timestamp in milliseconds at which the domain is set to expire. null if not bought with Vercel.
+         * Timestamp in milliseconds at which the domain is set to expire. null if not bought with
+         * Vercel.
          */
         @get:JsonInclude val expiresAt: Double?,
-        /**
-         * The unique identifier of the domain.
-         */
+        /** The unique identifier of the domain. */
         val id: String,
-        /**
-         * A list of the intended nameservers for the domain to point to Vercel DNS.
-         */
+        /** A list of the intended nameservers for the domain to point to Vercel DNS. */
         val intendedNameservers: List<String>,
-        /**
-         * The domain name.
-         */
+        /** The domain name. */
         val name: String,
-        /**
-         * A list of the current nameservers of the domain.
-         */
+        /** A list of the current nameservers of the domain. */
         val nameservers: List<String>,
         /**
-         * The type of service the domain is handled by. `external` if the DNS is externally handled, `zeit.world` if
-         * handled with Vercel, or `na` if the service is not available.
+         * The type of service the domain is handled by. `external` if the DNS is externally
+         * handled, `zeit.world` if handled with Vercel, or `na` if the service is not available.
          */
         val serviceType: CreateOrTransferDomainResponseDomainServiceTypeEnum,
         @get:JsonInclude val teamId: String?,
         val userId: String,
-        /**
-         * If the domain has the ownership verified.
-         */
+        /** If the domain has the ownership verified. */
         val verified: Boolean,
         /**
-         * A list of custom nameservers for the domain to point to. Only applies to domains purchased with Vercel.
+         * A list of custom nameservers for the domain to point to. Only applies to domains
+         * purchased with Vercel.
          */
         val customNameservers: List<String>? = null,
-        /**
-         * Indicates whether the domain is set to automatically renew.
-         */
+        /** Indicates whether the domain is set to automatically renew. */
         val renew: Boolean? = null,
         /**
-         * Timestamp in milliseconds at which the domain was successfully transferred into Vercel. `null` if the
-         * transfer is still processing or was never transferred in.
+         * Timestamp in milliseconds at which the domain was successfully transferred into Vercel.
+         * `null` if the transfer is still processing or was never transferred in.
          */
         val transferredAt: Double? = null,
         /**
-         * If transferred into Vercel, timestamp in milliseconds when the domain transfer was initiated.
+         * If transferred into Vercel, timestamp in milliseconds when the domain transfer was
+         * initiated.
          */
-        val transferStartedAt: Double? = null
+        val transferStartedAt: Double? = null,
     ) : SdkResource()
 
-    data class CreateOrTransferDomainResponse(
-        val domain: CreateOrTransferDomainResponseDomain
-    ) : SdkResource()
+    data class CreateOrTransferDomainResponse(val domain: CreateOrTransferDomainResponseDomain) :
+        SdkResource()
 
-    data class DeleteDomainResponse(
-        val uid: String
-    ) : SdkResource()
+    data class DeleteDomainResponse(val uid: String) : SdkResource()
 
     /**
-     * Replaces the DNS records associated with a domain. Use this operation when you need to stage a replacement set of
-     * records rather than update one record individually. The response returns the identifiers of the records involved.
+     * Replaces the DNS records associated with a domain. Use this operation when you need to stage
+     * a replacement set of records rather than update one record individually. The response returns
+     * the identifiers of the records involved.
      */
     suspend fun replaceDomainsByDomainRecords(
         clientConfig: ClientConfig,
         domain: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ReplaceDomainsByDomainRecordsResponse =
-        dev.octri.showcase.vercel.methods.DomainsReplaceDomainsByDomainRecordsOperation.replaceDomainsByDomainRecords(
-            clientConfig,
-            domain,
-            options,
-        )
+        dev.octri.showcase.vercel.methods.DomainsReplaceDomainsByDomainRecordsOperation
+            .replaceDomainsByDomainRecords(
+                clientConfig,
+                domain,
+                options,
+            )
 
     /**
-     * Replaces the DNS records associated with a domain. Use this operation when you need to stage a replacement set of
-     * records rather than update one record individually. The response returns the identifiers of the records involved.
+     * Replaces the DNS records associated with a domain. Use this operation when you need to stage
+     * a replacement set of records rather than update one record individually. The response returns
+     * the identifiers of the records involved.
      */
     suspend fun replaceDomainsByDomainRecordsWithRawResponse(
         clientConfig: ClientConfig,
         domain: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ReplaceDomainsByDomainRecordsResponse> =
-        dev.octri.showcase.vercel.methods.DomainsReplaceDomainsByDomainRecordsOperation.replaceDomainsByDomainRecordsWithRawResponse(
-            clientConfig,
-            domain,
-            options,
-        )
+        dev.octri.showcase.vercel.methods.DomainsReplaceDomainsByDomainRecordsOperation
+            .replaceDomainsByDomainRecordsWithRawResponse(
+                clientConfig,
+                domain,
+                options,
+            )
 
     /**
-     * Retrieves a DNS record by its unique identifier. Use this operation to inspect the record's domain, name, type,
-     * value, and other available properties. The response contains the requested record.
+     * Retrieves a DNS record by its unique identifier. Use this operation to inspect the record's
+     * domain, name, type, value, and other available properties. The response contains the
+     * requested record.
      */
     suspend fun getDomainsRecordsByRecordId(
         clientConfig: ClientConfig,
         recordId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): GetDomainsRecordsByRecordIdResponse =
-        dev.octri.showcase.vercel.methods.DomainsGetDomainsRecordsByRecordIdOperation.getDomainsRecordsByRecordId(
-            clientConfig,
-            recordId,
-            options,
-        )
+        dev.octri.showcase.vercel.methods.DomainsGetDomainsRecordsByRecordIdOperation
+            .getDomainsRecordsByRecordId(
+                clientConfig,
+                recordId,
+                options,
+            )
 
     /**
-     * Retrieves a DNS record by its unique identifier. Use this operation to inspect the record's domain, name, type,
-     * value, and other available properties. The response contains the requested record.
+     * Retrieves a DNS record by its unique identifier. Use this operation to inspect the record's
+     * domain, name, type, value, and other available properties. The response contains the
+     * requested record.
      */
     suspend fun getDomainsRecordsByRecordIdWithRawResponse(
         clientConfig: ClientConfig,
         recordId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<GetDomainsRecordsByRecordIdResponse> =
-        dev.octri.showcase.vercel.methods.DomainsGetDomainsRecordsByRecordIdOperation.getDomainsRecordsByRecordIdWithRawResponse(
-            clientConfig,
-            recordId,
-            options,
-        )
+        dev.octri.showcase.vercel.methods.DomainsGetDomainsRecordsByRecordIdOperation
+            .getDomainsRecordsByRecordIdWithRawResponse(
+                clientConfig,
+                recordId,
+                options,
+            )
 
     /**
-     * Retrieves configuration information for a domain, including its detected configuration and recommended DNS
-     * values. Use `projectIdOrName` to associate a domain that is not yet linked to a project, and `strict` to control
-     * whether the response includes only nameservers assigned directly to the domain. The response also indicates
-     * supported certificate challenges and whether the domain is misconfigured.
+     * Retrieves configuration information for a domain, including its detected configuration and
+     * recommended DNS values. Use `projectIdOrName` to associate a domain that is not yet linked to
+     * a project, and `strict` to control whether the response includes only nameservers assigned
+     * directly to the domain. The response also indicates supported certificate challenges and
+     * whether the domain is misconfigured.
      */
     suspend fun getDomainConfig(
         clientConfig: ClientConfig,
@@ -555,7 +524,7 @@ object Domains {
         strict: GetDomainConfigStrict? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): GetDomainConfigResponse =
         dev.octri.showcase.vercel.methods.DomainsGetDomainConfigOperation.getDomainConfig(
             clientConfig,
@@ -568,10 +537,11 @@ object Domains {
         )
 
     /**
-     * Retrieves configuration information for a domain, including its detected configuration and recommended DNS
-     * values. Use `projectIdOrName` to associate a domain that is not yet linked to a project, and `strict` to control
-     * whether the response includes only nameservers assigned directly to the domain. The response also indicates
-     * supported certificate challenges and whether the domain is misconfigured.
+     * Retrieves configuration information for a domain, including its detected configuration and
+     * recommended DNS values. Use `projectIdOrName` to associate a domain that is not yet linked to
+     * a project, and `strict` to control whether the response includes only nameservers assigned
+     * directly to the domain. The response also indicates supported certificate challenges and
+     * whether the domain is misconfigured.
      */
     suspend fun getDomainConfigWithRawResponse(
         clientConfig: ClientConfig,
@@ -580,69 +550,73 @@ object Domains {
         strict: GetDomainConfigStrict? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<GetDomainConfigResponse> =
-        dev.octri.showcase.vercel.methods.DomainsGetDomainConfigOperation.getDomainConfigWithRawResponse(
-            clientConfig,
-            domain,
-            projectIdOrName,
-            strict,
-            teamId,
-            slug,
-            options,
-        )
+        dev.octri.showcase.vercel.methods.DomainsGetDomainConfigOperation
+            .getDomainConfigWithRawResponse(
+                clientConfig,
+                domain,
+                projectIdOrName,
+                strict,
+                teamId,
+                slug,
+                options,
+            )
 
     /**
-     * Retrieves the TXT record needed to verify ownership of a domain for the authenticated user's team. Add the
-     * returned record to `_vercel.{domain}` in your DNS configuration before completing the ownership claim. Then call
-     * POST /domains/:domain/claim to transfer ownership.
+     * Retrieves the TXT record needed to verify ownership of a domain for the authenticated user's
+     * team. Add the returned record to `_vercel.{domain}` in your DNS configuration before
+     * completing the ownership claim. Then call POST /domains/:domain/claim to transfer ownership.
      */
     suspend fun getDomainVerificationRecord(
         clientConfig: ClientConfig,
         domain: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): GetDomainVerificationRecordResponse =
-        dev.octri.showcase.vercel.methods.DomainsGetDomainVerificationRecordOperation.getDomainVerificationRecord(
-            clientConfig,
-            domain,
-            teamId,
-            slug,
-            options,
-        )
+        dev.octri.showcase.vercel.methods.DomainsGetDomainVerificationRecordOperation
+            .getDomainVerificationRecord(
+                clientConfig,
+                domain,
+                teamId,
+                slug,
+                options,
+            )
 
     /**
-     * Retrieves the TXT record needed to verify ownership of a domain for the authenticated user's team. Add the
-     * returned record to `_vercel.{domain}` in your DNS configuration before completing the ownership claim. Then call
-     * POST /domains/:domain/claim to transfer ownership.
+     * Retrieves the TXT record needed to verify ownership of a domain for the authenticated user's
+     * team. Add the returned record to `_vercel.{domain}` in your DNS configuration before
+     * completing the ownership claim. Then call POST /domains/:domain/claim to transfer ownership.
      */
     suspend fun getDomainVerificationRecordWithRawResponse(
         clientConfig: ClientConfig,
         domain: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<GetDomainVerificationRecordResponse> =
-        dev.octri.showcase.vercel.methods.DomainsGetDomainVerificationRecordOperation.getDomainVerificationRecordWithRawResponse(
-            clientConfig,
-            domain,
-            teamId,
-            slug,
-            options,
-        )
+        dev.octri.showcase.vercel.methods.DomainsGetDomainVerificationRecordOperation
+            .getDomainVerificationRecordWithRawResponse(
+                clientConfig,
+                domain,
+                teamId,
+                slug,
+                options,
+            )
 
     /**
-     * Claims ownership of a domain for the authenticated user's team by verifying a TXT record. First add the record
-     * returned by GET /domains/:domain/verification to `_vercel.{domain}` in your DNS configuration. Once verified,
-     * ownership transfers to your team even if another user or team currently owns the domain.
+     * Claims ownership of a domain for the authenticated user's team by verifying a TXT record.
+     * First add the record returned by GET /domains/:domain/verification to `_vercel.{domain}` in
+     * your DNS configuration. Once verified, ownership transfers to your team even if another user
+     * or team currently owns the domain.
      */
     suspend fun claimDomainOwnership(
         clientConfig: ClientConfig,
         domain: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ClaimDomainOwnershipResponse =
         dev.octri.showcase.vercel.methods.DomainsClaimDomainOwnershipOperation.claimDomainOwnership(
             clientConfig,
@@ -653,29 +627,32 @@ object Domains {
         )
 
     /**
-     * Claims ownership of a domain for the authenticated user's team by verifying a TXT record. First add the record
-     * returned by GET /domains/:domain/verification to `_vercel.{domain}` in your DNS configuration. Once verified,
-     * ownership transfers to your team even if another user or team currently owns the domain.
+     * Claims ownership of a domain for the authenticated user's team by verifying a TXT record.
+     * First add the record returned by GET /domains/:domain/verification to `_vercel.{domain}` in
+     * your DNS configuration. Once verified, ownership transfers to your team even if another user
+     * or team currently owns the domain.
      */
     suspend fun claimDomainOwnershipWithRawResponse(
         clientConfig: ClientConfig,
         domain: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ClaimDomainOwnershipResponse> =
-        dev.octri.showcase.vercel.methods.DomainsClaimDomainOwnershipOperation.claimDomainOwnershipWithRawResponse(
-            clientConfig,
-            domain,
-            teamId,
-            slug,
-            options,
-        )
+        dev.octri.showcase.vercel.methods.DomainsClaimDomainOwnershipOperation
+            .claimDomainOwnershipWithRawResponse(
+                clientConfig,
+                domain,
+                teamId,
+                slug,
+                options,
+            )
 
     /**
-     * Lists project domains associated with an apex domain owned by the authenticated user's account. Use `limit` to
-     * control the maximum number of results and `since` or `until` to filter by creation time using JavaScript
-     * timestamps. The response includes pagination metadata and the matching project domains.
+     * Lists project domains associated with an apex domain owned by the authenticated user's
+     * account. Use `limit` to control the maximum number of results and `since` or `until` to
+     * filter by creation time using JavaScript timestamps. The response includes pagination
+     * metadata and the matching project domains.
      */
     suspend fun getDomainProjectDomains(
         clientConfig: ClientConfig,
@@ -685,23 +662,25 @@ object Domains {
         until: Double? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): GetDomainProjectDomainsResponse =
-        dev.octri.showcase.vercel.methods.DomainsGetDomainProjectDomainsOperation.getDomainProjectDomains(
-            clientConfig,
-            domain,
-            limit,
-            since,
-            until,
-            teamId,
-            slug,
-            options,
-        )
+        dev.octri.showcase.vercel.methods.DomainsGetDomainProjectDomainsOperation
+            .getDomainProjectDomains(
+                clientConfig,
+                domain,
+                limit,
+                since,
+                until,
+                teamId,
+                slug,
+                options,
+            )
 
     /**
-     * Lists project domains associated with an apex domain owned by the authenticated user's account. Use `limit` to
-     * control the maximum number of results and `since` or `until` to filter by creation time using JavaScript
-     * timestamps. The response includes pagination metadata and the matching project domains.
+     * Lists project domains associated with an apex domain owned by the authenticated user's
+     * account. Use `limit` to control the maximum number of results and `since` or `until` to
+     * filter by creation time using JavaScript timestamps. The response includes pagination
+     * metadata and the matching project domains.
      */
     suspend fun getDomainProjectDomainsWithRawResponse(
         clientConfig: ClientConfig,
@@ -711,23 +690,25 @@ object Domains {
         until: Double? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<GetDomainProjectDomainsResponse> =
-        dev.octri.showcase.vercel.methods.DomainsGetDomainProjectDomainsOperation.getDomainProjectDomainsWithRawResponse(
-            clientConfig,
-            domain,
-            limit,
-            since,
-            until,
-            teamId,
-            slug,
-            options,
-        )
+        dev.octri.showcase.vercel.methods.DomainsGetDomainProjectDomainsOperation
+            .getDomainProjectDomainsWithRawResponse(
+                clientConfig,
+                domain,
+                limit,
+                since,
+                until,
+                teamId,
+                slug,
+                options,
+            )
 
     /**
-     * Iterates through all pages: Lists project domains associated with an apex domain owned by the authenticated
-     * user's account. Use `limit` to control the maximum number of results and `since` or `until` to filter by creation
-     * time using JavaScript timestamps. The response includes pagination metadata and the matching project domains.
+     * Iterates through all pages: Lists project domains associated with an apex domain owned by the
+     * authenticated user's account. Use `limit` to control the maximum number of results and
+     * `since` or `until` to filter by creation time using JavaScript timestamps. The response
+     * includes pagination metadata and the matching project domains.
      */
     fun getDomainProjectDomainsPaginated(
         clientConfig: ClientConfig,
@@ -737,23 +718,25 @@ object Domains {
         until: Double? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<GetDomainProjectDomainsResponseProjectDomainsItem> =
-        dev.octri.showcase.vercel.methods.DomainsGetDomainProjectDomainsOperation.getDomainProjectDomainsPaginated(
-            clientConfig,
-            domain,
-            limit,
-            since,
-            until,
-            teamId,
-            slug,
-            options,
-        )
+        dev.octri.showcase.vercel.methods.DomainsGetDomainProjectDomainsOperation
+            .getDomainProjectDomainsPaginated(
+                clientConfig,
+                domain,
+                limit,
+                since,
+                until,
+                teamId,
+                slug,
+                options,
+            )
 
     /**
-     * Lists project domains associated with an apex domain owned by the authenticated user's account. Use `limit` to
-     * control the maximum number of results and `since` or `until` to filter by creation time using JavaScript
-     * timestamps. The response includes pagination metadata and the matching project domains.
+     * Lists project domains associated with an apex domain owned by the authenticated user's
+     * account. Use `limit` to control the maximum number of results and `since` or `until` to
+     * filter by creation time using JavaScript timestamps. The response includes pagination
+     * metadata and the matching project domains.
      */
     fun getDomainProjectDomainsPages(
         clientConfig: ClientConfig,
@@ -763,29 +746,32 @@ object Domains {
         until: Double? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<GetDomainProjectDomainsResponse, GetDomainProjectDomainsResponseProjectDomainsItem>> =
-        dev.octri.showcase.vercel.methods.DomainsGetDomainProjectDomainsOperation.getDomainProjectDomainsPages(
-            clientConfig,
-            domain,
-            limit,
-            since,
-            until,
-            teamId,
-            slug,
-            options,
-        )
+        options: RequestOptions? = null,
+    ): Flow<
+        SdkPage<GetDomainProjectDomainsResponse, GetDomainProjectDomainsResponseProjectDomainsItem>
+    > =
+        dev.octri.showcase.vercel.methods.DomainsGetDomainProjectDomainsOperation
+            .getDomainProjectDomainsPages(
+                clientConfig,
+                domain,
+                limit,
+                since,
+                until,
+                teamId,
+                slug,
+                options,
+            )
 
     /**
-     * Retrieves information about a domain registered to an account or team. Use `teamId` or `slug` to make the request
-     * on behalf of a team.
+     * Retrieves information about a domain registered to an account or team. Use `teamId` or `slug`
+     * to make the request on behalf of a team.
      */
     suspend fun getDomains(
         clientConfig: ClientConfig,
         domain: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): GetDomainsResponse =
         dev.octri.showcase.vercel.methods.DomainsGetDomainsOperation.getDomains(
             clientConfig,
@@ -796,15 +782,15 @@ object Domains {
         )
 
     /**
-     * Retrieves information about a domain registered to an account or team. Use `teamId` or `slug` to make the request
-     * on behalf of a team.
+     * Retrieves information about a domain registered to an account or team. Use `teamId` or `slug`
+     * to make the request on behalf of a team.
      */
     suspend fun getDomainsWithRawResponse(
         clientConfig: ClientConfig,
         domain: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<GetDomainsResponse> =
         dev.octri.showcase.vercel.methods.DomainsGetDomainsOperation.getDomainsWithRawResponse(
             clientConfig,
@@ -815,8 +801,9 @@ object Domains {
         )
 
     /**
-     * Lists domains registered to the authenticated user or team. Use `since` and `until` to filter by creation time,
-     * and `limit` to control the number of domains returned; the response includes pagination metadata.
+     * Lists domains registered to the authenticated user or team. Use `since` and `until` to filter
+     * by creation time, and `limit` to control the number of domains returned; the response
+     * includes pagination metadata.
      */
     suspend fun listDomains(
         clientConfig: ClientConfig,
@@ -825,7 +812,7 @@ object Domains {
         until: Double? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ListDomainsResponse =
         dev.octri.showcase.vercel.methods.DomainsListDomainsOperation.listDomains(
             clientConfig,
@@ -838,8 +825,9 @@ object Domains {
         )
 
     /**
-     * Lists domains registered to the authenticated user or team. Use `since` and `until` to filter by creation time,
-     * and `limit` to control the number of domains returned; the response includes pagination metadata.
+     * Lists domains registered to the authenticated user or team. Use `since` and `until` to filter
+     * by creation time, and `limit` to control the number of domains returned; the response
+     * includes pagination metadata.
      */
     suspend fun listDomainsWithRawResponse(
         clientConfig: ClientConfig,
@@ -848,7 +836,7 @@ object Domains {
         until: Double? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ListDomainsResponse> =
         dev.octri.showcase.vercel.methods.DomainsListDomainsOperation.listDomainsWithRawResponse(
             clientConfig,
@@ -861,9 +849,9 @@ object Domains {
         )
 
     /**
-     * Iterates through all pages: Lists domains registered to the authenticated user or team. Use `since` and `until`
-     * to filter by creation time, and `limit` to control the number of domains returned; the response includes
-     * pagination metadata.
+     * Iterates through all pages: Lists domains registered to the authenticated user or team. Use
+     * `since` and `until` to filter by creation time, and `limit` to control the number of domains
+     * returned; the response includes pagination metadata.
      */
     fun listDomainsPaginated(
         clientConfig: ClientConfig,
@@ -872,7 +860,7 @@ object Domains {
         until: Double? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<ListDomainsResponseDomainsItem> =
         dev.octri.showcase.vercel.methods.DomainsListDomainsOperation.listDomainsPaginated(
             clientConfig,
@@ -885,8 +873,9 @@ object Domains {
         )
 
     /**
-     * Lists domains registered to the authenticated user or team. Use `since` and `until` to filter by creation time,
-     * and `limit` to control the number of domains returned; the response includes pagination metadata.
+     * Lists domains registered to the authenticated user or team. Use `since` and `until` to filter
+     * by creation time, and `limit` to control the number of domains returned; the response
+     * includes pagination metadata.
      */
     fun listDomainsPages(
         clientConfig: ClientConfig,
@@ -895,7 +884,7 @@ object Domains {
         until: Double? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<ListDomainsResponse, ListDomainsResponseDomainsItem>> =
         dev.octri.showcase.vercel.methods.DomainsListDomainsOperation.listDomainsPages(
             clientConfig,
@@ -908,49 +897,51 @@ object Domains {
         )
 
     /**
-     * Adds an apex domain to the authenticated user's account or team. Supply `name` and use the `method` field to
-     * select the add or move-in operation; a move-in request can also include its transfer token. Use the transfer-in
-     * endpoint for transfers from external registrars.
+     * Adds an apex domain to the authenticated user's account or team. Supply `name` and use the
+     * `method` field to select the add or move-in operation; a move-in request can also include its
+     * transfer token. Use the transfer-in endpoint for transfers from external registrars.
      */
     suspend fun createOrTransferDomain(
         clientConfig: ClientConfig,
         teamId: String? = null,
         slug: String? = null,
         method: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CreateOrTransferDomainResponse =
-        dev.octri.showcase.vercel.methods.DomainsCreateOrTransferDomainOperation.createOrTransferDomain(
-            clientConfig,
-            teamId,
-            slug,
-            method,
-            options,
-        )
+        dev.octri.showcase.vercel.methods.DomainsCreateOrTransferDomainOperation
+            .createOrTransferDomain(
+                clientConfig,
+                teamId,
+                slug,
+                method,
+                options,
+            )
 
     /**
-     * Adds an apex domain to the authenticated user's account or team. Supply `name` and use the `method` field to
-     * select the add or move-in operation; a move-in request can also include its transfer token. Use the transfer-in
-     * endpoint for transfers from external registrars.
+     * Adds an apex domain to the authenticated user's account or team. Supply `name` and use the
+     * `method` field to select the add or move-in operation; a move-in request can also include its
+     * transfer token. Use the transfer-in endpoint for transfers from external registrars.
      */
     suspend fun createOrTransferDomainWithRawResponse(
         clientConfig: ClientConfig,
         teamId: String? = null,
         slug: String? = null,
         method: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<CreateOrTransferDomainResponse> =
-        dev.octri.showcase.vercel.methods.DomainsCreateOrTransferDomainOperation.createOrTransferDomainWithRawResponse(
-            clientConfig,
-            teamId,
-            slug,
-            method,
-            options,
-        )
+        dev.octri.showcase.vercel.methods.DomainsCreateOrTransferDomainOperation
+            .createOrTransferDomainWithRawResponse(
+                clientConfig,
+                teamId,
+                slug,
+                method,
+                options,
+            )
 
     /**
-     * Updates settings for an apex domain or moves the domain to another user or team. Use the update operation for
-     * domain settings, or the move-out operation to specify a `destination`; use the dedicated registrar endpoints to
-     * change auto-renew or nameservers.
+     * Updates settings for an apex domain or moves the domain to another user or team. Use the
+     * update operation for domain settings, or the move-out operation to specify a `destination`;
+     * use the dedicated registrar endpoints to change auto-renew or nameservers.
      */
     suspend fun updateDomains(
         clientConfig: ClientConfig,
@@ -958,7 +949,7 @@ object Domains {
         body: UpdateDomainsBody,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): UpdateDomainsResponse =
         dev.octri.showcase.vercel.methods.DomainsUpdateDomainsOperation.updateDomains(
             clientConfig,
@@ -970,9 +961,9 @@ object Domains {
         )
 
     /**
-     * Updates settings for an apex domain or moves the domain to another user or team. Use the update operation for
-     * domain settings, or the move-out operation to specify a `destination`; use the dedicated registrar endpoints to
-     * change auto-renew or nameservers.
+     * Updates settings for an apex domain or moves the domain to another user or team. Use the
+     * update operation for domain settings, or the move-out operation to specify a `destination`;
+     * use the dedicated registrar endpoints to change auto-renew or nameservers.
      */
     suspend fun updateDomainsWithRawResponse(
         clientConfig: ClientConfig,
@@ -980,27 +971,28 @@ object Domains {
         body: UpdateDomainsBody,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<UpdateDomainsResponse> =
-        dev.octri.showcase.vercel.methods.DomainsUpdateDomainsOperation.updateDomainsWithRawResponse(
-            clientConfig,
-            domain,
-            body,
-            teamId,
-            slug,
-            options,
-        )
+        dev.octri.showcase.vercel.methods.DomainsUpdateDomainsOperation
+            .updateDomainsWithRawResponse(
+                clientConfig,
+                domain,
+                body,
+                teamId,
+                slug,
+                options,
+            )
 
     /**
-     * Deletes a registered domain from Vercel. Use `domain` to identify the domain to remove; deleting it also removes
-     * any aliases associated with it.
+     * Deletes a registered domain from Vercel. Use `domain` to identify the domain to remove;
+     * deleting it also removes any aliases associated with it.
      */
     suspend fun deleteDomain(
         clientConfig: ClientConfig,
         domain: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): DeleteDomainResponse =
         dev.octri.showcase.vercel.methods.DomainsDeleteDomainOperation.deleteDomain(
             clientConfig,
@@ -1011,15 +1003,15 @@ object Domains {
         )
 
     /**
-     * Deletes a registered domain from Vercel. Use `domain` to identify the domain to remove; deleting it also removes
-     * any aliases associated with it.
+     * Deletes a registered domain from Vercel. Use `domain` to identify the domain to remove;
+     * deleting it also removes any aliases associated with it.
      */
     suspend fun deleteDomainWithRawResponse(
         clientConfig: ClientConfig,
         domain: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<DeleteDomainResponse> =
         dev.octri.showcase.vercel.methods.DomainsDeleteDomainOperation.deleteDomainWithRawResponse(
             clientConfig,

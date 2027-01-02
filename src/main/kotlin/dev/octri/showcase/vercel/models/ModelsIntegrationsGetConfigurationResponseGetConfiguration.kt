@@ -14,15 +14,17 @@ data class GetConfigurationResponseWithNotificationNotification(
     val level: GetConfigurationResponseWithNotificationNotificationLevelEnum,
     val title: String,
     val href: String? = null,
-    val message: String? = null
+    val message: String? = null,
 ) : SdkResource()
 
-class GetConfigurationResponseWithNotificationNotificationLevelEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class GetConfigurationResponseWithNotificationNotificationLevelEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is GetConfigurationResponseWithNotificationNotificationLevelEnum && value == other.value
+        other is GetConfigurationResponseWithNotificationNotificationLevelEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -32,244 +34,253 @@ class GetConfigurationResponseWithNotificationNotificationLevelEnum private cons
         @JvmField val WARN = GetConfigurationResponseWithNotificationNotificationLevelEnum("warn")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = GetConfigurationResponseWithNotificationNotificationLevelEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            GetConfigurationResponseWithNotificationNotificationLevelEnum(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class GetConfigurationResponseWithNotification(
-    /**
-     * A timestamp that tells you when the configuration was created
-     */
+    /** A timestamp that tells you when the configuration was created */
     val createdAt: Double,
-    /**
-     * The unique identifier of the configuration
-     */
+    /** The unique identifier of the configuration */
     val id: String,
-    /**
-     * The unique identifier of the app the configuration was created for
-     */
+    /** The unique identifier of the app the configuration was created for */
     val integrationId: String,
     val notification: GetConfigurationResponseWithNotificationNotification,
-    /**
-     * The user or team ID that owns the configuration
-     */
+    /** The user or team ID that owns the configuration */
     val ownerId: String,
     /**
      * A string representing the permission for projects. Possible values are `all` or `selected`.
      */
     val projectSelection: GetConfigurationResponseWithNotificationProjectSelectionEnum,
-    /**
-     * The resources that are allowed to be accessed by the configuration.
-     */
+    /** The resources that are allowed to be accessed by the configuration. */
     val scopes: List<String>,
-    /**
-     * The slug of the integration the configuration is created for.
-     */
+    /** The slug of the integration the configuration is created for. */
     val slug: String,
     val transferRequest: GetConfigurationResponseWithNotificationTransferRequest,
     val type: GetConfigurationResponseWithNotificationTypeEnum,
-    /**
-     * A timestamp that tells you when the configuration was updated.
-     */
+    /** A timestamp that tells you when the configuration was updated. */
     val updatedAt: Double,
-    /**
-     * The ID of the user that created the configuration.
-     */
+    /** The ID of the user that created the configuration. */
     val userId: String,
     /**
-     * Historical parent installation from which acceptedPolicies were inherited. This is immutable provenance, not
-     * current authorization or relationship truth.
+     * Historical parent installation from which acceptedPolicies were inherited. This is immutable
+     * provenance, not current authorization or relationship truth.
      */
     val acceptedPoliciesInheritedFromInstallationId: String? = null,
     val canConfigureOpenTelemetry: Boolean? = null,
-    /**
-     * A timestamp that tells you when the configuration was installed successfully
-     */
+    /** A timestamp that tells you when the configuration was installed successfully */
     val completedAt: Double? = null,
     /**
-     * Record when the customer initited deletion, independent of whether `deleteRequestedAt` gets set.
+     * Record when the customer initited deletion, independent of whether `deleteRequestedAt` gets
+     * set.
      */
     val customerDeleteRequestedAt: Double? = null,
-    /**
-     * A timestamp that tells you when the configuration was deleted.
-     */
+    /** A timestamp that tells you when the configuration was deleted. */
     val deletedAt: Double? = null,
     /**
-     * A timestamp that tells you when the configuration deletion has been started for cases when the deletion needs to
-     * be settled/approved by partners, such as when marketplace invoices have been paid.
+     * A timestamp that tells you when the configuration deletion has been started for cases when
+     * the deletion needs to be settled/approved by partners, such as when marketplace invoices have
+     * been paid.
      */
     val deleteRequestedAt: Double? = null,
     /**
-     * A timestamp that tells you when the configuration was disabled. Note: Configurations can be disabled when the
-     * associated user loses access to a team. They do not function during this time until the configuration is
-     * 'transferred', meaning the associated user is changed to one with access to the team.
+     * A timestamp that tells you when the configuration was disabled. Note: Configurations can be
+     * disabled when the associated user loses access to a team. They do not function during this
+     * time until the configuration is 'transferred', meaning the associated user is changed to one
+     * with access to the team.
      */
     val disabledAt: Double? = null,
     val disabledReason: GetConfigurationResponseWithNotificationDisabledReasonEnum? = null,
-    /**
-     * An external identifier defined by the integration vendor.
-     */
+    /** An external identifier defined by the integration vendor. */
     val externalId: String? = null,
     /**
-     * Defines the installation type. - 'external' integrations are installed via the existing integrations flow -
-     * 'marketplace' integrations are natively installed: - when accepting the TOS of a partner during the store
-     * creation process - if undefined, assume 'external'
+     * Defines the installation type. - 'external' integrations are installed via the existing
+     * integrations flow - 'marketplace' integrations are natively installed: - when accepting the
+     * TOS of a partner during the store creation process - if undefined, assume 'external'
      */
     val installationType: GetConfigurationResponseWithNotificationInstallationTypeEnum? = null,
     /**
-     * When a configuration is limited to access certain projects, this will contain each of the project ID it is
-     * allowed to access. If it is not defined, the configuration has full access.
+     * When a configuration is limited to access certain projects, this will contain each of the
+     * project ID it is allowed to access. If it is not defined, the configuration has full access.
      */
     val projects: List<String>? = null,
     /**
-     * Source defines where the configuration was installed from. It is used to analyze user engagement for integration
-     * installations in product metrics.
+     * Source defines where the configuration was installed from. It is used to analyze user
+     * engagement for integration installations in product metrics.
      */
     val source: GetConfigurationResponseWithNotificationSourceEnum? = null,
-    /**
-     * The configuration status. Optional. If not defined, assume 'ready'.
-     */
+    /** The configuration status. Optional. If not defined, assume 'ready'. */
     val status: GetConfigurationResponseWithNotificationStatusEnum? = null,
-    /**
-     * When the configuration was created for a team, this will show the ID of the team.
-     */
-    val teamId: String? = null
+    /** When the configuration was created for a team, this will show the ID of the team. */
+    val teamId: String? = null,
 ) : SdkResource(), GetConfigurationResponse
 
-/**
- * A string representing the permission for projects. Possible values are `all` or `selected`.
- */
-class GetConfigurationResponseWithNotificationProjectSelectionEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** A string representing the permission for projects. Possible values are `all` or `selected`. */
+class GetConfigurationResponseWithNotificationProjectSelectionEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is GetConfigurationResponseWithNotificationProjectSelectionEnum && value == other.value
+        other is GetConfigurationResponseWithNotificationProjectSelectionEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField val ALL = GetConfigurationResponseWithNotificationProjectSelectionEnum("all")
-        @JvmField val SELECTED = GetConfigurationResponseWithNotificationProjectSelectionEnum("selected")
+        @JvmField
+        val SELECTED = GetConfigurationResponseWithNotificationProjectSelectionEnum("selected")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = GetConfigurationResponseWithNotificationProjectSelectionEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            GetConfigurationResponseWithNotificationProjectSelectionEnum(value)
     }
 }
 
-class GetConfigurationResponseWithNotificationTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class GetConfigurationResponseWithNotificationTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is GetConfigurationResponseWithNotificationTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val INTEGRATION_CONFIGURATION = GetConfigurationResponseWithNotificationTypeEnum("integration-configuration")
+        val INTEGRATION_CONFIGURATION =
+            GetConfigurationResponseWithNotificationTypeEnum("integration-configuration")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = GetConfigurationResponseWithNotificationTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = GetConfigurationResponseWithNotificationTypeEnum(value)
     }
 }
 
-class GetConfigurationResponseWithNotificationDisabledReasonEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class GetConfigurationResponseWithNotificationDisabledReasonEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is GetConfigurationResponseWithNotificationDisabledReasonEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val ACCOUNT_PLAN_DOWNGRADE = GetConfigurationResponseWithNotificationDisabledReasonEnum("account-plan-downgrade")
+        val ACCOUNT_PLAN_DOWNGRADE =
+            GetConfigurationResponseWithNotificationDisabledReasonEnum("account-plan-downgrade")
         @JvmField
-        val DISABLED_BY_ADMIN = GetConfigurationResponseWithNotificationDisabledReasonEnum("disabled-by-admin")
+        val DISABLED_BY_ADMIN =
+            GetConfigurationResponseWithNotificationDisabledReasonEnum("disabled-by-admin")
         @JvmField
-        val DISABLED_BY_OWNER = GetConfigurationResponseWithNotificationDisabledReasonEnum("disabled-by-owner")
+        val DISABLED_BY_OWNER =
+            GetConfigurationResponseWithNotificationDisabledReasonEnum("disabled-by-owner")
         @JvmField
-        val FEATURE_NOT_AVAILABLE = GetConfigurationResponseWithNotificationDisabledReasonEnum("feature-not-available")
+        val FEATURE_NOT_AVAILABLE =
+            GetConfigurationResponseWithNotificationDisabledReasonEnum("feature-not-available")
         @JvmField
         val ORIGINAL_OWNER_LEFT_THE_TEAM =
-            GetConfigurationResponseWithNotificationDisabledReasonEnum("original-owner-left-the-team")
+            GetConfigurationResponseWithNotificationDisabledReasonEnum(
+                "original-owner-left-the-team"
+            )
         @JvmField
         val ORIGINAL_OWNER_ROLE_DOWNGRADED =
-            GetConfigurationResponseWithNotificationDisabledReasonEnum("original-owner-role-downgraded")
+            GetConfigurationResponseWithNotificationDisabledReasonEnum(
+                "original-owner-role-downgraded"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = GetConfigurationResponseWithNotificationDisabledReasonEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            GetConfigurationResponseWithNotificationDisabledReasonEnum(value)
     }
 }
 
 /**
- * Defines the installation type. - 'external' integrations are installed via the existing integrations flow -
- * 'marketplace' integrations are natively installed: - when accepting the TOS of a partner during the store creation
- * process - if undefined, assume 'external'
+ * Defines the installation type. - 'external' integrations are installed via the existing
+ * integrations flow - 'marketplace' integrations are natively installed: - when accepting the TOS
+ * of a partner during the store creation process - if undefined, assume 'external'
  */
-class GetConfigurationResponseWithNotificationInstallationTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class GetConfigurationResponseWithNotificationInstallationTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is GetConfigurationResponseWithNotificationInstallationTypeEnum && value == other.value
+        other is GetConfigurationResponseWithNotificationInstallationTypeEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val EXTERNAL = GetConfigurationResponseWithNotificationInstallationTypeEnum("external")
-        @JvmField val MARKETPLACE = GetConfigurationResponseWithNotificationInstallationTypeEnum("marketplace")
+        @JvmField
+        val EXTERNAL = GetConfigurationResponseWithNotificationInstallationTypeEnum("external")
+        @JvmField
+        val MARKETPLACE =
+            GetConfigurationResponseWithNotificationInstallationTypeEnum("marketplace")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = GetConfigurationResponseWithNotificationInstallationTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            GetConfigurationResponseWithNotificationInstallationTypeEnum(value)
     }
 }
 
 /**
- * Source defines where the configuration was installed from. It is used to analyze user engagement for integration
- * installations in product metrics.
+ * Source defines where the configuration was installed from. It is used to analyze user engagement
+ * for integration installations in product metrics.
  */
-class GetConfigurationResponseWithNotificationSourceEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class GetConfigurationResponseWithNotificationSourceEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is GetConfigurationResponseWithNotificationSourceEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField val BACKOFFICE = GetConfigurationResponseWithNotificationSourceEnum("backoffice")
         @JvmField val CLI = GetConfigurationResponseWithNotificationSourceEnum("cli")
-        @JvmField val DEPLOY_BUTTON = GetConfigurationResponseWithNotificationSourceEnum("deploy-button")
+        @JvmField
+        val DEPLOY_BUTTON = GetConfigurationResponseWithNotificationSourceEnum("deploy-button")
         @JvmField val EXTERNAL = GetConfigurationResponseWithNotificationSourceEnum("external")
         @JvmField
         val IMPORT_RECOMMENDED_INTEGRATIONS =
             GetConfigurationResponseWithNotificationSourceEnum("import-recommended-integrations")
-        @JvmField val MARKETPLACE = GetConfigurationResponseWithNotificationSourceEnum("marketplace")
+        @JvmField
+        val MARKETPLACE = GetConfigurationResponseWithNotificationSourceEnum("marketplace")
         @JvmField val OAUTH = GetConfigurationResponseWithNotificationSourceEnum("oauth")
-        @JvmField val ORGANIZATION = GetConfigurationResponseWithNotificationSourceEnum("organization")
-        @JvmField val RESOURCE_CLAIMS = GetConfigurationResponseWithNotificationSourceEnum("resource-claims")
+        @JvmField
+        val ORGANIZATION = GetConfigurationResponseWithNotificationSourceEnum("organization")
+        @JvmField
+        val RESOURCE_CLAIMS = GetConfigurationResponseWithNotificationSourceEnum("resource-claims")
         @JvmField val V0 = GetConfigurationResponseWithNotificationSourceEnum("v0")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = GetConfigurationResponseWithNotificationSourceEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = GetConfigurationResponseWithNotificationSourceEnum(value)
     }
 }
 
-/**
- * The configuration status. Optional. If not defined, assume 'ready'.
- */
-class GetConfigurationResponseWithNotificationStatusEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The configuration status. Optional. If not defined, assume 'ready'. */
+class GetConfigurationResponseWithNotificationStatusEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is GetConfigurationResponseWithNotificationStatusEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -280,421 +291,474 @@ class GetConfigurationResponseWithNotificationStatusEnum private constructor(
         @JvmField val READY = GetConfigurationResponseWithNotificationStatusEnum("ready")
         @JvmField val RESUMED = GetConfigurationResponseWithNotificationStatusEnum("resumed")
         @JvmField val SUSPENDED = GetConfigurationResponseWithNotificationStatusEnum("suspended")
-        @JvmField val UNINSTALLED = GetConfigurationResponseWithNotificationStatusEnum("uninstalled")
+        @JvmField
+        val UNINSTALLED = GetConfigurationResponseWithNotificationStatusEnum("uninstalled")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = GetConfigurationResponseWithNotificationStatusEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = GetConfigurationResponseWithNotificationStatusEnum(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class GetConfigurationResponseWithCreatedAtWithoutNotification(
-    /**
-     * A timestamp that tells you when the configuration was created
-     */
+    /** A timestamp that tells you when the configuration was created */
     val createdAt: Double,
-    /**
-     * The unique identifier of the configuration
-     */
+    /** The unique identifier of the configuration */
     val id: String,
-    /**
-     * The unique identifier of the app the configuration was created for
-     */
+    /** The unique identifier of the app the configuration was created for */
     val integrationId: String,
-    /**
-     * The user or team ID that owns the configuration
-     */
+    /** The user or team ID that owns the configuration */
     val ownerId: String,
-    /**
-     * The resources that are allowed to be accessed by the configuration.
-     */
+    /** The resources that are allowed to be accessed by the configuration. */
     val scopes: List<String>,
-    /**
-     * The slug of the integration the configuration is created for.
-     */
+    /** The slug of the integration the configuration is created for. */
     val slug: String,
     val type: GetConfigurationResponseWithCreatedAtWithoutNotificationTypeEnum,
-    /**
-     * A timestamp that tells you when the configuration was updated.
-     */
+    /** A timestamp that tells you when the configuration was updated. */
     val updatedAt: Double,
-    /**
-     * The ID of the user that created the configuration.
-     */
+    /** The ID of the user that created the configuration. */
     val userId: String,
     /**
-     * Historical parent installation from which acceptedPolicies were inherited. This is immutable provenance, not
-     * current authorization or relationship truth.
+     * Historical parent installation from which acceptedPolicies were inherited. This is immutable
+     * provenance, not current authorization or relationship truth.
      */
     val acceptedPoliciesInheritedFromInstallationId: String? = null,
-    /**
-     * A timestamp that tells you when the configuration was installed successfully
-     */
+    /** A timestamp that tells you when the configuration was installed successfully */
     val completedAt: Double? = null,
     /**
-     * Record when the customer initited deletion, independent of whether `deleteRequestedAt` gets set.
+     * Record when the customer initited deletion, independent of whether `deleteRequestedAt` gets
+     * set.
      */
     val customerDeleteRequestedAt: Double? = null,
-    /**
-     * A timestamp that tells you when the configuration was deleted.
-     */
+    /** A timestamp that tells you when the configuration was deleted. */
     val deletedAt: Double? = null,
     /**
-     * A timestamp that tells you when the configuration deletion has been started for cases when the deletion needs to
-     * be settled/approved by partners, such as when marketplace invoices have been paid.
+     * A timestamp that tells you when the configuration deletion has been started for cases when
+     * the deletion needs to be settled/approved by partners, such as when marketplace invoices have
+     * been paid.
      */
     val deleteRequestedAt: Double? = null,
     /**
-     * A timestamp that tells you when the configuration was disabled. Note: Configurations can be disabled when the
-     * associated user loses access to a team. They do not function during this time until the configuration is
-     * 'transferred', meaning the associated user is changed to one with access to the team.
+     * A timestamp that tells you when the configuration was disabled. Note: Configurations can be
+     * disabled when the associated user loses access to a team. They do not function during this
+     * time until the configuration is 'transferred', meaning the associated user is changed to one
+     * with access to the team.
      */
     val disabledAt: Double? = null,
-    val disabledReason: GetConfigurationResponseWithCreatedAtWithoutNotificationDisabledReasonEnum? = null,
-    /**
-     * An external identifier defined by the integration vendor.
-     */
+    val disabledReason:
+        GetConfigurationResponseWithCreatedAtWithoutNotificationDisabledReasonEnum? =
+        null,
+    /** An external identifier defined by the integration vendor. */
     val externalId: String? = null,
     /**
-     * Defines the installation type. - 'external' integrations are installed via the existing integrations flow -
-     * 'marketplace' integrations are natively installed: - when accepting the TOS of a partner during the store
-     * creation process - if undefined, assume 'external'
+     * Defines the installation type. - 'external' integrations are installed via the existing
+     * integrations flow - 'marketplace' integrations are natively installed: - when accepting the
+     * TOS of a partner during the store creation process - if undefined, assume 'external'
      */
-    val installationType: GetConfigurationResponseWithCreatedAtWithoutNotificationInstallationTypeEnum? = null,
+    val installationType:
+        GetConfigurationResponseWithCreatedAtWithoutNotificationInstallationTypeEnum? =
+        null,
     /**
-     * When a configuration is limited to access certain projects, this will contain each of the project ID it is
-     * allowed to access. If it is not defined, the configuration has full access.
+     * When a configuration is limited to access certain projects, this will contain each of the
+     * project ID it is allowed to access. If it is not defined, the configuration has full access.
      */
     val projects: List<String>? = null,
     /**
-     * Source defines where the configuration was installed from. It is used to analyze user engagement for integration
-     * installations in product metrics.
+     * Source defines where the configuration was installed from. It is used to analyze user
+     * engagement for integration installations in product metrics.
      */
     val source: GetConfigurationResponseWithCreatedAtWithoutNotificationSourceEnum? = null,
-    /**
-     * The configuration status. Optional. If not defined, assume 'ready'.
-     */
+    /** The configuration status. Optional. If not defined, assume 'ready'. */
     val status: GetConfigurationResponseWithCreatedAtWithoutNotificationStatusEnum? = null,
-    /**
-     * When the configuration was created for a team, this will show the ID of the team.
-     */
-    val teamId: String? = null
+    /** When the configuration was created for a team, this will show the ID of the team. */
+    val teamId: String? = null,
 ) : SdkResource(), GetConfigurationResponse
 
-class GetConfigurationResponseWithCreatedAtWithoutNotificationTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class GetConfigurationResponseWithCreatedAtWithoutNotificationTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is GetConfigurationResponseWithCreatedAtWithoutNotificationTypeEnum && value == other.value
+        other is GetConfigurationResponseWithCreatedAtWithoutNotificationTypeEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val INTEGRATION_CONFIGURATION = GetConfigurationResponseWithCreatedAtWithoutNotificationTypeEnum("integration-configuration")
+        val INTEGRATION_CONFIGURATION =
+            GetConfigurationResponseWithCreatedAtWithoutNotificationTypeEnum(
+                "integration-configuration"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = GetConfigurationResponseWithCreatedAtWithoutNotificationTypeEnum(value)
+        fun fromValue(value: String) =
+            GetConfigurationResponseWithCreatedAtWithoutNotificationTypeEnum(value)
     }
 }
 
-class GetConfigurationResponseWithCreatedAtWithoutNotificationDisabledReasonEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class GetConfigurationResponseWithCreatedAtWithoutNotificationDisabledReasonEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is GetConfigurationResponseWithCreatedAtWithoutNotificationDisabledReasonEnum && value == other.value
+        other is GetConfigurationResponseWithCreatedAtWithoutNotificationDisabledReasonEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val ACCOUNT_PLAN_DOWNGRADE = GetConfigurationResponseWithCreatedAtWithoutNotificationDisabledReasonEnum("account-plan-downgrade")
+        val ACCOUNT_PLAN_DOWNGRADE =
+            GetConfigurationResponseWithCreatedAtWithoutNotificationDisabledReasonEnum(
+                "account-plan-downgrade"
+            )
         @JvmField
-        val DISABLED_BY_ADMIN = GetConfigurationResponseWithCreatedAtWithoutNotificationDisabledReasonEnum("disabled-by-admin")
+        val DISABLED_BY_ADMIN =
+            GetConfigurationResponseWithCreatedAtWithoutNotificationDisabledReasonEnum(
+                "disabled-by-admin"
+            )
         @JvmField
-        val DISABLED_BY_OWNER = GetConfigurationResponseWithCreatedAtWithoutNotificationDisabledReasonEnum("disabled-by-owner")
+        val DISABLED_BY_OWNER =
+            GetConfigurationResponseWithCreatedAtWithoutNotificationDisabledReasonEnum(
+                "disabled-by-owner"
+            )
         @JvmField
-        val FEATURE_NOT_AVAILABLE = GetConfigurationResponseWithCreatedAtWithoutNotificationDisabledReasonEnum("feature-not-available")
+        val FEATURE_NOT_AVAILABLE =
+            GetConfigurationResponseWithCreatedAtWithoutNotificationDisabledReasonEnum(
+                "feature-not-available"
+            )
         @JvmField
         val ORIGINAL_OWNER_LEFT_THE_TEAM =
-            GetConfigurationResponseWithCreatedAtWithoutNotificationDisabledReasonEnum("original-owner-left-the-team")
+            GetConfigurationResponseWithCreatedAtWithoutNotificationDisabledReasonEnum(
+                "original-owner-left-the-team"
+            )
         @JvmField
         val ORIGINAL_OWNER_ROLE_DOWNGRADED =
-            GetConfigurationResponseWithCreatedAtWithoutNotificationDisabledReasonEnum("original-owner-role-downgraded")
+            GetConfigurationResponseWithCreatedAtWithoutNotificationDisabledReasonEnum(
+                "original-owner-role-downgraded"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = GetConfigurationResponseWithCreatedAtWithoutNotificationDisabledReasonEnum(value)
+        fun fromValue(value: String) =
+            GetConfigurationResponseWithCreatedAtWithoutNotificationDisabledReasonEnum(value)
     }
 }
 
 /**
- * Defines the installation type. - 'external' integrations are installed via the existing integrations flow -
- * 'marketplace' integrations are natively installed: - when accepting the TOS of a partner during the store creation
- * process - if undefined, assume 'external'
+ * Defines the installation type. - 'external' integrations are installed via the existing
+ * integrations flow - 'marketplace' integrations are natively installed: - when accepting the TOS
+ * of a partner during the store creation process - if undefined, assume 'external'
  */
-class GetConfigurationResponseWithCreatedAtWithoutNotificationInstallationTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class GetConfigurationResponseWithCreatedAtWithoutNotificationInstallationTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is GetConfigurationResponseWithCreatedAtWithoutNotificationInstallationTypeEnum && value == other.value
+        other is GetConfigurationResponseWithCreatedAtWithoutNotificationInstallationTypeEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val EXTERNAL = GetConfigurationResponseWithCreatedAtWithoutNotificationInstallationTypeEnum("external")
+        val EXTERNAL =
+            GetConfigurationResponseWithCreatedAtWithoutNotificationInstallationTypeEnum("external")
         @JvmField
-        val MARKETPLACE = GetConfigurationResponseWithCreatedAtWithoutNotificationInstallationTypeEnum("marketplace")
+        val MARKETPLACE =
+            GetConfigurationResponseWithCreatedAtWithoutNotificationInstallationTypeEnum(
+                "marketplace"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = GetConfigurationResponseWithCreatedAtWithoutNotificationInstallationTypeEnum(value)
+        fun fromValue(value: String) =
+            GetConfigurationResponseWithCreatedAtWithoutNotificationInstallationTypeEnum(value)
     }
 }
 
 /**
- * Source defines where the configuration was installed from. It is used to analyze user engagement for integration
- * installations in product metrics.
+ * Source defines where the configuration was installed from. It is used to analyze user engagement
+ * for integration installations in product metrics.
  */
-class GetConfigurationResponseWithCreatedAtWithoutNotificationSourceEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class GetConfigurationResponseWithCreatedAtWithoutNotificationSourceEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is GetConfigurationResponseWithCreatedAtWithoutNotificationSourceEnum && value == other.value
+        other is GetConfigurationResponseWithCreatedAtWithoutNotificationSourceEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val BACKOFFICE = GetConfigurationResponseWithCreatedAtWithoutNotificationSourceEnum("backoffice")
-        @JvmField val CLI = GetConfigurationResponseWithCreatedAtWithoutNotificationSourceEnum("cli")
         @JvmField
-        val DEPLOY_BUTTON = GetConfigurationResponseWithCreatedAtWithoutNotificationSourceEnum("deploy-button")
-        @JvmField val EXTERNAL = GetConfigurationResponseWithCreatedAtWithoutNotificationSourceEnum("external")
+        val BACKOFFICE =
+            GetConfigurationResponseWithCreatedAtWithoutNotificationSourceEnum("backoffice")
+        @JvmField
+        val CLI = GetConfigurationResponseWithCreatedAtWithoutNotificationSourceEnum("cli")
+        @JvmField
+        val DEPLOY_BUTTON =
+            GetConfigurationResponseWithCreatedAtWithoutNotificationSourceEnum("deploy-button")
+        @JvmField
+        val EXTERNAL =
+            GetConfigurationResponseWithCreatedAtWithoutNotificationSourceEnum("external")
         @JvmField
         val IMPORT_RECOMMENDED_INTEGRATIONS =
-            GetConfigurationResponseWithCreatedAtWithoutNotificationSourceEnum("import-recommended-integrations")
-        @JvmField val MARKETPLACE = GetConfigurationResponseWithCreatedAtWithoutNotificationSourceEnum("marketplace")
-        @JvmField val OAUTH = GetConfigurationResponseWithCreatedAtWithoutNotificationSourceEnum("oauth")
-        @JvmField val ORGANIZATION = GetConfigurationResponseWithCreatedAtWithoutNotificationSourceEnum("organization")
+            GetConfigurationResponseWithCreatedAtWithoutNotificationSourceEnum(
+                "import-recommended-integrations"
+            )
         @JvmField
-        val RESOURCE_CLAIMS = GetConfigurationResponseWithCreatedAtWithoutNotificationSourceEnum("resource-claims")
+        val MARKETPLACE =
+            GetConfigurationResponseWithCreatedAtWithoutNotificationSourceEnum("marketplace")
+        @JvmField
+        val OAUTH = GetConfigurationResponseWithCreatedAtWithoutNotificationSourceEnum("oauth")
+        @JvmField
+        val ORGANIZATION =
+            GetConfigurationResponseWithCreatedAtWithoutNotificationSourceEnum("organization")
+        @JvmField
+        val RESOURCE_CLAIMS =
+            GetConfigurationResponseWithCreatedAtWithoutNotificationSourceEnum("resource-claims")
         @JvmField val V0 = GetConfigurationResponseWithCreatedAtWithoutNotificationSourceEnum("v0")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = GetConfigurationResponseWithCreatedAtWithoutNotificationSourceEnum(value)
+        fun fromValue(value: String) =
+            GetConfigurationResponseWithCreatedAtWithoutNotificationSourceEnum(value)
     }
 }
 
-/**
- * The configuration status. Optional. If not defined, assume 'ready'.
- */
-class GetConfigurationResponseWithCreatedAtWithoutNotificationStatusEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The configuration status. Optional. If not defined, assume 'ready'. */
+class GetConfigurationResponseWithCreatedAtWithoutNotificationStatusEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is GetConfigurationResponseWithCreatedAtWithoutNotificationStatusEnum && value == other.value
+        other is GetConfigurationResponseWithCreatedAtWithoutNotificationStatusEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val ERROR = GetConfigurationResponseWithCreatedAtWithoutNotificationStatusEnum("error")
-        @JvmField val ONBOARDING = GetConfigurationResponseWithCreatedAtWithoutNotificationStatusEnum("onboarding")
-        @JvmField val PENDING = GetConfigurationResponseWithCreatedAtWithoutNotificationStatusEnum("pending")
-        @JvmField val READY = GetConfigurationResponseWithCreatedAtWithoutNotificationStatusEnum("ready")
-        @JvmField val RESUMED = GetConfigurationResponseWithCreatedAtWithoutNotificationStatusEnum("resumed")
-        @JvmField val SUSPENDED = GetConfigurationResponseWithCreatedAtWithoutNotificationStatusEnum("suspended")
-        @JvmField val UNINSTALLED = GetConfigurationResponseWithCreatedAtWithoutNotificationStatusEnum("uninstalled")
+        @JvmField
+        val ERROR = GetConfigurationResponseWithCreatedAtWithoutNotificationStatusEnum("error")
+        @JvmField
+        val ONBOARDING =
+            GetConfigurationResponseWithCreatedAtWithoutNotificationStatusEnum("onboarding")
+        @JvmField
+        val PENDING = GetConfigurationResponseWithCreatedAtWithoutNotificationStatusEnum("pending")
+        @JvmField
+        val READY = GetConfigurationResponseWithCreatedAtWithoutNotificationStatusEnum("ready")
+        @JvmField
+        val RESUMED = GetConfigurationResponseWithCreatedAtWithoutNotificationStatusEnum("resumed")
+        @JvmField
+        val SUSPENDED =
+            GetConfigurationResponseWithCreatedAtWithoutNotificationStatusEnum("suspended")
+        @JvmField
+        val UNINSTALLED =
+            GetConfigurationResponseWithCreatedAtWithoutNotificationStatusEnum("uninstalled")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = GetConfigurationResponseWithCreatedAtWithoutNotificationStatusEnum(value)
+        fun fromValue(value: String) =
+            GetConfigurationResponseWithCreatedAtWithoutNotificationStatusEnum(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class GetConfigurationResponseWithOptionalCreatedAt(
     /**
-     * Historical parent installation from which acceptedPolicies were inherited. This is immutable provenance, not
-     * current authorization or relationship truth.
+     * Historical parent installation from which acceptedPolicies were inherited. This is immutable
+     * provenance, not current authorization or relationship truth.
      */
     val acceptedPoliciesInheritedFromInstallationId: String? = null,
-    /**
-     * A timestamp that tells you when the configuration was installed successfully
-     */
+    /** A timestamp that tells you when the configuration was installed successfully */
     val completedAt: Double? = null,
-    /**
-     * A timestamp that tells you when the configuration was created
-     */
+    /** A timestamp that tells you when the configuration was created */
     val createdAt: Double? = null,
     /**
-     * Record when the customer initited deletion, independent of whether `deleteRequestedAt` gets set.
+     * Record when the customer initited deletion, independent of whether `deleteRequestedAt` gets
+     * set.
      */
     val customerDeleteRequestedAt: Double? = null,
-    /**
-     * A timestamp that tells you when the configuration was deleted.
-     */
+    /** A timestamp that tells you when the configuration was deleted. */
     val deletedAt: Double? = null,
     /**
-     * A timestamp that tells you when the configuration deletion has been started for cases when the deletion needs to
-     * be settled/approved by partners, such as when marketplace invoices have been paid.
+     * A timestamp that tells you when the configuration deletion has been started for cases when
+     * the deletion needs to be settled/approved by partners, such as when marketplace invoices have
+     * been paid.
      */
     val deleteRequestedAt: Double? = null,
     /**
-     * A timestamp that tells you when the configuration was disabled. Note: Configurations can be disabled when the
-     * associated user loses access to a team. They do not function during this time until the configuration is
-     * 'transferred', meaning the associated user is changed to one with access to the team.
+     * A timestamp that tells you when the configuration was disabled. Note: Configurations can be
+     * disabled when the associated user loses access to a team. They do not function during this
+     * time until the configuration is 'transferred', meaning the associated user is changed to one
+     * with access to the team.
      */
     val disabledAt: Double? = null,
     val disabledReason: GetConfigurationResponseWithOptionalCreatedAtDisabledReasonEnum? = null,
-    /**
-     * An external identifier defined by the integration vendor.
-     */
+    /** An external identifier defined by the integration vendor. */
     val externalId: String? = null,
-    /**
-     * The unique identifier of the configuration
-     */
+    /** The unique identifier of the configuration */
     val id: String? = null,
     /**
-     * Defines the installation type. - 'external' integrations are installed via the existing integrations flow -
-     * 'marketplace' integrations are natively installed: - when accepting the TOS of a partner during the store
-     * creation process - if undefined, assume 'external'
+     * Defines the installation type. - 'external' integrations are installed via the existing
+     * integrations flow - 'marketplace' integrations are natively installed: - when accepting the
+     * TOS of a partner during the store creation process - if undefined, assume 'external'
      */
     val installationType: GetConfigurationResponseWithOptionalCreatedAtInstallationTypeEnum? = null,
-    /**
-     * The unique identifier of the app the configuration was created for
-     */
+    /** The unique identifier of the app the configuration was created for */
     val integrationId: String? = null,
-    /**
-     * The user or team ID that owns the configuration
-     */
+    /** The user or team ID that owns the configuration */
     val ownerId: String? = null,
     /**
-     * When a configuration is limited to access certain projects, this will contain each of the project ID it is
-     * allowed to access. If it is not defined, the configuration has full access.
+     * When a configuration is limited to access certain projects, this will contain each of the
+     * project ID it is allowed to access. If it is not defined, the configuration has full access.
      */
     val projects: List<String>? = null,
-    /**
-     * The resources that are allowed to be accessed by the configuration.
-     */
+    /** The resources that are allowed to be accessed by the configuration. */
     val scopes: List<String>? = null,
-    /**
-     * The slug of the integration the configuration is created for.
-     */
+    /** The slug of the integration the configuration is created for. */
     val slug: String? = null,
     /**
-     * Source defines where the configuration was installed from. It is used to analyze user engagement for integration
-     * installations in product metrics.
+     * Source defines where the configuration was installed from. It is used to analyze user
+     * engagement for integration installations in product metrics.
      */
     val source: GetConfigurationResponseWithOptionalCreatedAtSourceEnum? = null,
-    /**
-     * The configuration status. Optional. If not defined, assume 'ready'.
-     */
+    /** The configuration status. Optional. If not defined, assume 'ready'. */
     val status: GetConfigurationResponseWithOptionalCreatedAtStatusEnum? = null,
-    /**
-     * When the configuration was created for a team, this will show the ID of the team.
-     */
+    /** When the configuration was created for a team, this will show the ID of the team. */
     val teamId: String? = null,
     val type: GetConfigurationResponseWithOptionalCreatedAtTypeEnum? = null,
-    /**
-     * A timestamp that tells you when the configuration was updated.
-     */
+    /** A timestamp that tells you when the configuration was updated. */
     val updatedAt: Double? = null,
-    /**
-     * The ID of the user that created the configuration.
-     */
-    val userId: String? = null
+    /** The ID of the user that created the configuration. */
+    val userId: String? = null,
 ) : SdkResource(), GetConfigurationResponse
 
-class GetConfigurationResponseWithOptionalCreatedAtDisabledReasonEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class GetConfigurationResponseWithOptionalCreatedAtDisabledReasonEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is GetConfigurationResponseWithOptionalCreatedAtDisabledReasonEnum && value == other.value
+        other is GetConfigurationResponseWithOptionalCreatedAtDisabledReasonEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val ACCOUNT_PLAN_DOWNGRADE = GetConfigurationResponseWithOptionalCreatedAtDisabledReasonEnum("account-plan-downgrade")
+        val ACCOUNT_PLAN_DOWNGRADE =
+            GetConfigurationResponseWithOptionalCreatedAtDisabledReasonEnum(
+                "account-plan-downgrade"
+            )
         @JvmField
-        val DISABLED_BY_ADMIN = GetConfigurationResponseWithOptionalCreatedAtDisabledReasonEnum("disabled-by-admin")
+        val DISABLED_BY_ADMIN =
+            GetConfigurationResponseWithOptionalCreatedAtDisabledReasonEnum("disabled-by-admin")
         @JvmField
-        val DISABLED_BY_OWNER = GetConfigurationResponseWithOptionalCreatedAtDisabledReasonEnum("disabled-by-owner")
+        val DISABLED_BY_OWNER =
+            GetConfigurationResponseWithOptionalCreatedAtDisabledReasonEnum("disabled-by-owner")
         @JvmField
-        val FEATURE_NOT_AVAILABLE = GetConfigurationResponseWithOptionalCreatedAtDisabledReasonEnum("feature-not-available")
+        val FEATURE_NOT_AVAILABLE =
+            GetConfigurationResponseWithOptionalCreatedAtDisabledReasonEnum("feature-not-available")
         @JvmField
         val ORIGINAL_OWNER_LEFT_THE_TEAM =
-            GetConfigurationResponseWithOptionalCreatedAtDisabledReasonEnum("original-owner-left-the-team")
+            GetConfigurationResponseWithOptionalCreatedAtDisabledReasonEnum(
+                "original-owner-left-the-team"
+            )
         @JvmField
         val ORIGINAL_OWNER_ROLE_DOWNGRADED =
-            GetConfigurationResponseWithOptionalCreatedAtDisabledReasonEnum("original-owner-role-downgraded")
-
-        @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = GetConfigurationResponseWithOptionalCreatedAtDisabledReasonEnum(value)
-    }
-}
-
-/**
- * Defines the installation type. - 'external' integrations are installed via the existing integrations flow -
- * 'marketplace' integrations are natively installed: - when accepting the TOS of a partner during the store creation
- * process - if undefined, assume 'external'
- */
-class GetConfigurationResponseWithOptionalCreatedAtInstallationTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean =
-        other is GetConfigurationResponseWithOptionalCreatedAtInstallationTypeEnum && value == other.value
-    override fun hashCode(): Int = value.hashCode()
-    override fun toString(): String = value
-
-    companion object {
-
-        @JvmField val EXTERNAL = GetConfigurationResponseWithOptionalCreatedAtInstallationTypeEnum("external")
-        @JvmField val MARKETPLACE = GetConfigurationResponseWithOptionalCreatedAtInstallationTypeEnum("marketplace")
+            GetConfigurationResponseWithOptionalCreatedAtDisabledReasonEnum(
+                "original-owner-role-downgraded"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = GetConfigurationResponseWithOptionalCreatedAtInstallationTypeEnum(value)
+        fun fromValue(value: String) =
+            GetConfigurationResponseWithOptionalCreatedAtDisabledReasonEnum(value)
     }
 }
 
 /**
- * Source defines where the configuration was installed from. It is used to analyze user engagement for integration
- * installations in product metrics.
+ * Defines the installation type. - 'external' integrations are installed via the existing
+ * integrations flow - 'marketplace' integrations are natively installed: - when accepting the TOS
+ * of a partner during the store creation process - if undefined, assume 'external'
  */
-class GetConfigurationResponseWithOptionalCreatedAtSourceEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class GetConfigurationResponseWithOptionalCreatedAtInstallationTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is GetConfigurationResponseWithOptionalCreatedAtSourceEnum && value == other.value
+        other is GetConfigurationResponseWithOptionalCreatedAtInstallationTypeEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val BACKOFFICE = GetConfigurationResponseWithOptionalCreatedAtSourceEnum("backoffice")
+        @JvmField
+        val EXTERNAL = GetConfigurationResponseWithOptionalCreatedAtInstallationTypeEnum("external")
+        @JvmField
+        val MARKETPLACE =
+            GetConfigurationResponseWithOptionalCreatedAtInstallationTypeEnum("marketplace")
+
+        @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+        @JvmStatic
+        fun fromValue(value: String) =
+            GetConfigurationResponseWithOptionalCreatedAtInstallationTypeEnum(value)
+    }
+}
+
+/**
+ * Source defines where the configuration was installed from. It is used to analyze user engagement
+ * for integration installations in product metrics.
+ */
+class GetConfigurationResponseWithOptionalCreatedAtSourceEnum
+private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is GetConfigurationResponseWithOptionalCreatedAtSourceEnum && value == other.value
+
+    override fun hashCode(): Int = value.hashCode()
+
+    override fun toString(): String = value
+
+    companion object {
+
+        @JvmField
+        val BACKOFFICE = GetConfigurationResponseWithOptionalCreatedAtSourceEnum("backoffice")
         @JvmField val CLI = GetConfigurationResponseWithOptionalCreatedAtSourceEnum("cli")
-        @JvmField val DEPLOY_BUTTON = GetConfigurationResponseWithOptionalCreatedAtSourceEnum("deploy-button")
+        @JvmField
+        val DEPLOY_BUTTON = GetConfigurationResponseWithOptionalCreatedAtSourceEnum("deploy-button")
         @JvmField val EXTERNAL = GetConfigurationResponseWithOptionalCreatedAtSourceEnum("external")
         @JvmField
         val IMPORT_RECOMMENDED_INTEGRATIONS =
-            GetConfigurationResponseWithOptionalCreatedAtSourceEnum("import-recommended-integrations")
-        @JvmField val MARKETPLACE = GetConfigurationResponseWithOptionalCreatedAtSourceEnum("marketplace")
+            GetConfigurationResponseWithOptionalCreatedAtSourceEnum(
+                "import-recommended-integrations"
+            )
+        @JvmField
+        val MARKETPLACE = GetConfigurationResponseWithOptionalCreatedAtSourceEnum("marketplace")
         @JvmField val OAUTH = GetConfigurationResponseWithOptionalCreatedAtSourceEnum("oauth")
-        @JvmField val ORGANIZATION = GetConfigurationResponseWithOptionalCreatedAtSourceEnum("organization")
-        @JvmField val RESOURCE_CLAIMS = GetConfigurationResponseWithOptionalCreatedAtSourceEnum("resource-claims")
+        @JvmField
+        val ORGANIZATION = GetConfigurationResponseWithOptionalCreatedAtSourceEnum("organization")
+        @JvmField
+        val RESOURCE_CLAIMS =
+            GetConfigurationResponseWithOptionalCreatedAtSourceEnum("resource-claims")
         @JvmField val V0 = GetConfigurationResponseWithOptionalCreatedAtSourceEnum("v0")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = GetConfigurationResponseWithOptionalCreatedAtSourceEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            GetConfigurationResponseWithOptionalCreatedAtSourceEnum(value)
     }
 }

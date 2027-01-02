@@ -11,74 +11,65 @@ import com.fasterxml.jackson.databind.JsonDeserializer
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import dev.octri.showcase.vercel.SdkResource
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 class GetDeploymentResponseLambdas(
     /**
-     * A boolean that will be true when the aliases from the alias property were assigned successfully
+     * A boolean that will be true when the aliases from the alias property were assigned
+     * successfully
      */
     val aliasAssigned: Boolean,
     val bootedAt: Double,
     val build: GetDeploymentResponseLambdasBuild,
     val buildingAt: Double,
     val buildSkipped: Boolean,
-    /**
-     * A number containing the date when the deployment was created in milliseconds
-     */
+    /** A number containing the date when the deployment was created in milliseconds */
     val createdAt: Double,
     val createdIn: String,
-    /**
-     * Information about the deployment creator
-     */
+    /** Information about the deployment creator */
     val creator: GetDeploymentResponseLambdasCreator,
     val duration: GetDeploymentResponseLambdasDuration,
     val env: List<String>,
-    /**
-     * A string holding the unique ID of the deployment
-     */
+    /** A string holding the unique ID of the deployment */
     val id: String,
     @get:JsonInclude val inspectorUrl: String?,
     val isInConcurrentBuildsQueue: Boolean,
     val isInSystemBuildsQueue: Boolean,
     val meta: Map<String, String>,
     /**
-     * The name of the project associated with the deployment at the time that the deployment was created
+     * The name of the project associated with the deployment at the time that the deployment was
+     * created
      */
     val name: String,
     val ownerId: String,
     val plan: GetDeploymentResponseLambdasPlanEnum,
     val projectId: String,
     val projectSettings: GetDeploymentResponseLambdasProjectSettings,
-    /**
-     * A boolean representing if the deployment is public or not. By default this is `false`
-     */
+    /** A boolean representing if the deployment is public or not. By default this is `false` */
     val public: Boolean,
     /**
-     * The state of the deployment depending on the process of deploying, or if it is ready or in an error state
+     * The state of the deployment depending on the process of deploying, or if it is ready or in an
+     * error state
      */
     val readyState: GetDeploymentResponseLambdasReadyStateEnum,
-    /**
-     * The regions the deployment exists in
-     */
+    /** The regions the deployment exists in */
     val regions: List<String>,
     @get:JsonInclude val routes: List<GetDeploymentResponseLambdasRoutesItem>?,
     val status: GetDeploymentResponseLambdasStatusEnum,
     val type: GetDeploymentResponseLambdasTypeEnum,
-    /**
-     * A string with the unique URL of the deployment
-     */
+    /** A string with the unique URL of the deployment */
     val url: String,
-    /**
-     * The platform version that was used to create the deployment.
-     */
+    /** The platform version that was used to create the deployment. */
     val version: Long,
     /**
-     * A list of all the aliases (default aliases, staging aliases and production aliases) that were assigned upon
-     * deployment creation
+     * A list of all the aliases (default aliases, staging aliases and production aliases) that were
+     * assigned upon deployment creation
      */
     val alias: List<String>? = null,
     val aliasAssignedAt: GetDeploymentResponseLambdasAliasAssignedAt? = null,
     /**
-     * An object that will contain a `code` and a `message` when the aliasing fails, otherwise the value will be `null`
+     * An object that will contain a `code` and a `message` when the aliasing fails, otherwise the
+     * value will be `null`
      */
     val aliasError: GetDeploymentResponseLambdasAliasError? = null,
     val aliasFinal: String? = null,
@@ -86,19 +77,15 @@ class GetDeploymentResponseLambdas(
     val alwaysRefuseToBuild: Boolean? = null,
     val atproto: GetDeploymentResponseLambdasAtproto? = null,
     /**
-     * Attribution metadata for the deployment, linking commit author to git and Vercel users. Only populated when the
-     * `enable-deployment-attribution` flag is enabled.
+     * Attribution metadata for the deployment, linking commit author to git and Vercel users. Only
+     * populated when the `enable-deployment-attribution` flag is enabled.
      */
     val attribution: GetDeploymentResponseLambdasAttribution? = null,
-    /**
-     * applies to custom domains only, defaults to `true`
-     */
+    /** applies to custom domains only, defaults to `true` */
     val autoAssignCustomDomains: Boolean? = null,
     val automaticAliases: List<String>? = null,
     val buildArtifactUrls: List<String>? = null,
-    /**
-     * Since April 2025 it necessary for On-Demand Concurrency Minutes calculation
-     */
+    /** Since April 2025 it necessary for On-Demand Concurrency Minutes calculation */
     val buildContainerFinishedAt: Double? = null,
     val buildErrorAt: Double? = null,
     val builds: List<GetDeploymentResponseLambdasBuildsItem>? = null,
@@ -107,22 +94,19 @@ class GetDeploymentResponseLambdas(
     val checksConclusion: GetDeploymentResponseLambdasChecksConclusionEnum? = null,
     val checksState: GetDeploymentResponseLambdasChecksStateEnum? = null,
     /**
-     * Since February 2025 the configuration must include snapshot data at the time of deployment creation to capture
-     * properties for the /deployments/:id/config endpoint utilized for displaying Deployment Configuration on the
-     * frontend This is optional because older deployments may not have this data captured
+     * Since February 2025 the configuration must include snapshot data at the time of deployment
+     * creation to capture properties for the /deployments/:id/config endpoint utilized for
+     * displaying Deployment Configuration on the frontend This is optional because older
+     * deployments may not have this data captured
      */
     val config: GetDeploymentResponseLambdasConfig? = null,
     val connectBuildsEnabled: Boolean? = null,
     val connectConfigurationId: String? = null,
     val crons: List<GetDeploymentResponseLambdasCronsItem>? = null,
     val customEnvironment: GetDeploymentResponseLambdasCustomEnvironment? = null,
-    /**
-     * Computed field that is only available for deployments with a microfrontend configuration.
-     */
+    /** Computed field that is only available for deployments with a microfrontend configuration. */
     val defaultRoute: String? = null,
-    /**
-     * A number containing the date when the deployment was deleted at milliseconds
-     */
+    /** A number containing the date when the deployment was deleted at milliseconds */
     val deletedAt: Double? = null,
     val errorCode: String? = null,
     val errorLink: String? = null,
@@ -136,108 +120,94 @@ class GetDeploymentResponseLambdas(
     val initReadyAt: Double? = null,
     val integrations: GetDeploymentResponseLambdasIntegrations? = null,
     val isFirstBranchDeployment: Boolean? = null,
-    /**
-     * Whether this deployment completed through the instant static fast path.
-     */
+    /** Whether this deployment completed through the instant static fast path. */
     val isInstantStatic: Boolean? = null,
     val lambdas: List<GetDeploymentResponseLambdasLambdasItem>? = null,
     /**
-     * Present when deployment was created with manual provisioning enabled, either explicitly or via the experimental
-     * BYOC git flow. The deployment stays in INITIALIZING until /continue is called.
+     * Present when deployment was created with manual provisioning enabled, either explicitly or
+     * via the experimental BYOC git flow. The deployment stays in INITIALIZING until /continue is
+     * called.
      */
     val manualProvisioning: GetDeploymentResponseLambdasManualProvisioning? = null,
     val microfrontends: GetDeploymentResponseLambdasMicrofrontends? = null,
     val monorepoManager: String? = null,
-    /**
-     * If set it overrides the `projectSettings.nodeVersion` for this deployment.
-     */
+    /** If set it overrides the `projectSettings.nodeVersion` for this deployment. */
     val nodeVersion: GetDeploymentResponseLambdasNodeVersionEnum? = null,
     val oidcTokenClaims: GetDeploymentResponseLambdasOidcTokenClaims? = null,
     val oomReport: GetDeploymentResponseLambdasOomReportEnum? = null,
     val originCacheRegion: String? = null,
     /**
-     * Since November 2023 this field defines a Secure Compute network that will only be used to deploy passive lambdas
-     * to (as in passiveRegions)
+     * Since November 2023 this field defines a Secure Compute network that will only be used to
+     * deploy passive lambdas to (as in passiveRegions)
      */
     val passiveConnectConfigurationId: String? = null,
     /**
-     * Since November 2023 this field defines a set of regions that we will deploy the lambda to passively Lambdas will
-     * be deployed to these regions but only invoked if all of the primary `regions` are marked as out of service
+     * Since November 2023 this field defines a set of regions that we will deploy the lambda to
+     * passively Lambdas will be deployed to these regions but only invoked if all of the primary
+     * `regions` are marked as out of service
      */
     val passiveRegions: List<String>? = null,
     /**
-     * Metadata about the source platform that triggered the deployment. Allows us to map a deployment back to a
-     * platform (e.g. the chat that created it)
+     * Metadata about the source platform that triggered the deployment. Allows us to map a
+     * deployment back to a platform (e.g. the chat that created it)
      */
     val platform: GetDeploymentResponseLambdasPlatform? = null,
     val prebuilt: Boolean? = null,
-    /**
-     * Whether or not preview comments are enabled for the deployment
-     */
+    /** Whether or not preview comments are enabled for the deployment */
     val previewCommentsEnabled: Boolean? = null,
-    /**
-     * The public project information associated with the deployment.
-     */
+    /** The public project information associated with the deployment. */
     val project: GetDeploymentResponseLambdasProject? = null,
     val ready: Double? = null,
     val readyStateReason: String? = null,
     /**
-     * Substate of deployment when readyState is 'READY' Tracks whether or not deployment has seen production traffic: -
-     * STAGED: never seen production traffic - ROLLING: in the process of having production traffic gradually
-     * transitioned. - PROMOTED: has seen production traffic
+     * Substate of deployment when readyState is 'READY' Tracks whether or not deployment has seen
+     * production traffic: - STAGED: never seen production traffic - ROLLING: in the process of
+     * having production traffic gradually transitioned. - PROMOTED: has seen production traffic
      */
     val readySubstate: GetDeploymentResponseLambdasReadySubstateEnum? = null,
     val resourceConfig: GetDeploymentResponseLambdasResourceConfig? = null,
-    /**
-     * NSNB Blocked metadata
-     */
+    /** NSNB Blocked metadata */
     val seatBlock: GetDeploymentResponseLambdasSeatBlock? = null,
     /**
-     * Services detected during build from vercel.json experimentalServices or auto-detected from project structure.
-     * Used to inject service URLs as environment variables at runtime.
+     * Services detected during build from vercel.json experimentalServices or auto-detected from
+     * project structure. Used to inject service URLs as environment variables at runtime.
      */
     val services: List<GetDeploymentResponseLambdasServicesItem>? = null,
-    /**
-     * flag to indicate if the deployment was deleted by retention policy
-     */
+    /** flag to indicate if the deployment was deleted by retention policy */
     val softDeletedByRetention: Boolean? = null,
     /**
-     * Where was the deployment created from. Best-effort guess for metrics only — not authoritative; do not gate
-     * behavior on it.
+     * Where was the deployment created from. Best-effort guess for metrics only — not
+     * authoritative; do not gate behavior on it.
      */
     val source: GetDeploymentResponseLambdasSourceEnum? = null,
     /**
-     * If defined, either `staging` if a staging alias in the format `<project>.<team>.now.sh` was assigned upon
-     * creation, or `production` if the aliases from `alias` were assigned. `null` value indicates the "preview"
-     * deployment.
+     * If defined, either `staging` if a staging alias in the format `<project>.<team>.now.sh` was
+     * assigned upon creation, or `production` if the aliases from `alias` were assigned. `null`
+     * value indicates the "preview" deployment.
      */
     val target: GetDeploymentResponseLambdasTargetEnum? = null,
-    /**
-     * The team that owns the deployment if any
-     */
+    /** The team that owns the deployment if any */
     val team: GetDeploymentResponseLambdasTeam? = null,
     val ttyBuildLogs: Boolean? = null,
-    /**
-     * A number containing the date when the deployment was undeleted at milliseconds
-     */
+    /** A number containing the date when the deployment was undeleted at milliseconds */
     val undeletedAt: Double? = null,
-    /**
-     * An array of domains that were provided by the user when creating the Deployment.
-     */
+    /** An array of domains that were provided by the user when creating the Deployment. */
     val userAliases: List<String>? = null,
     /**
-     * Since January 2025 User-configured deployment ID for skew protection with pre-built deployments. This is set when
-     * users configure a custom deploymentId in their next.config.js file. This allows Next.js to use skew protection
-     * even when deployments are pre-built outside of Vercel's build system.
+     * Since January 2025 User-configured deployment ID for skew protection with pre-built
+     * deployments. This is set when users configure a custom deploymentId in their next.config.js
+     * file. This allows Next.js to use skew protection even when deployments are pre-built outside
+     * of Vercel's build system.
      */
-    val userConfiguredDeploymentId: String? = null
+    val userConfiguredDeploymentId: String? = null,
 ) : SdkResource(), GetDeploymentResponse
 
-class GetDeploymentResponseLambdasPlanEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is GetDeploymentResponseLambdasPlanEnum && value == other.value
+class GetDeploymentResponseLambdasPlanEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is GetDeploymentResponseLambdasPlanEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -247,19 +217,22 @@ class GetDeploymentResponseLambdasPlanEnum private constructor(
         @JvmField val PRO = GetDeploymentResponseLambdasPlanEnum("pro")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = GetDeploymentResponseLambdasPlanEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = GetDeploymentResponseLambdasPlanEnum(value)
     }
 }
 
 /**
- * The state of the deployment depending on the process of deploying, or if it is ready or in an error state
+ * The state of the deployment depending on the process of deploying, or if it is ready or in an
+ * error state
  */
-class GetDeploymentResponseLambdasReadyStateEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class GetDeploymentResponseLambdasReadyStateEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is GetDeploymentResponseLambdasReadyStateEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -273,15 +246,17 @@ class GetDeploymentResponseLambdasReadyStateEnum private constructor(
         @JvmField val READY = GetDeploymentResponseLambdasReadyStateEnum("READY")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = GetDeploymentResponseLambdasReadyStateEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = GetDeploymentResponseLambdasReadyStateEnum(value)
     }
 }
 
-class GetDeploymentResponseLambdasStatusEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is GetDeploymentResponseLambdasStatusEnum && value == other.value
+class GetDeploymentResponseLambdasStatusEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is GetDeploymentResponseLambdasStatusEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -295,15 +270,17 @@ class GetDeploymentResponseLambdasStatusEnum private constructor(
         @JvmField val READY = GetDeploymentResponseLambdasStatusEnum("READY")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = GetDeploymentResponseLambdasStatusEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = GetDeploymentResponseLambdasStatusEnum(value)
     }
 }
 
-class GetDeploymentResponseLambdasTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is GetDeploymentResponseLambdasTypeEnum && value == other.value
+class GetDeploymentResponseLambdasTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is GetDeploymentResponseLambdasTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -311,16 +288,18 @@ class GetDeploymentResponseLambdasTypeEnum private constructor(
         @JvmField val LAMBDAS = GetDeploymentResponseLambdasTypeEnum("LAMBDAS")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = GetDeploymentResponseLambdasTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = GetDeploymentResponseLambdasTypeEnum(value)
     }
 }
 
-class GetDeploymentResponseLambdasChecksConclusionEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class GetDeploymentResponseLambdasChecksConclusionEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is GetDeploymentResponseLambdasChecksConclusionEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -331,16 +310,18 @@ class GetDeploymentResponseLambdasChecksConclusionEnum private constructor(
         @JvmField val SUCCEEDED = GetDeploymentResponseLambdasChecksConclusionEnum("succeeded")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = GetDeploymentResponseLambdasChecksConclusionEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = GetDeploymentResponseLambdasChecksConclusionEnum(value)
     }
 }
 
-class GetDeploymentResponseLambdasChecksStateEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class GetDeploymentResponseLambdasChecksStateEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is GetDeploymentResponseLambdasChecksStateEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -350,19 +331,19 @@ class GetDeploymentResponseLambdasChecksStateEnum private constructor(
         @JvmField val RUNNING = GetDeploymentResponseLambdasChecksStateEnum("running")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = GetDeploymentResponseLambdasChecksStateEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = GetDeploymentResponseLambdasChecksStateEnum(value)
     }
 }
 
-/**
- * If set it overrides the `projectSettings.nodeVersion` for this deployment.
- */
-class GetDeploymentResponseLambdasNodeVersionEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** If set it overrides the `projectSettings.nodeVersion` for this deployment. */
+class GetDeploymentResponseLambdasNodeVersionEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is GetDeploymentResponseLambdasNodeVersionEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -379,16 +360,18 @@ class GetDeploymentResponseLambdasNodeVersionEnum private constructor(
         @JvmField val V8_10_X = GetDeploymentResponseLambdasNodeVersionEnum("8.10.x")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = GetDeploymentResponseLambdasNodeVersionEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = GetDeploymentResponseLambdasNodeVersionEnum(value)
     }
 }
 
-class GetDeploymentResponseLambdasOomReportEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class GetDeploymentResponseLambdasOomReportEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is GetDeploymentResponseLambdasOomReportEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -396,21 +379,23 @@ class GetDeploymentResponseLambdasOomReportEnum private constructor(
         @JvmField val OUT_OF_MEMORY = GetDeploymentResponseLambdasOomReportEnum("out-of-memory")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = GetDeploymentResponseLambdasOomReportEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = GetDeploymentResponseLambdasOomReportEnum(value)
     }
 }
 
 /**
- * Substate of deployment when readyState is 'READY' Tracks whether or not deployment has seen production traffic: -
- * STAGED: never seen production traffic - ROLLING: in the process of having production traffic gradually transitioned. -
- * PROMOTED: has seen production traffic
+ * Substate of deployment when readyState is 'READY' Tracks whether or not deployment has seen
+ * production traffic: - STAGED: never seen production traffic - ROLLING: in the process of having
+ * production traffic gradually transitioned. - PROMOTED: has seen production traffic
  */
-class GetDeploymentResponseLambdasReadySubstateEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class GetDeploymentResponseLambdasReadySubstateEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is GetDeploymentResponseLambdasReadySubstateEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -420,24 +405,28 @@ class GetDeploymentResponseLambdasReadySubstateEnum private constructor(
         @JvmField val STAGED = GetDeploymentResponseLambdasReadySubstateEnum("STAGED")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = GetDeploymentResponseLambdasReadySubstateEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = GetDeploymentResponseLambdasReadySubstateEnum(value)
     }
 }
 
 /**
- * Where was the deployment created from. Best-effort guess for metrics only — not authoritative; do not gate behavior
- * on it.
+ * Where was the deployment created from. Best-effort guess for metrics only — not authoritative; do
+ * not gate behavior on it.
  */
-class GetDeploymentResponseLambdasSourceEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is GetDeploymentResponseLambdasSourceEnum && value == other.value
+class GetDeploymentResponseLambdasSourceEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is GetDeploymentResponseLambdasSourceEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val API_TRIGGER_GIT_DEPLOY = GetDeploymentResponseLambdasSourceEnum("api-trigger-git-deploy")
+        @JvmField
+        val API_TRIGGER_GIT_DEPLOY =
+            GetDeploymentResponseLambdasSourceEnum("api-trigger-git-deploy")
         @JvmField val CLI = GetDeploymentResponseLambdasSourceEnum("cli")
         @JvmField val CLONE_REPO = GetDeploymentResponseLambdasSourceEnum("clone/repo")
         @JvmField val DROP = GetDeploymentResponseLambdasSourceEnum("drop")
@@ -449,19 +438,22 @@ class GetDeploymentResponseLambdasSourceEnum private constructor(
         @JvmField val V0_WEB = GetDeploymentResponseLambdasSourceEnum("v0-web")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = GetDeploymentResponseLambdasSourceEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = GetDeploymentResponseLambdasSourceEnum(value)
     }
 }
 
 /**
- * If defined, either `staging` if a staging alias in the format `<project>.<team>.now.sh` was assigned upon creation,
- * or `production` if the aliases from `alias` were assigned. `null` value indicates the "preview" deployment.
+ * If defined, either `staging` if a staging alias in the format `<project>.<team>.now.sh` was
+ * assigned upon creation, or `production` if the aliases from `alias` were assigned. `null` value
+ * indicates the "preview" deployment.
  */
-class GetDeploymentResponseLambdasTargetEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is GetDeploymentResponseLambdasTargetEnum && value == other.value
+class GetDeploymentResponseLambdasTargetEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is GetDeploymentResponseLambdasTargetEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -470,178 +462,178 @@ class GetDeploymentResponseLambdasTargetEnum private constructor(
         @JvmField val STAGING = GetDeploymentResponseLambdasTargetEnum("staging")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = GetDeploymentResponseLambdasTargetEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = GetDeploymentResponseLambdasTargetEnum(value)
     }
 }
 
-/**
- * Information about the deployment creator
- */
+/** Information about the deployment creator */
 data class GetDeploymentResponseLambdasWithoutBuildCreator(
     /**
-     * Stable creator id across principal types (user id, app id, integration configuration id, or `system`).
+     * Stable creator id across principal types (user id, app id, integration configuration id, or
+     * `system`).
      */
     val uid: String,
-    /**
-     * The avatar of the user that created the deployment
-     */
+    /** The avatar of the user that created the deployment */
     val avatar: String? = null,
-    /**
-     * Principal type of the deployment creator.
-     */
+    /** Principal type of the deployment creator. */
     val type: GetDeploymentResponseLambdasWithoutBuildCreatorTypeEnum? = null,
-    /**
-     * The username of the user that created the deployment
-     */
-    val username: String? = null
+    /** The username of the user that created the deployment */
+    val username: String? = null,
 ) : SdkResource()
 
-/**
- * Principal type of the deployment creator.
- */
-class GetDeploymentResponseLambdasWithoutBuildCreatorTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** Principal type of the deployment creator. */
+class GetDeploymentResponseLambdasWithoutBuildCreatorTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is GetDeploymentResponseLambdasWithoutBuildCreatorTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField val APP = GetDeploymentResponseLambdasWithoutBuildCreatorTypeEnum("app")
-        @JvmField val INTEGRATION = GetDeploymentResponseLambdasWithoutBuildCreatorTypeEnum("integration")
+        @JvmField
+        val INTEGRATION = GetDeploymentResponseLambdasWithoutBuildCreatorTypeEnum("integration")
         @JvmField val SYSTEM = GetDeploymentResponseLambdasWithoutBuildCreatorTypeEnum("system")
         @JvmField val USER = GetDeploymentResponseLambdasWithoutBuildCreatorTypeEnum("user")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = GetDeploymentResponseLambdasWithoutBuildCreatorTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            GetDeploymentResponseLambdasWithoutBuildCreatorTypeEnum(value)
     }
 }
 
 /**
- * Build timestamps, elapsed durations, and billing measurements. The object is always present, but fields are omitted
- * when their source timestamps are unavailable, such as for running or legacy deployments.
+ * Build timestamps, elapsed durations, and billing measurements. The object is always present, but
+ * fields are omitted when their source timestamps are unavailable, such as for running or legacy
+ * deployments.
  */
 data class GetDeploymentResponseLambdasWithoutBuildDuration(
-    /**
-     * Unix timestamp in milliseconds when the build container exited.
-     */
+    /** Unix timestamp in milliseconds when the build container exited. */
     val endTime: Double? = null,
     /**
      * Build-container exit Unix timestamp in milliseconds, capped at 45 minutes after `startTime`.
      */
     val endTimeCapped: Double? = null,
-    /**
-     * Unix timestamp in milliseconds when the deployment entered BUILDING.
-     */
+    /** Unix timestamp in milliseconds when the deployment entered BUILDING. */
     val startTime: Double? = null,
     /**
-     * Billable build-container duration in milliseconds, capped at 45 minutes, rounded up to a whole minute, with a
-     * one-minute minimum.
+     * Billable build-container duration in milliseconds, capped at 45 minutes, rounded up to a
+     * whole minute, with a one-minute minimum.
      */
     val timeForBilling: Double? = null,
     /**
-     * Milliseconds from entering BUILDING until the build container exited, without the billing cap.
+     * Milliseconds from entering BUILDING until the build container exited, without the billing
+     * cap.
      */
     val timeToContainerExit: Double? = null,
     /**
      * Build-container duration in milliseconds, capped at 45 minutes and without billing rounding.
      */
     val timeToContainerExitCapped: Double? = null,
-    /**
-     * Milliseconds from entering BUILDING until the deployment reached its current ready state.
-     */
-    val timeToReady: Double? = null
+    /** Milliseconds from entering BUILDING until the deployment reached its current ready state. */
+    val timeToReady: Double? = null,
 ) : SdkResource()
 
 /**
- * An object that will contain a `code` and a `message` when the aliasing fails, otherwise the value will be `null`
+ * An object that will contain a `code` and a `message` when the aliasing fails, otherwise the value
+ * will be `null`
  */
 data class GetDeploymentResponseLambdasWithoutBuildAliasError(
     val code: String,
-    val message: String
+    val message: String,
 ) : SdkResource()
 
 data class GetDeploymentResponseLambdasWithoutBuildAliasWarning(
     val code: String,
     val message: String,
     val action: String? = null,
-    val link: String? = null
+    val link: String? = null,
 ) : SdkResource()
 
 data class GetDeploymentResponseLambdasWithoutBuildLambdasItemOutputItem(
     val functionName: String,
-    val path: String
+    val path: String,
 ) : SdkResource()
 
-/**
- * A partial representation of a Build used by the deployment endpoint.
- */
+/** A partial representation of a Build used by the deployment endpoint. */
 data class GetDeploymentResponseLambdasWithoutBuildLambdasItem(
     val id: String,
     val output: List<GetDeploymentResponseLambdasWithoutBuildLambdasItemOutputItem>,
     val createdAt: Double? = null,
     val entrypoint: String? = null,
     val readyState: GetDeploymentResponseLambdasWithoutBuildLambdasItemReadyStateEnum? = null,
-    val readyStateAt: Double? = null
+    val readyStateAt: Double? = null,
 ) : SdkResource()
 
-class GetDeploymentResponseLambdasWithoutBuildLambdasItemReadyStateEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class GetDeploymentResponseLambdasWithoutBuildLambdasItemReadyStateEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is GetDeploymentResponseLambdasWithoutBuildLambdasItemReadyStateEnum && value == other.value
+        other is GetDeploymentResponseLambdasWithoutBuildLambdasItemReadyStateEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val BUILDING = GetDeploymentResponseLambdasWithoutBuildLambdasItemReadyStateEnum("BUILDING")
-        @JvmField val ERROR = GetDeploymentResponseLambdasWithoutBuildLambdasItemReadyStateEnum("ERROR")
-        @JvmField val INITIALIZING = GetDeploymentResponseLambdasWithoutBuildLambdasItemReadyStateEnum("INITIALIZING")
-        @JvmField val READY = GetDeploymentResponseLambdasWithoutBuildLambdasItemReadyStateEnum("READY")
+        @JvmField
+        val BUILDING = GetDeploymentResponseLambdasWithoutBuildLambdasItemReadyStateEnum("BUILDING")
+        @JvmField
+        val ERROR = GetDeploymentResponseLambdasWithoutBuildLambdasItemReadyStateEnum("ERROR")
+        @JvmField
+        val INITIALIZING =
+            GetDeploymentResponseLambdasWithoutBuildLambdasItemReadyStateEnum("INITIALIZING")
+        @JvmField
+        val READY = GetDeploymentResponseLambdasWithoutBuildLambdasItemReadyStateEnum("READY")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = GetDeploymentResponseLambdasWithoutBuildLambdasItemReadyStateEnum(value)
+        fun fromValue(value: String) =
+            GetDeploymentResponseLambdasWithoutBuildLambdasItemReadyStateEnum(value)
     }
 }
 
 /**
- * Present when deployment was created with manual provisioning enabled, either explicitly or via the experimental BYOC
- * git flow. The deployment stays in INITIALIZING until /continue is called.
+ * Present when deployment was created with manual provisioning enabled, either explicitly or via
+ * the experimental BYOC git flow. The deployment stays in INITIALIZING until /continue is called.
  */
 data class GetDeploymentResponseLambdasWithoutBuildManualProvisioning(
-    /**
-     * Current provisioning state
-     */
+    /** Current provisioning state */
     val state: GetDeploymentResponseLambdasWithoutBuildManualProvisioningStateEnum,
-    /**
-     * Timestamp when manual provisioning completed
-     */
-    val completedAt: Double? = null
+    /** Timestamp when manual provisioning completed */
+    val completedAt: Double? = null,
 ) : SdkResource()
 
-/**
- * Current provisioning state
- */
-class GetDeploymentResponseLambdasWithoutBuildManualProvisioningStateEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** Current provisioning state */
+class GetDeploymentResponseLambdasWithoutBuildManualProvisioningStateEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is GetDeploymentResponseLambdasWithoutBuildManualProvisioningStateEnum && value == other.value
+        other is GetDeploymentResponseLambdasWithoutBuildManualProvisioningStateEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val COMPLETE = GetDeploymentResponseLambdasWithoutBuildManualProvisioningStateEnum("COMPLETE")
-        @JvmField val PENDING = GetDeploymentResponseLambdasWithoutBuildManualProvisioningStateEnum("PENDING")
-        @JvmField val TIMEOUT = GetDeploymentResponseLambdasWithoutBuildManualProvisioningStateEnum("TIMEOUT")
+        @JvmField
+        val COMPLETE =
+            GetDeploymentResponseLambdasWithoutBuildManualProvisioningStateEnum("COMPLETE")
+        @JvmField
+        val PENDING = GetDeploymentResponseLambdasWithoutBuildManualProvisioningStateEnum("PENDING")
+        @JvmField
+        val TIMEOUT = GetDeploymentResponseLambdasWithoutBuildManualProvisioningStateEnum("TIMEOUT")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = GetDeploymentResponseLambdasWithoutBuildManualProvisioningStateEnum(value)
+        fun fromValue(value: String) =
+            GetDeploymentResponseLambdasWithoutBuildManualProvisioningStateEnum(value)
     }
 }

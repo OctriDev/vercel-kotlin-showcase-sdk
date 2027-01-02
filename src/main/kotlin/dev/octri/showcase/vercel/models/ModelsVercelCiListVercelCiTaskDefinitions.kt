@@ -13,7 +13,7 @@ import dev.octri.showcase.vercel.SdkResource
 
 data class ListVercelCiTaskDefinitionsInternalServerErrorError(
     val code: String,
-    val message: String
+    val message: String,
 ) : SdkResource()
 
 data class ListVercelCiTaskDefinitionsInternalServerError(
@@ -22,7 +22,7 @@ data class ListVercelCiTaskDefinitionsInternalServerError(
 
 data class ListVercelCiTaskDefinitionsPermissionDeniedErrorError(
     val code: String,
-    val message: String
+    val message: String,
 ) : SdkResource()
 
 data class ListVercelCiTaskDefinitionsPermissionDeniedError(
@@ -33,20 +33,23 @@ data class ListVercelCiTaskDefinitionsRateLimitErrorError(
     val code: String,
     val name: String,
     val message: String,
-    val limit: Double
+    val limit: Double,
 ) : SdkResource()
 
 data class ListVercelCiTaskDefinitionsRateLimitError(
     val error: ListVercelCiTaskDefinitionsRateLimitErrorError
 ) : SdkResource(), dev.octri.showcase.vercel.ErrorBody
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ListVercelCiTaskDefinitionsResponseTaskDefinitionsItemOperationCommand(
     val kind: ListVercelCiTaskDefinitionsResponseTaskDefinitionsItemOperationCommandKindEnum,
-    val command: String
+    val command: String,
 ) : SdkResource(), ListVercelCiTaskDefinitionsResponseTaskDefinitionsItemOperation
 
-enum class ListVercelCiTaskDefinitionsResponseTaskDefinitionsItemOperationCommandKindEnum(@JsonValue val value: String) {
+enum class ListVercelCiTaskDefinitionsResponseTaskDefinitionsItemOperationCommandKindEnum(
+    @JsonValue val value: String
+) {
     COMMAND("command");
 
     override fun toString() = value
@@ -54,19 +57,23 @@ enum class ListVercelCiTaskDefinitionsResponseTaskDefinitionsItemOperationComman
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ListVercelCiTaskDefinitionsResponseTaskDefinitionsItemOperationDeployment(
     val kind: ListVercelCiTaskDefinitionsResponseTaskDefinitionsItemOperationDeploymentKindEnum,
     val projectId: String,
-    val target: ListVercelCiTaskDefinitionsResponseTaskDefinitionsItemOperationDeploymentTargetEnum
+    val target: ListVercelCiTaskDefinitionsResponseTaskDefinitionsItemOperationDeploymentTargetEnum,
 ) : SdkResource(), ListVercelCiTaskDefinitionsResponseTaskDefinitionsItemOperation
 
-enum class ListVercelCiTaskDefinitionsResponseTaskDefinitionsItemOperationDeploymentKindEnum(@JsonValue val value: String) {
+enum class ListVercelCiTaskDefinitionsResponseTaskDefinitionsItemOperationDeploymentKindEnum(
+    @JsonValue val value: String
+) {
     DEPLOYMENT("deployment");
 
     override fun toString() = value
@@ -74,30 +81,42 @@ enum class ListVercelCiTaskDefinitionsResponseTaskDefinitionsItemOperationDeploy
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-class ListVercelCiTaskDefinitionsResponseTaskDefinitionsItemOperationDeploymentTargetEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class ListVercelCiTaskDefinitionsResponseTaskDefinitionsItemOperationDeploymentTargetEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is ListVercelCiTaskDefinitionsResponseTaskDefinitionsItemOperationDeploymentTargetEnum &&
+        other is
+            ListVercelCiTaskDefinitionsResponseTaskDefinitionsItemOperationDeploymentTargetEnum &&
             value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val PRODUCTION = ListVercelCiTaskDefinitionsResponseTaskDefinitionsItemOperationDeploymentTargetEnum("production")
+        val PRODUCTION =
+            ListVercelCiTaskDefinitionsResponseTaskDefinitionsItemOperationDeploymentTargetEnum(
+                "production"
+            )
         @JvmField
-        val PREVIEW = ListVercelCiTaskDefinitionsResponseTaskDefinitionsItemOperationDeploymentTargetEnum("preview")
+        val PREVIEW =
+            ListVercelCiTaskDefinitionsResponseTaskDefinitionsItemOperationDeploymentTargetEnum(
+                "preview"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = ListVercelCiTaskDefinitionsResponseTaskDefinitionsItemOperationDeploymentTargetEnum(value)
+        fun fromValue(value: String) =
+            ListVercelCiTaskDefinitionsResponseTaskDefinitionsItemOperationDeploymentTargetEnum(
+                value
+            )
     }
 }
 
@@ -105,18 +124,18 @@ class ListVercelCiTaskDefinitionsResponseTaskDefinitionsItemOperationDeploymentT
 @JsonSubTypes(
     JsonSubTypes.Type(
         value = ListVercelCiTaskDefinitionsResponseTaskDefinitionsItemOperationCommand::class,
-        name = "command"
+        name = "command",
     ),
     JsonSubTypes.Type(
         value = ListVercelCiTaskDefinitionsResponseTaskDefinitionsItemOperationDeployment::class,
-        name = "deployment"
-    )
+        name = "deployment",
+    ),
 )
 sealed interface ListVercelCiTaskDefinitionsResponseTaskDefinitionsItemOperation
 
 data class ListVercelCiTaskDefinitionsUnauthorizedErrorError(
     val code: String,
-    val message: String
+    val message: String,
 ) : SdkResource()
 
 data class ListVercelCiTaskDefinitionsUnauthorizedError(

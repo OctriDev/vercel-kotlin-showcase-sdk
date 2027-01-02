@@ -19,12 +19,14 @@ enum class CancelDeploymentResponseGitRepoBitbucketTypeEnum(@JsonValue val value
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class CancelDeploymentResponseGitRepoVercel(
     val defaultBranch: String,
     val name: String,
@@ -33,15 +35,16 @@ data class CancelDeploymentResponseGitRepoVercel(
     val path: String,
     val private: Boolean,
     val repo: String,
-    val type: CancelDeploymentResponseGitRepoVercelTypeEnum
+    val type: CancelDeploymentResponseGitRepoVercelTypeEnum,
 ) : SdkResource(), CancelDeploymentResponseGitRepo
 
-class CancelDeploymentResponseGitRepoVercelOwnerTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class CancelDeploymentResponseGitRepoVercelOwnerTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is CancelDeploymentResponseGitRepoVercelOwnerTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -50,7 +53,8 @@ class CancelDeploymentResponseGitRepoVercelOwnerTypeEnum private constructor(
         @JvmField val USER = CancelDeploymentResponseGitRepoVercelOwnerTypeEnum("user")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CancelDeploymentResponseGitRepoVercelOwnerTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CancelDeploymentResponseGitRepoVercelOwnerTypeEnum(value)
     }
 }
 
@@ -62,36 +66,35 @@ enum class CancelDeploymentResponseGitRepoVercelTypeEnum(@JsonValue val value: S
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class CancelDeploymentResponseGitRepoCursorOrigin(
     val defaultBranch: String,
     val name: String,
-    /**
-     * Owner (namespace) slug.
-     */
+    /** Owner (namespace) slug. */
     val owner: String,
     val ownerType: CancelDeploymentResponseGitRepoCursorOriginOwnerTypeEnum,
     val path: String,
     val private: Boolean,
     val repo: String,
-    /**
-     * Origin repository id.
-     */
+    /** Origin repository id. */
     val repoId: String,
-    val type: CancelDeploymentResponseGitRepoCursorOriginTypeEnum
+    val type: CancelDeploymentResponseGitRepoCursorOriginTypeEnum,
 ) : SdkResource(), CancelDeploymentResponseGitRepo
 
-class CancelDeploymentResponseGitRepoCursorOriginOwnerTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class CancelDeploymentResponseGitRepoCursorOriginOwnerTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is CancelDeploymentResponseGitRepoCursorOriginOwnerTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -100,7 +103,9 @@ class CancelDeploymentResponseGitRepoCursorOriginOwnerTypeEnum private construct
         @JvmField val USER = CancelDeploymentResponseGitRepoCursorOriginOwnerTypeEnum("user")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CancelDeploymentResponseGitRepoCursorOriginOwnerTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            CancelDeploymentResponseGitRepoCursorOriginOwnerTypeEnum(value)
     }
 }
 
@@ -112,8 +117,9 @@ enum class CancelDeploymentResponseGitRepoCursorOriginTypeEnum(@JsonValue val va
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
@@ -123,25 +129,30 @@ enum class CancelDeploymentResponseGitRepoCursorOriginTypeEnum(@JsonValue val va
     JsonSubTypes.Type(value = CancelDeploymentResponseGitRepoGithub::class, name = "github"),
     JsonSubTypes.Type(value = CancelDeploymentResponseGitRepoBitbucket::class, name = "bitbucket"),
     JsonSubTypes.Type(value = CancelDeploymentResponseGitRepoVercel::class, name = "vercel"),
-    JsonSubTypes.Type(value = CancelDeploymentResponseGitRepoCursorOrigin::class, name = "cursor-origin")
+    JsonSubTypes.Type(
+        value = CancelDeploymentResponseGitRepoCursorOrigin::class,
+        name = "cursor-origin",
+    ),
 )
 sealed interface CancelDeploymentResponseGitRepo
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class CancelDeploymentResponseGitSourceGithub(
     val repoId: CancelDeploymentResponseGitSourceGithubRepoId,
     val type: CancelDeploymentResponseGitSourceGithubTypeEnum,
     val prId: Double? = null,
     val ref: String? = null,
-    val sha: String? = null
+    val sha: String? = null,
 ) : SdkResource(), CancelDeploymentResponseGitSource
 
-class CancelDeploymentResponseGitSourceGithubTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class CancelDeploymentResponseGitSourceGithubTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is CancelDeploymentResponseGitSourceGithubTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -149,26 +160,29 @@ class CancelDeploymentResponseGitSourceGithubTypeEnum private constructor(
         @JvmField val GITHUB = CancelDeploymentResponseGitSourceGithubTypeEnum("github")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CancelDeploymentResponseGitSourceGithubTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CancelDeploymentResponseGitSourceGithubTypeEnum(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class CancelDeploymentResponseGitSourceGithubWithOrg(
     val org: String,
     val repo: String,
     val type: CancelDeploymentResponseGitSourceGithubWithOrgTypeEnum,
     val prId: Double? = null,
     val ref: String? = null,
-    val sha: String? = null
+    val sha: String? = null,
 ) : SdkResource(), CancelDeploymentResponseGitSource
 
-class CancelDeploymentResponseGitSourceGithubWithOrgTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class CancelDeploymentResponseGitSourceGithubWithOrgTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is CancelDeploymentResponseGitSourceGithubWithOrgTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -176,39 +190,46 @@ class CancelDeploymentResponseGitSourceGithubWithOrgTypeEnum private constructor
         @JvmField val GITHUB = CancelDeploymentResponseGitSourceGithubWithOrgTypeEnum("github")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CancelDeploymentResponseGitSourceGithubWithOrgTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CancelDeploymentResponseGitSourceGithubWithOrgTypeEnum(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class CancelDeploymentResponseGitSourceGithubCustomHost(
     val host: String,
     val repoId: CancelDeploymentResponseGitSourceGithubCustomHostRepoId,
     val type: CancelDeploymentResponseGitSourceGithubCustomHostTypeEnum,
     val prId: Double? = null,
     val ref: String? = null,
-    val sha: String? = null
+    val sha: String? = null,
 ) : SdkResource(), CancelDeploymentResponseGitSource
 
-class CancelDeploymentResponseGitSourceGithubCustomHostTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class CancelDeploymentResponseGitSourceGithubCustomHostTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is CancelDeploymentResponseGitSourceGithubCustomHostTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val GITHUB_CUSTOM_HOST = CancelDeploymentResponseGitSourceGithubCustomHostTypeEnum("github-custom-host")
+        val GITHUB_CUSTOM_HOST =
+            CancelDeploymentResponseGitSourceGithubCustomHostTypeEnum("github-custom-host")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CancelDeploymentResponseGitSourceGithubCustomHostTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            CancelDeploymentResponseGitSourceGithubCustomHostTypeEnum(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class CancelDeploymentResponseGitSourceGithubCustomHostWithOrg(
     val host: String,
     val org: String,
@@ -216,96 +237,114 @@ data class CancelDeploymentResponseGitSourceGithubCustomHostWithOrg(
     val type: CancelDeploymentResponseGitSourceGithubCustomHostWithOrgTypeEnum,
     val prId: Double? = null,
     val ref: String? = null,
-    val sha: String? = null
+    val sha: String? = null,
 ) : SdkResource(), CancelDeploymentResponseGitSource
 
-class CancelDeploymentResponseGitSourceGithubCustomHostWithOrgTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class CancelDeploymentResponseGitSourceGithubCustomHostWithOrgTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is CancelDeploymentResponseGitSourceGithubCustomHostWithOrgTypeEnum && value == other.value
+        other is CancelDeploymentResponseGitSourceGithubCustomHostWithOrgTypeEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val GITHUB_CUSTOM_HOST = CancelDeploymentResponseGitSourceGithubCustomHostWithOrgTypeEnum("github-custom-host")
+        val GITHUB_CUSTOM_HOST =
+            CancelDeploymentResponseGitSourceGithubCustomHostWithOrgTypeEnum("github-custom-host")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = CancelDeploymentResponseGitSourceGithubCustomHostWithOrgTypeEnum(value)
+        fun fromValue(value: String) =
+            CancelDeploymentResponseGitSourceGithubCustomHostWithOrgTypeEnum(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class CancelDeploymentResponseGitSourceGithubLimited(
     val repoId: CancelDeploymentResponseGitSourceGithubLimitedRepoId,
     val type: CancelDeploymentResponseGitSourceGithubLimitedTypeEnum,
     val prId: Double? = null,
     val ref: String? = null,
-    val sha: String? = null
+    val sha: String? = null,
 ) : SdkResource(), CancelDeploymentResponseGitSource
 
-class CancelDeploymentResponseGitSourceGithubLimitedTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class CancelDeploymentResponseGitSourceGithubLimitedTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is CancelDeploymentResponseGitSourceGithubLimitedTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val GITHUB_LIMITED = CancelDeploymentResponseGitSourceGithubLimitedTypeEnum("github-limited")
+        @JvmField
+        val GITHUB_LIMITED =
+            CancelDeploymentResponseGitSourceGithubLimitedTypeEnum("github-limited")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CancelDeploymentResponseGitSourceGithubLimitedTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CancelDeploymentResponseGitSourceGithubLimitedTypeEnum(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class CancelDeploymentResponseGitSourceGithubLimitedWithOrg(
     val org: String,
     val repo: String,
     val type: CancelDeploymentResponseGitSourceGithubLimitedWithOrgTypeEnum,
     val prId: Double? = null,
     val ref: String? = null,
-    val sha: String? = null
+    val sha: String? = null,
 ) : SdkResource(), CancelDeploymentResponseGitSource
 
-class CancelDeploymentResponseGitSourceGithubLimitedWithOrgTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class CancelDeploymentResponseGitSourceGithubLimitedWithOrgTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is CancelDeploymentResponseGitSourceGithubLimitedWithOrgTypeEnum && value == other.value
+        other is CancelDeploymentResponseGitSourceGithubLimitedWithOrgTypeEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val GITHUB_LIMITED = CancelDeploymentResponseGitSourceGithubLimitedWithOrgTypeEnum("github-limited")
+        @JvmField
+        val GITHUB_LIMITED =
+            CancelDeploymentResponseGitSourceGithubLimitedWithOrgTypeEnum("github-limited")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CancelDeploymentResponseGitSourceGithubLimitedWithOrgTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            CancelDeploymentResponseGitSourceGithubLimitedWithOrgTypeEnum(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class CancelDeploymentResponseGitSourceGitlab(
     val projectId: CancelDeploymentResponseGitSourceGitlabProjectId,
     val type: CancelDeploymentResponseGitSourceGitlabTypeEnum,
     val prId: Double? = null,
     val ref: String? = null,
-    val sha: String? = null
+    val sha: String? = null,
 ) : SdkResource(), CancelDeploymentResponseGitSource
 
-class CancelDeploymentResponseGitSourceGitlabTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class CancelDeploymentResponseGitSourceGitlabTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is CancelDeploymentResponseGitSourceGitlabTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -313,26 +352,29 @@ class CancelDeploymentResponseGitSourceGitlabTypeEnum private constructor(
         @JvmField val GITLAB = CancelDeploymentResponseGitSourceGitlabTypeEnum("gitlab")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CancelDeploymentResponseGitSourceGitlabTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CancelDeploymentResponseGitSourceGitlabTypeEnum(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class CancelDeploymentResponseGitSourceBitbucket(
     val repoUuid: String,
     val type: CancelDeploymentResponseGitSourceBitbucketTypeEnum,
     val prId: Double? = null,
     val ref: String? = null,
     val sha: String? = null,
-    val workspaceUuid: String? = null
+    val workspaceUuid: String? = null,
 ) : SdkResource(), CancelDeploymentResponseGitSource
 
-class CancelDeploymentResponseGitSourceBitbucketTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class CancelDeploymentResponseGitSourceBitbucketTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is CancelDeploymentResponseGitSourceBitbucketTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -340,56 +382,63 @@ class CancelDeploymentResponseGitSourceBitbucketTypeEnum private constructor(
         @JvmField val BITBUCKET = CancelDeploymentResponseGitSourceBitbucketTypeEnum("bitbucket")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CancelDeploymentResponseGitSourceBitbucketTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CancelDeploymentResponseGitSourceBitbucketTypeEnum(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class CancelDeploymentResponseGitSourceBitbucketWithOwner(
     val owner: String,
     val slug: String,
     val type: CancelDeploymentResponseGitSourceBitbucketWithOwnerTypeEnum,
     val prId: Double? = null,
     val ref: String? = null,
-    val sha: String? = null
+    val sha: String? = null,
 ) : SdkResource(), CancelDeploymentResponseGitSource
 
-class CancelDeploymentResponseGitSourceBitbucketWithOwnerTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class CancelDeploymentResponseGitSourceBitbucketWithOwnerTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is CancelDeploymentResponseGitSourceBitbucketWithOwnerTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val BITBUCKET = CancelDeploymentResponseGitSourceBitbucketWithOwnerTypeEnum("bitbucket")
+        @JvmField
+        val BITBUCKET = CancelDeploymentResponseGitSourceBitbucketWithOwnerTypeEnum("bitbucket")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CancelDeploymentResponseGitSourceBitbucketWithOwnerTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            CancelDeploymentResponseGitSourceBitbucketWithOwnerTypeEnum(value)
     }
 }
 
 data class CancelDeploymentResponseGitSourceVercelCommitMetadataAuthor(
     val date: String,
     val email: String,
-    val name: String
+    val name: String,
 ) : SdkResource()
 
 data class CancelDeploymentResponseGitSourceVercelCommitMetadataCommitter(
     val date: String,
     val email: String,
-    val name: String
+    val name: String,
 ) : SdkResource()
 
 data class CancelDeploymentResponseGitSourceVercelCommitMetadata(
     val author: CancelDeploymentResponseGitSourceVercelCommitMetadataAuthor,
     val committer: CancelDeploymentResponseGitSourceVercelCommitMetadataCommitter,
-    val message: String
+    val message: String,
 ) : SdkResource()
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class CancelDeploymentResponseGitSourceVercel(
     val repoId: String,
     val sha: String,
@@ -399,15 +448,16 @@ data class CancelDeploymentResponseGitSourceVercel(
     val prId: Double? = null,
     val ref: String? = null,
     val repo: String? = null,
-    val repoPushedAt: Double? = null
+    val repoPushedAt: Double? = null,
 ) : SdkResource(), CancelDeploymentResponseGitSource
 
-class CancelDeploymentResponseGitSourceVercelTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class CancelDeploymentResponseGitSourceVercelTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is CancelDeploymentResponseGitSourceVercelTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -415,58 +465,61 @@ class CancelDeploymentResponseGitSourceVercelTypeEnum private constructor(
         @JvmField val VERCEL = CancelDeploymentResponseGitSourceVercelTypeEnum("vercel")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CancelDeploymentResponseGitSourceVercelTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CancelDeploymentResponseGitSourceVercelTypeEnum(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class CancelDeploymentResponseGitSourceCursorOrigin(
-    /**
-     * Origin repository id.
-     */
+    /** Origin repository id. */
     val repoId: String,
     val type: CancelDeploymentResponseGitSourceCursorOriginTypeEnum,
-    /**
-     * Owner (namespace) slug.
-     */
+    /** Owner (namespace) slug. */
     val owner: String? = null,
     val prId: Double? = null,
     val ref: String? = null,
     val repo: String? = null,
-    val sha: String? = null
+    val sha: String? = null,
 ) : SdkResource(), CancelDeploymentResponseGitSource
 
-class CancelDeploymentResponseGitSourceCursorOriginTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class CancelDeploymentResponseGitSourceCursorOriginTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is CancelDeploymentResponseGitSourceCursorOriginTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val CURSOR_ORIGIN = CancelDeploymentResponseGitSourceCursorOriginTypeEnum("cursor-origin")
+        @JvmField
+        val CURSOR_ORIGIN = CancelDeploymentResponseGitSourceCursorOriginTypeEnum("cursor-origin")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CancelDeploymentResponseGitSourceCursorOriginTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CancelDeploymentResponseGitSourceCursorOriginTypeEnum(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class CancelDeploymentResponseGitSourceCustom(
     val gitUrl: String,
     val ref: String,
     val sha: String,
-    val type: CancelDeploymentResponseGitSourceCustomTypeEnum
+    val type: CancelDeploymentResponseGitSourceCustomTypeEnum,
 ) : SdkResource(), CancelDeploymentResponseGitSource
 
-class CancelDeploymentResponseGitSourceCustomTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class CancelDeploymentResponseGitSourceCustomTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is CancelDeploymentResponseGitSourceCustomTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -474,26 +527,29 @@ class CancelDeploymentResponseGitSourceCustomTypeEnum private constructor(
         @JvmField val CUSTOM = CancelDeploymentResponseGitSourceCustomTypeEnum("custom")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CancelDeploymentResponseGitSourceCustomTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CancelDeploymentResponseGitSourceCustomTypeEnum(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class CancelDeploymentResponseGitSourceGithubWithRef(
     val ref: String,
     val repoId: Double,
     val sha: String,
     val type: CancelDeploymentResponseGitSourceGithubWithRefTypeEnum,
     val org: String? = null,
-    val repo: String? = null
+    val repo: String? = null,
 ) : SdkResource(), CancelDeploymentResponseGitSource
 
-class CancelDeploymentResponseGitSourceGithubWithRefTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class CancelDeploymentResponseGitSourceGithubWithRefTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is CancelDeploymentResponseGitSourceGithubWithRefTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -501,11 +557,13 @@ class CancelDeploymentResponseGitSourceGithubWithRefTypeEnum private constructor
         @JvmField val GITHUB = CancelDeploymentResponseGitSourceGithubWithRefTypeEnum("github")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CancelDeploymentResponseGitSourceGithubWithRefTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CancelDeploymentResponseGitSourceGithubWithRefTypeEnum(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class CancelDeploymentResponseGitSourceGithubCustomHostWithRef(
     val host: String,
     val ref: String,
@@ -513,69 +571,82 @@ data class CancelDeploymentResponseGitSourceGithubCustomHostWithRef(
     val sha: String,
     val type: CancelDeploymentResponseGitSourceGithubCustomHostWithRefTypeEnum,
     val org: String? = null,
-    val repo: String? = null
+    val repo: String? = null,
 ) : SdkResource(), CancelDeploymentResponseGitSource
 
-class CancelDeploymentResponseGitSourceGithubCustomHostWithRefTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class CancelDeploymentResponseGitSourceGithubCustomHostWithRefTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is CancelDeploymentResponseGitSourceGithubCustomHostWithRefTypeEnum && value == other.value
+        other is CancelDeploymentResponseGitSourceGithubCustomHostWithRefTypeEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val GITHUB_CUSTOM_HOST = CancelDeploymentResponseGitSourceGithubCustomHostWithRefTypeEnum("github-custom-host")
+        val GITHUB_CUSTOM_HOST =
+            CancelDeploymentResponseGitSourceGithubCustomHostWithRefTypeEnum("github-custom-host")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = CancelDeploymentResponseGitSourceGithubCustomHostWithRefTypeEnum(value)
+        fun fromValue(value: String) =
+            CancelDeploymentResponseGitSourceGithubCustomHostWithRefTypeEnum(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class CancelDeploymentResponseGitSourceGithubLimitedWithRef(
     val ref: String,
     val repoId: Double,
     val sha: String,
     val type: CancelDeploymentResponseGitSourceGithubLimitedWithRefTypeEnum,
     val org: String? = null,
-    val repo: String? = null
+    val repo: String? = null,
 ) : SdkResource(), CancelDeploymentResponseGitSource
 
-class CancelDeploymentResponseGitSourceGithubLimitedWithRefTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class CancelDeploymentResponseGitSourceGithubLimitedWithRefTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is CancelDeploymentResponseGitSourceGithubLimitedWithRefTypeEnum && value == other.value
+        other is CancelDeploymentResponseGitSourceGithubLimitedWithRefTypeEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val GITHUB_LIMITED = CancelDeploymentResponseGitSourceGithubLimitedWithRefTypeEnum("github-limited")
+        @JvmField
+        val GITHUB_LIMITED =
+            CancelDeploymentResponseGitSourceGithubLimitedWithRefTypeEnum("github-limited")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CancelDeploymentResponseGitSourceGithubLimitedWithRefTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            CancelDeploymentResponseGitSourceGithubLimitedWithRefTypeEnum(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class CancelDeploymentResponseGitSourceGitlabWithRef(
     val projectId: Double,
     val ref: String,
     val sha: String,
-    val type: CancelDeploymentResponseGitSourceGitlabWithRefTypeEnum
+    val type: CancelDeploymentResponseGitSourceGitlabWithRefTypeEnum,
 ) : SdkResource(), CancelDeploymentResponseGitSource
 
-class CancelDeploymentResponseGitSourceGitlabWithRefTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class CancelDeploymentResponseGitSourceGitlabWithRefTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is CancelDeploymentResponseGitSourceGitlabWithRefTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -583,11 +654,13 @@ class CancelDeploymentResponseGitSourceGitlabWithRefTypeEnum private constructor
         @JvmField val GITLAB = CancelDeploymentResponseGitSourceGitlabWithRefTypeEnum("gitlab")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CancelDeploymentResponseGitSourceGitlabWithRefTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CancelDeploymentResponseGitSourceGitlabWithRefTypeEnum(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class CancelDeploymentResponseGitSourceBitbucketWithRef(
     val ref: String,
     val repoUuid: String,
@@ -595,28 +668,32 @@ data class CancelDeploymentResponseGitSourceBitbucketWithRef(
     val type: CancelDeploymentResponseGitSourceBitbucketWithRefTypeEnum,
     val workspaceUuid: String,
     val owner: String? = null,
-    val slug: String? = null
+    val slug: String? = null,
 ) : SdkResource(), CancelDeploymentResponseGitSource
 
-class CancelDeploymentResponseGitSourceBitbucketWithRefTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class CancelDeploymentResponseGitSourceBitbucketWithRefTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is CancelDeploymentResponseGitSourceBitbucketWithRefTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val BITBUCKET = CancelDeploymentResponseGitSourceBitbucketWithRefTypeEnum("bitbucket")
+        @JvmField
+        val BITBUCKET = CancelDeploymentResponseGitSourceBitbucketWithRefTypeEnum("bitbucket")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CancelDeploymentResponseGitSourceBitbucketWithRefTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            CancelDeploymentResponseGitSourceBitbucketWithRefTypeEnum(value)
     }
 }
 
 data class CancelDeploymentResponseGitSourceVercelWithOrgCommitMetadataAuthor(
     val date: String,
     val email: String,
-    val name: String
+    val name: String,
 ) : SdkResource()

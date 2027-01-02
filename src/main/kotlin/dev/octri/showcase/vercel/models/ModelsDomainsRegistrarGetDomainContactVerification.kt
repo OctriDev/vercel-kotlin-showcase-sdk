@@ -16,21 +16,21 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import com.fasterxml.jackson.databind.exc.MismatchedInputException
 import dev.octri.showcase.vercel.SdkResource
 
-/**
- * The domain was bought too recently to determine verification status.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** The domain was bought too recently to determine verification status. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BoughtTooRecently(
     val status: Long,
     val code: BoughtTooRecentlyCodeEnum,
-    val message: String
+    val message: String,
 ) : SdkResource(), GetDomainContactVerificationBadRequestError
 
-class BoughtTooRecentlyCodeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is BoughtTooRecentlyCodeEnum && value == other.value
+class BoughtTooRecentlyCodeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is BoughtTooRecentlyCodeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -38,31 +38,29 @@ class BoughtTooRecentlyCodeEnum private constructor(
         @JvmField val BOUGHT_TOO_RECENTLY = BoughtTooRecentlyCodeEnum("bought_too_recently")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = BoughtTooRecentlyCodeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = BoughtTooRecentlyCodeEnum(value)
     }
 }
 
 /**
- * The registrant contact has not yet been verified. The contact must be verified by `verifyBy`, and a verification
- * email is sent to `email`.
+ * The registrant contact has not yet been verified. The contact must be verified by `verifyBy`, and
+ * a verification email is sent to `email`.
  */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ContactPendingVerification(
     val verified: Boolean,
-    /**
-     * a string to be decoded into a Date
-     */
+    /** a string to be decoded into a Date */
     val verifyBy: DateFromString,
-    val email: String
+    val email: String,
 ) : SdkResource(), GetDomainContactVerificationResponse
 
-/**
- * The registrant contact has been verified.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-data class ContactVerified(
-    val verified: Boolean
-) : SdkResource(), GetDomainContactVerificationResponse
+/** The registrant contact has been verified. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+data class ContactVerified(val verified: Boolean) :
+    SdkResource(), GetDomainContactVerificationResponse
 
 @JsonDeserialize(using = GetDomainContactVerificationBadRequestError.Deserializer::class)
 sealed interface GetDomainContactVerificationBadRequestError : dev.octri.showcase.vercel.ErrorBody {
@@ -74,55 +72,67 @@ sealed interface GetDomainContactVerificationBadRequestError : dev.octri.showcas
         ): GetDomainContactVerificationBadRequestError {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val ownedType = GetDomainContactVerificationBadRequestErrorOwnedTypes.firstOrNull {
-                (keys, _) -> keys.any(node::has)
-            }?.second
-            val objectTypes: List<Class<out GetDomainContactVerificationBadRequestError>> = listOf(
-                BoughtTooRecently::class.java,
-                DomainNotRegistered::class.java,
-                HttpApiDecodeError::class.java
-            )
-            dev.octri.showcase.vercel.sdkObjectBranch(
-                mapper,
-                node,
-                listOfNotNull(ownedType) + objectTypes
-            )?.let { return it }
+            val ownedType =
+                GetDomainContactVerificationBadRequestErrorOwnedTypes.firstOrNull { (keys, _) ->
+                        keys.any(node::has)
+                    }
+                    ?.second
+            val objectTypes: List<Class<out GetDomainContactVerificationBadRequestError>> =
+                listOf(
+                    BoughtTooRecently::class.java,
+                    DomainNotRegistered::class.java,
+                    HttpApiDecodeError::class.java,
+                )
+            dev.octri.showcase.vercel
+                .sdkObjectBranch(
+                    mapper,
+                    node,
+                    listOfNotNull(ownedType) + objectTypes,
+                )
+                ?.let {
+                    return it
+                }
             return when {
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    GetDomainContactVerificationBadRequestError::class.java,
-                    "no GetDomainContactVerificationBadRequestError branch accepts this payload")
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        GetDomainContactVerificationBadRequestError::class.java,
+                        "no GetDomainContactVerificationBadRequestError branch accepts this payload",
+                    )
             }
         }
     }
 }
 
-internal val GetDomainContactVerificationBadRequestErrorOwnedTypes: List<Pair<List<String>, Class<out GetDomainContactVerificationBadRequestError>>> =
-    listOf(
-    listOf("issues") to HttpApiDecodeError::class.java,
-)
+internal val GetDomainContactVerificationBadRequestErrorOwnedTypes:
+    List<Pair<List<String>, Class<out GetDomainContactVerificationBadRequestError>>> =
+    listOf(listOf("issues") to HttpApiDecodeError::class.java)
 
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "code",
     visible = true,
-    defaultImpl = GetDomainContactVerificationPermissionDeniedError.Unknown::class
+    defaultImpl = GetDomainContactVerificationPermissionDeniedError.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = Forbidden::class, name = "forbidden"),
-    JsonSubTypes.Type(value = NotAuthorizedForScope::class, name = "not_authorized_for_scope")
+    JsonSubTypes.Type(value = NotAuthorizedForScope::class, name = "not_authorized_for_scope"),
 )
-sealed interface GetDomainContactVerificationPermissionDeniedError : dev.octri.showcase.vercel.ErrorBody {
+sealed interface GetDomainContactVerificationPermissionDeniedError :
+    dev.octri.showcase.vercel.ErrorBody {
     /**
-     * A [GetDomainContactVerificationPermissionDeniedError] whose `code` names no branch this SDK knows, kept as
-     * received.
+     * A [GetDomainContactVerificationPermissionDeniedError] whose `code` names no branch this SDK
+     * knows, kept as received.
      */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : GetDomainContactVerificationPermissionDeniedError {
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) :
+        GetDomainContactVerificationPermissionDeniedError {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("code").asText()
+        val tag: String
+            get() = raw.path("code").asText()
     }
 }
 
@@ -130,19 +140,24 @@ sealed interface GetDomainContactVerificationPermissionDeniedError : dev.octri.s
     use = JsonTypeInfo.Id.NAME,
     property = "verified",
     visible = true,
-    defaultImpl = GetDomainContactVerificationResponse.Unknown::class
+    defaultImpl = GetDomainContactVerificationResponse.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = ContactVerified::class, name = "true"),
-    JsonSubTypes.Type(value = ContactPendingVerification::class, name = "false")
+    JsonSubTypes.Type(value = ContactPendingVerification::class, name = "false"),
 )
 sealed interface GetDomainContactVerificationResponse {
-    /** A [GetDomainContactVerificationResponse] whose `verified` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : GetDomainContactVerificationResponse {
+    /**
+     * A [GetDomainContactVerificationResponse] whose `verified` names no branch this SDK knows,
+     * kept as received.
+     */
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : GetDomainContactVerificationResponse {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("verified").asText()
+        val tag: String
+            get() = raw.path("verified").asText()
     }
 }

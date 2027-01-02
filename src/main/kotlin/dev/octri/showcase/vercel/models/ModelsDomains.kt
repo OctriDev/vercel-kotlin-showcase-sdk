@@ -16,37 +16,39 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import com.fasterxml.jackson.databind.exc.MismatchedInputException
 import dev.octri.showcase.vercel.SdkResource
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class UpdateDomainsBodyWithRenew(
     val op: String? = null,
     /**
-     * This field is deprecated. Please use PATCH /v1/registrar/domains/{domainName}/auto-renew instead.
+     * This field is deprecated. Please use PATCH /v1/registrar/domains/{domainName}/auto-renew
+     * instead.
      */
     val renew: Boolean? = null,
     /**
-     * This field is deprecated. Please use PATCH /v1/registrar/domains/{domainName}/nameservers instead.
+     * This field is deprecated. Please use PATCH /v1/registrar/domains/{domainName}/nameservers
+     * instead.
      */
     val customNameservers: List<String>? = null,
-    /**
-     * Specifies whether this is a DNS zone that intends to use Vercel's nameservers.
-     */
+    /** Specifies whether this is a DNS zone that intends to use Vercel's nameservers. */
     val zone: Boolean? = null,
     /**
-     * Encrypted Client Hello enrollment. 'auto' leaves it to Vercel, 'disabled' never enrolls and opts out of automatic
-     * enrollment.
+     * Encrypted Client Hello enrollment. 'auto' leaves it to Vercel, 'disabled' never enrolls and
+     * opts out of automatic enrollment.
      */
-    val echMode: UpdateDomainsBodyWithRenewEchModeEnum? = null
+    val echMode: UpdateDomainsBodyWithRenewEchModeEnum? = null,
 ) : SdkResource(), UpdateDomainsBody
 
 /**
- * Encrypted Client Hello enrollment. 'auto' leaves it to Vercel, 'disabled' never enrolls and opts out of automatic
- * enrollment.
+ * Encrypted Client Hello enrollment. 'auto' leaves it to Vercel, 'disabled' never enrolls and opts
+ * out of automatic enrollment.
  */
-class UpdateDomainsBodyWithRenewEchModeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is UpdateDomainsBodyWithRenewEchModeEnum && value == other.value
+class UpdateDomainsBodyWithRenewEchModeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is UpdateDomainsBodyWithRenewEchModeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -55,51 +57,54 @@ class UpdateDomainsBodyWithRenewEchModeEnum private constructor(
         @JvmField val DISABLED = UpdateDomainsBodyWithRenewEchModeEnum("disabled")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = UpdateDomainsBodyWithRenewEchModeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = UpdateDomainsBodyWithRenewEchModeEnum(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class UpdateDomainsBodyWithDestination(
     val op: String? = null,
-    /**
-     * User or team to move domain to
-     */
-    val destination: String? = null
+    /** User or team to move domain to */
+    val destination: String? = null,
 ) : SdkResource(), UpdateDomainsBody
 
 @JsonTypeInfo(use = JsonTypeInfo.Id.DEDUCTION)
 @JsonSubTypes(
     JsonSubTypes.Type(value = UpdateDomainsBodyWithRenew::class),
-    JsonSubTypes.Type(value = UpdateDomainsBodyWithDestination::class)
+    JsonSubTypes.Type(value = UpdateDomainsBodyWithDestination::class),
 )
 sealed interface UpdateDomainsBody
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-data class UpdateDomainsResponseWithOnlyMoved(
-    val moved: Boolean
-) : SdkResource(), UpdateDomainsResponse
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+data class UpdateDomainsResponseWithOnlyMoved(val moved: Boolean) :
+    SdkResource(), UpdateDomainsResponse
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class UpdateDomainsResponseWithToken(
     val moved: Boolean,
-    val token: String
+    val token: String,
 ) : SdkResource(), UpdateDomainsResponse
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class UpdateDomainsResponseWithEchMode(
     val echMode: UpdateDomainsResponseWithEchModeEchModeEnum,
     val customNameservers: List<String>? = null,
     val renew: Boolean? = null,
-    val zone: Boolean? = null
+    val zone: Boolean? = null,
 ) : SdkResource(), UpdateDomainsResponse
 
-class UpdateDomainsResponseWithEchModeEchModeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class UpdateDomainsResponseWithEchModeEchModeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is UpdateDomainsResponseWithEchModeEchModeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -109,7 +114,8 @@ class UpdateDomainsResponseWithEchModeEchModeEnum private constructor(
         @JvmField val ENABLED = UpdateDomainsResponseWithEchModeEchModeEnum("enabled")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = UpdateDomainsResponseWithEchModeEchModeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = UpdateDomainsResponseWithEchModeEchModeEnum(value)
     }
 }
 
@@ -123,26 +129,40 @@ sealed interface UpdateDomainsResponse {
         ): UpdateDomainsResponse {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val ownedType = UpdateDomainsResponseOwnedTypes.firstOrNull { (keys, _) -> keys.any(node::has) }?.second
-            val objectTypes: List<Class<out UpdateDomainsResponse>> = listOf(
-                UpdateDomainsResponseWithOnlyMoved::class.java,
-                UpdateDomainsResponseWithToken::class.java,
-                UpdateDomainsResponseWithEchMode::class.java
-            )
-            dev.octri.showcase.vercel.sdkObjectBranch(
-                mapper,
-                node,
-                listOfNotNull(ownedType) + objectTypes
-            )?.let { return it }
+            val ownedType =
+                UpdateDomainsResponseOwnedTypes.firstOrNull { (keys, _) -> keys.any(node::has) }
+                    ?.second
+            val objectTypes: List<Class<out UpdateDomainsResponse>> =
+                listOf(
+                    UpdateDomainsResponseWithOnlyMoved::class.java,
+                    UpdateDomainsResponseWithToken::class.java,
+                    UpdateDomainsResponseWithEchMode::class.java,
+                )
+            dev.octri.showcase.vercel
+                .sdkObjectBranch(
+                    mapper,
+                    node,
+                    listOfNotNull(ownedType) + objectTypes,
+                )
+                ?.let {
+                    return it
+                }
             return when {
-                else -> throw MismatchedInputException.from(
-                    parser, UpdateDomainsResponse::class.java, "no UpdateDomainsResponse branch accepts this payload")
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        UpdateDomainsResponse::class.java,
+                        "no UpdateDomainsResponse branch accepts this payload",
+                    )
             }
         }
     }
 }
 
-internal val UpdateDomainsResponseOwnedTypes: List<Pair<List<String>, Class<out UpdateDomainsResponse>>> = listOf(
-    listOf("token") to UpdateDomainsResponseWithToken::class.java,
-    listOf("customNameservers", "echMode", "renew", "zone") to UpdateDomainsResponseWithEchMode::class.java,
-)
+internal val UpdateDomainsResponseOwnedTypes:
+    List<Pair<List<String>, Class<out UpdateDomainsResponse>>> =
+    listOf(
+        listOf("token") to UpdateDomainsResponseWithToken::class.java,
+        listOf("customNameservers", "echMode", "renew", "zone") to
+            UpdateDomainsResponseWithEchMode::class.java,
+    )

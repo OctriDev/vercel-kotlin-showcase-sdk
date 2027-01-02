@@ -17,34 +17,34 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import com.fasterxml.jackson.databind.exc.MismatchedInputException
 import dev.octri.showcase.vercel.SdkResource
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class CreateDeploymentRequestFilesItemInlinedFile(
     /**
-     * The file content, it could be either a `base64` (useful for images, etc.) of the files or the plain content for
-     * source code
+     * The file content, it could be either a `base64` (useful for images, etc.) of the files or the
+     * plain content for source code
      */
     val data: String,
-    /**
-     * The file name including the whole path
-     */
+    /** The file name including the whole path */
     val file: String,
     /**
-     * The file content encoding, it could be either a base64 (useful for images, etc.) of the files or the plain text
-     * for source code.
+     * The file content encoding, it could be either a base64 (useful for images, etc.) of the files
+     * or the plain text for source code.
      */
-    val encoding: CreateDeploymentRequestFilesItemInlinedFileEncodingEnum? = null
+    val encoding: CreateDeploymentRequestFilesItemInlinedFileEncodingEnum? = null,
 ) : SdkResource(), CreateDeploymentRequestFilesItem
 
 /**
- * The file content encoding, it could be either a base64 (useful for images, etc.) of the files or the plain text for
- * source code.
+ * The file content encoding, it could be either a base64 (useful for images, etc.) of the files or
+ * the plain text for source code.
  */
-class CreateDeploymentRequestFilesItemInlinedFileEncodingEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class CreateDeploymentRequestFilesItemInlinedFileEncodingEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is CreateDeploymentRequestFilesItemInlinedFileEncodingEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -53,49 +53,46 @@ class CreateDeploymentRequestFilesItemInlinedFileEncodingEnum private constructo
         @JvmField val UTF_8 = CreateDeploymentRequestFilesItemInlinedFileEncodingEnum("utf-8")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CreateDeploymentRequestFilesItemInlinedFileEncodingEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            CreateDeploymentRequestFilesItemInlinedFileEncodingEnum(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class CreateDeploymentRequestFilesItemUploadedFile(
-    /**
-     * The file path relative to the project root
-     */
+    /** The file path relative to the project root */
     val file: String,
-    /**
-     * The file contents hashed with SHA1, used to check the integrity
-     */
+    /** The file contents hashed with SHA1, used to check the integrity */
     val sha: String? = null,
-    /**
-     * The file size in bytes
-     */
-    val size: Long? = null
+    /** The file size in bytes */
+    val size: Long? = null,
 ) : SdkResource(), CreateDeploymentRequestFilesItem
 
 @JsonTypeInfo(use = JsonTypeInfo.Id.DEDUCTION)
 @JsonSubTypes(
     JsonSubTypes.Type(value = CreateDeploymentRequestFilesItemInlinedFile::class),
-    JsonSubTypes.Type(value = CreateDeploymentRequestFilesItemUploadedFile::class)
+    JsonSubTypes.Type(value = CreateDeploymentRequestFilesItemUploadedFile::class),
 )
 sealed interface CreateDeploymentRequestFilesItem
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class CreateDeploymentRequestGitSourceVercel(
     val type: CreateDeploymentRequestGitSourceVercelTypeEnum,
-    /**
-     * The stable Vercel Git repository ID.
-     */
+    /** The stable Vercel Git repository ID. */
     val repoId: String,
-    val sha: String
+    val sha: String,
 ) : SdkResource(), CreateDeploymentRequestGitSource
 
-class CreateDeploymentRequestGitSourceVercelTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class CreateDeploymentRequestGitSourceVercelTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is CreateDeploymentRequestGitSourceVercelTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -103,24 +100,27 @@ class CreateDeploymentRequestGitSourceVercelTypeEnum private constructor(
         @JvmField val VERCEL = CreateDeploymentRequestGitSourceVercelTypeEnum("vercel")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CreateDeploymentRequestGitSourceVercelTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CreateDeploymentRequestGitSourceVercelTypeEnum(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class CreateDeploymentRequestGitSourceGithub(
     val ref: String,
     val repoId: CreateDeploymentRequestGitSourceGithubRepoId,
     val type: CreateDeploymentRequestGitSourceGithubTypeEnum,
-    val sha: String? = null
+    val sha: String? = null,
 ) : SdkResource(), CreateDeploymentRequestGitSource
 
-class CreateDeploymentRequestGitSourceGithubTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class CreateDeploymentRequestGitSourceGithubTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is CreateDeploymentRequestGitSourceGithubTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -128,25 +128,28 @@ class CreateDeploymentRequestGitSourceGithubTypeEnum private constructor(
         @JvmField val GITHUB = CreateDeploymentRequestGitSourceGithubTypeEnum("github")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CreateDeploymentRequestGitSourceGithubTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CreateDeploymentRequestGitSourceGithubTypeEnum(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class CreateDeploymentRequestGitSourceGithubWithOrg(
     val org: String,
     val ref: String,
     val repo: String,
     val type: CreateDeploymentRequestGitSourceGithubWithOrgTypeEnum,
-    val sha: String? = null
+    val sha: String? = null,
 ) : SdkResource(), CreateDeploymentRequestGitSource
 
-class CreateDeploymentRequestGitSourceGithubWithOrgTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class CreateDeploymentRequestGitSourceGithubWithOrgTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is CreateDeploymentRequestGitSourceGithubWithOrgTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -154,75 +157,89 @@ class CreateDeploymentRequestGitSourceGithubWithOrgTypeEnum private constructor(
         @JvmField val GITHUB = CreateDeploymentRequestGitSourceGithubWithOrgTypeEnum("github")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CreateDeploymentRequestGitSourceGithubWithOrgTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CreateDeploymentRequestGitSourceGithubWithOrgTypeEnum(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class CreateDeploymentRequestGitSourceGithubLimited(
     val ref: String,
     val repoId: CreateDeploymentRequestGitSourceGithubLimitedRepoId,
     val type: CreateDeploymentRequestGitSourceGithubLimitedTypeEnum,
-    val sha: String? = null
+    val sha: String? = null,
 ) : SdkResource(), CreateDeploymentRequestGitSource
 
-class CreateDeploymentRequestGitSourceGithubLimitedTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class CreateDeploymentRequestGitSourceGithubLimitedTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is CreateDeploymentRequestGitSourceGithubLimitedTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val GITHUB_LIMITED = CreateDeploymentRequestGitSourceGithubLimitedTypeEnum("github-limited")
+        @JvmField
+        val GITHUB_LIMITED = CreateDeploymentRequestGitSourceGithubLimitedTypeEnum("github-limited")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CreateDeploymentRequestGitSourceGithubLimitedTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CreateDeploymentRequestGitSourceGithubLimitedTypeEnum(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class CreateDeploymentRequestGitSourceGithubLimitedWithOrg(
     val org: String,
     val ref: String,
     val repo: String,
     val type: CreateDeploymentRequestGitSourceGithubLimitedWithOrgTypeEnum,
-    val sha: String? = null
+    val sha: String? = null,
 ) : SdkResource(), CreateDeploymentRequestGitSource
 
-class CreateDeploymentRequestGitSourceGithubLimitedWithOrgTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class CreateDeploymentRequestGitSourceGithubLimitedWithOrgTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is CreateDeploymentRequestGitSourceGithubLimitedWithOrgTypeEnum && value == other.value
+        other is CreateDeploymentRequestGitSourceGithubLimitedWithOrgTypeEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val GITHUB_LIMITED = CreateDeploymentRequestGitSourceGithubLimitedWithOrgTypeEnum("github-limited")
+        @JvmField
+        val GITHUB_LIMITED =
+            CreateDeploymentRequestGitSourceGithubLimitedWithOrgTypeEnum("github-limited")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CreateDeploymentRequestGitSourceGithubLimitedWithOrgTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            CreateDeploymentRequestGitSourceGithubLimitedWithOrgTypeEnum(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class CreateDeploymentRequestGitSourceGitlab(
     val projectId: CreateDeploymentRequestGitSourceGitlabProjectId,
     val ref: String,
     val type: CreateDeploymentRequestGitSourceGitlabTypeEnum,
-    val sha: String? = null
+    val sha: String? = null,
 ) : SdkResource(), CreateDeploymentRequestGitSource
 
-class CreateDeploymentRequestGitSourceGitlabTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class CreateDeploymentRequestGitSourceGitlabTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is CreateDeploymentRequestGitSourceGitlabTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -230,25 +247,28 @@ class CreateDeploymentRequestGitSourceGitlabTypeEnum private constructor(
         @JvmField val GITLAB = CreateDeploymentRequestGitSourceGitlabTypeEnum("gitlab")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CreateDeploymentRequestGitSourceGitlabTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CreateDeploymentRequestGitSourceGitlabTypeEnum(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class CreateDeploymentRequestGitSourceBitbucket(
     val ref: String,
     val repoUuid: String,
     val type: CreateDeploymentRequestGitSourceBitbucketTypeEnum,
     val sha: String? = null,
-    val workspaceUuid: String? = null
+    val workspaceUuid: String? = null,
 ) : SdkResource(), CreateDeploymentRequestGitSource
 
-class CreateDeploymentRequestGitSourceBitbucketTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class CreateDeploymentRequestGitSourceBitbucketTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is CreateDeploymentRequestGitSourceBitbucketTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -256,80 +276,84 @@ class CreateDeploymentRequestGitSourceBitbucketTypeEnum private constructor(
         @JvmField val BITBUCKET = CreateDeploymentRequestGitSourceBitbucketTypeEnum("bitbucket")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CreateDeploymentRequestGitSourceBitbucketTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CreateDeploymentRequestGitSourceBitbucketTypeEnum(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class CreateDeploymentRequestGitSourceBitbucketWithOwner(
     val owner: String,
     val ref: String,
     val slug: String,
     val type: CreateDeploymentRequestGitSourceBitbucketWithOwnerTypeEnum,
-    val sha: String? = null
+    val sha: String? = null,
 ) : SdkResource(), CreateDeploymentRequestGitSource
 
-class CreateDeploymentRequestGitSourceBitbucketWithOwnerTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class CreateDeploymentRequestGitSourceBitbucketWithOwnerTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is CreateDeploymentRequestGitSourceBitbucketWithOwnerTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val BITBUCKET = CreateDeploymentRequestGitSourceBitbucketWithOwnerTypeEnum("bitbucket")
+        @JvmField
+        val BITBUCKET = CreateDeploymentRequestGitSourceBitbucketWithOwnerTypeEnum("bitbucket")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CreateDeploymentRequestGitSourceBitbucketWithOwnerTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            CreateDeploymentRequestGitSourceBitbucketWithOwnerTypeEnum(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class CreateDeploymentRequestGitSourceCursorOrigin(
-    /**
-     * The branch or Git reference to deploy.
-     */
+    /** The branch or Git reference to deploy. */
     val ref: String,
     /**
-     * The stable Origin repository ID. Read it from the `link.repoId` field returned by the project API.
+     * The stable Origin repository ID. Read it from the `link.repoId` field returned by the project
+     * API.
      */
     val repoId: String,
     val type: CreateDeploymentRequestGitSourceCursorOriginTypeEnum,
-    /**
-     * The Origin workspace slug. Optional because Vercel resolves it from the linked project.
-     */
+    /** The Origin workspace slug. Optional because Vercel resolves it from the linked project. */
     val owner: String? = null,
-    /**
-     * The Origin repository name. Optional because Vercel resolves it from the linked project.
-     */
+    /** The Origin repository name. Optional because Vercel resolves it from the linked project. */
     val repo: String? = null,
-    /**
-     * The commit SHA to deploy. When omitted, Vercel resolves the latest commit on `ref`.
-     */
-    val sha: String? = null
+    /** The commit SHA to deploy. When omitted, Vercel resolves the latest commit on `ref`. */
+    val sha: String? = null,
 ) : SdkResource(), CreateDeploymentRequestGitSource
 
-class CreateDeploymentRequestGitSourceCursorOriginTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class CreateDeploymentRequestGitSourceCursorOriginTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is CreateDeploymentRequestGitSourceCursorOriginTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val CURSOR_ORIGIN = CreateDeploymentRequestGitSourceCursorOriginTypeEnum("cursor-origin")
+        @JvmField
+        val CURSOR_ORIGIN = CreateDeploymentRequestGitSourceCursorOriginTypeEnum("cursor-origin")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CreateDeploymentRequestGitSourceCursorOriginTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CreateDeploymentRequestGitSourceCursorOriginTypeEnum(value)
     }
 }
 
 /**
- * Defines the Git Repository source to be deployed. This property can not be used in combination with `files`.
+ * Defines the Git Repository source to be deployed. This property can not be used in combination
+ * with `files`.
  */
 @JsonDeserialize(using = CreateDeploymentRequestGitSource.Deserializer::class)
 sealed interface CreateDeploymentRequestGitSource {
@@ -341,41 +365,52 @@ sealed interface CreateDeploymentRequestGitSource {
         ): CreateDeploymentRequestGitSource {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val ownedType = CreateDeploymentRequestGitSourceOwnedTypes.firstOrNull {
-                (keys, _) -> keys.any(node::has)
-            }?.second
-            val objectTypes: List<Class<out CreateDeploymentRequestGitSource>> = listOf(
-                CreateDeploymentRequestGitSourceVercel::class.java,
-                CreateDeploymentRequestGitSourceGithub::class.java,
-                CreateDeploymentRequestGitSourceGithubWithOrg::class.java,
-                CreateDeploymentRequestGitSourceGithubLimited::class.java,
-                CreateDeploymentRequestGitSourceGithubLimitedWithOrg::class.java,
-                CreateDeploymentRequestGitSourceGitlab::class.java,
-                CreateDeploymentRequestGitSourceBitbucket::class.java,
-                CreateDeploymentRequestGitSourceBitbucketWithOwner::class.java,
-                CreateDeploymentRequestGitSourceCursorOrigin::class.java
-            )
-            dev.octri.showcase.vercel.sdkObjectBranch(
-                mapper,
-                node,
-                listOfNotNull(ownedType) + objectTypes
-            )?.let { return it }
+            val ownedType =
+                CreateDeploymentRequestGitSourceOwnedTypes.firstOrNull { (keys, _) ->
+                        keys.any(node::has)
+                    }
+                    ?.second
+            val objectTypes: List<Class<out CreateDeploymentRequestGitSource>> =
+                listOf(
+                    CreateDeploymentRequestGitSourceVercel::class.java,
+                    CreateDeploymentRequestGitSourceGithub::class.java,
+                    CreateDeploymentRequestGitSourceGithubWithOrg::class.java,
+                    CreateDeploymentRequestGitSourceGithubLimited::class.java,
+                    CreateDeploymentRequestGitSourceGithubLimitedWithOrg::class.java,
+                    CreateDeploymentRequestGitSourceGitlab::class.java,
+                    CreateDeploymentRequestGitSourceBitbucket::class.java,
+                    CreateDeploymentRequestGitSourceBitbucketWithOwner::class.java,
+                    CreateDeploymentRequestGitSourceCursorOrigin::class.java,
+                )
+            dev.octri.showcase.vercel
+                .sdkObjectBranch(
+                    mapper,
+                    node,
+                    listOfNotNull(ownedType) + objectTypes,
+                )
+                ?.let {
+                    return it
+                }
             return when {
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    CreateDeploymentRequestGitSource::class.java,
-                    "no CreateDeploymentRequestGitSource branch accepts this payload")
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        CreateDeploymentRequestGitSource::class.java,
+                        "no CreateDeploymentRequestGitSource branch accepts this payload",
+                    )
             }
         }
     }
 }
 
-internal val CreateDeploymentRequestGitSourceOwnedTypes: List<Pair<List<String>, Class<out CreateDeploymentRequestGitSource>>> =
+internal val CreateDeploymentRequestGitSourceOwnedTypes:
+    List<Pair<List<String>, Class<out CreateDeploymentRequestGitSource>>> =
     listOf(
-    listOf("projectId") to CreateDeploymentRequestGitSourceGitlab::class.java,
-    listOf("repoUuid", "workspaceUuid") to CreateDeploymentRequestGitSourceBitbucket::class.java,
-    listOf("slug") to CreateDeploymentRequestGitSourceBitbucketWithOwner::class.java,
-)
+        listOf("projectId") to CreateDeploymentRequestGitSourceGitlab::class.java,
+        listOf("repoUuid", "workspaceUuid") to
+            CreateDeploymentRequestGitSourceBitbucket::class.java,
+        listOf("slug") to CreateDeploymentRequestGitSourceBitbucketWithOwner::class.java,
+    )
 
 @JsonDeserialize(using = CreateDeploymentRequestGitSourceGithubLimitedRepoId.Deserializer::class)
 sealed interface CreateDeploymentRequestGitSourceGithubLimitedRepoId {
@@ -388,25 +423,36 @@ sealed interface CreateDeploymentRequestGitSourceGithubLimitedRepoId {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isNumber -> DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    CreateDeploymentRequestGitSourceGithubLimitedRepoId::class.java,
-                    "no CreateDeploymentRequestGitSourceGithubLimitedRepoId branch accepts this payload")
+                node.isNumber ->
+                    DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        CreateDeploymentRequestGitSourceGithubLimitedRepoId::class.java,
+                        "no CreateDeploymentRequestGitSourceGithubLimitedRepoId branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class DoubleValue(@get:JsonValue val value: Double) : CreateDeploymentRequestGitSourceGithubLimitedRepoId
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class DoubleValue(@get:JsonValue val value: Double) :
+        CreateDeploymentRequestGitSourceGithubLimitedRepoId
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class StringValue(@get:JsonValue val value: String) : CreateDeploymentRequestGitSourceGithubLimitedRepoId
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class StringValue(@get:JsonValue val value: String) :
+        CreateDeploymentRequestGitSourceGithubLimitedRepoId
 
     companion object {
-        fun of(value: Double): CreateDeploymentRequestGitSourceGithubLimitedRepoId = DoubleValue(value)
-        fun of(value: String): CreateDeploymentRequestGitSourceGithubLimitedRepoId = StringValue(value)
+        fun of(value: Double): CreateDeploymentRequestGitSourceGithubLimitedRepoId =
+            DoubleValue(value)
+
+        fun of(value: String): CreateDeploymentRequestGitSourceGithubLimitedRepoId =
+            StringValue(value)
     }
 }
 
@@ -421,24 +467,33 @@ sealed interface CreateDeploymentRequestGitSourceGithubRepoId {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isNumber -> DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    CreateDeploymentRequestGitSourceGithubRepoId::class.java,
-                    "no CreateDeploymentRequestGitSourceGithubRepoId branch accepts this payload")
+                node.isNumber ->
+                    DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        CreateDeploymentRequestGitSourceGithubRepoId::class.java,
+                        "no CreateDeploymentRequestGitSourceGithubRepoId branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class DoubleValue(@get:JsonValue val value: Double) : CreateDeploymentRequestGitSourceGithubRepoId
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class DoubleValue(@get:JsonValue val value: Double) :
+        CreateDeploymentRequestGitSourceGithubRepoId
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class StringValue(@get:JsonValue val value: String) : CreateDeploymentRequestGitSourceGithubRepoId
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class StringValue(@get:JsonValue val value: String) :
+        CreateDeploymentRequestGitSourceGithubRepoId
 
     companion object {
         fun of(value: Double): CreateDeploymentRequestGitSourceGithubRepoId = DoubleValue(value)
+
         fun of(value: String): CreateDeploymentRequestGitSourceGithubRepoId = StringValue(value)
     }
 }
@@ -454,24 +509,33 @@ sealed interface CreateDeploymentRequestGitSourceGitlabProjectId {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isNumber -> DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    CreateDeploymentRequestGitSourceGitlabProjectId::class.java,
-                    "no CreateDeploymentRequestGitSourceGitlabProjectId branch accepts this payload")
+                node.isNumber ->
+                    DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        CreateDeploymentRequestGitSourceGitlabProjectId::class.java,
+                        "no CreateDeploymentRequestGitSourceGitlabProjectId branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class DoubleValue(@get:JsonValue val value: Double) : CreateDeploymentRequestGitSourceGitlabProjectId
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class DoubleValue(@get:JsonValue val value: Double) :
+        CreateDeploymentRequestGitSourceGitlabProjectId
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class StringValue(@get:JsonValue val value: String) : CreateDeploymentRequestGitSourceGitlabProjectId
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class StringValue(@get:JsonValue val value: String) :
+        CreateDeploymentRequestGitSourceGitlabProjectId
 
     companion object {
         fun of(value: Double): CreateDeploymentRequestGitSourceGitlabProjectId = DoubleValue(value)
+
         fun of(value: String): CreateDeploymentRequestGitSourceGitlabProjectId = StringValue(value)
     }
 }

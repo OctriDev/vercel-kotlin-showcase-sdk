@@ -24,12 +24,12 @@ import kotlinx.coroutines.flow.Flow
 
 class DeploymentsNamespace(private val clientConfig: ClientConfig) {
     /**
-     * Retrieves build logs and events for a deployment, either as JSON or as a live stream. Use `idOrUrl` to identify
-     * the deployment and `name` to select a build; use `since`, `until`, and `statusCode` to filter events. Set
-     * `follow` to `1` to receive live events as they happen.
+     * Retrieves build logs and events for a deployment, either as JSON or as a live stream. Use
+     * `idOrUrl` to identify the deployment and `name` to select a build; use `since`, `until`, and
+     * `statusCode` to filter events. Set `follow` to `1` to receive live events as they happen.
      *
-     * Get the build logs of a deployment by deployment ID and build ID. It can work as an infinite stream of logs or as
-     * a JSON endpoint depending on the input parameters.
+     * Get the build logs of a deployment by deployment ID and build ID. It can work as an infinite
+     * stream of logs or as a JSON endpoint depending on the input parameters.
      */
     suspend fun getEvents(
         idOrUrl: String,
@@ -44,7 +44,7 @@ class DeploymentsNamespace(private val clientConfig: ClientConfig) {
         builds: GetDeploymentEventsBuildsEnum? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<GetDeploymentEventsResponseItem?> {
         return dev.octri.showcase.vercel.methods.Deployments.getDeploymentEvents(
             clientConfig,
@@ -60,14 +60,15 @@ class DeploymentsNamespace(private val clientConfig: ClientConfig) {
             builds,
             teamId,
             slug,
-            options
+            options,
         )
     }
 
     /**
-     * Updates an integration action associated with a deployment resource. Use the path parameters to identify the
-     * deployment, integration installation, resource, and action, then provide any action status or outcome details in
-     * the body. The update is accepted asynchronously with a 202 response.
+     * Updates an integration action associated with a deployment resource. Use the path parameters
+     * to identify the deployment, integration installation, resource, and action, then provide any
+     * action status or outcome details in the body. The update is accepted asynchronously with a
+     * 202 response.
      *
      * Updates the deployment integration action for the specified integration installation
      */
@@ -80,7 +81,7 @@ class DeploymentsNamespace(private val clientConfig: ClientConfig) {
         statusText: String? = null,
         statusUrl: String? = null,
         outcomes: List<UpdateIntegrationDeploymentActionRequestOutcomesItem>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return dev.octri.showcase.vercel.methods.Deployments.updateIntegrationDeploymentAction(
             clientConfig,
@@ -92,24 +93,26 @@ class DeploymentsNamespace(private val clientConfig: ClientConfig) {
             statusText,
             statusUrl,
             outcomes,
-            options
+            options,
         )
     }
 
     /**
-     * Retrieves deployment information by deployment ID or hostname. Use `withGitRepoInfo` to include Git commit,
-     * branch, and repository metadata; the response includes additional private details when the authenticated user or
-     * team owns the deployment. Otherwise, you receive a reduced view with public information.
+     * Retrieves deployment information by deployment ID or hostname. Use `withGitRepoInfo` to
+     * include Git commit, branch, and repository metadata; the response includes additional private
+     * details when the authenticated user or team owns the deployment. Otherwise, you receive a
+     * reduced view with public information.
      *
-     * Retrieves information for a deployment either by supplying its ID (`id` property) or Hostname (`url` property).
-     * Additional details will be included when the authenticated user or team is an owner of the deployment.
+     * Retrieves information for a deployment either by supplying its ID (`id` property) or Hostname
+     * (`url` property). Additional details will be included when the authenticated user or team is
+     * an owner of the deployment.
      */
     suspend fun get(
         idOrUrl: String,
         withGitRepoInfo: String? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): GetDeploymentResponse {
         return dev.octri.showcase.vercel.methods.Deployments.getDeployment(
             clientConfig,
@@ -117,21 +120,22 @@ class DeploymentsNamespace(private val clientConfig: ClientConfig) {
             withGitRepoInfo,
             teamId,
             slug,
-            options
+            options,
         )
     }
 
     /**
-     * Creates a deployment for the authenticated team or user. For non-Git deployments, upload files first and
-     * reference them by SHA, or include small files inline; use `deploymentId` to redeploy an existing deployment with
-     * its settings inherited unless overridden. The deployment starts building immediately, so poll its `readyState` to
-     * track progress.
+     * Creates a deployment for the authenticated team or user. For non-Git deployments, upload
+     * files first and reference them by SHA, or include small files inline; use `deploymentId` to
+     * redeploy an existing deployment with its settings inherited unless overridden. The deployment
+     * starts building immediately, so poll its `readyState` to track progress.
      *
-     * Creates a new deployment for the authenticated team or user. For non-git deployments, upload files first via the
-     * file upload API, then reference them here by SHA — or inline small files directly in the request body. To
-     * redeploy an existing deployment, provide its `deploymentId`; all settings are inherited unless explicitly
-     * overridden. The deployment begins building immediately and transitions through `QUEUED` → `INITIALIZING` →
-     * `BUILDING` before reaching `READY` or `ERROR`.
+     * Creates a new deployment for the authenticated team or user. For non-git deployments, upload
+     * files first via the file upload API, then reference them here by SHA — or inline small files
+     * directly in the request body. To redeploy an existing deployment, provide its `deploymentId`;
+     * all settings are inherited unless explicitly overridden. The deployment begins building
+     * immediately and transitions through `QUEUED` → `INITIALIZING` → `BUILDING` before reaching
+     * `READY` or `ERROR`.
      */
     suspend fun create(
         name: String,
@@ -144,15 +148,18 @@ class DeploymentsNamespace(private val clientConfig: ClientConfig) {
         deploymentId: String? = null,
         files: List<CreateDeploymentRequestFilesItem>? = null,
         gitAccessToken: String? = null,
-        gitMetadata: dev.octri.showcase.vercel.methods.Deployments.CreateDeploymentGitMetadata? = null,
+        gitMetadata: dev.octri.showcase.vercel.methods.Deployments.CreateDeploymentGitMetadata? =
+            null,
         gitSource: CreateDeploymentRequestGitSource? = null,
         meta: Map<String, String>? = null,
         monorepoManager: String? = null,
         project: String? = null,
-        projectSettings: dev.octri.showcase.vercel.methods.Deployments.CreateDeploymentProjectSettings? = null,
+        projectSettings:
+            dev.octri.showcase.vercel.methods.Deployments.CreateDeploymentProjectSettings? =
+            null,
         target: String? = null,
         withLatestCommit: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CreateDeploymentResponse {
         return dev.octri.showcase.vercel.methods.Deployments.createDeployment(
             clientConfig,
@@ -174,38 +181,47 @@ class DeploymentsNamespace(private val clientConfig: ClientConfig) {
             projectSettings,
             target,
             withLatestCommit,
-            options
+            options,
         )
     }
 
     /**
-     * Cancels a deployment that is currently in progress, stopping its build before completion. Use this operation to
-     * stop an accidental deployment or a build with known errors; `id` identifies the deployment, and `teamId` or
-     * `slug` scopes the request to a team. Cancellation is irreversible, and the response returns the deployment with
-     * `readyState` set to `CANCELED`.
+     * Cancels a deployment that is currently in progress, stopping its build before completion. Use
+     * this operation to stop an accidental deployment or a build with known errors; `id` identifies
+     * the deployment, and `teamId` or `slug` scopes the request to a team. Cancellation is
+     * irreversible, and the response returns the deployment with `readyState` set to `CANCELED`.
      *
-     * Cancels a deployment that is currently in progress, stopping the build before it completes. Use this to recover
-     * quickly from accidental deploys, wrong-branch pushes, or builds with known errors — without waiting for them to
-     * finish. Returns 400 if the deployment is no longer cancelable (already `READY`, `ERROR`, or `CANCELED`). Returns
-     * the updated deployment object with `readyState: 'CANCELED'` on success.
+     * Cancels a deployment that is currently in progress, stopping the build before it completes.
+     * Use this to recover quickly from accidental deploys, wrong-branch pushes, or builds with
+     * known errors — without waiting for them to finish. Returns 400 if the deployment is no longer
+     * cancelable (already `READY`, `ERROR`, or `CANCELED`). Returns the updated deployment object
+     * with `readyState: 'CANCELED'` on success.
      */
     suspend fun cancel(
         id: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.vercel.methods.Deployments.CancelDeploymentResponse {
-        return dev.octri.showcase.vercel.methods.Deployments.cancelDeployment(clientConfig, id, teamId, slug, options)
+        return dev.octri.showcase.vercel.methods.Deployments.cancelDeployment(
+            clientConfig,
+            id,
+            teamId,
+            slug,
+            options,
+        )
     }
 
     /**
-     * Uploads a file for use in a deployment. Send the file content as the request body before creating the deployment
-     * that uses it. A successful response confirms the file is already uploaded or has been uploaded.
+     * Uploads a file for use in a deployment. Send the file content as the request body before
+     * creating the deployment that uses it. A successful response confirms the file is already
+     * uploaded or has been uploaded.
      *
-     * Before you create a deployment you need to upload the required files for that deployment. To do it, you need to
-     * first upload each file to this endpoint. Once that's completed, you can create a new deployment with the uploaded
-     * files. The file content must be placed inside the body of the request. In the case of a successful response
-     * you'll receive a status code 200 with an empty body.
+     * Before you create a deployment you need to upload the required files for that deployment. To
+     * do it, you need to first upload each file to this endpoint. Once that's completed, you can
+     * create a new deployment with the uploaded files. The file content must be placed inside the
+     * body of the request. In the case of a successful response you'll receive a status code 200
+     * with an empty body.
      */
     suspend fun uploadFile(
         teamId: String? = null,
@@ -214,7 +230,7 @@ class DeploymentsNamespace(private val clientConfig: ClientConfig) {
         xNowDigest: String? = null,
         xNowSize: Double? = null,
         body: ByteArray? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): UploadFileResponse {
         return dev.octri.showcase.vercel.methods.Deployments.uploadFile(
             clientConfig,
@@ -224,37 +240,39 @@ class DeploymentsNamespace(private val clientConfig: ClientConfig) {
             xNowDigest,
             xNowSize,
             body,
-            options
+            options,
         )
     }
 
     /**
-     * Lists the source file tree for a deployment. Use `id` to identify the deployment; a file tree is available when
-     * the deployment was created with the Vercel CLI or directly through the API using the `files` key. Each entry
-     * describes a file or directory, with child entries included for directories.
+     * Lists the source file tree for a deployment. Use `id` to identify the deployment; a file tree
+     * is available when the deployment was created with the Vercel CLI or directly through the API
+     * using the `files` key. Each entry describes a file or directory, with child entries included
+     * for directories.
      *
-     * Allows to retrieve the file structure of the source code of a deployment by supplying the deployment unique
-     * identifier. If the deployment was created with the Vercel CLI or the API directly with the `files` key, it will
-     * have a file tree that can be retrievable.
+     * Allows to retrieve the file structure of the source code of a deployment by supplying the
+     * deployment unique identifier. If the deployment was created with the Vercel CLI or the API
+     * directly with the `files` key, it will have a file tree that can be retrievable.
      */
     suspend fun listFiles(
         id: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<FileTree> {
         return dev.octri.showcase.vercel.methods.Deployments.listDeploymentFiles(
             clientConfig,
             id,
             teamId,
             slug,
-            options
+            options,
         )
     }
 
     /**
-     * Allows to retrieve the content of a file by supplying the file identifier and the deployment unique identifier.
-     * The response body will contain a JSON response containing the contents of the file encoded as base64.
+     * Allows to retrieve the content of a file by supplying the file identifier and the deployment
+     * unique identifier. The response body will contain a JSON response containing the contents of
+     * the file encoded as base64.
      */
     suspend fun getFileContents(
         id: String,
@@ -262,7 +280,7 @@ class DeploymentsNamespace(private val clientConfig: ClientConfig) {
         path: String? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Any {
         return dev.octri.showcase.vercel.methods.Deployments.getDeploymentFileContents(
             clientConfig,
@@ -271,17 +289,17 @@ class DeploymentsNamespace(private val clientConfig: ClientConfig) {
             path,
             teamId,
             slug,
-            options
+            options,
         )
     }
 
     /**
-     * Lists deployments for the authenticated user or team. Use filters such as `projectId`, `state`, `branch`, or
-     * `target` to narrow the results, and use `limit` to set the maximum number returned. Incomplete deployments have a
-     * `url` value of `null`.
+     * Lists deployments for the authenticated user or team. Use filters such as `projectId`,
+     * `state`, `branch`, or `target` to narrow the results, and use `limit` to set the maximum
+     * number returned. Incomplete deployments have a `url` value of `null`.
      *
-     * List deployments under the authenticated user or team. If a deployment hasn't finished uploading (is incomplete),
-     * the `url` property will have a value of `null`.
+     * List deployments under the authenticated user or team. If a deployment hasn't finished
+     * uploading (is incomplete), the `url` property will have a value of `null`.
      */
     suspend fun getDeployments(
         app: String? = null,
@@ -300,7 +318,7 @@ class DeploymentsNamespace(private val clientConfig: ClientConfig) {
         sha: String? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.vercel.methods.Deployments.GetDeploymentsResponse {
         return dev.octri.showcase.vercel.methods.Deployments.getDeployments(
             clientConfig,
@@ -320,17 +338,17 @@ class DeploymentsNamespace(private val clientConfig: ClientConfig) {
             sha,
             teamId,
             slug,
-            options
+            options,
         )
     }
 
     /**
-     * Lists deployments for the authenticated user or team. Use filters such as `projectId`, `state`, `branch`, or
-     * `target` to narrow the results, and use `limit` to set the maximum number returned. Incomplete deployments have a
-     * `url` value of `null`.
+     * Lists deployments for the authenticated user or team. Use filters such as `projectId`,
+     * `state`, `branch`, or `target` to narrow the results, and use `limit` to set the maximum
+     * number returned. Incomplete deployments have a `url` value of `null`.
      *
-     * List deployments under the authenticated user or team. If a deployment hasn't finished uploading (is incomplete),
-     * the `url` property will have a value of `null`.
+     * List deployments under the authenticated user or team. If a deployment hasn't finished
+     * uploading (is incomplete), the `url` property will have a value of `null`.
      */
     fun getDeploymentsPaginated(
         app: String? = null,
@@ -349,7 +367,7 @@ class DeploymentsNamespace(private val clientConfig: ClientConfig) {
         sha: String? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<dev.octri.showcase.vercel.methods.Deployments.GetDeploymentsResponseDeploymentsItem> {
         return dev.octri.showcase.vercel.methods.Deployments.getDeploymentsPaginated(
             clientConfig,
@@ -369,17 +387,17 @@ class DeploymentsNamespace(private val clientConfig: ClientConfig) {
             sha,
             teamId,
             slug,
-            options
+            options,
         )
     }
 
     /**
-     * Lists deployments for the authenticated user or team. Use filters such as `projectId`, `state`, `branch`, or
-     * `target` to narrow the results, and use `limit` to set the maximum number returned. Incomplete deployments have a
-     * `url` value of `null`.
+     * Lists deployments for the authenticated user or team. Use filters such as `projectId`,
+     * `state`, `branch`, or `target` to narrow the results, and use `limit` to set the maximum
+     * number returned. Incomplete deployments have a `url` value of `null`.
      *
-     * List deployments under the authenticated user or team. If a deployment hasn't finished uploading (is incomplete),
-     * the `url` property will have a value of `null`.
+     * List deployments under the authenticated user or team. If a deployment hasn't finished
+     * uploading (is incomplete), the `url` property will have a value of `null`.
      */
     fun getDeploymentsPages(
         app: String? = null,
@@ -398,8 +416,13 @@ class DeploymentsNamespace(private val clientConfig: ClientConfig) {
         sha: String? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<dev.octri.showcase.vercel.methods.Deployments.GetDeploymentsResponse, dev.octri.showcase.vercel.methods.Deployments.GetDeploymentsResponseDeploymentsItem>> {
+        options: RequestOptions? = null,
+    ): Flow<
+        SdkPage<
+            dev.octri.showcase.vercel.methods.Deployments.GetDeploymentsResponse,
+            dev.octri.showcase.vercel.methods.Deployments.GetDeploymentsResponseDeploymentsItem,
+        >
+    > {
         return dev.octri.showcase.vercel.methods.Deployments.getDeploymentsPages(
             clientConfig,
             app,
@@ -418,23 +441,25 @@ class DeploymentsNamespace(private val clientConfig: ClientConfig) {
             sha,
             teamId,
             slug,
-            options
+            options,
         )
     }
 
     /**
-     * Deletes a deployment identified by its ID or URL. Pass `url` to identify a deployment or alias URL; when
-     * provided, `url` takes precedence over `id`. You can obtain a deployment ID by listing deployments.
+     * Deletes a deployment identified by its ID or URL. Pass `url` to identify a deployment or
+     * alias URL; when provided, `url` takes precedence over `id`. You can obtain a deployment ID by
+     * listing deployments.
      *
-     * This API allows you to delete a deployment, either by supplying its `id` in the URL or the `url` of the
-     * deployment as a query parameter. You can obtain the ID, for example, by listing all deployments.
+     * This API allows you to delete a deployment, either by supplying its `id` in the URL or the
+     * `url` of the deployment as a query parameter. You can obtain the ID, for example, by listing
+     * all deployments.
      */
     suspend fun delete(
         id: String,
         url: String? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.vercel.methods.Deployments.DeleteDeploymentResponse {
         return dev.octri.showcase.vercel.methods.Deployments.deleteDeployment(
             clientConfig,
@@ -442,22 +467,29 @@ class DeploymentsNamespace(private val clientConfig: ClientConfig) {
             url,
             teamId,
             slug,
-            options
+            options,
         )
     }
 
-    /** These operations, each returning its [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * These operations, each returning its [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun withRawResponse(): WithRawResponse = WithRawResponse(clientConfig)
 
-    /** The operations of [DeploymentsNamespace], returning the [SdkResponse] envelope around each result. */
+    /**
+     * The operations of [DeploymentsNamespace], returning the [SdkResponse] envelope around each
+     * result.
+     */
     class WithRawResponse internal constructor(private val clientConfig: ClientConfig) {
         /**
-         * Retrieves build logs and events for a deployment, either as JSON or as a live stream. Use `idOrUrl` to
-         * identify the deployment and `name` to select a build; use `since`, `until`, and `statusCode` to filter
-         * events. Set `follow` to `1` to receive live events as they happen.
+         * Retrieves build logs and events for a deployment, either as JSON or as a live stream. Use
+         * `idOrUrl` to identify the deployment and `name` to select a build; use `since`, `until`,
+         * and `statusCode` to filter events. Set `follow` to `1` to receive live events as they
+         * happen.
          *
-         * Get the build logs of a deployment by deployment ID and build ID. It can work as an infinite stream of logs
-         * or as a JSON endpoint depending on the input parameters.
+         * Get the build logs of a deployment by deployment ID and build ID. It can work as an
+         * infinite stream of logs or as a JSON endpoint depending on the input parameters.
          */
         suspend fun getEvents(
             idOrUrl: String,
@@ -472,7 +504,7 @@ class DeploymentsNamespace(private val clientConfig: ClientConfig) {
             builds: GetDeploymentEventsBuildsEnum? = null,
             teamId: String? = null,
             slug: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<List<GetDeploymentEventsResponseItem?>> {
             return dev.octri.showcase.vercel.methods.Deployments.getDeploymentEventsWithRawResponse(
                 clientConfig,
@@ -488,14 +520,15 @@ class DeploymentsNamespace(private val clientConfig: ClientConfig) {
                 builds,
                 teamId,
                 slug,
-                options
+                options,
             )
         }
 
         /**
-         * Updates an integration action associated with a deployment resource. Use the path parameters to identify the
-         * deployment, integration installation, resource, and action, then provide any action status or outcome details
-         * in the body. The update is accepted asynchronously with a 202 response.
+         * Updates an integration action associated with a deployment resource. Use the path
+         * parameters to identify the deployment, integration installation, resource, and action,
+         * then provide any action status or outcome details in the body. The update is accepted
+         * asynchronously with a 202 response.
          *
          * Updates the deployment integration action for the specified integration installation
          */
@@ -508,37 +541,39 @@ class DeploymentsNamespace(private val clientConfig: ClientConfig) {
             statusText: String? = null,
             statusUrl: String? = null,
             outcomes: List<UpdateIntegrationDeploymentActionRequestOutcomesItem>? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Unit> {
-            return dev.octri.showcase.vercel.methods.Deployments.updateIntegrationDeploymentActionWithRawResponse(
-                clientConfig,
-                deploymentId,
-                integrationConfigurationId,
-                resourceId,
-                action,
-                status,
-                statusText,
-                statusUrl,
-                outcomes,
-                options
-            )
+            return dev.octri.showcase.vercel.methods.Deployments
+                .updateIntegrationDeploymentActionWithRawResponse(
+                    clientConfig,
+                    deploymentId,
+                    integrationConfigurationId,
+                    resourceId,
+                    action,
+                    status,
+                    statusText,
+                    statusUrl,
+                    outcomes,
+                    options,
+                )
         }
 
         /**
-         * Retrieves deployment information by deployment ID or hostname. Use `withGitRepoInfo` to include Git commit,
-         * branch, and repository metadata; the response includes additional private details when the authenticated user
-         * or team owns the deployment. Otherwise, you receive a reduced view with public information.
+         * Retrieves deployment information by deployment ID or hostname. Use `withGitRepoInfo` to
+         * include Git commit, branch, and repository metadata; the response includes additional
+         * private details when the authenticated user or team owns the deployment. Otherwise, you
+         * receive a reduced view with public information.
          *
-         * Retrieves information for a deployment either by supplying its ID (`id` property) or Hostname (`url`
-         * property). Additional details will be included when the authenticated user or team is an owner of the
-         * deployment.
+         * Retrieves information for a deployment either by supplying its ID (`id` property) or
+         * Hostname (`url` property). Additional details will be included when the authenticated
+         * user or team is an owner of the deployment.
          */
         suspend fun get(
             idOrUrl: String,
             withGitRepoInfo: String? = null,
             teamId: String? = null,
             slug: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<GetDeploymentResponse> {
             return dev.octri.showcase.vercel.methods.Deployments.getDeploymentWithRawResponse(
                 clientConfig,
@@ -546,20 +581,21 @@ class DeploymentsNamespace(private val clientConfig: ClientConfig) {
                 withGitRepoInfo,
                 teamId,
                 slug,
-                options
+                options,
             )
         }
 
         /**
-         * Creates a deployment for the authenticated team or user. For non-Git deployments, upload files first and
-         * reference them by SHA, or include small files inline; use `deploymentId` to redeploy an existing deployment
-         * with its settings inherited unless overridden. The deployment starts building immediately, so poll its
-         * `readyState` to track progress.
+         * Creates a deployment for the authenticated team or user. For non-Git deployments, upload
+         * files first and reference them by SHA, or include small files inline; use `deploymentId`
+         * to redeploy an existing deployment with its settings inherited unless overridden. The
+         * deployment starts building immediately, so poll its `readyState` to track progress.
          *
-         * Creates a new deployment for the authenticated team or user. For non-git deployments, upload files first via
-         * the file upload API, then reference them here by SHA — or inline small files directly in the request body. To
-         * redeploy an existing deployment, provide its `deploymentId`; all settings are inherited unless explicitly
-         * overridden. The deployment begins building immediately and transitions through `QUEUED` → `INITIALIZING` →
+         * Creates a new deployment for the authenticated team or user. For non-git deployments,
+         * upload files first via the file upload API, then reference them here by SHA — or inline
+         * small files directly in the request body. To redeploy an existing deployment, provide its
+         * `deploymentId`; all settings are inherited unless explicitly overridden. The deployment
+         * begins building immediately and transitions through `QUEUED` → `INITIALIZING` →
          * `BUILDING` before reaching `READY` or `ERROR`.
          */
         suspend fun create(
@@ -573,15 +609,19 @@ class DeploymentsNamespace(private val clientConfig: ClientConfig) {
             deploymentId: String? = null,
             files: List<CreateDeploymentRequestFilesItem>? = null,
             gitAccessToken: String? = null,
-            gitMetadata: dev.octri.showcase.vercel.methods.Deployments.CreateDeploymentGitMetadata? = null,
+            gitMetadata:
+                dev.octri.showcase.vercel.methods.Deployments.CreateDeploymentGitMetadata? =
+                null,
             gitSource: CreateDeploymentRequestGitSource? = null,
             meta: Map<String, String>? = null,
             monorepoManager: String? = null,
             project: String? = null,
-            projectSettings: dev.octri.showcase.vercel.methods.Deployments.CreateDeploymentProjectSettings? = null,
+            projectSettings:
+                dev.octri.showcase.vercel.methods.Deployments.CreateDeploymentProjectSettings? =
+                null,
             target: String? = null,
             withLatestCommit: Boolean? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<CreateDeploymentResponse> {
             return dev.octri.showcase.vercel.methods.Deployments.createDeploymentWithRawResponse(
                 clientConfig,
@@ -603,44 +643,48 @@ class DeploymentsNamespace(private val clientConfig: ClientConfig) {
                 projectSettings,
                 target,
                 withLatestCommit,
-                options
+                options,
             )
         }
 
         /**
-         * Cancels a deployment that is currently in progress, stopping its build before completion. Use this operation
-         * to stop an accidental deployment or a build with known errors; `id` identifies the deployment, and `teamId`
-         * or `slug` scopes the request to a team. Cancellation is irreversible, and the response returns the deployment
-         * with `readyState` set to `CANCELED`.
+         * Cancels a deployment that is currently in progress, stopping its build before completion.
+         * Use this operation to stop an accidental deployment or a build with known errors; `id`
+         * identifies the deployment, and `teamId` or `slug` scopes the request to a team.
+         * Cancellation is irreversible, and the response returns the deployment with `readyState`
+         * set to `CANCELED`.
          *
-         * Cancels a deployment that is currently in progress, stopping the build before it completes. Use this to
-         * recover quickly from accidental deploys, wrong-branch pushes, or builds with known errors — without waiting
-         * for them to finish. Returns 400 if the deployment is no longer cancelable (already `READY`, `ERROR`, or
-         * `CANCELED`). Returns the updated deployment object with `readyState: 'CANCELED'` on success.
+         * Cancels a deployment that is currently in progress, stopping the build before it
+         * completes. Use this to recover quickly from accidental deploys, wrong-branch pushes, or
+         * builds with known errors — without waiting for them to finish. Returns 400 if the
+         * deployment is no longer cancelable (already `READY`, `ERROR`, or `CANCELED`). Returns the
+         * updated deployment object with `readyState: 'CANCELED'` on success.
          */
         suspend fun cancel(
             id: String,
             teamId: String? = null,
             slug: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<dev.octri.showcase.vercel.methods.Deployments.CancelDeploymentResponse> {
             return dev.octri.showcase.vercel.methods.Deployments.cancelDeploymentWithRawResponse(
                 clientConfig,
                 id,
                 teamId,
                 slug,
-                options
+                options,
             )
         }
 
         /**
-         * Uploads a file for use in a deployment. Send the file content as the request body before creating the
-         * deployment that uses it. A successful response confirms the file is already uploaded or has been uploaded.
+         * Uploads a file for use in a deployment. Send the file content as the request body before
+         * creating the deployment that uses it. A successful response confirms the file is already
+         * uploaded or has been uploaded.
          *
-         * Before you create a deployment you need to upload the required files for that deployment. To do it, you need
-         * to first upload each file to this endpoint. Once that's completed, you can create a new deployment with the
-         * uploaded files. The file content must be placed inside the body of the request. In the case of a successful
-         * response you'll receive a status code 200 with an empty body.
+         * Before you create a deployment you need to upload the required files for that deployment.
+         * To do it, you need to first upload each file to this endpoint. Once that's completed, you
+         * can create a new deployment with the uploaded files. The file content must be placed
+         * inside the body of the request. In the case of a successful response you'll receive a
+         * status code 200 with an empty body.
          */
         suspend fun uploadFile(
             teamId: String? = null,
@@ -649,7 +693,7 @@ class DeploymentsNamespace(private val clientConfig: ClientConfig) {
             xNowDigest: String? = null,
             xNowSize: Double? = null,
             body: ByteArray? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<UploadFileResponse> {
             return dev.octri.showcase.vercel.methods.Deployments.uploadFileWithRawResponse(
                 clientConfig,
@@ -659,38 +703,39 @@ class DeploymentsNamespace(private val clientConfig: ClientConfig) {
                 xNowDigest,
                 xNowSize,
                 body,
-                options
+                options,
             )
         }
 
         /**
-         * Lists the source file tree for a deployment. Use `id` to identify the deployment; a file tree is available
-         * when the deployment was created with the Vercel CLI or directly through the API using the `files` key. Each
-         * entry describes a file or directory, with child entries included for directories.
+         * Lists the source file tree for a deployment. Use `id` to identify the deployment; a file
+         * tree is available when the deployment was created with the Vercel CLI or directly through
+         * the API using the `files` key. Each entry describes a file or directory, with child
+         * entries included for directories.
          *
-         * Allows to retrieve the file structure of the source code of a deployment by supplying the deployment unique
-         * identifier. If the deployment was created with the Vercel CLI or the API directly with the `files` key, it
-         * will have a file tree that can be retrievable.
+         * Allows to retrieve the file structure of the source code of a deployment by supplying the
+         * deployment unique identifier. If the deployment was created with the Vercel CLI or the
+         * API directly with the `files` key, it will have a file tree that can be retrievable.
          */
         suspend fun listFiles(
             id: String,
             teamId: String? = null,
             slug: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<List<FileTree>> {
             return dev.octri.showcase.vercel.methods.Deployments.listDeploymentFilesWithRawResponse(
                 clientConfig,
                 id,
                 teamId,
                 slug,
-                options
+                options,
             )
         }
 
         /**
-         * Allows to retrieve the content of a file by supplying the file identifier and the deployment unique
-         * identifier. The response body will contain a JSON response containing the contents of the file encoded as
-         * base64.
+         * Allows to retrieve the content of a file by supplying the file identifier and the
+         * deployment unique identifier. The response body will contain a JSON response containing
+         * the contents of the file encoded as base64.
          */
         suspend fun getFileContents(
             id: String,
@@ -698,26 +743,27 @@ class DeploymentsNamespace(private val clientConfig: ClientConfig) {
             path: String? = null,
             teamId: String? = null,
             slug: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Any> {
-            return dev.octri.showcase.vercel.methods.Deployments.getDeploymentFileContentsWithRawResponse(
-                clientConfig,
-                id,
-                fileId,
-                path,
-                teamId,
-                slug,
-                options
-            )
+            return dev.octri.showcase.vercel.methods.Deployments
+                .getDeploymentFileContentsWithRawResponse(
+                    clientConfig,
+                    id,
+                    fileId,
+                    path,
+                    teamId,
+                    slug,
+                    options,
+                )
         }
 
         /**
-         * Lists deployments for the authenticated user or team. Use filters such as `projectId`, `state`, `branch`, or
-         * `target` to narrow the results, and use `limit` to set the maximum number returned. Incomplete deployments
-         * have a `url` value of `null`.
+         * Lists deployments for the authenticated user or team. Use filters such as `projectId`,
+         * `state`, `branch`, or `target` to narrow the results, and use `limit` to set the maximum
+         * number returned. Incomplete deployments have a `url` value of `null`.
          *
-         * List deployments under the authenticated user or team. If a deployment hasn't finished uploading (is
-         * incomplete), the `url` property will have a value of `null`.
+         * List deployments under the authenticated user or team. If a deployment hasn't finished
+         * uploading (is incomplete), the `url` property will have a value of `null`.
          */
         suspend fun getDeployments(
             app: String? = null,
@@ -736,7 +782,7 @@ class DeploymentsNamespace(private val clientConfig: ClientConfig) {
             sha: String? = null,
             teamId: String? = null,
             slug: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<dev.octri.showcase.vercel.methods.Deployments.GetDeploymentsResponse> {
             return dev.octri.showcase.vercel.methods.Deployments.getDeploymentsWithRawResponse(
                 clientConfig,
@@ -756,23 +802,25 @@ class DeploymentsNamespace(private val clientConfig: ClientConfig) {
                 sha,
                 teamId,
                 slug,
-                options
+                options,
             )
         }
 
         /**
-         * Deletes a deployment identified by its ID or URL. Pass `url` to identify a deployment or alias URL; when
-         * provided, `url` takes precedence over `id`. You can obtain a deployment ID by listing deployments.
+         * Deletes a deployment identified by its ID or URL. Pass `url` to identify a deployment or
+         * alias URL; when provided, `url` takes precedence over `id`. You can obtain a deployment
+         * ID by listing deployments.
          *
-         * This API allows you to delete a deployment, either by supplying its `id` in the URL or the `url` of the
-         * deployment as a query parameter. You can obtain the ID, for example, by listing all deployments.
+         * This API allows you to delete a deployment, either by supplying its `id` in the URL or
+         * the `url` of the deployment as a query parameter. You can obtain the ID, for example, by
+         * listing all deployments.
          */
         suspend fun delete(
             id: String,
             url: String? = null,
             teamId: String? = null,
             slug: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<dev.octri.showcase.vercel.methods.Deployments.DeleteDeploymentResponse> {
             return dev.octri.showcase.vercel.methods.Deployments.deleteDeploymentWithRawResponse(
                 clientConfig,
@@ -780,9 +828,8 @@ class DeploymentsNamespace(private val clientConfig: ClientConfig) {
                 url,
                 teamId,
                 slug,
-                options
+                options,
             )
         }
-
     }
 }

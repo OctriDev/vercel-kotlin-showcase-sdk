@@ -9,15 +9,16 @@ import dev.octri.showcase.vercel.SdkResource
 
 data class ListEventTypesResponseCategoriesItem(
     val label: String,
-    val name: ListEventTypesResponseCategoriesItemNameEnum
+    val name: ListEventTypesResponseCategoriesItemNameEnum,
 ) : SdkResource()
 
-class ListEventTypesResponseCategoriesItemNameEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class ListEventTypesResponseCategoriesItemNameEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is ListEventTypesResponseCategoriesItemNameEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -34,7 +35,8 @@ class ListEventTypesResponseCategoriesItemNameEnum private constructor(
         @JvmField val FEATURE_FLAGS = ListEventTypesResponseCategoriesItemNameEnum("feature-flags")
         @JvmField val FIREWALL = ListEventTypesResponseCategoriesItemNameEnum("firewall")
         @JvmField val INTEGRATION = ListEventTypesResponseCategoriesItemNameEnum("integration")
-        @JvmField val MICROFRONTENDS = ListEventTypesResponseCategoriesItemNameEnum("microfrontends")
+        @JvmField
+        val MICROFRONTENDS = ListEventTypesResponseCategoriesItemNameEnum("microfrontends")
         @JvmField val NETWORK = ListEventTypesResponseCategoriesItemNameEnum("network")
         @JvmField val OBSERVABILITY = ListEventTypesResponseCategoriesItemNameEnum("observability")
         @JvmField val OTHER = ListEventTypesResponseCategoriesItemNameEnum("other")
@@ -47,14 +49,13 @@ class ListEventTypesResponseCategoriesItemNameEnum private constructor(
         @JvmField val WORKFLOW = ListEventTypesResponseCategoriesItemNameEnum("workflow")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ListEventTypesResponseCategoriesItemNameEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = ListEventTypesResponseCategoriesItemNameEnum(value)
     }
 }
 
-/**
- * Response returned by the List Event Types endpoint.
- */
+/** Response returned by the List Event Types endpoint. */
 data class ListEventTypesResponse(
     val categories: List<ListEventTypesResponseCategoriesItem>,
-    val types: List<ListEventType>
+    val types: List<ListEventType>,
 ) : SdkResource()

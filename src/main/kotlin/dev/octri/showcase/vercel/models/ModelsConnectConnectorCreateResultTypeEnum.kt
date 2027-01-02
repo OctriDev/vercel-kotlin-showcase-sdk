@@ -17,14 +17,13 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import com.fasterxml.jackson.databind.exc.MismatchedInputException
 import dev.octri.showcase.vercel.SdkResource
 
-/**
- * Connector implementation type.
- */
-class ConnectConnectorCreateResultTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is ConnectConnectorCreateResultTypeEnum && value == other.value
+/** Connector implementation type. */
+class ConnectConnectorCreateResultTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is ConnectConnectorCreateResultTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -48,19 +47,22 @@ class ConnectConnectorCreateResultTypeEnum private constructor(
         @JvmField val STRIPE_API_KEY = ConnectConnectorCreateResultTypeEnum("stripe-api-key")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ConnectConnectorCreateResultTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = ConnectConnectorCreateResultTypeEnum(value)
     }
 }
 
 /**
- * How the connector row was originally created. New create paths stamp this explicitly; older rows may omit it.
+ * How the connector row was originally created. New create paths stamp this explicitly; older rows
+ * may omit it.
  */
-class ConnectConnectorCreateResultCreationModeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class ConnectConnectorCreateResultCreationModeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is ConnectConnectorCreateResultCreationModeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -69,25 +71,21 @@ class ConnectConnectorCreateResultCreationModeEnum private constructor(
         @JvmField val MANUAL = ConnectConnectorCreateResultCreationModeEnum("manual")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ConnectConnectorCreateResultCreationModeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = ConnectConnectorCreateResultCreationModeEnum(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ConnectConnectorCreateResultCreatedByUser(
-    /**
-     * Vercel user ID.
-     */
+    /** Vercel user ID. */
     val id: String,
-    /**
-     * Principal kind.
-     */
-    val type: ConnectConnectorCreateResultCreatedByUserTypeEnum
+    /** Principal kind. */
+    val type: ConnectConnectorCreateResultCreatedByUserTypeEnum,
 ) : SdkResource(), ConnectConnectorCreateResultCreatedBy
 
-/**
- * Principal kind.
- */
+/** Principal kind. */
 enum class ConnectConnectorCreateResultCreatedByUserTypeEnum(@JsonValue val value: String) {
     USER("user");
 
@@ -96,52 +94,50 @@ enum class ConnectConnectorCreateResultCreatedByUserTypeEnum(@JsonValue val valu
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ConnectConnectorCreateResultCreatedByProject(
-    /**
-     * Deployment environment of the project principal.
-     */
+    /** Deployment environment of the project principal. */
     val environment: ConnectConnectorCreateResultCreatedByProjectEnvironmentEnum,
-    /**
-     * Vercel project ID.
-     */
+    /** Vercel project ID. */
     val id: String,
-    /**
-     * Principal kind.
-     */
-    val type: ConnectConnectorCreateResultCreatedByProjectTypeEnum
+    /** Principal kind. */
+    val type: ConnectConnectorCreateResultCreatedByProjectTypeEnum,
 ) : SdkResource(), ConnectConnectorCreateResultCreatedBy
 
-/**
- * Deployment environment of the project principal.
- */
-class ConnectConnectorCreateResultCreatedByProjectEnvironmentEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** Deployment environment of the project principal. */
+class ConnectConnectorCreateResultCreatedByProjectEnvironmentEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is ConnectConnectorCreateResultCreatedByProjectEnvironmentEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val DEVELOPMENT = ConnectConnectorCreateResultCreatedByProjectEnvironmentEnum("development")
-        @JvmField val PREVIEW = ConnectConnectorCreateResultCreatedByProjectEnvironmentEnum("preview")
-        @JvmField val PRODUCTION = ConnectConnectorCreateResultCreatedByProjectEnvironmentEnum("production")
+        @JvmField
+        val DEVELOPMENT = ConnectConnectorCreateResultCreatedByProjectEnvironmentEnum("development")
+        @JvmField
+        val PREVIEW = ConnectConnectorCreateResultCreatedByProjectEnvironmentEnum("preview")
+        @JvmField
+        val PRODUCTION = ConnectConnectorCreateResultCreatedByProjectEnvironmentEnum("production")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ConnectConnectorCreateResultCreatedByProjectEnvironmentEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            ConnectConnectorCreateResultCreatedByProjectEnvironmentEnum(value)
     }
 }
 
-/**
- * Principal kind.
- */
+/** Principal kind. */
 enum class ConnectConnectorCreateResultCreatedByProjectTypeEnum(@JsonValue val value: String) {
     PROJECT("project");
 
@@ -150,24 +146,24 @@ enum class ConnectConnectorCreateResultCreatedByProjectTypeEnum(@JsonValue val v
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Principal that created the connector.
- */
+/** Principal that created the connector. */
 @JsonTypeInfo(use = JsonTypeInfo.Id.NAME, property = "type", visible = true)
 @JsonSubTypes(
     JsonSubTypes.Type(value = ConnectConnectorCreateResultCreatedByUser::class, name = "user"),
-    JsonSubTypes.Type(value = ConnectConnectorCreateResultCreatedByProject::class, name = "project")
+    JsonSubTypes.Type(
+        value = ConnectConnectorCreateResultCreatedByProject::class,
+        name = "project",
+    ),
 )
 sealed interface ConnectConnectorCreateResultCreatedBy
 
-/**
- * Whether the connector icon can propagate to the provider.
- */
+/** Whether the connector icon can propagate to the provider. */
 @JsonDeserialize(using = ConnectConnectorCreateResultSupportsIcon.Deserializer::class)
 sealed interface ConnectConnectorCreateResultSupportsIcon {
     /** Chooses the branch this payload is shaped like. */
@@ -179,43 +175,47 @@ sealed interface ConnectConnectorCreateResultSupportsIcon {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isBoolean -> BooleanValue(mapper.convertValue(node, object : TypeReference<Boolean>() {}))
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    ConnectConnectorCreateResultSupportsIcon::class.java,
-                    "no ConnectConnectorCreateResultSupportsIcon branch accepts this payload")
+                node.isBoolean ->
+                    BooleanValue(mapper.convertValue(node, object : TypeReference<Boolean>() {}))
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        ConnectConnectorCreateResultSupportsIcon::class.java,
+                        "no ConnectConnectorCreateResultSupportsIcon branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class BooleanValue(@get:JsonValue val value: Boolean) : ConnectConnectorCreateResultSupportsIcon
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class BooleanValue(@get:JsonValue val value: Boolean) :
+        ConnectConnectorCreateResultSupportsIcon
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class StringValue(@get:JsonValue val value: String) : ConnectConnectorCreateResultSupportsIcon
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class StringValue(@get:JsonValue val value: String) :
+        ConnectConnectorCreateResultSupportsIcon
 
     companion object {
         fun of(value: Boolean): ConnectConnectorCreateResultSupportsIcon = BooleanValue(value)
+
         fun of(value: String): ConnectConnectorCreateResultSupportsIcon = StringValue(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ConnectConnectorCreateResultUpdatedByUser(
-    /**
-     * Vercel user ID.
-     */
+    /** Vercel user ID. */
     val id: String,
-    /**
-     * Principal kind.
-     */
-    val type: ConnectConnectorCreateResultUpdatedByUserTypeEnum
+    /** Principal kind. */
+    val type: ConnectConnectorCreateResultUpdatedByUserTypeEnum,
 ) : SdkResource(), ConnectConnectorCreateResultUpdatedBy
 
-/**
- * Principal kind.
- */
+/** Principal kind. */
 enum class ConnectConnectorCreateResultUpdatedByUserTypeEnum(@JsonValue val value: String) {
     USER("user");
 
@@ -224,52 +224,50 @@ enum class ConnectConnectorCreateResultUpdatedByUserTypeEnum(@JsonValue val valu
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ConnectConnectorCreateResultUpdatedByProject(
-    /**
-     * Deployment environment of the project principal.
-     */
+    /** Deployment environment of the project principal. */
     val environment: ConnectConnectorCreateResultUpdatedByProjectEnvironmentEnum,
-    /**
-     * Vercel project ID.
-     */
+    /** Vercel project ID. */
     val id: String,
-    /**
-     * Principal kind.
-     */
-    val type: ConnectConnectorCreateResultUpdatedByProjectTypeEnum
+    /** Principal kind. */
+    val type: ConnectConnectorCreateResultUpdatedByProjectTypeEnum,
 ) : SdkResource(), ConnectConnectorCreateResultUpdatedBy
 
-/**
- * Deployment environment of the project principal.
- */
-class ConnectConnectorCreateResultUpdatedByProjectEnvironmentEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** Deployment environment of the project principal. */
+class ConnectConnectorCreateResultUpdatedByProjectEnvironmentEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is ConnectConnectorCreateResultUpdatedByProjectEnvironmentEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val DEVELOPMENT = ConnectConnectorCreateResultUpdatedByProjectEnvironmentEnum("development")
-        @JvmField val PREVIEW = ConnectConnectorCreateResultUpdatedByProjectEnvironmentEnum("preview")
-        @JvmField val PRODUCTION = ConnectConnectorCreateResultUpdatedByProjectEnvironmentEnum("production")
+        @JvmField
+        val DEVELOPMENT = ConnectConnectorCreateResultUpdatedByProjectEnvironmentEnum("development")
+        @JvmField
+        val PREVIEW = ConnectConnectorCreateResultUpdatedByProjectEnvironmentEnum("preview")
+        @JvmField
+        val PRODUCTION = ConnectConnectorCreateResultUpdatedByProjectEnvironmentEnum("production")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ConnectConnectorCreateResultUpdatedByProjectEnvironmentEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            ConnectConnectorCreateResultUpdatedByProjectEnvironmentEnum(value)
     }
 }
 
-/**
- * Principal kind.
- */
+/** Principal kind. */
 enum class ConnectConnectorCreateResultUpdatedByProjectTypeEnum(@JsonValue val value: String) {
     PROJECT("project");
 
@@ -278,18 +276,20 @@ enum class ConnectConnectorCreateResultUpdatedByProjectTypeEnum(@JsonValue val v
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Principal that most recently updated the connector.
- */
+/** Principal that most recently updated the connector. */
 @JsonTypeInfo(use = JsonTypeInfo.Id.NAME, property = "type", visible = true)
 @JsonSubTypes(
     JsonSubTypes.Type(value = ConnectConnectorCreateResultUpdatedByUser::class, name = "user"),
-    JsonSubTypes.Type(value = ConnectConnectorCreateResultUpdatedByProject::class, name = "project")
+    JsonSubTypes.Type(
+        value = ConnectConnectorCreateResultUpdatedByProject::class,
+        name = "project",
+    ),
 )
 sealed interface ConnectConnectorCreateResultUpdatedBy
 
@@ -297,148 +297,136 @@ sealed interface ConnectConnectorCreateResultUpdatedBy
  * Create a connector with full provider configuration or with a known service connection method.
  */
 data class ConnectCreateConnectorRequestRequest(
-    /**
-     * Provider configuration for the selected connector type or connection method.
-     */
+    /** Provider configuration for the selected connector type or connection method. */
     val data: ConnectConnectorCreateDataRequest,
     /**
-     * SHA-1 digest of a PNG or JPEG icon that is at least 640 by 640 pixels. This field does not accept a URL or image
-     * bytes. First compute the digest and upload the raw image with POST /v2/files. Send `Content-Length` and the same
-     * 40-character digest in `x-vercel-digest`. Then set `icon` to that digest. ```js import { createHash } from
-     * 'node:crypto'; import { readFile } from 'node:fs/promises'; const VERCEL_TOKEN = process.env.VERCEL_TOKEN; const
-     * connectorId = 'scl_...'; const…
+     * SHA-1 digest of a PNG or JPEG icon that is at least 640 by 640 pixels. This field does not
+     * accept a URL or image bytes. First compute the digest and upload the raw image with POST
+     * /v2/files. Send `Content-Length` and the same 40-character digest in `x-vercel-digest`. Then
+     * set `icon` to that digest. ```js import { createHash } from 'node:crypto'; import { readFile
+     * } from 'node:fs/promises'; const VERCEL_TOKEN = process.env.VERCEL_TOKEN; const connectorId =
+     * 'scl_...'; const…
      */
     val icon: String? = null,
-    /**
-     * Branding background color (6-digit hex, for example
-     */
+    /** Branding background color (6-digit hex, for example */
     val backgroundColor: String? = null,
-    /**
-     * Branding accent color (6-digit hex, for example
-     */
+    /** Branding accent color (6-digit hex, for example */
     val accentColor: String? = null,
     /**
-     * Connector implementation type for full configuration. Known types: api-key, discord, github, linear, linq,
-     * microsoft-entra, oauth, photon, salesforce, sendblue, slack, snowflake, snowflake-wif. Optional when service and
-     * connectionMethod select the type.
+     * Connector implementation type for full configuration. Known types: api-key, discord, github,
+     * linear, linq, microsoft-entra, oauth, photon, salesforce, sendblue, slack, snowflake,
+     * snowflake-wif. Optional when service and connectionMethod select the type.
      */
     val type: String? = null,
     /**
-     * Service slug or URL for which the connector is used. Required when connectionMethod is set. Service alone does
-     * not enable preset configuration.
+     * Service slug or URL for which the connector is used. Required when connectionMethod is set.
+     * Service alone does not enable preset configuration.
      */
     val service: String? = null,
     /**
      * Connection method slug of the service. Use it with service to select preset configuration.
      */
     val connectionMethod: String? = null,
-    /**
-     * Values for the selected connection method's template fields. Requires connectionMethod.
-     */
+    /** Values for the selected connection method's template fields. Requires connectionMethod. */
     val params: Map<String, String>? = null,
     /**
-     * Which of the service's targets this connector is for. Requires \"connectionMethod\" and must be one that method
-     * serves. Optional.
+     * Which of the service's targets this connector is for. Requires \"connectionMethod\" and must
+     * be one that method serves. Optional.
      */
     val target: String? = null,
     /**
-     * Optional team-scoped unique identifier for the connector. If omitted or empty, Connect generates a value.
+     * Optional team-scoped unique identifier for the connector. If omitted or empty, Connect
+     * generates a value.
      */
     val uid: String? = null,
     /**
-     * Connector name. The value is trimmed and cannot contain control characters. If omitted or empty, the project name
-     * is used. A name or projectId is required. API key connectors require name.
+     * Connector name. The value is trimmed and cannot contain control characters. If omitted or
+     * empty, the project name is used. A name or projectId is required. API key connectors require
+     * name.
      */
     val name: String? = null,
     /**
-     * Project to connect during creation. If environments is omitted, the connection uses development, preview, and
-     * production.
+     * Project to connect during creation. If environments is omitted, the connection uses
+     * development, preview, and production.
      */
     val projectId: String? = null,
     /**
-     * Environments for the project connection. Requires projectId. Use one or more built-in environment names or stable
-     * custom environment IDs that belong to the project. Duplicate values are accepted and removed.
+     * Environments for the project connection. Requires projectId. Use one or more built-in
+     * environment names or stable custom environment IDs that belong to the project. Duplicate
+     * values are accepted and removed.
      */
     val environments: List<String>? = null,
-    /**
-     * Whether the triggers are enabled for this connector.
-     */
+    /** Whether the triggers are enabled for this connector. */
     val triggers: Boolean? = null,
     /**
-     * Trigger driver type. Resolved automatically from the known service connection method when not provided. Only set
-     * when using the newly decoupled triggers resolution flow.
+     * Trigger driver type. Resolved automatically from the known service connection method when not
+     * provided. Only set when using the newly decoupled triggers resolution flow.
      */
     val triggerType: String? = null,
     /**
-     * Plaintext verification inputs, validated by the trigger driver and encrypted into stored triggerData. An empty
-     * object makes no changes.
+     * Plaintext verification inputs, validated by the trigger driver and encrypted into stored
+     * triggerData. An empty object makes no changes.
      */
     val triggerVerificationInput: Map<String, Any>? = null,
     /**
-     * Additional registration inputs, validated by the trigger driver. Requires triggers: true. Shared verification
-     * credentials are read from triggerData.
+     * Additional registration inputs, validated by the trigger driver. Requires triggers: true.
+     * Shared verification credentials are read from triggerData.
      */
     val triggerRegistrationInput: Map<String, Any>? = null,
     /**
-     * Initial trigger destination. Requires triggers to be enabled and a projectId here or at the top level. Connector
-     * responses expose the resulting set as triggerDestinations. Replace the complete set with PATCH
-     * /v1/connect/connectors/{connector}/trigger-destinations.
+     * Initial trigger destination. Requires triggers to be enabled and a projectId here or at the
+     * top level. Connector responses expose the resulting set as triggerDestinations. Replace the
+     * complete set with PATCH /v1/connect/connectors/{connector}/trigger-destinations.
      */
     val triggerDestination: ConnectCreateConnectorRequestTriggerDestination? = null,
-    /**
-     * Default trigger events for this connector.
-     */
-    val events: List<String>? = null
+    /** Default trigger events for this connector. */
+    val events: List<String>? = null,
 ) : SdkResource()
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ConnectCreateConnectorRequestTriggerDestinationDefaultDeployment(
     /**
-     * Project that receives triggers. During connector creation, omit it to use the top-level projectId.
+     * Project that receives triggers. During connector creation, omit it to use the top-level
+     * projectId.
      */
     val projectId: String? = null,
-    /**
-     * Route path on the linked project that receives forwarded trigger requests.
-     */
-    val path: String? = null
+    /** Route path on the linked project that receives forwarded trigger requests. */
+    val path: String? = null,
 ) : SdkResource(), ConnectCreateConnectorRequestTriggerDestination
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ConnectCreateConnectorRequestTriggerDestinationBranch(
-    /**
-     * Git branch used to select a preview deployment.
-     */
+    /** Git branch used to select a preview deployment. */
     val branch: String,
     /**
-     * Project that receives triggers. During connector creation, omit it to use the top-level projectId.
+     * Project that receives triggers. During connector creation, omit it to use the top-level
+     * projectId.
      */
     val projectId: String? = null,
-    /**
-     * Route path on the linked project that receives forwarded trigger requests.
-     */
-    val path: String? = null
+    /** Route path on the linked project that receives forwarded trigger requests. */
+    val path: String? = null,
 ) : SdkResource(), ConnectCreateConnectorRequestTriggerDestination
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ConnectCreateConnectorRequestTriggerDestinationCustomEnvironment(
-    /**
-     * Stable custom environment ID that belongs to the destination project.
-     */
+    /** Stable custom environment ID that belongs to the destination project. */
     val customEnvironmentId: String,
     /**
-     * Project that receives triggers. During connector creation, omit it to use the top-level projectId.
+     * Project that receives triggers. During connector creation, omit it to use the top-level
+     * projectId.
      */
     val projectId: String? = null,
-    /**
-     * Route path on the linked project that receives forwarded trigger requests.
-     */
-    val path: String? = null
+    /** Route path on the linked project that receives forwarded trigger requests. */
+    val path: String? = null,
 ) : SdkResource(), ConnectCreateConnectorRequestTriggerDestination
 
 /**
- * Initial trigger destination. Requires triggers to be enabled and a projectId here or at the top level. Connector
- * responses expose the resulting set as triggerDestinations. Replace the complete set with PATCH
- * /v1/connect/connectors/{connector}/trigger-destinations.
+ * Initial trigger destination. Requires triggers to be enabled and a projectId here or at the top
+ * level. Connector responses expose the resulting set as triggerDestinations. Replace the complete
+ * set with PATCH /v1/connect/connectors/{connector}/trigger-destinations.
  */
 @JsonDeserialize(using = ConnectCreateConnectorRequestTriggerDestination.Deserializer::class)
 sealed interface ConnectCreateConnectorRequestTriggerDestination {
@@ -450,31 +438,42 @@ sealed interface ConnectCreateConnectorRequestTriggerDestination {
         ): ConnectCreateConnectorRequestTriggerDestination {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val ownedType = ConnectCreateConnectorRequestTriggerDestinationOwnedTypes.firstOrNull {
-                (keys, _) -> keys.any(node::has)
-            }?.second
-            val objectTypes: List<Class<out ConnectCreateConnectorRequestTriggerDestination>> = listOf(
-                ConnectCreateConnectorRequestTriggerDestinationDefaultDeployment::class.java,
-                ConnectCreateConnectorRequestTriggerDestinationBranch::class.java,
-                ConnectCreateConnectorRequestTriggerDestinationCustomEnvironment::class.java
-            )
-            dev.octri.showcase.vercel.sdkObjectBranch(
-                mapper,
-                node,
-                listOfNotNull(ownedType) + objectTypes
-            )?.let { return it }
+            val ownedType =
+                ConnectCreateConnectorRequestTriggerDestinationOwnedTypes.firstOrNull { (keys, _) ->
+                        keys.any(node::has)
+                    }
+                    ?.second
+            val objectTypes: List<Class<out ConnectCreateConnectorRequestTriggerDestination>> =
+                listOf(
+                    ConnectCreateConnectorRequestTriggerDestinationDefaultDeployment::class.java,
+                    ConnectCreateConnectorRequestTriggerDestinationBranch::class.java,
+                    ConnectCreateConnectorRequestTriggerDestinationCustomEnvironment::class.java,
+                )
+            dev.octri.showcase.vercel
+                .sdkObjectBranch(
+                    mapper,
+                    node,
+                    listOfNotNull(ownedType) + objectTypes,
+                )
+                ?.let {
+                    return it
+                }
             return when {
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    ConnectCreateConnectorRequestTriggerDestination::class.java,
-                    "no ConnectCreateConnectorRequestTriggerDestination branch accepts this payload")
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        ConnectCreateConnectorRequestTriggerDestination::class.java,
+                        "no ConnectCreateConnectorRequestTriggerDestination branch accepts this payload",
+                    )
             }
         }
     }
 }
 
-internal val ConnectCreateConnectorRequestTriggerDestinationOwnedTypes: List<Pair<List<String>, Class<out ConnectCreateConnectorRequestTriggerDestination>>> =
+internal val ConnectCreateConnectorRequestTriggerDestinationOwnedTypes:
+    List<Pair<List<String>, Class<out ConnectCreateConnectorRequestTriggerDestination>>> =
     listOf(
-    listOf("branch") to ConnectCreateConnectorRequestTriggerDestinationBranch::class.java,
-    listOf("customEnvironmentId") to ConnectCreateConnectorRequestTriggerDestinationCustomEnvironment::class.java,
-)
+        listOf("branch") to ConnectCreateConnectorRequestTriggerDestinationBranch::class.java,
+        listOf("customEnvironmentId") to
+            ConnectCreateConnectorRequestTriggerDestinationCustomEnvironment::class.java,
+    )

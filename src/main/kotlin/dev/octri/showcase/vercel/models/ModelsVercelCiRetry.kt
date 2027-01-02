@@ -7,7 +7,7 @@ import dev.octri.showcase.vercel.SdkResource
 
 data class RetryVercelCiInvocationInternalServerErrorError(
     val code: String,
-    val message: String
+    val message: String,
 ) : SdkResource()
 
 data class RetryVercelCiInvocationInternalServerError(
@@ -16,7 +16,7 @@ data class RetryVercelCiInvocationInternalServerError(
 
 data class RetryVercelCiInvocationPermissionDeniedErrorError(
     val code: String,
-    val message: String
+    val message: String,
 ) : SdkResource()
 
 data class RetryVercelCiInvocationPermissionDeniedError(
@@ -27,7 +27,7 @@ data class RetryVercelCiInvocationRateLimitErrorError(
     val code: String,
     val name: String,
     val message: String,
-    val limit: Double
+    val limit: Double,
 ) : SdkResource()
 
 data class RetryVercelCiInvocationRateLimitError(
@@ -36,7 +36,7 @@ data class RetryVercelCiInvocationRateLimitError(
 
 data class RetryVercelCiInvocationUnauthorizedErrorError(
     val code: String,
-    val message: String
+    val message: String,
 ) : SdkResource()
 
 data class RetryVercelCiInvocationUnauthorizedError(

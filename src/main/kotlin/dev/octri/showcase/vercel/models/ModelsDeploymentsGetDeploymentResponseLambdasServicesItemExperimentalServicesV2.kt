@@ -17,50 +17,51 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import com.fasterxml.jackson.databind.exc.MismatchedInputException
 import dev.octri.showcase.vercel.SdkResource
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class GetDeploymentResponseLambdasServicesItemExperimentalServicesV2(
-    /**
-     * Builder selected by the resolver.
-     */
+    /** Builder selected by the resolver. */
     val builder: GetDeploymentResponseLambdasServicesItemExperimentalServicesV2Builder,
     val name: String,
-    /**
-     * Path to the service root, relative to the project root.
-     */
+    /** Path to the service root, relative to the project root. */
     val root: String,
     val schema: GetDeploymentResponseLambdasServicesItemExperimentalServicesV2SchemaEnum,
-    /**
-     * Caller-side bindings to other services.
-     */
-    val bindings: List<GetDeploymentResponseLambdasServicesItemExperimentalServicesV2BindingsItem>? = null,
+    /** Caller-side bindings to other services. */
+    val bindings:
+        List<GetDeploymentResponseLambdasServicesItemExperimentalServicesV2BindingsItem>? =
+        null,
     val buildCommand: String? = null,
     val cleanUrls: Boolean? = null,
-    /**
-     * Command override for `runtime: "container"` services.
-     */
+    /** Command override for `runtime: "container"` services. */
     val command: List<String>? = null,
     val devCommand: String? = null,
-    /**
-     * Resolved entrypoint, relative to the service root.
-     */
+    /** Resolved entrypoint, relative to the service root. */
     val entrypoint: String? = null,
     val framework: String? = null,
-    /**
-     * Function configuration scoped to this service.
-     */
-    val functions: Map<String, GetDeploymentResponseLambdasServicesItemExperimentalServicesV2FunctionsValue>? = null,
-    val headers: List<GetDeploymentResponseLambdasServicesItemExperimentalServicesV2HeadersItem>? = null,
+    /** Function configuration scoped to this service. */
+    val functions:
+        Map<String, GetDeploymentResponseLambdasServicesItemExperimentalServicesV2FunctionsValue>? =
+        null,
+    val headers: List<GetDeploymentResponseLambdasServicesItemExperimentalServicesV2HeadersItem>? =
+        null,
     val ignoreCommand: String? = null,
     val installCommand: String? = null,
     val outputDirectory: String? = null,
-    val redirects: List<GetDeploymentResponseLambdasServicesItemExperimentalServicesV2RedirectsItem>? = null,
-    val rewrites: List<GetDeploymentResponseLambdasServicesItemExperimentalServicesV2RewritesItem>? = null,
-    val routes: List<GetDeploymentResponseLambdasServicesItemExperimentalServicesV2RoutesItem>? = null,
+    val redirects:
+        List<GetDeploymentResponseLambdasServicesItemExperimentalServicesV2RedirectsItem>? =
+        null,
+    val rewrites:
+        List<GetDeploymentResponseLambdasServicesItemExperimentalServicesV2RewritesItem>? =
+        null,
+    val routes: List<GetDeploymentResponseLambdasServicesItemExperimentalServicesV2RoutesItem>? =
+        null,
     val runtime: String? = null,
-    val trailingSlash: Boolean? = null
+    val trailingSlash: Boolean? = null,
 ) : SdkResource(), GetDeploymentResponseLambdasServicesItem
 
-enum class GetDeploymentResponseLambdasServicesItemExperimentalServicesV2SchemaEnum(@JsonValue val value: String) {
+enum class GetDeploymentResponseLambdasServicesItemExperimentalServicesV2SchemaEnum(
+    @JsonValue val value: String
+) {
     EXPERIMENTALSERVICESV2("experimentalServicesV2");
 
     override fun toString() = value
@@ -68,8 +69,9 @@ enum class GetDeploymentResponseLambdasServicesItemExperimentalServicesV2SchemaE
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
@@ -77,21 +79,26 @@ enum class GetDeploymentResponseLambdasServicesItemExperimentalServicesV2SchemaE
 @JsonSubTypes(
     JsonSubTypes.Type(
         value = GetDeploymentResponseLambdasServicesItemExperimentalServices::class,
-        name = "experimentalServices"
+        name = "experimentalServices",
     ),
     JsonSubTypes.Type(
         value = GetDeploymentResponseLambdasServicesItemExperimentalServicesV2::class,
-        name = "experimentalServicesV2"
-    )
+        name = "experimentalServicesV2",
+    ),
 )
 sealed interface GetDeploymentResponseLambdasServicesItem
 
 @JsonDeserialize(
-    using = GetDeploymentResponseLambdasServicesItemExperimentalServicesBuilderConfigExcludeFiles.Deserializer::class
+    using =
+        GetDeploymentResponseLambdasServicesItemExperimentalServicesBuilderConfigExcludeFiles
+            .Deserializer::class
 )
 sealed interface GetDeploymentResponseLambdasServicesItemExperimentalServicesBuilderConfigExcludeFiles {
     /** Chooses the branch this payload is shaped like. */
-    class Deserializer : JsonDeserializer<GetDeploymentResponseLambdasServicesItemExperimentalServicesBuilderConfigExcludeFiles>() {
+    class Deserializer :
+        JsonDeserializer<
+            GetDeploymentResponseLambdasServicesItemExperimentalServicesBuilderConfigExcludeFiles
+        >() {
         override fun deserialize(
             parser: JsonParser,
             context: DeserializationContext,
@@ -99,72 +106,84 @@ sealed interface GetDeploymentResponseLambdasServicesItemExperimentalServicesBui
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                node.isArray -> ListValue(mapper.convertValue(node, object : TypeReference<List<String>>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    GetDeploymentResponseLambdasServicesItemExperimentalServicesBuilderConfigExcludeFiles::class.java,
-                    "no GetDeploymentResponseLambdasServicesItemExperimentalServicesBuilderConfigExcludeFiles branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                node.isArray ->
+                    ListValue(mapper.convertValue(node, object : TypeReference<List<String>>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        GetDeploymentResponseLambdasServicesItemExperimentalServicesBuilderConfigExcludeFiles::class
+                            .java,
+                        "no GetDeploymentResponseLambdasServicesItemExperimentalServicesBuilderConfigExcludeFiles branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class StringValue(@get:JsonValue val value: String) : GetDeploymentResponseLambdasServicesItemExperimentalServicesBuilderConfigExcludeFiles
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class StringValue(@get:JsonValue val value: String) :
+        GetDeploymentResponseLambdasServicesItemExperimentalServicesBuilderConfigExcludeFiles
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class ListValue(@get:JsonValue val value: List<String>) : GetDeploymentResponseLambdasServicesItemExperimentalServicesBuilderConfigExcludeFiles
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class ListValue(@get:JsonValue val value: List<String>) :
+        GetDeploymentResponseLambdasServicesItemExperimentalServicesBuilderConfigExcludeFiles
 
     companion object {
-        fun of(value: String): GetDeploymentResponseLambdasServicesItemExperimentalServicesBuilderConfigExcludeFiles =
+        fun of(
+            value: String
+        ): GetDeploymentResponseLambdasServicesItemExperimentalServicesBuilderConfigExcludeFiles =
             StringValue(value)
-        fun of(value: List<String>): GetDeploymentResponseLambdasServicesItemExperimentalServicesBuilderConfigExcludeFiles =
+
+        fun of(
+            value: List<String>
+        ): GetDeploymentResponseLambdasServicesItemExperimentalServicesBuilderConfigExcludeFiles =
             ListValue(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class GetDeploymentResponseLambdasServicesExperimentalServicesBuilderConfigFunctionsExperimentalTriggersQueueV1beta(
-    /**
-     * Name of the consumer group for this trigger (REQUIRED)
-     */
+    /** Name of the consumer group for this trigger (REQUIRED) */
     val consumer: String,
-    /**
-     * Name of the queue topic to consume from (REQUIRED)
-     */
+    /** Name of the queue topic to consume from (REQUIRED) */
     val topic: String,
+    /** Event type - must be "queue/v1beta" (REQUIRED) */
+    val type:
+        GetDeploymentResponseLambdasServicesExperimentalServicesFunctionsExperimentalTriggersQueueV1betaTypeEnum,
     /**
-     * Event type - must be "queue/v1beta" (REQUIRED)
-     */
-    val type: GetDeploymentResponseLambdasServicesExperimentalServicesFunctionsExperimentalTriggersQueueV1betaTypeEnum,
-    /**
-     * Initial delay in seconds before first execution attempt (OPTIONAL) Must be 0 or greater. Use 0 for no initial
-     * delay. Behavior when not specified depends on the server's default configuration.
+     * Initial delay in seconds before first execution attempt (OPTIONAL) Must be 0 or greater. Use
+     * 0 for no initial delay. Behavior when not specified depends on the server's default
+     * configuration.
      */
     val initialDelaySeconds: Double? = null,
     /**
-     * Maximum number of concurrent executions for this consumer (OPTIONAL) Must be at least 1 if specified. Behavior
-     * when not specified depends on the server's default configuration.
+     * Maximum number of concurrent executions for this consumer (OPTIONAL) Must be at least 1 if
+     * specified. Behavior when not specified depends on the server's default configuration.
      */
     val maxConcurrency: Double? = null,
     /**
-     * Maximum number of delivery attempts for message processing (OPTIONAL) This represents the total number of times a
-     * message can be delivered, not the number of retries. Must be at least 1 if specified. Behavior when not specified
-     * depends on the server's default configuration.
+     * Maximum number of delivery attempts for message processing (OPTIONAL) This represents the
+     * total number of times a message can be delivered, not the number of retries. Must be at least
+     * 1 if specified. Behavior when not specified depends on the server's default configuration.
      */
     val maxDeliveries: Double? = null,
     /**
-     * Delay in seconds before retrying failed executions (OPTIONAL) Behavior when not specified depends on the server's
-     * default configuration.
+     * Delay in seconds before retrying failed executions (OPTIONAL) Behavior when not specified
+     * depends on the server's default configuration.
      */
-    val retryAfterSeconds: Double? = null
-) : SdkResource(),
-GetDeploymentResponseLambdasServicesExperimentalServicesBuilderConfigFunctionsValueExperimentalTriggersItem
+    val retryAfterSeconds: Double? = null,
+) :
+    SdkResource(),
+    GetDeploymentResponseLambdasServicesExperimentalServicesBuilderConfigFunctionsValueExperimentalTriggersItem
 
-/**
- * Event type - must be "queue/v1beta" (REQUIRED)
- */
-enum class GetDeploymentResponseLambdasServicesExperimentalServicesFunctionsExperimentalTriggersQueueV1betaTypeEnum(@JsonValue val value: String) {
+/** Event type - must be "queue/v1beta" (REQUIRED) */
+enum class GetDeploymentResponseLambdasServicesExperimentalServicesFunctionsExperimentalTriggersQueueV1betaTypeEnum(
+    @JsonValue val value: String
+) {
     QUEUE_V1BETA("queue/v1beta");
 
     override fun toString() = value
@@ -172,49 +191,50 @@ enum class GetDeploymentResponseLambdasServicesExperimentalServicesFunctionsExpe
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class GetDeploymentResponseLambdasServicesExperimentalServicesBuilderConfigFunctionsExperimentalTriggersQueueV2beta(
-    /**
-     * Name of the queue topic to consume from (REQUIRED)
-     */
+    /** Name of the queue topic to consume from (REQUIRED) */
     val topic: String,
+    /** Event type - must be "queue/v2beta" (REQUIRED) */
+    val type:
+        GetDeploymentResponseLambdasServicesExperimentalServicesFunctionsExperimentalTriggersQueueV2betaTypeEnum,
     /**
-     * Event type - must be "queue/v2beta" (REQUIRED)
-     */
-    val type: GetDeploymentResponseLambdasServicesExperimentalServicesFunctionsExperimentalTriggersQueueV2betaTypeEnum,
-    /**
-     * Initial delay in seconds before first execution attempt (OPTIONAL) Must be 0 or greater. Use 0 for no initial
-     * delay. Behavior when not specified depends on the server's default configuration.
+     * Initial delay in seconds before first execution attempt (OPTIONAL) Must be 0 or greater. Use
+     * 0 for no initial delay. Behavior when not specified depends on the server's default
+     * configuration.
      */
     val initialDelaySeconds: Double? = null,
     /**
-     * Maximum number of concurrent executions for this consumer (OPTIONAL) Must be at least 1 if specified. Behavior
-     * when not specified depends on the server's default configuration.
+     * Maximum number of concurrent executions for this consumer (OPTIONAL) Must be at least 1 if
+     * specified. Behavior when not specified depends on the server's default configuration.
      */
     val maxConcurrency: Double? = null,
     /**
-     * Maximum number of delivery attempts for message processing (OPTIONAL) This represents the total number of times a
-     * message can be delivered, not the number of retries. Must be at least 1 if specified. Behavior when not specified
-     * depends on the server's default configuration.
+     * Maximum number of delivery attempts for message processing (OPTIONAL) This represents the
+     * total number of times a message can be delivered, not the number of retries. Must be at least
+     * 1 if specified. Behavior when not specified depends on the server's default configuration.
      */
     val maxDeliveries: Double? = null,
     /**
-     * Delay in seconds before retrying failed executions (OPTIONAL) Behavior when not specified depends on the server's
-     * default configuration.
+     * Delay in seconds before retrying failed executions (OPTIONAL) Behavior when not specified
+     * depends on the server's default configuration.
      */
-    val retryAfterSeconds: Double? = null
-) : SdkResource(),
-GetDeploymentResponseLambdasServicesExperimentalServicesBuilderConfigFunctionsValueExperimentalTriggersItem
+    val retryAfterSeconds: Double? = null,
+) :
+    SdkResource(),
+    GetDeploymentResponseLambdasServicesExperimentalServicesBuilderConfigFunctionsValueExperimentalTriggersItem
 
-/**
- * Event type - must be "queue/v2beta" (REQUIRED)
- */
-enum class GetDeploymentResponseLambdasServicesExperimentalServicesFunctionsExperimentalTriggersQueueV2betaTypeEnum(@JsonValue val value: String) {
+/** Event type - must be "queue/v2beta" (REQUIRED) */
+enum class GetDeploymentResponseLambdasServicesExperimentalServicesFunctionsExperimentalTriggersQueueV2betaTypeEnum(
+    @JsonValue val value: String
+) {
     QUEUE_V2BETA("queue/v2beta");
 
     override fun toString() = value
@@ -222,24 +242,26 @@ enum class GetDeploymentResponseLambdasServicesExperimentalServicesFunctionsExpe
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class GetDeploymentResponseLambdasServicesExperimentalServicesConfigFunctionsExperimentalTriggersScheduleV1beta(
-    /**
-     * Event type - must be "schedule/v1beta" (REQUIRED)
-     */
-    val type: GetDeploymentResponseLambdasServicesExperimentalServicesFunctionsExperimentalTriggersScheduleV1betaTypeEnum
-) : SdkResource(),
-GetDeploymentResponseLambdasServicesExperimentalServicesBuilderConfigFunctionsValueExperimentalTriggersItem
+    /** Event type - must be "schedule/v1beta" (REQUIRED) */
+    val type:
+        GetDeploymentResponseLambdasServicesExperimentalServicesFunctionsExperimentalTriggersScheduleV1betaTypeEnum
+) :
+    SdkResource(),
+    GetDeploymentResponseLambdasServicesExperimentalServicesBuilderConfigFunctionsValueExperimentalTriggersItem
 
-/**
- * Event type - must be "schedule/v1beta" (REQUIRED)
- */
-enum class GetDeploymentResponseLambdasServicesExperimentalServicesFunctionsExperimentalTriggersScheduleV1betaTypeEnum(@JsonValue val value: String) {
+/** Event type - must be "schedule/v1beta" (REQUIRED) */
+enum class GetDeploymentResponseLambdasServicesExperimentalServicesFunctionsExperimentalTriggersScheduleV1betaTypeEnum(
+    @JsonValue val value: String
+) {
     SCHEDULE_V1BETA("schedule/v1beta");
 
     override fun toString() = value
@@ -247,34 +269,43 @@ enum class GetDeploymentResponseLambdasServicesExperimentalServicesFunctionsExpe
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 @JsonTypeInfo(use = JsonTypeInfo.Id.NAME, property = "type", visible = true)
 @JsonSubTypes(
     JsonSubTypes.Type(
-        value = GetDeploymentResponseLambdasServicesExperimentalServicesBuilderConfigFunctionsExperimentalTriggersQueueV1beta::class,
-        name = "queue/v1beta"
+        value =
+            GetDeploymentResponseLambdasServicesExperimentalServicesBuilderConfigFunctionsExperimentalTriggersQueueV1beta::class,
+        name = "queue/v1beta",
     ),
     JsonSubTypes.Type(
-        value = GetDeploymentResponseLambdasServicesExperimentalServicesBuilderConfigFunctionsExperimentalTriggersQueueV2beta::class,
-        name = "queue/v2beta"
+        value =
+            GetDeploymentResponseLambdasServicesExperimentalServicesBuilderConfigFunctionsExperimentalTriggersQueueV2beta::class,
+        name = "queue/v2beta",
     ),
     JsonSubTypes.Type(
-        value = GetDeploymentResponseLambdasServicesExperimentalServicesConfigFunctionsExperimentalTriggersScheduleV1beta::class,
-        name = "schedule/v1beta"
-    )
+        value =
+            GetDeploymentResponseLambdasServicesExperimentalServicesConfigFunctionsExperimentalTriggersScheduleV1beta::class,
+        name = "schedule/v1beta",
+    ),
 )
 sealed interface GetDeploymentResponseLambdasServicesExperimentalServicesBuilderConfigFunctionsValueExperimentalTriggersItem
 
 @JsonDeserialize(
-    using = GetDeploymentResponseLambdasServicesItemExperimentalServicesBuilderConfigFunctionsValueMaxDuration.Deserializer::class
+    using =
+        GetDeploymentResponseLambdasServicesItemExperimentalServicesBuilderConfigFunctionsValueMaxDuration
+            .Deserializer::class
 )
 sealed interface GetDeploymentResponseLambdasServicesItemExperimentalServicesBuilderConfigFunctionsValueMaxDuration {
     /** Chooses the branch this payload is shaped like. */
-    class Deserializer : JsonDeserializer<GetDeploymentResponseLambdasServicesItemExperimentalServicesBuilderConfigFunctionsValueMaxDuration>() {
+    class Deserializer :
+        JsonDeserializer<
+            GetDeploymentResponseLambdasServicesItemExperimentalServicesBuilderConfigFunctionsValueMaxDuration
+        >() {
         override fun deserialize(
             parser: JsonParser,
             context: DeserializationContext,
@@ -282,36 +313,55 @@ sealed interface GetDeploymentResponseLambdasServicesItemExperimentalServicesBui
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isNumber -> DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    GetDeploymentResponseLambdasServicesItemExperimentalServicesBuilderConfigFunctionsValueMaxDuration::class.java,
-                    "no GetDeploymentResponseLambdasServicesItemExperimentalServicesBuilderConfigFunctionsValueMaxDuration branch accepts this payload")
+                node.isNumber ->
+                    DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        GetDeploymentResponseLambdasServicesItemExperimentalServicesBuilderConfigFunctionsValueMaxDuration::class
+                            .java,
+                        "no GetDeploymentResponseLambdasServicesItemExperimentalServicesBuilderConfigFunctionsValueMaxDuration branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class DoubleValue(@get:JsonValue val value: Double) : GetDeploymentResponseLambdasServicesItemExperimentalServicesBuilderConfigFunctionsValueMaxDuration
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class DoubleValue(@get:JsonValue val value: Double) :
+        GetDeploymentResponseLambdasServicesItemExperimentalServicesBuilderConfigFunctionsValueMaxDuration
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class StringValue(@get:JsonValue val value: String) : GetDeploymentResponseLambdasServicesItemExperimentalServicesBuilderConfigFunctionsValueMaxDuration
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class StringValue(@get:JsonValue val value: String) :
+        GetDeploymentResponseLambdasServicesItemExperimentalServicesBuilderConfigFunctionsValueMaxDuration
 
     companion object {
-        fun of(value: Double): GetDeploymentResponseLambdasServicesItemExperimentalServicesBuilderConfigFunctionsValueMaxDuration =
+        fun of(
+            value: Double
+        ): GetDeploymentResponseLambdasServicesItemExperimentalServicesBuilderConfigFunctionsValueMaxDuration =
             DoubleValue(value)
-        fun of(value: String): GetDeploymentResponseLambdasServicesItemExperimentalServicesBuilderConfigFunctionsValueMaxDuration =
+
+        fun of(
+            value: String
+        ): GetDeploymentResponseLambdasServicesItemExperimentalServicesBuilderConfigFunctionsValueMaxDuration =
             StringValue(value)
     }
 }
 
 @JsonDeserialize(
-    using = GetDeploymentResponseLambdasServicesItemExperimentalServicesBuilderConfigIncludeFiles.Deserializer::class
+    using =
+        GetDeploymentResponseLambdasServicesItemExperimentalServicesBuilderConfigIncludeFiles
+            .Deserializer::class
 )
 sealed interface GetDeploymentResponseLambdasServicesItemExperimentalServicesBuilderConfigIncludeFiles {
     /** Chooses the branch this payload is shaped like. */
-    class Deserializer : JsonDeserializer<GetDeploymentResponseLambdasServicesItemExperimentalServicesBuilderConfigIncludeFiles>() {
+    class Deserializer :
+        JsonDeserializer<
+            GetDeploymentResponseLambdasServicesItemExperimentalServicesBuilderConfigIncludeFiles
+        >() {
         override fun deserialize(
             parser: JsonParser,
             context: DeserializationContext,
@@ -319,36 +369,55 @@ sealed interface GetDeploymentResponseLambdasServicesItemExperimentalServicesBui
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                node.isArray -> ListValue(mapper.convertValue(node, object : TypeReference<List<String>>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    GetDeploymentResponseLambdasServicesItemExperimentalServicesBuilderConfigIncludeFiles::class.java,
-                    "no GetDeploymentResponseLambdasServicesItemExperimentalServicesBuilderConfigIncludeFiles branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                node.isArray ->
+                    ListValue(mapper.convertValue(node, object : TypeReference<List<String>>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        GetDeploymentResponseLambdasServicesItemExperimentalServicesBuilderConfigIncludeFiles::class
+                            .java,
+                        "no GetDeploymentResponseLambdasServicesItemExperimentalServicesBuilderConfigIncludeFiles branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class StringValue(@get:JsonValue val value: String) : GetDeploymentResponseLambdasServicesItemExperimentalServicesBuilderConfigIncludeFiles
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class StringValue(@get:JsonValue val value: String) :
+        GetDeploymentResponseLambdasServicesItemExperimentalServicesBuilderConfigIncludeFiles
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class ListValue(@get:JsonValue val value: List<String>) : GetDeploymentResponseLambdasServicesItemExperimentalServicesBuilderConfigIncludeFiles
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class ListValue(@get:JsonValue val value: List<String>) :
+        GetDeploymentResponseLambdasServicesItemExperimentalServicesBuilderConfigIncludeFiles
 
     companion object {
-        fun of(value: String): GetDeploymentResponseLambdasServicesItemExperimentalServicesBuilderConfigIncludeFiles =
+        fun of(
+            value: String
+        ): GetDeploymentResponseLambdasServicesItemExperimentalServicesBuilderConfigIncludeFiles =
             StringValue(value)
-        fun of(value: List<String>): GetDeploymentResponseLambdasServicesItemExperimentalServicesBuilderConfigIncludeFiles =
+
+        fun of(
+            value: List<String>
+        ): GetDeploymentResponseLambdasServicesItemExperimentalServicesBuilderConfigIncludeFiles =
             ListValue(value)
     }
 }
 
 @JsonDeserialize(
-    using = GetDeploymentResponseLambdasServicesItemExperimentalServicesBuilderConfigMiddlewareMatcher.Deserializer::class
+    using =
+        GetDeploymentResponseLambdasServicesItemExperimentalServicesBuilderConfigMiddlewareMatcher
+            .Deserializer::class
 )
 sealed interface GetDeploymentResponseLambdasServicesItemExperimentalServicesBuilderConfigMiddlewareMatcher {
     /** Chooses the branch this payload is shaped like. */
-    class Deserializer : JsonDeserializer<GetDeploymentResponseLambdasServicesItemExperimentalServicesBuilderConfigMiddlewareMatcher>() {
+    class Deserializer :
+        JsonDeserializer<
+            GetDeploymentResponseLambdasServicesItemExperimentalServicesBuilderConfigMiddlewareMatcher
+        >() {
         override fun deserialize(
             parser: JsonParser,
             context: DeserializationContext,
@@ -356,34 +425,51 @@ sealed interface GetDeploymentResponseLambdasServicesItemExperimentalServicesBui
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                node.isArray -> ListValue(mapper.convertValue(node, object : TypeReference<List<String>>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    GetDeploymentResponseLambdasServicesItemExperimentalServicesBuilderConfigMiddlewareMatcher::class.java,
-                    "no GetDeploymentResponseLambdasServicesItemExperimentalServicesBuilderConfigMiddlewareMatcher branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                node.isArray ->
+                    ListValue(mapper.convertValue(node, object : TypeReference<List<String>>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        GetDeploymentResponseLambdasServicesItemExperimentalServicesBuilderConfigMiddlewareMatcher::class
+                            .java,
+                        "no GetDeploymentResponseLambdasServicesItemExperimentalServicesBuilderConfigMiddlewareMatcher branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class StringValue(@get:JsonValue val value: String) : GetDeploymentResponseLambdasServicesItemExperimentalServicesBuilderConfigMiddlewareMatcher
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class StringValue(@get:JsonValue val value: String) :
+        GetDeploymentResponseLambdasServicesItemExperimentalServicesBuilderConfigMiddlewareMatcher
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class ListValue(@get:JsonValue val value: List<String>) : GetDeploymentResponseLambdasServicesItemExperimentalServicesBuilderConfigMiddlewareMatcher
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class ListValue(@get:JsonValue val value: List<String>) :
+        GetDeploymentResponseLambdasServicesItemExperimentalServicesBuilderConfigMiddlewareMatcher
 
     companion object {
-        fun of(value: String): GetDeploymentResponseLambdasServicesItemExperimentalServicesBuilderConfigMiddlewareMatcher =
+        fun of(
+            value: String
+        ): GetDeploymentResponseLambdasServicesItemExperimentalServicesBuilderConfigMiddlewareMatcher =
             StringValue(value)
-        fun of(value: List<String>): GetDeploymentResponseLambdasServicesItemExperimentalServicesBuilderConfigMiddlewareMatcher =
+
+        fun of(
+            value: List<String>
+        ): GetDeploymentResponseLambdasServicesItemExperimentalServicesBuilderConfigMiddlewareMatcher =
             ListValue(value)
     }
 }
 
-@JsonDeserialize(using = GetDeploymentResponseLambdasServicesItemExperimentalServicesSchedule.Deserializer::class)
+@JsonDeserialize(
+    using = GetDeploymentResponseLambdasServicesItemExperimentalServicesSchedule.Deserializer::class
+)
 sealed interface GetDeploymentResponseLambdasServicesItemExperimentalServicesSchedule {
     /** Chooses the branch this payload is shaped like. */
-    class Deserializer : JsonDeserializer<GetDeploymentResponseLambdasServicesItemExperimentalServicesSchedule>() {
+    class Deserializer :
+        JsonDeserializer<GetDeploymentResponseLambdasServicesItemExperimentalServicesSchedule>() {
         override fun deserialize(
             parser: JsonParser,
             context: DeserializationContext,
@@ -391,33 +477,49 @@ sealed interface GetDeploymentResponseLambdasServicesItemExperimentalServicesSch
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                node.isArray -> ListValue(mapper.convertValue(node, object : TypeReference<List<String>>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    GetDeploymentResponseLambdasServicesItemExperimentalServicesSchedule::class.java,
-                    "no GetDeploymentResponseLambdasServicesItemExperimentalServicesSchedule branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                node.isArray ->
+                    ListValue(mapper.convertValue(node, object : TypeReference<List<String>>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        GetDeploymentResponseLambdasServicesItemExperimentalServicesSchedule::class
+                            .java,
+                        "no GetDeploymentResponseLambdasServicesItemExperimentalServicesSchedule branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class StringValue(@get:JsonValue val value: String) : GetDeploymentResponseLambdasServicesItemExperimentalServicesSchedule
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class StringValue(@get:JsonValue val value: String) :
+        GetDeploymentResponseLambdasServicesItemExperimentalServicesSchedule
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class ListValue(@get:JsonValue val value: List<String>) : GetDeploymentResponseLambdasServicesItemExperimentalServicesSchedule
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class ListValue(@get:JsonValue val value: List<String>) :
+        GetDeploymentResponseLambdasServicesItemExperimentalServicesSchedule
 
     companion object {
-        fun of(value: String): GetDeploymentResponseLambdasServicesItemExperimentalServicesSchedule = StringValue(value)
-        fun of(value: List<String>): GetDeploymentResponseLambdasServicesItemExperimentalServicesSchedule =
-            ListValue(value)
+        fun of(
+            value: String
+        ): GetDeploymentResponseLambdasServicesItemExperimentalServicesSchedule = StringValue(value)
+
+        fun of(
+            value: List<String>
+        ): GetDeploymentResponseLambdasServicesItemExperimentalServicesSchedule = ListValue(value)
     }
 }
 
-@JsonDeserialize(using = GetDeploymentResponseLambdasServicesItemExperimentalServicesTopics.Deserializer::class)
+@JsonDeserialize(
+    using = GetDeploymentResponseLambdasServicesItemExperimentalServicesTopics.Deserializer::class
+)
 sealed interface GetDeploymentResponseLambdasServicesItemExperimentalServicesTopics {
     /** Chooses the branch this payload is shaped like. */
-    class Deserializer : JsonDeserializer<GetDeploymentResponseLambdasServicesItemExperimentalServicesTopics>() {
+    class Deserializer :
+        JsonDeserializer<GetDeploymentResponseLambdasServicesItemExperimentalServicesTopics>() {
         override fun deserialize(
             parser: JsonParser,
             context: DeserializationContext,
@@ -426,46 +528,66 @@ sealed interface GetDeploymentResponseLambdasServicesItemExperimentalServicesTop
             val node: JsonNode = parser.readValueAsTree()
             if (node.isArray) {
                 try {
-                    return ListValue(mapper.convertValue(node, object : TypeReference<List<String>>() {}))
+                    return ListValue(
+                        mapper.convertValue(node, object : TypeReference<List<String>>() {})
+                    )
                 } catch (ignored: IllegalArgumentException) {
                     // Not this branch.
                 }
             }
             return when {
-                node.isArray -> MapStringAnyListValue(
-                    mapper.convertValue(node, object : TypeReference<List<Map<String, Any>>>() {})
-                )
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    GetDeploymentResponseLambdasServicesItemExperimentalServicesTopics::class.java,
-                    "no GetDeploymentResponseLambdasServicesItemExperimentalServicesTopics branch accepts this payload")
+                node.isArray ->
+                    MapStringAnyListValue(
+                        mapper.convertValue(
+                            node,
+                            object : TypeReference<List<Map<String, Any>>>() {},
+                        )
+                    )
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        GetDeploymentResponseLambdasServicesItemExperimentalServicesTopics::class
+                            .java,
+                        "no GetDeploymentResponseLambdasServicesItemExperimentalServicesTopics branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class ListValue(@get:JsonValue val value: List<String>) : GetDeploymentResponseLambdasServicesItemExperimentalServicesTopics
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class ListValue(@get:JsonValue val value: List<String>) :
+        GetDeploymentResponseLambdasServicesItemExperimentalServicesTopics
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class MapStringAnyListValue(
-        @get:JsonValue val value: List<Map<String, Any>>
-    ) : GetDeploymentResponseLambdasServicesItemExperimentalServicesTopics
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class MapStringAnyListValue(@get:JsonValue val value: List<Map<String, Any>>) :
+        GetDeploymentResponseLambdasServicesItemExperimentalServicesTopics
 
     companion object {
-        fun of(value: List<String>): GetDeploymentResponseLambdasServicesItemExperimentalServicesTopics =
-            ListValue(value)
+        fun of(
+            value: List<String>
+        ): GetDeploymentResponseLambdasServicesItemExperimentalServicesTopics = ListValue(value)
+
         @JvmName("ofMapStringAnyListValue")
-        fun of(value: List<Map<String, Any>>): GetDeploymentResponseLambdasServicesItemExperimentalServicesTopics =
+        fun of(
+            value: List<Map<String, Any>>
+        ): GetDeploymentResponseLambdasServicesItemExperimentalServicesTopics =
             MapStringAnyListValue(value)
     }
 }
 
 @JsonDeserialize(
-    using = GetDeploymentResponseLambdasServicesItemExperimentalServicesV2BuilderConfigExcludeFiles.Deserializer::class
+    using =
+        GetDeploymentResponseLambdasServicesItemExperimentalServicesV2BuilderConfigExcludeFiles
+            .Deserializer::class
 )
 sealed interface GetDeploymentResponseLambdasServicesItemExperimentalServicesV2BuilderConfigExcludeFiles {
     /** Chooses the branch this payload is shaped like. */
-    class Deserializer : JsonDeserializer<GetDeploymentResponseLambdasServicesItemExperimentalServicesV2BuilderConfigExcludeFiles>() {
+    class Deserializer :
+        JsonDeserializer<
+            GetDeploymentResponseLambdasServicesItemExperimentalServicesV2BuilderConfigExcludeFiles
+        >() {
         override fun deserialize(
             parser: JsonParser,
             context: DeserializationContext,
@@ -473,72 +595,84 @@ sealed interface GetDeploymentResponseLambdasServicesItemExperimentalServicesV2B
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                node.isArray -> ListValue(mapper.convertValue(node, object : TypeReference<List<String>>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    GetDeploymentResponseLambdasServicesItemExperimentalServicesV2BuilderConfigExcludeFiles::class.java,
-                    "no GetDeploymentResponseLambdasServicesItemExperimentalServicesV2BuilderConfigExcludeFiles branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                node.isArray ->
+                    ListValue(mapper.convertValue(node, object : TypeReference<List<String>>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        GetDeploymentResponseLambdasServicesItemExperimentalServicesV2BuilderConfigExcludeFiles::class
+                            .java,
+                        "no GetDeploymentResponseLambdasServicesItemExperimentalServicesV2BuilderConfigExcludeFiles branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class StringValue(@get:JsonValue val value: String) : GetDeploymentResponseLambdasServicesItemExperimentalServicesV2BuilderConfigExcludeFiles
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class StringValue(@get:JsonValue val value: String) :
+        GetDeploymentResponseLambdasServicesItemExperimentalServicesV2BuilderConfigExcludeFiles
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class ListValue(@get:JsonValue val value: List<String>) : GetDeploymentResponseLambdasServicesItemExperimentalServicesV2BuilderConfigExcludeFiles
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class ListValue(@get:JsonValue val value: List<String>) :
+        GetDeploymentResponseLambdasServicesItemExperimentalServicesV2BuilderConfigExcludeFiles
 
     companion object {
-        fun of(value: String): GetDeploymentResponseLambdasServicesItemExperimentalServicesV2BuilderConfigExcludeFiles =
+        fun of(
+            value: String
+        ): GetDeploymentResponseLambdasServicesItemExperimentalServicesV2BuilderConfigExcludeFiles =
             StringValue(value)
-        fun of(value: List<String>): GetDeploymentResponseLambdasServicesItemExperimentalServicesV2BuilderConfigExcludeFiles =
+
+        fun of(
+            value: List<String>
+        ): GetDeploymentResponseLambdasServicesItemExperimentalServicesV2BuilderConfigExcludeFiles =
             ListValue(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class GetDeploymentResponseLambdasServicesExperimentalServicesBuilderConfigFunctionsExperimentalTriggersQueueV1betaRecord(
-    /**
-     * Name of the consumer group for this trigger (REQUIRED)
-     */
+    /** Name of the consumer group for this trigger (REQUIRED) */
     val consumer: String,
-    /**
-     * Name of the queue topic to consume from (REQUIRED)
-     */
+    /** Name of the queue topic to consume from (REQUIRED) */
     val topic: String,
+    /** Event type - must be "queue/v1beta" (REQUIRED) */
+    val type:
+        GetDeploymentResponseLambdasServicesExperimentalServicesV2FunctionsExperimentalTriggersQueueV1betaTypeEnum,
     /**
-     * Event type - must be "queue/v1beta" (REQUIRED)
-     */
-    val type: GetDeploymentResponseLambdasServicesExperimentalServicesV2FunctionsExperimentalTriggersQueueV1betaTypeEnum,
-    /**
-     * Initial delay in seconds before first execution attempt (OPTIONAL) Must be 0 or greater. Use 0 for no initial
-     * delay. Behavior when not specified depends on the server's default configuration.
+     * Initial delay in seconds before first execution attempt (OPTIONAL) Must be 0 or greater. Use
+     * 0 for no initial delay. Behavior when not specified depends on the server's default
+     * configuration.
      */
     val initialDelaySeconds: Double? = null,
     /**
-     * Maximum number of concurrent executions for this consumer (OPTIONAL) Must be at least 1 if specified. Behavior
-     * when not specified depends on the server's default configuration.
+     * Maximum number of concurrent executions for this consumer (OPTIONAL) Must be at least 1 if
+     * specified. Behavior when not specified depends on the server's default configuration.
      */
     val maxConcurrency: Double? = null,
     /**
-     * Maximum number of delivery attempts for message processing (OPTIONAL) This represents the total number of times a
-     * message can be delivered, not the number of retries. Must be at least 1 if specified. Behavior when not specified
-     * depends on the server's default configuration.
+     * Maximum number of delivery attempts for message processing (OPTIONAL) This represents the
+     * total number of times a message can be delivered, not the number of retries. Must be at least
+     * 1 if specified. Behavior when not specified depends on the server's default configuration.
      */
     val maxDeliveries: Double? = null,
     /**
-     * Delay in seconds before retrying failed executions (OPTIONAL) Behavior when not specified depends on the server's
-     * default configuration.
+     * Delay in seconds before retrying failed executions (OPTIONAL) Behavior when not specified
+     * depends on the server's default configuration.
      */
-    val retryAfterSeconds: Double? = null
-) : SdkResource(),
-GetDeploymentResponseLambdasServicesExperimentalServicesV2BuilderConfigFunctionsValueExperimentalTriggersItem
+    val retryAfterSeconds: Double? = null,
+) :
+    SdkResource(),
+    GetDeploymentResponseLambdasServicesExperimentalServicesV2BuilderConfigFunctionsValueExperimentalTriggersItem
 
-/**
- * Event type - must be "queue/v1beta" (REQUIRED)
- */
-enum class GetDeploymentResponseLambdasServicesExperimentalServicesV2FunctionsExperimentalTriggersQueueV1betaTypeEnum(@JsonValue val value: String) {
+/** Event type - must be "queue/v1beta" (REQUIRED) */
+enum class GetDeploymentResponseLambdasServicesExperimentalServicesV2FunctionsExperimentalTriggersQueueV1betaTypeEnum(
+    @JsonValue val value: String
+) {
     QUEUE_V1BETA("queue/v1beta");
 
     override fun toString() = value
@@ -546,49 +680,50 @@ enum class GetDeploymentResponseLambdasServicesExperimentalServicesV2FunctionsEx
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class GetDeploymentResponseLambdasServicesExperimentalServicesBuilderConfigFunctionsExperimentalTriggersQueueV2betaDetails(
-    /**
-     * Name of the queue topic to consume from (REQUIRED)
-     */
+    /** Name of the queue topic to consume from (REQUIRED) */
     val topic: String,
+    /** Event type - must be "queue/v2beta" (REQUIRED) */
+    val type:
+        GetDeploymentResponseLambdasServicesExperimentalServicesV2FunctionsExperimentalTriggersQueueV2betaTypeEnum,
     /**
-     * Event type - must be "queue/v2beta" (REQUIRED)
-     */
-    val type: GetDeploymentResponseLambdasServicesExperimentalServicesV2FunctionsExperimentalTriggersQueueV2betaTypeEnum,
-    /**
-     * Initial delay in seconds before first execution attempt (OPTIONAL) Must be 0 or greater. Use 0 for no initial
-     * delay. Behavior when not specified depends on the server's default configuration.
+     * Initial delay in seconds before first execution attempt (OPTIONAL) Must be 0 or greater. Use
+     * 0 for no initial delay. Behavior when not specified depends on the server's default
+     * configuration.
      */
     val initialDelaySeconds: Double? = null,
     /**
-     * Maximum number of concurrent executions for this consumer (OPTIONAL) Must be at least 1 if specified. Behavior
-     * when not specified depends on the server's default configuration.
+     * Maximum number of concurrent executions for this consumer (OPTIONAL) Must be at least 1 if
+     * specified. Behavior when not specified depends on the server's default configuration.
      */
     val maxConcurrency: Double? = null,
     /**
-     * Maximum number of delivery attempts for message processing (OPTIONAL) This represents the total number of times a
-     * message can be delivered, not the number of retries. Must be at least 1 if specified. Behavior when not specified
-     * depends on the server's default configuration.
+     * Maximum number of delivery attempts for message processing (OPTIONAL) This represents the
+     * total number of times a message can be delivered, not the number of retries. Must be at least
+     * 1 if specified. Behavior when not specified depends on the server's default configuration.
      */
     val maxDeliveries: Double? = null,
     /**
-     * Delay in seconds before retrying failed executions (OPTIONAL) Behavior when not specified depends on the server's
-     * default configuration.
+     * Delay in seconds before retrying failed executions (OPTIONAL) Behavior when not specified
+     * depends on the server's default configuration.
      */
-    val retryAfterSeconds: Double? = null
-) : SdkResource(),
-GetDeploymentResponseLambdasServicesExperimentalServicesV2BuilderConfigFunctionsValueExperimentalTriggersItem
+    val retryAfterSeconds: Double? = null,
+) :
+    SdkResource(),
+    GetDeploymentResponseLambdasServicesExperimentalServicesV2BuilderConfigFunctionsValueExperimentalTriggersItem
 
-/**
- * Event type - must be "queue/v2beta" (REQUIRED)
- */
-enum class GetDeploymentResponseLambdasServicesExperimentalServicesV2FunctionsExperimentalTriggersQueueV2betaTypeEnum(@JsonValue val value: String) {
+/** Event type - must be "queue/v2beta" (REQUIRED) */
+enum class GetDeploymentResponseLambdasServicesExperimentalServicesV2FunctionsExperimentalTriggersQueueV2betaTypeEnum(
+    @JsonValue val value: String
+) {
     QUEUE_V2BETA("queue/v2beta");
 
     override fun toString() = value
@@ -596,24 +731,26 @@ enum class GetDeploymentResponseLambdasServicesExperimentalServicesV2FunctionsEx
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class GetDeploymentResponseLambdasServicesExperimentalServicesConfigFunctionsExperimentalTriggersScheduleV1betaInfo(
-    /**
-     * Event type - must be "schedule/v1beta" (REQUIRED)
-     */
-    val type: GetDeploymentResponseLambdasServicesExperimentalServicesV2FunctionsExperimentalTriggersScheduleV1betaTypeEnum
-) : SdkResource(),
-GetDeploymentResponseLambdasServicesExperimentalServicesV2BuilderConfigFunctionsValueExperimentalTriggersItem
+    /** Event type - must be "schedule/v1beta" (REQUIRED) */
+    val type:
+        GetDeploymentResponseLambdasServicesExperimentalServicesV2FunctionsExperimentalTriggersScheduleV1betaTypeEnum
+) :
+    SdkResource(),
+    GetDeploymentResponseLambdasServicesExperimentalServicesV2BuilderConfigFunctionsValueExperimentalTriggersItem
 
-/**
- * Event type - must be "schedule/v1beta" (REQUIRED)
- */
-enum class GetDeploymentResponseLambdasServicesExperimentalServicesV2FunctionsExperimentalTriggersScheduleV1betaTypeEnum(@JsonValue val value: String) {
+/** Event type - must be "schedule/v1beta" (REQUIRED) */
+enum class GetDeploymentResponseLambdasServicesExperimentalServicesV2FunctionsExperimentalTriggersScheduleV1betaTypeEnum(
+    @JsonValue val value: String
+) {
     SCHEDULE_V1BETA("schedule/v1beta");
 
     override fun toString() = value
@@ -621,34 +758,43 @@ enum class GetDeploymentResponseLambdasServicesExperimentalServicesV2FunctionsEx
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 @JsonTypeInfo(use = JsonTypeInfo.Id.NAME, property = "type", visible = true)
 @JsonSubTypes(
     JsonSubTypes.Type(
-        value = GetDeploymentResponseLambdasServicesExperimentalServicesBuilderConfigFunctionsExperimentalTriggersQueueV1betaRecord::class,
-        name = "queue/v1beta"
+        value =
+            GetDeploymentResponseLambdasServicesExperimentalServicesBuilderConfigFunctionsExperimentalTriggersQueueV1betaRecord::class,
+        name = "queue/v1beta",
     ),
     JsonSubTypes.Type(
-        value = GetDeploymentResponseLambdasServicesExperimentalServicesBuilderConfigFunctionsExperimentalTriggersQueueV2betaDetails::class,
-        name = "queue/v2beta"
+        value =
+            GetDeploymentResponseLambdasServicesExperimentalServicesBuilderConfigFunctionsExperimentalTriggersQueueV2betaDetails::class,
+        name = "queue/v2beta",
     ),
     JsonSubTypes.Type(
-        value = GetDeploymentResponseLambdasServicesExperimentalServicesConfigFunctionsExperimentalTriggersScheduleV1betaInfo::class,
-        name = "schedule/v1beta"
-    )
+        value =
+            GetDeploymentResponseLambdasServicesExperimentalServicesConfigFunctionsExperimentalTriggersScheduleV1betaInfo::class,
+        name = "schedule/v1beta",
+    ),
 )
 sealed interface GetDeploymentResponseLambdasServicesExperimentalServicesV2BuilderConfigFunctionsValueExperimentalTriggersItem
 
 @JsonDeserialize(
-    using = GetDeploymentResponseLambdasServicesItemExperimentalServicesV2BuilderConfigFunctionsValueMaxDuration.Deserializer::class
+    using =
+        GetDeploymentResponseLambdasServicesItemExperimentalServicesV2BuilderConfigFunctionsValueMaxDuration
+            .Deserializer::class
 )
 sealed interface GetDeploymentResponseLambdasServicesItemExperimentalServicesV2BuilderConfigFunctionsValueMaxDuration {
     /** Chooses the branch this payload is shaped like. */
-    class Deserializer : JsonDeserializer<GetDeploymentResponseLambdasServicesItemExperimentalServicesV2BuilderConfigFunctionsValueMaxDuration>() {
+    class Deserializer :
+        JsonDeserializer<
+            GetDeploymentResponseLambdasServicesItemExperimentalServicesV2BuilderConfigFunctionsValueMaxDuration
+        >() {
         override fun deserialize(
             parser: JsonParser,
             context: DeserializationContext,
@@ -656,36 +802,55 @@ sealed interface GetDeploymentResponseLambdasServicesItemExperimentalServicesV2B
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isNumber -> DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    GetDeploymentResponseLambdasServicesItemExperimentalServicesV2BuilderConfigFunctionsValueMaxDuration::class.java,
-                    "no GetDeploymentResponseLambdasServicesItemExperimentalServicesV2BuilderConfigFunctionsValueMaxDuration branch accepts this payload")
+                node.isNumber ->
+                    DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        GetDeploymentResponseLambdasServicesItemExperimentalServicesV2BuilderConfigFunctionsValueMaxDuration::class
+                            .java,
+                        "no GetDeploymentResponseLambdasServicesItemExperimentalServicesV2BuilderConfigFunctionsValueMaxDuration branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class DoubleValue(@get:JsonValue val value: Double) : GetDeploymentResponseLambdasServicesItemExperimentalServicesV2BuilderConfigFunctionsValueMaxDuration
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class DoubleValue(@get:JsonValue val value: Double) :
+        GetDeploymentResponseLambdasServicesItemExperimentalServicesV2BuilderConfigFunctionsValueMaxDuration
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class StringValue(@get:JsonValue val value: String) : GetDeploymentResponseLambdasServicesItemExperimentalServicesV2BuilderConfigFunctionsValueMaxDuration
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class StringValue(@get:JsonValue val value: String) :
+        GetDeploymentResponseLambdasServicesItemExperimentalServicesV2BuilderConfigFunctionsValueMaxDuration
 
     companion object {
-        fun of(value: Double): GetDeploymentResponseLambdasServicesItemExperimentalServicesV2BuilderConfigFunctionsValueMaxDuration =
+        fun of(
+            value: Double
+        ): GetDeploymentResponseLambdasServicesItemExperimentalServicesV2BuilderConfigFunctionsValueMaxDuration =
             DoubleValue(value)
-        fun of(value: String): GetDeploymentResponseLambdasServicesItemExperimentalServicesV2BuilderConfigFunctionsValueMaxDuration =
+
+        fun of(
+            value: String
+        ): GetDeploymentResponseLambdasServicesItemExperimentalServicesV2BuilderConfigFunctionsValueMaxDuration =
             StringValue(value)
     }
 }
 
 @JsonDeserialize(
-    using = GetDeploymentResponseLambdasServicesItemExperimentalServicesV2BuilderConfigIncludeFiles.Deserializer::class
+    using =
+        GetDeploymentResponseLambdasServicesItemExperimentalServicesV2BuilderConfigIncludeFiles
+            .Deserializer::class
 )
 sealed interface GetDeploymentResponseLambdasServicesItemExperimentalServicesV2BuilderConfigIncludeFiles {
     /** Chooses the branch this payload is shaped like. */
-    class Deserializer : JsonDeserializer<GetDeploymentResponseLambdasServicesItemExperimentalServicesV2BuilderConfigIncludeFiles>() {
+    class Deserializer :
+        JsonDeserializer<
+            GetDeploymentResponseLambdasServicesItemExperimentalServicesV2BuilderConfigIncludeFiles
+        >() {
         override fun deserialize(
             parser: JsonParser,
             context: DeserializationContext,
@@ -693,26 +858,40 @@ sealed interface GetDeploymentResponseLambdasServicesItemExperimentalServicesV2B
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                node.isArray -> ListValue(mapper.convertValue(node, object : TypeReference<List<String>>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    GetDeploymentResponseLambdasServicesItemExperimentalServicesV2BuilderConfigIncludeFiles::class.java,
-                    "no GetDeploymentResponseLambdasServicesItemExperimentalServicesV2BuilderConfigIncludeFiles branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                node.isArray ->
+                    ListValue(mapper.convertValue(node, object : TypeReference<List<String>>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        GetDeploymentResponseLambdasServicesItemExperimentalServicesV2BuilderConfigIncludeFiles::class
+                            .java,
+                        "no GetDeploymentResponseLambdasServicesItemExperimentalServicesV2BuilderConfigIncludeFiles branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class StringValue(@get:JsonValue val value: String) : GetDeploymentResponseLambdasServicesItemExperimentalServicesV2BuilderConfigIncludeFiles
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class StringValue(@get:JsonValue val value: String) :
+        GetDeploymentResponseLambdasServicesItemExperimentalServicesV2BuilderConfigIncludeFiles
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class ListValue(@get:JsonValue val value: List<String>) : GetDeploymentResponseLambdasServicesItemExperimentalServicesV2BuilderConfigIncludeFiles
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class ListValue(@get:JsonValue val value: List<String>) :
+        GetDeploymentResponseLambdasServicesItemExperimentalServicesV2BuilderConfigIncludeFiles
 
     companion object {
-        fun of(value: String): GetDeploymentResponseLambdasServicesItemExperimentalServicesV2BuilderConfigIncludeFiles =
+        fun of(
+            value: String
+        ): GetDeploymentResponseLambdasServicesItemExperimentalServicesV2BuilderConfigIncludeFiles =
             StringValue(value)
-        fun of(value: List<String>): GetDeploymentResponseLambdasServicesItemExperimentalServicesV2BuilderConfigIncludeFiles =
+
+        fun of(
+            value: List<String>
+        ): GetDeploymentResponseLambdasServicesItemExperimentalServicesV2BuilderConfigIncludeFiles =
             ListValue(value)
     }
 }

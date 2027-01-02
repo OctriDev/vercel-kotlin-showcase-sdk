@@ -11,16 +11,17 @@ import com.fasterxml.jackson.databind.JsonDeserializer
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import dev.octri.showcase.vercel.SdkResource
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class GetIntegrationLogDrainsResponseItemSourceSelfServed(
     val kind: GetIntegrationLogDrainsResponseItemSourceSelfServedKindEnum,
-    /**
-     * Informational marker for a system-owned default drain.
-     */
-    val defaultFor: GetIntegrationLogDrainsResponseItemSourceSelfServedDefaultForEnum? = null
+    /** Informational marker for a system-owned default drain. */
+    val defaultFor: GetIntegrationLogDrainsResponseItemSourceSelfServedDefaultForEnum? = null,
 ) : SdkResource(), GetIntegrationLogDrainsResponseItemSource
 
-enum class GetIntegrationLogDrainsResponseItemSourceSelfServedKindEnum(@JsonValue val value: String) {
+enum class GetIntegrationLogDrainsResponseItemSourceSelfServedKindEnum(
+    @JsonValue val value: String
+) {
     SELF_SERVED("self-served");
 
     override fun toString() = value
@@ -28,42 +29,49 @@ enum class GetIntegrationLogDrainsResponseItemSourceSelfServedKindEnum(@JsonValu
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Informational marker for a system-owned default drain.
- */
-class GetIntegrationLogDrainsResponseItemSourceSelfServedDefaultForEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** Informational marker for a system-owned default drain. */
+class GetIntegrationLogDrainsResponseItemSourceSelfServedDefaultForEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is GetIntegrationLogDrainsResponseItemSourceSelfServedDefaultForEnum && value == other.value
+        other is GetIntegrationLogDrainsResponseItemSourceSelfServedDefaultForEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val EVE_TRACING = GetIntegrationLogDrainsResponseItemSourceSelfServedDefaultForEnum("eve-tracing")
+        @JvmField
+        val EVE_TRACING =
+            GetIntegrationLogDrainsResponseItemSourceSelfServedDefaultForEnum("eve-tracing")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = GetIntegrationLogDrainsResponseItemSourceSelfServedDefaultForEnum(value)
+        fun fromValue(value: String) =
+            GetIntegrationLogDrainsResponseItemSourceSelfServedDefaultForEnum(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class GetIntegrationLogDrainsResponseItemSourceIntegration(
     val integrationConfigurationId: String,
     val integrationId: String,
     val kind: GetIntegrationLogDrainsResponseItemSourceIntegrationKindEnum,
     val externalResourceId: String? = null,
-    val resourceId: String? = null
+    val resourceId: String? = null,
 ) : SdkResource(), GetIntegrationLogDrainsResponseItemSource
 
-enum class GetIntegrationLogDrainsResponseItemSourceIntegrationKindEnum(@JsonValue val value: String) {
+enum class GetIntegrationLogDrainsResponseItemSourceIntegrationKindEnum(
+    @JsonValue val value: String
+) {
     INTEGRATION("integration");
 
     override fun toString() = value
@@ -71,14 +79,21 @@ enum class GetIntegrationLogDrainsResponseItemSourceIntegrationKindEnum(@JsonVal
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 @JsonTypeInfo(use = JsonTypeInfo.Id.NAME, property = "kind", visible = true)
 @JsonSubTypes(
-    JsonSubTypes.Type(value = GetIntegrationLogDrainsResponseItemSourceSelfServed::class, name = "self-served"),
-    JsonSubTypes.Type(value = GetIntegrationLogDrainsResponseItemSourceIntegration::class, name = "integration")
+    JsonSubTypes.Type(
+        value = GetIntegrationLogDrainsResponseItemSourceSelfServed::class,
+        name = "self-served",
+    ),
+    JsonSubTypes.Type(
+        value = GetIntegrationLogDrainsResponseItemSourceIntegration::class,
+        name = "integration",
+    ),
 )
 sealed interface GetIntegrationLogDrainsResponseItemSource

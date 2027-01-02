@@ -16,20 +16,20 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import com.fasterxml.jackson.databind.exc.MismatchedInputException
 import dev.octri.showcase.vercel.SdkResource
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ArtifactQueryResponseValueWithSize(
     val size: Double,
     val taskDurationMs: Double,
     val dirtyHash: String? = null,
     val sha: String? = null,
-    val tag: String? = null
+    val tag: String? = null,
 ) : SdkResource(), ArtifactQueryResponseValue
 
-data class ArtifactQueryResponseValueWithErrorError(
-    val message: String
-) : SdkResource()
+data class ArtifactQueryResponseValueWithErrorError(val message: String) : SdkResource()
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ArtifactQueryResponseValueWithError(
     val error: ArtifactQueryResponseValueWithErrorError
 ) : SdkResource(), ArtifactQueryResponseValue
@@ -37,54 +37,58 @@ data class ArtifactQueryResponseValueWithError(
 @JsonTypeInfo(use = JsonTypeInfo.Id.DEDUCTION)
 @JsonSubTypes(
     JsonSubTypes.Type(value = ArtifactQueryResponseValueWithSize::class),
-    JsonSubTypes.Type(value = ArtifactQueryResponseValueWithError::class)
+    JsonSubTypes.Type(value = ArtifactQueryResponseValueWithError::class),
 )
 sealed interface ArtifactQueryResponseValue
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-data class StatusResponseWithStringStatus(
-    val status: String
-) : SdkResource(), StatusResponse
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+data class StatusResponseWithStringStatus(val status: String) : SdkResource(), StatusResponse
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class StatusResponseWithStatusDisabledAndOnlyStatus(
     val status: StatusResponseWithStatusDisabledAndOnlyStatusStatusEnum
 ) : SdkResource(), StatusResponse
 
-class StatusResponseWithStatusDisabledAndOnlyStatusStatusEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class StatusResponseWithStatusDisabledAndOnlyStatusStatusEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is StatusResponseWithStatusDisabledAndOnlyStatusStatusEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField val DISABLED = StatusResponseWithStatusDisabledAndOnlyStatusStatusEnum("disabled")
         @JvmField val ENABLED = StatusResponseWithStatusDisabledAndOnlyStatusStatusEnum("enabled")
-        @JvmField val OVER_LIMIT = StatusResponseWithStatusDisabledAndOnlyStatusStatusEnum("over_limit")
+        @JvmField
+        val OVER_LIMIT = StatusResponseWithStatusDisabledAndOnlyStatusStatusEnum("over_limit")
         @JvmField val PAUSED = StatusResponseWithStatusDisabledAndOnlyStatusStatusEnum("paused")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = StatusResponseWithStatusDisabledAndOnlyStatusStatusEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            StatusResponseWithStatusDisabledAndOnlyStatusStatusEnum(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class StatusResponseWithReadOnly(
     val status: StatusResponseWithReadOnlyStatusEnum,
-    /**
-     * Present and `true` when the token can read artifacts but cannot upload them.
-     */
-    val readOnly: Boolean? = null
+    /** Present and `true` when the token can read artifacts but cannot upload them. */
+    val readOnly: Boolean? = null,
 ) : SdkResource(), StatusResponse
 
-class StatusResponseWithReadOnlyStatusEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is StatusResponseWithReadOnlyStatusEnum && value == other.value
+class StatusResponseWithReadOnlyStatusEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is StatusResponseWithReadOnlyStatusEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -95,7 +99,8 @@ class StatusResponseWithReadOnlyStatusEnum private constructor(
         @JvmField val PAUSED = StatusResponseWithReadOnlyStatusEnum("paused")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = StatusResponseWithReadOnlyStatusEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = StatusResponseWithReadOnlyStatusEnum(value)
     }
 }
 
@@ -109,25 +114,34 @@ sealed interface StatusResponse {
         ): StatusResponse {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val ownedType = StatusResponseOwnedTypes.firstOrNull { (keys, _) -> keys.any(node::has) }?.second
-            val objectTypes: List<Class<out StatusResponse>> = listOf(
-                StatusResponseWithStringStatus::class.java,
-                StatusResponseWithStatusDisabledAndOnlyStatus::class.java,
-                StatusResponseWithReadOnly::class.java
-            )
-            dev.octri.showcase.vercel.sdkObjectBranch(
-                mapper,
-                node,
-                listOfNotNull(ownedType) + objectTypes
-            )?.let { return it }
+            val ownedType =
+                StatusResponseOwnedTypes.firstOrNull { (keys, _) -> keys.any(node::has) }?.second
+            val objectTypes: List<Class<out StatusResponse>> =
+                listOf(
+                    StatusResponseWithStringStatus::class.java,
+                    StatusResponseWithStatusDisabledAndOnlyStatus::class.java,
+                    StatusResponseWithReadOnly::class.java,
+                )
+            dev.octri.showcase.vercel
+                .sdkObjectBranch(
+                    mapper,
+                    node,
+                    listOfNotNull(ownedType) + objectTypes,
+                )
+                ?.let {
+                    return it
+                }
             return when {
-                else -> throw MismatchedInputException.from(
-                    parser, StatusResponse::class.java, "no StatusResponse branch accepts this payload")
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        StatusResponse::class.java,
+                        "no StatusResponse branch accepts this payload",
+                    )
             }
         }
     }
 }
 
-internal val StatusResponseOwnedTypes: List<Pair<List<String>, Class<out StatusResponse>>> = listOf(
-    listOf("readOnly") to StatusResponseWithReadOnly::class.java,
-)
+internal val StatusResponseOwnedTypes: List<Pair<List<String>, Class<out StatusResponse>>> =
+    listOf(listOf("readOnly") to StatusResponseWithReadOnly::class.java)

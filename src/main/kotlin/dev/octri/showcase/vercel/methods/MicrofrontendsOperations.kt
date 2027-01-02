@@ -10,7 +10,8 @@ import dev.octri.showcase.vercel.SdkResponse
 
 internal object MicrofrontendsGetMicrofrontendsGroupsOperation {
     /**
-     * Lists the microfrontends group IDs for a team. Use `teamId` or `slug` to specify which team's groups to retrieve.
+     * Lists the microfrontends group IDs for a team. Use `teamId` or `slug` to specify which team's
+     * groups to retrieve.
      *
      * Get the microfrontends group IDs for a team.
      *
@@ -21,28 +22,33 @@ internal object MicrofrontendsGetMicrofrontendsGroupsOperation {
         clientConfig: ClientConfig,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Map<String, Any> {
         return getMicrofrontendsGroupsWithRawResponse(clientConfig, teamId, slug, options).data
     }
 
     /**
-     * [getMicrofrontendsGroups], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [getMicrofrontendsGroups], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun getMicrofrontendsGroupsWithRawResponse(
         clientConfig: ClientConfig,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Map<String, Any>> {
         return SdkClient.request<Map<String, Any>>(
             SdkClient.RequestSpec(
                 "GET",
                 "/v1/microfrontends/groups",
                 config = clientConfig,
-                query = mapOf("teamId" to SdkClient.queryValue(teamId), "slug" to SdkClient.queryValue(slug)),
+                query =
+                    mapOf(
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
                 operationId = "getMicrofrontendsGroups",
-                options = options
+                options = options,
             )
         )
     }
@@ -50,8 +56,8 @@ internal object MicrofrontendsGetMicrofrontendsGroupsOperation {
 
 internal object MicrofrontendsGetMicrofrontendsInGroupOperation {
     /**
-     * Lists the projects in a microfrontends group. Use `groupId` to identify the group, and optionally use `teamId` or
-     * `slug` to specify the team context.
+     * Lists the projects in a microfrontends group. Use `groupId` to identify the group, and
+     * optionally use `teamId` or `slug` to specify the team context.
      *
      * Get the microfrontends for a given group ID.
      *
@@ -63,20 +69,22 @@ internal object MicrofrontendsGetMicrofrontendsInGroupOperation {
         groupId: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Microfrontends.GetMicrofrontendsInGroupResponse {
-        return getMicrofrontendsInGroupWithRawResponse(clientConfig, groupId, teamId, slug, options).data
+        return getMicrofrontendsInGroupWithRawResponse(clientConfig, groupId, teamId, slug, options)
+            .data
     }
 
     /**
-     * [getMicrofrontendsInGroup], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [getMicrofrontendsInGroup], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun getMicrofrontendsInGroupWithRawResponse(
         clientConfig: ClientConfig,
         groupId: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Microfrontends.GetMicrofrontendsInGroupResponse> {
         return SdkClient.request<Microfrontends.GetMicrofrontendsInGroupResponse>(
             SdkClient.RequestSpec(
@@ -84,9 +92,13 @@ internal object MicrofrontendsGetMicrofrontendsInGroupOperation {
                 "/v1/microfrontends/groups" +
                     "/${SdkClient.encodePathSegment(groupId, name = "groupId")}/projects",
                 config = clientConfig,
-                query = mapOf("teamId" to SdkClient.queryValue(teamId), "slug" to SdkClient.queryValue(slug)),
+                query =
+                    mapOf(
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
                 operationId = "getMicrofrontendsInGroup",
-                options = options
+                options = options,
             )
         )
     }
@@ -94,8 +106,8 @@ internal object MicrofrontendsGetMicrofrontendsInGroupOperation {
 
 internal object MicrofrontendsGetMicrofrontendsConfigOperation {
     /**
-     * Retrieves the microfrontends configuration for a specific deployment. Supply the deployment identifier and, when
-     * needed, `teamId` or `slug` to scope the request to a team.
+     * Retrieves the microfrontends configuration for a specific deployment. Supply the deployment
+     * identifier and, when needed, `teamId` or `slug` to scope the request to a team.
      *
      * Get the microfrontends config for a deployment.
      *
@@ -108,20 +120,28 @@ internal object MicrofrontendsGetMicrofrontendsConfigOperation {
         deploymentId: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Microfrontends.GetMicrofrontendsConfigResponse {
-        return getMicrofrontendsConfigWithRawResponse(clientConfig, deploymentId, teamId, slug, options).data
+        return getMicrofrontendsConfigWithRawResponse(
+                clientConfig,
+                deploymentId,
+                teamId,
+                slug,
+                options,
+            )
+            .data
     }
 
     /**
-     * [getMicrofrontendsConfig], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [getMicrofrontendsConfig], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun getMicrofrontendsConfigWithRawResponse(
         clientConfig: ClientConfig,
         deploymentId: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Microfrontends.GetMicrofrontendsConfigResponse> {
         return SdkClient.request<Microfrontends.GetMicrofrontendsConfigResponse>(
             SdkClient.RequestSpec(
@@ -129,9 +149,13 @@ internal object MicrofrontendsGetMicrofrontendsConfigOperation {
                 "/v1/microfrontends" +
                     "/${SdkClient.encodePathSegment(deploymentId, name = "deploymentId")}/config",
                 config = clientConfig,
-                query = mapOf("teamId" to SdkClient.queryValue(teamId), "slug" to SdkClient.queryValue(slug)),
+                query =
+                    mapOf(
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
                 operationId = "getMicrofrontendsConfig",
-                options = options
+                options = options,
             )
         )
     }
@@ -139,8 +163,8 @@ internal object MicrofrontendsGetMicrofrontendsConfigOperation {
 
 internal object MicrofrontendsGetMicrofrontendsConfigForProjectOperation {
     /**
-     * Retrieves the production microfrontends configuration for a project. Identify the project with `projectIdOrName`
-     * and use `teamId` or `slug` to scope the request to a team when needed.
+     * Retrieves the production microfrontends configuration for a project. Identify the project
+     * with `projectIdOrName` and use `teamId` or `slug` to scope the request to a team when needed.
      *
      * Get the microfrontends config for a project by ID or name.
      *
@@ -153,27 +177,28 @@ internal object MicrofrontendsGetMicrofrontendsConfigForProjectOperation {
         projectIdOrName: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Microfrontends.GetMicrofrontendsConfigForProjectResponse {
         return getMicrofrontendsConfigForProjectWithRawResponse(
-            clientConfig,
-            projectIdOrName,
-            teamId,
-            slug,
-            options
-        ).data
+                clientConfig,
+                projectIdOrName,
+                teamId,
+                slug,
+                options,
+            )
+            .data
     }
 
     /**
-     * [getMicrofrontendsConfigForProject], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [getMicrofrontendsConfigForProject], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun getMicrofrontendsConfigForProjectWithRawResponse(
         clientConfig: ClientConfig,
         projectIdOrName: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Microfrontends.GetMicrofrontendsConfigForProjectResponse> {
         return SdkClient.request<Microfrontends.GetMicrofrontendsConfigForProjectResponse>(
             SdkClient.RequestSpec(
@@ -182,9 +207,13 @@ internal object MicrofrontendsGetMicrofrontendsConfigForProjectOperation {
                     "/${SdkClient.encodePathSegment(projectIdOrName, name = "projectIdOrName")}" +
                     "/production-mfe-config",
                 config = clientConfig,
-                query = mapOf("teamId" to SdkClient.queryValue(teamId), "slug" to SdkClient.queryValue(slug)),
+                query =
+                    mapOf(
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
                 operationId = "getMicrofrontendsConfigForProject",
-                options = options
+                options = options,
             )
         )
     }
@@ -192,16 +221,16 @@ internal object MicrofrontendsGetMicrofrontendsConfigForProjectOperation {
 
 internal object MicrofrontendsCreateMicrofrontendsGroupWithApplicationsOperation {
     /**
-     * Creates a microfrontends group and attaches multiple projects in one request. Provide `groupName`, a `defaultApp`
-     * with a project ID, and `otherApplications` with the additional project IDs and optional routes.
+     * Creates a microfrontends group and attaches multiple projects in one request. Provide
+     * `groupName`, a `defaultApp` with a project ID, and `otherApplications` with the additional
+     * project IDs and optional routes.
      *
      * Creates a microfrontends group and attaches multiple projects in a single request.
      *
-     * @param groupName The name of the microfrontends group that will be used to
-     *   identify the group
+     * @param groupName The name of the microfrontends group that will be used to identify the group
      * @param defaultApp The default app for the new microfrontend group
-     * @param otherApplications The list of other applications that will be used in
-     *   the new microfrontend group
+     * @param otherApplications The list of other applications that will be used in the new
+     *   microfrontend group
      * @param teamId The Team identifier to perform the request on behalf of.
      * @param slug The Team slug to perform the request on behalf of.
      */
@@ -209,48 +238,56 @@ internal object MicrofrontendsCreateMicrofrontendsGroupWithApplicationsOperation
         clientConfig: ClientConfig,
         groupName: String,
         defaultApp: Microfrontends.CreateMicrofrontendsGroupWithApplicationsDefaultApp,
-        otherApplications: List<Microfrontends.CreateMicrofrontendsGroupWithApplicationsOtherApplicationsItem>,
+        otherApplications:
+            List<Microfrontends.CreateMicrofrontendsGroupWithApplicationsOtherApplicationsItem>,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Microfrontends.CreateMicrofrontendsGroupWithApplicationsResponse {
         return createMicrofrontendsGroupWithApplicationsWithRawResponse(
-            clientConfig,
-            groupName,
-            defaultApp,
-            otherApplications,
-            teamId,
-            slug,
-            options
-        ).data
+                clientConfig,
+                groupName,
+                defaultApp,
+                otherApplications,
+                teamId,
+                slug,
+                options,
+            )
+            .data
     }
 
     /**
-     * [createMicrofrontendsGroupWithApplications], returning the [SdkResponse] envelope: status code, headers, request
-     * ID and latency.
+     * [createMicrofrontendsGroupWithApplications], returning the [SdkResponse] envelope: status
+     * code, headers, request ID and latency.
      */
     suspend fun createMicrofrontendsGroupWithApplicationsWithRawResponse(
         clientConfig: ClientConfig,
         groupName: String,
         defaultApp: Microfrontends.CreateMicrofrontendsGroupWithApplicationsDefaultApp,
-        otherApplications: List<Microfrontends.CreateMicrofrontendsGroupWithApplicationsOtherApplicationsItem>,
+        otherApplications:
+            List<Microfrontends.CreateMicrofrontendsGroupWithApplicationsOtherApplicationsItem>,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Microfrontends.CreateMicrofrontendsGroupWithApplicationsResponse> {
         return SdkClient.request<Microfrontends.CreateMicrofrontendsGroupWithApplicationsResponse>(
             SdkClient.RequestSpec(
                 "POST",
                 "/v1/microfrontends/group",
                 config = clientConfig,
-                query = mapOf("teamId" to SdkClient.queryValue(teamId), "slug" to SdkClient.queryValue(slug)),
-                body = SdkClient.bodyMap(
-                    "groupName" to groupName,
-                    "defaultApp" to defaultApp,
-                    "otherApplications" to otherApplications
-                ),
+                query =
+                    mapOf(
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
+                body =
+                    SdkClient.bodyMap(
+                        "groupName" to groupName,
+                        "defaultApp" to defaultApp,
+                        "otherApplications" to otherApplications,
+                    ),
                 operationId = "createMicrofrontendsGroupWithApplications",
-                options = options
+                options = options,
             )
         )
     }

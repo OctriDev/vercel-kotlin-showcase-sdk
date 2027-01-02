@@ -6,146 +6,304 @@ package dev.octri.showcase.vercel.models
 import com.fasterxml.jackson.annotation.JsonCreator
 import com.fasterxml.jackson.annotation.JsonValue
 
-class GetSecurityFirewallConfigResponseActiveConditionsItemConditionGroupItemConditionsItemOpEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class GetSecurityFirewallConfigResponseActiveConditionsItemConditionGroupItemConditionsItemOpEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is GetSecurityFirewallConfigResponseActiveConditionsItemConditionGroupItemConditionsItemOpEnum &&
+        other is
+            GetSecurityFirewallConfigResponseActiveConditionsItemConditionGroupItemConditionsItemOpEnum &&
             value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val EQ = GetSecurityFirewallConfigResponseActiveConditionsItemConditionGroupItemConditionsItemOpEnum("eq")
+        val EQ =
+            GetSecurityFirewallConfigResponseActiveConditionsItemConditionGroupItemConditionsItemOpEnum(
+                "eq"
+            )
         @JvmField
-        val EX = GetSecurityFirewallConfigResponseActiveConditionsItemConditionGroupItemConditionsItemOpEnum("ex")
+        val EX =
+            GetSecurityFirewallConfigResponseActiveConditionsItemConditionGroupItemConditionsItemOpEnum(
+                "ex"
+            )
         @JvmField
-        val GT = GetSecurityFirewallConfigResponseActiveConditionsItemConditionGroupItemConditionsItemOpEnum("gt")
+        val GT =
+            GetSecurityFirewallConfigResponseActiveConditionsItemConditionGroupItemConditionsItemOpEnum(
+                "gt"
+            )
         @JvmField
-        val GTE = GetSecurityFirewallConfigResponseActiveConditionsItemConditionGroupItemConditionsItemOpEnum("gte")
+        val GTE =
+            GetSecurityFirewallConfigResponseActiveConditionsItemConditionGroupItemConditionsItemOpEnum(
+                "gte"
+            )
         @JvmField
-        val INC = GetSecurityFirewallConfigResponseActiveConditionsItemConditionGroupItemConditionsItemOpEnum("inc")
+        val INC =
+            GetSecurityFirewallConfigResponseActiveConditionsItemConditionGroupItemConditionsItemOpEnum(
+                "inc"
+            )
         @JvmField
-        val LIST = GetSecurityFirewallConfigResponseActiveConditionsItemConditionGroupItemConditionsItemOpEnum("list")
+        val LIST =
+            GetSecurityFirewallConfigResponseActiveConditionsItemConditionGroupItemConditionsItemOpEnum(
+                "list"
+            )
         @JvmField
-        val LT = GetSecurityFirewallConfigResponseActiveConditionsItemConditionGroupItemConditionsItemOpEnum("lt")
+        val LT =
+            GetSecurityFirewallConfigResponseActiveConditionsItemConditionGroupItemConditionsItemOpEnum(
+                "lt"
+            )
         @JvmField
-        val LTE = GetSecurityFirewallConfigResponseActiveConditionsItemConditionGroupItemConditionsItemOpEnum("lte")
+        val LTE =
+            GetSecurityFirewallConfigResponseActiveConditionsItemConditionGroupItemConditionsItemOpEnum(
+                "lte"
+            )
         @JvmField
-        val NEQ = GetSecurityFirewallConfigResponseActiveConditionsItemConditionGroupItemConditionsItemOpEnum("neq")
+        val NEQ =
+            GetSecurityFirewallConfigResponseActiveConditionsItemConditionGroupItemConditionsItemOpEnum(
+                "neq"
+            )
         @JvmField
-        val NEX = GetSecurityFirewallConfigResponseActiveConditionsItemConditionGroupItemConditionsItemOpEnum("nex")
+        val NEX =
+            GetSecurityFirewallConfigResponseActiveConditionsItemConditionGroupItemConditionsItemOpEnum(
+                "nex"
+            )
         @JvmField
-        val NINC = GetSecurityFirewallConfigResponseActiveConditionsItemConditionGroupItemConditionsItemOpEnum("ninc")
+        val NINC =
+            GetSecurityFirewallConfigResponseActiveConditionsItemConditionGroupItemConditionsItemOpEnum(
+                "ninc"
+            )
         @JvmField
-        val PRE = GetSecurityFirewallConfigResponseActiveConditionsItemConditionGroupItemConditionsItemOpEnum("pre")
+        val PRE =
+            GetSecurityFirewallConfigResponseActiveConditionsItemConditionGroupItemConditionsItemOpEnum(
+                "pre"
+            )
         @JvmField
-        val RE = GetSecurityFirewallConfigResponseActiveConditionsItemConditionGroupItemConditionsItemOpEnum("re")
+        val RE =
+            GetSecurityFirewallConfigResponseActiveConditionsItemConditionGroupItemConditionsItemOpEnum(
+                "re"
+            )
         @JvmField
-        val SUB = GetSecurityFirewallConfigResponseActiveConditionsItemConditionGroupItemConditionsItemOpEnum("sub")
+        val SUB =
+            GetSecurityFirewallConfigResponseActiveConditionsItemConditionGroupItemConditionsItemOpEnum(
+                "sub"
+            )
         @JvmField
-        val SUF = GetSecurityFirewallConfigResponseActiveConditionsItemConditionGroupItemConditionsItemOpEnum("suf")
+        val SUF =
+            GetSecurityFirewallConfigResponseActiveConditionsItemConditionGroupItemConditionsItemOpEnum(
+                "suf"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = GetSecurityFirewallConfigResponseActiveConditionsItemConditionGroupItemConditionsItemOpEnum(value)
+        fun fromValue(value: String) =
+            GetSecurityFirewallConfigResponseActiveConditionsItemConditionGroupItemConditionsItemOpEnum(
+                value
+            )
     }
 }
 
-class GetSecurityFirewallConfigResponseActiveConditionsItemConditionGroupItemConditionsItemTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class GetSecurityFirewallConfigResponseActiveConditionsItemConditionGroupItemConditionsItemTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is GetSecurityFirewallConfigResponseActiveConditionsItemConditionGroupItemConditionsItemTypeEnum &&
+        other is
+            GetSecurityFirewallConfigResponseActiveConditionsItemConditionGroupItemConditionsItemTypeEnum &&
             value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val BOT_CATEGORY = GetSecurityFirewallConfigResponseActiveConditionsItemConditionGroupItemConditionsItemTypeEnum("bot_category")
+        val BOT_CATEGORY =
+            GetSecurityFirewallConfigResponseActiveConditionsItemConditionGroupItemConditionsItemTypeEnum(
+                "bot_category"
+            )
         @JvmField
-        val BOT_NAME = GetSecurityFirewallConfigResponseActiveConditionsItemConditionGroupItemConditionsItemTypeEnum("bot_name")
+        val BOT_NAME =
+            GetSecurityFirewallConfigResponseActiveConditionsItemConditionGroupItemConditionsItemTypeEnum(
+                "bot_name"
+            )
         @JvmField
-        val BOT_PROTECTION = GetSecurityFirewallConfigResponseActiveConditionsItemConditionGroupItemConditionsItemTypeEnum("bot_protection")
+        val BOT_PROTECTION =
+            GetSecurityFirewallConfigResponseActiveConditionsItemConditionGroupItemConditionsItemTypeEnum(
+                "bot_protection"
+            )
         @JvmField
-        val BOT_STATUS = GetSecurityFirewallConfigResponseActiveConditionsItemConditionGroupItemConditionsItemTypeEnum("bot_status")
+        val BOT_STATUS =
+            GetSecurityFirewallConfigResponseActiveConditionsItemConditionGroupItemConditionsItemTypeEnum(
+                "bot_status"
+            )
         @JvmField
-        val COOKIE = GetSecurityFirewallConfigResponseActiveConditionsItemConditionGroupItemConditionsItemTypeEnum("cookie")
+        val COOKIE =
+            GetSecurityFirewallConfigResponseActiveConditionsItemConditionGroupItemConditionsItemTypeEnum(
+                "cookie"
+            )
         @JvmField
-        val DOMAIN_ENVIRONMENT = GetSecurityFirewallConfigResponseActiveConditionsItemConditionGroupItemConditionsItemTypeEnum("domain_environment")
+        val DOMAIN_ENVIRONMENT =
+            GetSecurityFirewallConfigResponseActiveConditionsItemConditionGroupItemConditionsItemTypeEnum(
+                "domain_environment"
+            )
         @JvmField
-        val ENVIRONMENT = GetSecurityFirewallConfigResponseActiveConditionsItemConditionGroupItemConditionsItemTypeEnum("environment")
+        val ENVIRONMENT =
+            GetSecurityFirewallConfigResponseActiveConditionsItemConditionGroupItemConditionsItemTypeEnum(
+                "environment"
+            )
         @JvmField
-        val GEO_AS_NUMBER = GetSecurityFirewallConfigResponseActiveConditionsItemConditionGroupItemConditionsItemTypeEnum("geo_as_number")
+        val GEO_AS_NUMBER =
+            GetSecurityFirewallConfigResponseActiveConditionsItemConditionGroupItemConditionsItemTypeEnum(
+                "geo_as_number"
+            )
         @JvmField
-        val GEO_CITY = GetSecurityFirewallConfigResponseActiveConditionsItemConditionGroupItemConditionsItemTypeEnum("geo_city")
+        val GEO_CITY =
+            GetSecurityFirewallConfigResponseActiveConditionsItemConditionGroupItemConditionsItemTypeEnum(
+                "geo_city"
+            )
         @JvmField
-        val GEO_CONTINENT = GetSecurityFirewallConfigResponseActiveConditionsItemConditionGroupItemConditionsItemTypeEnum("geo_continent")
+        val GEO_CONTINENT =
+            GetSecurityFirewallConfigResponseActiveConditionsItemConditionGroupItemConditionsItemTypeEnum(
+                "geo_continent"
+            )
         @JvmField
-        val GEO_COUNTRY = GetSecurityFirewallConfigResponseActiveConditionsItemConditionGroupItemConditionsItemTypeEnum("geo_country")
+        val GEO_COUNTRY =
+            GetSecurityFirewallConfigResponseActiveConditionsItemConditionGroupItemConditionsItemTypeEnum(
+                "geo_country"
+            )
         @JvmField
-        val GEO_COUNTRY_REGION = GetSecurityFirewallConfigResponseActiveConditionsItemConditionGroupItemConditionsItemTypeEnum("geo_country_region")
+        val GEO_COUNTRY_REGION =
+            GetSecurityFirewallConfigResponseActiveConditionsItemConditionGroupItemConditionsItemTypeEnum(
+                "geo_country_region"
+            )
         @JvmField
-        val HEADER = GetSecurityFirewallConfigResponseActiveConditionsItemConditionGroupItemConditionsItemTypeEnum("header")
+        val HEADER =
+            GetSecurityFirewallConfigResponseActiveConditionsItemConditionGroupItemConditionsItemTypeEnum(
+                "header"
+            )
         @JvmField
-        val HOST = GetSecurityFirewallConfigResponseActiveConditionsItemConditionGroupItemConditionsItemTypeEnum("host")
+        val HOST =
+            GetSecurityFirewallConfigResponseActiveConditionsItemConditionGroupItemConditionsItemTypeEnum(
+                "host"
+            )
         @JvmField
-        val IP_ADDRESS = GetSecurityFirewallConfigResponseActiveConditionsItemConditionGroupItemConditionsItemTypeEnum("ip_address")
+        val IP_ADDRESS =
+            GetSecurityFirewallConfigResponseActiveConditionsItemConditionGroupItemConditionsItemTypeEnum(
+                "ip_address"
+            )
         @JvmField
-        val JA3_DIGEST = GetSecurityFirewallConfigResponseActiveConditionsItemConditionGroupItemConditionsItemTypeEnum("ja3_digest")
+        val JA3_DIGEST =
+            GetSecurityFirewallConfigResponseActiveConditionsItemConditionGroupItemConditionsItemTypeEnum(
+                "ja3_digest"
+            )
         @JvmField
-        val JA4_DIGEST = GetSecurityFirewallConfigResponseActiveConditionsItemConditionGroupItemConditionsItemTypeEnum("ja4_digest")
+        val JA4_DIGEST =
+            GetSecurityFirewallConfigResponseActiveConditionsItemConditionGroupItemConditionsItemTypeEnum(
+                "ja4_digest"
+            )
         @JvmField
-        val METHOD = GetSecurityFirewallConfigResponseActiveConditionsItemConditionGroupItemConditionsItemTypeEnum("method")
+        val METHOD =
+            GetSecurityFirewallConfigResponseActiveConditionsItemConditionGroupItemConditionsItemTypeEnum(
+                "method"
+            )
         @JvmField
-        val PATH = GetSecurityFirewallConfigResponseActiveConditionsItemConditionGroupItemConditionsItemTypeEnum("path")
+        val PATH =
+            GetSecurityFirewallConfigResponseActiveConditionsItemConditionGroupItemConditionsItemTypeEnum(
+                "path"
+            )
         @JvmField
-        val PROTOCOL = GetSecurityFirewallConfigResponseActiveConditionsItemConditionGroupItemConditionsItemTypeEnum("protocol")
+        val PROTOCOL =
+            GetSecurityFirewallConfigResponseActiveConditionsItemConditionGroupItemConditionsItemTypeEnum(
+                "protocol"
+            )
         @JvmField
-        val QUERY = GetSecurityFirewallConfigResponseActiveConditionsItemConditionGroupItemConditionsItemTypeEnum("query")
+        val QUERY =
+            GetSecurityFirewallConfigResponseActiveConditionsItemConditionGroupItemConditionsItemTypeEnum(
+                "query"
+            )
         @JvmField
-        val RATE_LIMIT_API_ID = GetSecurityFirewallConfigResponseActiveConditionsItemConditionGroupItemConditionsItemTypeEnum("rate_limit_api_id")
+        val RATE_LIMIT_API_ID =
+            GetSecurityFirewallConfigResponseActiveConditionsItemConditionGroupItemConditionsItemTypeEnum(
+                "rate_limit_api_id"
+            )
         @JvmField
-        val RAW_PATH = GetSecurityFirewallConfigResponseActiveConditionsItemConditionGroupItemConditionsItemTypeEnum("raw_path")
+        val RAW_PATH =
+            GetSecurityFirewallConfigResponseActiveConditionsItemConditionGroupItemConditionsItemTypeEnum(
+                "raw_path"
+            )
         @JvmField
-        val REGION = GetSecurityFirewallConfigResponseActiveConditionsItemConditionGroupItemConditionsItemTypeEnum("region")
+        val REGION =
+            GetSecurityFirewallConfigResponseActiveConditionsItemConditionGroupItemConditionsItemTypeEnum(
+                "region"
+            )
         @JvmField
-        val RESPONSE_CODE = GetSecurityFirewallConfigResponseActiveConditionsItemConditionGroupItemConditionsItemTypeEnum("response_code")
+        val RESPONSE_CODE =
+            GetSecurityFirewallConfigResponseActiveConditionsItemConditionGroupItemConditionsItemTypeEnum(
+                "response_code"
+            )
         @JvmField
-        val ROUTE = GetSecurityFirewallConfigResponseActiveConditionsItemConditionGroupItemConditionsItemTypeEnum("route")
+        val ROUTE =
+            GetSecurityFirewallConfigResponseActiveConditionsItemConditionGroupItemConditionsItemTypeEnum(
+                "route"
+            )
         @JvmField
-        val RULESET = GetSecurityFirewallConfigResponseActiveConditionsItemConditionGroupItemConditionsItemTypeEnum("ruleset")
+        val RULESET =
+            GetSecurityFirewallConfigResponseActiveConditionsItemConditionGroupItemConditionsItemTypeEnum(
+                "ruleset"
+            )
         @JvmField
-        val SCHEME = GetSecurityFirewallConfigResponseActiveConditionsItemConditionGroupItemConditionsItemTypeEnum("scheme")
+        val SCHEME =
+            GetSecurityFirewallConfigResponseActiveConditionsItemConditionGroupItemConditionsItemTypeEnum(
+                "scheme"
+            )
         @JvmField
-        val SERVER_ACTION = GetSecurityFirewallConfigResponseActiveConditionsItemConditionGroupItemConditionsItemTypeEnum("server_action")
+        val SERVER_ACTION =
+            GetSecurityFirewallConfigResponseActiveConditionsItemConditionGroupItemConditionsItemTypeEnum(
+                "server_action"
+            )
         @JvmField
-        val SHARED_CONDITION = GetSecurityFirewallConfigResponseActiveConditionsItemConditionGroupItemConditionsItemTypeEnum("shared_condition")
+        val SHARED_CONDITION =
+            GetSecurityFirewallConfigResponseActiveConditionsItemConditionGroupItemConditionsItemTypeEnum(
+                "shared_condition"
+            )
         @JvmField
-        val TARGET_PATH = GetSecurityFirewallConfigResponseActiveConditionsItemConditionGroupItemConditionsItemTypeEnum("target_path")
+        val TARGET_PATH =
+            GetSecurityFirewallConfigResponseActiveConditionsItemConditionGroupItemConditionsItemTypeEnum(
+                "target_path"
+            )
         @JvmField
-        val TRAFFIC_SOURCE = GetSecurityFirewallConfigResponseActiveConditionsItemConditionGroupItemConditionsItemTypeEnum("traffic_source")
+        val TRAFFIC_SOURCE =
+            GetSecurityFirewallConfigResponseActiveConditionsItemConditionGroupItemConditionsItemTypeEnum(
+                "traffic_source"
+            )
         @JvmField
-        val TRUSTED_SOURCE = GetSecurityFirewallConfigResponseActiveConditionsItemConditionGroupItemConditionsItemTypeEnum("trusted_source")
+        val TRUSTED_SOURCE =
+            GetSecurityFirewallConfigResponseActiveConditionsItemConditionGroupItemConditionsItemTypeEnum(
+                "trusted_source"
+            )
         @JvmField
-        val USER_AGENT = GetSecurityFirewallConfigResponseActiveConditionsItemConditionGroupItemConditionsItemTypeEnum("user_agent")
+        val USER_AGENT =
+            GetSecurityFirewallConfigResponseActiveConditionsItemConditionGroupItemConditionsItemTypeEnum(
+                "user_agent"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = GetSecurityFirewallConfigResponseActiveConditionsItemConditionGroupItemConditionsItemTypeEnum(value)
+        fun fromValue(value: String) =
+            GetSecurityFirewallConfigResponseActiveConditionsItemConditionGroupItemConditionsItemTypeEnum(
+                value
+            )
     }
 }
 
-class GetSecurityFirewallConfigResponseActiveCrsGenActionEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class GetSecurityFirewallConfigResponseActiveCrsGenActionEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is GetSecurityFirewallConfigResponseActiveCrsGenActionEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -154,16 +312,19 @@ class GetSecurityFirewallConfigResponseActiveCrsGenActionEnum private constructo
         @JvmField val LOG = GetSecurityFirewallConfigResponseActiveCrsGenActionEnum("log")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = GetSecurityFirewallConfigResponseActiveCrsGenActionEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            GetSecurityFirewallConfigResponseActiveCrsGenActionEnum(value)
     }
 }
 
-class GetSecurityFirewallConfigResponseActiveCrsJavaActionEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class GetSecurityFirewallConfigResponseActiveCrsJavaActionEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is GetSecurityFirewallConfigResponseActiveCrsJavaActionEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -172,16 +333,19 @@ class GetSecurityFirewallConfigResponseActiveCrsJavaActionEnum private construct
         @JvmField val LOG = GetSecurityFirewallConfigResponseActiveCrsJavaActionEnum("log")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = GetSecurityFirewallConfigResponseActiveCrsJavaActionEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            GetSecurityFirewallConfigResponseActiveCrsJavaActionEnum(value)
     }
 }
 
-class GetSecurityFirewallConfigResponseActiveCrsLfiActionEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class GetSecurityFirewallConfigResponseActiveCrsLfiActionEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is GetSecurityFirewallConfigResponseActiveCrsLfiActionEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -190,16 +354,19 @@ class GetSecurityFirewallConfigResponseActiveCrsLfiActionEnum private constructo
         @JvmField val LOG = GetSecurityFirewallConfigResponseActiveCrsLfiActionEnum("log")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = GetSecurityFirewallConfigResponseActiveCrsLfiActionEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            GetSecurityFirewallConfigResponseActiveCrsLfiActionEnum(value)
     }
 }
 
-class GetSecurityFirewallConfigResponseActiveCrsMaActionEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class GetSecurityFirewallConfigResponseActiveCrsMaActionEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is GetSecurityFirewallConfigResponseActiveCrsMaActionEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -208,16 +375,18 @@ class GetSecurityFirewallConfigResponseActiveCrsMaActionEnum private constructor
         @JvmField val LOG = GetSecurityFirewallConfigResponseActiveCrsMaActionEnum("log")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = GetSecurityFirewallConfigResponseActiveCrsMaActionEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = GetSecurityFirewallConfigResponseActiveCrsMaActionEnum(value)
     }
 }
 
-class GetSecurityFirewallConfigResponseActiveCrsPhpActionEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class GetSecurityFirewallConfigResponseActiveCrsPhpActionEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is GetSecurityFirewallConfigResponseActiveCrsPhpActionEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -226,16 +395,19 @@ class GetSecurityFirewallConfigResponseActiveCrsPhpActionEnum private constructo
         @JvmField val LOG = GetSecurityFirewallConfigResponseActiveCrsPhpActionEnum("log")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = GetSecurityFirewallConfigResponseActiveCrsPhpActionEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            GetSecurityFirewallConfigResponseActiveCrsPhpActionEnum(value)
     }
 }
 
-class GetSecurityFirewallConfigResponseActiveCrsRceActionEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class GetSecurityFirewallConfigResponseActiveCrsRceActionEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is GetSecurityFirewallConfigResponseActiveCrsRceActionEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -244,16 +416,19 @@ class GetSecurityFirewallConfigResponseActiveCrsRceActionEnum private constructo
         @JvmField val LOG = GetSecurityFirewallConfigResponseActiveCrsRceActionEnum("log")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = GetSecurityFirewallConfigResponseActiveCrsRceActionEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            GetSecurityFirewallConfigResponseActiveCrsRceActionEnum(value)
     }
 }
 
-class GetSecurityFirewallConfigResponseActiveCrsRfiActionEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class GetSecurityFirewallConfigResponseActiveCrsRfiActionEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is GetSecurityFirewallConfigResponseActiveCrsRfiActionEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -262,16 +437,19 @@ class GetSecurityFirewallConfigResponseActiveCrsRfiActionEnum private constructo
         @JvmField val LOG = GetSecurityFirewallConfigResponseActiveCrsRfiActionEnum("log")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = GetSecurityFirewallConfigResponseActiveCrsRfiActionEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            GetSecurityFirewallConfigResponseActiveCrsRfiActionEnum(value)
     }
 }
 
-class GetSecurityFirewallConfigResponseActiveCrsSdActionEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class GetSecurityFirewallConfigResponseActiveCrsSdActionEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is GetSecurityFirewallConfigResponseActiveCrsSdActionEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -280,16 +458,18 @@ class GetSecurityFirewallConfigResponseActiveCrsSdActionEnum private constructor
         @JvmField val LOG = GetSecurityFirewallConfigResponseActiveCrsSdActionEnum("log")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = GetSecurityFirewallConfigResponseActiveCrsSdActionEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = GetSecurityFirewallConfigResponseActiveCrsSdActionEnum(value)
     }
 }
 
-class GetSecurityFirewallConfigResponseActiveCrsSfActionEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class GetSecurityFirewallConfigResponseActiveCrsSfActionEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is GetSecurityFirewallConfigResponseActiveCrsSfActionEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -298,16 +478,18 @@ class GetSecurityFirewallConfigResponseActiveCrsSfActionEnum private constructor
         @JvmField val LOG = GetSecurityFirewallConfigResponseActiveCrsSfActionEnum("log")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = GetSecurityFirewallConfigResponseActiveCrsSfActionEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = GetSecurityFirewallConfigResponseActiveCrsSfActionEnum(value)
     }
 }
 
-class GetSecurityFirewallConfigResponseActiveCrsSqliActionEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class GetSecurityFirewallConfigResponseActiveCrsSqliActionEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is GetSecurityFirewallConfigResponseActiveCrsSqliActionEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -316,16 +498,19 @@ class GetSecurityFirewallConfigResponseActiveCrsSqliActionEnum private construct
         @JvmField val LOG = GetSecurityFirewallConfigResponseActiveCrsSqliActionEnum("log")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = GetSecurityFirewallConfigResponseActiveCrsSqliActionEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            GetSecurityFirewallConfigResponseActiveCrsSqliActionEnum(value)
     }
 }
 
-class GetSecurityFirewallConfigResponseActiveCrsXssActionEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class GetSecurityFirewallConfigResponseActiveCrsXssActionEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is GetSecurityFirewallConfigResponseActiveCrsXssActionEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -334,273 +519,472 @@ class GetSecurityFirewallConfigResponseActiveCrsXssActionEnum private constructo
         @JvmField val LOG = GetSecurityFirewallConfigResponseActiveCrsXssActionEnum("log")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = GetSecurityFirewallConfigResponseActiveCrsXssActionEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            GetSecurityFirewallConfigResponseActiveCrsXssActionEnum(value)
     }
 }
 
-class GetSecurityFirewallConfigResponseActiveIpsItemActionEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class GetSecurityFirewallConfigResponseActiveIpsItemActionEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is GetSecurityFirewallConfigResponseActiveIpsItemActionEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField val BYPASS = GetSecurityFirewallConfigResponseActiveIpsItemActionEnum("bypass")
-        @JvmField val CHALLENGE = GetSecurityFirewallConfigResponseActiveIpsItemActionEnum("challenge")
+        @JvmField
+        val CHALLENGE = GetSecurityFirewallConfigResponseActiveIpsItemActionEnum("challenge")
         @JvmField val DENY = GetSecurityFirewallConfigResponseActiveIpsItemActionEnum("deny")
         @JvmField val LOG = GetSecurityFirewallConfigResponseActiveIpsItemActionEnum("log")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = GetSecurityFirewallConfigResponseActiveIpsItemActionEnum(value)
-    }
-}
-
-class GetSecurityFirewallConfigResponseActiveManagedRulesAiBotsActionEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean =
-        other is GetSecurityFirewallConfigResponseActiveManagedRulesAiBotsActionEnum && value == other.value
-    override fun hashCode(): Int = value.hashCode()
-    override fun toString(): String = value
-
-    companion object {
-
-        @JvmField val CHALLENGE = GetSecurityFirewallConfigResponseActiveManagedRulesAiBotsActionEnum("challenge")
-        @JvmField val DENY = GetSecurityFirewallConfigResponseActiveManagedRulesAiBotsActionEnum("deny")
-        @JvmField val LOG = GetSecurityFirewallConfigResponseActiveManagedRulesAiBotsActionEnum("log")
-
-        @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = GetSecurityFirewallConfigResponseActiveManagedRulesAiBotsActionEnum(value)
+        fun fromValue(value: String) =
+            GetSecurityFirewallConfigResponseActiveIpsItemActionEnum(value)
     }
 }
 
-class GetSecurityFirewallConfigResponseActiveManagedRulesBotProtectionActionEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class GetSecurityFirewallConfigResponseActiveManagedRulesAiBotsActionEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is GetSecurityFirewallConfigResponseActiveManagedRulesBotProtectionActionEnum && value == other.value
-    override fun hashCode(): Int = value.hashCode()
-    override fun toString(): String = value
-
-    companion object {
-
-        @JvmField
-        val CHALLENGE = GetSecurityFirewallConfigResponseActiveManagedRulesBotProtectionActionEnum("challenge")
-        @JvmField val DENY = GetSecurityFirewallConfigResponseActiveManagedRulesBotProtectionActionEnum("deny")
-        @JvmField val LOG = GetSecurityFirewallConfigResponseActiveManagedRulesBotProtectionActionEnum("log")
-
-        @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic
-        fun fromValue(value: String) = GetSecurityFirewallConfigResponseActiveManagedRulesBotProtectionActionEnum(value)
-    }
-}
-
-class GetSecurityFirewallConfigResponseActiveManagedRulesOwaspActionEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean =
-        other is GetSecurityFirewallConfigResponseActiveManagedRulesOwaspActionEnum && value == other.value
-    override fun hashCode(): Int = value.hashCode()
-    override fun toString(): String = value
-
-    companion object {
-
-        @JvmField val CHALLENGE = GetSecurityFirewallConfigResponseActiveManagedRulesOwaspActionEnum("challenge")
-        @JvmField val DENY = GetSecurityFirewallConfigResponseActiveManagedRulesOwaspActionEnum("deny")
-        @JvmField val LOG = GetSecurityFirewallConfigResponseActiveManagedRulesOwaspActionEnum("log")
-
-        @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic
-        fun fromValue(value: String) = GetSecurityFirewallConfigResponseActiveManagedRulesOwaspActionEnum(value)
-    }
-}
-
-class GetSecurityFirewallConfigResponseActiveManagedRulesTrafficSourcesActionEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean =
-        other is GetSecurityFirewallConfigResponseActiveManagedRulesTrafficSourcesActionEnum && value == other.value
-    override fun hashCode(): Int = value.hashCode()
-    override fun toString(): String = value
-
-    companion object {
-
-        @JvmField
-        val CHALLENGE = GetSecurityFirewallConfigResponseActiveManagedRulesTrafficSourcesActionEnum("challenge")
-        @JvmField val DENY = GetSecurityFirewallConfigResponseActiveManagedRulesTrafficSourcesActionEnum("deny")
-        @JvmField val LOG = GetSecurityFirewallConfigResponseActiveManagedRulesTrafficSourcesActionEnum("log")
-
-        @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic
-        fun fromValue(value: String) = GetSecurityFirewallConfigResponseActiveManagedRulesTrafficSourcesActionEnum(value)
-    }
-}
-
-class GetSecurityFirewallConfigResponseActiveManagedRulesVercelRulesetActionEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean =
-        other is GetSecurityFirewallConfigResponseActiveManagedRulesVercelRulesetActionEnum && value == other.value
-    override fun hashCode(): Int = value.hashCode()
-    override fun toString(): String = value
-
-    companion object {
-
-        @JvmField
-        val CHALLENGE = GetSecurityFirewallConfigResponseActiveManagedRulesVercelRulesetActionEnum("challenge")
-        @JvmField val DENY = GetSecurityFirewallConfigResponseActiveManagedRulesVercelRulesetActionEnum("deny")
-        @JvmField val LOG = GetSecurityFirewallConfigResponseActiveManagedRulesVercelRulesetActionEnum("log")
-
-        @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic
-        fun fromValue(value: String) = GetSecurityFirewallConfigResponseActiveManagedRulesVercelRulesetActionEnum(value)
-    }
-}
-
-class GetSecurityFirewallConfigResponseDraftConditionsItemConditionGroupItemConditionsItemOpEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean =
-        other is GetSecurityFirewallConfigResponseDraftConditionsItemConditionGroupItemConditionsItemOpEnum &&
+        other is GetSecurityFirewallConfigResponseActiveManagedRulesAiBotsActionEnum &&
             value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val EQ = GetSecurityFirewallConfigResponseDraftConditionsItemConditionGroupItemConditionsItemOpEnum("eq")
+        val CHALLENGE =
+            GetSecurityFirewallConfigResponseActiveManagedRulesAiBotsActionEnum("challenge")
         @JvmField
-        val EX = GetSecurityFirewallConfigResponseDraftConditionsItemConditionGroupItemConditionsItemOpEnum("ex")
+        val DENY = GetSecurityFirewallConfigResponseActiveManagedRulesAiBotsActionEnum("deny")
         @JvmField
-        val GT = GetSecurityFirewallConfigResponseDraftConditionsItemConditionGroupItemConditionsItemOpEnum("gt")
-        @JvmField
-        val GTE = GetSecurityFirewallConfigResponseDraftConditionsItemConditionGroupItemConditionsItemOpEnum("gte")
-        @JvmField
-        val INC = GetSecurityFirewallConfigResponseDraftConditionsItemConditionGroupItemConditionsItemOpEnum("inc")
-        @JvmField
-        val LIST = GetSecurityFirewallConfigResponseDraftConditionsItemConditionGroupItemConditionsItemOpEnum("list")
-        @JvmField
-        val LT = GetSecurityFirewallConfigResponseDraftConditionsItemConditionGroupItemConditionsItemOpEnum("lt")
-        @JvmField
-        val LTE = GetSecurityFirewallConfigResponseDraftConditionsItemConditionGroupItemConditionsItemOpEnum("lte")
-        @JvmField
-        val NEQ = GetSecurityFirewallConfigResponseDraftConditionsItemConditionGroupItemConditionsItemOpEnum("neq")
-        @JvmField
-        val NEX = GetSecurityFirewallConfigResponseDraftConditionsItemConditionGroupItemConditionsItemOpEnum("nex")
-        @JvmField
-        val NINC = GetSecurityFirewallConfigResponseDraftConditionsItemConditionGroupItemConditionsItemOpEnum("ninc")
-        @JvmField
-        val PRE = GetSecurityFirewallConfigResponseDraftConditionsItemConditionGroupItemConditionsItemOpEnum("pre")
-        @JvmField
-        val RE = GetSecurityFirewallConfigResponseDraftConditionsItemConditionGroupItemConditionsItemOpEnum("re")
-        @JvmField
-        val SUB = GetSecurityFirewallConfigResponseDraftConditionsItemConditionGroupItemConditionsItemOpEnum("sub")
-        @JvmField
-        val SUF = GetSecurityFirewallConfigResponseDraftConditionsItemConditionGroupItemConditionsItemOpEnum("suf")
+        val LOG = GetSecurityFirewallConfigResponseActiveManagedRulesAiBotsActionEnum("log")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = GetSecurityFirewallConfigResponseDraftConditionsItemConditionGroupItemConditionsItemOpEnum(value)
+        fun fromValue(value: String) =
+            GetSecurityFirewallConfigResponseActiveManagedRulesAiBotsActionEnum(value)
     }
 }
 
-class GetSecurityFirewallConfigResponseDraftConditionsItemConditionGroupItemConditionsItemTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class GetSecurityFirewallConfigResponseActiveManagedRulesBotProtectionActionEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is GetSecurityFirewallConfigResponseDraftConditionsItemConditionGroupItemConditionsItemTypeEnum &&
+        other is GetSecurityFirewallConfigResponseActiveManagedRulesBotProtectionActionEnum &&
             value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val BOT_CATEGORY = GetSecurityFirewallConfigResponseDraftConditionsItemConditionGroupItemConditionsItemTypeEnum("bot_category")
+        val CHALLENGE =
+            GetSecurityFirewallConfigResponseActiveManagedRulesBotProtectionActionEnum("challenge")
         @JvmField
-        val BOT_NAME = GetSecurityFirewallConfigResponseDraftConditionsItemConditionGroupItemConditionsItemTypeEnum("bot_name")
+        val DENY =
+            GetSecurityFirewallConfigResponseActiveManagedRulesBotProtectionActionEnum("deny")
         @JvmField
-        val BOT_PROTECTION = GetSecurityFirewallConfigResponseDraftConditionsItemConditionGroupItemConditionsItemTypeEnum("bot_protection")
-        @JvmField
-        val BOT_STATUS = GetSecurityFirewallConfigResponseDraftConditionsItemConditionGroupItemConditionsItemTypeEnum("bot_status")
-        @JvmField
-        val COOKIE = GetSecurityFirewallConfigResponseDraftConditionsItemConditionGroupItemConditionsItemTypeEnum("cookie")
-        @JvmField
-        val DOMAIN_ENVIRONMENT = GetSecurityFirewallConfigResponseDraftConditionsItemConditionGroupItemConditionsItemTypeEnum("domain_environment")
-        @JvmField
-        val ENVIRONMENT = GetSecurityFirewallConfigResponseDraftConditionsItemConditionGroupItemConditionsItemTypeEnum("environment")
-        @JvmField
-        val GEO_AS_NUMBER = GetSecurityFirewallConfigResponseDraftConditionsItemConditionGroupItemConditionsItemTypeEnum("geo_as_number")
-        @JvmField
-        val GEO_CITY = GetSecurityFirewallConfigResponseDraftConditionsItemConditionGroupItemConditionsItemTypeEnum("geo_city")
-        @JvmField
-        val GEO_CONTINENT = GetSecurityFirewallConfigResponseDraftConditionsItemConditionGroupItemConditionsItemTypeEnum("geo_continent")
-        @JvmField
-        val GEO_COUNTRY = GetSecurityFirewallConfigResponseDraftConditionsItemConditionGroupItemConditionsItemTypeEnum("geo_country")
-        @JvmField
-        val GEO_COUNTRY_REGION = GetSecurityFirewallConfigResponseDraftConditionsItemConditionGroupItemConditionsItemTypeEnum("geo_country_region")
-        @JvmField
-        val HEADER = GetSecurityFirewallConfigResponseDraftConditionsItemConditionGroupItemConditionsItemTypeEnum("header")
-        @JvmField
-        val HOST = GetSecurityFirewallConfigResponseDraftConditionsItemConditionGroupItemConditionsItemTypeEnum("host")
-        @JvmField
-        val IP_ADDRESS = GetSecurityFirewallConfigResponseDraftConditionsItemConditionGroupItemConditionsItemTypeEnum("ip_address")
-        @JvmField
-        val JA3_DIGEST = GetSecurityFirewallConfigResponseDraftConditionsItemConditionGroupItemConditionsItemTypeEnum("ja3_digest")
-        @JvmField
-        val JA4_DIGEST = GetSecurityFirewallConfigResponseDraftConditionsItemConditionGroupItemConditionsItemTypeEnum("ja4_digest")
-        @JvmField
-        val METHOD = GetSecurityFirewallConfigResponseDraftConditionsItemConditionGroupItemConditionsItemTypeEnum("method")
-        @JvmField
-        val PATH = GetSecurityFirewallConfigResponseDraftConditionsItemConditionGroupItemConditionsItemTypeEnum("path")
-        @JvmField
-        val PROTOCOL = GetSecurityFirewallConfigResponseDraftConditionsItemConditionGroupItemConditionsItemTypeEnum("protocol")
-        @JvmField
-        val QUERY = GetSecurityFirewallConfigResponseDraftConditionsItemConditionGroupItemConditionsItemTypeEnum("query")
-        @JvmField
-        val RATE_LIMIT_API_ID = GetSecurityFirewallConfigResponseDraftConditionsItemConditionGroupItemConditionsItemTypeEnum("rate_limit_api_id")
-        @JvmField
-        val RAW_PATH = GetSecurityFirewallConfigResponseDraftConditionsItemConditionGroupItemConditionsItemTypeEnum("raw_path")
-        @JvmField
-        val REGION = GetSecurityFirewallConfigResponseDraftConditionsItemConditionGroupItemConditionsItemTypeEnum("region")
-        @JvmField
-        val RESPONSE_CODE = GetSecurityFirewallConfigResponseDraftConditionsItemConditionGroupItemConditionsItemTypeEnum("response_code")
-        @JvmField
-        val ROUTE = GetSecurityFirewallConfigResponseDraftConditionsItemConditionGroupItemConditionsItemTypeEnum("route")
-        @JvmField
-        val RULESET = GetSecurityFirewallConfigResponseDraftConditionsItemConditionGroupItemConditionsItemTypeEnum("ruleset")
-        @JvmField
-        val SCHEME = GetSecurityFirewallConfigResponseDraftConditionsItemConditionGroupItemConditionsItemTypeEnum("scheme")
-        @JvmField
-        val SERVER_ACTION = GetSecurityFirewallConfigResponseDraftConditionsItemConditionGroupItemConditionsItemTypeEnum("server_action")
-        @JvmField
-        val SHARED_CONDITION = GetSecurityFirewallConfigResponseDraftConditionsItemConditionGroupItemConditionsItemTypeEnum("shared_condition")
-        @JvmField
-        val TARGET_PATH = GetSecurityFirewallConfigResponseDraftConditionsItemConditionGroupItemConditionsItemTypeEnum("target_path")
-        @JvmField
-        val TRAFFIC_SOURCE = GetSecurityFirewallConfigResponseDraftConditionsItemConditionGroupItemConditionsItemTypeEnum("traffic_source")
-        @JvmField
-        val TRUSTED_SOURCE = GetSecurityFirewallConfigResponseDraftConditionsItemConditionGroupItemConditionsItemTypeEnum("trusted_source")
-        @JvmField
-        val USER_AGENT = GetSecurityFirewallConfigResponseDraftConditionsItemConditionGroupItemConditionsItemTypeEnum("user_agent")
+        val LOG = GetSecurityFirewallConfigResponseActiveManagedRulesBotProtectionActionEnum("log")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = GetSecurityFirewallConfigResponseDraftConditionsItemConditionGroupItemConditionsItemTypeEnum(value)
+        fun fromValue(value: String) =
+            GetSecurityFirewallConfigResponseActiveManagedRulesBotProtectionActionEnum(value)
     }
 }
 
-class GetSecurityFirewallConfigResponseDraftCrsGenActionEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class GetSecurityFirewallConfigResponseActiveManagedRulesOwaspActionEnum
+private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is GetSecurityFirewallConfigResponseActiveManagedRulesOwaspActionEnum &&
+            value == other.value
+
+    override fun hashCode(): Int = value.hashCode()
+
+    override fun toString(): String = value
+
+    companion object {
+
+        @JvmField
+        val CHALLENGE =
+            GetSecurityFirewallConfigResponseActiveManagedRulesOwaspActionEnum("challenge")
+        @JvmField
+        val DENY = GetSecurityFirewallConfigResponseActiveManagedRulesOwaspActionEnum("deny")
+        @JvmField
+        val LOG = GetSecurityFirewallConfigResponseActiveManagedRulesOwaspActionEnum("log")
+
+        @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+        @JvmStatic
+        fun fromValue(value: String) =
+            GetSecurityFirewallConfigResponseActiveManagedRulesOwaspActionEnum(value)
+    }
+}
+
+class GetSecurityFirewallConfigResponseActiveManagedRulesTrafficSourcesActionEnum
+private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is GetSecurityFirewallConfigResponseActiveManagedRulesTrafficSourcesActionEnum &&
+            value == other.value
+
+    override fun hashCode(): Int = value.hashCode()
+
+    override fun toString(): String = value
+
+    companion object {
+
+        @JvmField
+        val CHALLENGE =
+            GetSecurityFirewallConfigResponseActiveManagedRulesTrafficSourcesActionEnum("challenge")
+        @JvmField
+        val DENY =
+            GetSecurityFirewallConfigResponseActiveManagedRulesTrafficSourcesActionEnum("deny")
+        @JvmField
+        val LOG = GetSecurityFirewallConfigResponseActiveManagedRulesTrafficSourcesActionEnum("log")
+
+        @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+        @JvmStatic
+        fun fromValue(value: String) =
+            GetSecurityFirewallConfigResponseActiveManagedRulesTrafficSourcesActionEnum(value)
+    }
+}
+
+class GetSecurityFirewallConfigResponseActiveManagedRulesVercelRulesetActionEnum
+private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is GetSecurityFirewallConfigResponseActiveManagedRulesVercelRulesetActionEnum &&
+            value == other.value
+
+    override fun hashCode(): Int = value.hashCode()
+
+    override fun toString(): String = value
+
+    companion object {
+
+        @JvmField
+        val CHALLENGE =
+            GetSecurityFirewallConfigResponseActiveManagedRulesVercelRulesetActionEnum("challenge")
+        @JvmField
+        val DENY =
+            GetSecurityFirewallConfigResponseActiveManagedRulesVercelRulesetActionEnum("deny")
+        @JvmField
+        val LOG = GetSecurityFirewallConfigResponseActiveManagedRulesVercelRulesetActionEnum("log")
+
+        @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+        @JvmStatic
+        fun fromValue(value: String) =
+            GetSecurityFirewallConfigResponseActiveManagedRulesVercelRulesetActionEnum(value)
+    }
+}
+
+class GetSecurityFirewallConfigResponseDraftConditionsItemConditionGroupItemConditionsItemOpEnum
+private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is
+            GetSecurityFirewallConfigResponseDraftConditionsItemConditionGroupItemConditionsItemOpEnum &&
+            value == other.value
+
+    override fun hashCode(): Int = value.hashCode()
+
+    override fun toString(): String = value
+
+    companion object {
+
+        @JvmField
+        val EQ =
+            GetSecurityFirewallConfigResponseDraftConditionsItemConditionGroupItemConditionsItemOpEnum(
+                "eq"
+            )
+        @JvmField
+        val EX =
+            GetSecurityFirewallConfigResponseDraftConditionsItemConditionGroupItemConditionsItemOpEnum(
+                "ex"
+            )
+        @JvmField
+        val GT =
+            GetSecurityFirewallConfigResponseDraftConditionsItemConditionGroupItemConditionsItemOpEnum(
+                "gt"
+            )
+        @JvmField
+        val GTE =
+            GetSecurityFirewallConfigResponseDraftConditionsItemConditionGroupItemConditionsItemOpEnum(
+                "gte"
+            )
+        @JvmField
+        val INC =
+            GetSecurityFirewallConfigResponseDraftConditionsItemConditionGroupItemConditionsItemOpEnum(
+                "inc"
+            )
+        @JvmField
+        val LIST =
+            GetSecurityFirewallConfigResponseDraftConditionsItemConditionGroupItemConditionsItemOpEnum(
+                "list"
+            )
+        @JvmField
+        val LT =
+            GetSecurityFirewallConfigResponseDraftConditionsItemConditionGroupItemConditionsItemOpEnum(
+                "lt"
+            )
+        @JvmField
+        val LTE =
+            GetSecurityFirewallConfigResponseDraftConditionsItemConditionGroupItemConditionsItemOpEnum(
+                "lte"
+            )
+        @JvmField
+        val NEQ =
+            GetSecurityFirewallConfigResponseDraftConditionsItemConditionGroupItemConditionsItemOpEnum(
+                "neq"
+            )
+        @JvmField
+        val NEX =
+            GetSecurityFirewallConfigResponseDraftConditionsItemConditionGroupItemConditionsItemOpEnum(
+                "nex"
+            )
+        @JvmField
+        val NINC =
+            GetSecurityFirewallConfigResponseDraftConditionsItemConditionGroupItemConditionsItemOpEnum(
+                "ninc"
+            )
+        @JvmField
+        val PRE =
+            GetSecurityFirewallConfigResponseDraftConditionsItemConditionGroupItemConditionsItemOpEnum(
+                "pre"
+            )
+        @JvmField
+        val RE =
+            GetSecurityFirewallConfigResponseDraftConditionsItemConditionGroupItemConditionsItemOpEnum(
+                "re"
+            )
+        @JvmField
+        val SUB =
+            GetSecurityFirewallConfigResponseDraftConditionsItemConditionGroupItemConditionsItemOpEnum(
+                "sub"
+            )
+        @JvmField
+        val SUF =
+            GetSecurityFirewallConfigResponseDraftConditionsItemConditionGroupItemConditionsItemOpEnum(
+                "suf"
+            )
+
+        @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+        @JvmStatic
+        fun fromValue(value: String) =
+            GetSecurityFirewallConfigResponseDraftConditionsItemConditionGroupItemConditionsItemOpEnum(
+                value
+            )
+    }
+}
+
+class GetSecurityFirewallConfigResponseDraftConditionsItemConditionGroupItemConditionsItemTypeEnum
+private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is
+            GetSecurityFirewallConfigResponseDraftConditionsItemConditionGroupItemConditionsItemTypeEnum &&
+            value == other.value
+
+    override fun hashCode(): Int = value.hashCode()
+
+    override fun toString(): String = value
+
+    companion object {
+
+        @JvmField
+        val BOT_CATEGORY =
+            GetSecurityFirewallConfigResponseDraftConditionsItemConditionGroupItemConditionsItemTypeEnum(
+                "bot_category"
+            )
+        @JvmField
+        val BOT_NAME =
+            GetSecurityFirewallConfigResponseDraftConditionsItemConditionGroupItemConditionsItemTypeEnum(
+                "bot_name"
+            )
+        @JvmField
+        val BOT_PROTECTION =
+            GetSecurityFirewallConfigResponseDraftConditionsItemConditionGroupItemConditionsItemTypeEnum(
+                "bot_protection"
+            )
+        @JvmField
+        val BOT_STATUS =
+            GetSecurityFirewallConfigResponseDraftConditionsItemConditionGroupItemConditionsItemTypeEnum(
+                "bot_status"
+            )
+        @JvmField
+        val COOKIE =
+            GetSecurityFirewallConfigResponseDraftConditionsItemConditionGroupItemConditionsItemTypeEnum(
+                "cookie"
+            )
+        @JvmField
+        val DOMAIN_ENVIRONMENT =
+            GetSecurityFirewallConfigResponseDraftConditionsItemConditionGroupItemConditionsItemTypeEnum(
+                "domain_environment"
+            )
+        @JvmField
+        val ENVIRONMENT =
+            GetSecurityFirewallConfigResponseDraftConditionsItemConditionGroupItemConditionsItemTypeEnum(
+                "environment"
+            )
+        @JvmField
+        val GEO_AS_NUMBER =
+            GetSecurityFirewallConfigResponseDraftConditionsItemConditionGroupItemConditionsItemTypeEnum(
+                "geo_as_number"
+            )
+        @JvmField
+        val GEO_CITY =
+            GetSecurityFirewallConfigResponseDraftConditionsItemConditionGroupItemConditionsItemTypeEnum(
+                "geo_city"
+            )
+        @JvmField
+        val GEO_CONTINENT =
+            GetSecurityFirewallConfigResponseDraftConditionsItemConditionGroupItemConditionsItemTypeEnum(
+                "geo_continent"
+            )
+        @JvmField
+        val GEO_COUNTRY =
+            GetSecurityFirewallConfigResponseDraftConditionsItemConditionGroupItemConditionsItemTypeEnum(
+                "geo_country"
+            )
+        @JvmField
+        val GEO_COUNTRY_REGION =
+            GetSecurityFirewallConfigResponseDraftConditionsItemConditionGroupItemConditionsItemTypeEnum(
+                "geo_country_region"
+            )
+        @JvmField
+        val HEADER =
+            GetSecurityFirewallConfigResponseDraftConditionsItemConditionGroupItemConditionsItemTypeEnum(
+                "header"
+            )
+        @JvmField
+        val HOST =
+            GetSecurityFirewallConfigResponseDraftConditionsItemConditionGroupItemConditionsItemTypeEnum(
+                "host"
+            )
+        @JvmField
+        val IP_ADDRESS =
+            GetSecurityFirewallConfigResponseDraftConditionsItemConditionGroupItemConditionsItemTypeEnum(
+                "ip_address"
+            )
+        @JvmField
+        val JA3_DIGEST =
+            GetSecurityFirewallConfigResponseDraftConditionsItemConditionGroupItemConditionsItemTypeEnum(
+                "ja3_digest"
+            )
+        @JvmField
+        val JA4_DIGEST =
+            GetSecurityFirewallConfigResponseDraftConditionsItemConditionGroupItemConditionsItemTypeEnum(
+                "ja4_digest"
+            )
+        @JvmField
+        val METHOD =
+            GetSecurityFirewallConfigResponseDraftConditionsItemConditionGroupItemConditionsItemTypeEnum(
+                "method"
+            )
+        @JvmField
+        val PATH =
+            GetSecurityFirewallConfigResponseDraftConditionsItemConditionGroupItemConditionsItemTypeEnum(
+                "path"
+            )
+        @JvmField
+        val PROTOCOL =
+            GetSecurityFirewallConfigResponseDraftConditionsItemConditionGroupItemConditionsItemTypeEnum(
+                "protocol"
+            )
+        @JvmField
+        val QUERY =
+            GetSecurityFirewallConfigResponseDraftConditionsItemConditionGroupItemConditionsItemTypeEnum(
+                "query"
+            )
+        @JvmField
+        val RATE_LIMIT_API_ID =
+            GetSecurityFirewallConfigResponseDraftConditionsItemConditionGroupItemConditionsItemTypeEnum(
+                "rate_limit_api_id"
+            )
+        @JvmField
+        val RAW_PATH =
+            GetSecurityFirewallConfigResponseDraftConditionsItemConditionGroupItemConditionsItemTypeEnum(
+                "raw_path"
+            )
+        @JvmField
+        val REGION =
+            GetSecurityFirewallConfigResponseDraftConditionsItemConditionGroupItemConditionsItemTypeEnum(
+                "region"
+            )
+        @JvmField
+        val RESPONSE_CODE =
+            GetSecurityFirewallConfigResponseDraftConditionsItemConditionGroupItemConditionsItemTypeEnum(
+                "response_code"
+            )
+        @JvmField
+        val ROUTE =
+            GetSecurityFirewallConfigResponseDraftConditionsItemConditionGroupItemConditionsItemTypeEnum(
+                "route"
+            )
+        @JvmField
+        val RULESET =
+            GetSecurityFirewallConfigResponseDraftConditionsItemConditionGroupItemConditionsItemTypeEnum(
+                "ruleset"
+            )
+        @JvmField
+        val SCHEME =
+            GetSecurityFirewallConfigResponseDraftConditionsItemConditionGroupItemConditionsItemTypeEnum(
+                "scheme"
+            )
+        @JvmField
+        val SERVER_ACTION =
+            GetSecurityFirewallConfigResponseDraftConditionsItemConditionGroupItemConditionsItemTypeEnum(
+                "server_action"
+            )
+        @JvmField
+        val SHARED_CONDITION =
+            GetSecurityFirewallConfigResponseDraftConditionsItemConditionGroupItemConditionsItemTypeEnum(
+                "shared_condition"
+            )
+        @JvmField
+        val TARGET_PATH =
+            GetSecurityFirewallConfigResponseDraftConditionsItemConditionGroupItemConditionsItemTypeEnum(
+                "target_path"
+            )
+        @JvmField
+        val TRAFFIC_SOURCE =
+            GetSecurityFirewallConfigResponseDraftConditionsItemConditionGroupItemConditionsItemTypeEnum(
+                "traffic_source"
+            )
+        @JvmField
+        val TRUSTED_SOURCE =
+            GetSecurityFirewallConfigResponseDraftConditionsItemConditionGroupItemConditionsItemTypeEnum(
+                "trusted_source"
+            )
+        @JvmField
+        val USER_AGENT =
+            GetSecurityFirewallConfigResponseDraftConditionsItemConditionGroupItemConditionsItemTypeEnum(
+                "user_agent"
+            )
+
+        @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+        @JvmStatic
+        fun fromValue(value: String) =
+            GetSecurityFirewallConfigResponseDraftConditionsItemConditionGroupItemConditionsItemTypeEnum(
+                value
+            )
+    }
+}
+
+class GetSecurityFirewallConfigResponseDraftCrsGenActionEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is GetSecurityFirewallConfigResponseDraftCrsGenActionEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -609,16 +993,18 @@ class GetSecurityFirewallConfigResponseDraftCrsGenActionEnum private constructor
         @JvmField val LOG = GetSecurityFirewallConfigResponseDraftCrsGenActionEnum("log")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = GetSecurityFirewallConfigResponseDraftCrsGenActionEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = GetSecurityFirewallConfigResponseDraftCrsGenActionEnum(value)
     }
 }
 
-class GetSecurityFirewallConfigResponseDraftCrsJavaActionEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class GetSecurityFirewallConfigResponseDraftCrsJavaActionEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is GetSecurityFirewallConfigResponseDraftCrsJavaActionEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -627,16 +1013,19 @@ class GetSecurityFirewallConfigResponseDraftCrsJavaActionEnum private constructo
         @JvmField val LOG = GetSecurityFirewallConfigResponseDraftCrsJavaActionEnum("log")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = GetSecurityFirewallConfigResponseDraftCrsJavaActionEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            GetSecurityFirewallConfigResponseDraftCrsJavaActionEnum(value)
     }
 }
 
-class GetSecurityFirewallConfigResponseDraftCrsLfiActionEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class GetSecurityFirewallConfigResponseDraftCrsLfiActionEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is GetSecurityFirewallConfigResponseDraftCrsLfiActionEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -645,16 +1034,18 @@ class GetSecurityFirewallConfigResponseDraftCrsLfiActionEnum private constructor
         @JvmField val LOG = GetSecurityFirewallConfigResponseDraftCrsLfiActionEnum("log")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = GetSecurityFirewallConfigResponseDraftCrsLfiActionEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = GetSecurityFirewallConfigResponseDraftCrsLfiActionEnum(value)
     }
 }
 
-class GetSecurityFirewallConfigResponseDraftCrsMaActionEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class GetSecurityFirewallConfigResponseDraftCrsMaActionEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is GetSecurityFirewallConfigResponseDraftCrsMaActionEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -663,16 +1054,18 @@ class GetSecurityFirewallConfigResponseDraftCrsMaActionEnum private constructor(
         @JvmField val LOG = GetSecurityFirewallConfigResponseDraftCrsMaActionEnum("log")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = GetSecurityFirewallConfigResponseDraftCrsMaActionEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = GetSecurityFirewallConfigResponseDraftCrsMaActionEnum(value)
     }
 }
 
-class GetSecurityFirewallConfigResponseDraftCrsPhpActionEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class GetSecurityFirewallConfigResponseDraftCrsPhpActionEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is GetSecurityFirewallConfigResponseDraftCrsPhpActionEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -681,16 +1074,18 @@ class GetSecurityFirewallConfigResponseDraftCrsPhpActionEnum private constructor
         @JvmField val LOG = GetSecurityFirewallConfigResponseDraftCrsPhpActionEnum("log")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = GetSecurityFirewallConfigResponseDraftCrsPhpActionEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = GetSecurityFirewallConfigResponseDraftCrsPhpActionEnum(value)
     }
 }
 
-class GetSecurityFirewallConfigResponseDraftCrsRceActionEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class GetSecurityFirewallConfigResponseDraftCrsRceActionEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is GetSecurityFirewallConfigResponseDraftCrsRceActionEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -699,16 +1094,18 @@ class GetSecurityFirewallConfigResponseDraftCrsRceActionEnum private constructor
         @JvmField val LOG = GetSecurityFirewallConfigResponseDraftCrsRceActionEnum("log")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = GetSecurityFirewallConfigResponseDraftCrsRceActionEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = GetSecurityFirewallConfigResponseDraftCrsRceActionEnum(value)
     }
 }
 
-class GetSecurityFirewallConfigResponseDraftCrsRfiActionEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class GetSecurityFirewallConfigResponseDraftCrsRfiActionEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is GetSecurityFirewallConfigResponseDraftCrsRfiActionEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -717,16 +1114,18 @@ class GetSecurityFirewallConfigResponseDraftCrsRfiActionEnum private constructor
         @JvmField val LOG = GetSecurityFirewallConfigResponseDraftCrsRfiActionEnum("log")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = GetSecurityFirewallConfigResponseDraftCrsRfiActionEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = GetSecurityFirewallConfigResponseDraftCrsRfiActionEnum(value)
     }
 }
 
-class GetSecurityFirewallConfigResponseDraftCrsSdActionEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class GetSecurityFirewallConfigResponseDraftCrsSdActionEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is GetSecurityFirewallConfigResponseDraftCrsSdActionEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -735,6 +1134,7 @@ class GetSecurityFirewallConfigResponseDraftCrsSdActionEnum private constructor(
         @JvmField val LOG = GetSecurityFirewallConfigResponseDraftCrsSdActionEnum("log")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = GetSecurityFirewallConfigResponseDraftCrsSdActionEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = GetSecurityFirewallConfigResponseDraftCrsSdActionEnum(value)
     }
 }

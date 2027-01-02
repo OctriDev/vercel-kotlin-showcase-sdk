@@ -6,14 +6,13 @@ package dev.octri.showcase.vercel.models
 import com.fasterxml.jackson.annotation.JsonCreator
 import com.fasterxml.jackson.annotation.JsonValue
 
-/**
- * The type of the DNS record
- */
-class UpdateRecordTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is UpdateRecordTypeEnum && value == other.value
+/** The type of the DNS record */
+class UpdateRecordTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is UpdateRecordTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -30,15 +29,17 @@ class UpdateRecordTypeEnum private constructor(
         @JvmField val NS = UpdateRecordTypeEnum("NS")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = UpdateRecordTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = UpdateRecordTypeEnum(value)
     }
 }
 
-class UpdateRecordResponseRecordTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is UpdateRecordResponseRecordTypeEnum && value == other.value
+class UpdateRecordResponseRecordTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is UpdateRecordResponseRecordTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -55,15 +56,17 @@ class UpdateRecordResponseRecordTypeEnum private constructor(
         @JvmField val TXT = UpdateRecordResponseRecordTypeEnum("TXT")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = UpdateRecordResponseRecordTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = UpdateRecordResponseRecordTypeEnum(value)
     }
 }
 
-class UpdateRecordResponseTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is UpdateRecordResponseTypeEnum && value == other.value
+class UpdateRecordResponseTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is UpdateRecordResponseTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -72,18 +75,18 @@ class UpdateRecordResponseTypeEnum private constructor(
         @JvmField val RECORD_SYS = UpdateRecordResponseTypeEnum("record-sys")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = UpdateRecordResponseTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = UpdateRecordResponseTypeEnum(value)
     }
 }
 
-/**
- * The type of record, it could be one of the valid DNS records.
- */
-class CreateRecordTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is CreateRecordTypeEnum && value == other.value
+/** The type of record, it could be one of the valid DNS records. */
+class CreateRecordTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is CreateRecordTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -100,6 +103,7 @@ class CreateRecordTypeEnum private constructor(
         @JvmField val NS = CreateRecordTypeEnum("NS")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CreateRecordTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CreateRecordTypeEnum(value)
     }
 }

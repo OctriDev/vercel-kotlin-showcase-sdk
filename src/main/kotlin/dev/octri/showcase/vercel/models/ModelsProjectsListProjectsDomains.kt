@@ -15,16 +15,16 @@ import com.fasterxml.jackson.databind.exc.MismatchedInputException
 import dev.octri.showcase.vercel.SdkResource
 
 /**
- * A list of verification challenges, one of which must be completed to verify the domain for use on the project. After
- * the challenge is complete `POST /projects/:idOrName/domains/:domain/verify` to verify the domain. Possible
- * challenges: - If `verification.type = TXT` the `verification.domain` will be checked for a TXT record matching
- * `verification.value`.
+ * A list of verification challenges, one of which must be completed to verify the domain for use on
+ * the project. After the challenge is complete `POST /projects/:idOrName/domains/:domain/verify` to
+ * verify the domain. Possible challenges: - If `verification.type = TXT` the `verification.domain`
+ * will be checked for a TXT record matching `verification.value`.
  */
 data class ListProjectsDomainsResponseWithObjectPaginationDomainsItemVerificationItem(
     val domain: String,
     val reason: String,
     val type: String,
-    val value: String
+    val value: String,
 ) : SdkResource()
 
 data class ListProjectsDomainsResponseWithObjectPaginationDomainsItem(
@@ -32,8 +32,8 @@ data class ListProjectsDomainsResponseWithObjectPaginationDomainsItem(
     val name: String,
     val projectId: String,
     /**
-     * `true` if the domain is verified for use with the project. If `false` it will not be used as an alias on this
-     * project until the challenge in `verification` is completed.
+     * `true` if the domain is verified for use with the project. If `false` it will not be used as
+     * an alias on this project until the challenge in `verification` is completed.
      */
     val verified: Boolean,
     val createdAt: Double? = null,
@@ -43,37 +43,41 @@ data class ListProjectsDomainsResponseWithObjectPaginationDomainsItem(
     val redirectStatusCode: Double? = null,
     val updatedAt: Double? = null,
     /**
-     * A list of verification challenges, one of which must be completed to verify the domain for use on the project.
-     * After the challenge is complete `POST /projects/:idOrName/domains/:domain/verify` to verify the domain. Possible
-     * challenges: - If `verification.type = TXT` the `verification.domain` will be checked for a TXT record matching
+     * A list of verification challenges, one of which must be completed to verify the domain for
+     * use on the project. After the challenge is complete `POST
+     * /projects/:idOrName/domains/:domain/verify` to verify the domain. Possible challenges: - If
+     * `verification.type = TXT` the `verification.domain` will be checked for a TXT record matching
      * `verification.value`.
      */
-    val verification: List<ListProjectsDomainsResponseWithObjectPaginationDomainsItemVerificationItem>? = null
+    val verification:
+        List<ListProjectsDomainsResponseWithObjectPaginationDomainsItemVerificationItem>? =
+        null,
 ) : SdkResource()
 
 data class ListProjectsDomainsResponseWithObjectPaginationPagination(
     val count: Double,
     @get:JsonInclude val next: Double?,
-    @get:JsonInclude val prev: Double?
+    @get:JsonInclude val prev: Double?,
 ) : SdkResource()
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ListProjectsDomainsResponseWithObjectPagination(
     val domains: List<ListProjectsDomainsResponseWithObjectPaginationDomainsItem>,
-    val pagination: ListProjectsDomainsResponseWithObjectPaginationPagination
+    val pagination: ListProjectsDomainsResponseWithObjectPaginationPagination,
 ) : SdkResource(), ListProjectsDomainsResponse
 
 /**
- * A list of verification challenges, one of which must be completed to verify the domain for use on the project. After
- * the challenge is complete `POST /projects/:idOrName/domains/:domain/verify` to verify the domain. Possible
- * challenges: - If `verification.type = TXT` the `verification.domain` will be checked for a TXT record matching
- * `verification.value`.
+ * A list of verification challenges, one of which must be completed to verify the domain for use on
+ * the project. After the challenge is complete `POST /projects/:idOrName/domains/:domain/verify` to
+ * verify the domain. Possible challenges: - If `verification.type = TXT` the `verification.domain`
+ * will be checked for a TXT record matching `verification.value`.
  */
 data class ListProjectsDomainsResponseWithPaginationPaginationDomainsItemVerificationItem(
     val domain: String,
     val reason: String,
     val type: String,
-    val value: String
+    val value: String,
 ) : SdkResource()
 
 data class ListProjectsDomainsResponseWithPaginationPaginationDomainsItem(
@@ -81,8 +85,8 @@ data class ListProjectsDomainsResponseWithPaginationPaginationDomainsItem(
     val name: String,
     val projectId: String,
     /**
-     * `true` if the domain is verified for use with the project. If `false` it will not be used as an alias on this
-     * project until the challenge in `verification` is completed.
+     * `true` if the domain is verified for use with the project. If `false` it will not be used as
+     * an alias on this project until the challenge in `verification` is completed.
      */
     val verified: Boolean,
     val createdAt: Double? = null,
@@ -92,22 +96,26 @@ data class ListProjectsDomainsResponseWithPaginationPaginationDomainsItem(
     val redirectStatusCode: Double? = null,
     val updatedAt: Double? = null,
     /**
-     * A list of verification challenges, one of which must be completed to verify the domain for use on the project.
-     * After the challenge is complete `POST /projects/:idOrName/domains/:domain/verify` to verify the domain. Possible
-     * challenges: - If `verification.type = TXT` the `verification.domain` will be checked for a TXT record matching
+     * A list of verification challenges, one of which must be completed to verify the domain for
+     * use on the project. After the challenge is complete `POST
+     * /projects/:idOrName/domains/:domain/verify` to verify the domain. Possible challenges: - If
+     * `verification.type = TXT` the `verification.domain` will be checked for a TXT record matching
      * `verification.value`.
      */
-    val verification: List<ListProjectsDomainsResponseWithPaginationPaginationDomainsItemVerificationItem>? = null
+    val verification:
+        List<ListProjectsDomainsResponseWithPaginationPaginationDomainsItemVerificationItem>? =
+        null,
 ) : SdkResource()
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ListProjectsDomainsResponseWithPaginationPagination(
     val domains: List<ListProjectsDomainsResponseWithPaginationPaginationDomainsItem>,
     /**
-     * This object contains information related to the pagination of the current request, including the necessary
-     * parameters to get the next or previous page of data.
+     * This object contains information related to the pagination of the current request, including
+     * the necessary parameters to get the next or previous page of data.
      */
-    val pagination: Pagination
+    val pagination: Pagination,
 ) : SdkResource(), ListProjectsDomainsResponse
 
 @JsonDeserialize(using = ListProjectsDomainsResponse.Deserializer::class)
@@ -120,16 +128,21 @@ sealed interface ListProjectsDomainsResponse {
         ): ListProjectsDomainsResponse {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val objectTypes: List<Class<out ListProjectsDomainsResponse>> = listOf(
-                ListProjectsDomainsResponseWithObjectPagination::class.java,
-                ListProjectsDomainsResponseWithPaginationPagination::class.java
-            )
-            dev.octri.showcase.vercel.sdkObjectBranch(mapper, node, objectTypes)?.let { return it }
+            val objectTypes: List<Class<out ListProjectsDomainsResponse>> =
+                listOf(
+                    ListProjectsDomainsResponseWithObjectPagination::class.java,
+                    ListProjectsDomainsResponseWithPaginationPagination::class.java,
+                )
+            dev.octri.showcase.vercel.sdkObjectBranch(mapper, node, objectTypes)?.let {
+                return it
+            }
             return when {
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    ListProjectsDomainsResponse::class.java,
-                    "no ListProjectsDomainsResponse branch accepts this payload")
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        ListProjectsDomainsResponse::class.java,
+                        "no ListProjectsDomainsResponse branch accepts this payload",
+                    )
             }
         }
     }

@@ -14,9 +14,7 @@ import com.fasterxml.jackson.databind.ObjectMapper
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import com.fasterxml.jackson.databind.exc.MismatchedInputException
 
-/**
- * The ID of the Git account of the user who requests access.
- */
+/** The ID of the Git account of the user who requests access. */
 @JsonDeserialize(using = RequestAccessToTeamBodyJoinedFromGitUserId.Deserializer::class)
 sealed interface RequestAccessToTeamBodyJoinedFromGitUserId {
     /** Chooses the branch this payload is shaped like. */
@@ -28,24 +26,33 @@ sealed interface RequestAccessToTeamBodyJoinedFromGitUserId {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                node.isNumber -> DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    RequestAccessToTeamBodyJoinedFromGitUserId::class.java,
-                    "no RequestAccessToTeamBodyJoinedFromGitUserId branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                node.isNumber ->
+                    DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        RequestAccessToTeamBodyJoinedFromGitUserId::class.java,
+                        "no RequestAccessToTeamBodyJoinedFromGitUserId branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class StringValue(@get:JsonValue val value: String) : RequestAccessToTeamBodyJoinedFromGitUserId
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class StringValue(@get:JsonValue val value: String) :
+        RequestAccessToTeamBodyJoinedFromGitUserId
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class DoubleValue(@get:JsonValue val value: Double) : RequestAccessToTeamBodyJoinedFromGitUserId
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class DoubleValue(@get:JsonValue val value: Double) :
+        RequestAccessToTeamBodyJoinedFromGitUserId
 
     companion object {
         fun of(value: String): RequestAccessToTeamBodyJoinedFromGitUserId = StringValue(value)
+
         fun of(value: Double): RequestAccessToTeamBodyJoinedFromGitUserId = DoubleValue(value)
     }
 }
@@ -61,24 +68,33 @@ sealed interface RequestAccessToTeamResponseJoinedFromGitUserId {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                node.isNumber -> DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    RequestAccessToTeamResponseJoinedFromGitUserId::class.java,
-                    "no RequestAccessToTeamResponseJoinedFromGitUserId branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                node.isNumber ->
+                    DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        RequestAccessToTeamResponseJoinedFromGitUserId::class.java,
+                        "no RequestAccessToTeamResponseJoinedFromGitUserId branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class StringValue(@get:JsonValue val value: String) : RequestAccessToTeamResponseJoinedFromGitUserId
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class StringValue(@get:JsonValue val value: String) :
+        RequestAccessToTeamResponseJoinedFromGitUserId
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class DoubleValue(@get:JsonValue val value: Double) : RequestAccessToTeamResponseJoinedFromGitUserId
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class DoubleValue(@get:JsonValue val value: Double) :
+        RequestAccessToTeamResponseJoinedFromGitUserId
 
     companion object {
         fun of(value: String): RequestAccessToTeamResponseJoinedFromGitUserId = StringValue(value)
+
         fun of(value: Double): RequestAccessToTeamResponseJoinedFromGitUserId = DoubleValue(value)
     }
 }

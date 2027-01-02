@@ -11,32 +11,41 @@ import com.fasterxml.jackson.databind.JsonDeserializer
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import dev.octri.showcase.vercel.SdkResource
 
-class ListDeploymentCheckRunsResponseRunsItemWithoutCheckIdSourceConfigSubKindEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class ListDeploymentCheckRunsResponseRunsItemWithoutCheckIdSourceConfigSubKindEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is ListDeploymentCheckRunsResponseRunsItemWithoutCheckIdSourceConfigSubKindEnum && value == other.value
+        other is ListDeploymentCheckRunsResponseRunsItemWithoutCheckIdSourceConfigSubKindEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val VERCEL_CI = ListDeploymentCheckRunsResponseRunsItemWithoutCheckIdSourceConfigSubKindEnum("vercel-ci")
+        val VERCEL_CI =
+            ListDeploymentCheckRunsResponseRunsItemWithoutCheckIdSourceConfigSubKindEnum(
+                "vercel-ci"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = ListDeploymentCheckRunsResponseRunsItemWithoutCheckIdSourceConfigSubKindEnum(value)
+        fun fromValue(value: String) =
+            ListDeploymentCheckRunsResponseRunsItemWithoutCheckIdSourceConfigSubKindEnum(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ListDeploymentCheckRunsResponseRunsItemWithoutCheckIdSourcePlatform(
     val origin: ListDeploymentCheckRunsResponseRunsItemWithoutCheckIdSourcePlatformOriginEnum,
-    val subKind: ListDeploymentCheckRunsResponseRunsItemWithoutCheckIdSourcePlatformSubKindEnum
+    val subKind: ListDeploymentCheckRunsResponseRunsItemWithoutCheckIdSourcePlatformSubKindEnum,
 ) : SdkResource(), ListDeploymentCheckRunsResponseRunsItemWithoutCheckIdSource
 
-enum class ListDeploymentCheckRunsResponseRunsItemWithoutCheckIdSourcePlatformOriginEnum(@JsonValue val value: String) {
+enum class ListDeploymentCheckRunsResponseRunsItemWithoutCheckIdSourcePlatformOriginEnum(
+    @JsonValue val value: String
+) {
     PLATFORM("platform");
 
     override fun toString() = value
@@ -44,27 +53,34 @@ enum class ListDeploymentCheckRunsResponseRunsItemWithoutCheckIdSourcePlatformOr
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-class ListDeploymentCheckRunsResponseRunsItemWithoutCheckIdSourcePlatformSubKindEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class ListDeploymentCheckRunsResponseRunsItemWithoutCheckIdSourcePlatformSubKindEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is ListDeploymentCheckRunsResponseRunsItemWithoutCheckIdSourcePlatformSubKindEnum && value == other.value
+        other is ListDeploymentCheckRunsResponseRunsItemWithoutCheckIdSourcePlatformSubKindEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val VERCEL_CI_SENTINEL = ListDeploymentCheckRunsResponseRunsItemWithoutCheckIdSourcePlatformSubKindEnum("vercel-ci-sentinel")
+        val VERCEL_CI_SENTINEL =
+            ListDeploymentCheckRunsResponseRunsItemWithoutCheckIdSourcePlatformSubKindEnum(
+                "vercel-ci-sentinel"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = ListDeploymentCheckRunsResponseRunsItemWithoutCheckIdSourcePlatformSubKindEnum(value)
+        fun fromValue(value: String) =
+            ListDeploymentCheckRunsResponseRunsItemWithoutCheckIdSourcePlatformSubKindEnum(value)
     }
 }
 
@@ -72,11 +88,11 @@ class ListDeploymentCheckRunsResponseRunsItemWithoutCheckIdSourcePlatformSubKind
 @JsonSubTypes(
     JsonSubTypes.Type(
         value = ListDeploymentCheckRunsResponseRunsItemWithoutCheckIdSourceConfig::class,
-        name = "config"
+        name = "config",
     ),
     JsonSubTypes.Type(
         value = ListDeploymentCheckRunsResponseRunsItemWithoutCheckIdSourcePlatform::class,
-        name = "platform"
-    )
+        name = "platform",
+    ),
 )
 sealed interface ListDeploymentCheckRunsResponseRunsItemWithoutCheckIdSource

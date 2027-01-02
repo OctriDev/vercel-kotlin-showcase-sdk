@@ -55,30 +55,16 @@ import kotlinx.coroutines.flow.Flow
 
 object Teams {
 
-    /**
-     * Information about the Bitbucket account of this user.
-     */
-    data class GetTeamMembersResponseMembersItemBitbucket(
-        val login: String? = null
-    ) : SdkResource()
+    /** Information about the Bitbucket account of this user. */
+    data class GetTeamMembersResponseMembersItemBitbucket(val login: String? = null) : SdkResource()
 
-    /**
-     * Information about the GitHub account for this user.
-     */
-    data class GetTeamMembersResponseMembersItemGithub(
-        val login: String? = null
-    ) : SdkResource()
+    /** Information about the GitHub account for this user. */
+    data class GetTeamMembersResponseMembersItemGithub(val login: String? = null) : SdkResource()
 
-    /**
-     * Information about the GitLab account of this user.
-     */
-    data class GetTeamMembersResponseMembersItemGitlab(
-        val login: String? = null
-    ) : SdkResource()
+    /** Information about the GitLab account of this user. */
+    data class GetTeamMembersResponseMembersItemGitlab(val login: String? = null) : SdkResource()
 
-    /**
-     * Map with information about the members origin if they joined by requesting access.
-     */
+    /** Map with information about the members origin if they joined by requesting access. */
     data class GetTeamMembersResponseMembersItemJoinedFrom(
         val origin: GetTeamMembersResponseMembersItemJoinedFromOriginEnum,
         val commitId: String? = null,
@@ -90,95 +76,57 @@ object Teams {
         val repoId: String? = null,
         val repoPath: String? = null,
         val ssoConnectedAt: Double? = null,
-        val ssoUserId: String? = null
+        val ssoUserId: String? = null,
     ) : SdkResource()
 
-    /**
-     * Array of project memberships
-     */
+    /** Array of project memberships */
     data class GetTeamMembersResponseMembersItemProjectsItem(
         val id: String,
         val name: String,
-        val role: GetTeamMembersResponseMembersItemProjectsItemRoleEnum? = null
+        val role: GetTeamMembersResponseMembersItemProjectsItemRoleEnum? = null,
     ) : SdkResource()
 
     data class GetTeamMembersResponseMembersItem(
-        /**
-         * Boolean that indicates if this member was confirmed by an owner.
-         */
+        /** Boolean that indicates if this member was confirmed by an owner. */
         val confirmed: Boolean,
-        /**
-         * Timestamp in milliseconds when this member was added.
-         */
+        /** Timestamp in milliseconds when this member was added. */
         val createdAt: Double,
-        /**
-         * The email of this member.
-         */
+        /** The email of this member. */
         val email: String,
-        /**
-         * Role of this user in the team.
-         */
+        /** Role of this user in the team. */
         val role: GetTeamMembersResponseMembersItemRoleEnum,
-        /**
-         * The ID of this user.
-         */
+        /** The ID of this user. */
         val uid: String,
-        /**
-         * The unique username of this user.
-         */
+        /** The unique username of this user. */
         val username: String,
-        /**
-         * Timestamp in milliseconds for when this team member was accepted by an owner.
-         */
+        /** Timestamp in milliseconds for when this team member was accepted by an owner. */
         val accessRequestedAt: Double? = null,
-        /**
-         * ID of the file for the Avatar of this member.
-         */
+        /** ID of the file for the Avatar of this member. */
         val avatar: String? = null,
-        /**
-         * Information about the Bitbucket account of this user.
-         */
+        /** Information about the Bitbucket account of this user. */
         val bitbucket: GetTeamMembersResponseMembersItemBitbucket? = null,
-        /**
-         * Information about the GitHub account for this user.
-         */
+        /** Information about the GitHub account for this user. */
         val github: GetTeamMembersResponseMembersItemGithub? = null,
-        /**
-         * Information about the GitLab account of this user.
-         */
+        /** Information about the GitLab account of this user. */
         val gitlab: GetTeamMembersResponseMembersItemGitlab? = null,
-        /**
-         * Indicates whether the user is managed by an enterprise.
-         */
+        /** Indicates whether the user is managed by an enterprise. */
         val isEnterpriseManaged: Boolean? = null,
-        /**
-         * Map with information about the members origin if they joined by requesting access.
-         */
+        /** Map with information about the members origin if they joined by requesting access. */
         val joinedFrom: GetTeamMembersResponseMembersItemJoinedFrom? = null,
-        /**
-         * The name of this user.
-         */
+        /** The name of this user. */
         val name: String? = null,
-        /**
-         * Array of project memberships
-         */
-        val projects: List<GetTeamMembersResponseMembersItemProjectsItem>? = null
+        /** Array of project memberships */
+        val projects: List<GetTeamMembersResponseMembersItemProjectsItem>? = null,
     ) : SdkResource()
 
     data class GetTeamMembersResponsePagination(
-        /**
-         * Amount of items in the current page.
-         */
+        /** Amount of items in the current page. */
         val count: Double,
         val hasNext: Boolean,
-        /**
-         * Timestamp that must be used to request the next page.
-         */
+        /** Timestamp that must be used to request the next page. */
         @get:JsonInclude val next: Double?,
-        /**
-         * Timestamp that must be used to request the previous page.
-         */
-        @get:JsonInclude val prev: Double?
+        /** Timestamp that must be used to request the previous page. */
+        @get:JsonInclude val prev: Double?,
     ) : SdkResource()
 
     data class GetTeamMembersResponseEmailInviteCodesItem(
@@ -189,79 +137,56 @@ object Teams {
         val email: String? = null,
         val entitlements: List<String>? = null,
         val expired: Boolean? = null,
-        val projects: Map<String, GetTeamMembersResponseEmailInviteCodesItemProjectsValueEnum>? = null,
+        val projects: Map<String, GetTeamMembersResponseEmailInviteCodesItemProjectsValueEnum>? =
+            null,
         val role: GetTeamMembersResponseEmailInviteCodesItemRoleEnum? = null,
-        val teamPermissions: List<GetTeamMembersResponseEmailInviteCodesItemTeamPermissionsItemEnum>? = null,
-        val teamRoles: List<GetTeamMembersResponseEmailInviteCodesItemTeamRolesItemEnum>? = null
+        val teamPermissions:
+            List<GetTeamMembersResponseEmailInviteCodesItemTeamPermissionsItemEnum>? =
+            null,
+        val teamRoles: List<GetTeamMembersResponseEmailInviteCodesItemTeamRolesItemEnum>? = null,
     ) : SdkResource()
 
     data class GetTeamMembersResponse(
         val members: List<GetTeamMembersResponseMembersItem>,
         val pagination: GetTeamMembersResponsePagination,
-        val emailInviteCodes: List<GetTeamMembersResponseEmailInviteCodesItem>? = null
+        val emailInviteCodes: List<GetTeamMembersResponseEmailInviteCodesItem>? = null,
     ) : SdkResource()
 
     data class InviteUserToTeamItemProjectsItem(
-        /**
-         * The ID of the project.
-         */
+        /** The ID of the project. */
         val projectId: String,
-        /**
-         * Sets the project roles for the invited user
-         */
-        val role: InviteUserToTeamItemProjectsItemRoleEnum
+        /** Sets the project roles for the invited user */
+        val role: InviteUserToTeamItemProjectsItemRoleEnum,
     ) : SdkResource()
 
     data class InviteUserToTeamItem(
-        /**
-         * The email address of the user to invite
-         */
+        /** The email address of the user to invite */
         val email: String,
-        /**
-         * The role of the user to invite
-         */
+        /** The role of the user to invite */
         val role: InviteUserToTeamItemRoleEnum? = null,
-        val projects: List<InviteUserToTeamItemProjectsItem>? = null
+        val projects: List<InviteUserToTeamItemProjectsItem>? = null,
     ) : SdkResource()
 
     data class RequestAccessToTeamJoinedFrom(
-        /**
-         * The origin of the request.
-         */
+        /** The origin of the request. */
         val origin: RequestAccessToTeamJoinedFromOriginEnum,
-        /**
-         * The commit sha if the origin is a git provider.
-         */
+        /** The commit sha if the origin is a git provider. */
         val commitId: String? = null,
-        /**
-         * The ID of the repository for the given Git provider.
-         */
+        /** The ID of the repository for the given Git provider. */
         val repoId: String? = null,
-        /**
-         * The path to the repository for the given Git provider.
-         */
+        /** The path to the repository for the given Git provider. */
         val repoPath: String? = null,
-        /**
-         * The ID of the Git account of the user who requests access.
-         */
+        /** The ID of the Git account of the user who requests access. */
         val gitUserId: RequestAccessToTeamBodyJoinedFromGitUserId? = null,
-        /**
-         * The login name for the Git account of the user who requests access.
-         */
-        val gitUserLogin: String? = null
+        /** The login name for the Git account of the user who requests access. */
+        val gitUserLogin: String? = null,
     ) : SdkResource()
 
-    data class RequestAccessToTeamResponseBitbucket(
-        val login: String? = null
-    ) : SdkResource()
+    data class RequestAccessToTeamResponseBitbucket(val login: String? = null) : SdkResource()
 
-    data class RequestAccessToTeamResponseGithub(
-        val login: String? = null
-    ) : SdkResource()
+    data class RequestAccessToTeamResponseGithub(val login: String? = null) : SdkResource()
 
-    data class RequestAccessToTeamResponseGitlab(
-        val login: String? = null
-    ) : SdkResource()
+    data class RequestAccessToTeamResponseGitlab(val login: String? = null) : SdkResource()
 
     data class RequestAccessToTeamResponseJoinedFrom(
         val origin: RequestAccessToTeamResponseJoinedFromOriginEnum,
@@ -274,7 +199,7 @@ object Teams {
         val repoId: String? = null,
         val repoPath: String? = null,
         val ssoConnectedAt: Double? = null,
-        val ssoUserId: String? = null
+        val ssoUserId: String? = null,
     ) : SdkResource()
 
     data class RequestAccessToTeamResponse(
@@ -285,33 +210,19 @@ object Teams {
         val teamName: String,
         val teamSlug: String,
         val accessRequestedAt: Double? = null,
-        val joinedFrom: RequestAccessToTeamResponseJoinedFrom? = null
+        val joinedFrom: RequestAccessToTeamResponseJoinedFrom? = null,
     ) : SdkResource()
 
-    /**
-     * Map of the connected Bitbucket account.
-     */
-    data class GetTeamAccessRequestResponseBitbucket(
-        val login: String? = null
-    ) : SdkResource()
+    /** Map of the connected Bitbucket account. */
+    data class GetTeamAccessRequestResponseBitbucket(val login: String? = null) : SdkResource()
 
-    /**
-     * Map of the connected GitHub account.
-     */
-    data class GetTeamAccessRequestResponseGithub(
-        val login: String? = null
-    ) : SdkResource()
+    /** Map of the connected GitHub account. */
+    data class GetTeamAccessRequestResponseGithub(val login: String? = null) : SdkResource()
 
-    /**
-     * Map of the connected GitLab account.
-     */
-    data class GetTeamAccessRequestResponseGitlab(
-        val login: String? = null
-    ) : SdkResource()
+    /** Map of the connected GitLab account. */
+    data class GetTeamAccessRequestResponseGitlab(val login: String? = null) : SdkResource()
 
-    /**
-     * A map that describes the origin from where the user joined.
-     */
+    /** A map that describes the origin from where the user joined. */
     data class GetTeamAccessRequestResponseJoinedFrom(
         val origin: GetTeamAccessRequestResponseJoinedFromOriginEnum,
         val commitId: String? = null,
@@ -323,234 +234,174 @@ object Teams {
         val repoId: String? = null,
         val repoPath: String? = null,
         val ssoConnectedAt: Double? = null,
-        val ssoUserId: String? = null
+        val ssoUserId: String? = null,
     ) : SdkResource()
 
     data class GetTeamAccessRequestResponse(
-        /**
-         * Timestamp in milliseconds when the user requested access to the team.
-         */
+        /** Timestamp in milliseconds when the user requested access to the team. */
         val accessRequestedAt: Double,
-        /**
-         * Map of the connected Bitbucket account.
-         */
+        /** Map of the connected Bitbucket account. */
         @get:JsonInclude val bitbucket: GetTeamAccessRequestResponseBitbucket?,
         /**
-         * Current status of the membership. Will be `true` if confirmed, if pending it'll be `false`.
+         * Current status of the membership. Will be `true` if confirmed, if pending it'll be
+         * `false`.
          */
         val confirmed: Boolean,
-        /**
-         * Map of the connected GitHub account.
-         */
+        /** Map of the connected GitHub account. */
         @get:JsonInclude val github: GetTeamAccessRequestResponseGithub?,
-        /**
-         * Map of the connected GitLab account.
-         */
+        /** Map of the connected GitLab account. */
         @get:JsonInclude val gitlab: GetTeamAccessRequestResponseGitlab?,
-        /**
-         * A map that describes the origin from where the user joined.
-         */
+        /** A map that describes the origin from where the user joined. */
         val joinedFrom: GetTeamAccessRequestResponseJoinedFrom,
-        /**
-         * The name of the team.
-         */
+        /** The name of the team. */
         val teamName: String,
-        /**
-         * The slug of the team.
-         */
-        val teamSlug: String
+        /** The slug of the team. */
+        val teamSlug: String,
     ) : SdkResource()
 
-    /**
-     * Successfully joined a team.
-     */
+    /** Successfully joined a team. */
     data class JoinTeamResponse(
-        /**
-         * The origin of how the user joined.
-         */
+        /** The origin of how the user joined. */
         val from: String,
-        /**
-         * The name of the team the user joined.
-         */
+        /** The name of the team the user joined. */
         val name: String,
-        /**
-         * The slug of the team the user joined.
-         */
+        /** The slug of the team the user joined. */
         val slug: String,
-        /**
-         * The ID of the team the user joined.
-         */
-        val teamId: String
+        /** The ID of the team the user joined. */
+        val teamId: String,
     ) : SdkResource()
 
     data class UpdateTeamMemberProjectsItem(
-        /**
-         * The ID of the project.
-         */
+        /** The ID of the project. */
         val projectId: String,
         /**
-         * The project role of the member that will be added. \"null\" will remove this project level role.
+         * The project role of the member that will be added. \"null\" will remove this project
+         * level role.
          */
-        @get:JsonInclude val role: UpdateTeamMemberProjectsItemRoleEnum?
+        @get:JsonInclude val role: UpdateTeamMemberProjectsItemRoleEnum?,
     ) : SdkResource()
 
     data class UpdateTeamMemberJoinedFrom(
         val ssoUserId: Any? = null,
-        /** The fields to send as null, such as `UpdateTeamMemberJoinedFrom::ssoUserId`. Any other null is left out. */
-        @get:JsonIgnore
-        val clear: Set<KProperty1<UpdateTeamMemberJoinedFrom, Any?>> = emptySet()
+        /**
+         * The fields to send as null, such as `UpdateTeamMemberJoinedFrom::ssoUserId`. Any other
+         * null is left out.
+         */
+        @get:JsonIgnore val clear: Set<KProperty1<UpdateTeamMemberJoinedFrom, Any?>> = emptySet(),
     ) : SdkResource() {
-        @JsonAnyGetter
-        internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+        @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
     }
 
     data class UpdateTeamMemberResponse(
-        /**
-         * ID of the team.
-         */
+        /** ID of the team. */
         val id: String
     ) : SdkResource()
 
     data class RemoveTeamMemberResponse(
-        /**
-         * ID of the team.
-         */
+        /** ID of the team. */
         val id: String
     ) : SdkResource()
 
     data class UpdateTeamSaml(
-        /**
-         * Require that members of the team use SAML Single Sign-On.
-         */
+        /** Require that members of the team use SAML Single Sign-On. */
         val enforced: Boolean? = null,
-        /**
-         * Directory groups to role or access group mappings.
-         */
-        val roles: Map<String, UpdateTeamBodySamlRolesValue>? = null
+        /** Directory groups to role or access group mappings. */
+        val roles: Map<String, UpdateTeamBodySamlRolesValue>? = null,
     ) : SdkResource()
 
-    /**
-     * Whether or not remote caching is enabled for the team
-     */
+    /** Whether or not remote caching is enabled for the team */
     data class UpdateTeamRemoteCaching(
-        /**
-         * Enable or disable remote caching for the team.
-         */
+        /** Enable or disable remote caching for the team. */
         val enabled: Boolean? = null
     ) : SdkResource()
 
-    /**
-     * Allows to protect project deployments with a password
-     */
+    /** Allows to protect project deployments with a password */
     data class UpdateTeamDefaultDeploymentProtectionPasswordProtection(
-        /**
-         * Specify if the password will apply to every Deployment Target or just Preview
-         */
-        val deploymentType: UpdateTeamDefaultDeploymentProtectionPasswordProtectionDeploymentTypeEnum,
-        /**
-         * The password that will be used to protect Project Deployments
-         */
+        /** Specify if the password will apply to every Deployment Target or just Preview */
+        val deploymentType:
+            UpdateTeamDefaultDeploymentProtectionPasswordProtectionDeploymentTypeEnum,
+        /** The password that will be used to protect Project Deployments */
         val password: String? = null,
         /**
-         * The fields to send as null, such as `UpdateTeamDefaultDeploymentProtectionPasswordProtection::password`. Any
-         * other null is left out.
+         * The fields to send as null, such as
+         * `UpdateTeamDefaultDeploymentProtectionPasswordProtection::password`. Any other null is
+         * left out.
          */
         @get:JsonIgnore
-        val clear: Set<KProperty1<UpdateTeamDefaultDeploymentProtectionPasswordProtection, Any?>> = emptySet()
+        val clear: Set<KProperty1<UpdateTeamDefaultDeploymentProtectionPasswordProtection, Any?>> =
+            emptySet(),
     ) : SdkResource() {
-        @JsonAnyGetter
-        internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+        @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
     }
 
     /**
-     * Ensures visitors to your Preview Deployments are logged into Vercel and have a minimum of Viewer access on your
-     * team
+     * Ensures visitors to your Preview Deployments are logged into Vercel and have a minimum of
+     * Viewer access on your team
      */
     data class UpdateTeamDefaultDeploymentProtectionSsoProtection(
         /**
-         * Specify if the Vercel Authentication (SSO Protection) will apply to every Deployment Target or just Preview
+         * Specify if the Vercel Authentication (SSO Protection) will apply to every Deployment
+         * Target or just Preview
          */
         val deploymentType: UpdateTeamDefaultDeploymentProtectionSsoProtectionDeploymentTypeEnum
     ) : SdkResource()
 
-    /**
-     * Default deployment protection settings for new projects.
-     */
+    /** Default deployment protection settings for new projects. */
     data class UpdateTeamDefaultDeploymentProtection(
-        /**
-         * Allows to protect project deployments with a password
-         */
+        /** Allows to protect project deployments with a password */
         val passwordProtection: UpdateTeamDefaultDeploymentProtectionPasswordProtection? = null,
         /**
-         * Ensures visitors to your Preview Deployments are logged into Vercel and have a minimum of Viewer access on
-         * your team
+         * Ensures visitors to your Preview Deployments are logged into Vercel and have a minimum of
+         * Viewer access on your team
          */
         val ssoProtection: UpdateTeamDefaultDeploymentProtectionSsoProtection? = null,
         /**
-         * The fields to send as null, such as `UpdateTeamDefaultDeploymentProtection::passwordProtection`. Any other
-         * null is left out.
+         * The fields to send as null, such as
+         * `UpdateTeamDefaultDeploymentProtection::passwordProtection`. Any other null is left out.
          */
         @get:JsonIgnore
-        val clear: Set<KProperty1<UpdateTeamDefaultDeploymentProtection, Any?>> = emptySet()
+        val clear: Set<KProperty1<UpdateTeamDefaultDeploymentProtection, Any?>> = emptySet(),
     ) : SdkResource() {
-        @JsonAnyGetter
-        internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+        @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
     }
 
-    /**
-     * Default Passport configuration for new projects.
-     */
+    /** Default Passport configuration for new projects. */
     data class UpdateTeamDefaultPassport(
         val connectorId: String,
-        val deploymentType: UpdateTeamDefaultPassportDeploymentTypeEnum? = null
+        val deploymentType: UpdateTeamDefaultPassportDeploymentTypeEnum? = null,
     ) : SdkResource()
 
     data class UpdateTeamDefaultExpirationSettings(
-        /**
-         * The time period to keep non-production deployments for
-         */
+        /** The time period to keep non-production deployments for */
         val expiration: UpdateTeamDefaultExpirationSettingsExpirationEnum? = null,
-        /**
-         * The time period to keep production deployments for
-         */
-        val expirationProduction: UpdateTeamDefaultExpirationSettingsExpirationProductionEnum? = null,
-        /**
-         * The time period to keep canceled deployments for
-         */
+        /** The time period to keep production deployments for */
+        val expirationProduction: UpdateTeamDefaultExpirationSettingsExpirationProductionEnum? =
+            null,
+        /** The time period to keep canceled deployments for */
         val expirationCanceled: UpdateTeamDefaultExpirationSettingsExpirationCanceledEnum? = null,
-        /**
-         * The time period to keep errored deployments for
-         */
+        /** The time period to keep errored deployments for */
         val expirationErrored: UpdateTeamDefaultExpirationSettingsExpirationErroredEnum? = null,
         /**
-         * When true, opts a Pro team out of the upcoming deployment-storage retention reduce. Does not change
-         * expiration settings. Unmetered teams also require acknowledgeStorageBilling.
+         * When true, opts a Pro team out of the upcoming deployment-storage retention reduce. Does
+         * not change expiration settings. Unmetered teams also require acknowledgeStorageBilling.
          */
         val keepCurrentRetention: Boolean? = null,
         /**
-         * Required with keepCurrentRetention for unmetered Pro teams; acknowledges that keeping current retention will
-         * incur storage billing on a later date.
+         * Required with keepCurrentRetention for unmetered Pro teams; acknowledges that keeping
+         * current retention will incur storage billing on a later date.
          */
-        val acknowledgeStorageBilling: Boolean? = null
+        val acknowledgeStorageBilling: Boolean? = null,
     ) : SdkResource()
 
-    /**
-     * When enabled, deployment protection settings require stricter permissions (owner-only).
-     */
+    /** When enabled, deployment protection settings require stricter permissions (owner-only). */
     data class UpdateTeamStrictDeploymentProtectionSettings(
-        /**
-         * Enable or disable strict deployment protection settings.
-         */
+        /** Enable or disable strict deployment protection settings. */
         val enabled: Boolean
     ) : SdkResource()
 
-    /**
-     * When enabled, creating shareable links requires Owner role.
-     */
+    /** When enabled, creating shareable links requires Owner role. */
     data class UpdateTeamStrictShareableLinks(
-        /**
-         * Enable or disable requiring Owner role to create shareable links.
-         */
+        /** Enable or disable requiring Owner role to create shareable links. */
         val enabled: Boolean
     ) : SdkResource()
 
@@ -558,139 +409,90 @@ object Teams {
      * When enabled, adding, changing, or removing project password protection requires Owner role.
      */
     data class UpdateTeamStrictPasswordProtectionSettings(
-        /**
-         * Enable or disable requiring Owner role to change project password protection.
-         */
+        /** Enable or disable requiring Owner role to change project password protection. */
         val enabled: Boolean
     ) : SdkResource()
 
-    /**
-     * When enabled, creating and managing connectors requires Owner role.
-     */
+    /** When enabled, creating and managing connectors requires Owner role. */
     data class UpdateTeamStrictConnectors(
-        /**
-         * Enable or disable requiring Owner role to manage connectors.
-         */
+        /** Enable or disable requiring Owner role to manage connectors. */
         val enabled: Boolean
     ) : SdkResource()
 
-    /**
-     * Build machine configuration.
-     */
+    /** Build machine configuration. */
     data class UpdateTeamResourceConfigBuildMachine(
-        /**
-         * Default build machine type for new builds: standard, enhanced, turbo, or elastic.
-         */
+        /** Default build machine type for new builds: standard, enhanced, turbo, or elastic. */
         val default: UpdateTeamResourceConfigBuildMachineDefaultEnum? = null
     ) : SdkResource()
 
-    /**
-     * Resource configuration for the team.
-     */
+    /** Resource configuration for the team. */
     data class UpdateTeamResourceConfig(
-        /**
-         * Build machine configuration.
-         */
+        /** Build machine configuration. */
         val buildMachine: UpdateTeamResourceConfigBuildMachine? = null
     ) : SdkResource()
 
-    /**
-     * A paginated list of teams.
-     */
+    /** A paginated list of teams. */
     data class ListTeamsResponse(
         /**
-         * This object contains information related to the pagination of the current request, including the necessary
-         * parameters to get the next or previous page of data.
+         * This object contains information related to the pagination of the current request,
+         * including the necessary parameters to get the next or previous page of data.
          */
         val pagination: Pagination,
-        val teams: List<ListTeamsResponseTeamsItem>
+        val teams: List<ListTeamsResponseTeamsItem>,
     ) : SdkResource()
 
     data class CreateTeamAttributionUtm(
-        /**
-         * UTM source
-         */
+        /** UTM source */
         val utmSource: String? = null,
-        /**
-         * UTM medium
-         */
+        /** UTM medium */
         val utmMedium: String? = null,
-        /**
-         * UTM campaign
-         */
+        /** UTM campaign */
         val utmCampaign: String? = null,
-        /**
-         * UTM term
-         */
-        val utmTerm: String? = null
+        /** UTM term */
+        val utmTerm: String? = null,
     ) : SdkResource()
 
-    /**
-     * Attribution information for the session or current page
-     */
+    /** Attribution information for the session or current page */
     data class CreateTeamAttribution(
-        /**
-         * Session referrer
-         */
+        /** Session referrer */
         val sessionReferrer: String? = null,
-        /**
-         * Session landing page
-         */
+        /** Session landing page */
         val landingPage: String? = null,
-        /**
-         * Referrer to the signup page
-         */
+        /** Referrer to the signup page */
         val pageBeforeConversionPage: String? = null,
-        val utm: CreateTeamAttributionUtm? = null
+        val utm: CreateTeamAttributionUtm? = null,
     ) : SdkResource()
 
-    /**
-     * The team was created successfully
-     */
+    /** The team was created successfully */
     data class CreateTeamResponse(
-        /**
-         * Id of the created team
-         */
+        /** Id of the created team */
         val id: String,
-        val slug: String
-    ) : SdkResource()
-
-    data class PostTeamDsyncRolesResponse(
-        val ok: Boolean
-    ) : SdkResource()
-
-    /**
-     * An object describing the reason why the team is being deleted.
-     */
-    data class DeleteTeamReasonsItem(
-        /**
-         * Idenitifier slug of the reason why the team is being deleted.
-         */
         val slug: String,
-        /**
-         * Description of the reason why the team is being deleted.
-         */
-        val description: String
     ) : SdkResource()
 
-    /**
-     * The Team was successfully deleted
-     */
+    data class PostTeamDsyncRolesResponse(val ok: Boolean) : SdkResource()
+
+    /** An object describing the reason why the team is being deleted. */
+    data class DeleteTeamReasonsItem(
+        /** Idenitifier slug of the reason why the team is being deleted. */
+        val slug: String,
+        /** Description of the reason why the team is being deleted. */
+        val description: String,
+    ) : SdkResource()
+
+    /** The Team was successfully deleted */
     data class DeleteTeamResponse(
-        /**
-         * The ID of the deleted Team
-         */
+        /** The ID of the deleted Team */
         val id: String,
         /**
-         * Signifies whether the default team update has failed, when newDefaultTeamId is provided in request query.
+         * Signifies whether the default team update has failed, when newDefaultTeamId is provided
+         * in request query.
          */
-        val newDefaultTeamIdError: Boolean? = null
+        val newDefaultTeamIdError: Boolean? = null,
     ) : SdkResource()
 
     data class DeleteTeamInviteCodeResponse(
-        /**
-         * ID of the team.
-         */
+        /** ID of the team. */
         val id: String
     ) : SdkResource()
 
@@ -699,7 +501,7 @@ object Teams {
         val enablePolyrepoBranchRouting: Boolean? = null,
         val fallbackEnvironment: String? = null,
         val name: String? = null,
-        val slug: String? = null
+        val slug: String? = null,
     ) : SdkResource()
 
     data class UpdateMicrofrontendsGroupResponse(
@@ -707,9 +509,9 @@ object Teams {
     ) : SdkResource()
 
     /**
-     * Lists team members and pending email invitations for the specified team. Use the query filters to search members,
-     * select a team role, or restrict results by membership timestamps or project eligibility. The response includes
-     * pagination metadata for navigating the results.
+     * Lists team members and pending email invitations for the specified team. Use the query
+     * filters to search members, select a team role, or restrict results by membership timestamps
+     * or project eligibility. The response includes pagination metadata for navigating the results.
      */
     suspend fun getTeamMembers(
         clientConfig: ClientConfig,
@@ -722,7 +524,7 @@ object Teams {
         excludeProject: String? = null,
         eligibleMembersForProjectId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): GetTeamMembersResponse =
         dev.octri.showcase.vercel.methods.TeamsGetTeamMembersOperation.getTeamMembers(
             clientConfig,
@@ -739,9 +541,9 @@ object Teams {
         )
 
     /**
-     * Lists team members and pending email invitations for the specified team. Use the query filters to search members,
-     * select a team role, or restrict results by membership timestamps or project eligibility. The response includes
-     * pagination metadata for navigating the results.
+     * Lists team members and pending email invitations for the specified team. Use the query
+     * filters to search members, select a team role, or restrict results by membership timestamps
+     * or project eligibility. The response includes pagination metadata for navigating the results.
      */
     suspend fun getTeamMembersWithRawResponse(
         clientConfig: ClientConfig,
@@ -754,26 +556,28 @@ object Teams {
         excludeProject: String? = null,
         eligibleMembersForProjectId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<GetTeamMembersResponse> =
-        dev.octri.showcase.vercel.methods.TeamsGetTeamMembersOperation.getTeamMembersWithRawResponse(
-            clientConfig,
-            teamId,
-            limit,
-            since,
-            until,
-            search,
-            role,
-            excludeProject,
-            eligibleMembersForProjectId,
-            slug,
-            options,
-        )
+        dev.octri.showcase.vercel.methods.TeamsGetTeamMembersOperation
+            .getTeamMembersWithRawResponse(
+                clientConfig,
+                teamId,
+                limit,
+                since,
+                until,
+                search,
+                role,
+                excludeProject,
+                eligibleMembersForProjectId,
+                slug,
+                options,
+            )
 
     /**
-     * Iterates through all pages: Lists team members and pending email invitations for the specified team. Use the
-     * query filters to search members, select a team role, or restrict results by membership timestamps or project
-     * eligibility. The response includes pagination metadata for navigating the results.
+     * Iterates through all pages: Lists team members and pending email invitations for the
+     * specified team. Use the query filters to search members, select a team role, or restrict
+     * results by membership timestamps or project eligibility. The response includes pagination
+     * metadata for navigating the results.
      */
     fun getTeamMembersPaginated(
         clientConfig: ClientConfig,
@@ -786,7 +590,7 @@ object Teams {
         excludeProject: String? = null,
         eligibleMembersForProjectId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<GetTeamMembersResponseEmailInviteCodesItem> =
         dev.octri.showcase.vercel.methods.TeamsGetTeamMembersOperation.getTeamMembersPaginated(
             clientConfig,
@@ -803,9 +607,9 @@ object Teams {
         )
 
     /**
-     * Lists team members and pending email invitations for the specified team. Use the query filters to search members,
-     * select a team role, or restrict results by membership timestamps or project eligibility. The response includes
-     * pagination metadata for navigating the results.
+     * Lists team members and pending email invitations for the specified team. Use the query
+     * filters to search members, select a team role, or restrict results by membership timestamps
+     * or project eligibility. The response includes pagination metadata for navigating the results.
      */
     fun getTeamMembersPages(
         clientConfig: ClientConfig,
@@ -818,7 +622,7 @@ object Teams {
         excludeProject: String? = null,
         eligibleMembersForProjectId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<GetTeamMembersResponse, GetTeamMembersResponseEmailInviteCodesItem>> =
         dev.octri.showcase.vercel.methods.TeamsGetTeamMembersOperation.getTeamMembersPages(
             clientConfig,
@@ -835,15 +639,16 @@ object Teams {
         )
 
     /**
-     * Invites one or more users to join the specified team by email. Each invitation requires an `email`; you can also
-     * assign a team role and project-specific roles. The authenticated user must be an `OWNER` to invite members.
+     * Invites one or more users to join the specified team by email. Each invitation requires an
+     * `email`; you can also assign a team role and project-specific roles. The authenticated user
+     * must be an `OWNER` to invite members.
      */
     suspend fun inviteUserToTeam(
         clientConfig: ClientConfig,
         teamId: String,
         slug: String? = null,
         body: List<InviteUserToTeamItem>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): InvitedTeamMember =
         dev.octri.showcase.vercel.methods.TeamsInviteUserToTeamOperation.inviteUserToTeam(
             clientConfig,
@@ -854,34 +659,37 @@ object Teams {
         )
 
     /**
-     * Invites one or more users to join the specified team by email. Each invitation requires an `email`; you can also
-     * assign a team role and project-specific roles. The authenticated user must be an `OWNER` to invite members.
+     * Invites one or more users to join the specified team by email. Each invitation requires an
+     * `email`; you can also assign a team role and project-specific roles. The authenticated user
+     * must be an `OWNER` to invite members.
      */
     suspend fun inviteUserToTeamWithRawResponse(
         clientConfig: ClientConfig,
         teamId: String,
         slug: String? = null,
         body: List<InviteUserToTeamItem>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<InvitedTeamMember> =
-        dev.octri.showcase.vercel.methods.TeamsInviteUserToTeamOperation.inviteUserToTeamWithRawResponse(
-            clientConfig,
-            teamId,
-            slug,
-            body,
-            options,
-        )
+        dev.octri.showcase.vercel.methods.TeamsInviteUserToTeamOperation
+            .inviteUserToTeamWithRawResponse(
+                clientConfig,
+                teamId,
+                slug,
+                body,
+                options,
+            )
 
     /**
-     * Submits a request for the authenticated user to join the specified team. Include `joinedFrom.origin` to identify
-     * where the request originated, and provide the relevant repository or Git account details when applicable. A team
-     * owner must approve the request, and no more than 100 users can have pending access requests at the same time.
+     * Submits a request for the authenticated user to join the specified team. Include
+     * `joinedFrom.origin` to identify where the request originated, and provide the relevant
+     * repository or Git account details when applicable. A team owner must approve the request, and
+     * no more than 100 users can have pending access requests at the same time.
      */
     suspend fun requestAccessToTeam(
         clientConfig: ClientConfig,
         teamId: String,
         joinedFrom: RequestAccessToTeamJoinedFrom,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): RequestAccessToTeamResponse =
         dev.octri.showcase.vercel.methods.TeamsRequestAccessToTeamOperation.requestAccessToTeam(
             clientConfig,
@@ -891,33 +699,35 @@ object Teams {
         )
 
     /**
-     * Submits a request for the authenticated user to join the specified team. Include `joinedFrom.origin` to identify
-     * where the request originated, and provide the relevant repository or Git account details when applicable. A team
-     * owner must approve the request, and no more than 100 users can have pending access requests at the same time.
+     * Submits a request for the authenticated user to join the specified team. Include
+     * `joinedFrom.origin` to identify where the request originated, and provide the relevant
+     * repository or Git account details when applicable. A team owner must approve the request, and
+     * no more than 100 users can have pending access requests at the same time.
      */
     suspend fun requestAccessToTeamWithRawResponse(
         clientConfig: ClientConfig,
         teamId: String,
         joinedFrom: RequestAccessToTeamJoinedFrom,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<RequestAccessToTeamResponse> =
-        dev.octri.showcase.vercel.methods.TeamsRequestAccessToTeamOperation.requestAccessToTeamWithRawResponse(
-            clientConfig,
-            teamId,
-            joinedFrom,
-            options,
-        )
+        dev.octri.showcase.vercel.methods.TeamsRequestAccessToTeamOperation
+            .requestAccessToTeamWithRawResponse(
+                clientConfig,
+                teamId,
+                joinedFrom,
+                options,
+            )
 
     /**
-     * Retrieves the status of a user's request to join a team. Use `userId` to identify whose request to check; the
-     * endpoint returns the authenticated user's status when that path segment is not provided. A declined request is
-     * reported as not found.
+     * Retrieves the status of a user's request to join a team. Use `userId` to identify whose
+     * request to check; the endpoint returns the authenticated user's status when that path segment
+     * is not provided. A declined request is reported as not found.
      */
     suspend fun getTeamAccessRequest(
         clientConfig: ClientConfig,
         userId: String,
         teamId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): GetTeamAccessRequestResponse =
         dev.octri.showcase.vercel.methods.TeamsGetTeamAccessRequestOperation.getTeamAccessRequest(
             clientConfig,
@@ -927,33 +737,34 @@ object Teams {
         )
 
     /**
-     * Retrieves the status of a user's request to join a team. Use `userId` to identify whose request to check; the
-     * endpoint returns the authenticated user's status when that path segment is not provided. A declined request is
-     * reported as not found.
+     * Retrieves the status of a user's request to join a team. Use `userId` to identify whose
+     * request to check; the endpoint returns the authenticated user's status when that path segment
+     * is not provided. A declined request is reported as not found.
      */
     suspend fun getTeamAccessRequestWithRawResponse(
         clientConfig: ClientConfig,
         userId: String,
         teamId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<GetTeamAccessRequestResponse> =
-        dev.octri.showcase.vercel.methods.TeamsGetTeamAccessRequestOperation.getTeamAccessRequestWithRawResponse(
-            clientConfig,
-            userId,
-            teamId,
-            options,
-        )
+        dev.octri.showcase.vercel.methods.TeamsGetTeamAccessRequestOperation
+            .getTeamAccessRequestWithRawResponse(
+                clientConfig,
+                userId,
+                teamId,
+                options,
+            )
 
     /**
-     * Joins the authenticated user to a team using the team identifier and, when applicable, an invite code. Include
-     * `inviteCode` in the request body when joining with a code. The response identifies the team the user joined and
-     * the source of the join.
+     * Joins the authenticated user to a team using the team identifier and, when applicable, an
+     * invite code. Include `inviteCode` in the request body when joining with a code. The response
+     * identifies the team the user joined and the source of the join.
      */
     suspend fun joinTeam(
         clientConfig: ClientConfig,
         teamId: String,
         inviteCode: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): JoinTeamResponse =
         dev.octri.showcase.vercel.methods.TeamsJoinTeamOperation.joinTeam(
             clientConfig,
@@ -963,15 +774,15 @@ object Teams {
         )
 
     /**
-     * Joins the authenticated user to a team using the team identifier and, when applicable, an invite code. Include
-     * `inviteCode` in the request body when joining with a code. The response identifies the team the user joined and
-     * the source of the join.
+     * Joins the authenticated user to a team using the team identifier and, when applicable, an
+     * invite code. Include `inviteCode` in the request body when joining with a code. The response
+     * identifies the team the user joined and the source of the join.
      */
     suspend fun joinTeamWithRawResponse(
         clientConfig: ClientConfig,
         teamId: String,
         inviteCode: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<JoinTeamResponse> =
         dev.octri.showcase.vercel.methods.TeamsJoinTeamOperation.joinTeamWithRawResponse(
             clientConfig,
@@ -981,9 +792,10 @@ object Teams {
         )
 
     /**
-     * Updates a member's membership on the specified team, including their team role, permissions, or project roles.
-     * You can also confirm an unconfirmed member by setting `confirmed` to `true`. The authenticated user must be a
-     * team owner, except when disconnecting their own SAML connection.
+     * Updates a member's membership on the specified team, including their team role, permissions,
+     * or project roles. You can also confirm an unconfirmed member by setting `confirmed` to
+     * `true`. The authenticated user must be a team owner, except when disconnecting their own SAML
+     * connection.
      */
     suspend fun updateTeamMember(
         clientConfig: ClientConfig,
@@ -994,7 +806,7 @@ object Teams {
         teamPermissions: List<UpdateTeamMemberTeamPermissionsItemEnum>? = null,
         projects: List<UpdateTeamMemberProjectsItem>? = null,
         joinedFrom: UpdateTeamMemberJoinedFrom? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): UpdateTeamMemberResponse =
         dev.octri.showcase.vercel.methods.TeamsUpdateTeamMemberOperation.updateTeamMember(
             clientConfig,
@@ -1009,9 +821,10 @@ object Teams {
         )
 
     /**
-     * Updates a member's membership on the specified team, including their team role, permissions, or project roles.
-     * You can also confirm an unconfirmed member by setting `confirmed` to `true`. The authenticated user must be a
-     * team owner, except when disconnecting their own SAML connection.
+     * Updates a member's membership on the specified team, including their team role, permissions,
+     * or project roles. You can also confirm an unconfirmed member by setting `confirmed` to
+     * `true`. The authenticated user must be a team owner, except when disconnecting their own SAML
+     * connection.
      */
     suspend fun updateTeamMemberWithRawResponse(
         clientConfig: ClientConfig,
@@ -1022,31 +835,33 @@ object Teams {
         teamPermissions: List<UpdateTeamMemberTeamPermissionsItemEnum>? = null,
         projects: List<UpdateTeamMemberProjectsItem>? = null,
         joinedFrom: UpdateTeamMemberJoinedFrom? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<UpdateTeamMemberResponse> =
-        dev.octri.showcase.vercel.methods.TeamsUpdateTeamMemberOperation.updateTeamMemberWithRawResponse(
-            clientConfig,
-            uid,
-            teamId,
-            confirmed,
-            role,
-            teamPermissions,
-            projects,
-            joinedFrom,
-            options,
-        )
+        dev.octri.showcase.vercel.methods.TeamsUpdateTeamMemberOperation
+            .updateTeamMemberWithRawResponse(
+                clientConfig,
+                uid,
+                teamId,
+                confirmed,
+                role,
+                teamPermissions,
+                projects,
+                joinedFrom,
+                options,
+            )
 
     /**
-     * Removes a member from a team, dismisses a user's access request, or lets a member leave the team. Use
-     * `newDefaultTeamId` to set a replacement default team for the user. Directory Sync members can be removed when
-     * their directory email is absent or does not match a primary or verified secondary email.
+     * Removes a member from a team, dismisses a user's access request, or lets a member leave the
+     * team. Use `newDefaultTeamId` to set a replacement default team for the user. Directory Sync
+     * members can be removed when their directory email is absent or does not match a primary or
+     * verified secondary email.
      */
     suspend fun removeTeamMember(
         clientConfig: ClientConfig,
         uid: String,
         teamId: String,
         newDefaultTeamId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): RemoveTeamMemberResponse =
         dev.octri.showcase.vercel.methods.TeamsRemoveTeamMemberOperation.removeTeamMember(
             clientConfig,
@@ -1057,34 +872,37 @@ object Teams {
         )
 
     /**
-     * Removes a member from a team, dismisses a user's access request, or lets a member leave the team. Use
-     * `newDefaultTeamId` to set a replacement default team for the user. Directory Sync members can be removed when
-     * their directory email is absent or does not match a primary or verified secondary email.
+     * Removes a member from a team, dismisses a user's access request, or lets a member leave the
+     * team. Use `newDefaultTeamId` to set a replacement default team for the user. Directory Sync
+     * members can be removed when their directory email is absent or does not match a primary or
+     * verified secondary email.
      */
     suspend fun removeTeamMemberWithRawResponse(
         clientConfig: ClientConfig,
         uid: String,
         teamId: String,
         newDefaultTeamId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<RemoveTeamMemberResponse> =
-        dev.octri.showcase.vercel.methods.TeamsRemoveTeamMemberOperation.removeTeamMemberWithRawResponse(
-            clientConfig,
-            uid,
-            teamId,
-            newDefaultTeamId,
-            options,
-        )
+        dev.octri.showcase.vercel.methods.TeamsRemoveTeamMemberOperation
+            .removeTeamMemberWithRawResponse(
+                clientConfig,
+                uid,
+                teamId,
+                newDefaultTeamId,
+                options,
+            )
 
     /**
-     * Retrieves information about the specified team, including its billing plan, creation details, and team
-     * configuration. Use the team identifier to select the team; you can also supply its slug as request context.
+     * Retrieves information about the specified team, including its billing plan, creation details,
+     * and team configuration. Use the team identifier to select the team; you can also supply its
+     * slug as request context.
      */
     suspend fun getTeams(
         clientConfig: ClientConfig,
         teamId: String,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Team =
         dev.octri.showcase.vercel.methods.TeamsGetTeamsOperation.getTeams(
             clientConfig,
@@ -1094,14 +912,15 @@ object Teams {
         )
 
     /**
-     * Retrieves information about the specified team, including its billing plan, creation details, and team
-     * configuration. Use the team identifier to select the team; you can also supply its slug as request context.
+     * Retrieves information about the specified team, including its billing plan, creation details,
+     * and team configuration. Use the team identifier to select the team; you can also supply its
+     * slug as request context.
      */
     suspend fun getTeamsWithRawResponse(
         clientConfig: ClientConfig,
         teamId: String,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Team> =
         dev.octri.showcase.vercel.methods.TeamsGetTeamsOperation.getTeamsWithRawResponse(
             clientConfig,
@@ -1111,9 +930,9 @@ object Teams {
         )
 
     /**
-     * Updates the specified team's information using the fields supplied in the request body. Include only the team
-     * properties you want to change, such as its name, slug, avatar, or feedback settings. The authenticated user must
-     * be a team owner to update the team.
+     * Updates the specified team's information using the fields supplied in the request body.
+     * Include only the team properties you want to change, such as its name, slug, avatar, or
+     * feedback settings. The authenticated user must be a team owner to update the team.
      */
     suspend fun updateTeam(
         clientConfig: ClientConfig,
@@ -1148,7 +967,7 @@ object Teams {
         nsnbConfig: UpdateTeamRequestNsnbConfig? = null,
         defaultProjectJobs: UpdateTeamRequestDefaultProjectJobs? = null,
         resourceConfig: UpdateTeamResourceConfig? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Team =
         dev.octri.showcase.vercel.methods.TeamsUpdateTeamOperation.updateTeam(
             clientConfig,
@@ -1187,9 +1006,9 @@ object Teams {
         )
 
     /**
-     * Updates the specified team's information using the fields supplied in the request body. Include only the team
-     * properties you want to change, such as its name, slug, avatar, or feedback settings. The authenticated user must
-     * be a team owner to update the team.
+     * Updates the specified team's information using the fields supplied in the request body.
+     * Include only the team properties you want to change, such as its name, slug, avatar, or
+     * feedback settings. The authenticated user must be a team owner to update the team.
      */
     suspend fun updateTeamWithRawResponse(
         clientConfig: ClientConfig,
@@ -1224,7 +1043,7 @@ object Teams {
         nsnbConfig: UpdateTeamRequestNsnbConfig? = null,
         defaultProjectJobs: UpdateTeamRequestDefaultProjectJobs? = null,
         resourceConfig: UpdateTeamResourceConfig? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Team> =
         dev.octri.showcase.vercel.methods.TeamsUpdateTeamOperation.updateTeamWithRawResponse(
             clientConfig,
@@ -1263,15 +1082,15 @@ object Teams {
         )
 
     /**
-     * Lists teams that the authenticated user belongs to, with pagination metadata. Use `limit` to cap the number of
-     * teams and `since` or `until` to filter by creation time in milliseconds.
+     * Lists teams that the authenticated user belongs to, with pagination metadata. Use `limit` to
+     * cap the number of teams and `since` or `until` to filter by creation time in milliseconds.
      */
     suspend fun listTeams(
         clientConfig: ClientConfig,
         limit: Double? = null,
         since: Double? = null,
         until: Double? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ListTeamsResponse =
         dev.octri.showcase.vercel.methods.TeamsListTeamsOperation.listTeams(
             clientConfig,
@@ -1282,15 +1101,15 @@ object Teams {
         )
 
     /**
-     * Lists teams that the authenticated user belongs to, with pagination metadata. Use `limit` to cap the number of
-     * teams and `since` or `until` to filter by creation time in milliseconds.
+     * Lists teams that the authenticated user belongs to, with pagination metadata. Use `limit` to
+     * cap the number of teams and `since` or `until` to filter by creation time in milliseconds.
      */
     suspend fun listTeamsWithRawResponse(
         clientConfig: ClientConfig,
         limit: Double? = null,
         since: Double? = null,
         until: Double? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ListTeamsResponse> =
         dev.octri.showcase.vercel.methods.TeamsListTeamsOperation.listTeamsWithRawResponse(
             clientConfig,
@@ -1301,15 +1120,16 @@ object Teams {
         )
 
     /**
-     * Iterates through all pages: Lists teams that the authenticated user belongs to, with pagination metadata. Use
-     * `limit` to cap the number of teams and `since` or `until` to filter by creation time in milliseconds.
+     * Iterates through all pages: Lists teams that the authenticated user belongs to, with
+     * pagination metadata. Use `limit` to cap the number of teams and `since` or `until` to filter
+     * by creation time in milliseconds.
      */
     fun listTeamsPaginated(
         clientConfig: ClientConfig,
         limit: Double? = null,
         since: Double? = null,
         until: Double? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<ListTeamsResponseTeamsItem> =
         dev.octri.showcase.vercel.methods.TeamsListTeamsOperation.listTeamsPaginated(
             clientConfig,
@@ -1320,15 +1140,15 @@ object Teams {
         )
 
     /**
-     * Lists teams that the authenticated user belongs to, with pagination metadata. Use `limit` to cap the number of
-     * teams and `since` or `until` to filter by creation time in milliseconds.
+     * Lists teams that the authenticated user belongs to, with pagination metadata. Use `limit` to
+     * cap the number of teams and `since` or `until` to filter by creation time in milliseconds.
      */
     fun listTeamsPages(
         clientConfig: ClientConfig,
         limit: Double? = null,
         since: Double? = null,
         until: Double? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<ListTeamsResponse, ListTeamsResponseTeamsItem>> =
         dev.octri.showcase.vercel.methods.TeamsListTeamsOperation.listTeamsPages(
             clientConfig,
@@ -1339,16 +1159,16 @@ object Teams {
         )
 
     /**
-     * Creates a new team under the authenticated user's account. Supply `slug` and optionally `name`; the team name is
-     * generated from the slug when you omit `name`. A successful response includes the created team's identifier and
-     * slug.
+     * Creates a new team under the authenticated user's account. Supply `slug` and optionally
+     * `name`; the team name is generated from the slug when you omit `name`. A successful response
+     * includes the created team's identifier and slug.
      */
     suspend fun createTeam(
         clientConfig: ClientConfig,
         slug: String,
         name: String? = null,
         attribution: CreateTeamAttribution? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CreateTeamResponse =
         dev.octri.showcase.vercel.methods.TeamsCreateTeamOperation.createTeam(
             clientConfig,
@@ -1359,16 +1179,16 @@ object Teams {
         )
 
     /**
-     * Creates a new team under the authenticated user's account. Supply `slug` and optionally `name`; the team name is
-     * generated from the slug when you omit `name`. A successful response includes the created team's identifier and
-     * slug.
+     * Creates a new team under the authenticated user's account. Supply `slug` and optionally
+     * `name`; the team name is generated from the slug when you omit `name`. A successful response
+     * includes the created team's identifier and slug.
      */
     suspend fun createTeamWithRawResponse(
         clientConfig: ClientConfig,
         slug: String,
         name: String? = null,
         attribution: CreateTeamAttribution? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<CreateTeamResponse> =
         dev.octri.showcase.vercel.methods.TeamsCreateTeamOperation.createTeamWithRawResponse(
             clientConfig,
@@ -1379,15 +1199,16 @@ object Teams {
         )
 
     /**
-     * Updates Directory Sync role mappings for a team, associating directory groups with team roles or access groups.
-     * Identify the team with `teamId` or `slug` and provide the mappings in `roles`.
+     * Updates Directory Sync role mappings for a team, associating directory groups with team roles
+     * or access groups. Identify the team with `teamId` or `slug` and provide the mappings in
+     * `roles`.
      */
     suspend fun postTeamDsyncRoles(
         clientConfig: ClientConfig,
         teamId: String,
         roles: Map<String, PostTeamDsyncRolesBodyRolesValue>,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): PostTeamDsyncRolesResponse =
         dev.octri.showcase.vercel.methods.TeamsPostTeamDsyncRolesOperation.postTeamDsyncRoles(
             clientConfig,
@@ -1398,28 +1219,30 @@ object Teams {
         )
 
     /**
-     * Updates Directory Sync role mappings for a team, associating directory groups with team roles or access groups.
-     * Identify the team with `teamId` or `slug` and provide the mappings in `roles`.
+     * Updates Directory Sync role mappings for a team, associating directory groups with team roles
+     * or access groups. Identify the team with `teamId` or `slug` and provide the mappings in
+     * `roles`.
      */
     suspend fun postTeamDsyncRolesWithRawResponse(
         clientConfig: ClientConfig,
         teamId: String,
         roles: Map<String, PostTeamDsyncRolesBodyRolesValue>,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<PostTeamDsyncRolesResponse> =
-        dev.octri.showcase.vercel.methods.TeamsPostTeamDsyncRolesOperation.postTeamDsyncRolesWithRawResponse(
-            clientConfig,
-            teamId,
-            roles,
-            slug,
-            options,
-        )
+        dev.octri.showcase.vercel.methods.TeamsPostTeamDsyncRolesOperation
+            .postTeamDsyncRolesWithRawResponse(
+                clientConfig,
+                teamId,
+                roles,
+                slug,
+                options,
+            )
 
     /**
-     * Deletes a team under the authenticated user's account. Identify the team with `teamId` and optionally provide
-     * `newDefaultTeamId` to select a replacement default team. Enterprise teams can be deleted only in test billing
-     * mode and when they are not linked to an organization.
+     * Deletes a team under the authenticated user's account. Identify the team with `teamId` and
+     * optionally provide `newDefaultTeamId` to select a replacement default team. Enterprise teams
+     * can be deleted only in test billing mode and when they are not linked to an organization.
      */
     suspend fun deleteTeam(
         clientConfig: ClientConfig,
@@ -1427,7 +1250,7 @@ object Teams {
         newDefaultTeamId: String? = null,
         slug: String? = null,
         reasons: List<DeleteTeamReasonsItem>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): DeleteTeamResponse =
         dev.octri.showcase.vercel.methods.TeamsDeleteTeamOperation.deleteTeam(
             clientConfig,
@@ -1439,9 +1262,9 @@ object Teams {
         )
 
     /**
-     * Deletes a team under the authenticated user's account. Identify the team with `teamId` and optionally provide
-     * `newDefaultTeamId` to select a replacement default team. Enterprise teams can be deleted only in test billing
-     * mode and when they are not linked to an organization.
+     * Deletes a team under the authenticated user's account. Identify the team with `teamId` and
+     * optionally provide `newDefaultTeamId` to select a replacement default team. Enterprise teams
+     * can be deleted only in test billing mode and when they are not linked to an organization.
      */
     suspend fun deleteTeamWithRawResponse(
         clientConfig: ClientConfig,
@@ -1449,7 +1272,7 @@ object Teams {
         newDefaultTeamId: String? = null,
         slug: String? = null,
         reasons: List<DeleteTeamReasonsItem>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<DeleteTeamResponse> =
         dev.octri.showcase.vercel.methods.TeamsDeleteTeamOperation.deleteTeamWithRawResponse(
             clientConfig,
@@ -1461,13 +1284,14 @@ object Teams {
         )
 
     /**
-     * Deletes an active team invite code. Use `teamId` and `inviteId` to identify the team and invite code to remove.
+     * Deletes an active team invite code. Use `teamId` and `inviteId` to identify the team and
+     * invite code to remove.
      */
     suspend fun deleteTeamInviteCode(
         clientConfig: ClientConfig,
         inviteId: String,
         teamId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): DeleteTeamInviteCodeResponse =
         dev.octri.showcase.vercel.methods.TeamsDeleteTeamInviteCodeOperation.deleteTeamInviteCode(
             clientConfig,
@@ -1477,24 +1301,27 @@ object Teams {
         )
 
     /**
-     * Deletes an active team invite code. Use `teamId` and `inviteId` to identify the team and invite code to remove.
+     * Deletes an active team invite code. Use `teamId` and `inviteId` to identify the team and
+     * invite code to remove.
      */
     suspend fun deleteTeamInviteCodeWithRawResponse(
         clientConfig: ClientConfig,
         inviteId: String,
         teamId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<DeleteTeamInviteCodeResponse> =
-        dev.octri.showcase.vercel.methods.TeamsDeleteTeamInviteCodeOperation.deleteTeamInviteCodeWithRawResponse(
-            clientConfig,
-            inviteId,
-            teamId,
-            options,
-        )
+        dev.octri.showcase.vercel.methods.TeamsDeleteTeamInviteCodeOperation
+            .deleteTeamInviteCodeWithRawResponse(
+                clientConfig,
+                inviteId,
+                teamId,
+                options,
+            )
 
     /**
-     * Updates the settings of a microfrontends group in a team. Supply any of `name`, `fallbackEnvironment`, or
-     * `enablePolyrepoBranchRouting` to change that setting; fields you omit are not specified for update.
+     * Updates the settings of a microfrontends group in a team. Supply any of `name`,
+     * `fallbackEnvironment`, or `enablePolyrepoBranchRouting` to change that setting; fields you
+     * omit are not specified for update.
      */
     suspend fun updateMicrofrontendsGroup(
         clientConfig: ClientConfig,
@@ -1504,22 +1331,24 @@ object Teams {
         name: String? = null,
         fallbackEnvironment: String? = null,
         enablePolyrepoBranchRouting: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): UpdateMicrofrontendsGroupResponse =
-        dev.octri.showcase.vercel.methods.TeamsUpdateMicrofrontendsGroupOperation.updateMicrofrontendsGroup(
-            clientConfig,
-            groupId,
-            teamId,
-            slug,
-            name,
-            fallbackEnvironment,
-            enablePolyrepoBranchRouting,
-            options,
-        )
+        dev.octri.showcase.vercel.methods.TeamsUpdateMicrofrontendsGroupOperation
+            .updateMicrofrontendsGroup(
+                clientConfig,
+                groupId,
+                teamId,
+                slug,
+                name,
+                fallbackEnvironment,
+                enablePolyrepoBranchRouting,
+                options,
+            )
 
     /**
-     * Updates the settings of a microfrontends group in a team. Supply any of `name`, `fallbackEnvironment`, or
-     * `enablePolyrepoBranchRouting` to change that setting; fields you omit are not specified for update.
+     * Updates the settings of a microfrontends group in a team. Supply any of `name`,
+     * `fallbackEnvironment`, or `enablePolyrepoBranchRouting` to change that setting; fields you
+     * omit are not specified for update.
      */
     suspend fun updateMicrofrontendsGroupWithRawResponse(
         clientConfig: ClientConfig,
@@ -1529,54 +1358,57 @@ object Teams {
         name: String? = null,
         fallbackEnvironment: String? = null,
         enablePolyrepoBranchRouting: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<UpdateMicrofrontendsGroupResponse> =
-        dev.octri.showcase.vercel.methods.TeamsUpdateMicrofrontendsGroupOperation.updateMicrofrontendsGroupWithRawResponse(
-            clientConfig,
-            groupId,
-            teamId,
-            slug,
-            name,
-            fallbackEnvironment,
-            enablePolyrepoBranchRouting,
-            options,
-        )
+        dev.octri.showcase.vercel.methods.TeamsUpdateMicrofrontendsGroupOperation
+            .updateMicrofrontendsGroupWithRawResponse(
+                clientConfig,
+                groupId,
+                teamId,
+                slug,
+                name,
+                fallbackEnvironment,
+                enablePolyrepoBranchRouting,
+                options,
+            )
 
     /**
-     * Deletes a microfrontends group from the team associated with its group identifier. Use `groupId` and `teamId` to
-     * identify the group and team.
+     * Deletes a microfrontends group from the team associated with its group identifier. Use
+     * `groupId` and `teamId` to identify the group and team.
      */
     suspend fun deleteMicrofrontendsGroup(
         clientConfig: ClientConfig,
         groupId: String,
         teamId: String,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Map<String, Any> =
-        dev.octri.showcase.vercel.methods.TeamsDeleteMicrofrontendsGroupOperation.deleteMicrofrontendsGroup(
-            clientConfig,
-            groupId,
-            teamId,
-            slug,
-            options,
-        )
+        dev.octri.showcase.vercel.methods.TeamsDeleteMicrofrontendsGroupOperation
+            .deleteMicrofrontendsGroup(
+                clientConfig,
+                groupId,
+                teamId,
+                slug,
+                options,
+            )
 
     /**
-     * Deletes a microfrontends group from the team associated with its group identifier. Use `groupId` and `teamId` to
-     * identify the group and team.
+     * Deletes a microfrontends group from the team associated with its group identifier. Use
+     * `groupId` and `teamId` to identify the group and team.
      */
     suspend fun deleteMicrofrontendsGroupWithRawResponse(
         clientConfig: ClientConfig,
         groupId: String,
         teamId: String,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Map<String, Any>> =
-        dev.octri.showcase.vercel.methods.TeamsDeleteMicrofrontendsGroupOperation.deleteMicrofrontendsGroupWithRawResponse(
-            clientConfig,
-            groupId,
-            teamId,
-            slug,
-            options,
-        )
+        dev.octri.showcase.vercel.methods.TeamsDeleteMicrofrontendsGroupOperation
+            .deleteMicrofrontendsGroupWithRawResponse(
+                clientConfig,
+                groupId,
+                teamId,
+                slug,
+                options,
+            )
 }

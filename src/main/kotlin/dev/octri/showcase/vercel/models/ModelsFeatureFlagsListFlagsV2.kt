@@ -15,19 +15,24 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize
     use = JsonTypeInfo.Id.NAME,
     property = "typeName",
     visible = true,
-    defaultImpl = ListFlagsV2ResponseDataItem.Unknown::class
+    defaultImpl = ListFlagsV2ResponseDataItem.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = Flag::class, name = "flag"),
-    JsonSubTypes.Type(value = MarketplaceFlag::class, name = "marketplaceFlag")
+    JsonSubTypes.Type(value = MarketplaceFlag::class, name = "marketplaceFlag"),
 )
 sealed interface ListFlagsV2ResponseDataItem {
-    /** A [ListFlagsV2ResponseDataItem] whose `typeName` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : ListFlagsV2ResponseDataItem {
+    /**
+     * A [ListFlagsV2ResponseDataItem] whose `typeName` names no branch this SDK knows, kept as
+     * received.
+     */
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : ListFlagsV2ResponseDataItem {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("typeName").asText()
+        val tag: String
+            get() = raw.path("typeName").asText()
     }
 }

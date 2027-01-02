@@ -6,15 +6,14 @@ package dev.octri.showcase.vercel.models
 import com.fasterxml.jackson.annotation.JsonCreator
 import com.fasterxml.jackson.annotation.JsonValue
 
-/**
- * The delivery log format
- */
-class CreateConfigurableLogDrainDeliveryFormatEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The delivery log format */
+class CreateConfigurableLogDrainDeliveryFormatEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is CreateConfigurableLogDrainDeliveryFormatEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -23,16 +22,18 @@ class CreateConfigurableLogDrainDeliveryFormatEnum private constructor(
         @JvmField val NDJSON = CreateConfigurableLogDrainDeliveryFormatEnum("ndjson")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CreateConfigurableLogDrainDeliveryFormatEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CreateConfigurableLogDrainDeliveryFormatEnum(value)
     }
 }
 
-class CreateConfigurableLogDrainEnvironmentsItemEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class CreateConfigurableLogDrainEnvironmentsItemEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is CreateConfigurableLogDrainEnvironmentsItemEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -41,16 +42,18 @@ class CreateConfigurableLogDrainEnvironmentsItemEnum private constructor(
         @JvmField val PRODUCTION = CreateConfigurableLogDrainEnvironmentsItemEnum("production")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CreateConfigurableLogDrainEnvironmentsItemEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CreateConfigurableLogDrainEnvironmentsItemEnum(value)
     }
 }
 
-class CreateConfigurableLogDrainSourcesItemEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class CreateConfigurableLogDrainSourcesItemEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is CreateConfigurableLogDrainSourcesItemEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -63,134 +66,225 @@ class CreateConfigurableLogDrainSourcesItemEnum private constructor(
         @JvmField val FIREWALL = CreateConfigurableLogDrainSourcesItemEnum("firewall")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CreateConfigurableLogDrainSourcesItemEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CreateConfigurableLogDrainSourcesItemEnum(value)
     }
 }
 
-class GetConfigurableLogDrainResponseProjectsMetadataItemFrameworkEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class GetConfigurableLogDrainResponseProjectsMetadataItemFrameworkEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is GetConfigurableLogDrainResponseProjectsMetadataItemFrameworkEnum && value == other.value
+        other is GetConfigurableLogDrainResponseProjectsMetadataItemFrameworkEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val ACTIX_WEB = GetConfigurableLogDrainResponseProjectsMetadataItemFrameworkEnum("actix-web")
-        @JvmField val ANGULAR = GetConfigurableLogDrainResponseProjectsMetadataItemFrameworkEnum("angular")
+        @JvmField
+        val ACTIX_WEB =
+            GetConfigurableLogDrainResponseProjectsMetadataItemFrameworkEnum("actix-web")
+        @JvmField
+        val ANGULAR = GetConfigurableLogDrainResponseProjectsMetadataItemFrameworkEnum("angular")
         @JvmField val ASH = GetConfigurableLogDrainResponseProjectsMetadataItemFrameworkEnum("ash")
-        @JvmField val ASTRO = GetConfigurableLogDrainResponseProjectsMetadataItemFrameworkEnum("astro")
-        @JvmField val AXUM = GetConfigurableLogDrainResponseProjectsMetadataItemFrameworkEnum("axum")
-        @JvmField val BLITZJS = GetConfigurableLogDrainResponseProjectsMetadataItemFrameworkEnum("blitzjs")
-        @JvmField val BRUNCH = GetConfigurableLogDrainResponseProjectsMetadataItemFrameworkEnum("brunch")
+        @JvmField
+        val ASTRO = GetConfigurableLogDrainResponseProjectsMetadataItemFrameworkEnum("astro")
+        @JvmField
+        val AXUM = GetConfigurableLogDrainResponseProjectsMetadataItemFrameworkEnum("axum")
+        @JvmField
+        val BLITZJS = GetConfigurableLogDrainResponseProjectsMetadataItemFrameworkEnum("blitzjs")
+        @JvmField
+        val BRUNCH = GetConfigurableLogDrainResponseProjectsMetadataItemFrameworkEnum("brunch")
         @JvmField val BUN = GetConfigurableLogDrainResponseProjectsMetadataItemFrameworkEnum("bun")
-        @JvmField val CONTAINER = GetConfigurableLogDrainResponseProjectsMetadataItemFrameworkEnum("container")
         @JvmField
-        val CREATE_REACT_APP = GetConfigurableLogDrainResponseProjectsMetadataItemFrameworkEnum("create-react-app")
-        @JvmField val DJANGO = GetConfigurableLogDrainResponseProjectsMetadataItemFrameworkEnum("django")
-        @JvmField val DOCUSAURUS = GetConfigurableLogDrainResponseProjectsMetadataItemFrameworkEnum("docusaurus")
-        @JvmField val DOCUSAURUS_2 = GetConfigurableLogDrainResponseProjectsMetadataItemFrameworkEnum("docusaurus-2")
-        @JvmField val DOJO = GetConfigurableLogDrainResponseProjectsMetadataItemFrameworkEnum("dojo")
-        @JvmField val ELEVENTY = GetConfigurableLogDrainResponseProjectsMetadataItemFrameworkEnum("eleventy")
-        @JvmField val ELYSIA = GetConfigurableLogDrainResponseProjectsMetadataItemFrameworkEnum("elysia")
-        @JvmField val EMBER = GetConfigurableLogDrainResponseProjectsMetadataItemFrameworkEnum("ember")
+        val CONTAINER =
+            GetConfigurableLogDrainResponseProjectsMetadataItemFrameworkEnum("container")
+        @JvmField
+        val CREATE_REACT_APP =
+            GetConfigurableLogDrainResponseProjectsMetadataItemFrameworkEnum("create-react-app")
+        @JvmField
+        val DJANGO = GetConfigurableLogDrainResponseProjectsMetadataItemFrameworkEnum("django")
+        @JvmField
+        val DOCUSAURUS =
+            GetConfigurableLogDrainResponseProjectsMetadataItemFrameworkEnum("docusaurus")
+        @JvmField
+        val DOCUSAURUS_2 =
+            GetConfigurableLogDrainResponseProjectsMetadataItemFrameworkEnum("docusaurus-2")
+        @JvmField
+        val DOJO = GetConfigurableLogDrainResponseProjectsMetadataItemFrameworkEnum("dojo")
+        @JvmField
+        val ELEVENTY = GetConfigurableLogDrainResponseProjectsMetadataItemFrameworkEnum("eleventy")
+        @JvmField
+        val ELYSIA = GetConfigurableLogDrainResponseProjectsMetadataItemFrameworkEnum("elysia")
+        @JvmField
+        val EMBER = GetConfigurableLogDrainResponseProjectsMetadataItemFrameworkEnum("ember")
         @JvmField val EVE = GetConfigurableLogDrainResponseProjectsMetadataItemFrameworkEnum("eve")
-        @JvmField val EXPRESS = GetConfigurableLogDrainResponseProjectsMetadataItemFrameworkEnum("express")
-        @JvmField val FACTORY_EVE = GetConfigurableLogDrainResponseProjectsMetadataItemFrameworkEnum("factory-eve")
-        @JvmField val FASTAPI = GetConfigurableLogDrainResponseProjectsMetadataItemFrameworkEnum("fastapi")
-        @JvmField val FASTHTML = GetConfigurableLogDrainResponseProjectsMetadataItemFrameworkEnum("fasthtml")
-        @JvmField val FASTIFY = GetConfigurableLogDrainResponseProjectsMetadataItemFrameworkEnum("fastify")
-        @JvmField val FLASK = GetConfigurableLogDrainResponseProjectsMetadataItemFrameworkEnum("flask")
-        @JvmField val GATSBY = GetConfigurableLogDrainResponseProjectsMetadataItemFrameworkEnum("gatsby")
+        @JvmField
+        val EXPRESS = GetConfigurableLogDrainResponseProjectsMetadataItemFrameworkEnum("express")
+        @JvmField
+        val FACTORY_EVE =
+            GetConfigurableLogDrainResponseProjectsMetadataItemFrameworkEnum("factory-eve")
+        @JvmField
+        val FASTAPI = GetConfigurableLogDrainResponseProjectsMetadataItemFrameworkEnum("fastapi")
+        @JvmField
+        val FASTHTML = GetConfigurableLogDrainResponseProjectsMetadataItemFrameworkEnum("fasthtml")
+        @JvmField
+        val FASTIFY = GetConfigurableLogDrainResponseProjectsMetadataItemFrameworkEnum("fastify")
+        @JvmField
+        val FLASK = GetConfigurableLogDrainResponseProjectsMetadataItemFrameworkEnum("flask")
+        @JvmField
+        val GATSBY = GetConfigurableLogDrainResponseProjectsMetadataItemFrameworkEnum("gatsby")
         @JvmField val GO = GetConfigurableLogDrainResponseProjectsMetadataItemFrameworkEnum("go")
-        @JvmField val GRIDSOME = GetConfigurableLogDrainResponseProjectsMetadataItemFrameworkEnum("gridsome")
+        @JvmField
+        val GRIDSOME = GetConfigurableLogDrainResponseProjectsMetadataItemFrameworkEnum("gridsome")
         @JvmField val H3 = GetConfigurableLogDrainResponseProjectsMetadataItemFrameworkEnum("h3")
-        @JvmField val HEXO = GetConfigurableLogDrainResponseProjectsMetadataItemFrameworkEnum("hexo")
-        @JvmField val HONO = GetConfigurableLogDrainResponseProjectsMetadataItemFrameworkEnum("hono")
-        @JvmField val HUGO = GetConfigurableLogDrainResponseProjectsMetadataItemFrameworkEnum("hugo")
-        @JvmField val HYDROGEN = GetConfigurableLogDrainResponseProjectsMetadataItemFrameworkEnum("hydrogen")
-        @JvmField val IONIC_ANGULAR = GetConfigurableLogDrainResponseProjectsMetadataItemFrameworkEnum("ionic-angular")
-        @JvmField val IONIC_REACT = GetConfigurableLogDrainResponseProjectsMetadataItemFrameworkEnum("ionic-react")
-        @JvmField val JEKYLL = GetConfigurableLogDrainResponseProjectsMetadataItemFrameworkEnum("jekyll")
+        @JvmField
+        val HEXO = GetConfigurableLogDrainResponseProjectsMetadataItemFrameworkEnum("hexo")
+        @JvmField
+        val HONO = GetConfigurableLogDrainResponseProjectsMetadataItemFrameworkEnum("hono")
+        @JvmField
+        val HUGO = GetConfigurableLogDrainResponseProjectsMetadataItemFrameworkEnum("hugo")
+        @JvmField
+        val HYDROGEN = GetConfigurableLogDrainResponseProjectsMetadataItemFrameworkEnum("hydrogen")
+        @JvmField
+        val IONIC_ANGULAR =
+            GetConfigurableLogDrainResponseProjectsMetadataItemFrameworkEnum("ionic-angular")
+        @JvmField
+        val IONIC_REACT =
+            GetConfigurableLogDrainResponseProjectsMetadataItemFrameworkEnum("ionic-react")
+        @JvmField
+        val JEKYLL = GetConfigurableLogDrainResponseProjectsMetadataItemFrameworkEnum("jekyll")
         @JvmField val KOA = GetConfigurableLogDrainResponseProjectsMetadataItemFrameworkEnum("koa")
-        @JvmField val MASTRA = GetConfigurableLogDrainResponseProjectsMetadataItemFrameworkEnum("mastra")
-        @JvmField val MIDDLEMAN = GetConfigurableLogDrainResponseProjectsMetadataItemFrameworkEnum("middleman")
-        @JvmField val NESTJS = GetConfigurableLogDrainResponseProjectsMetadataItemFrameworkEnum("nestjs")
-        @JvmField val NEXTJS = GetConfigurableLogDrainResponseProjectsMetadataItemFrameworkEnum("nextjs")
-        @JvmField val NITRO = GetConfigurableLogDrainResponseProjectsMetadataItemFrameworkEnum("nitro")
-        @JvmField val NODE = GetConfigurableLogDrainResponseProjectsMetadataItemFrameworkEnum("node")
-        @JvmField val NUXTJS = GetConfigurableLogDrainResponseProjectsMetadataItemFrameworkEnum("nuxtjs")
-        @JvmField val PARCEL = GetConfigurableLogDrainResponseProjectsMetadataItemFrameworkEnum("parcel")
-        @JvmField val POLYMER = GetConfigurableLogDrainResponseProjectsMetadataItemFrameworkEnum("polymer")
-        @JvmField val PREACT = GetConfigurableLogDrainResponseProjectsMetadataItemFrameworkEnum("preact")
-        @JvmField val PYTHON = GetConfigurableLogDrainResponseProjectsMetadataItemFrameworkEnum("python")
-        @JvmField val REACT_ROUTER = GetConfigurableLogDrainResponseProjectsMetadataItemFrameworkEnum("react-router")
-        @JvmField val REDWOODJS = GetConfigurableLogDrainResponseProjectsMetadataItemFrameworkEnum("redwoodjs")
-        @JvmField val REMIX = GetConfigurableLogDrainResponseProjectsMetadataItemFrameworkEnum("remix")
-        @JvmField val RUBY = GetConfigurableLogDrainResponseProjectsMetadataItemFrameworkEnum("ruby")
-        @JvmField val RUST = GetConfigurableLogDrainResponseProjectsMetadataItemFrameworkEnum("rust")
-        @JvmField val SABER = GetConfigurableLogDrainResponseProjectsMetadataItemFrameworkEnum("saber")
-        @JvmField val SANITY = GetConfigurableLogDrainResponseProjectsMetadataItemFrameworkEnum("sanity")
-        @JvmField val SANITY_V2 = GetConfigurableLogDrainResponseProjectsMetadataItemFrameworkEnum("sanity-v2")
-        @JvmField val SAPPER = GetConfigurableLogDrainResponseProjectsMetadataItemFrameworkEnum("sapper")
-        @JvmField val SCULLY = GetConfigurableLogDrainResponseProjectsMetadataItemFrameworkEnum("scully")
-        @JvmField val SERVICES = GetConfigurableLogDrainResponseProjectsMetadataItemFrameworkEnum("services")
-        @JvmField val SOLIDSTART = GetConfigurableLogDrainResponseProjectsMetadataItemFrameworkEnum("solidstart")
-        @JvmField val SOLIDSTART_1 = GetConfigurableLogDrainResponseProjectsMetadataItemFrameworkEnum("solidstart-1")
-        @JvmField val STENCIL = GetConfigurableLogDrainResponseProjectsMetadataItemFrameworkEnum("stencil")
-        @JvmField val STORYBOOK = GetConfigurableLogDrainResponseProjectsMetadataItemFrameworkEnum("storybook")
-        @JvmField val SVELTE = GetConfigurableLogDrainResponseProjectsMetadataItemFrameworkEnum("svelte")
-        @JvmField val SVELTEKIT = GetConfigurableLogDrainResponseProjectsMetadataItemFrameworkEnum("sveltekit")
-        @JvmField val SVELTEKIT_1 = GetConfigurableLogDrainResponseProjectsMetadataItemFrameworkEnum("sveltekit-1")
         @JvmField
-        val TANSTACK_START = GetConfigurableLogDrainResponseProjectsMetadataItemFrameworkEnum("tanstack-start")
+        val MASTRA = GetConfigurableLogDrainResponseProjectsMetadataItemFrameworkEnum("mastra")
         @JvmField
-        val TANSTACK_START_LOVABLE = GetConfigurableLogDrainResponseProjectsMetadataItemFrameworkEnum("tanstack-start-lovable")
-        @JvmField val UMIJS = GetConfigurableLogDrainResponseProjectsMetadataItemFrameworkEnum("umijs")
-        @JvmField val VITE = GetConfigurableLogDrainResponseProjectsMetadataItemFrameworkEnum("vite")
-        @JvmField val VITEPRESS = GetConfigurableLogDrainResponseProjectsMetadataItemFrameworkEnum("vitepress")
+        val MIDDLEMAN =
+            GetConfigurableLogDrainResponseProjectsMetadataItemFrameworkEnum("middleman")
+        @JvmField
+        val NESTJS = GetConfigurableLogDrainResponseProjectsMetadataItemFrameworkEnum("nestjs")
+        @JvmField
+        val NEXTJS = GetConfigurableLogDrainResponseProjectsMetadataItemFrameworkEnum("nextjs")
+        @JvmField
+        val NITRO = GetConfigurableLogDrainResponseProjectsMetadataItemFrameworkEnum("nitro")
+        @JvmField
+        val NODE = GetConfigurableLogDrainResponseProjectsMetadataItemFrameworkEnum("node")
+        @JvmField
+        val NUXTJS = GetConfigurableLogDrainResponseProjectsMetadataItemFrameworkEnum("nuxtjs")
+        @JvmField
+        val PARCEL = GetConfigurableLogDrainResponseProjectsMetadataItemFrameworkEnum("parcel")
+        @JvmField
+        val POLYMER = GetConfigurableLogDrainResponseProjectsMetadataItemFrameworkEnum("polymer")
+        @JvmField
+        val PREACT = GetConfigurableLogDrainResponseProjectsMetadataItemFrameworkEnum("preact")
+        @JvmField
+        val PYTHON = GetConfigurableLogDrainResponseProjectsMetadataItemFrameworkEnum("python")
+        @JvmField
+        val REACT_ROUTER =
+            GetConfigurableLogDrainResponseProjectsMetadataItemFrameworkEnum("react-router")
+        @JvmField
+        val REDWOODJS =
+            GetConfigurableLogDrainResponseProjectsMetadataItemFrameworkEnum("redwoodjs")
+        @JvmField
+        val REMIX = GetConfigurableLogDrainResponseProjectsMetadataItemFrameworkEnum("remix")
+        @JvmField
+        val RUBY = GetConfigurableLogDrainResponseProjectsMetadataItemFrameworkEnum("ruby")
+        @JvmField
+        val RUST = GetConfigurableLogDrainResponseProjectsMetadataItemFrameworkEnum("rust")
+        @JvmField
+        val SABER = GetConfigurableLogDrainResponseProjectsMetadataItemFrameworkEnum("saber")
+        @JvmField
+        val SANITY = GetConfigurableLogDrainResponseProjectsMetadataItemFrameworkEnum("sanity")
+        @JvmField
+        val SANITY_V2 =
+            GetConfigurableLogDrainResponseProjectsMetadataItemFrameworkEnum("sanity-v2")
+        @JvmField
+        val SAPPER = GetConfigurableLogDrainResponseProjectsMetadataItemFrameworkEnum("sapper")
+        @JvmField
+        val SCULLY = GetConfigurableLogDrainResponseProjectsMetadataItemFrameworkEnum("scully")
+        @JvmField
+        val SERVICES = GetConfigurableLogDrainResponseProjectsMetadataItemFrameworkEnum("services")
+        @JvmField
+        val SOLIDSTART =
+            GetConfigurableLogDrainResponseProjectsMetadataItemFrameworkEnum("solidstart")
+        @JvmField
+        val SOLIDSTART_1 =
+            GetConfigurableLogDrainResponseProjectsMetadataItemFrameworkEnum("solidstart-1")
+        @JvmField
+        val STENCIL = GetConfigurableLogDrainResponseProjectsMetadataItemFrameworkEnum("stencil")
+        @JvmField
+        val STORYBOOK =
+            GetConfigurableLogDrainResponseProjectsMetadataItemFrameworkEnum("storybook")
+        @JvmField
+        val SVELTE = GetConfigurableLogDrainResponseProjectsMetadataItemFrameworkEnum("svelte")
+        @JvmField
+        val SVELTEKIT =
+            GetConfigurableLogDrainResponseProjectsMetadataItemFrameworkEnum("sveltekit")
+        @JvmField
+        val SVELTEKIT_1 =
+            GetConfigurableLogDrainResponseProjectsMetadataItemFrameworkEnum("sveltekit-1")
+        @JvmField
+        val TANSTACK_START =
+            GetConfigurableLogDrainResponseProjectsMetadataItemFrameworkEnum("tanstack-start")
+        @JvmField
+        val TANSTACK_START_LOVABLE =
+            GetConfigurableLogDrainResponseProjectsMetadataItemFrameworkEnum(
+                "tanstack-start-lovable"
+            )
+        @JvmField
+        val UMIJS = GetConfigurableLogDrainResponseProjectsMetadataItemFrameworkEnum("umijs")
+        @JvmField
+        val VITE = GetConfigurableLogDrainResponseProjectsMetadataItemFrameworkEnum("vite")
+        @JvmField
+        val VITEPRESS =
+            GetConfigurableLogDrainResponseProjectsMetadataItemFrameworkEnum("vitepress")
         @JvmField val VUE = GetConfigurableLogDrainResponseProjectsMetadataItemFrameworkEnum("vue")
-        @JvmField val VUEPRESS = GetConfigurableLogDrainResponseProjectsMetadataItemFrameworkEnum("vuepress")
-        @JvmField val XMCP = GetConfigurableLogDrainResponseProjectsMetadataItemFrameworkEnum("xmcp")
-        @JvmField val ZOLA = GetConfigurableLogDrainResponseProjectsMetadataItemFrameworkEnum("zola")
+        @JvmField
+        val VUEPRESS = GetConfigurableLogDrainResponseProjectsMetadataItemFrameworkEnum("vuepress")
+        @JvmField
+        val XMCP = GetConfigurableLogDrainResponseProjectsMetadataItemFrameworkEnum("xmcp")
+        @JvmField
+        val ZOLA = GetConfigurableLogDrainResponseProjectsMetadataItemFrameworkEnum("zola")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = GetConfigurableLogDrainResponseProjectsMetadataItemFrameworkEnum(value)
+        fun fromValue(value: String) =
+            GetConfigurableLogDrainResponseProjectsMetadataItemFrameworkEnum(value)
     }
 }
 
-/**
- * Whether the log drain was created by an integration or by a user
- */
-class GetIntegrationLogDrainsResponseItemCreatedFromEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** Whether the log drain was created by an integration or by a user */
+class GetIntegrationLogDrainsResponseItemCreatedFromEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is GetIntegrationLogDrainsResponseItemCreatedFromEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val INTEGRATION = GetIntegrationLogDrainsResponseItemCreatedFromEnum("integration")
-        @JvmField val SELF_SERVED = GetIntegrationLogDrainsResponseItemCreatedFromEnum("self-served")
+        @JvmField
+        val INTEGRATION = GetIntegrationLogDrainsResponseItemCreatedFromEnum("integration")
+        @JvmField
+        val SELF_SERVED = GetIntegrationLogDrainsResponseItemCreatedFromEnum("self-served")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = GetIntegrationLogDrainsResponseItemCreatedFromEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = GetIntegrationLogDrainsResponseItemCreatedFromEnum(value)
     }
 }
 
-/**
- * The delivery log format
- */
-class GetIntegrationLogDrainsResponseItemDeliveryFormatEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The delivery log format */
+class GetIntegrationLogDrainsResponseItemDeliveryFormatEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is GetIntegrationLogDrainsResponseItemDeliveryFormatEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -200,40 +294,42 @@ class GetIntegrationLogDrainsResponseItemDeliveryFormatEnum private constructor(
         @JvmField val PROTOBUF = GetIntegrationLogDrainsResponseItemDeliveryFormatEnum("protobuf")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = GetIntegrationLogDrainsResponseItemDeliveryFormatEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = GetIntegrationLogDrainsResponseItemDeliveryFormatEnum(value)
     }
 }
 
-/**
- * The environment of log drain
- */
-class GetIntegrationLogDrainsResponseItemEnvironmentsItemEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The environment of log drain */
+class GetIntegrationLogDrainsResponseItemEnvironmentsItemEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is GetIntegrationLogDrainsResponseItemEnvironmentsItemEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField val PREVIEW = GetIntegrationLogDrainsResponseItemEnvironmentsItemEnum("preview")
-        @JvmField val PRODUCTION = GetIntegrationLogDrainsResponseItemEnvironmentsItemEnum("production")
+        @JvmField
+        val PRODUCTION = GetIntegrationLogDrainsResponseItemEnvironmentsItemEnum("production")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = GetIntegrationLogDrainsResponseItemEnvironmentsItemEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            GetIntegrationLogDrainsResponseItemEnvironmentsItemEnum(value)
     }
 }
 
-/**
- * The sources from which logs are currently being delivered to this log drain.
- */
-class GetIntegrationLogDrainsResponseItemSourcesItemEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The sources from which logs are currently being delivered to this log drain. */
+class GetIntegrationLogDrainsResponseItemSourcesItemEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is GetIntegrationLogDrainsResponseItemSourcesItemEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -247,18 +343,18 @@ class GetIntegrationLogDrainsResponseItemSourcesItemEnum private constructor(
         @JvmField val STATIC = GetIntegrationLogDrainsResponseItemSourcesItemEnum("static")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = GetIntegrationLogDrainsResponseItemSourcesItemEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = GetIntegrationLogDrainsResponseItemSourcesItemEnum(value)
     }
 }
 
-/**
- * The delivery log format
- */
-class CreateLogDrainDeliveryFormatEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is CreateLogDrainDeliveryFormatEnum && value == other.value
+/** The delivery log format */
+class CreateLogDrainDeliveryFormatEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is CreateLogDrainDeliveryFormatEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -267,15 +363,17 @@ class CreateLogDrainDeliveryFormatEnum private constructor(
         @JvmField val NDJSON = CreateLogDrainDeliveryFormatEnum("ndjson")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CreateLogDrainDeliveryFormatEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CreateLogDrainDeliveryFormatEnum(value)
     }
 }
 
-class CreateLogDrainEnvironmentsItemEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is CreateLogDrainEnvironmentsItemEnum && value == other.value
+class CreateLogDrainEnvironmentsItemEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is CreateLogDrainEnvironmentsItemEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -284,15 +382,17 @@ class CreateLogDrainEnvironmentsItemEnum private constructor(
         @JvmField val PRODUCTION = CreateLogDrainEnvironmentsItemEnum("production")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CreateLogDrainEnvironmentsItemEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CreateLogDrainEnvironmentsItemEnum(value)
     }
 }
 
-class CreateLogDrainSourcesItemEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is CreateLogDrainSourcesItemEnum && value == other.value
+class CreateLogDrainSourcesItemEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is CreateLogDrainSourcesItemEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -305,18 +405,18 @@ class CreateLogDrainSourcesItemEnum private constructor(
         @JvmField val FIREWALL = CreateLogDrainSourcesItemEnum("firewall")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CreateLogDrainSourcesItemEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CreateLogDrainSourcesItemEnum(value)
     }
 }
 
-/**
- * Whether the log drain was created by an integration or by a user
- */
-class CreateLogDrainResponseCreatedFromEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is CreateLogDrainResponseCreatedFromEnum && value == other.value
+/** Whether the log drain was created by an integration or by a user */
+class CreateLogDrainResponseCreatedFromEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is CreateLogDrainResponseCreatedFromEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -325,19 +425,19 @@ class CreateLogDrainResponseCreatedFromEnum private constructor(
         @JvmField val SELF_SERVED = CreateLogDrainResponseCreatedFromEnum("self-served")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CreateLogDrainResponseCreatedFromEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CreateLogDrainResponseCreatedFromEnum(value)
     }
 }
 
-/**
- * The delivery log format
- */
-class CreateLogDrainResponseDeliveryFormatEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The delivery log format */
+class CreateLogDrainResponseDeliveryFormatEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is CreateLogDrainResponseDeliveryFormatEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -347,19 +447,19 @@ class CreateLogDrainResponseDeliveryFormatEnum private constructor(
         @JvmField val PROTOBUF = CreateLogDrainResponseDeliveryFormatEnum("protobuf")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CreateLogDrainResponseDeliveryFormatEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CreateLogDrainResponseDeliveryFormatEnum(value)
     }
 }
 
-/**
- * The environment of log drain
- */
-class CreateLogDrainResponseEnvironmentsItemEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The environment of log drain */
+class CreateLogDrainResponseEnvironmentsItemEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is CreateLogDrainResponseEnvironmentsItemEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -368,18 +468,18 @@ class CreateLogDrainResponseEnvironmentsItemEnum private constructor(
         @JvmField val PRODUCTION = CreateLogDrainResponseEnvironmentsItemEnum("production")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CreateLogDrainResponseEnvironmentsItemEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CreateLogDrainResponseEnvironmentsItemEnum(value)
     }
 }
 
-/**
- * The sources from which logs are currently being delivered to this log drain.
- */
-class CreateLogDrainResponseSourcesItemEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is CreateLogDrainResponseSourcesItemEnum && value == other.value
+/** The sources from which logs are currently being delivered to this log drain. */
+class CreateLogDrainResponseSourcesItemEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is CreateLogDrainResponseSourcesItemEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -393,6 +493,7 @@ class CreateLogDrainResponseSourcesItemEnum private constructor(
         @JvmField val STATIC = CreateLogDrainResponseSourcesItemEnum("static")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CreateLogDrainResponseSourcesItemEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CreateLogDrainResponseSourcesItemEnum(value)
     }
 }

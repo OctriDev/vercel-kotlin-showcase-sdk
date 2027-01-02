@@ -8,35 +8,37 @@ import dev.octri.showcase.vercel.models.CreateStorageStoresBlobRegionEnum
 
 class StorageNamespace(private val clientConfig: ClientConfig) {
     /**
-     * Retrieves a storage store by its identifier. Use `skip-metadata` to control whether project metadata is included
-     * and `include-guides` to control whether guides are included in the response.
+     * Retrieves a storage store by its identifier. Use `skip-metadata` to control whether project
+     * metadata is included and `include-guides` to control whether guides are included in the
+     * response.
      */
     suspend fun getStoresById(
         id: String,
         skipMetadata: Boolean? = null,
         includeGuides: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.vercel.methods.Storage.GetStorageStoresByIdResponse {
         return dev.octri.showcase.vercel.methods.Storage.getStorageStoresById(
             clientConfig,
             id,
             skipMetadata,
             includeGuides,
-            options
+            options,
         )
     }
 
     /**
-     * Creates a Blob store with a name and optional region, access setting, and project association. Choose a supported
-     * region and set `access` to `public` or `private`; access defaults to public when omitted. The response includes
-     * the created store and its configuration.
+     * Creates a Blob store with a name and optional region, access setting, and project
+     * association. Choose a supported region and set `access` to `public` or `private`; access
+     * defaults to public when omitted. The response includes the created store and its
+     * configuration.
      */
     suspend fun createStoresBlob(
         name: String,
         region: CreateStorageStoresBlobRegionEnum? = null,
         access: CreateStorageStoresBlobAccessEnum? = null,
         projectId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.vercel.methods.Storage.CreateStorageStoresBlobResponse {
         return dev.octri.showcase.vercel.methods.Storage.createStorageStoresBlob(
             clientConfig,
@@ -44,56 +46,68 @@ class StorageNamespace(private val clientConfig: ClientConfig) {
             region,
             access,
             projectId,
-            options
+            options,
         )
     }
 
     /**
-     * Deletes a Blob store by its identifier. Use the returned identifier to confirm which store was deleted. The store
-     * must be accessible to the authenticated user.
+     * Deletes a Blob store by its identifier. Use the returned identifier to confirm which store
+     * was deleted. The store must be accessible to the authenticated user.
      */
     suspend fun deleteStoresBlobById(
         id: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.vercel.methods.Storage.DeleteStorageStoresBlobByIdResponse {
-        return dev.octri.showcase.vercel.methods.Storage.deleteStorageStoresBlobById(clientConfig, id, options)
+        return dev.octri.showcase.vercel.methods.Storage.deleteStorageStoresBlobById(
+            clientConfig,
+            id,
+            options,
+        )
     }
 
-    /** These operations, each returning its [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * These operations, each returning its [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun withRawResponse(): WithRawResponse = WithRawResponse(clientConfig)
 
-    /** The operations of [StorageNamespace], returning the [SdkResponse] envelope around each result. */
+    /**
+     * The operations of [StorageNamespace], returning the [SdkResponse] envelope around each
+     * result.
+     */
     class WithRawResponse internal constructor(private val clientConfig: ClientConfig) {
         /**
-         * Retrieves a storage store by its identifier. Use `skip-metadata` to control whether project metadata is
-         * included and `include-guides` to control whether guides are included in the response.
+         * Retrieves a storage store by its identifier. Use `skip-metadata` to control whether
+         * project metadata is included and `include-guides` to control whether guides are included
+         * in the response.
          */
         suspend fun getStoresById(
             id: String,
             skipMetadata: Boolean? = null,
             includeGuides: Boolean? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<dev.octri.showcase.vercel.methods.Storage.GetStorageStoresByIdResponse> {
             return dev.octri.showcase.vercel.methods.Storage.getStorageStoresByIdWithRawResponse(
                 clientConfig,
                 id,
                 skipMetadata,
                 includeGuides,
-                options
+                options,
             )
         }
 
         /**
-         * Creates a Blob store with a name and optional region, access setting, and project association. Choose a
-         * supported region and set `access` to `public` or `private`; access defaults to public when omitted. The
-         * response includes the created store and its configuration.
+         * Creates a Blob store with a name and optional region, access setting, and project
+         * association. Choose a supported region and set `access` to `public` or `private`; access
+         * defaults to public when omitted. The response includes the created store and its
+         * configuration.
          */
         suspend fun createStoresBlob(
             name: String,
             region: CreateStorageStoresBlobRegionEnum? = null,
             access: CreateStorageStoresBlobAccessEnum? = null,
             projectId: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<dev.octri.showcase.vercel.methods.Storage.CreateStorageStoresBlobResponse> {
             return dev.octri.showcase.vercel.methods.Storage.createStorageStoresBlobWithRawResponse(
                 clientConfig,
@@ -101,24 +115,26 @@ class StorageNamespace(private val clientConfig: ClientConfig) {
                 region,
                 access,
                 projectId,
-                options
+                options,
             )
         }
 
         /**
-         * Deletes a Blob store by its identifier. Use the returned identifier to confirm which store was deleted. The
-         * store must be accessible to the authenticated user.
+         * Deletes a Blob store by its identifier. Use the returned identifier to confirm which
+         * store was deleted. The store must be accessible to the authenticated user.
          */
         suspend fun deleteStoresBlobById(
             id: String,
-            options: RequestOptions? = null
-        ): SdkResponse<dev.octri.showcase.vercel.methods.Storage.DeleteStorageStoresBlobByIdResponse> {
-            return dev.octri.showcase.vercel.methods.Storage.deleteStorageStoresBlobByIdWithRawResponse(
-                clientConfig,
-                id,
-                options
-            )
+            options: RequestOptions? = null,
+        ): SdkResponse<
+            dev.octri.showcase.vercel.methods.Storage.DeleteStorageStoresBlobByIdResponse
+        > {
+            return dev.octri.showcase.vercel.methods.Storage
+                .deleteStorageStoresBlobByIdWithRawResponse(
+                    clientConfig,
+                    id,
+                    options,
+                )
         }
-
     }
 }

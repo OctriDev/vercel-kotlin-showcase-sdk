@@ -16,9 +16,7 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import com.fasterxml.jackson.databind.exc.MismatchedInputException
 import dev.octri.showcase.vercel.SdkResource
 
-/**
- * Filter sandboxes by tag. Format: \"key:value\". Only one tag filter is supported at a time.
- */
+/** Filter sandboxes by tag. Format: \"key:value\". Only one tag filter is supported at a time. */
 @JsonDeserialize(using = ListNamedSandboxesTags.Deserializer::class)
 sealed interface ListNamedSandboxesTags {
     /** Chooses the branch this payload is shaped like. */
@@ -30,35 +28,45 @@ sealed interface ListNamedSandboxesTags {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                node.isArray -> ListValue(mapper.convertValue(node, object : TypeReference<List<String>>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser, ListNamedSandboxesTags::class.java, "no ListNamedSandboxesTags branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                node.isArray ->
+                    ListValue(mapper.convertValue(node, object : TypeReference<List<String>>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        ListNamedSandboxesTags::class.java,
+                        "no ListNamedSandboxesTags branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class StringValue(@get:JsonValue val value: String) : ListNamedSandboxesTags
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class ListValue(@get:JsonValue val value: List<String>) : ListNamedSandboxesTags
 
     companion object {
         fun of(value: String): ListNamedSandboxesTags = StringValue(value)
+
         fun of(value: List<String>): ListNamedSandboxesTags = ListValue(value)
     }
 }
 
 data class ListSessionSnapshotsResponseObjectPagination(
     val count: Double,
-    @get:JsonInclude val next: String?
+    @get:JsonInclude val next: String?,
 ) : SdkResource()
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ListSessionSnapshotsResponseObject(
     val pagination: ListSessionSnapshotsResponseObjectPagination,
-    val snapshots: List<Snapshot>
+    val snapshots: List<Snapshot>,
 ) : SdkResource(), ListSessionSnapshotsResponse
 
 @JsonDeserialize(using = ListSessionSnapshotsResponse.Deserializer::class)
@@ -71,9 +79,8 @@ sealed interface ListSessionSnapshotsResponse {
         ): ListSessionSnapshotsResponse {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val objectTypes: List<Class<out ListSessionSnapshotsResponse>> = listOf(
-                ListSessionSnapshotsResponseObject::class.java
-            )
+            val objectTypes: List<Class<out ListSessionSnapshotsResponse>> =
+                listOf(ListSessionSnapshotsResponseObject::class.java)
             for (objectType in objectTypes) {
                 try {
                     return mapper.convertValue(node, objectType)
@@ -82,16 +89,22 @@ sealed interface ListSessionSnapshotsResponse {
                 }
             }
             return when {
-                node.isObject -> MapValue(mapper.convertValue(node, object : TypeReference<Map<String, Any>>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    ListSessionSnapshotsResponse::class.java,
-                    "no ListSessionSnapshotsResponse branch accepts this payload")
+                node.isObject ->
+                    MapValue(
+                        mapper.convertValue(node, object : TypeReference<Map<String, Any>>() {})
+                    )
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        ListSessionSnapshotsResponse::class.java,
+                        "no ListSessionSnapshotsResponse branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class MapValue(@get:JsonValue val value: Map<String, Any>) : ListSessionSnapshotsResponse
 
     companion object {
@@ -101,13 +114,14 @@ sealed interface ListSessionSnapshotsResponse {
 
 data class ListSessionsResponseObjectPagination(
     val count: Double,
-    @get:JsonInclude val next: String?
+    @get:JsonInclude val next: String?,
 ) : SdkResource()
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ListSessionsResponseObject(
     val pagination: ListSessionsResponseObjectPagination,
-    val sessions: List<Session>
+    val sessions: List<Session>,
 ) : SdkResource(), ListSessionsResponse
 
 @JsonDeserialize(using = ListSessionsResponse.Deserializer::class)
@@ -120,7 +134,8 @@ sealed interface ListSessionsResponse {
         ): ListSessionsResponse {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val objectTypes: List<Class<out ListSessionsResponse>> = listOf(ListSessionsResponseObject::class.java)
+            val objectTypes: List<Class<out ListSessionsResponse>> =
+                listOf(ListSessionsResponseObject::class.java)
             for (objectType in objectTypes) {
                 try {
                     return mapper.convertValue(node, objectType)
@@ -129,14 +144,22 @@ sealed interface ListSessionsResponse {
                 }
             }
             return when {
-                node.isObject -> MapValue(mapper.convertValue(node, object : TypeReference<Map<String, Any>>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser, ListSessionsResponse::class.java, "no ListSessionsResponse branch accepts this payload")
+                node.isObject ->
+                    MapValue(
+                        mapper.convertValue(node, object : TypeReference<Map<String, Any>>() {})
+                    )
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        ListSessionsResponse::class.java,
+                        "no ListSessionsResponse branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class MapValue(@get:JsonValue val value: Map<String, Any>) : ListSessionsResponse
 
     companion object {

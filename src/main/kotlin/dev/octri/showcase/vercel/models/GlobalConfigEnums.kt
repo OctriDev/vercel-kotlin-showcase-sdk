@@ -6,12 +6,13 @@ package dev.octri.showcase.vercel.models
 import com.fasterxml.jackson.annotation.JsonCreator
 import com.fasterxml.jackson.annotation.JsonValue
 
-class RestoreEdgeConfigBackupResponseStatusEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class RestoreEdgeConfigBackupResponseStatusEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is RestoreEdgeConfigBackupResponseStatusEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -19,6 +20,7 @@ class RestoreEdgeConfigBackupResponseStatusEnum private constructor(
         @JvmField val OK = RestoreEdgeConfigBackupResponseStatusEnum("ok")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = RestoreEdgeConfigBackupResponseStatusEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = RestoreEdgeConfigBackupResponseStatusEnum(value)
     }
 }

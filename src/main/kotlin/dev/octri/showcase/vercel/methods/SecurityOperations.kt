@@ -28,9 +28,9 @@ import kotlinx.coroutines.flow.Flow
 
 internal object SecurityUpdateAttackChallengeModeOperation {
     /**
-     * Updates whether Attack Challenge mode is enabled for a project. Supply `projectId` and `attackModeEnabled`;
-     * include `attackModeActiveUntil` when using the request variant that sets an active-until time. The response
-     * includes the updated setting and its update timestamp.
+     * Updates whether Attack Challenge mode is enabled for a project. Supply `projectId` and
+     * `attackModeEnabled`; include `attackModeActiveUntil` when using the request variant that sets
+     * an active-until time. The response includes the updated setting and its update timestamp.
      *
      * Update the setting for determining if the project has Attack Challenge mode enabled.
      *
@@ -42,30 +42,36 @@ internal object SecurityUpdateAttackChallengeModeOperation {
         body: UpdateAttackChallengeModeBody,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Security.UpdateAttackChallengeModeResponse {
-        return updateAttackChallengeModeWithRawResponse(clientConfig, body, teamId, slug, options).data
+        return updateAttackChallengeModeWithRawResponse(clientConfig, body, teamId, slug, options)
+            .data
     }
 
     /**
-     * [updateAttackChallengeMode], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [updateAttackChallengeMode], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun updateAttackChallengeModeWithRawResponse(
         clientConfig: ClientConfig,
         body: UpdateAttackChallengeModeBody,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Security.UpdateAttackChallengeModeResponse> {
         return SdkClient.request<Security.UpdateAttackChallengeModeResponse>(
             SdkClient.RequestSpec(
                 "POST",
                 "/v1/security/attack-mode",
                 config = clientConfig,
-                query = mapOf("teamId" to SdkClient.queryValue(teamId), "slug" to SdkClient.queryValue(slug)),
+                query =
+                    mapOf(
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
                 body = body,
                 operationId = "updateAttackChallengeMode",
-                options = options
+                options = options,
             )
         )
     }
@@ -73,25 +79,26 @@ internal object SecurityUpdateAttackChallengeModeOperation {
 
 internal object SecurityGetSecurityFirewallConfigOperation {
     /**
-     * Retrieves the active and draft firewall configurations for a project, along with its configuration versions. Use
-     * this operation to inspect the current WAF settings and review available versions before changing or activating a
-     * configuration.
+     * Retrieves the active and draft firewall configurations for a project, along with its
+     * configuration versions. Use this operation to inspect the current WAF settings and review
+     * available versions before changing or activating a configuration.
      *
      * Lists WAF configs for a project
      */
     suspend fun getSecurityFirewallConfig(
         clientConfig: ClientConfig,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Security.GetSecurityFirewallConfigResponse {
         return getSecurityFirewallConfigWithRawResponse(clientConfig, options).data
     }
 
     /**
-     * [getSecurityFirewallConfig], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [getSecurityFirewallConfig], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun getSecurityFirewallConfigWithRawResponse(
         clientConfig: ClientConfig,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Security.GetSecurityFirewallConfigResponse> {
         return SdkClient.request<Security.GetSecurityFirewallConfigResponse>(
             SdkClient.RequestSpec(
@@ -99,7 +106,7 @@ internal object SecurityGetSecurityFirewallConfigOperation {
                 "/v1/security/firewall/config",
                 config = clientConfig,
                 operationId = "getSecurityFirewallConfig",
-                options = options
+                options = options,
             )
         )
     }
@@ -107,12 +114,12 @@ internal object SecurityGetSecurityFirewallConfigOperation {
 
 internal object SecurityPutFirewallConfigOperation {
     /**
-     * Replaces the firewall configuration for a project, creating a configuration if one does not already exist. Supply
-     * `firewallEnabled` and any firewall settings you want applied, including rules, rulesets, IP rules, or managed
-     * rules.
+     * Replaces the firewall configuration for a project, creating a configuration if one does not
+     * already exist. Supply `firewallEnabled` and any firewall settings you want applied, including
+     * rules, rulesets, IP rules, or managed rules.
      *
-     * Set the firewall configuration to provided rules and settings. Creates or overwrite the existing firewall
-     * configuration.
+     * Set the firewall configuration to provided rules and settings. Creates or overwrite the
+     * existing firewall configuration.
      *
      * @param teamId The Team identifier to perform the request on behalf of.
      * @param slug The Team slug to perform the request on behalf of.
@@ -131,26 +138,30 @@ internal object SecurityPutFirewallConfigOperation {
         ips: List<Security.PutFirewallConfigIpsItem>? = null,
         botIdEnabled: Boolean? = null,
         logHeaders: List<String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Security.PutFirewallConfigResponse {
         return putFirewallConfigWithRawResponse(
-            clientConfig,
-            projectId,
-            firewallEnabled,
-            teamId,
-            slug,
-            managedRules,
-            crs,
-            rules,
-            rulesets,
-            ips,
-            botIdEnabled,
-            logHeaders,
-            options
-        ).data
+                clientConfig,
+                projectId,
+                firewallEnabled,
+                teamId,
+                slug,
+                managedRules,
+                crs,
+                rules,
+                rulesets,
+                ips,
+                botIdEnabled,
+                logHeaders,
+                options,
+            )
+            .data
     }
 
-    /** [putFirewallConfig], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [putFirewallConfig], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun putFirewallConfigWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String,
@@ -164,30 +175,32 @@ internal object SecurityPutFirewallConfigOperation {
         ips: List<Security.PutFirewallConfigIpsItem>? = null,
         botIdEnabled: Boolean? = null,
         logHeaders: List<String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Security.PutFirewallConfigResponse> {
         return SdkClient.request<Security.PutFirewallConfigResponse>(
             SdkClient.RequestSpec(
                 "PUT",
                 "/v1/security/firewall/config",
                 config = clientConfig,
-                query = mapOf(
-                    "projectId" to SdkClient.queryValue(projectId),
-                    "teamId" to SdkClient.queryValue(teamId),
-                    "slug" to SdkClient.queryValue(slug)
-                ),
-                body = SdkClient.bodyMap(
-                    "firewallEnabled" to firewallEnabled,
-                    "managedRules" to SdkClient.omitIfNull(managedRules),
-                    "crs" to SdkClient.omitIfNull(crs),
-                    "rules" to SdkClient.omitIfNull(rules),
-                    "rulesets" to SdkClient.omitIfNull(rulesets),
-                    "ips" to SdkClient.omitIfNull(ips),
-                    "botIdEnabled" to SdkClient.omitIfNull(botIdEnabled),
-                    "logHeaders" to SdkClient.omitIfNull(logHeaders)
-                ),
+                query =
+                    mapOf(
+                        "projectId" to SdkClient.queryValue(projectId),
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
+                body =
+                    SdkClient.bodyMap(
+                        "firewallEnabled" to firewallEnabled,
+                        "managedRules" to SdkClient.omitIfNull(managedRules),
+                        "crs" to SdkClient.omitIfNull(crs),
+                        "rules" to SdkClient.omitIfNull(rules),
+                        "rulesets" to SdkClient.omitIfNull(rulesets),
+                        "ips" to SdkClient.omitIfNull(ips),
+                        "botIdEnabled" to SdkClient.omitIfNull(botIdEnabled),
+                        "logHeaders" to SdkClient.omitIfNull(logHeaders),
+                    ),
                 operationId = "putFirewallConfig",
-                options = options
+                options = options,
             )
         )
     }
@@ -195,8 +208,9 @@ internal object SecurityPutFirewallConfigOperation {
 
 internal object SecurityUpdateFirewallConfigOperation {
     /**
-     * Updates an existing firewall configuration by applying configuration changes. Supply the appropriate action and
-     * values for each change; the accepted body uses action-specific shapes for firewall settings and rulesets.
+     * Updates an existing firewall configuration by applying configuration changes. Supply the
+     * appropriate action and values for each change; the accepted body uses action-specific shapes
+     * for firewall settings and rulesets.
      *
      * Process updates to modify the existing firewall config for a project
      *
@@ -209,33 +223,45 @@ internal object SecurityUpdateFirewallConfigOperation {
         body: UpdateFirewallConfigBody,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Map<String, Any> {
-        return updateFirewallConfigWithRawResponse(clientConfig, projectId, body, teamId, slug, options).data
+        return updateFirewallConfigWithRawResponse(
+                clientConfig,
+                projectId,
+                body,
+                teamId,
+                slug,
+                options,
+            )
+            .data
     }
 
-    /** [updateFirewallConfig], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [updateFirewallConfig], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun updateFirewallConfigWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String,
         body: UpdateFirewallConfigBody,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Map<String, Any>> {
         return SdkClient.request<Map<String, Any>>(
             SdkClient.RequestSpec(
                 "PATCH",
                 "/v1/security/firewall/config",
                 config = clientConfig,
-                query = mapOf(
-                    "projectId" to SdkClient.queryValue(projectId),
-                    "teamId" to SdkClient.queryValue(teamId),
-                    "slug" to SdkClient.queryValue(slug)
-                ),
+                query =
+                    mapOf(
+                        "projectId" to SdkClient.queryValue(projectId),
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
                 body = body,
                 operationId = "updateFirewallConfig",
-                options = options
+                options = options,
             )
         )
     }
@@ -243,10 +269,11 @@ internal object SecurityUpdateFirewallConfigOperation {
 
 internal object SecurityGetFirewallConfigOperation {
     /**
-     * Retrieves a specific firewall configuration version for a project. Use `configVersion` to select the version to
-     * inspect; the deployed version is identified as `active`.
+     * Retrieves a specific firewall configuration version for a project. Use `configVersion` to
+     * select the version to inspect; the deployed version is identified as `active`.
      *
-     * Retrieve the specified firewall configuration for a project. The deployed configVersion will be `active`
+     * Retrieve the specified firewall configuration for a project. The deployed configVersion will
+     * be `active`
      *
      * @param configVersion The deployed configVersion for the firewall configuration
      * @param teamId The Team identifier to perform the request on behalf of.
@@ -258,19 +285,30 @@ internal object SecurityGetFirewallConfigOperation {
         projectId: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Security.GetFirewallConfigResponse {
-        return getFirewallConfigWithRawResponse(clientConfig, configVersion, projectId, teamId, slug, options).data
+        return getFirewallConfigWithRawResponse(
+                clientConfig,
+                configVersion,
+                projectId,
+                teamId,
+                slug,
+                options,
+            )
+            .data
     }
 
-    /** [getFirewallConfig], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [getFirewallConfig], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun getFirewallConfigWithRawResponse(
         clientConfig: ClientConfig,
         configVersion: String,
         projectId: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Security.GetFirewallConfigResponse> {
         return SdkClient.request<Security.GetFirewallConfigResponse>(
             SdkClient.RequestSpec(
@@ -278,13 +316,14 @@ internal object SecurityGetFirewallConfigOperation {
                 "/v1/security/firewall/config" +
                     "/${SdkClient.encodePathSegment(configVersion, name = "configVersion")}",
                 config = clientConfig,
-                query = mapOf(
-                    "projectId" to SdkClient.queryValue(projectId),
-                    "teamId" to SdkClient.queryValue(teamId),
-                    "slug" to SdkClient.queryValue(slug)
-                ),
+                query =
+                    mapOf(
+                        "projectId" to SdkClient.queryValue(projectId),
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
                 operationId = "getFirewallConfig",
-                options = options
+                options = options,
             )
         )
     }
@@ -292,8 +331,8 @@ internal object SecurityGetFirewallConfigOperation {
 
 internal object SecurityDeleteSecurityFirewallConfigByConfigVersionOperation {
     /**
-     * Deletes a firewall configuration version. Supply `configVersion` to identify the version to remove; use this
-     * operation when that version should no longer be available.
+     * Deletes a firewall configuration version. Supply `configVersion` to identify the version to
+     * remove; use this operation when that version should no longer be available.
      *
      * Promotes a draft WAF config to an active config
      *
@@ -302,19 +341,24 @@ internal object SecurityDeleteSecurityFirewallConfigByConfigVersionOperation {
     suspend fun deleteSecurityFirewallConfigByConfigVersion(
         clientConfig: ClientConfig,
         configVersion: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
-        return deleteSecurityFirewallConfigByConfigVersionWithRawResponse(clientConfig, configVersion, options).data
+        return deleteSecurityFirewallConfigByConfigVersionWithRawResponse(
+                clientConfig,
+                configVersion,
+                options,
+            )
+            .data
     }
 
     /**
-     * [deleteSecurityFirewallConfigByConfigVersion], returning the [SdkResponse] envelope: status code, headers,
-     * request ID and latency.
+     * [deleteSecurityFirewallConfigByConfigVersion], returning the [SdkResponse] envelope: status
+     * code, headers, request ID and latency.
      */
     suspend fun deleteSecurityFirewallConfigByConfigVersionWithRawResponse(
         clientConfig: ClientConfig,
         configVersion: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -324,7 +368,7 @@ internal object SecurityDeleteSecurityFirewallConfigByConfigVersionOperation {
                 config = clientConfig,
                 operationId = "deleteSecurityFirewallConfigByConfigVersion",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
-                options = options
+                options = options,
             )
         )
     }
@@ -332,8 +376,8 @@ internal object SecurityDeleteSecurityFirewallConfigByConfigVersionOperation {
 
 internal object SecurityCreateSecurityFirewallConfigByConfigVersionActivateOperation {
     /**
-     * Triggers activation of a draft firewall configuration version. Supply `configVersion` to select the draft to
-     * promote; the response contains the activated configuration.
+     * Triggers activation of a draft firewall configuration version. Supply `configVersion` to
+     * select the draft to promote; the response contains the activated configuration.
      *
      * Promotes a draft WAF config to an active config
      *
@@ -342,32 +386,35 @@ internal object SecurityCreateSecurityFirewallConfigByConfigVersionActivateOpera
     suspend fun createSecurityFirewallConfigByConfigVersionActivate(
         clientConfig: ClientConfig,
         configVersion: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Security.CreateSecurityFirewallConfigByConfigVersionActivateResponse {
         return createSecurityFirewallConfigByConfigVersionActivateWithRawResponse(
-            clientConfig,
-            configVersion,
-            options
-        ).data
+                clientConfig,
+                configVersion,
+                options,
+            )
+            .data
     }
 
     /**
-     * [createSecurityFirewallConfigByConfigVersionActivate], returning the [SdkResponse] envelope: status code,
-     * headers, request ID and latency.
+     * [createSecurityFirewallConfigByConfigVersionActivate], returning the [SdkResponse] envelope:
+     * status code, headers, request ID and latency.
      */
     suspend fun createSecurityFirewallConfigByConfigVersionActivateWithRawResponse(
         clientConfig: ClientConfig,
         configVersion: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Security.CreateSecurityFirewallConfigByConfigVersionActivateResponse> {
-        return SdkClient.request<Security.CreateSecurityFirewallConfigByConfigVersionActivateResponse>(
+        return SdkClient.request<
+            Security.CreateSecurityFirewallConfigByConfigVersionActivateResponse
+        >(
             SdkClient.RequestSpec(
                 "POST",
                 "/v1/security/firewall/config" +
                     "/${SdkClient.encodePathSegment(configVersion, name = "configVersion")}/activate",
                 config = clientConfig,
                 operationId = "createSecurityFirewallConfigByConfigVersionActivate",
-                options = options
+                options = options,
             )
         )
     }
@@ -375,8 +422,8 @@ internal object SecurityCreateSecurityFirewallConfigByConfigVersionActivateOpera
 
 internal object SecurityGetActiveAttackStatusOperation {
     /**
-     * Retrieves recent active attack data for a project. Use `since` to set the lookback period in days; it defaults to
-     * one day when omitted.
+     * Retrieves recent active attack data for a project. Use `since` to set the lookback period in
+     * days; it defaults to one day when omitted.
      *
      * Retrieve active attack data within the last N days (default: 1 day)
      *
@@ -389,19 +436,30 @@ internal object SecurityGetActiveAttackStatusOperation {
         since: Double? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): GetActiveAttackStatusResponse {
-        return getActiveAttackStatusWithRawResponse(clientConfig, projectId, since, teamId, slug, options).data
+        return getActiveAttackStatusWithRawResponse(
+                clientConfig,
+                projectId,
+                since,
+                teamId,
+                slug,
+                options,
+            )
+            .data
     }
 
-    /** [getActiveAttackStatus], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [getActiveAttackStatus], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun getActiveAttackStatusWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String,
         since: Double? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<GetActiveAttackStatusResponse> {
         if (since != null) {
             Validation.validateRange("since", since, Validation.RangeOpts(min = 1.0))
@@ -412,14 +470,15 @@ internal object SecurityGetActiveAttackStatusOperation {
                 "GET",
                 "/v1/security/firewall/attack-status",
                 config = clientConfig,
-                query = mapOf(
-                    "projectId" to SdkClient.queryValue(projectId),
-                    "since" to SdkClient.queryValue(since),
-                    "teamId" to SdkClient.queryValue(teamId),
-                    "slug" to SdkClient.queryValue(slug)
-                ),
+                query =
+                    mapOf(
+                        "projectId" to SdkClient.queryValue(projectId),
+                        "since" to SdkClient.queryValue(since),
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
                 operationId = "getActiveAttackStatus",
-                options = options
+                options = options,
             )
         )
     }
@@ -427,8 +486,8 @@ internal object SecurityGetActiveAttackStatusOperation {
 
 internal object SecurityGetBypassIpOperation {
     /**
-     * Lists system bypass rules configured for a project. Filter the results with `sourceIp`, `domain`, or
-     * `projectScope`, and use `offset` and `limit` to page through matching rules.
+     * Lists system bypass rules configured for a project. Filter the results with `sourceIp`,
+     * `domain`, or `projectScope`, and use `offset` and `limit` to page through matching rules.
      *
      * Retrieve the system bypass rules configured for the specified project
      *
@@ -449,23 +508,27 @@ internal object SecurityGetBypassIpOperation {
         offset: String? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Security.GetBypassIpResponse {
         return getBypassIpWithRawResponse(
-            clientConfig,
-            projectId,
-            limit,
-            sourceIp,
-            domain,
-            projectScope,
-            offset,
-            teamId,
-            slug,
-            options
-        ).data
+                clientConfig,
+                projectId,
+                limit,
+                sourceIp,
+                domain,
+                projectScope,
+                offset,
+                teamId,
+                slug,
+                options,
+            )
+            .data
     }
 
-    /** [getBypassIp], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [getBypassIp], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun getBypassIpWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String,
@@ -476,7 +539,7 @@ internal object SecurityGetBypassIpOperation {
         offset: String? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Security.GetBypassIpResponse> {
         if (limit != null) {
             Validation.validateRange("limit", limit, Validation.RangeOpts(max = 256.0))
@@ -500,18 +563,19 @@ internal object SecurityGetBypassIpOperation {
                 "GET",
                 "/v1/security/firewall/bypass",
                 config = clientConfig,
-                query = mapOf(
-                    "projectId" to SdkClient.queryValue(projectId),
-                    "limit" to SdkClient.queryValue(limit),
-                    "sourceIp" to SdkClient.queryValue(sourceIp),
-                    "domain" to SdkClient.queryValue(domain),
-                    "projectScope" to SdkClient.queryValue(projectScope),
-                    "offset" to SdkClient.queryValue(offset),
-                    "teamId" to SdkClient.queryValue(teamId),
-                    "slug" to SdkClient.queryValue(slug)
-                ),
+                query =
+                    mapOf(
+                        "projectId" to SdkClient.queryValue(projectId),
+                        "limit" to SdkClient.queryValue(limit),
+                        "sourceIp" to SdkClient.queryValue(sourceIp),
+                        "domain" to SdkClient.queryValue(domain),
+                        "projectScope" to SdkClient.queryValue(projectScope),
+                        "offset" to SdkClient.queryValue(offset),
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
                 operationId = "getBypassIp",
-                options = options
+                options = options,
             )
         )
     }
@@ -519,15 +583,15 @@ internal object SecurityGetBypassIpOperation {
 
 internal object SecurityAddBypassIpOperation {
     /**
-     * Creates a system bypass rule for a project. Supply either `domain` to scope the rule to a domain or
-     * `projectScope` to apply it across project domains; you can also set a source IP, expiry, and note.
+     * Creates a system bypass rule for a project. Supply either `domain` to scope the rule to a
+     * domain or `projectScope` to apply it across project domains; you can also set a source IP,
+     * expiry, and note.
      *
      * Create new system bypass rules
      *
      * @param teamId The Team identifier to perform the request on behalf of.
      * @param slug The Team slug to perform the request on behalf of.
-     * @param projectScope If the specified bypass will apply to all domains for a
-     *   project.
+     * @param projectScope If the specified bypass will apply to all domains for a project.
      * @param ttl Time to live in milliseconds
      */
     suspend fun addBypassIp(
@@ -541,24 +605,28 @@ internal object SecurityAddBypassIpOperation {
         allSources: Boolean? = null,
         ttl: Double? = null,
         note: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): AddBypassIpResponse {
         return addBypassIpWithRawResponse(
-            clientConfig,
-            projectId,
-            teamId,
-            slug,
-            domain,
-            projectScope,
-            sourceIp,
-            allSources,
-            ttl,
-            note,
-            options
-        ).data
+                clientConfig,
+                projectId,
+                teamId,
+                slug,
+                domain,
+                projectScope,
+                sourceIp,
+                allSources,
+                ttl,
+                note,
+                options,
+            )
+            .data
     }
 
-    /** [addBypassIp], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [addBypassIp], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun addBypassIpWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String,
@@ -570,7 +638,7 @@ internal object SecurityAddBypassIpOperation {
         allSources: Boolean? = null,
         ttl: Double? = null,
         note: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<AddBypassIpResponse> {
         if (domain != null) {
             Validation.validateLength("domain", domain, Validation.LengthOpts(max = 2544))
@@ -586,21 +654,23 @@ internal object SecurityAddBypassIpOperation {
                 "POST",
                 "/v1/security/firewall/bypass",
                 config = clientConfig,
-                query = mapOf(
-                    "projectId" to SdkClient.queryValue(projectId),
-                    "teamId" to SdkClient.queryValue(teamId),
-                    "slug" to SdkClient.queryValue(slug)
-                ),
-                body = SdkClient.bodyMap(
-                    "domain" to SdkClient.omitIfNull(domain),
-                    "projectScope" to SdkClient.omitIfNull(projectScope),
-                    "sourceIp" to SdkClient.omitIfNull(sourceIp),
-                    "allSources" to SdkClient.omitIfNull(allSources),
-                    "ttl" to SdkClient.omitIfNull(ttl),
-                    "note" to SdkClient.omitIfNull(note)
-                ),
+                query =
+                    mapOf(
+                        "projectId" to SdkClient.queryValue(projectId),
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
+                body =
+                    SdkClient.bodyMap(
+                        "domain" to SdkClient.omitIfNull(domain),
+                        "projectScope" to SdkClient.omitIfNull(projectScope),
+                        "sourceIp" to SdkClient.omitIfNull(sourceIp),
+                        "allSources" to SdkClient.omitIfNull(allSources),
+                        "ttl" to SdkClient.omitIfNull(ttl),
+                        "note" to SdkClient.omitIfNull(note),
+                    ),
                 operationId = "addBypassIp",
-                options = options
+                options = options,
             )
         )
     }
@@ -608,8 +678,9 @@ internal object SecurityAddBypassIpOperation {
 
 internal object SecurityRemoveBypassIpOperation {
     /**
-     * Deletes system bypass rules for a project. Specify either `domain` or `projectScope` to identify the scope of the
-     * rules to remove, and optionally narrow the selection with source details.
+     * Deletes system bypass rules for a project. Specify either `domain` or `projectScope` to
+     * identify the scope of the rules to remove, and optionally narrow the selection with source
+     * details.
      *
      * Remove system bypass rules
      *
@@ -626,23 +697,27 @@ internal object SecurityRemoveBypassIpOperation {
         sourceIp: String? = null,
         allSources: Boolean? = null,
         note: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Security.RemoveBypassIpResponse {
         return removeBypassIpWithRawResponse(
-            clientConfig,
-            projectId,
-            teamId,
-            slug,
-            domain,
-            projectScope,
-            sourceIp,
-            allSources,
-            note,
-            options
-        ).data
+                clientConfig,
+                projectId,
+                teamId,
+                slug,
+                domain,
+                projectScope,
+                sourceIp,
+                allSources,
+                note,
+                options,
+            )
+            .data
     }
 
-    /** [removeBypassIp], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [removeBypassIp], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun removeBypassIpWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String,
@@ -653,7 +728,7 @@ internal object SecurityRemoveBypassIpOperation {
         sourceIp: String? = null,
         allSources: Boolean? = null,
         note: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Security.RemoveBypassIpResponse> {
         if (domain != null) {
             Validation.validateLength("domain", domain, Validation.LengthOpts(max = 2544))
@@ -669,20 +744,22 @@ internal object SecurityRemoveBypassIpOperation {
                 "DELETE",
                 "/v1/security/firewall/bypass",
                 config = clientConfig,
-                query = mapOf(
-                    "projectId" to SdkClient.queryValue(projectId),
-                    "teamId" to SdkClient.queryValue(teamId),
-                    "slug" to SdkClient.queryValue(slug)
-                ),
-                body = SdkClient.bodyMap(
-                    "domain" to SdkClient.omitIfNull(domain),
-                    "projectScope" to SdkClient.omitIfNull(projectScope),
-                    "sourceIp" to SdkClient.omitIfNull(sourceIp),
-                    "allSources" to SdkClient.omitIfNull(allSources),
-                    "note" to SdkClient.omitIfNull(note)
-                ),
+                query =
+                    mapOf(
+                        "projectId" to SdkClient.queryValue(projectId),
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
+                body =
+                    SdkClient.bodyMap(
+                        "domain" to SdkClient.omitIfNull(domain),
+                        "projectScope" to SdkClient.omitIfNull(projectScope),
+                        "sourceIp" to SdkClient.omitIfNull(sourceIp),
+                        "allSources" to SdkClient.omitIfNull(allSources),
+                        "note" to SdkClient.omitIfNull(note),
+                    ),
                 operationId = "removeBypassIp",
-                options = options
+                options = options,
             )
         )
     }
@@ -690,9 +767,9 @@ internal object SecurityRemoveBypassIpOperation {
 
 internal object SecurityGetConditionalBypassOperation {
     /**
-     * Lists conditional firewall bypass rules for a project. Use `projectId` to select the project and optionally
-     * filter by `slug` or `domain`; `limit` and `offset` control the returned results. The response includes the rules
-     * and may include pagination metadata.
+     * Lists conditional firewall bypass rules for a project. Use `projectId` to select the project
+     * and optionally filter by `slug` or `domain`; `limit` and `offset` control the returned
+     * results. The response includes the rules and may include pagination metadata.
      *
      * Retrieve conditional firewall bypass rules for a project.
      *
@@ -706,21 +783,25 @@ internal object SecurityGetConditionalBypassOperation {
         limit: Double? = null,
         offset: String? = null,
         teamId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): GetConditionalBypassResponse {
         return getConditionalBypassWithRawResponse(
-            clientConfig,
-            projectId,
-            slug,
-            domain,
-            limit,
-            offset,
-            teamId,
-            options
-        ).data
+                clientConfig,
+                projectId,
+                slug,
+                domain,
+                limit,
+                offset,
+                teamId,
+                options,
+            )
+            .data
     }
 
-    /** [getConditionalBypass], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [getConditionalBypass], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun getConditionalBypassWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String,
@@ -729,7 +810,7 @@ internal object SecurityGetConditionalBypassOperation {
         limit: Double? = null,
         offset: String? = null,
         teamId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<GetConditionalBypassResponse> {
         if (limit != null) {
             Validation.validateRange("limit", limit, Validation.RangeOpts(min = 1.0, max = 100.0))
@@ -744,16 +825,17 @@ internal object SecurityGetConditionalBypassOperation {
                 "GET",
                 "/v1/security/firewall/bypass/rules",
                 config = clientConfig,
-                query = mapOf(
-                    "projectId" to SdkClient.queryValue(projectId),
-                    "slug" to SdkClient.queryValue(slug),
-                    "domain" to SdkClient.queryValue(domain),
-                    "limit" to SdkClient.queryValue(limit),
-                    "offset" to SdkClient.queryValue(offset),
-                    "teamId" to SdkClient.queryValue(teamId)
-                ),
+                query =
+                    mapOf(
+                        "projectId" to SdkClient.queryValue(projectId),
+                        "slug" to SdkClient.queryValue(slug),
+                        "domain" to SdkClient.queryValue(domain),
+                        "limit" to SdkClient.queryValue(limit),
+                        "offset" to SdkClient.queryValue(offset),
+                        "teamId" to SdkClient.queryValue(teamId),
+                    ),
                 operationId = "getConditionalBypass",
-                options = options
+                options = options,
             )
         )
     }
@@ -761,9 +843,9 @@ internal object SecurityGetConditionalBypassOperation {
 
 internal object SecurityCreateConditionalBypassOperation {
     /**
-     * Creates a conditional firewall bypass rule for a project domain. Provide the domain and a `conditionGroup`
-     * containing the conditions that determine when the bypass applies. You can add an optional note to describe the
-     * rule.
+     * Creates a conditional firewall bypass rule for a project domain. Provide the domain and a
+     * `conditionGroup` containing the conditions that determine when the bypass applies. You can
+     * add an optional note to describe the rule.
      *
      * Create a conditional firewall bypass rule for a project domain.
      *
@@ -777,22 +859,24 @@ internal object SecurityCreateConditionalBypassOperation {
         slug: String? = null,
         teamId: String? = null,
         note: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Security.CreateConditionalBypassResponse {
         return createConditionalBypassWithRawResponse(
-            clientConfig,
-            projectId,
-            domain,
-            conditionGroup,
-            slug,
-            teamId,
-            note,
-            options
-        ).data
+                clientConfig,
+                projectId,
+                domain,
+                conditionGroup,
+                slug,
+                teamId,
+                note,
+                options,
+            )
+            .data
     }
 
     /**
-     * [createConditionalBypass], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [createConditionalBypass], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun createConditionalBypassWithRawResponse(
         clientConfig: ClientConfig,
@@ -802,9 +886,13 @@ internal object SecurityCreateConditionalBypassOperation {
         slug: String? = null,
         teamId: String? = null,
         note: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Security.CreateConditionalBypassResponse> {
-        Validation.validateItems("conditionGroup", conditionGroup, Validation.LengthOpts(min = 1, max = 25))
+        Validation.validateItems(
+            "conditionGroup",
+            conditionGroup,
+            Validation.LengthOpts(min = 1, max = 25),
+        )
 
         if (note != null) {
             Validation.validateLength("note", note, Validation.LengthOpts(max = 500))
@@ -815,18 +903,20 @@ internal object SecurityCreateConditionalBypassOperation {
                 "POST",
                 "/v1/security/firewall/bypass/rules",
                 config = clientConfig,
-                query = mapOf(
-                    "projectId" to SdkClient.queryValue(projectId),
-                    "slug" to SdkClient.queryValue(slug),
-                    "teamId" to SdkClient.queryValue(teamId)
-                ),
-                body = SdkClient.bodyMap(
-                    "domain" to domain,
-                    "conditionGroup" to conditionGroup,
-                    "note" to SdkClient.omitIfNull(note)
-                ),
+                query =
+                    mapOf(
+                        "projectId" to SdkClient.queryValue(projectId),
+                        "slug" to SdkClient.queryValue(slug),
+                        "teamId" to SdkClient.queryValue(teamId),
+                    ),
+                body =
+                    SdkClient.bodyMap(
+                        "domain" to domain,
+                        "conditionGroup" to conditionGroup,
+                        "note" to SdkClient.omitIfNull(note),
+                    ),
                 operationId = "createConditionalBypass",
-                options = options
+                options = options,
             )
         )
     }
@@ -834,8 +924,9 @@ internal object SecurityCreateConditionalBypassOperation {
 
 internal object SecurityDeleteConditionalBypassOperation {
     /**
-     * Deletes a conditional firewall bypass rule for a project domain. Specify the project with `projectId` and the
-     * rule's domain with `domain`. You can use `slug` or `teamId` to perform the request in a team context.
+     * Deletes a conditional firewall bypass rule for a project domain. Specify the project with
+     * `projectId` and the rule's domain with `domain`. You can use `slug` or `teamId` to perform
+     * the request in a team context.
      *
      * Delete a conditional firewall bypass rule from a project domain.
      *
@@ -847,13 +938,22 @@ internal object SecurityDeleteConditionalBypassOperation {
         domain: String,
         slug: String? = null,
         teamId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Security.DeleteConditionalBypassResponse {
-        return deleteConditionalBypassWithRawResponse(clientConfig, projectId, domain, slug, teamId, options).data
+        return deleteConditionalBypassWithRawResponse(
+                clientConfig,
+                projectId,
+                domain,
+                slug,
+                teamId,
+                options,
+            )
+            .data
     }
 
     /**
-     * [deleteConditionalBypass], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [deleteConditionalBypass], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun deleteConditionalBypassWithRawResponse(
         clientConfig: ClientConfig,
@@ -861,21 +961,22 @@ internal object SecurityDeleteConditionalBypassOperation {
         domain: String,
         slug: String? = null,
         teamId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Security.DeleteConditionalBypassResponse> {
         return SdkClient.request<Security.DeleteConditionalBypassResponse>(
             SdkClient.RequestSpec(
                 "DELETE",
                 "/v1/security/firewall/bypass/rules",
                 config = clientConfig,
-                query = mapOf(
-                    "projectId" to SdkClient.queryValue(projectId),
-                    "domain" to SdkClient.queryValue(domain),
-                    "slug" to SdkClient.queryValue(slug),
-                    "teamId" to SdkClient.queryValue(teamId)
-                ),
+                query =
+                    mapOf(
+                        "projectId" to SdkClient.queryValue(projectId),
+                        "domain" to SdkClient.queryValue(domain),
+                        "slug" to SdkClient.queryValue(slug),
+                        "teamId" to SdkClient.queryValue(teamId),
+                    ),
                 operationId = "deleteConditionalBypass",
-                options = options
+                options = options,
             )
         )
     }
@@ -883,16 +984,18 @@ internal object SecurityDeleteConditionalBypassOperation {
 
 internal object SecurityGetSecurityFirewallEventsOperation {
     /**
-     * Lists firewall actions for a project, with optional filters for time, host, IP address, activity, action, and
-     * rule. Filters are combined across parameters and matched as alternatives within repeated parameters; use the
-     * returned pagination cursor to fetch subsequent results. Rule names reflect the project's current active firewall
-     * configuration and active team rulesets.
+     * Lists firewall actions for a project, with optional filters for time, host, IP address,
+     * activity, action, and rule. Filters are combined across parameters and matched as
+     * alternatives within repeated parameters; use the returned pagination cursor to fetch
+     * subsequent results. Rule names reflect the project's current active firewall configuration
+     * and active team rulesets.
      *
-     * Retrieve firewall actions for a project Rule names are resolved against the project's *current* active firewall
-     * configuration and the team's active rulesets, so a rule that has since been renamed reports its new name and one
-     * that has been deleted reports `null`. System rules such as `sys_dos_mitigation` and `ip_blocking` have no
-     * configured name and always report `null`. Filters (`ip`, `isActive`, `action`, `actionType`, `ruleKind`,
-     * `ruleId`, `hosts`) are ANDed across params…
+     * Retrieve firewall actions for a project Rule names are resolved against the project's
+     * *current* active firewall configuration and the team's active rulesets, so a rule that has
+     * since been renamed reports its new name and one that has been deleted reports `null`. System
+     * rules such as `sys_dos_mitigation` and `ip_blocking` have no configured name and always
+     * report `null`. Filters (`ip`, `isActive`, `action`, `actionType`, `ruleKind`, `ruleId`,
+     * `hosts`) are ANDed across params…
      *
      * @param teamId The Team identifier to perform the request on behalf of.
      * @param slug The Team slug to perform the request on behalf of.
@@ -914,31 +1017,33 @@ internal object SecurityGetSecurityFirewallEventsOperation {
         ruleId: List<String>? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Security.GetSecurityFirewallEventsResponse {
         return getSecurityFirewallEventsWithRawResponse(
-            clientConfig,
-            projectId,
-            sort,
-            limit,
-            cursor,
-            startTimestamp,
-            endTimestamp,
-            hosts,
-            ip,
-            isActive,
-            action,
-            actionType,
-            ruleKind,
-            ruleId,
-            teamId,
-            slug,
-            options
-        ).data
+                clientConfig,
+                projectId,
+                sort,
+                limit,
+                cursor,
+                startTimestamp,
+                endTimestamp,
+                hosts,
+                ip,
+                isActive,
+                action,
+                actionType,
+                ruleKind,
+                ruleId,
+                teamId,
+                slug,
+                options,
+            )
+            .data
     }
 
     /**
-     * [getSecurityFirewallEvents], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [getSecurityFirewallEvents], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun getSecurityFirewallEventsWithRawResponse(
         clientConfig: ClientConfig,
@@ -957,7 +1062,7 @@ internal object SecurityGetSecurityFirewallEventsOperation {
         ruleId: List<String>? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Security.GetSecurityFirewallEventsResponse> {
         if (limit != null) {
             Validation.validateRange("limit", limit, Validation.RangeOpts(min = 1.0, max = 5000.0))
@@ -988,40 +1093,43 @@ internal object SecurityGetSecurityFirewallEventsOperation {
                 "GET",
                 "/v1/security/firewall/events",
                 config = clientConfig,
-                query = mapOf(
-                    "projectId" to SdkClient.queryValue(projectId),
-                    "sort" to SdkClient.queryValue(sort),
-                    "limit" to SdkClient.queryValue(limit),
-                    "cursor" to SdkClient.queryValue(cursor),
-                    "startTimestamp" to SdkClient.queryValue(startTimestamp),
-                    "endTimestamp" to SdkClient.queryValue(endTimestamp),
-                    "hosts" to SdkClient.queryValue(hosts),
-                    "ip" to SdkClient.queryValue(ip),
-                    "isActive" to SdkClient.queryValue(isActive),
-                    "action" to SdkClient.queryValue(action),
-                    "actionType" to SdkClient.queryValue(actionType),
-                    "ruleKind" to SdkClient.queryValue(ruleKind),
-                    "ruleId" to SdkClient.queryValue(ruleId),
-                    "teamId" to SdkClient.queryValue(teamId),
-                    "slug" to SdkClient.queryValue(slug)
-                ),
+                query =
+                    mapOf(
+                        "projectId" to SdkClient.queryValue(projectId),
+                        "sort" to SdkClient.queryValue(sort),
+                        "limit" to SdkClient.queryValue(limit),
+                        "cursor" to SdkClient.queryValue(cursor),
+                        "startTimestamp" to SdkClient.queryValue(startTimestamp),
+                        "endTimestamp" to SdkClient.queryValue(endTimestamp),
+                        "hosts" to SdkClient.queryValue(hosts),
+                        "ip" to SdkClient.queryValue(ip),
+                        "isActive" to SdkClient.queryValue(isActive),
+                        "action" to SdkClient.queryValue(action),
+                        "actionType" to SdkClient.queryValue(actionType),
+                        "ruleKind" to SdkClient.queryValue(ruleKind),
+                        "ruleId" to SdkClient.queryValue(ruleId),
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
                 operationId = "getSecurityFirewallEvents",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Lists firewall actions for a project, with optional filters for time, host, IP address, activity, action, and
-     * rule. Filters are combined across parameters and matched as alternatives within repeated parameters; use the
-     * returned pagination cursor to fetch subsequent results. Rule names reflect the project's current active firewall
-     * configuration and active team rulesets.
+     * Lists firewall actions for a project, with optional filters for time, host, IP address,
+     * activity, action, and rule. Filters are combined across parameters and matched as
+     * alternatives within repeated parameters; use the returned pagination cursor to fetch
+     * subsequent results. Rule names reflect the project's current active firewall configuration
+     * and active team rulesets.
      *
-     * Retrieve firewall actions for a project Rule names are resolved against the project's *current* active firewall
-     * configuration and the team's active rulesets, so a rule that has since been renamed reports its new name and one
-     * that has been deleted reports `null`. System rules such as `sys_dos_mitigation` and `ip_blocking` have no
-     * configured name and always report `null`. Filters (`ip`, `isActive`, `action`, `actionType`, `ruleKind`,
-     * `ruleId`, `hosts`) are ANDed across params…
+     * Retrieve firewall actions for a project Rule names are resolved against the project's
+     * *current* active firewall configuration and the team's active rulesets, so a rule that has
+     * since been renamed reports its new name and one that has been deleted reports `null`. System
+     * rules such as `sys_dos_mitigation` and `ip_blocking` have no configured name and always
+     * report `null`. Filters (`ip`, `isActive`, `action`, `actionType`, `ruleKind`, `ruleId`,
+     * `hosts`) are ANDed across params…
      *
      * @param teamId The Team identifier to perform the request on behalf of.
      * @param slug The Team slug to perform the request on behalf of.
@@ -1043,7 +1151,7 @@ internal object SecurityGetSecurityFirewallEventsOperation {
         ruleId: List<String>? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<Security.GetSecurityFirewallEventsResponseActionsItem> =
         sdkItems(
             getSecurityFirewallEventsPages(
@@ -1063,7 +1171,7 @@ internal object SecurityGetSecurityFirewallEventsOperation {
                 ruleId,
                 teamId,
                 slug,
-                options
+                options,
             )
         )
 
@@ -1085,43 +1193,51 @@ internal object SecurityGetSecurityFirewallEventsOperation {
         ruleId: List<String>? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<Security.GetSecurityFirewallEventsResponse, Security.GetSecurityFirewallEventsResponseActionsItem>> =
+        options: RequestOptions? = null,
+    ): Flow<
+        SdkPage<
+            Security.GetSecurityFirewallEventsResponse,
+            Security.GetSecurityFirewallEventsResponseActionsItem,
+        >
+    > =
         sdkPages(cursor) { position ->
-        val answer = getSecurityFirewallEvents(
-            clientConfig,
-            projectId,
-            sort,
-            limit,
-            position,
-            startTimestamp,
-            endTimestamp,
-            hosts,
-            ip,
-            isActive,
-            action,
-            actionType,
-            ruleKind,
-            ruleId,
-            teamId,
-            slug,
-            options
-        )
-        val found = answer.actions.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next = answer.pagination.next?.takeIf { it.isNotEmpty() }
-        Triple(answer, found, next)
-    }
+            val answer =
+                getSecurityFirewallEvents(
+                    clientConfig,
+                    projectId,
+                    sort,
+                    limit,
+                    position,
+                    startTimestamp,
+                    endTimestamp,
+                    hosts,
+                    ip,
+                    isActive,
+                    action,
+                    actionType,
+                    ruleKind,
+                    ruleId,
+                    teamId,
+                    slug,
+                    options,
+                )
+            val found = answer.actions.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next = answer.pagination.next?.takeIf { it.isNotEmpty() }
+            Triple(answer, found, next)
+        }
 }
 
 internal object SecurityGetSecurityFirewallEventsSummaryOperation {
     /**
-     * Returns aggregate counts for firewall actions matching the specified project and filters, without returning
-     * individual action rows. The counts represent policies, including policies that matched no requests. Use the same
-     * filter parameters as the firewall actions listing to scope the summary.
+     * Returns aggregate counts for firewall actions matching the specified project and filters,
+     * without returning individual action rows. The counts represent policies, including policies
+     * that matched no requests. Use the same filter parameters as the firewall actions listing to
+     * scope the summary.
      *
-     * Aggregate counts over the firewall actions matched by the same filters as `GET /v1/security/firewall/events`,
-     * without fetching any rows. Counts are of policies (mitigations), including ones that matched no requests.
+     * Aggregate counts over the firewall actions matched by the same filters as `GET
+     * /v1/security/firewall/events`, without fetching any rows. Counts are of policies
+     * (mitigations), including ones that matched no requests.
      *
      * @param teamId The Team identifier to perform the request on behalf of.
      * @param slug The Team slug to perform the request on behalf of.
@@ -1140,29 +1256,30 @@ internal object SecurityGetSecurityFirewallEventsSummaryOperation {
         ruleId: List<String>? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Security.GetSecurityFirewallEventsSummaryResponse {
         return getSecurityFirewallEventsSummaryWithRawResponse(
-            clientConfig,
-            projectId,
-            startTimestamp,
-            endTimestamp,
-            hosts,
-            ip,
-            isActive,
-            action,
-            actionType,
-            ruleKind,
-            ruleId,
-            teamId,
-            slug,
-            options
-        ).data
+                clientConfig,
+                projectId,
+                startTimestamp,
+                endTimestamp,
+                hosts,
+                ip,
+                isActive,
+                action,
+                actionType,
+                ruleKind,
+                ruleId,
+                teamId,
+                slug,
+                options,
+            )
+            .data
     }
 
     /**
-     * [getSecurityFirewallEventsSummary], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [getSecurityFirewallEventsSummary], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun getSecurityFirewallEventsSummaryWithRawResponse(
         clientConfig: ClientConfig,
@@ -1178,7 +1295,7 @@ internal object SecurityGetSecurityFirewallEventsSummaryOperation {
         ruleId: List<String>? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Security.GetSecurityFirewallEventsSummaryResponse> {
         if (hosts != null) {
             Validation.validateLength("hosts", hosts, Validation.LengthOpts(max = 10000))
@@ -1205,22 +1322,23 @@ internal object SecurityGetSecurityFirewallEventsSummaryOperation {
                 "GET",
                 "/v1/security/firewall/events/summary",
                 config = clientConfig,
-                query = mapOf(
-                    "projectId" to SdkClient.queryValue(projectId),
-                    "startTimestamp" to SdkClient.queryValue(startTimestamp),
-                    "endTimestamp" to SdkClient.queryValue(endTimestamp),
-                    "hosts" to SdkClient.queryValue(hosts),
-                    "ip" to SdkClient.queryValue(ip),
-                    "isActive" to SdkClient.queryValue(isActive),
-                    "action" to SdkClient.queryValue(action),
-                    "actionType" to SdkClient.queryValue(actionType),
-                    "ruleKind" to SdkClient.queryValue(ruleKind),
-                    "ruleId" to SdkClient.queryValue(ruleId),
-                    "teamId" to SdkClient.queryValue(teamId),
-                    "slug" to SdkClient.queryValue(slug)
-                ),
+                query =
+                    mapOf(
+                        "projectId" to SdkClient.queryValue(projectId),
+                        "startTimestamp" to SdkClient.queryValue(startTimestamp),
+                        "endTimestamp" to SdkClient.queryValue(endTimestamp),
+                        "hosts" to SdkClient.queryValue(hosts),
+                        "ip" to SdkClient.queryValue(ip),
+                        "isActive" to SdkClient.queryValue(isActive),
+                        "action" to SdkClient.queryValue(action),
+                        "actionType" to SdkClient.queryValue(actionType),
+                        "ruleKind" to SdkClient.queryValue(ruleKind),
+                        "ruleId" to SdkClient.queryValue(ruleId),
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
                 operationId = "getSecurityFirewallEventsSummary",
-                options = options
+                options = options,
             )
         )
     }
@@ -1228,8 +1346,9 @@ internal object SecurityGetSecurityFirewallEventsSummaryOperation {
 
 internal object SecurityGenerateFirewallRuleOperation {
     /**
-     * Generates a firewall rule from a natural-language description for the selected project or team context. Use
-     * `projectId`, `teamId`, or `slug` to scope the request, then inspect the returned `rule` or `error`.
+     * Generates a firewall rule from a natural-language description for the selected project or
+     * team context. Use `projectId`, `teamId`, or `slug` to scope the request, then inspect the
+     * returned `rule` or `error`.
      *
      * Generate a firewall rule from a natural language description.
      *
@@ -1241,31 +1360,36 @@ internal object SecurityGenerateFirewallRuleOperation {
         projectId: String? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Security.GenerateFirewallRuleResponse {
-        return generateFirewallRuleWithRawResponse(clientConfig, projectId, teamId, slug, options).data
+        return generateFirewallRuleWithRawResponse(clientConfig, projectId, teamId, slug, options)
+            .data
     }
 
-    /** [generateFirewallRule], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [generateFirewallRule], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun generateFirewallRuleWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Security.GenerateFirewallRuleResponse> {
         return SdkClient.request<Security.GenerateFirewallRuleResponse>(
             SdkClient.RequestSpec(
                 "POST",
                 "/v1/security/firewall/config/generate-rule",
                 config = clientConfig,
-                query = mapOf(
-                    "projectId" to SdkClient.queryValue(projectId),
-                    "teamId" to SdkClient.queryValue(teamId),
-                    "slug" to SdkClient.queryValue(slug)
-                ),
+                query =
+                    mapOf(
+                        "projectId" to SdkClient.queryValue(projectId),
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
                 operationId = "generateFirewallRule",
-                options = options
+                options = options,
             )
         )
     }

@@ -12,8 +12,8 @@ import dev.octri.showcase.vercel.models.ListTeamFlagSettingsResponse
 
 internal object FeatureFlagsGetFlagSettingsOperation {
     /**
-     * Retrieves feature flag settings for a project. Use these settings to inspect whether flags are enabled, which
-     * environments are configured, and the project's flag-related metadata.
+     * Retrieves feature flag settings for a project. Use these settings to inspect whether flags
+     * are enabled, which environments are configured, and the project's flag-related metadata.
      *
      * Retrieve feature flag settings for a project.
      *
@@ -26,18 +26,22 @@ internal object FeatureFlagsGetFlagSettingsOperation {
         projectIdOrName: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): FeatureFlags.GetFlagSettingsResponse {
-        return getFlagSettingsWithRawResponse(clientConfig, projectIdOrName, teamId, slug, options).data
+        return getFlagSettingsWithRawResponse(clientConfig, projectIdOrName, teamId, slug, options)
+            .data
     }
 
-    /** [getFlagSettings], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [getFlagSettings], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun getFlagSettingsWithRawResponse(
         clientConfig: ClientConfig,
         projectIdOrName: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<FeatureFlags.GetFlagSettingsResponse> {
         return SdkClient.request<FeatureFlags.GetFlagSettingsResponse>(
             SdkClient.RequestSpec(
@@ -46,9 +50,13 @@ internal object FeatureFlagsGetFlagSettingsOperation {
                     "/${SdkClient.encodePathSegment(projectIdOrName, name = "projectIdOrName")}" +
                     "/feature-flags/settings",
                 config = clientConfig,
-                query = mapOf("teamId" to SdkClient.queryValue(teamId), "slug" to SdkClient.queryValue(slug)),
+                query =
+                    mapOf(
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
                 operationId = "getFlagSettings",
-                options = options
+                options = options,
             )
         )
     }
@@ -56,9 +64,10 @@ internal object FeatureFlagsGetFlagSettingsOperation {
 
 internal object FeatureFlagsUpdateFlagSettingsOperation {
     /**
-     * Updates feature flag settings for a project, including whether flags are enabled and which environments are
-     * synchronized. Send only the settings fields you want to change; entity and attribute entries have required fields
-     * and size limits. The response contains the resulting settings.
+     * Updates feature flag settings for a project, including whether flags are enabled and which
+     * environments are synchronized. Send only the settings fields you want to change; entity and
+     * attribute entries have required fields and size limits. The response contains the resulting
+     * settings.
      *
      * Update feature flag settings for a project.
      *
@@ -75,21 +84,25 @@ internal object FeatureFlagsUpdateFlagSettingsOperation {
         enabled: Boolean? = null,
         entities: List<FeatureFlags.UpdateFlagSettingsEntitiesItem>? = null,
         environments: List<String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): FeatureFlags.UpdateFlagSettingsResponse {
         return updateFlagSettingsWithRawResponse(
-            clientConfig,
-            projectIdOrName,
-            teamId,
-            slug,
-            enabled,
-            entities,
-            environments,
-            options
-        ).data
+                clientConfig,
+                projectIdOrName,
+                teamId,
+                slug,
+                enabled,
+                entities,
+                environments,
+                options,
+            )
+            .data
     }
 
-    /** [updateFlagSettings], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [updateFlagSettings], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun updateFlagSettingsWithRawResponse(
         clientConfig: ClientConfig,
         projectIdOrName: String,
@@ -98,7 +111,7 @@ internal object FeatureFlagsUpdateFlagSettingsOperation {
         enabled: Boolean? = null,
         entities: List<FeatureFlags.UpdateFlagSettingsEntitiesItem>? = null,
         environments: List<String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<FeatureFlags.UpdateFlagSettingsResponse> {
         if (entities != null) {
             Validation.validateItems("entities", entities, Validation.LengthOpts(max = 32))
@@ -111,14 +124,19 @@ internal object FeatureFlagsUpdateFlagSettingsOperation {
                     "/${SdkClient.encodePathSegment(projectIdOrName, name = "projectIdOrName")}" +
                     "/feature-flags/settings",
                 config = clientConfig,
-                query = mapOf("teamId" to SdkClient.queryValue(teamId), "slug" to SdkClient.queryValue(slug)),
-                body = SdkClient.bodyMap(
-                    "enabled" to SdkClient.omitIfNull(enabled),
-                    "entities" to SdkClient.omitIfNull(entities),
-                    "environments" to SdkClient.omitIfNull(environments)
-                ),
+                query =
+                    mapOf(
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
+                body =
+                    SdkClient.bodyMap(
+                        "enabled" to SdkClient.omitIfNull(enabled),
+                        "entities" to SdkClient.omitIfNull(entities),
+                        "environments" to SdkClient.omitIfNull(environments),
+                    ),
                 operationId = "updateFlagSettings",
-                options = options
+                options = options,
             )
         )
     }
@@ -126,8 +144,8 @@ internal object FeatureFlagsUpdateFlagSettingsOperation {
 
 internal object FeatureFlagsListTeamFlagSettingsOperation {
     /**
-     * Lists feature flag settings for projects in a team. Use `limit` to control the maximum number of settings
-     * returned and `cursor` to continue through the results.
+     * Lists feature flag settings for projects in a team. Use `limit` to control the maximum number
+     * of settings returned and `cursor` to continue through the results.
      *
      * Retrieve feature flag settings for projects in a team.
      *
@@ -142,19 +160,30 @@ internal object FeatureFlagsListTeamFlagSettingsOperation {
         limit: Long? = null,
         cursor: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ListTeamFlagSettingsResponse {
-        return listTeamFlagSettingsWithRawResponse(clientConfig, teamId, limit, cursor, slug, options).data
+        return listTeamFlagSettingsWithRawResponse(
+                clientConfig,
+                teamId,
+                limit,
+                cursor,
+                slug,
+                options,
+            )
+            .data
     }
 
-    /** [listTeamFlagSettings], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [listTeamFlagSettings], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun listTeamFlagSettingsWithRawResponse(
         clientConfig: ClientConfig,
         teamId: String,
         limit: Long? = null,
         cursor: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ListTeamFlagSettingsResponse> {
         if (limit != null) {
             Validation.validateRange("limit", limit, Validation.RangeOpts(min = 1.0, max = 100.0))
@@ -166,13 +195,14 @@ internal object FeatureFlagsListTeamFlagSettingsOperation {
                 "/v1/teams/${SdkClient.encodePathSegment(teamId, name = "teamId")}/feature-flags" +
                     "/settings",
                 config = clientConfig,
-                query = mapOf(
-                    "limit" to SdkClient.queryValue(limit),
-                    "cursor" to SdkClient.queryValue(cursor),
-                    "slug" to SdkClient.queryValue(slug)
-                ),
+                query =
+                    mapOf(
+                        "limit" to SdkClient.queryValue(limit),
+                        "cursor" to SdkClient.queryValue(cursor),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
                 operationId = "listTeamFlagSettings",
-                options = options
+                options = options,
             )
         )
     }

@@ -83,116 +83,95 @@ import kotlinx.coroutines.flow.Flow
 object Sandboxes {
     data class ListNamedSandboxesResponsePagination(
         val count: Double,
-        @get:JsonInclude val next: String?
+        @get:JsonInclude val next: String?,
     ) : SdkResource()
 
     data class ListNamedSandboxesResponse(
         val pagination: ListNamedSandboxesResponsePagination,
-        val sandboxes: List<NamedSandbox>
+        val sandboxes: List<NamedSandbox>,
     ) : SdkResource()
 
-    /**
-     * Resources to define the VM
-     */
+    /** Resources to define the VM */
     data class CreateSandboxesV2Resources(
-        /**
-         * The number of virtual CPUs to allocate to the sandbox. Must be 1, or an even number.
-         */
+        /** The number of virtual CPUs to allocate to the sandbox. Must be 1, or an even number. */
         val vcpus: Long? = null,
         /**
          * The amount of memory in megabytes to allocate to the sandbox. Must equal vcpus * 2048.
          */
-        val memory: Long? = null
+        val memory: Long? = null,
     ) : SdkResource()
 
-    /**
-     * Protect the N most recent snapshots with different expiration/deletion behavior.
-     */
+    /** Protect the N most recent snapshots with different expiration/deletion behavior. */
     data class CreateSandboxesV2KeepLastSnapshots(
-        /**
-         * Number of most recent snapshots to keep.
-         */
+        /** Number of most recent snapshots to keep. */
         val count: Long,
-        /**
-         * Expiration time in milliseconds for kept snapshots. Falls back to snapshotExpiration.
-         */
+        /** Expiration time in milliseconds for kept snapshots. Falls back to snapshotExpiration. */
         val expiration: CreateSandboxesV2BodyKeepLastSnapshotsExpiration? = null,
-        /**
-         * Whether to immediately delete evicted snapshots. Defaults to true.
-         */
+        /** Whether to immediately delete evicted snapshots. Defaults to true. */
         val deleteEvicted: Boolean? = null,
         /**
-         * The fields to send as null, such as `CreateSandboxesV2KeepLastSnapshots::expiration`. Any other null is left
-         * out.
+         * The fields to send as null, such as `CreateSandboxesV2KeepLastSnapshots::expiration`. Any
+         * other null is left out.
          */
         @get:JsonIgnore
-        val clear: Set<KProperty1<CreateSandboxesV2KeepLastSnapshots, Any?>> = emptySet()
+        val clear: Set<KProperty1<CreateSandboxesV2KeepLastSnapshots, Any?>> = emptySet(),
     ) : SdkResource() {
-        @JsonAnyGetter
-        internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+        @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
     }
 
     data class CreateSandboxesV2Response(
         val routes: List<SandboxPublicRoute>,
-        /**
-         * This object contains information related to a Vercel NamedSandbox.
-         */
+        /** This object contains information related to a Vercel NamedSandbox. */
         val sandbox: NamedSandbox,
         /**
-         * This object contains information related to a Vercel Sandbox Session. v2 endpoints return "session" instead
-         * of "sandbox" as the response wrapper key.
+         * This object contains information related to a Vercel Sandbox Session. v2 endpoints return
+         * "session" instead of "sandbox" as the response wrapper key.
          */
-        val session: Session
+        val session: Session,
     ) : SdkResource()
 
     data class ListDrivesResponsePagination(
         val count: Double,
-        @get:JsonInclude val next: String?
+        @get:JsonInclude val next: String?,
     ) : SdkResource()
 
     data class ListDrivesResponse(
         val drives: List<Drive>,
-        val pagination: ListDrivesResponsePagination
+        val pagination: ListDrivesResponsePagination,
     ) : SdkResource()
 
     data class GetDriveResponse(
-        /**
-         * This object contains information related to a Vercel Sandbox Drive.
-         */
+        /** This object contains information related to a Vercel Sandbox Drive. */
         val drive: Drive
     ) : SdkResource()
 
     data class GetOrCreateDriveResponse(
-        /**
-         * This object contains information related to a Vercel Sandbox Drive.
-         */
+        /** This object contains information related to a Vercel Sandbox Drive. */
         val drive: Drive
     ) : SdkResource()
 
     data class DeleteDriveResponse(
-        /**
-         * This object contains information related to a Vercel Sandbox Drive.
-         */
+        /** This object contains information related to a Vercel Sandbox Drive. */
         val drive: Drive
     ) : SdkResource()
 
     data class ForkDriveResponse(
-        /**
-         * This object contains information related to a Vercel Sandbox Drive.
-         */
+        /** This object contains information related to a Vercel Sandbox Drive. */
         val drive: Drive
     ) : SdkResource()
 
     data class GetSessionSnapshotResponse(
         /**
-         * This object contains information related to a Snapshot of a Vercel Sandbox session (v2 API).
+         * This object contains information related to a Snapshot of a Vercel Sandbox session (v2
+         * API).
          */
         val snapshot: Snapshot
     ) : SdkResource()
 
     data class DeleteSessionSnapshotResponse(
         /**
-         * This object contains information related to a Snapshot of a Vercel Sandbox session (v2 API).
+         * This object contains information related to a Snapshot of a Vercel Sandbox session (v2
+         * API).
          */
         val snapshot: Snapshot
     ) : SdkResource()
@@ -200,286 +179,229 @@ object Sandboxes {
     data class GetSessionResponse(
         val routes: List<SandboxPublicRoute>,
         /**
-         * This object contains information related to a Vercel Sandbox Session. v2 endpoints return "session" instead
-         * of "sandbox" as the response wrapper key.
+         * This object contains information related to a Vercel Sandbox Session. v2 endpoints return
+         * "session" instead of "sandbox" as the response wrapper key.
          */
-        val session: Session
+        val session: Session,
     ) : SdkResource()
 
     data class GetNamedSandboxResponse(
         val resumed: Boolean,
         val routes: List<SandboxPublicRoute>,
-        /**
-         * This object contains information related to a Vercel NamedSandbox.
-         */
+        /** This object contains information related to a Vercel NamedSandbox. */
         val sandbox: NamedSandbox,
         /**
-         * This object contains information related to a Vercel Sandbox Session. v2 endpoints return "session" instead
-         * of "sandbox" as the response wrapper key.
+         * This object contains information related to a Vercel Sandbox Session. v2 endpoints return
+         * "session" instead of "sandbox" as the response wrapper key.
          */
-        val session: Session
+        val session: Session,
     ) : SdkResource()
 
-    /**
-     * Resources to define the VM
-     */
+    /** Resources to define the VM */
     data class UpdateSandboxResources(
-        /**
-         * The number of virtual CPUs to allocate to the sandbox. Must be 1, or an even number.
-         */
+        /** The number of virtual CPUs to allocate to the sandbox. Must be 1, or an even number. */
         val vcpus: Long? = null,
         /**
          * The amount of memory in megabytes to allocate to the sandbox. Must equal vcpus * 2048.
          */
-        val memory: Long? = null
+        val memory: Long? = null,
     ) : SdkResource()
 
     data class DeleteSandboxResponse(
-        /**
-         * This object contains information related to a Vercel NamedSandbox.
-         */
+        /** This object contains information related to a Vercel NamedSandbox. */
         val sandbox: NamedSandbox
     ) : SdkResource()
 
-    data class ListSessionCommandsResponse(
-        val commands: List<SessionCommand>
-    ) : SdkResource()
+    data class ListSessionCommandsResponse(val commands: List<SessionCommand>) : SdkResource()
 
     data class RunSessionCommandResponseData(
-        /**
-         * This object represents a command run in a Vercel Sandbox session (v2 API).
-         */
+        /** This object represents a command run in a Vercel Sandbox session (v2 API). */
         val command: SessionCommand
     ) : SdkResource()
 
     data class GetSessionCommandResponse(
-        /**
-         * This object represents a command run in a Vercel Sandbox session (v2 API).
-         */
+        /** This object represents a command run in a Vercel Sandbox session (v2 API). */
         val command: SessionCommand
     ) : SdkResource()
 
     data class KillSessionCommandResponse(
-        /**
-         * This object represents a command run in a Vercel Sandbox session (v2 API).
-         */
+        /** This object represents a command run in a Vercel Sandbox session (v2 API). */
         val command: SessionCommand
     ) : SdkResource()
 
     data class WriteSessionCommandStdinResponse(
-        /**
-         * This object represents a command run in a Vercel Sandbox session (v2 API).
-         */
+        /** This object represents a command run in a Vercel Sandbox session (v2 API). */
         val command: SessionCommand,
-        val bytesWritten: Double? = null
+        val bytesWritten: Double? = null,
     ) : SdkResource()
 
     data class ExtendSessionTimeoutResponse(
         /**
-         * This object contains information related to a Vercel Sandbox Session. v2 endpoints return "session" instead
-         * of "sandbox" as the response wrapper key.
+         * This object contains information related to a Vercel Sandbox Session. v2 endpoints return
+         * "session" instead of "sandbox" as the response wrapper key.
          */
         val session: Session
     ) : SdkResource()
 
     data class UpdateSessionNetworkPolicyResponse(
         /**
-         * This object contains information related to a Vercel Sandbox Session. v2 endpoints return "session" instead
-         * of "sandbox" as the response wrapper key.
+         * This object contains information related to a Vercel Sandbox Session. v2 endpoints return
+         * "session" instead of "sandbox" as the response wrapper key.
          */
         val session: Session
     ) : SdkResource()
 
     data class CreateSandboxesSessionsBySessionIdSnapshotV2Response(
         /**
-         * This object contains information related to a Vercel Sandbox Session. v2 endpoints return "session" instead
-         * of "sandbox" as the response wrapper key.
+         * This object contains information related to a Vercel Sandbox Session. v2 endpoints return
+         * "session" instead of "sandbox" as the response wrapper key.
          */
         val session: Session,
         /**
-         * This object contains information related to a Snapshot of a Vercel Sandbox session (v2 API).
+         * This object contains information related to a Snapshot of a Vercel Sandbox session (v2
+         * API).
          */
-        val snapshot: Snapshot
+        val snapshot: Snapshot,
     ) : SdkResource()
 
-    /**
-     * Resources to define the VM
-     */
+    /** Resources to define the VM */
     data class CreateSandboxesByNameForkV2Resources(
-        /**
-         * The number of virtual CPUs to allocate to the sandbox. Must be 1, or an even number.
-         */
+        /** The number of virtual CPUs to allocate to the sandbox. Must be 1, or an even number. */
         val vcpus: Long? = null,
         /**
          * The amount of memory in megabytes to allocate to the sandbox. Must equal vcpus * 2048.
          */
-        val memory: Long? = null
+        val memory: Long? = null,
     ) : SdkResource()
 
-    /**
-     * Protect the N most recent snapshots with different expiration/deletion behavior.
-     */
+    /** Protect the N most recent snapshots with different expiration/deletion behavior. */
     data class CreateSandboxesByNameForkV2KeepLastSnapshots(
-        /**
-         * Number of most recent snapshots to keep.
-         */
+        /** Number of most recent snapshots to keep. */
         val count: Long,
-        /**
-         * Expiration time in milliseconds for kept snapshots. Falls back to snapshotExpiration.
-         */
+        /** Expiration time in milliseconds for kept snapshots. Falls back to snapshotExpiration. */
         val expiration: CreateSandboxesByNameForkV2BodyKeepLastSnapshotsExpiration? = null,
-        /**
-         * Whether to immediately delete evicted snapshots. Defaults to true.
-         */
+        /** Whether to immediately delete evicted snapshots. Defaults to true. */
         val deleteEvicted: Boolean? = null,
         /**
-         * The fields to send as null, such as `CreateSandboxesByNameForkV2KeepLastSnapshots::expiration`. Any other
-         * null is left out.
+         * The fields to send as null, such as
+         * `CreateSandboxesByNameForkV2KeepLastSnapshots::expiration`. Any other null is left out.
          */
         @get:JsonIgnore
-        val clear: Set<KProperty1<CreateSandboxesByNameForkV2KeepLastSnapshots, Any?>> = emptySet()
+        val clear: Set<KProperty1<CreateSandboxesByNameForkV2KeepLastSnapshots, Any?>> = emptySet(),
     ) : SdkResource() {
-        @JsonAnyGetter
-        internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+        @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
     }
 
     data class CreateSandboxesByNameForkV2Response(
         val routes: List<SandboxPublicRoute>,
-        /**
-         * This object contains information related to a Vercel NamedSandbox.
-         */
+        /** This object contains information related to a Vercel NamedSandbox. */
         val sandbox: NamedSandbox,
         /**
-         * This object contains information related to a Vercel Sandbox Session. v2 endpoints return "session" instead
-         * of "sandbox" as the response wrapper key.
+         * This object contains information related to a Vercel Sandbox Session. v2 endpoints return
+         * "session" instead of "sandbox" as the response wrapper key.
          */
-        val session: Session
+        val session: Session,
     ) : SdkResource()
 
-    /**
-     * Resources to define the VM
-     */
+    /** Resources to define the VM */
     data class CreateSandboxesV3Resources(
-        /**
-         * The number of virtual CPUs to allocate to the sandbox. Must be 1, or an even number.
-         */
+        /** The number of virtual CPUs to allocate to the sandbox. Must be 1, or an even number. */
         val vcpus: Long? = null,
         /**
          * The amount of memory in megabytes to allocate to the sandbox. Must equal vcpus * 2048.
          */
-        val memory: Long? = null
+        val memory: Long? = null,
     ) : SdkResource()
 
-    /**
-     * Protect the N most recent snapshots with different expiration/deletion behavior.
-     */
+    /** Protect the N most recent snapshots with different expiration/deletion behavior. */
     data class CreateSandboxesV3KeepLastSnapshots(
-        /**
-         * Number of most recent snapshots to keep.
-         */
+        /** Number of most recent snapshots to keep. */
         val count: Long,
-        /**
-         * Expiration time in milliseconds for kept snapshots. Falls back to snapshotExpiration.
-         */
+        /** Expiration time in milliseconds for kept snapshots. Falls back to snapshotExpiration. */
         val expiration: CreateSandboxesV3BodyKeepLastSnapshotsExpiration? = null,
-        /**
-         * Whether to immediately delete evicted snapshots. Defaults to true.
-         */
+        /** Whether to immediately delete evicted snapshots. Defaults to true. */
         val deleteEvicted: Boolean? = null,
         /**
-         * The fields to send as null, such as `CreateSandboxesV3KeepLastSnapshots::expiration`. Any other null is left
-         * out.
+         * The fields to send as null, such as `CreateSandboxesV3KeepLastSnapshots::expiration`. Any
+         * other null is left out.
          */
         @get:JsonIgnore
-        val clear: Set<KProperty1<CreateSandboxesV3KeepLastSnapshots, Any?>> = emptySet()
+        val clear: Set<KProperty1<CreateSandboxesV3KeepLastSnapshots, Any?>> = emptySet(),
     ) : SdkResource() {
-        @JsonAnyGetter
-        internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+        @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
     }
 
     data class CreateSandboxesV3Response(
         val routes: List<SandboxPublicRoute>,
-        /**
-         * This object contains information related to a Vercel NamedSandbox.
-         */
+        /** This object contains information related to a Vercel NamedSandbox. */
         val sandbox: NamedSandbox,
         /**
-         * This object contains information related to a Vercel Sandbox Session. v2 endpoints return "session" instead
-         * of "sandbox" as the response wrapper key.
+         * This object contains information related to a Vercel Sandbox Session. v2 endpoints return
+         * "session" instead of "sandbox" as the response wrapper key.
          */
-        val session: Session
+        val session: Session,
     ) : SdkResource()
 
     data class CreateSandboxesSessionsBySessionIdSnapshotV3Response(
         /**
-         * This object contains information related to a Vercel Sandbox Session. v2 endpoints return "session" instead
-         * of "sandbox" as the response wrapper key.
+         * This object contains information related to a Vercel Sandbox Session. v2 endpoints return
+         * "session" instead of "sandbox" as the response wrapper key.
          */
         val session: Session,
         /**
-         * This object contains information related to a Snapshot of a Vercel Sandbox session (v2 API).
+         * This object contains information related to a Snapshot of a Vercel Sandbox session (v2
+         * API).
          */
-        val snapshot: Snapshot
+        val snapshot: Snapshot,
     ) : SdkResource()
 
-    /**
-     * Resources to define the VM
-     */
+    /** Resources to define the VM */
     data class CreateSandboxesByNameForkV3Resources(
-        /**
-         * The number of virtual CPUs to allocate to the sandbox. Must be 1, or an even number.
-         */
+        /** The number of virtual CPUs to allocate to the sandbox. Must be 1, or an even number. */
         val vcpus: Long? = null,
         /**
          * The amount of memory in megabytes to allocate to the sandbox. Must equal vcpus * 2048.
          */
-        val memory: Long? = null
+        val memory: Long? = null,
     ) : SdkResource()
 
     data class CreateSandboxesByNameForkV3Response(
         val routes: List<SandboxPublicRoute>,
-        /**
-         * This object contains information related to a Vercel NamedSandbox.
-         */
+        /** This object contains information related to a Vercel NamedSandbox. */
         val sandbox: NamedSandbox,
         /**
-         * This object contains information related to a Vercel Sandbox Session. v2 endpoints return "session" instead
-         * of "sandbox" as the response wrapper key.
+         * This object contains information related to a Vercel Sandbox Session. v2 endpoints return
+         * "session" instead of "sandbox" as the response wrapper key.
          */
-        val session: Session
+        val session: Session,
     ) : SdkResource()
 
-    /**
-     * Resources to define the VM
-     */
+    /** Resources to define the VM */
     data class CreateSandboxesV4Resources(
-        /**
-         * The number of virtual CPUs to allocate to the sandbox. Must be 1, or an even number.
-         */
+        /** The number of virtual CPUs to allocate to the sandbox. Must be 1, or an even number. */
         val vcpus: Long? = null,
         /**
          * The amount of memory in megabytes to allocate to the sandbox. Must equal vcpus * 2048.
          */
-        val memory: Long? = null
+        val memory: Long? = null,
     ) : SdkResource()
 
     data class CreateSandboxesV4Response(
         val routes: List<SandboxPublicRoute>,
-        /**
-         * This object contains information related to a Vercel NamedSandbox.
-         */
+        /** This object contains information related to a Vercel NamedSandbox. */
         val sandbox: NamedSandbox,
         /**
-         * This object contains information related to a Vercel Sandbox Session. v2 endpoints return "session" instead
-         * of "sandbox" as the response wrapper key.
+         * This object contains information related to a Vercel Sandbox Session. v2 endpoints return
+         * "session" instead of "sandbox" as the response wrapper key.
          */
-        val session: Session
+        val session: Session,
     ) : SdkResource()
 
     /**
-     * Lists named sandboxes for a project in a paginated response. Filter by name prefix, status, or tag, and choose a
-     * sort field and direction; `namePrefix` is only valid with `sortBy=name`, while `status` is only valid with
-     * `sortBy=createdAt`. Continue through results using the pagination cursor returned in the response.
+     * Lists named sandboxes for a project in a paginated response. Filter by name prefix, status,
+     * or tag, and choose a sort field and direction; `namePrefix` is only valid with `sortBy=name`,
+     * while `status` is only valid with `sortBy=createdAt`. Continue through results using the
+     * pagination cursor returned in the response.
      */
     suspend fun listNamedSandboxes(
         clientConfig: ClientConfig,
@@ -493,7 +415,7 @@ object Sandboxes {
         tags: ListNamedSandboxesTags? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ListNamedSandboxesResponse =
         dev.octri.showcase.vercel.methods.SandboxesListNamedSandboxesOperation.listNamedSandboxes(
             clientConfig,
@@ -511,9 +433,10 @@ object Sandboxes {
         )
 
     /**
-     * Lists named sandboxes for a project in a paginated response. Filter by name prefix, status, or tag, and choose a
-     * sort field and direction; `namePrefix` is only valid with `sortBy=name`, while `status` is only valid with
-     * `sortBy=createdAt`. Continue through results using the pagination cursor returned in the response.
+     * Lists named sandboxes for a project in a paginated response. Filter by name prefix, status,
+     * or tag, and choose a sort field and direction; `namePrefix` is only valid with `sortBy=name`,
+     * while `status` is only valid with `sortBy=createdAt`. Continue through results using the
+     * pagination cursor returned in the response.
      */
     suspend fun listNamedSandboxesWithRawResponse(
         clientConfig: ClientConfig,
@@ -527,28 +450,29 @@ object Sandboxes {
         tags: ListNamedSandboxesTags? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ListNamedSandboxesResponse> =
-        dev.octri.showcase.vercel.methods.SandboxesListNamedSandboxesOperation.listNamedSandboxesWithRawResponse(
-            clientConfig,
-            project,
-            limit,
-            sortBy,
-            namePrefix,
-            cursor,
-            sortOrder,
-            status,
-            tags,
-            teamId,
-            slug,
-            options,
-        )
+        dev.octri.showcase.vercel.methods.SandboxesListNamedSandboxesOperation
+            .listNamedSandboxesWithRawResponse(
+                clientConfig,
+                project,
+                limit,
+                sortBy,
+                namePrefix,
+                cursor,
+                sortOrder,
+                status,
+                tags,
+                teamId,
+                slug,
+                options,
+            )
 
     /**
-     * Iterates through all pages: Lists named sandboxes for a project in a paginated response. Filter by name prefix,
-     * status, or tag, and choose a sort field and direction; `namePrefix` is only valid with `sortBy=name`, while
-     * `status` is only valid with `sortBy=createdAt`. Continue through results using the pagination cursor returned in
-     * the response.
+     * Iterates through all pages: Lists named sandboxes for a project in a paginated response.
+     * Filter by name prefix, status, or tag, and choose a sort field and direction; `namePrefix` is
+     * only valid with `sortBy=name`, while `status` is only valid with `sortBy=createdAt`. Continue
+     * through results using the pagination cursor returned in the response.
      */
     fun listNamedSandboxesPaginated(
         clientConfig: ClientConfig,
@@ -562,27 +486,29 @@ object Sandboxes {
         tags: ListNamedSandboxesTags? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<NamedSandbox> =
-        dev.octri.showcase.vercel.methods.SandboxesListNamedSandboxesOperation.listNamedSandboxesPaginated(
-            clientConfig,
-            project,
-            limit,
-            sortBy,
-            namePrefix,
-            cursor,
-            sortOrder,
-            status,
-            tags,
-            teamId,
-            slug,
-            options,
-        )
+        dev.octri.showcase.vercel.methods.SandboxesListNamedSandboxesOperation
+            .listNamedSandboxesPaginated(
+                clientConfig,
+                project,
+                limit,
+                sortBy,
+                namePrefix,
+                cursor,
+                sortOrder,
+                status,
+                tags,
+                teamId,
+                slug,
+                options,
+            )
 
     /**
-     * Lists named sandboxes for a project in a paginated response. Filter by name prefix, status, or tag, and choose a
-     * sort field and direction; `namePrefix` is only valid with `sortBy=name`, while `status` is only valid with
-     * `sortBy=createdAt`. Continue through results using the pagination cursor returned in the response.
+     * Lists named sandboxes for a project in a paginated response. Filter by name prefix, status,
+     * or tag, and choose a sort field and direction; `namePrefix` is only valid with `sortBy=name`,
+     * while `status` is only valid with `sortBy=createdAt`. Continue through results using the
+     * pagination cursor returned in the response.
      */
     fun listNamedSandboxesPages(
         clientConfig: ClientConfig,
@@ -596,27 +522,29 @@ object Sandboxes {
         tags: ListNamedSandboxesTags? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<ListNamedSandboxesResponse, NamedSandbox>> =
-        dev.octri.showcase.vercel.methods.SandboxesListNamedSandboxesOperation.listNamedSandboxesPages(
-            clientConfig,
-            project,
-            limit,
-            sortBy,
-            namePrefix,
-            cursor,
-            sortOrder,
-            status,
-            tags,
-            teamId,
-            slug,
-            options,
-        )
+        dev.octri.showcase.vercel.methods.SandboxesListNamedSandboxesOperation
+            .listNamedSandboxesPages(
+                clientConfig,
+                project,
+                limit,
+                sortBy,
+                namePrefix,
+                cursor,
+                sortOrder,
+                status,
+                tags,
+                teamId,
+                slug,
+                options,
+            )
 
     /**
-     * Creates a named sandbox with an initialized filesystem and runtime configuration. Supply `name` and `projectId`
-     * to assign it to a project, and optionally configure its source, resources, network policy, ports, or mounted
-     * drives. A 200 response includes the sandbox, session, and exposed routes.
+     * Creates a named sandbox with an initialized filesystem and runtime configuration. Supply
+     * `name` and `projectId` to assign it to a project, and optionally configure its source,
+     * resources, network policy, ports, or mounted drives. A 200 response includes the sandbox,
+     * session, and exposed routes.
      */
     suspend fun createSandboxesV2(
         clientConfig: ClientConfig,
@@ -641,7 +569,7 @@ object Sandboxes {
         snapshotExpiration: CreateSandboxesV2BodySnapshotExpiration? = null,
         keepLastSnapshots: CreateSandboxesV2KeepLastSnapshots? = null,
         tags: Map<String, String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CreateSandboxesV2Response =
         dev.octri.showcase.vercel.methods.SandboxesCreateSandboxesV2Operation.createSandboxesV2(
             clientConfig,
@@ -670,9 +598,10 @@ object Sandboxes {
         )
 
     /**
-     * Creates a named sandbox with an initialized filesystem and runtime configuration. Supply `name` and `projectId`
-     * to assign it to a project, and optionally configure its source, resources, network policy, ports, or mounted
-     * drives. A 200 response includes the sandbox, session, and exposed routes.
+     * Creates a named sandbox with an initialized filesystem and runtime configuration. Supply
+     * `name` and `projectId` to assign it to a project, and optionally configure its source,
+     * resources, network policy, ports, or mounted drives. A 200 response includes the sandbox,
+     * session, and exposed routes.
      */
     suspend fun createSandboxesV2WithRawResponse(
         clientConfig: ClientConfig,
@@ -697,38 +626,40 @@ object Sandboxes {
         snapshotExpiration: CreateSandboxesV2BodySnapshotExpiration? = null,
         keepLastSnapshots: CreateSandboxesV2KeepLastSnapshots? = null,
         tags: Map<String, String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<CreateSandboxesV2Response> =
-        dev.octri.showcase.vercel.methods.SandboxesCreateSandboxesV2Operation.createSandboxesV2WithRawResponse(
-            clientConfig,
-            teamId,
-            slug,
-            networkPolicy,
-            runtime,
-            architecture,
-            resources,
-            source,
-            projectId,
-            ports,
-            image,
-            timeout,
-            env,
-            mounts,
-            region,
-            failoverRegions,
-            networkId,
-            name,
-            persistent,
-            snapshotExpiration,
-            keepLastSnapshots,
-            tags,
-            options,
-        )
+        dev.octri.showcase.vercel.methods.SandboxesCreateSandboxesV2Operation
+            .createSandboxesV2WithRawResponse(
+                clientConfig,
+                teamId,
+                slug,
+                networkPolicy,
+                runtime,
+                architecture,
+                resources,
+                source,
+                projectId,
+                ports,
+                image,
+                timeout,
+                env,
+                mounts,
+                region,
+                failoverRegions,
+                networkId,
+                name,
+                persistent,
+                snapshotExpiration,
+                keepLastSnapshots,
+                tags,
+                options,
+            )
 
     /**
-     * Lists drives associated with a project in a paginated response. Use `projectId` to select the project unless the
-     * request uses a Vercel OIDC token scoped to one, and use `namePrefix` to filter by name when sorting by name.
-     * Continue through the results with the pagination cursor returned in the response.
+     * Lists drives associated with a project in a paginated response. Use `projectId` to select the
+     * project unless the request uses a Vercel OIDC token scoped to one, and use `namePrefix` to
+     * filter by name when sorting by name. Continue through the results with the pagination cursor
+     * returned in the response.
      */
     suspend fun listDrives(
         clientConfig: ClientConfig,
@@ -740,7 +671,7 @@ object Sandboxes {
         sortOrder: ListDrivesSortOrder? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ListDrivesResponse =
         dev.octri.showcase.vercel.methods.SandboxesListDrivesOperation.listDrives(
             clientConfig,
@@ -756,9 +687,10 @@ object Sandboxes {
         )
 
     /**
-     * Lists drives associated with a project in a paginated response. Use `projectId` to select the project unless the
-     * request uses a Vercel OIDC token scoped to one, and use `namePrefix` to filter by name when sorting by name.
-     * Continue through the results with the pagination cursor returned in the response.
+     * Lists drives associated with a project in a paginated response. Use `projectId` to select the
+     * project unless the request uses a Vercel OIDC token scoped to one, and use `namePrefix` to
+     * filter by name when sorting by name. Continue through the results with the pagination cursor
+     * returned in the response.
      */
     suspend fun listDrivesWithRawResponse(
         clientConfig: ClientConfig,
@@ -770,7 +702,7 @@ object Sandboxes {
         sortOrder: ListDrivesSortOrder? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ListDrivesResponse> =
         dev.octri.showcase.vercel.methods.SandboxesListDrivesOperation.listDrivesWithRawResponse(
             clientConfig,
@@ -786,9 +718,10 @@ object Sandboxes {
         )
 
     /**
-     * Iterates through all pages: Lists drives associated with a project in a paginated response. Use `projectId` to
-     * select the project unless the request uses a Vercel OIDC token scoped to one, and use `namePrefix` to filter by
-     * name when sorting by name. Continue through the results with the pagination cursor returned in the response.
+     * Iterates through all pages: Lists drives associated with a project in a paginated response.
+     * Use `projectId` to select the project unless the request uses a Vercel OIDC token scoped to
+     * one, and use `namePrefix` to filter by name when sorting by name. Continue through the
+     * results with the pagination cursor returned in the response.
      */
     fun listDrivesPaginated(
         clientConfig: ClientConfig,
@@ -800,7 +733,7 @@ object Sandboxes {
         sortOrder: ListDrivesSortOrder? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<Drive> =
         dev.octri.showcase.vercel.methods.SandboxesListDrivesOperation.listDrivesPaginated(
             clientConfig,
@@ -816,9 +749,10 @@ object Sandboxes {
         )
 
     /**
-     * Lists drives associated with a project in a paginated response. Use `projectId` to select the project unless the
-     * request uses a Vercel OIDC token scoped to one, and use `namePrefix` to filter by name when sorting by name.
-     * Continue through the results with the pagination cursor returned in the response.
+     * Lists drives associated with a project in a paginated response. Use `projectId` to select the
+     * project unless the request uses a Vercel OIDC token scoped to one, and use `namePrefix` to
+     * filter by name when sorting by name. Continue through the results with the pagination cursor
+     * returned in the response.
      */
     fun listDrivesPages(
         clientConfig: ClientConfig,
@@ -830,7 +764,7 @@ object Sandboxes {
         sortOrder: ListDrivesSortOrder? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<ListDrivesResponse, Drive>> =
         dev.octri.showcase.vercel.methods.SandboxesListDrivesOperation.listDrivesPages(
             clientConfig,
@@ -846,9 +780,9 @@ object Sandboxes {
         )
 
     /**
-     * Retrieves a drive by its name or ID within a project. Supply `projectId` unless the request uses a Vercel OIDC
-     * token scoped to a project. The drive name or ID must use only letters, digits, hyphens, or underscores and be no
-     * longer than 64 characters.
+     * Retrieves a drive by its name or ID within a project. Supply `projectId` unless the request
+     * uses a Vercel OIDC token scoped to a project. The drive name or ID must use only letters,
+     * digits, hyphens, or underscores and be no longer than 64 characters.
      */
     suspend fun getDrive(
         clientConfig: ClientConfig,
@@ -856,7 +790,7 @@ object Sandboxes {
         projectId: String? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): GetDriveResponse =
         dev.octri.showcase.vercel.methods.SandboxesGetDriveOperation.getDrive(
             clientConfig,
@@ -868,9 +802,9 @@ object Sandboxes {
         )
 
     /**
-     * Retrieves a drive by its name or ID within a project. Supply `projectId` unless the request uses a Vercel OIDC
-     * token scoped to a project. The drive name or ID must use only letters, digits, hyphens, or underscores and be no
-     * longer than 64 characters.
+     * Retrieves a drive by its name or ID within a project. Supply `projectId` unless the request
+     * uses a Vercel OIDC token scoped to a project. The drive name or ID must use only letters,
+     * digits, hyphens, or underscores and be no longer than 64 characters.
      */
     suspend fun getDriveWithRawResponse(
         clientConfig: ClientConfig,
@@ -878,7 +812,7 @@ object Sandboxes {
         projectId: String? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<GetDriveResponse> =
         dev.octri.showcase.vercel.methods.SandboxesGetDriveOperation.getDriveWithRawResponse(
             clientConfig,
@@ -890,10 +824,10 @@ object Sandboxes {
         )
 
     /**
-     * Creates a drive with the specified name or retrieves the existing drive with that name in the project. Use
-     * `projectId` to associate the drive with a project unless your Vercel OIDC token is scoped to one; configure its
-     * size with `maxSizeBytes` and storage location with `region`. The response includes the drive object and its
-     * identifier.
+     * Creates a drive with the specified name or retrieves the existing drive with that name in the
+     * project. Use `projectId` to associate the drive with a project unless your Vercel OIDC token
+     * is scoped to one; configure its size with `maxSizeBytes` and storage location with `region`.
+     * The response includes the drive object and its identifier.
      */
     suspend fun getOrCreateDrive(
         clientConfig: ClientConfig,
@@ -903,7 +837,7 @@ object Sandboxes {
         projectId: String? = null,
         maxSizeBytes: Long? = null,
         region: GetOrCreateDriveRegionEnum? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): GetOrCreateDriveResponse =
         dev.octri.showcase.vercel.methods.SandboxesGetOrCreateDriveOperation.getOrCreateDrive(
             clientConfig,
@@ -917,10 +851,10 @@ object Sandboxes {
         )
 
     /**
-     * Creates a drive with the specified name or retrieves the existing drive with that name in the project. Use
-     * `projectId` to associate the drive with a project unless your Vercel OIDC token is scoped to one; configure its
-     * size with `maxSizeBytes` and storage location with `region`. The response includes the drive object and its
-     * identifier.
+     * Creates a drive with the specified name or retrieves the existing drive with that name in the
+     * project. Use `projectId` to associate the drive with a project unless your Vercel OIDC token
+     * is scoped to one; configure its size with `maxSizeBytes` and storage location with `region`.
+     * The response includes the drive object and its identifier.
      */
     suspend fun getOrCreateDriveWithRawResponse(
         clientConfig: ClientConfig,
@@ -930,23 +864,24 @@ object Sandboxes {
         projectId: String? = null,
         maxSizeBytes: Long? = null,
         region: GetOrCreateDriveRegionEnum? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<GetOrCreateDriveResponse> =
-        dev.octri.showcase.vercel.methods.SandboxesGetOrCreateDriveOperation.getOrCreateDriveWithRawResponse(
-            clientConfig,
-            name,
-            teamId,
-            slug,
-            projectId,
-            maxSizeBytes,
-            region,
-            options,
-        )
+        dev.octri.showcase.vercel.methods.SandboxesGetOrCreateDriveOperation
+            .getOrCreateDriveWithRawResponse(
+                clientConfig,
+                name,
+                teamId,
+                slug,
+                projectId,
+                maxSizeBytes,
+                region,
+                options,
+            )
 
     /**
-     * Deletes a drive identified by its name and project. Use this operation to remove a drive that is no longer
-     * needed; a drive attached to a session cannot be deleted, so stop or replace the session using it before retrying.
-     * A successful response includes the deleted drive object.
+     * Deletes a drive identified by its name and project. Use this operation to remove a drive that
+     * is no longer needed; a drive attached to a session cannot be deleted, so stop or replace the
+     * session using it before retrying. A successful response includes the deleted drive object.
      */
     suspend fun deleteDrive(
         clientConfig: ClientConfig,
@@ -954,7 +889,7 @@ object Sandboxes {
         projectId: String? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): DeleteDriveResponse =
         dev.octri.showcase.vercel.methods.SandboxesDeleteDriveOperation.deleteDrive(
             clientConfig,
@@ -966,9 +901,9 @@ object Sandboxes {
         )
 
     /**
-     * Deletes a drive identified by its name and project. Use this operation to remove a drive that is no longer
-     * needed; a drive attached to a session cannot be deleted, so stop or replace the session using it before retrying.
-     * A successful response includes the deleted drive object.
+     * Deletes a drive identified by its name and project. Use this operation to remove a drive that
+     * is no longer needed; a drive attached to a session cannot be deleted, so stop or replace the
+     * session using it before retrying. A successful response includes the deleted drive object.
      */
     suspend fun deleteDriveWithRawResponse(
         clientConfig: ClientConfig,
@@ -976,7 +911,7 @@ object Sandboxes {
         projectId: String? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<DeleteDriveResponse> =
         dev.octri.showcase.vercel.methods.SandboxesDeleteDriveOperation.deleteDriveWithRawResponse(
             clientConfig,
@@ -988,9 +923,9 @@ object Sandboxes {
         )
 
     /**
-     * Forks a source drive into a new drive that inherits the source drive's region and maximum size. Provide the new
-     * drive's name in the request body and identify the project unless your Vercel OIDC token is scoped to one. The
-     * response contains the created drive object.
+     * Forks a source drive into a new drive that inherits the source drive's region and maximum
+     * size. Provide the new drive's name in the request body and identify the project unless your
+     * Vercel OIDC token is scoped to one. The response contains the created drive object.
      */
     suspend fun forkDrive(
         clientConfig: ClientConfig,
@@ -999,7 +934,7 @@ object Sandboxes {
         projectId: String? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ForkDriveResponse =
         dev.octri.showcase.vercel.methods.SandboxesForkDriveOperation.forkDrive(
             clientConfig,
@@ -1012,9 +947,9 @@ object Sandboxes {
         )
 
     /**
-     * Forks a source drive into a new drive that inherits the source drive's region and maximum size. Provide the new
-     * drive's name in the request body and identify the project unless your Vercel OIDC token is scoped to one. The
-     * response contains the created drive object.
+     * Forks a source drive into a new drive that inherits the source drive's region and maximum
+     * size. Provide the new drive's name in the request body and identify the project unless your
+     * Vercel OIDC token is scoped to one. The response contains the created drive object.
      */
     suspend fun forkDriveWithRawResponse(
         clientConfig: ClientConfig,
@@ -1023,7 +958,7 @@ object Sandboxes {
         projectId: String? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ForkDriveResponse> =
         dev.octri.showcase.vercel.methods.SandboxesForkDriveOperation.forkDriveWithRawResponse(
             clientConfig,
@@ -1036,9 +971,9 @@ object Sandboxes {
         )
 
     /**
-     * Lists snapshots for a project, with results paginated by an opaque cursor. Filter by project and sandbox name,
-     * and use `limit` and `cursor` to control pagination. Results are sorted by creation time in the selected
-     * direction.
+     * Lists snapshots for a project, with results paginated by an opaque cursor. Filter by project
+     * and sandbox name, and use `limit` and `cursor` to control pagination. Results are sorted by
+     * creation time in the selected direction.
      */
     suspend fun listSessionSnapshots(
         clientConfig: ClientConfig,
@@ -1049,24 +984,25 @@ object Sandboxes {
         sortOrder: ListSessionSnapshotsSortOrder? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ListSessionSnapshotsResponse =
-        dev.octri.showcase.vercel.methods.SandboxesListSessionSnapshotsOperation.listSessionSnapshots(
-            clientConfig,
-            project,
-            name,
-            limit,
-            cursor,
-            sortOrder,
-            teamId,
-            slug,
-            options,
-        )
+        dev.octri.showcase.vercel.methods.SandboxesListSessionSnapshotsOperation
+            .listSessionSnapshots(
+                clientConfig,
+                project,
+                name,
+                limit,
+                cursor,
+                sortOrder,
+                teamId,
+                slug,
+                options,
+            )
 
     /**
-     * Lists snapshots for a project, with results paginated by an opaque cursor. Filter by project and sandbox name,
-     * and use `limit` and `cursor` to control pagination. Results are sorted by creation time in the selected
-     * direction.
+     * Lists snapshots for a project, with results paginated by an opaque cursor. Filter by project
+     * and sandbox name, and use `limit` and `cursor` to control pagination. Results are sorted by
+     * creation time in the selected direction.
      */
     suspend fun listSessionSnapshotsWithRawResponse(
         clientConfig: ClientConfig,
@@ -1077,31 +1013,32 @@ object Sandboxes {
         sortOrder: ListSessionSnapshotsSortOrder? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ListSessionSnapshotsResponse> =
-        dev.octri.showcase.vercel.methods.SandboxesListSessionSnapshotsOperation.listSessionSnapshotsWithRawResponse(
-            clientConfig,
-            project,
-            name,
-            limit,
-            cursor,
-            sortOrder,
-            teamId,
-            slug,
-            options,
-        )
+        dev.octri.showcase.vercel.methods.SandboxesListSessionSnapshotsOperation
+            .listSessionSnapshotsWithRawResponse(
+                clientConfig,
+                project,
+                name,
+                limit,
+                cursor,
+                sortOrder,
+                teamId,
+                slug,
+                options,
+            )
 
     /**
-     * Retrieves details for a specific sandbox snapshot, including its creation time, size, expiration, and source
-     * session. Use `snapshotId` to identify the snapshot whose details you need. The response contains the snapshot
-     * object.
+     * Retrieves details for a specific sandbox snapshot, including its creation time, size,
+     * expiration, and source session. Use `snapshotId` to identify the snapshot whose details you
+     * need. The response contains the snapshot object.
      */
     suspend fun getSessionSnapshot(
         clientConfig: ClientConfig,
         snapshotId: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): GetSessionSnapshotResponse =
         dev.octri.showcase.vercel.methods.SandboxesGetSessionSnapshotOperation.getSessionSnapshot(
             clientConfig,
@@ -1112,69 +1049,72 @@ object Sandboxes {
         )
 
     /**
-     * Retrieves details for a specific sandbox snapshot, including its creation time, size, expiration, and source
-     * session. Use `snapshotId` to identify the snapshot whose details you need. The response contains the snapshot
-     * object.
+     * Retrieves details for a specific sandbox snapshot, including its creation time, size,
+     * expiration, and source session. Use `snapshotId` to identify the snapshot whose details you
+     * need. The response contains the snapshot object.
      */
     suspend fun getSessionSnapshotWithRawResponse(
         clientConfig: ClientConfig,
         snapshotId: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<GetSessionSnapshotResponse> =
-        dev.octri.showcase.vercel.methods.SandboxesGetSessionSnapshotOperation.getSessionSnapshotWithRawResponse(
-            clientConfig,
-            snapshotId,
-            teamId,
-            slug,
-            options,
-        )
+        dev.octri.showcase.vercel.methods.SandboxesGetSessionSnapshotOperation
+            .getSessionSnapshotWithRawResponse(
+                clientConfig,
+                snapshotId,
+                teamId,
+                slug,
+                options,
+            )
 
     /**
-     * Deletes a sandbox snapshot and frees its associated storage. Use `snapshotId` to select the snapshot to remove; a
-     * deleted snapshot cannot be used to create new sessions. <Callout type="warning">Deletion is permanent and cannot
-     * be undone.</Callout>
+     * Deletes a sandbox snapshot and frees its associated storage. Use `snapshotId` to select the
+     * snapshot to remove; a deleted snapshot cannot be used to create new sessions. <Callout
+     * type="warning">Deletion is permanent and cannot be undone.</Callout>
      */
     suspend fun deleteSessionSnapshot(
         clientConfig: ClientConfig,
         snapshotId: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): DeleteSessionSnapshotResponse =
-        dev.octri.showcase.vercel.methods.SandboxesDeleteSessionSnapshotOperation.deleteSessionSnapshot(
-            clientConfig,
-            snapshotId,
-            teamId,
-            slug,
-            options,
-        )
+        dev.octri.showcase.vercel.methods.SandboxesDeleteSessionSnapshotOperation
+            .deleteSessionSnapshot(
+                clientConfig,
+                snapshotId,
+                teamId,
+                slug,
+                options,
+            )
 
     /**
-     * Deletes a sandbox snapshot and frees its associated storage. Use `snapshotId` to select the snapshot to remove; a
-     * deleted snapshot cannot be used to create new sessions. <Callout type="warning">Deletion is permanent and cannot
-     * be undone.</Callout>
+     * Deletes a sandbox snapshot and frees its associated storage. Use `snapshotId` to select the
+     * snapshot to remove; a deleted snapshot cannot be used to create new sessions. <Callout
+     * type="warning">Deletion is permanent and cannot be undone.</Callout>
      */
     suspend fun deleteSessionSnapshotWithRawResponse(
         clientConfig: ClientConfig,
         snapshotId: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<DeleteSessionSnapshotResponse> =
-        dev.octri.showcase.vercel.methods.SandboxesDeleteSessionSnapshotOperation.deleteSessionSnapshotWithRawResponse(
-            clientConfig,
-            snapshotId,
-            teamId,
-            slug,
-            options,
-        )
+        dev.octri.showcase.vercel.methods.SandboxesDeleteSessionSnapshotOperation
+            .deleteSessionSnapshotWithRawResponse(
+                clientConfig,
+                snapshotId,
+                teamId,
+                slug,
+                options,
+            )
 
     /**
-     * Lists sessions for a sandbox, with results paginated by an opaque cursor and sorted by creation time. Filter by
-     * project and sandbox name, and use `limit`, `cursor`, and `sortOrder` to shape the results. The response includes
-     * session records and pagination metadata.
+     * Lists sessions for a sandbox, with results paginated by an opaque cursor and sorted by
+     * creation time. Filter by project and sandbox name, and use `limit`, `cursor`, and `sortOrder`
+     * to shape the results. The response includes session records and pagination metadata.
      */
     suspend fun listSessions(
         clientConfig: ClientConfig,
@@ -1185,7 +1125,7 @@ object Sandboxes {
         sortOrder: ListSessionsSortOrder? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ListSessionsResponse =
         dev.octri.showcase.vercel.methods.SandboxesListSessionsOperation.listSessions(
             clientConfig,
@@ -1200,9 +1140,9 @@ object Sandboxes {
         )
 
     /**
-     * Lists sessions for a sandbox, with results paginated by an opaque cursor and sorted by creation time. Filter by
-     * project and sandbox name, and use `limit`, `cursor`, and `sortOrder` to shape the results. The response includes
-     * session records and pagination metadata.
+     * Lists sessions for a sandbox, with results paginated by an opaque cursor and sorted by
+     * creation time. Filter by project and sandbox name, and use `limit`, `cursor`, and `sortOrder`
+     * to shape the results. The response includes session records and pagination metadata.
      */
     suspend fun listSessionsWithRawResponse(
         clientConfig: ClientConfig,
@@ -1213,31 +1153,32 @@ object Sandboxes {
         sortOrder: ListSessionsSortOrder? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ListSessionsResponse> =
-        dev.octri.showcase.vercel.methods.SandboxesListSessionsOperation.listSessionsWithRawResponse(
-            clientConfig,
-            project,
-            name,
-            limit,
-            cursor,
-            sortOrder,
-            teamId,
-            slug,
-            options,
-        )
+        dev.octri.showcase.vercel.methods.SandboxesListSessionsOperation
+            .listSessionsWithRawResponse(
+                clientConfig,
+                project,
+                name,
+                limit,
+                cursor,
+                sortOrder,
+                teamId,
+                slug,
+                options,
+            )
 
     /**
-     * Retrieves details for a specific sandbox session, including its status, resource configuration, and exposed
-     * routes. Use `sessionId` to identify the session to inspect. The response includes the session object and its
-     * routes.
+     * Retrieves details for a specific sandbox session, including its status, resource
+     * configuration, and exposed routes. Use `sessionId` to identify the session to inspect. The
+     * response includes the session object and its routes.
      */
     suspend fun getSession(
         clientConfig: ClientConfig,
         sessionId: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): GetSessionResponse =
         dev.octri.showcase.vercel.methods.SandboxesGetSessionOperation.getSession(
             clientConfig,
@@ -1248,16 +1189,16 @@ object Sandboxes {
         )
 
     /**
-     * Retrieves details for a specific sandbox session, including its status, resource configuration, and exposed
-     * routes. Use `sessionId` to identify the session to inspect. The response includes the session object and its
-     * routes.
+     * Retrieves details for a specific sandbox session, including its status, resource
+     * configuration, and exposed routes. Use `sessionId` to identify the session to inspect. The
+     * response includes the session object and its routes.
      */
     suspend fun getSessionWithRawResponse(
         clientConfig: ClientConfig,
         sessionId: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<GetSessionResponse> =
         dev.octri.showcase.vercel.methods.SandboxesGetSessionOperation.getSessionWithRawResponse(
             clientConfig,
@@ -1268,9 +1209,10 @@ object Sandboxes {
         )
 
     /**
-     * Retrieves a named sandbox, its current session, and its exposed routes. Set `resume` to true to create a new
-     * sandbox instance from the most recent snapshot when the named sandbox is stopped; it defaults to false. The
-     * response indicates whether the sandbox resumed and includes sandbox and session details.
+     * Retrieves a named sandbox, its current session, and its exposed routes. Set `resume` to true
+     * to create a new sandbox instance from the most recent snapshot when the named sandbox is
+     * stopped; it defaults to false. The response indicates whether the sandbox resumed and
+     * includes sandbox and session details.
      */
     suspend fun getNamedSandbox(
         clientConfig: ClientConfig,
@@ -1279,7 +1221,7 @@ object Sandboxes {
         resume: Boolean? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): GetNamedSandboxResponse =
         dev.octri.showcase.vercel.methods.SandboxesGetNamedSandboxOperation.getNamedSandbox(
             clientConfig,
@@ -1292,9 +1234,10 @@ object Sandboxes {
         )
 
     /**
-     * Retrieves a named sandbox, its current session, and its exposed routes. Set `resume` to true to create a new
-     * sandbox instance from the most recent snapshot when the named sandbox is stopped; it defaults to false. The
-     * response indicates whether the sandbox resumed and includes sandbox and session details.
+     * Retrieves a named sandbox, its current session, and its exposed routes. Set `resume` to true
+     * to create a new sandbox instance from the most recent snapshot when the named sandbox is
+     * stopped; it defaults to false. The response indicates whether the sandbox resumed and
+     * includes sandbox and session details.
      */
     suspend fun getNamedSandboxWithRawResponse(
         clientConfig: ClientConfig,
@@ -1303,22 +1246,24 @@ object Sandboxes {
         resume: Boolean? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<GetNamedSandboxResponse> =
-        dev.octri.showcase.vercel.methods.SandboxesGetNamedSandboxOperation.getNamedSandboxWithRawResponse(
-            clientConfig,
-            name,
-            projectId,
-            resume,
-            teamId,
-            slug,
-            options,
-        )
+        dev.octri.showcase.vercel.methods.SandboxesGetNamedSandboxOperation
+            .getNamedSandboxWithRawResponse(
+                clientConfig,
+                name,
+                projectId,
+                resume,
+                teamId,
+                slug,
+                options,
+            )
 
     /**
-     * Updates the configuration of a named sandbox, changing only the fields you provide. Use the request body to
-     * adjust its resources, runtime, networking, storage mounts, environment, or other settings; omitted fields remain
-     * unchanged. Set `resume` to true to resume a stopped sandbox from its snapshot.
+     * Updates the configuration of a named sandbox, changing only the fields you provide. Use the
+     * request body to adjust its resources, runtime, networking, storage mounts, environment, or
+     * other settings; omitted fields remain unchanged. Set `resume` to true to resume a stopped
+     * sandbox from its snapshot.
      */
     suspend fun updateSandbox(
         clientConfig: ClientConfig,
@@ -1342,7 +1287,7 @@ object Sandboxes {
         ports: List<Long>? = null,
         currentSnapshotId: String? = null,
         tags: Map<String, String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): UpdateSandboxResponse =
         dev.octri.showcase.vercel.methods.SandboxesUpdateSandboxOperation.updateSandbox(
             clientConfig,
@@ -1370,9 +1315,10 @@ object Sandboxes {
         )
 
     /**
-     * Updates the configuration of a named sandbox, changing only the fields you provide. Use the request body to
-     * adjust its resources, runtime, networking, storage mounts, environment, or other settings; omitted fields remain
-     * unchanged. Set `resume` to true to resume a stopped sandbox from its snapshot.
+     * Updates the configuration of a named sandbox, changing only the fields you provide. Use the
+     * request body to adjust its resources, runtime, networking, storage mounts, environment, or
+     * other settings; omitted fields remain unchanged. Set `resume` to true to resume a stopped
+     * sandbox from its snapshot.
      */
     suspend fun updateSandboxWithRawResponse(
         clientConfig: ClientConfig,
@@ -1396,37 +1342,38 @@ object Sandboxes {
         ports: List<Long>? = null,
         currentSnapshotId: String? = null,
         tags: Map<String, String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<UpdateSandboxResponse> =
-        dev.octri.showcase.vercel.methods.SandboxesUpdateSandboxOperation.updateSandboxWithRawResponse(
-            clientConfig,
-            name,
-            projectId,
-            resume,
-            teamId,
-            slug,
-            resources,
-            runtime,
-            timeout,
-            persistent,
-            snapshotExpiration,
-            keepLastSnapshots,
-            networkPolicy,
-            region,
-            failoverRegions,
-            mounts,
-            networkId,
-            env,
-            ports,
-            currentSnapshotId,
-            tags,
-            options,
-        )
+        dev.octri.showcase.vercel.methods.SandboxesUpdateSandboxOperation
+            .updateSandboxWithRawResponse(
+                clientConfig,
+                name,
+                projectId,
+                resume,
+                teamId,
+                slug,
+                resources,
+                runtime,
+                timeout,
+                persistent,
+                snapshotExpiration,
+                keepLastSnapshots,
+                networkPolicy,
+                region,
+                failoverRegions,
+                mounts,
+                networkId,
+                env,
+                ports,
+                currentSnapshotId,
+                tags,
+                options,
+            )
 
     /**
      * Deletes a named sandbox and its metadata, stopping any running sandbox processes first. Use
-     * `deleteOrphanSnapshots` to request asynchronous deletion of snapshots that are not referenced by another sandbox;
-     * when the config item is missing, returned sandbox fields may be stale.
+     * `deleteOrphanSnapshots` to request asynchronous deletion of snapshots that are not referenced
+     * by another sandbox; when the config item is missing, returned sandbox fields may be stale.
      */
     suspend fun deleteSandbox(
         clientConfig: ClientConfig,
@@ -1435,7 +1382,7 @@ object Sandboxes {
         deleteOrphanSnapshots: Boolean? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): DeleteSandboxResponse =
         dev.octri.showcase.vercel.methods.SandboxesDeleteSandboxOperation.deleteSandbox(
             clientConfig,
@@ -1449,8 +1396,8 @@ object Sandboxes {
 
     /**
      * Deletes a named sandbox and its metadata, stopping any running sandbox processes first. Use
-     * `deleteOrphanSnapshots` to request asynchronous deletion of snapshots that are not referenced by another sandbox;
-     * when the config item is missing, returned sandbox fields may be stale.
+     * `deleteOrphanSnapshots` to request asynchronous deletion of snapshots that are not referenced
+     * by another sandbox; when the config item is missing, returned sandbox fields may be stale.
      */
     suspend fun deleteSandboxWithRawResponse(
         clientConfig: ClientConfig,
@@ -1459,28 +1406,30 @@ object Sandboxes {
         deleteOrphanSnapshots: Boolean? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<DeleteSandboxResponse> =
-        dev.octri.showcase.vercel.methods.SandboxesDeleteSandboxOperation.deleteSandboxWithRawResponse(
-            clientConfig,
-            name,
-            projectId,
-            deleteOrphanSnapshots,
-            teamId,
-            slug,
-            options,
-        )
+        dev.octri.showcase.vercel.methods.SandboxesDeleteSandboxOperation
+            .deleteSandboxWithRawResponse(
+                clientConfig,
+                name,
+                projectId,
+                deleteOrphanSnapshots,
+                teamId,
+                slug,
+                options,
+            )
 
     /**
-     * Lists commands executed in a session, including their current status, exit codes, and execution times. Use
-     * `sessionId` to select the session; results are ordered from most recent to oldest.
+     * Lists commands executed in a session, including their current status, exit codes, and
+     * execution times. Use `sessionId` to select the session; results are ordered from most recent
+     * to oldest.
      */
     suspend fun listSessionCommands(
         clientConfig: ClientConfig,
         sessionId: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ListSessionCommandsResponse =
         dev.octri.showcase.vercel.methods.SandboxesListSessionCommandsOperation.listSessionCommands(
             clientConfig,
@@ -1491,27 +1440,30 @@ object Sandboxes {
         )
 
     /**
-     * Lists commands executed in a session, including their current status, exit codes, and execution times. Use
-     * `sessionId` to select the session; results are ordered from most recent to oldest.
+     * Lists commands executed in a session, including their current status, exit codes, and
+     * execution times. Use `sessionId` to select the session; results are ordered from most recent
+     * to oldest.
      */
     suspend fun listSessionCommandsWithRawResponse(
         clientConfig: ClientConfig,
         sessionId: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ListSessionCommandsResponse> =
-        dev.octri.showcase.vercel.methods.SandboxesListSessionCommandsOperation.listSessionCommandsWithRawResponse(
-            clientConfig,
-            sessionId,
-            teamId,
-            slug,
-            options,
-        )
+        dev.octri.showcase.vercel.methods.SandboxesListSessionCommandsOperation
+            .listSessionCommandsWithRawResponse(
+                clientConfig,
+                sessionId,
+                teamId,
+                slug,
+                options,
+            )
 
     /**
-     * Submits a shell command for execution in a session and returns a command ID for tracking its progress. Use `wait`
-     * to stream status updates until the command finishes; set `logs` as well to stream execution output in real time.
+     * Submits a shell command for execution in a session and returns a command ID for tracking its
+     * progress. Use `wait` to stream status updates until the command finishes; set `logs` as well
+     * to stream execution output in real time.
      */
     suspend fun runSessionCommand(
         clientConfig: ClientConfig,
@@ -1528,7 +1480,7 @@ object Sandboxes {
         logs: Boolean? = null,
         timeout: Long? = null,
         attachStdin: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): RunSessionCommandResponseData =
         dev.octri.showcase.vercel.methods.SandboxesRunSessionCommandOperation.runSessionCommand(
             clientConfig,
@@ -1549,8 +1501,9 @@ object Sandboxes {
         )
 
     /**
-     * Submits a shell command for execution in a session and returns a command ID for tracking its progress. Use `wait`
-     * to stream status updates until the command finishes; set `logs` as well to stream execution output in real time.
+     * Submits a shell command for execution in a session and returns a command ID for tracking its
+     * progress. Use `wait` to stream status updates until the command finishes; set `logs` as well
+     * to stream execution output in real time.
      */
     suspend fun runSessionCommandWithRawResponse(
         clientConfig: ClientConfig,
@@ -1567,29 +1520,31 @@ object Sandboxes {
         logs: Boolean? = null,
         timeout: Long? = null,
         attachStdin: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<RunSessionCommandResponseData> =
-        dev.octri.showcase.vercel.methods.SandboxesRunSessionCommandOperation.runSessionCommandWithRawResponse(
-            clientConfig,
-            sessionId,
-            cmdId,
-            command,
-            teamId,
-            slug,
-            args,
-            cwd,
-            env,
-            sudo,
-            wait,
-            logs,
-            timeout,
-            attachStdin,
-            options,
-        )
+        dev.octri.showcase.vercel.methods.SandboxesRunSessionCommandOperation
+            .runSessionCommandWithRawResponse(
+                clientConfig,
+                sessionId,
+                cmdId,
+                command,
+                teamId,
+                slug,
+                args,
+                cwd,
+                env,
+                sudo,
+                wait,
+                logs,
+                timeout,
+                attachStdin,
+                options,
+            )
 
     /**
-     * Submits a shell command for execution in a session and returns a command ID for tracking its progress. Use `wait`
-     * to stream status updates until the command finishes; set `logs` as well to stream execution output in real time.
+     * Submits a shell command for execution in a session and returns a command ID for tracking its
+     * progress. Use `wait` to stream status updates until the command finishes; set `logs` as well
+     * to stream execution output in real time.
      */
     fun runSessionCommandStream(
         clientConfig: ClientConfig,
@@ -1606,29 +1561,30 @@ object Sandboxes {
         logs: Boolean? = null,
         timeout: Long? = null,
         attachStdin: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkStream<RunSessionCommandResponse> =
-        dev.octri.showcase.vercel.methods.SandboxesRunSessionCommandStreamOperation.runSessionCommandStream(
-            clientConfig,
-            sessionId,
-            cmdId,
-            command,
-            teamId,
-            slug,
-            args,
-            cwd,
-            env,
-            sudo,
-            wait,
-            logs,
-            timeout,
-            attachStdin,
-            options,
-        )
+        dev.octri.showcase.vercel.methods.SandboxesRunSessionCommandStreamOperation
+            .runSessionCommandStream(
+                clientConfig,
+                sessionId,
+                cmdId,
+                command,
+                teamId,
+                slug,
+                args,
+                cwd,
+                env,
+                sudo,
+                wait,
+                logs,
+                timeout,
+                attachStdin,
+                options,
+            )
 
     /**
-     * Retrieves the status and details of a command executed in a session, including its exit code if it has finished.
-     * Set `wait` to true to block the request until the command finishes.
+     * Retrieves the status and details of a command executed in a session, including its exit code
+     * if it has finished. Set `wait` to true to block the request until the command finishes.
      */
     suspend fun getSessionCommand(
         clientConfig: ClientConfig,
@@ -1637,7 +1593,7 @@ object Sandboxes {
         wait: GetSessionCommandWait? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): GetSessionCommandResponse =
         dev.octri.showcase.vercel.methods.SandboxesGetSessionCommandOperation.getSessionCommand(
             clientConfig,
@@ -1650,8 +1606,8 @@ object Sandboxes {
         )
 
     /**
-     * Retrieves the status and details of a command executed in a session, including its exit code if it has finished.
-     * Set `wait` to true to block the request until the command finishes.
+     * Retrieves the status and details of a command executed in a session, including its exit code
+     * if it has finished. Set `wait` to true to block the request until the command finishes.
      */
     suspend fun getSessionCommandWithRawResponse(
         clientConfig: ClientConfig,
@@ -1660,21 +1616,23 @@ object Sandboxes {
         wait: GetSessionCommandWait? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<GetSessionCommandResponse> =
-        dev.octri.showcase.vercel.methods.SandboxesGetSessionCommandOperation.getSessionCommandWithRawResponse(
-            clientConfig,
-            sessionId,
-            cmdId,
-            wait,
-            teamId,
-            slug,
-            options,
-        )
+        dev.octri.showcase.vercel.methods.SandboxesGetSessionCommandOperation
+            .getSessionCommandWithRawResponse(
+                clientConfig,
+                sessionId,
+                cmdId,
+                wait,
+                teamId,
+                slug,
+                options,
+            )
 
     /**
-     * Triggers termination of a running command in a session by sending it a signal. Use signal 15 (SIGTERM) for
-     * graceful termination or signal 9 (SIGKILL) to forcefully stop the process; the command must still be running.
+     * Triggers termination of a running command in a session by sending it a signal. Use signal 15
+     * (SIGTERM) for graceful termination or signal 9 (SIGKILL) to forcefully stop the process; the
+     * command must still be running.
      */
     suspend fun killSessionCommand(
         clientConfig: ClientConfig,
@@ -1683,7 +1641,7 @@ object Sandboxes {
         signal: Double,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): KillSessionCommandResponse =
         dev.octri.showcase.vercel.methods.SandboxesKillSessionCommandOperation.killSessionCommand(
             clientConfig,
@@ -1696,8 +1654,9 @@ object Sandboxes {
         )
 
     /**
-     * Triggers termination of a running command in a session by sending it a signal. Use signal 15 (SIGTERM) for
-     * graceful termination or signal 9 (SIGKILL) to forcefully stop the process; the command must still be running.
+     * Triggers termination of a running command in a session by sending it a signal. Use signal 15
+     * (SIGTERM) for graceful termination or signal 9 (SIGKILL) to forcefully stop the process; the
+     * command must still be running.
      */
     suspend fun killSessionCommandWithRawResponse(
         clientConfig: ClientConfig,
@@ -1706,22 +1665,23 @@ object Sandboxes {
         signal: Double,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<KillSessionCommandResponse> =
-        dev.octri.showcase.vercel.methods.SandboxesKillSessionCommandOperation.killSessionCommandWithRawResponse(
-            clientConfig,
-            cmdId,
-            sessionId,
-            signal,
-            teamId,
-            slug,
-            options,
-        )
+        dev.octri.showcase.vercel.methods.SandboxesKillSessionCommandOperation
+            .killSessionCommandWithRawResponse(
+                clientConfig,
+                cmdId,
+                sessionId,
+                signal,
+                teamId,
+                slug,
+                options,
+            )
 
     /**
-     * Writes data to a running command's stdin and can close stdin after the write. The command must have started with
-     * `attachStdin` enabled; send writes one at a time to preserve order, and use `offset` to make retries safe when
-     * the response includes `bytesWritten`.
+     * Writes data to a running command's stdin and can close stdin after the write. The command
+     * must have started with `attachStdin` enabled; send writes one at a time to preserve order,
+     * and use `offset` to make retries safe when the response includes `bytesWritten`.
      */
     suspend fun writeSessionCommandStdin(
         clientConfig: ClientConfig,
@@ -1732,24 +1692,25 @@ object Sandboxes {
         data: String? = null,
         offset: Long? = null,
         close: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): WriteSessionCommandStdinResponse =
-        dev.octri.showcase.vercel.methods.SandboxesWriteSessionCommandStdinOperation.writeSessionCommandStdin(
-            clientConfig,
-            cmdId,
-            sessionId,
-            teamId,
-            slug,
-            data,
-            offset,
-            close,
-            options,
-        )
+        dev.octri.showcase.vercel.methods.SandboxesWriteSessionCommandStdinOperation
+            .writeSessionCommandStdin(
+                clientConfig,
+                cmdId,
+                sessionId,
+                teamId,
+                slug,
+                data,
+                offset,
+                close,
+                options,
+            )
 
     /**
-     * Writes data to a running command's stdin and can close stdin after the write. The command must have started with
-     * `attachStdin` enabled; send writes one at a time to preserve order, and use `offset` to make retries safe when
-     * the response includes `bytesWritten`.
+     * Writes data to a running command's stdin and can close stdin after the write. The command
+     * must have started with `attachStdin` enabled; send writes one at a time to preserve order,
+     * and use `offset` to make retries safe when the response includes `bytesWritten`.
      */
     suspend fun writeSessionCommandStdinWithRawResponse(
         clientConfig: ClientConfig,
@@ -1760,23 +1721,24 @@ object Sandboxes {
         data: String? = null,
         offset: Long? = null,
         close: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<WriteSessionCommandStdinResponse> =
-        dev.octri.showcase.vercel.methods.SandboxesWriteSessionCommandStdinOperation.writeSessionCommandStdinWithRawResponse(
-            clientConfig,
-            cmdId,
-            sessionId,
-            teamId,
-            slug,
-            data,
-            offset,
-            close,
-            options,
-        )
+        dev.octri.showcase.vercel.methods.SandboxesWriteSessionCommandStdinOperation
+            .writeSessionCommandStdinWithRawResponse(
+                clientConfig,
+                cmdId,
+                sessionId,
+                teamId,
+                slug,
+                data,
+                offset,
+                close,
+                options,
+            )
 
     /**
-     * Streams command output in real time as newline-delimited JSON (ND-JSON). Each stream entry includes output data
-     * and a stream type such as `stdout`, `stderr`, or `error`.
+     * Streams command output in real time as newline-delimited JSON (ND-JSON). Each stream entry
+     * includes output data and a stream type such as `stdout`, `stderr`, or `error`.
      */
     fun getSessionCommandLogs(
         clientConfig: ClientConfig,
@@ -1784,27 +1746,28 @@ object Sandboxes {
         cmdId: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkStream<GetSessionCommandLogsResponse> =
-        dev.octri.showcase.vercel.methods.SandboxesGetSessionCommandLogsOperation.getSessionCommandLogs(
-            clientConfig,
-            sessionId,
-            cmdId,
-            teamId,
-            slug,
-            options,
-        )
+        dev.octri.showcase.vercel.methods.SandboxesGetSessionCommandLogsOperation
+            .getSessionCommandLogs(
+                clientConfig,
+                sessionId,
+                cmdId,
+                teamId,
+                slug,
+                options,
+            )
 
     /**
-     * Stops a running session and releases its allocated resources, terminating all processes within it. This action
-     * cannot be undone, and the stopped session cannot be restarted.
+     * Stops a running session and releases its allocated resources, terminating all processes
+     * within it. This action cannot be undone, and the stopped session cannot be restarted.
      */
     suspend fun stopSession(
         clientConfig: ClientConfig,
         sessionId: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): StopSessionResponse =
         dev.octri.showcase.vercel.methods.SandboxesStopSessionOperation.stopSession(
             clientConfig,
@@ -1815,15 +1778,15 @@ object Sandboxes {
         )
 
     /**
-     * Stops a running session and releases its allocated resources, terminating all processes within it. This action
-     * cannot be undone, and the stopped session cannot be restarted.
+     * Stops a running session and releases its allocated resources, terminating all processes
+     * within it. This action cannot be undone, and the stopped session cannot be restarted.
      */
     suspend fun stopSessionWithRawResponse(
         clientConfig: ClientConfig,
         sessionId: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<StopSessionResponse> =
         dev.octri.showcase.vercel.methods.SandboxesStopSessionOperation.stopSessionWithRawResponse(
             clientConfig,
@@ -1834,8 +1797,9 @@ object Sandboxes {
         )
 
     /**
-     * Extends the maximum execution time of a running session. Supply the additional duration in milliseconds; the
-     * session must be active, and the resulting timeout cannot exceed your account's maximum allowed limit.
+     * Extends the maximum execution time of a running session. Supply the additional duration in
+     * milliseconds; the session must be active, and the resulting timeout cannot exceed your
+     * account's maximum allowed limit.
      */
     suspend fun extendSessionTimeout(
         clientConfig: ClientConfig,
@@ -1843,20 +1807,22 @@ object Sandboxes {
         duration: Double,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ExtendSessionTimeoutResponse =
-        dev.octri.showcase.vercel.methods.SandboxesExtendSessionTimeoutOperation.extendSessionTimeout(
-            clientConfig,
-            sessionId,
-            duration,
-            teamId,
-            slug,
-            options,
-        )
+        dev.octri.showcase.vercel.methods.SandboxesExtendSessionTimeoutOperation
+            .extendSessionTimeout(
+                clientConfig,
+                sessionId,
+                duration,
+                teamId,
+                slug,
+                options,
+            )
 
     /**
-     * Extends the maximum execution time of a running session. Supply the additional duration in milliseconds; the
-     * session must be active, and the resulting timeout cannot exceed your account's maximum allowed limit.
+     * Extends the maximum execution time of a running session. Supply the additional duration in
+     * milliseconds; the session must be active, and the resulting timeout cannot exceed your
+     * account's maximum allowed limit.
      */
     suspend fun extendSessionTimeoutWithRawResponse(
         clientConfig: ClientConfig,
@@ -1864,21 +1830,23 @@ object Sandboxes {
         duration: Double,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ExtendSessionTimeoutResponse> =
-        dev.octri.showcase.vercel.methods.SandboxesExtendSessionTimeoutOperation.extendSessionTimeoutWithRawResponse(
-            clientConfig,
-            sessionId,
-            duration,
-            teamId,
-            slug,
-            options,
-        )
+        dev.octri.showcase.vercel.methods.SandboxesExtendSessionTimeoutOperation
+            .extendSessionTimeoutWithRawResponse(
+                clientConfig,
+                sessionId,
+                duration,
+                teamId,
+                slug,
+                options,
+            )
 
     /**
-     * Replaces the network access policy for a running session, controlling which external hosts it can reach. This is
-     * a full replacement, so any previously configured network rules are overwritten; choose the policy mode and rules
-     * for the complete configuration you want applied.
+     * Replaces the network access policy for a running session, controlling which external hosts it
+     * can reach. This is a full replacement, so any previously configured network rules are
+     * overwritten; choose the policy mode and rules for the complete configuration you want
+     * applied.
      */
     suspend fun updateSessionNetworkPolicy(
         clientConfig: ClientConfig,
@@ -1886,21 +1854,23 @@ object Sandboxes {
         teamId: String? = null,
         slug: String? = null,
         body: UpdateSessionNetworkPolicyBody? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): UpdateSessionNetworkPolicyResponse =
-        dev.octri.showcase.vercel.methods.SandboxesUpdateSessionNetworkPolicyOperation.updateSessionNetworkPolicy(
-            clientConfig,
-            sessionId,
-            teamId,
-            slug,
-            body,
-            options,
-        )
+        dev.octri.showcase.vercel.methods.SandboxesUpdateSessionNetworkPolicyOperation
+            .updateSessionNetworkPolicy(
+                clientConfig,
+                sessionId,
+                teamId,
+                slug,
+                body,
+                options,
+            )
 
     /**
-     * Replaces the network access policy for a running session, controlling which external hosts it can reach. This is
-     * a full replacement, so any previously configured network rules are overwritten; choose the policy mode and rules
-     * for the complete configuration you want applied.
+     * Replaces the network access policy for a running session, controlling which external hosts it
+     * can reach. This is a full replacement, so any previously configured network rules are
+     * overwritten; choose the policy mode and rules for the complete configuration you want
+     * applied.
      */
     suspend fun updateSessionNetworkPolicyWithRawResponse(
         clientConfig: ClientConfig,
@@ -1908,20 +1878,22 @@ object Sandboxes {
         teamId: String? = null,
         slug: String? = null,
         body: UpdateSessionNetworkPolicyBody? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<UpdateSessionNetworkPolicyResponse> =
-        dev.octri.showcase.vercel.methods.SandboxesUpdateSessionNetworkPolicyOperation.updateSessionNetworkPolicyWithRawResponse(
-            clientConfig,
-            sessionId,
-            teamId,
-            slug,
-            body,
-            options,
-        )
+        dev.octri.showcase.vercel.methods.SandboxesUpdateSessionNetworkPolicyOperation
+            .updateSessionNetworkPolicyWithRawResponse(
+                clientConfig,
+                sessionId,
+                teamId,
+                slug,
+                body,
+                options,
+            )
 
     /**
-     * Retrieves a file from a session's filesystem. Supply `path` to identify the file and optionally use `cwd` to
-     * resolve a relative path from a different base directory. The file is returned as a binary stream for download.
+     * Retrieves a file from a session's filesystem. Supply `path` to identify the file and
+     * optionally use `cwd` to resolve a relative path from a different base directory. The file is
+     * returned as a binary stream for download.
      */
     suspend fun readSessionFile(
         clientConfig: ClientConfig,
@@ -1930,7 +1902,7 @@ object Sandboxes {
         teamId: String? = null,
         slug: String? = null,
         cwd: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ByteArray =
         dev.octri.showcase.vercel.methods.SandboxesReadSessionFileOperation.readSessionFile(
             clientConfig,
@@ -1943,8 +1915,9 @@ object Sandboxes {
         )
 
     /**
-     * Retrieves a file from a session's filesystem. Supply `path` to identify the file and optionally use `cwd` to
-     * resolve a relative path from a different base directory. The file is returned as a binary stream for download.
+     * Retrieves a file from a session's filesystem. Supply `path` to identify the file and
+     * optionally use `cwd` to resolve a relative path from a different base directory. The file is
+     * returned as a binary stream for download.
      */
     suspend fun readSessionFileWithRawResponse(
         clientConfig: ClientConfig,
@@ -1953,22 +1926,23 @@ object Sandboxes {
         teamId: String? = null,
         slug: String? = null,
         cwd: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ByteArray> =
-        dev.octri.showcase.vercel.methods.SandboxesReadSessionFileOperation.readSessionFileWithRawResponse(
-            clientConfig,
-            sessionId,
-            path,
-            teamId,
-            slug,
-            cwd,
-            options,
-        )
+        dev.octri.showcase.vercel.methods.SandboxesReadSessionFileOperation
+            .readSessionFileWithRawResponse(
+                clientConfig,
+                sessionId,
+                path,
+                teamId,
+                slug,
+                cwd,
+                options,
+            )
 
     /**
-     * Creates a directory in a session's filesystem. Supply `path` for the directory location and use `cwd` to resolve
-     * a relative path from a different base directory. Parent directories are created recursively by default; set
-     * `recursive` to false to require them to exist.
+     * Creates a directory in a session's filesystem. Supply `path` for the directory location and
+     * use `cwd` to resolve a relative path from a different base directory. Parent directories are
+     * created recursively by default; set `recursive` to false to require them to exist.
      */
     suspend fun createSessionDirectory(
         clientConfig: ClientConfig,
@@ -1978,23 +1952,24 @@ object Sandboxes {
         slug: String? = null,
         cwd: String? = null,
         recursive: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Map<String, Any> =
-        dev.octri.showcase.vercel.methods.SandboxesCreateSessionDirectoryOperation.createSessionDirectory(
-            clientConfig,
-            sessionId,
-            path,
-            teamId,
-            slug,
-            cwd,
-            recursive,
-            options,
-        )
+        dev.octri.showcase.vercel.methods.SandboxesCreateSessionDirectoryOperation
+            .createSessionDirectory(
+                clientConfig,
+                sessionId,
+                path,
+                teamId,
+                slug,
+                cwd,
+                recursive,
+                options,
+            )
 
     /**
-     * Creates a directory in a session's filesystem. Supply `path` for the directory location and use `cwd` to resolve
-     * a relative path from a different base directory. Parent directories are created recursively by default; set
-     * `recursive` to false to require them to exist.
+     * Creates a directory in a session's filesystem. Supply `path` for the directory location and
+     * use `cwd` to resolve a relative path from a different base directory. Parent directories are
+     * created recursively by default; set `recursive` to false to require them to exist.
      */
     suspend fun createSessionDirectoryWithRawResponse(
         clientConfig: ClientConfig,
@@ -2004,23 +1979,24 @@ object Sandboxes {
         slug: String? = null,
         cwd: String? = null,
         recursive: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Map<String, Any>> =
-        dev.octri.showcase.vercel.methods.SandboxesCreateSessionDirectoryOperation.createSessionDirectoryWithRawResponse(
-            clientConfig,
-            sessionId,
-            path,
-            teamId,
-            slug,
-            cwd,
-            recursive,
-            options,
-        )
+        dev.octri.showcase.vercel.methods.SandboxesCreateSessionDirectoryOperation
+            .createSessionDirectoryWithRawResponse(
+                clientConfig,
+                sessionId,
+                path,
+                teamId,
+                slug,
+                cwd,
+                recursive,
+                options,
+            )
 
     /**
-     * Writes files to a session's filesystem by uploading and extracting a gzipped tarball. Send the archive with
-     * `Content-Type: application/gzip`; use `x-cwd` to choose an extraction directory. When `x-cwd` is omitted, files
-     * are extracted to the sandbox home directory.
+     * Writes files to a session's filesystem by uploading and extracting a gzipped tarball. Send
+     * the archive with `Content-Type: application/gzip`; use `x-cwd` to choose an extraction
+     * directory. When `x-cwd` is omitted, files are extracted to the sandbox home directory.
      */
     suspend fun writeSessionFiles(
         clientConfig: ClientConfig,
@@ -2028,7 +2004,7 @@ object Sandboxes {
         teamId: String? = null,
         slug: String? = null,
         xCwd: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Map<String, Any> =
         dev.octri.showcase.vercel.methods.SandboxesWriteSessionFilesOperation.writeSessionFiles(
             clientConfig,
@@ -2040,9 +2016,9 @@ object Sandboxes {
         )
 
     /**
-     * Writes files to a session's filesystem by uploading and extracting a gzipped tarball. Send the archive with
-     * `Content-Type: application/gzip`; use `x-cwd` to choose an extraction directory. When `x-cwd` is omitted, files
-     * are extracted to the sandbox home directory.
+     * Writes files to a session's filesystem by uploading and extracting a gzipped tarball. Send
+     * the archive with `Content-Type: application/gzip`; use `x-cwd` to choose an extraction
+     * directory. When `x-cwd` is omitted, files are extracted to the sandbox home directory.
      */
     suspend fun writeSessionFilesWithRawResponse(
         clientConfig: ClientConfig,
@@ -2050,21 +2026,23 @@ object Sandboxes {
         teamId: String? = null,
         slug: String? = null,
         xCwd: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Map<String, Any>> =
-        dev.octri.showcase.vercel.methods.SandboxesWriteSessionFilesOperation.writeSessionFilesWithRawResponse(
-            clientConfig,
-            sessionId,
-            teamId,
-            slug,
-            xCwd,
-            options,
-        )
+        dev.octri.showcase.vercel.methods.SandboxesWriteSessionFilesOperation
+            .writeSessionFilesWithRawResponse(
+                clientConfig,
+                sessionId,
+                teamId,
+                slug,
+                xCwd,
+                options,
+            )
 
     /**
-     * Creates a point-in-time snapshot of a running session's filesystem. Use a snapshot to restore the filesystem
-     * later or initialize another session with the same environment; the session must be running and able to accept
-     * commands. The source session is terminated after the snapshot is created.
+     * Creates a point-in-time snapshot of a running session's filesystem. Use a snapshot to restore
+     * the filesystem later or initialize another session with the same environment; the session
+     * must be running and able to accept commands. The source session is terminated after the
+     * snapshot is created.
      */
     suspend fun createSandboxesSessionsBySessionIdSnapshotV2(
         clientConfig: ClientConfig,
@@ -2072,21 +2050,24 @@ object Sandboxes {
         teamId: String? = null,
         slug: String? = null,
         expiration: CreateSandboxesSessionsBySessionIdSnapshotV2BodyExpiration? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CreateSandboxesSessionsBySessionIdSnapshotV2Response =
-        dev.octri.showcase.vercel.methods.SandboxesCreateSandboxesSessionsBySessionIdSnapshotV2Operation.createSandboxesSessionsBySessionIdSnapshotV2(
-            clientConfig,
-            sessionId,
-            teamId,
-            slug,
-            expiration,
-            options,
-        )
+        dev.octri.showcase.vercel.methods
+            .SandboxesCreateSandboxesSessionsBySessionIdSnapshotV2Operation
+            .createSandboxesSessionsBySessionIdSnapshotV2(
+                clientConfig,
+                sessionId,
+                teamId,
+                slug,
+                expiration,
+                options,
+            )
 
     /**
-     * Creates a point-in-time snapshot of a running session's filesystem. Use a snapshot to restore the filesystem
-     * later or initialize another session with the same environment; the session must be running and able to accept
-     * commands. The source session is terminated after the snapshot is created.
+     * Creates a point-in-time snapshot of a running session's filesystem. Use a snapshot to restore
+     * the filesystem later or initialize another session with the same environment; the session
+     * must be running and able to accept commands. The source session is terminated after the
+     * snapshot is created.
      */
     suspend fun createSandboxesSessionsBySessionIdSnapshotV2WithRawResponse(
         clientConfig: ClientConfig,
@@ -2094,22 +2075,24 @@ object Sandboxes {
         teamId: String? = null,
         slug: String? = null,
         expiration: CreateSandboxesSessionsBySessionIdSnapshotV2BodyExpiration? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<CreateSandboxesSessionsBySessionIdSnapshotV2Response> =
-        dev.octri.showcase.vercel.methods.SandboxesCreateSandboxesSessionsBySessionIdSnapshotV2Operation.createSandboxesSessionsBySessionIdSnapshotV2WithRawResponse(
-            clientConfig,
-            sessionId,
-            teamId,
-            slug,
-            expiration,
-            options,
-        )
+        dev.octri.showcase.vercel.methods
+            .SandboxesCreateSandboxesSessionsBySessionIdSnapshotV2Operation
+            .createSandboxesSessionsBySessionIdSnapshotV2WithRawResponse(
+                clientConfig,
+                sessionId,
+                teamId,
+                slug,
+                expiration,
+                options,
+            )
 
     /**
-     * Forks a named sandbox into a new named sandbox, copying its configuration and environment variables. Supply
-     * `name` to identify the source and `projectId` unless you authenticate with an OIDC token; request fields override
-     * values copied from the source. If the source has a snapshot, the fork starts from it; otherwise, it starts from
-     * the source runtime or image.
+     * Forks a named sandbox into a new named sandbox, copying its configuration and environment
+     * variables. Supply `name` to identify the source and `projectId` unless you authenticate with
+     * an OIDC token; request fields override values copied from the source. If the source has a
+     * snapshot, the fork starts from it; otherwise, it starts from the source runtime or image.
      */
     suspend fun createSandboxesByNameForkV2(
         clientConfig: ClientConfig,
@@ -2132,37 +2115,38 @@ object Sandboxes {
         snapshotExpiration: CreateSandboxesByNameForkV2BodySnapshotExpiration? = null,
         keepLastSnapshots: CreateSandboxesByNameForkV2KeepLastSnapshots? = null,
         tags: Map<String, String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CreateSandboxesByNameForkV2Response =
-        dev.octri.showcase.vercel.methods.SandboxesCreateSandboxesByNameForkV2Operation.createSandboxesByNameForkV2(
-            clientConfig,
-            name,
-            projectId,
-            teamId,
-            slug,
-            networkPolicy,
-            resources,
-            ports,
-            image,
-            timeout,
-            env,
-            mounts,
-            region,
-            failoverRegions,
-            networkId,
-            name2,
-            persistent,
-            snapshotExpiration,
-            keepLastSnapshots,
-            tags,
-            options,
-        )
+        dev.octri.showcase.vercel.methods.SandboxesCreateSandboxesByNameForkV2Operation
+            .createSandboxesByNameForkV2(
+                clientConfig,
+                name,
+                projectId,
+                teamId,
+                slug,
+                networkPolicy,
+                resources,
+                ports,
+                image,
+                timeout,
+                env,
+                mounts,
+                region,
+                failoverRegions,
+                networkId,
+                name2,
+                persistent,
+                snapshotExpiration,
+                keepLastSnapshots,
+                tags,
+                options,
+            )
 
     /**
-     * Forks a named sandbox into a new named sandbox, copying its configuration and environment variables. Supply
-     * `name` to identify the source and `projectId` unless you authenticate with an OIDC token; request fields override
-     * values copied from the source. If the source has a snapshot, the fork starts from it; otherwise, it starts from
-     * the source runtime or image.
+     * Forks a named sandbox into a new named sandbox, copying its configuration and environment
+     * variables. Supply `name` to identify the source and `projectId` unless you authenticate with
+     * an OIDC token; request fields override values copied from the source. If the source has a
+     * snapshot, the fork starts from it; otherwise, it starts from the source runtime or image.
      */
     suspend fun createSandboxesByNameForkV2WithRawResponse(
         clientConfig: ClientConfig,
@@ -2185,36 +2169,38 @@ object Sandboxes {
         snapshotExpiration: CreateSandboxesByNameForkV2BodySnapshotExpiration? = null,
         keepLastSnapshots: CreateSandboxesByNameForkV2KeepLastSnapshots? = null,
         tags: Map<String, String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<CreateSandboxesByNameForkV2Response> =
-        dev.octri.showcase.vercel.methods.SandboxesCreateSandboxesByNameForkV2Operation.createSandboxesByNameForkV2WithRawResponse(
-            clientConfig,
-            name,
-            projectId,
-            teamId,
-            slug,
-            networkPolicy,
-            resources,
-            ports,
-            image,
-            timeout,
-            env,
-            mounts,
-            region,
-            failoverRegions,
-            networkId,
-            name2,
-            persistent,
-            snapshotExpiration,
-            keepLastSnapshots,
-            tags,
-            options,
-        )
+        dev.octri.showcase.vercel.methods.SandboxesCreateSandboxesByNameForkV2Operation
+            .createSandboxesByNameForkV2WithRawResponse(
+                clientConfig,
+                name,
+                projectId,
+                teamId,
+                slug,
+                networkPolicy,
+                resources,
+                ports,
+                image,
+                timeout,
+                env,
+                mounts,
+                region,
+                failoverRegions,
+                networkId,
+                name2,
+                persistent,
+                snapshotExpiration,
+                keepLastSnapshots,
+                tags,
+                options,
+            )
 
     /**
-     * Creates a named sandbox environment with automatic snapshotting on shutdown. Configure its resources, source,
-     * networking, and other settings in the request body; when `image` and a snapshot source are both absent, the
-     * sandbox uses the default universal image. This API version does not accept a `runtime` parameter.
+     * Creates a named sandbox environment with automatic snapshotting on shutdown. Configure its
+     * resources, source, networking, and other settings in the request body; when `image` and a
+     * snapshot source are both absent, the sandbox uses the default universal image. This API
+     * version does not accept a `runtime` parameter.
      */
     suspend fun createSandboxesV3(
         clientConfig: ClientConfig,
@@ -2238,7 +2224,7 @@ object Sandboxes {
         snapshotExpiration: CreateSandboxesV3BodySnapshotExpiration? = null,
         keepLastSnapshots: CreateSandboxesV3KeepLastSnapshots? = null,
         tags: Map<String, String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CreateSandboxesV3Response =
         dev.octri.showcase.vercel.methods.SandboxesCreateSandboxesV3Operation.createSandboxesV3(
             clientConfig,
@@ -2266,9 +2252,10 @@ object Sandboxes {
         )
 
     /**
-     * Creates a named sandbox environment with automatic snapshotting on shutdown. Configure its resources, source,
-     * networking, and other settings in the request body; when `image` and a snapshot source are both absent, the
-     * sandbox uses the default universal image. This API version does not accept a `runtime` parameter.
+     * Creates a named sandbox environment with automatic snapshotting on shutdown. Configure its
+     * resources, source, networking, and other settings in the request body; when `image` and a
+     * snapshot source are both absent, the sandbox uses the default universal image. This API
+     * version does not accept a `runtime` parameter.
      */
     suspend fun createSandboxesV3WithRawResponse(
         clientConfig: ClientConfig,
@@ -2292,38 +2279,40 @@ object Sandboxes {
         snapshotExpiration: CreateSandboxesV3BodySnapshotExpiration? = null,
         keepLastSnapshots: CreateSandboxesV3KeepLastSnapshots? = null,
         tags: Map<String, String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<CreateSandboxesV3Response> =
-        dev.octri.showcase.vercel.methods.SandboxesCreateSandboxesV3Operation.createSandboxesV3WithRawResponse(
-            clientConfig,
-            teamId,
-            slug,
-            networkPolicy,
-            architecture,
-            resources,
-            source,
-            projectId,
-            ports,
-            image,
-            timeout,
-            env,
-            mounts,
-            region,
-            failoverRegions,
-            networkId,
-            name,
-            persistent,
-            snapshotExpiration,
-            keepLastSnapshots,
-            tags,
-            options,
-        )
+        dev.octri.showcase.vercel.methods.SandboxesCreateSandboxesV3Operation
+            .createSandboxesV3WithRawResponse(
+                clientConfig,
+                teamId,
+                slug,
+                networkPolicy,
+                architecture,
+                resources,
+                source,
+                projectId,
+                ports,
+                image,
+                timeout,
+                env,
+                mounts,
+                region,
+                failoverRegions,
+                networkId,
+                name,
+                persistent,
+                snapshotExpiration,
+                keepLastSnapshots,
+                tags,
+                options,
+            )
 
     /**
-     * Creates a point-in-time snapshot of a running session's filesystem. Use a snapshot to restore the filesystem
-     * later or initialize another session with the same environment; the session must be running and able to accept
-     * commands. The source session is terminated after the snapshot is created, and snapshots default to a seven-day
-     * expiration when neither the request nor sandbox configuration sets one.
+     * Creates a point-in-time snapshot of a running session's filesystem. Use a snapshot to restore
+     * the filesystem later or initialize another session with the same environment; the session
+     * must be running and able to accept commands. The source session is terminated after the
+     * snapshot is created, and snapshots default to a seven-day expiration when neither the request
+     * nor sandbox configuration sets one.
      */
     suspend fun createSandboxesSessionsBySessionIdSnapshotV3(
         clientConfig: ClientConfig,
@@ -2331,22 +2320,25 @@ object Sandboxes {
         teamId: String? = null,
         slug: String? = null,
         expiration: CreateSandboxesSessionsBySessionIdSnapshotV3BodyExpiration? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CreateSandboxesSessionsBySessionIdSnapshotV3Response =
-        dev.octri.showcase.vercel.methods.SandboxesCreateSandboxesSessionsBySessionIdSnapshotV3Operation.createSandboxesSessionsBySessionIdSnapshotV3(
-            clientConfig,
-            sessionId,
-            teamId,
-            slug,
-            expiration,
-            options,
-        )
+        dev.octri.showcase.vercel.methods
+            .SandboxesCreateSandboxesSessionsBySessionIdSnapshotV3Operation
+            .createSandboxesSessionsBySessionIdSnapshotV3(
+                clientConfig,
+                sessionId,
+                teamId,
+                slug,
+                expiration,
+                options,
+            )
 
     /**
-     * Creates a point-in-time snapshot of a running session's filesystem. Use a snapshot to restore the filesystem
-     * later or initialize another session with the same environment; the session must be running and able to accept
-     * commands. The source session is terminated after the snapshot is created, and snapshots default to a seven-day
-     * expiration when neither the request nor sandbox configuration sets one.
+     * Creates a point-in-time snapshot of a running session's filesystem. Use a snapshot to restore
+     * the filesystem later or initialize another session with the same environment; the session
+     * must be running and able to accept commands. The source session is terminated after the
+     * snapshot is created, and snapshots default to a seven-day expiration when neither the request
+     * nor sandbox configuration sets one.
      */
     suspend fun createSandboxesSessionsBySessionIdSnapshotV3WithRawResponse(
         clientConfig: ClientConfig,
@@ -2354,22 +2346,25 @@ object Sandboxes {
         teamId: String? = null,
         slug: String? = null,
         expiration: CreateSandboxesSessionsBySessionIdSnapshotV3BodyExpiration? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<CreateSandboxesSessionsBySessionIdSnapshotV3Response> =
-        dev.octri.showcase.vercel.methods.SandboxesCreateSandboxesSessionsBySessionIdSnapshotV3Operation.createSandboxesSessionsBySessionIdSnapshotV3WithRawResponse(
-            clientConfig,
-            sessionId,
-            teamId,
-            slug,
-            expiration,
-            options,
-        )
+        dev.octri.showcase.vercel.methods
+            .SandboxesCreateSandboxesSessionsBySessionIdSnapshotV3Operation
+            .createSandboxesSessionsBySessionIdSnapshotV3WithRawResponse(
+                clientConfig,
+                sessionId,
+                teamId,
+                slug,
+                expiration,
+                options,
+            )
 
     /**
-     * Forks a named sandbox into a new named sandbox, copying its configuration and environment variables. Supply
-     * `name` to identify the source and `projectId` unless you authenticate with an OIDC token; request fields override
-     * values copied from the source. If the source has a snapshot, the fork starts from it; otherwise, it starts from
-     * the source runtime or image, with seven-day snapshot expiration and a one-snapshot retention limit by default.
+     * Forks a named sandbox into a new named sandbox, copying its configuration and environment
+     * variables. Supply `name` to identify the source and `projectId` unless you authenticate with
+     * an OIDC token; request fields override values copied from the source. If the source has a
+     * snapshot, the fork starts from it; otherwise, it starts from the source runtime or image,
+     * with seven-day snapshot expiration and a one-snapshot retention limit by default.
      */
     suspend fun createSandboxesByNameForkV3(
         clientConfig: ClientConfig,
@@ -2392,37 +2387,39 @@ object Sandboxes {
         snapshotExpiration: CreateSandboxesByNameForkV3BodySnapshotExpiration? = null,
         keepLastSnapshots: CreateSandboxesByNameForkV3RequestKeepLastSnapshots? = null,
         tags: Map<String, String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CreateSandboxesByNameForkV3Response =
-        dev.octri.showcase.vercel.methods.SandboxesCreateSandboxesByNameForkV3Operation.createSandboxesByNameForkV3(
-            clientConfig,
-            name,
-            projectId,
-            teamId,
-            slug,
-            networkPolicy,
-            resources,
-            ports,
-            image,
-            timeout,
-            env,
-            mounts,
-            region,
-            failoverRegions,
-            networkId,
-            name2,
-            persistent,
-            snapshotExpiration,
-            keepLastSnapshots,
-            tags,
-            options,
-        )
+        dev.octri.showcase.vercel.methods.SandboxesCreateSandboxesByNameForkV3Operation
+            .createSandboxesByNameForkV3(
+                clientConfig,
+                name,
+                projectId,
+                teamId,
+                slug,
+                networkPolicy,
+                resources,
+                ports,
+                image,
+                timeout,
+                env,
+                mounts,
+                region,
+                failoverRegions,
+                networkId,
+                name2,
+                persistent,
+                snapshotExpiration,
+                keepLastSnapshots,
+                tags,
+                options,
+            )
 
     /**
-     * Forks a named sandbox into a new named sandbox, copying its configuration and environment variables. Supply
-     * `name` to identify the source and `projectId` unless you authenticate with an OIDC token; request fields override
-     * values copied from the source. If the source has a snapshot, the fork starts from it; otherwise, it starts from
-     * the source runtime or image, with seven-day snapshot expiration and a one-snapshot retention limit by default.
+     * Forks a named sandbox into a new named sandbox, copying its configuration and environment
+     * variables. Supply `name` to identify the source and `projectId` unless you authenticate with
+     * an OIDC token; request fields override values copied from the source. If the source has a
+     * snapshot, the fork starts from it; otherwise, it starts from the source runtime or image,
+     * with seven-day snapshot expiration and a one-snapshot retention limit by default.
      */
     suspend fun createSandboxesByNameForkV3WithRawResponse(
         clientConfig: ClientConfig,
@@ -2445,37 +2442,39 @@ object Sandboxes {
         snapshotExpiration: CreateSandboxesByNameForkV3BodySnapshotExpiration? = null,
         keepLastSnapshots: CreateSandboxesByNameForkV3RequestKeepLastSnapshots? = null,
         tags: Map<String, String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<CreateSandboxesByNameForkV3Response> =
-        dev.octri.showcase.vercel.methods.SandboxesCreateSandboxesByNameForkV3Operation.createSandboxesByNameForkV3WithRawResponse(
-            clientConfig,
-            name,
-            projectId,
-            teamId,
-            slug,
-            networkPolicy,
-            resources,
-            ports,
-            image,
-            timeout,
-            env,
-            mounts,
-            region,
-            failoverRegions,
-            networkId,
-            name2,
-            persistent,
-            snapshotExpiration,
-            keepLastSnapshots,
-            tags,
-            options,
-        )
+        dev.octri.showcase.vercel.methods.SandboxesCreateSandboxesByNameForkV3Operation
+            .createSandboxesByNameForkV3WithRawResponse(
+                clientConfig,
+                name,
+                projectId,
+                teamId,
+                slug,
+                networkPolicy,
+                resources,
+                ports,
+                image,
+                timeout,
+                env,
+                mounts,
+                region,
+                failoverRegions,
+                networkId,
+                name2,
+                persistent,
+                snapshotExpiration,
+                keepLastSnapshots,
+                tags,
+                options,
+            )
 
     /**
-     * Creates a named sandbox environment with automatic snapshotting on shutdown. Configure its resources, source,
-     * networking, and other settings in the request body; when `image` and a snapshot source are both absent, the
-     * sandbox uses the default universal image. Persistent sandboxes keep only their most recent snapshot by default,
-     * and snapshots expire after seven days unless configured otherwise.
+     * Creates a named sandbox environment with automatic snapshotting on shutdown. Configure its
+     * resources, source, networking, and other settings in the request body; when `image` and a
+     * snapshot source are both absent, the sandbox uses the default universal image. Persistent
+     * sandboxes keep only their most recent snapshot by default, and snapshots expire after seven
+     * days unless configured otherwise.
      */
     suspend fun createSandboxesV4(
         clientConfig: ClientConfig,
@@ -2499,7 +2498,7 @@ object Sandboxes {
         snapshotExpiration: CreateSandboxesV4BodySnapshotExpiration? = null,
         keepLastSnapshots: CreateSandboxesV4RequestKeepLastSnapshots? = null,
         tags: Map<String, String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CreateSandboxesV4Response =
         dev.octri.showcase.vercel.methods.SandboxesCreateSandboxesV4Operation.createSandboxesV4(
             clientConfig,
@@ -2527,10 +2526,11 @@ object Sandboxes {
         )
 
     /**
-     * Creates a named sandbox environment with automatic snapshotting on shutdown. Configure its resources, source,
-     * networking, and other settings in the request body; when `image` and a snapshot source are both absent, the
-     * sandbox uses the default universal image. Persistent sandboxes keep only their most recent snapshot by default,
-     * and snapshots expire after seven days unless configured otherwise.
+     * Creates a named sandbox environment with automatic snapshotting on shutdown. Configure its
+     * resources, source, networking, and other settings in the request body; when `image` and a
+     * snapshot source are both absent, the sandbox uses the default universal image. Persistent
+     * sandboxes keep only their most recent snapshot by default, and snapshots expire after seven
+     * days unless configured otherwise.
      */
     suspend fun createSandboxesV4WithRawResponse(
         clientConfig: ClientConfig,
@@ -2554,30 +2554,31 @@ object Sandboxes {
         snapshotExpiration: CreateSandboxesV4BodySnapshotExpiration? = null,
         keepLastSnapshots: CreateSandboxesV4RequestKeepLastSnapshots? = null,
         tags: Map<String, String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<CreateSandboxesV4Response> =
-        dev.octri.showcase.vercel.methods.SandboxesCreateSandboxesV4Operation.createSandboxesV4WithRawResponse(
-            clientConfig,
-            teamId,
-            slug,
-            networkPolicy,
-            architecture,
-            resources,
-            source,
-            projectId,
-            ports,
-            image,
-            timeout,
-            env,
-            mounts,
-            region,
-            failoverRegions,
-            networkId,
-            name,
-            persistent,
-            snapshotExpiration,
-            keepLastSnapshots,
-            tags,
-            options,
-        )
+        dev.octri.showcase.vercel.methods.SandboxesCreateSandboxesV4Operation
+            .createSandboxesV4WithRawResponse(
+                clientConfig,
+                teamId,
+                slug,
+                networkPolicy,
+                architecture,
+                resources,
+                source,
+                projectId,
+                ports,
+                image,
+                timeout,
+                env,
+                mounts,
+                region,
+                failoverRegions,
+                networkId,
+                name,
+                persistent,
+                snapshotExpiration,
+                keepLastSnapshots,
+                tags,
+                options,
+            )
 }

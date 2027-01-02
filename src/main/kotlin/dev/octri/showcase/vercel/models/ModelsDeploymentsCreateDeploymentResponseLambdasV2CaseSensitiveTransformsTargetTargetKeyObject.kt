@@ -15,9 +15,11 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import com.fasterxml.jackson.databind.exc.MismatchedInputException
 import dev.octri.showcase.vercel.SdkResource
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class CreateDeploymentResponseLambdasServicesExperimentalServicesV2CaseSensitiveTransformsTargetTargetKeyObject(
-    val eq: CreateDeploymentResponseLambdasServicesExperimentalServicesV2CaseSensitiveTransformsTargetTargetKeyObjectEq? =
+    val eq:
+        CreateDeploymentResponseLambdasServicesExperimentalServicesV2CaseSensitiveTransformsTargetTargetKeyObjectEq? =
         null,
     val gt: Double? = null,
     val gte: Double? = null,
@@ -27,26 +29,38 @@ data class CreateDeploymentResponseLambdasServicesExperimentalServicesV2CaseSens
     val neq: String? = null,
     val ninc: List<String>? = null,
     val pre: String? = null,
-    val suf: String? = null
-) : SdkResource(),
-CreateDeploymentResponseLambdasServicesExperimentalServicesV2RoutesCaseSensitiveTransformsWithTargetTargetKey
+    val suf: String? = null,
+) :
+    SdkResource(),
+    CreateDeploymentResponseLambdasServicesExperimentalServicesV2RoutesCaseSensitiveTransformsWithTargetTargetKey
 
 @JsonDeserialize(
-    using = CreateDeploymentResponseLambdasServicesExperimentalServicesV2RoutesCaseSensitiveTransformsWithTargetTargetKey.Deserializer::class
+    using =
+        CreateDeploymentResponseLambdasServicesExperimentalServicesV2RoutesCaseSensitiveTransformsWithTargetTargetKey
+            .Deserializer::class
 )
 sealed interface CreateDeploymentResponseLambdasServicesExperimentalServicesV2RoutesCaseSensitiveTransformsWithTargetTargetKey {
     /** Chooses the branch this payload is shaped like. */
-    class Deserializer : JsonDeserializer<CreateDeploymentResponseLambdasServicesExperimentalServicesV2RoutesCaseSensitiveTransformsWithTargetTargetKey>() {
+    class Deserializer :
+        JsonDeserializer<
+            CreateDeploymentResponseLambdasServicesExperimentalServicesV2RoutesCaseSensitiveTransformsWithTargetTargetKey
+        >() {
         override fun deserialize(
             parser: JsonParser,
             context: DeserializationContext,
         ): CreateDeploymentResponseLambdasServicesExperimentalServicesV2RoutesCaseSensitiveTransformsWithTargetTargetKey {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val objectTypes: List<Class<out CreateDeploymentResponseLambdasServicesExperimentalServicesV2RoutesCaseSensitiveTransformsWithTargetTargetKey>> =
+            val objectTypes:
+                List<
+                    Class<
+                        out CreateDeploymentResponseLambdasServicesExperimentalServicesV2RoutesCaseSensitiveTransformsWithTargetTargetKey
+                    >
+                > =
                 listOf(
-                CreateDeploymentResponseLambdasServicesExperimentalServicesV2CaseSensitiveTransformsTargetTargetKeyObject::class.java
-            )
+                    CreateDeploymentResponseLambdasServicesExperimentalServicesV2CaseSensitiveTransformsTargetTargetKeyObject::class
+                        .java
+                )
             for (objectType in objectTypes) {
                 try {
                     return mapper.convertValue(node, objectType)
@@ -55,30 +69,43 @@ sealed interface CreateDeploymentResponseLambdasServicesExperimentalServicesV2Ro
                 }
             }
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    CreateDeploymentResponseLambdasServicesExperimentalServicesV2RoutesCaseSensitiveTransformsWithTargetTargetKey::class.java,
-                    "no CreateDeploymentResponseLambdasServicesExperimentalServicesV2RoutesCaseSensitiveTransformsWithTargetTargetKey branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        CreateDeploymentResponseLambdasServicesExperimentalServicesV2RoutesCaseSensitiveTransformsWithTargetTargetKey::class
+                            .java,
+                        "no CreateDeploymentResponseLambdasServicesExperimentalServicesV2RoutesCaseSensitiveTransformsWithTargetTargetKey branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class StringValue(@get:JsonValue val value: String) : CreateDeploymentResponseLambdasServicesExperimentalServicesV2RoutesCaseSensitiveTransformsWithTargetTargetKey
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class StringValue(@get:JsonValue val value: String) :
+        CreateDeploymentResponseLambdasServicesExperimentalServicesV2RoutesCaseSensitiveTransformsWithTargetTargetKey
 
     companion object {
-        fun of(value: String): CreateDeploymentResponseLambdasServicesExperimentalServicesV2RoutesCaseSensitiveTransformsWithTargetTargetKey =
+        fun of(
+            value: String
+        ): CreateDeploymentResponseLambdasServicesExperimentalServicesV2RoutesCaseSensitiveTransformsWithTargetTargetKey =
             StringValue(value)
     }
 }
 
 @JsonDeserialize(
-    using = CreateDeploymentResponseLambdasServicesExperimentalServicesV2CaseSensitiveTransformsTargetTargetKeyObjectEq.Deserializer::class
+    using =
+        CreateDeploymentResponseLambdasServicesExperimentalServicesV2CaseSensitiveTransformsTargetTargetKeyObjectEq
+            .Deserializer::class
 )
 sealed interface CreateDeploymentResponseLambdasServicesExperimentalServicesV2CaseSensitiveTransformsTargetTargetKeyObjectEq {
     /** Chooses the branch this payload is shaped like. */
-    class Deserializer : JsonDeserializer<CreateDeploymentResponseLambdasServicesExperimentalServicesV2CaseSensitiveTransformsTargetTargetKeyObjectEq>() {
+    class Deserializer :
+        JsonDeserializer<
+            CreateDeploymentResponseLambdasServicesExperimentalServicesV2CaseSensitiveTransformsTargetTargetKeyObjectEq
+        >() {
         override fun deserialize(
             parser: JsonParser,
             context: DeserializationContext,
@@ -86,26 +113,40 @@ sealed interface CreateDeploymentResponseLambdasServicesExperimentalServicesV2Ca
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                node.isNumber -> DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    CreateDeploymentResponseLambdasServicesExperimentalServicesV2CaseSensitiveTransformsTargetTargetKeyObjectEq::class.java,
-                    "no CreateDeploymentResponseLambdasServicesExperimentalServicesV2CaseSensitiveTransformsTargetTargetKeyObjectEq branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                node.isNumber ->
+                    DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        CreateDeploymentResponseLambdasServicesExperimentalServicesV2CaseSensitiveTransformsTargetTargetKeyObjectEq::class
+                            .java,
+                        "no CreateDeploymentResponseLambdasServicesExperimentalServicesV2CaseSensitiveTransformsTargetTargetKeyObjectEq branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class StringValue(@get:JsonValue val value: String) : CreateDeploymentResponseLambdasServicesExperimentalServicesV2CaseSensitiveTransformsTargetTargetKeyObjectEq
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class StringValue(@get:JsonValue val value: String) :
+        CreateDeploymentResponseLambdasServicesExperimentalServicesV2CaseSensitiveTransformsTargetTargetKeyObjectEq
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class DoubleValue(@get:JsonValue val value: Double) : CreateDeploymentResponseLambdasServicesExperimentalServicesV2CaseSensitiveTransformsTargetTargetKeyObjectEq
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class DoubleValue(@get:JsonValue val value: Double) :
+        CreateDeploymentResponseLambdasServicesExperimentalServicesV2CaseSensitiveTransformsTargetTargetKeyObjectEq
 
     companion object {
-        fun of(value: String): CreateDeploymentResponseLambdasServicesExperimentalServicesV2CaseSensitiveTransformsTargetTargetKeyObjectEq =
+        fun of(
+            value: String
+        ): CreateDeploymentResponseLambdasServicesExperimentalServicesV2CaseSensitiveTransformsTargetTargetKeyObjectEq =
             StringValue(value)
-        fun of(value: Double): CreateDeploymentResponseLambdasServicesExperimentalServicesV2CaseSensitiveTransformsTargetTargetKeyObjectEq =
+
+        fun of(
+            value: Double
+        ): CreateDeploymentResponseLambdasServicesExperimentalServicesV2CaseSensitiveTransformsTargetTargetKeyObjectEq =
             DoubleValue(value)
     }
 }

@@ -27,19 +27,20 @@ object Dns {
         @get:JsonInclude val target: String?,
         @get:JsonInclude val weight: Long?,
         @get:JsonInclude val port: Long?,
-        @get:JsonInclude val priority: Long?
+        @get:JsonInclude val priority: Long?,
     ) : SdkResource()
 
     data class UpdateRecordHttps(
         @get:JsonInclude val priority: Long?,
         @get:JsonInclude val target: String?,
         val params: String? = null,
-        /** The fields to send as null, such as `UpdateRecordHttps::params`. Any other null is left out. */
-        @get:JsonIgnore
-        val clear: Set<KProperty1<UpdateRecordHttps, Any?>> = emptySet()
+        /**
+         * The fields to send as null, such as `UpdateRecordHttps::params`. Any other null is left
+         * out.
+         */
+        @get:JsonIgnore val clear: Set<KProperty1<UpdateRecordHttps, Any?>> = emptySet(),
     ) : SdkResource() {
-        @JsonAnyGetter
-        internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+        @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
     }
 
     data class UpdateRecordResponse(
@@ -52,15 +53,15 @@ object Dns {
         val value: String,
         val comment: String? = null,
         val createdAt: Double? = null,
-        val ttl: Double? = null
+        val ttl: Double? = null,
     ) : SdkResource()
 
     /**
-     * Lists DNS records created for a domain. Use `limit` to control the number of records returned and `since` or
-     * `until` to filter by JavaScript timestamps. The default limit is 20 records.
+     * Lists DNS records created for a domain. Use `limit` to control the number of records returned
+     * and `since` or `until` to filter by JavaScript timestamps. The default limit is 20 records.
      *
-     * Retrieves a list of DNS records created for a domain name. By default it returns 20 records if no limit is
-     * provided. The rest can be retrieved using the pagination options.
+     * Retrieves a list of DNS records created for a domain name. By default it returns 20 records
+     * if no limit is provided. The rest can be retrieved using the pagination options.
      *
      * @param limit Maximum number of records to list from a request.
      * @param since Get records created after this JavaScript timestamp.
@@ -76,12 +77,25 @@ object Dns {
         until: String? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): GetRecordsResponse {
-        return getRecordsWithRawResponse(clientConfig, domain, limit, since, until, teamId, slug, options).data
+        return getRecordsWithRawResponse(
+                clientConfig,
+                domain,
+                limit,
+                since,
+                until,
+                teamId,
+                slug,
+                options,
+            )
+            .data
     }
 
-    /** [getRecords], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [getRecords], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun getRecordsWithRawResponse(
         clientConfig: ClientConfig,
         domain: String,
@@ -90,29 +104,31 @@ object Dns {
         until: String? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<GetRecordsResponse> {
         return SdkClient.request<GetRecordsResponse>(
             SdkClient.RequestSpec(
                 "GET",
                 "/v5/domains/${SdkClient.encodePathSegment(domain, name = "domain")}/records",
                 config = clientConfig,
-                query = mapOf(
-                    "limit" to SdkClient.queryValue(limit),
-                    "since" to SdkClient.queryValue(since),
-                    "until" to SdkClient.queryValue(until),
-                    "teamId" to SdkClient.queryValue(teamId),
-                    "slug" to SdkClient.queryValue(slug)
-                ),
+                query =
+                    mapOf(
+                        "limit" to SdkClient.queryValue(limit),
+                        "since" to SdkClient.queryValue(since),
+                        "until" to SdkClient.queryValue(until),
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
                 operationId = "getRecords",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Creates a DNS record for a domain. Provide the record `type`, `name`, and `value`; the accepted fields and value
-     * format depend on the record type. The response includes the identifier of the newly created record.
+     * Creates a DNS record for a domain. Provide the record `type`, `name`, and `value`; the
+     * accepted fields and value format depend on the record type. The response includes the
+     * identifier of the newly created record.
      *
      * Creates a DNS record for a domain.
      *
@@ -127,37 +143,44 @@ object Dns {
         type: CreateRecordTypeEnum,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CreateRecordResponse {
         return createRecordWithRawResponse(clientConfig, domain, type, teamId, slug, options).data
     }
 
-    /** [createRecord], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [createRecord], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun createRecordWithRawResponse(
         clientConfig: ClientConfig,
         domain: String,
         type: CreateRecordTypeEnum,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<CreateRecordResponse> {
         return SdkClient.request<CreateRecordResponse>(
             SdkClient.RequestSpec(
                 "POST",
                 "/v2/domains/${SdkClient.encodePathSegment(domain, name = "domain")}/records",
                 config = clientConfig,
-                query = mapOf("teamId" to SdkClient.queryValue(teamId), "slug" to SdkClient.queryValue(slug)),
+                query =
+                    mapOf(
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
                 body = SdkClient.bodyMap("type" to type),
                 operationId = "createRecord",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Updates an existing DNS record for a domain. Supply only the record properties you want to change, such as its
-     * `name`, `value`, or `ttl`; record-specific data can be provided through `srv` or `https`. The response contains
-     * the updated DNS record.
+     * Updates an existing DNS record for a domain. Supply only the record properties you want to
+     * change, such as its `name`, `value`, or `ttl`; record-specific data can be provided through
+     * `srv` or `https`. The response contains the updated DNS record.
      *
      * Updates an existing DNS record for a domain name.
      *
@@ -184,26 +207,30 @@ object Dns {
         srv: UpdateRecordSrv? = null,
         https: UpdateRecordHttps? = null,
         comment: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): UpdateRecordResponse {
         return updateRecordWithRawResponse(
-            clientConfig,
-            recordId,
-            teamId,
-            slug,
-            name,
-            value,
-            type,
-            ttl,
-            mxPriority,
-            srv,
-            https,
-            comment,
-            options
-        ).data
+                clientConfig,
+                recordId,
+                teamId,
+                slug,
+                name,
+                value,
+                type,
+                ttl,
+                mxPriority,
+                srv,
+                https,
+                comment,
+                options,
+            )
+            .data
     }
 
-    /** [updateRecord], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [updateRecord], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun updateRecordWithRawResponse(
         clientConfig: ClientConfig,
         recordId: String,
@@ -217,14 +244,18 @@ object Dns {
         srv: UpdateRecordSrv? = null,
         https: UpdateRecordHttps? = null,
         comment: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<UpdateRecordResponse> {
         if (type != null) {
             Validation.validateLength("type", type.value, Validation.LengthOpts(max = 255))
         }
 
         if (ttl != null) {
-            Validation.validateRange("ttl", ttl, Validation.RangeOpts(min = 60.0, max = 2147483647.0))
+            Validation.validateRange(
+                "ttl",
+                ttl,
+                Validation.RangeOpts(min = 60.0, max = 2147483647.0),
+            )
         }
 
         if (comment != null) {
@@ -236,26 +267,31 @@ object Dns {
                 "PATCH",
                 "/v1/domains/records/${SdkClient.encodePathSegment(recordId, name = "recordId")}",
                 config = clientConfig,
-                query = mapOf("teamId" to SdkClient.queryValue(teamId), "slug" to SdkClient.queryValue(slug)),
-                body = SdkClient.bodyMap(
-                    "name" to SdkClient.omitIfNull(name),
-                    "value" to SdkClient.omitIfNull(value),
-                    "type" to SdkClient.omitIfNull(type),
-                    "ttl" to SdkClient.omitIfNull(ttl),
-                    "mxPriority" to SdkClient.omitIfNull(mxPriority),
-                    "srv" to SdkClient.omitIfNull(srv),
-                    "https" to SdkClient.omitIfNull(https),
-                    "comment" to SdkClient.omitIfNull(comment)
-                ),
+                query =
+                    mapOf(
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
+                body =
+                    SdkClient.bodyMap(
+                        "name" to SdkClient.omitIfNull(name),
+                        "value" to SdkClient.omitIfNull(value),
+                        "type" to SdkClient.omitIfNull(type),
+                        "ttl" to SdkClient.omitIfNull(ttl),
+                        "mxPriority" to SdkClient.omitIfNull(mxPriority),
+                        "srv" to SdkClient.omitIfNull(srv),
+                        "https" to SdkClient.omitIfNull(https),
+                        "comment" to SdkClient.omitIfNull(comment),
+                    ),
                 operationId = "updateRecord",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Deletes an existing DNS record from a domain. Supply the domain and record identifiers to select the record to
-     * remove. The response confirms removal of the specified record.
+     * Deletes an existing DNS record from a domain. Supply the domain and record identifiers to
+     * select the record to remove. The response confirms removal of the specified record.
      *
      * Removes an existing DNS record from a domain name.
      *
@@ -268,19 +304,23 @@ object Dns {
         recordId: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Map<String, Any> {
-        return removeRecordWithRawResponse(clientConfig, domain, recordId, teamId, slug, options).data
+        return removeRecordWithRawResponse(clientConfig, domain, recordId, teamId, slug, options)
+            .data
     }
 
-    /** [removeRecord], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [removeRecord], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun removeRecordWithRawResponse(
         clientConfig: ClientConfig,
         domain: String,
         recordId: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Map<String, Any>> {
         return SdkClient.request<Map<String, Any>>(
             SdkClient.RequestSpec(
@@ -288,11 +328,14 @@ object Dns {
                 "/v2/domains/${SdkClient.encodePathSegment(domain, name = "domain")}/records" +
                     "/${SdkClient.encodePathSegment(recordId, name = "recordId")}",
                 config = clientConfig,
-                query = mapOf("teamId" to SdkClient.queryValue(teamId), "slug" to SdkClient.queryValue(slug)),
+                query =
+                    mapOf(
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
                 operationId = "removeRecord",
-                options = options
+                options = options,
             )
         )
     }
-
 }

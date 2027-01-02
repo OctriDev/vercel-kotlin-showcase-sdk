@@ -6,11 +6,12 @@ package dev.octri.showcase.vercel.models
 import com.fasterxml.jackson.annotation.JsonCreator
 import com.fasterxml.jackson.annotation.JsonValue
 
-class GetRuntimeLogsResponseLevelEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is GetRuntimeLogsResponseLevelEnum && value == other.value
+class GetRuntimeLogsResponseLevelEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is GetRuntimeLogsResponseLevelEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -23,15 +24,17 @@ class GetRuntimeLogsResponseLevelEnum private constructor(
         @JvmField val WARNING = GetRuntimeLogsResponseLevelEnum("warning")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = GetRuntimeLogsResponseLevelEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = GetRuntimeLogsResponseLevelEnum(value)
     }
 }
 
-class GetRuntimeLogsResponseSourceEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is GetRuntimeLogsResponseSourceEnum && value == other.value
+class GetRuntimeLogsResponseSourceEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is GetRuntimeLogsResponseSourceEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -43,6 +46,7 @@ class GetRuntimeLogsResponseSourceEnum private constructor(
         @JvmField val SERVERLESS = GetRuntimeLogsResponseSourceEnum("serverless")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = GetRuntimeLogsResponseSourceEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = GetRuntimeLogsResponseSourceEnum(value)
     }
 }

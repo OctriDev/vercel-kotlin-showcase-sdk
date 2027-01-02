@@ -28,61 +28,74 @@ sealed interface SearchRepoNamespaceId {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                node.isNumber -> DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser, SearchRepoNamespaceId::class.java, "no SearchRepoNamespaceId branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                node.isNumber ->
+                    DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        SearchRepoNamespaceId::class.java,
+                        "no SearchRepoNamespaceId branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class StringValue(@get:JsonValue val value: String) : SearchRepoNamespaceId
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class DoubleValue(@get:JsonValue val value: Double) : SearchRepoNamespaceId
 
     companion object {
         fun of(value: String): SearchRepoNamespaceId = StringValue(value)
+
         fun of(value: Double): SearchRepoNamespaceId = DoubleValue(value)
     }
 }
 
 data class SearchRepoResponseWithErrorError(
     val code: SearchRepoResponseWithErrorErrorCodeEnum,
-    val message: String
+    val message: String,
 ) : SdkResource()
 
-class SearchRepoResponseWithErrorErrorCodeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class SearchRepoResponseWithErrorErrorCodeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is SearchRepoResponseWithErrorErrorCodeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val INSTALLATION_NOT_FOUND = SearchRepoResponseWithErrorErrorCodeEnum("installation_not_found")
+        @JvmField
+        val INSTALLATION_NOT_FOUND =
+            SearchRepoResponseWithErrorErrorCodeEnum("installation_not_found")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = SearchRepoResponseWithErrorErrorCodeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = SearchRepoResponseWithErrorErrorCodeEnum(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-data class SearchRepoResponseWithError(
-    val error: SearchRepoResponseWithErrorError
-) : SdkResource(), SearchRepoResponse
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+data class SearchRepoResponseWithError(val error: SearchRepoResponseWithErrorError) :
+    SdkResource(), SearchRepoResponse
 
 data class SearchRepoResponseWithGitAccountStringNamespaceIdGitAccount(
     @get:JsonInclude val namespaceId: String?,
-    val provider: String
+    val provider: String,
 ) : SdkResource()
 
 data class SearchRepoResponseWithGitAccountStringNamespaceIdReposItemOwner(
     val id: String,
-    val name: String
+    val name: String,
 ) : SdkResource()
 
 data class SearchRepoResponseWithGitAccountStringNamespaceIdReposItem(
@@ -96,88 +109,117 @@ data class SearchRepoResponseWithGitAccountStringNamespaceIdReposItem(
     val provider: SearchRepoResponseWithGitAccountStringNamespaceIdReposItemProviderEnum,
     val slug: String,
     val updatedAt: Double,
-    val url: String
+    val url: String,
 ) : SdkResource()
 
-class SearchRepoResponseWithGitAccountStringNamespaceIdReposItemOwnerTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class SearchRepoResponseWithGitAccountStringNamespaceIdReposItemOwnerTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is SearchRepoResponseWithGitAccountStringNamespaceIdReposItemOwnerTypeEnum && value == other.value
+        other is SearchRepoResponseWithGitAccountStringNamespaceIdReposItemOwnerTypeEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
-    override fun toString(): String = value
 
-    companion object {
-
-        @JvmField val TEAM = SearchRepoResponseWithGitAccountStringNamespaceIdReposItemOwnerTypeEnum("team")
-        @JvmField val USER = SearchRepoResponseWithGitAccountStringNamespaceIdReposItemOwnerTypeEnum("user")
-
-        @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic
-        fun fromValue(value: String) = SearchRepoResponseWithGitAccountStringNamespaceIdReposItemOwnerTypeEnum(value)
-    }
-}
-
-class SearchRepoResponseWithGitAccountStringNamespaceIdReposItemProviderEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean =
-        other is SearchRepoResponseWithGitAccountStringNamespaceIdReposItemProviderEnum && value == other.value
-    override fun hashCode(): Int = value.hashCode()
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val CURSOR_ORIGIN = SearchRepoResponseWithGitAccountStringNamespaceIdReposItemProviderEnum("cursor-origin")
+        val TEAM = SearchRepoResponseWithGitAccountStringNamespaceIdReposItemOwnerTypeEnum("team")
+        @JvmField
+        val USER = SearchRepoResponseWithGitAccountStringNamespaceIdReposItemOwnerTypeEnum("user")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = SearchRepoResponseWithGitAccountStringNamespaceIdReposItemProviderEnum(value)
+        fun fromValue(value: String) =
+            SearchRepoResponseWithGitAccountStringNamespaceIdReposItemOwnerTypeEnum(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+class SearchRepoResponseWithGitAccountStringNamespaceIdReposItemProviderEnum
+private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is SearchRepoResponseWithGitAccountStringNamespaceIdReposItemProviderEnum &&
+            value == other.value
+
+    override fun hashCode(): Int = value.hashCode()
+
+    override fun toString(): String = value
+
+    companion object {
+
+        @JvmField
+        val CURSOR_ORIGIN =
+            SearchRepoResponseWithGitAccountStringNamespaceIdReposItemProviderEnum("cursor-origin")
+
+        @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+        @JvmStatic
+        fun fromValue(value: String) =
+            SearchRepoResponseWithGitAccountStringNamespaceIdReposItemProviderEnum(value)
+    }
+}
+
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class SearchRepoResponseWithGitAccountStringNamespaceId(
     val gitAccount: SearchRepoResponseWithGitAccountStringNamespaceIdGitAccount,
-    val repos: List<SearchRepoResponseWithGitAccountStringNamespaceIdReposItem>
+    val repos: List<SearchRepoResponseWithGitAccountStringNamespaceIdReposItem>,
 ) : SdkResource(), SearchRepoResponse
 
 data class SearchRepoResponseWithGitAccountProviderBitbucketGitAccount(
-    @get:JsonInclude val namespaceId: SearchRepoResponseWithGitAccountProviderBitbucketGitAccountNamespaceId?,
-    val provider: SearchRepoResponseWithGitAccountProviderBitbucketGitAccountProviderEnum
+    @get:JsonInclude
+    val namespaceId: SearchRepoResponseWithGitAccountProviderBitbucketGitAccountNamespaceId?,
+    val provider: SearchRepoResponseWithGitAccountProviderBitbucketGitAccountProviderEnum,
 ) : SdkResource()
 
-class SearchRepoResponseWithGitAccountProviderBitbucketGitAccountProviderEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class SearchRepoResponseWithGitAccountProviderBitbucketGitAccountProviderEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is SearchRepoResponseWithGitAccountProviderBitbucketGitAccountProviderEnum && value == other.value
+        other is SearchRepoResponseWithGitAccountProviderBitbucketGitAccountProviderEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val BITBUCKET = SearchRepoResponseWithGitAccountProviderBitbucketGitAccountProviderEnum("bitbucket")
         @JvmField
-        val CURSOR_ORIGIN = SearchRepoResponseWithGitAccountProviderBitbucketGitAccountProviderEnum("cursor-origin")
-        @JvmField val GITHUB = SearchRepoResponseWithGitAccountProviderBitbucketGitAccountProviderEnum("github")
+        val BITBUCKET =
+            SearchRepoResponseWithGitAccountProviderBitbucketGitAccountProviderEnum("bitbucket")
         @JvmField
-        val GITHUB_CUSTOM_HOST = SearchRepoResponseWithGitAccountProviderBitbucketGitAccountProviderEnum("github-custom-host")
+        val CURSOR_ORIGIN =
+            SearchRepoResponseWithGitAccountProviderBitbucketGitAccountProviderEnum("cursor-origin")
         @JvmField
-        val GITHUB_LIMITED = SearchRepoResponseWithGitAccountProviderBitbucketGitAccountProviderEnum("github-limited")
-        @JvmField val GITLAB = SearchRepoResponseWithGitAccountProviderBitbucketGitAccountProviderEnum("gitlab")
-        @JvmField val VERCEL = SearchRepoResponseWithGitAccountProviderBitbucketGitAccountProviderEnum("vercel")
+        val GITHUB =
+            SearchRepoResponseWithGitAccountProviderBitbucketGitAccountProviderEnum("github")
+        @JvmField
+        val GITHUB_CUSTOM_HOST =
+            SearchRepoResponseWithGitAccountProviderBitbucketGitAccountProviderEnum(
+                "github-custom-host"
+            )
+        @JvmField
+        val GITHUB_LIMITED =
+            SearchRepoResponseWithGitAccountProviderBitbucketGitAccountProviderEnum(
+                "github-limited"
+            )
+        @JvmField
+        val GITLAB =
+            SearchRepoResponseWithGitAccountProviderBitbucketGitAccountProviderEnum("gitlab")
+        @JvmField
+        val VERCEL =
+            SearchRepoResponseWithGitAccountProviderBitbucketGitAccountProviderEnum("vercel")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = SearchRepoResponseWithGitAccountProviderBitbucketGitAccountProviderEnum(value)
+        fun fromValue(value: String) =
+            SearchRepoResponseWithGitAccountProviderBitbucketGitAccountProviderEnum(value)
     }
 }
 
 data class SearchRepoResponseWithGitAccountProviderBitbucketReposItemOwner(
     val id: SearchRepoResponseWithGitAccountProviderBitbucketReposItemOwnerId,
-    val name: String
+    val name: String,
 ) : SdkResource()
 
 data class SearchRepoResponseWithGitAccountProviderBitbucketReposItem(
@@ -191,59 +233,81 @@ data class SearchRepoResponseWithGitAccountProviderBitbucketReposItem(
     val provider: SearchRepoResponseWithGitAccountProviderBitbucketReposItemProviderEnum,
     val slug: String,
     val updatedAt: Double,
-    val url: String
+    val url: String,
 ) : SdkResource()
 
-class SearchRepoResponseWithGitAccountProviderBitbucketReposItemOwnerTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class SearchRepoResponseWithGitAccountProviderBitbucketReposItemOwnerTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is SearchRepoResponseWithGitAccountProviderBitbucketReposItemOwnerTypeEnum && value == other.value
+        other is SearchRepoResponseWithGitAccountProviderBitbucketReposItemOwnerTypeEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val TEAM = SearchRepoResponseWithGitAccountProviderBitbucketReposItemOwnerTypeEnum("team")
-        @JvmField val USER = SearchRepoResponseWithGitAccountProviderBitbucketReposItemOwnerTypeEnum("user")
+        @JvmField
+        val TEAM = SearchRepoResponseWithGitAccountProviderBitbucketReposItemOwnerTypeEnum("team")
+        @JvmField
+        val USER = SearchRepoResponseWithGitAccountProviderBitbucketReposItemOwnerTypeEnum("user")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = SearchRepoResponseWithGitAccountProviderBitbucketReposItemOwnerTypeEnum(value)
+        fun fromValue(value: String) =
+            SearchRepoResponseWithGitAccountProviderBitbucketReposItemOwnerTypeEnum(value)
     }
 }
 
-class SearchRepoResponseWithGitAccountProviderBitbucketReposItemProviderEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class SearchRepoResponseWithGitAccountProviderBitbucketReposItemProviderEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is SearchRepoResponseWithGitAccountProviderBitbucketReposItemProviderEnum && value == other.value
+        other is SearchRepoResponseWithGitAccountProviderBitbucketReposItemProviderEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val BITBUCKET = SearchRepoResponseWithGitAccountProviderBitbucketReposItemProviderEnum("bitbucket")
         @JvmField
-        val CURSOR_ORIGIN = SearchRepoResponseWithGitAccountProviderBitbucketReposItemProviderEnum("cursor-origin")
-        @JvmField val GITHUB = SearchRepoResponseWithGitAccountProviderBitbucketReposItemProviderEnum("github")
+        val BITBUCKET =
+            SearchRepoResponseWithGitAccountProviderBitbucketReposItemProviderEnum("bitbucket")
         @JvmField
-        val GITHUB_CUSTOM_HOST = SearchRepoResponseWithGitAccountProviderBitbucketReposItemProviderEnum("github-custom-host")
+        val CURSOR_ORIGIN =
+            SearchRepoResponseWithGitAccountProviderBitbucketReposItemProviderEnum("cursor-origin")
         @JvmField
-        val GITHUB_LIMITED = SearchRepoResponseWithGitAccountProviderBitbucketReposItemProviderEnum("github-limited")
-        @JvmField val GITLAB = SearchRepoResponseWithGitAccountProviderBitbucketReposItemProviderEnum("gitlab")
-        @JvmField val VERCEL = SearchRepoResponseWithGitAccountProviderBitbucketReposItemProviderEnum("vercel")
+        val GITHUB =
+            SearchRepoResponseWithGitAccountProviderBitbucketReposItemProviderEnum("github")
+        @JvmField
+        val GITHUB_CUSTOM_HOST =
+            SearchRepoResponseWithGitAccountProviderBitbucketReposItemProviderEnum(
+                "github-custom-host"
+            )
+        @JvmField
+        val GITHUB_LIMITED =
+            SearchRepoResponseWithGitAccountProviderBitbucketReposItemProviderEnum("github-limited")
+        @JvmField
+        val GITLAB =
+            SearchRepoResponseWithGitAccountProviderBitbucketReposItemProviderEnum("gitlab")
+        @JvmField
+        val VERCEL =
+            SearchRepoResponseWithGitAccountProviderBitbucketReposItemProviderEnum("vercel")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = SearchRepoResponseWithGitAccountProviderBitbucketReposItemProviderEnum(value)
+        fun fromValue(value: String) =
+            SearchRepoResponseWithGitAccountProviderBitbucketReposItemProviderEnum(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class SearchRepoResponseWithGitAccountProviderBitbucket(
     val gitAccount: SearchRepoResponseWithGitAccountProviderBitbucketGitAccount,
-    val repos: List<SearchRepoResponseWithGitAccountProviderBitbucketReposItem>
+    val repos: List<SearchRepoResponseWithGitAccountProviderBitbucketReposItem>,
 ) : SdkResource(), SearchRepoResponse
 
 @JsonDeserialize(using = SearchRepoResponse.Deserializer::class)
@@ -256,26 +320,41 @@ sealed interface SearchRepoResponse {
         ): SearchRepoResponse {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val ownedType = SearchRepoResponseOwnedTypes.firstOrNull { (keys, _) -> keys.any(node::has) }?.second
-            val objectTypes: List<Class<out SearchRepoResponse>> = listOf(
-                SearchRepoResponseWithError::class.java,
-                SearchRepoResponseWithGitAccountStringNamespaceId::class.java,
-                SearchRepoResponseWithGitAccountProviderBitbucket::class.java
-            )
-            dev.octri.showcase.vercel.sdkObjectBranch(
-                mapper,
-                node,
-                listOfNotNull(ownedType) + objectTypes
-            )?.let { return it }
+            val ownedType =
+                SearchRepoResponseOwnedTypes.firstOrNull { (keys, _) -> keys.any(node::has) }
+                    ?.second
+            val objectTypes: List<Class<out SearchRepoResponse>> =
+                listOf(
+                    SearchRepoResponseWithError::class.java,
+                    SearchRepoResponseWithGitAccountStringNamespaceId::class.java,
+                    SearchRepoResponseWithGitAccountProviderBitbucket::class.java,
+                )
+            dev.octri.showcase.vercel
+                .sdkObjectBranch(
+                    mapper,
+                    node,
+                    listOfNotNull(ownedType) + objectTypes,
+                )
+                ?.let {
+                    return it
+                }
             return when {
-                node.isObject -> MapValue(mapper.convertValue(node, object : TypeReference<Map<String, Any>>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser, SearchRepoResponse::class.java, "no SearchRepoResponse branch accepts this payload")
+                node.isObject ->
+                    MapValue(
+                        mapper.convertValue(node, object : TypeReference<Map<String, Any>>() {})
+                    )
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        SearchRepoResponse::class.java,
+                        "no SearchRepoResponse branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class MapValue(@get:JsonValue val value: Map<String, Any>) : SearchRepoResponse
 
     companion object {
@@ -283,14 +362,17 @@ sealed interface SearchRepoResponse {
     }
 }
 
-internal val SearchRepoResponseOwnedTypes: List<Pair<List<String>, Class<out SearchRepoResponse>>> = listOf(
-    listOf("error") to SearchRepoResponseWithError::class.java,
-)
+internal val SearchRepoResponseOwnedTypes: List<Pair<List<String>, Class<out SearchRepoResponse>>> =
+    listOf(listOf("error") to SearchRepoResponseWithError::class.java)
 
-@JsonDeserialize(using = SearchRepoResponseWithGitAccountProviderBitbucketGitAccountNamespaceId.Deserializer::class)
+@JsonDeserialize(
+    using =
+        SearchRepoResponseWithGitAccountProviderBitbucketGitAccountNamespaceId.Deserializer::class
+)
 sealed interface SearchRepoResponseWithGitAccountProviderBitbucketGitAccountNamespaceId {
     /** Chooses the branch this payload is shaped like. */
-    class Deserializer : JsonDeserializer<SearchRepoResponseWithGitAccountProviderBitbucketGitAccountNamespaceId>() {
+    class Deserializer :
+        JsonDeserializer<SearchRepoResponseWithGitAccountProviderBitbucketGitAccountNamespaceId>() {
         override fun deserialize(
             parser: JsonParser,
             context: DeserializationContext,
@@ -298,34 +380,51 @@ sealed interface SearchRepoResponseWithGitAccountProviderBitbucketGitAccountName
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                node.isNumber -> DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    SearchRepoResponseWithGitAccountProviderBitbucketGitAccountNamespaceId::class.java,
-                    "no SearchRepoResponseWithGitAccountProviderBitbucketGitAccountNamespaceId branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                node.isNumber ->
+                    DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        SearchRepoResponseWithGitAccountProviderBitbucketGitAccountNamespaceId::class
+                            .java,
+                        "no SearchRepoResponseWithGitAccountProviderBitbucketGitAccountNamespaceId branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class StringValue(@get:JsonValue val value: String) : SearchRepoResponseWithGitAccountProviderBitbucketGitAccountNamespaceId
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class StringValue(@get:JsonValue val value: String) :
+        SearchRepoResponseWithGitAccountProviderBitbucketGitAccountNamespaceId
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class DoubleValue(@get:JsonValue val value: Double) : SearchRepoResponseWithGitAccountProviderBitbucketGitAccountNamespaceId
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class DoubleValue(@get:JsonValue val value: Double) :
+        SearchRepoResponseWithGitAccountProviderBitbucketGitAccountNamespaceId
 
     companion object {
-        fun of(value: String): SearchRepoResponseWithGitAccountProviderBitbucketGitAccountNamespaceId =
+        fun of(
+            value: String
+        ): SearchRepoResponseWithGitAccountProviderBitbucketGitAccountNamespaceId =
             StringValue(value)
-        fun of(value: Double): SearchRepoResponseWithGitAccountProviderBitbucketGitAccountNamespaceId =
+
+        fun of(
+            value: Double
+        ): SearchRepoResponseWithGitAccountProviderBitbucketGitAccountNamespaceId =
             DoubleValue(value)
     }
 }
 
-@JsonDeserialize(using = SearchRepoResponseWithGitAccountProviderBitbucketReposItemId.Deserializer::class)
+@JsonDeserialize(
+    using = SearchRepoResponseWithGitAccountProviderBitbucketReposItemId.Deserializer::class
+)
 sealed interface SearchRepoResponseWithGitAccountProviderBitbucketReposItemId {
     /** Chooses the branch this payload is shaped like. */
-    class Deserializer : JsonDeserializer<SearchRepoResponseWithGitAccountProviderBitbucketReposItemId>() {
+    class Deserializer :
+        JsonDeserializer<SearchRepoResponseWithGitAccountProviderBitbucketReposItemId>() {
         override fun deserialize(
             parser: JsonParser,
             context: DeserializationContext,
@@ -333,32 +432,46 @@ sealed interface SearchRepoResponseWithGitAccountProviderBitbucketReposItemId {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                node.isNumber -> DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    SearchRepoResponseWithGitAccountProviderBitbucketReposItemId::class.java,
-                    "no SearchRepoResponseWithGitAccountProviderBitbucketReposItemId branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                node.isNumber ->
+                    DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        SearchRepoResponseWithGitAccountProviderBitbucketReposItemId::class.java,
+                        "no SearchRepoResponseWithGitAccountProviderBitbucketReposItemId branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class StringValue(@get:JsonValue val value: String) : SearchRepoResponseWithGitAccountProviderBitbucketReposItemId
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class StringValue(@get:JsonValue val value: String) :
+        SearchRepoResponseWithGitAccountProviderBitbucketReposItemId
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class DoubleValue(@get:JsonValue val value: Double) : SearchRepoResponseWithGitAccountProviderBitbucketReposItemId
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class DoubleValue(@get:JsonValue val value: Double) :
+        SearchRepoResponseWithGitAccountProviderBitbucketReposItemId
 
     companion object {
-        fun of(value: String): SearchRepoResponseWithGitAccountProviderBitbucketReposItemId = StringValue(value)
-        fun of(value: Double): SearchRepoResponseWithGitAccountProviderBitbucketReposItemId = DoubleValue(value)
+        fun of(value: String): SearchRepoResponseWithGitAccountProviderBitbucketReposItemId =
+            StringValue(value)
+
+        fun of(value: Double): SearchRepoResponseWithGitAccountProviderBitbucketReposItemId =
+            DoubleValue(value)
     }
 }
 
-@JsonDeserialize(using = SearchRepoResponseWithGitAccountProviderBitbucketReposItemOwnerId.Deserializer::class)
+@JsonDeserialize(
+    using = SearchRepoResponseWithGitAccountProviderBitbucketReposItemOwnerId.Deserializer::class
+)
 sealed interface SearchRepoResponseWithGitAccountProviderBitbucketReposItemOwnerId {
     /** Chooses the branch this payload is shaped like. */
-    class Deserializer : JsonDeserializer<SearchRepoResponseWithGitAccountProviderBitbucketReposItemOwnerId>() {
+    class Deserializer :
+        JsonDeserializer<SearchRepoResponseWithGitAccountProviderBitbucketReposItemOwnerId>() {
         override fun deserialize(
             parser: JsonParser,
             context: DeserializationContext,
@@ -366,24 +479,36 @@ sealed interface SearchRepoResponseWithGitAccountProviderBitbucketReposItemOwner
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                node.isNumber -> DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    SearchRepoResponseWithGitAccountProviderBitbucketReposItemOwnerId::class.java,
-                    "no SearchRepoResponseWithGitAccountProviderBitbucketReposItemOwnerId branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                node.isNumber ->
+                    DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        SearchRepoResponseWithGitAccountProviderBitbucketReposItemOwnerId::class
+                            .java,
+                        "no SearchRepoResponseWithGitAccountProviderBitbucketReposItemOwnerId branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class StringValue(@get:JsonValue val value: String) : SearchRepoResponseWithGitAccountProviderBitbucketReposItemOwnerId
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class StringValue(@get:JsonValue val value: String) :
+        SearchRepoResponseWithGitAccountProviderBitbucketReposItemOwnerId
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class DoubleValue(@get:JsonValue val value: Double) : SearchRepoResponseWithGitAccountProviderBitbucketReposItemOwnerId
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class DoubleValue(@get:JsonValue val value: Double) :
+        SearchRepoResponseWithGitAccountProviderBitbucketReposItemOwnerId
 
     companion object {
-        fun of(value: String): SearchRepoResponseWithGitAccountProviderBitbucketReposItemOwnerId = StringValue(value)
-        fun of(value: Double): SearchRepoResponseWithGitAccountProviderBitbucketReposItemOwnerId = DoubleValue(value)
+        fun of(value: String): SearchRepoResponseWithGitAccountProviderBitbucketReposItemOwnerId =
+            StringValue(value)
+
+        fun of(value: Double): SearchRepoResponseWithGitAccountProviderBitbucketReposItemOwnerId =
+            DoubleValue(value)
     }
 }

@@ -24,34 +24,42 @@ sealed interface GetBulkPriceBadRequestError : dev.octri.showcase.vercel.ErrorBo
         ): GetBulkPriceBadRequestError {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val ownedType = GetBulkPriceBadRequestErrorOwnedTypes.firstOrNull {
-                (keys, _) -> keys.any(node::has)
-            }?.second
-            val objectTypes: List<Class<out GetBulkPriceBadRequestError>> = listOf(
-                BadRequest::class.java,
-                DomainTooShort::class.java,
-                TldNotSupported::class.java,
-                HttpApiDecodeError::class.java
-            )
-            dev.octri.showcase.vercel.sdkObjectBranch(
-                mapper,
-                node,
-                listOfNotNull(ownedType) + objectTypes
-            )?.let { return it }
+            val ownedType =
+                GetBulkPriceBadRequestErrorOwnedTypes.firstOrNull { (keys, _) ->
+                        keys.any(node::has)
+                    }
+                    ?.second
+            val objectTypes: List<Class<out GetBulkPriceBadRequestError>> =
+                listOf(
+                    BadRequest::class.java,
+                    DomainTooShort::class.java,
+                    TldNotSupported::class.java,
+                    HttpApiDecodeError::class.java,
+                )
+            dev.octri.showcase.vercel
+                .sdkObjectBranch(
+                    mapper,
+                    node,
+                    listOfNotNull(ownedType) + objectTypes,
+                )
+                ?.let {
+                    return it
+                }
             return when {
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    GetBulkPriceBadRequestError::class.java,
-                    "no GetBulkPriceBadRequestError branch accepts this payload")
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        GetBulkPriceBadRequestError::class.java,
+                        "no GetBulkPriceBadRequestError branch accepts this payload",
+                    )
             }
         }
     }
 }
 
-internal val GetBulkPriceBadRequestErrorOwnedTypes: List<Pair<List<String>, Class<out GetBulkPriceBadRequestError>>> =
-    listOf(
-    listOf("issues") to HttpApiDecodeError::class.java,
-)
+internal val GetBulkPriceBadRequestErrorOwnedTypes:
+    List<Pair<List<String>, Class<out GetBulkPriceBadRequestError>>> =
+    listOf(listOf("issues") to HttpApiDecodeError::class.java)
 
 @JsonDeserialize(using = GetBulkPriceResponseResultsItemPurchasePrice.Deserializer::class)
 sealed interface GetBulkPriceResponseResultsItemPurchasePrice {
@@ -64,24 +72,33 @@ sealed interface GetBulkPriceResponseResultsItemPurchasePrice {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isNumber -> DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    GetBulkPriceResponseResultsItemPurchasePrice::class.java,
-                    "no GetBulkPriceResponseResultsItemPurchasePrice branch accepts this payload")
+                node.isNumber ->
+                    DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        GetBulkPriceResponseResultsItemPurchasePrice::class.java,
+                        "no GetBulkPriceResponseResultsItemPurchasePrice branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class DoubleValue(@get:JsonValue val value: Double) : GetBulkPriceResponseResultsItemPurchasePrice
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class DoubleValue(@get:JsonValue val value: Double) :
+        GetBulkPriceResponseResultsItemPurchasePrice
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class StringValue(@get:JsonValue val value: String) : GetBulkPriceResponseResultsItemPurchasePrice
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class StringValue(@get:JsonValue val value: String) :
+        GetBulkPriceResponseResultsItemPurchasePrice
 
     companion object {
         fun of(value: Double): GetBulkPriceResponseResultsItemPurchasePrice = DoubleValue(value)
+
         fun of(value: String): GetBulkPriceResponseResultsItemPurchasePrice = StringValue(value)
     }
 }
@@ -97,24 +114,33 @@ sealed interface GetBulkPriceResponseResultsItemRenewalPrice {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isNumber -> DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    GetBulkPriceResponseResultsItemRenewalPrice::class.java,
-                    "no GetBulkPriceResponseResultsItemRenewalPrice branch accepts this payload")
+                node.isNumber ->
+                    DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        GetBulkPriceResponseResultsItemRenewalPrice::class.java,
+                        "no GetBulkPriceResponseResultsItemRenewalPrice branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class DoubleValue(@get:JsonValue val value: Double) : GetBulkPriceResponseResultsItemRenewalPrice
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class DoubleValue(@get:JsonValue val value: Double) :
+        GetBulkPriceResponseResultsItemRenewalPrice
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class StringValue(@get:JsonValue val value: String) : GetBulkPriceResponseResultsItemRenewalPrice
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class StringValue(@get:JsonValue val value: String) :
+        GetBulkPriceResponseResultsItemRenewalPrice
 
     companion object {
         fun of(value: Double): GetBulkPriceResponseResultsItemRenewalPrice = DoubleValue(value)
+
         fun of(value: String): GetBulkPriceResponseResultsItemRenewalPrice = StringValue(value)
     }
 }
@@ -130,24 +156,33 @@ sealed interface GetBulkPriceResponseResultsItemTransferPrice {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isNumber -> DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    GetBulkPriceResponseResultsItemTransferPrice::class.java,
-                    "no GetBulkPriceResponseResultsItemTransferPrice branch accepts this payload")
+                node.isNumber ->
+                    DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        GetBulkPriceResponseResultsItemTransferPrice::class.java,
+                        "no GetBulkPriceResponseResultsItemTransferPrice branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class DoubleValue(@get:JsonValue val value: Double) : GetBulkPriceResponseResultsItemTransferPrice
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class DoubleValue(@get:JsonValue val value: Double) :
+        GetBulkPriceResponseResultsItemTransferPrice
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class StringValue(@get:JsonValue val value: String) : GetBulkPriceResponseResultsItemTransferPrice
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class StringValue(@get:JsonValue val value: String) :
+        GetBulkPriceResponseResultsItemTransferPrice
 
     companion object {
         fun of(value: Double): GetBulkPriceResponseResultsItemTransferPrice = DoubleValue(value)
+
         fun of(value: String): GetBulkPriceResponseResultsItemTransferPrice = StringValue(value)
     }
 }

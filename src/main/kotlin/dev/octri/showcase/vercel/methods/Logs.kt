@@ -23,12 +23,13 @@ object Logs {
         val responseStatusCode: Double,
         val rowId: String,
         val source: GetRuntimeLogsResponseSourceEnum,
-        val timestampInMs: Double
+        val timestampInMs: Double,
     ) : SdkResource()
 
     /**
-     * Retrieves a stream of runtime logs for a deployment in a project. Use `projectId` and `deploymentId` to identify
-     * the deployment, and optionally set `teamId` or `slug` to specify the team context.
+     * Retrieves a stream of runtime logs for a deployment in a project. Use `projectId` and
+     * `deploymentId` to identify the deployment, and optionally set `teamId` or `slug` to specify
+     * the team context.
      *
      * Returns a stream of logs for a given deployment.
      *
@@ -41,19 +42,30 @@ object Logs {
         deploymentId: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): GetRuntimeLogsResponse {
-        return getRuntimeLogsWithRawResponse(clientConfig, projectId, deploymentId, teamId, slug, options).data
+        return getRuntimeLogsWithRawResponse(
+                clientConfig,
+                projectId,
+                deploymentId,
+                teamId,
+                slug,
+                options,
+            )
+            .data
     }
 
-    /** [getRuntimeLogs], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [getRuntimeLogs], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun getRuntimeLogsWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String,
         deploymentId: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<GetRuntimeLogsResponse> {
         return SdkClient.request<GetRuntimeLogsResponse>(
             SdkClient.RequestSpec(
@@ -62,11 +74,14 @@ object Logs {
                     "/deployments/${SdkClient.encodePathSegment(deploymentId, name = "deploymentId")}" +
                     "/runtime-logs",
                 config = clientConfig,
-                query = mapOf("teamId" to SdkClient.queryValue(teamId), "slug" to SdkClient.queryValue(slug)),
+                query =
+                    mapOf(
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
                 operationId = "getRuntimeLogs",
-                options = options
+                options = options,
             )
         )
     }
-
 }

@@ -18,140 +18,131 @@ import com.fasterxml.jackson.databind.exc.MismatchedInputException
 import dev.octri.showcase.vercel.SdkResource
 
 data class GetProjectMembersResponseObjectMembersItem(
-    /**
-     * Role of this user in the project.
-     */
+    /** Role of this user in the project. */
     val computedProjectRole: GetProjectMembersResponseObjectMembersItemComputedProjectRoleEnum,
-    /**
-     * Timestamp in milliseconds when this member was added.
-     */
+    /** Timestamp in milliseconds when this member was added. */
     val createdAt: Double,
-    /**
-     * The email of this member.
-     */
+    /** The email of this member. */
     val email: String,
-    /**
-     * Role of this user in the project.
-     */
+    /** Role of this user in the project. */
     val role: GetProjectMembersResponseObjectMembersItemRoleEnum,
-    /**
-     * The role of this user in the team.
-     */
+    /** The role of this user in the team. */
     val teamRole: GetProjectMembersResponseObjectMembersItemTeamRoleEnum,
-    /**
-     * The ID of this user.
-     */
+    /** The ID of this user. */
     val uid: String,
-    /**
-     * The unique username of this user.
-     */
+    /** The unique username of this user. */
     val username: String,
-    /**
-     * ID of the file for the Avatar of this member.
-     */
+    /** ID of the file for the Avatar of this member. */
     val avatar: String? = null,
-    /**
-     * The name of this user.
-     */
-    val name: String? = null
+    /** The name of this user. */
+    val name: String? = null,
 ) : SdkResource()
 
-/**
- * Role of this user in the project.
- */
-class GetProjectMembersResponseObjectMembersItemComputedProjectRoleEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** Role of this user in the project. */
+class GetProjectMembersResponseObjectMembersItemComputedProjectRoleEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is GetProjectMembersResponseObjectMembersItemComputedProjectRoleEnum && value == other.value
+        other is GetProjectMembersResponseObjectMembersItemComputedProjectRoleEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val ADMIN = GetProjectMembersResponseObjectMembersItemComputedProjectRoleEnum("ADMIN")
         @JvmField
-        val PROJECT_DEVELOPER = GetProjectMembersResponseObjectMembersItemComputedProjectRoleEnum("PROJECT_DEVELOPER")
-        @JvmField val PROJECT_GUEST = GetProjectMembersResponseObjectMembersItemComputedProjectRoleEnum("PROJECT_GUEST")
+        val ADMIN = GetProjectMembersResponseObjectMembersItemComputedProjectRoleEnum("ADMIN")
         @JvmField
-        val PROJECT_VIEWER = GetProjectMembersResponseObjectMembersItemComputedProjectRoleEnum("PROJECT_VIEWER")
+        val PROJECT_DEVELOPER =
+            GetProjectMembersResponseObjectMembersItemComputedProjectRoleEnum("PROJECT_DEVELOPER")
+        @JvmField
+        val PROJECT_GUEST =
+            GetProjectMembersResponseObjectMembersItemComputedProjectRoleEnum("PROJECT_GUEST")
+        @JvmField
+        val PROJECT_VIEWER =
+            GetProjectMembersResponseObjectMembersItemComputedProjectRoleEnum("PROJECT_VIEWER")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = GetProjectMembersResponseObjectMembersItemComputedProjectRoleEnum(value)
+        fun fromValue(value: String) =
+            GetProjectMembersResponseObjectMembersItemComputedProjectRoleEnum(value)
     }
 }
 
-/**
- * Role of this user in the project.
- */
-class GetProjectMembersResponseObjectMembersItemRoleEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** Role of this user in the project. */
+class GetProjectMembersResponseObjectMembersItemRoleEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is GetProjectMembersResponseObjectMembersItemRoleEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField val ADMIN = GetProjectMembersResponseObjectMembersItemRoleEnum("ADMIN")
-        @JvmField val PROJECT_DEVELOPER = GetProjectMembersResponseObjectMembersItemRoleEnum("PROJECT_DEVELOPER")
-        @JvmField val PROJECT_GUEST = GetProjectMembersResponseObjectMembersItemRoleEnum("PROJECT_GUEST")
-        @JvmField val PROJECT_VIEWER = GetProjectMembersResponseObjectMembersItemRoleEnum("PROJECT_VIEWER")
+        @JvmField
+        val PROJECT_DEVELOPER =
+            GetProjectMembersResponseObjectMembersItemRoleEnum("PROJECT_DEVELOPER")
+        @JvmField
+        val PROJECT_GUEST = GetProjectMembersResponseObjectMembersItemRoleEnum("PROJECT_GUEST")
+        @JvmField
+        val PROJECT_VIEWER = GetProjectMembersResponseObjectMembersItemRoleEnum("PROJECT_VIEWER")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = GetProjectMembersResponseObjectMembersItemRoleEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = GetProjectMembersResponseObjectMembersItemRoleEnum(value)
     }
 }
 
-/**
- * The role of this user in the team.
- */
-class GetProjectMembersResponseObjectMembersItemTeamRoleEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The role of this user in the team. */
+class GetProjectMembersResponseObjectMembersItemTeamRoleEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is GetProjectMembersResponseObjectMembersItemTeamRoleEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField val BILLING = GetProjectMembersResponseObjectMembersItemTeamRoleEnum("BILLING")
-        @JvmField val CONTRIBUTOR = GetProjectMembersResponseObjectMembersItemTeamRoleEnum("CONTRIBUTOR")
-        @JvmField val DEVELOPER = GetProjectMembersResponseObjectMembersItemTeamRoleEnum("DEVELOPER")
+        @JvmField
+        val CONTRIBUTOR = GetProjectMembersResponseObjectMembersItemTeamRoleEnum("CONTRIBUTOR")
+        @JvmField
+        val DEVELOPER = GetProjectMembersResponseObjectMembersItemTeamRoleEnum("DEVELOPER")
         @JvmField val MEMBER = GetProjectMembersResponseObjectMembersItemTeamRoleEnum("MEMBER")
         @JvmField val OWNER = GetProjectMembersResponseObjectMembersItemTeamRoleEnum("OWNER")
         @JvmField val SECURITY = GetProjectMembersResponseObjectMembersItemTeamRoleEnum("SECURITY")
         @JvmField val VIEWER = GetProjectMembersResponseObjectMembersItemTeamRoleEnum("VIEWER")
-        @JvmField val VIEWER_FOR_PLUS = GetProjectMembersResponseObjectMembersItemTeamRoleEnum("VIEWER_FOR_PLUS")
+        @JvmField
+        val VIEWER_FOR_PLUS =
+            GetProjectMembersResponseObjectMembersItemTeamRoleEnum("VIEWER_FOR_PLUS")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = GetProjectMembersResponseObjectMembersItemTeamRoleEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = GetProjectMembersResponseObjectMembersItemTeamRoleEnum(value)
     }
 }
 
 data class GetProjectMembersResponseObjectPagination(
-    /**
-     * Amount of items in the current page.
-     */
+    /** Amount of items in the current page. */
     val count: Double,
     val hasNext: Boolean,
-    /**
-     * Timestamp that must be used to request the next page.
-     */
+    /** Timestamp that must be used to request the next page. */
     @get:JsonInclude val next: Double?,
-    /**
-     * Timestamp that must be used to request the previous page.
-     */
-    @get:JsonInclude val prev: Double?
+    /** Timestamp that must be used to request the previous page. */
+    @get:JsonInclude val prev: Double?,
 ) : SdkResource()
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class GetProjectMembersResponseObject(
     val members: List<GetProjectMembersResponseObjectMembersItem>,
-    val pagination: GetProjectMembersResponseObjectPagination
+    val pagination: GetProjectMembersResponseObjectPagination,
 ) : SdkResource(), GetProjectMembersResponse
 
 @JsonDeserialize(using = GetProjectMembersResponse.Deserializer::class)
@@ -164,9 +155,8 @@ sealed interface GetProjectMembersResponse {
         ): GetProjectMembersResponse {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val objectTypes: List<Class<out GetProjectMembersResponse>> = listOf(
-                GetProjectMembersResponseObject::class.java
-            )
+            val objectTypes: List<Class<out GetProjectMembersResponse>> =
+                listOf(GetProjectMembersResponseObject::class.java)
             for (objectType in objectTypes) {
                 try {
                     return mapper.convertValue(node, objectType)
@@ -175,16 +165,22 @@ sealed interface GetProjectMembersResponse {
                 }
             }
             return when {
-                node.isObject -> MapValue(mapper.convertValue(node, object : TypeReference<Map<String, Any>>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    GetProjectMembersResponse::class.java,
-                    "no GetProjectMembersResponse branch accepts this payload")
+                node.isObject ->
+                    MapValue(
+                        mapper.convertValue(node, object : TypeReference<Map<String, Any>>() {})
+                    )
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        GetProjectMembersResponse::class.java,
+                        "no GetProjectMembersResponse branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class MapValue(@get:JsonValue val value: Map<String, Any>) : GetProjectMembersResponse
 
     companion object {

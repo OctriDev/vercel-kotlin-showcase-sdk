@@ -10,22 +10,29 @@ import dev.octri.showcase.vercel.models.PatchEdgeConfigItemsRequestItemsItem
 
 class GlobalConfigNamespace(private val clientConfig: ClientConfig) {
     /**
-     * Lists all Global Configs available to the authenticated user. Use `teamId` or `slug` to perform the request on
-     * behalf of a team. Each result includes its identifier, name, digest, item count, size, and timestamps.
+     * Lists all Global Configs available to the authenticated user. Use `teamId` or `slug` to
+     * perform the request on behalf of a team. Each result includes its identifier, name, digest,
+     * item count, size, and timestamps.
      *
      * Returns all Global Configs.
      */
     suspend fun getEdgeConfigs(
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<dev.octri.showcase.vercel.methods.GlobalConfig.GetEdgeConfigsResponseItem> {
-        return dev.octri.showcase.vercel.methods.GlobalConfig.getEdgeConfigs(clientConfig, teamId, slug, options)
+        return dev.octri.showcase.vercel.methods.GlobalConfig.getEdgeConfigs(
+            clientConfig,
+            teamId,
+            slug,
+            options,
+        )
     }
 
     /**
-     * Creates a Global Config for the authenticated user or specified team. Supply a `slug` that is at most 64
-     * characters and contains only letters, numbers, underscores, or hyphens; you can also provide initial `items`.
+     * Creates a Global Config for the authenticated user or specified team. Supply a `slug` that is
+     * at most 64 characters and contains only letters, numbers, underscores, or hyphens; you can
+     * also provide initial `items`.
      *
      * Creates a Global Config.
      */
@@ -34,7 +41,7 @@ class GlobalConfigNamespace(private val clientConfig: ClientConfig) {
         teamId: String? = null,
         slug2: String? = null,
         items: Map<String, Any>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.vercel.methods.GlobalConfig.CreateEdgeConfigResponse {
         return dev.octri.showcase.vercel.methods.GlobalConfig.createEdgeConfig(
             clientConfig,
@@ -42,13 +49,13 @@ class GlobalConfigNamespace(private val clientConfig: ClientConfig) {
             teamId,
             slug2,
             items,
-            options
+            options,
         )
     }
 
     /**
-     * Retrieves a Global Config by its identifier. Use `teamId` or `slug` to make the request on behalf of a team when
-     * needed.
+     * Retrieves a Global Config by its identifier. Use `teamId` or `slug` to make the request on
+     * behalf of a team when needed.
      *
      * Returns a Global Config.
      */
@@ -56,20 +63,20 @@ class GlobalConfigNamespace(private val clientConfig: ClientConfig) {
         edgeConfigId: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.vercel.methods.GlobalConfig.GetEdgeConfigResponse {
         return dev.octri.showcase.vercel.methods.GlobalConfig.getEdgeConfig(
             clientConfig,
             edgeConfigId,
             teamId,
             slug,
-            options
+            options,
         )
     }
 
     /**
-     * Replaces a Global Config's name. Supply the required `slug` in the request body; use `teamId` or `slug` to make
-     * the request on behalf of a team when needed.
+     * Replaces a Global Config's name. Supply the required `slug` in the request body; use `teamId`
+     * or `slug` to make the request on behalf of a team when needed.
      *
      * Updates a Global Config.
      */
@@ -78,7 +85,7 @@ class GlobalConfigNamespace(private val clientConfig: ClientConfig) {
         slug: String,
         teamId: String? = null,
         slug2: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.vercel.methods.GlobalConfig.UpdateEdgeConfigResponse {
         return dev.octri.showcase.vercel.methods.GlobalConfig.updateEdgeConfig(
             clientConfig,
@@ -86,13 +93,13 @@ class GlobalConfigNamespace(private val clientConfig: ClientConfig) {
             slug,
             teamId,
             slug2,
-            options
+            options,
         )
     }
 
     /**
-     * Deletes a Global Config by its identifier. Use `teamId` or `slug` to make the request on behalf of a team when
-     * needed; deletion removes the specified Global Config.
+     * Deletes a Global Config by its identifier. Use `teamId` or `slug` to make the request on
+     * behalf of a team when needed; deletion removes the specified Global Config.
      *
      * Delete a Global Config by id.
      */
@@ -100,20 +107,20 @@ class GlobalConfigNamespace(private val clientConfig: ClientConfig) {
         edgeConfigId: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return dev.octri.showcase.vercel.methods.GlobalConfig.deleteEdgeConfig(
             clientConfig,
             edgeConfigId,
             teamId,
             slug,
-            options
+            options,
         )
     }
 
     /**
-     * Lists all items in a Global Config. Use `edgeConfigId` to select the configuration, and `teamId` or `slug` to
-     * make the request on behalf of a team.
+     * Lists all items in a Global Config. Use `edgeConfigId` to select the configuration, and
+     * `teamId` or `slug` to make the request on behalf of a team.
      *
      * Returns all items of a Global Config.
      */
@@ -121,20 +128,20 @@ class GlobalConfigNamespace(private val clientConfig: ClientConfig) {
         edgeConfigId: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<GlobalConfigItem> {
         return dev.octri.showcase.vercel.methods.GlobalConfig.getEdgeConfigItems(
             clientConfig,
             edgeConfigId,
             teamId,
             slug,
-            options
+            options,
         )
     }
 
     /**
-     * Updates multiple items in a Global Config in one request. Supply the required `items` array with the item
-     * operations to apply; the `edgeConfigId` must begin with the `ecfg_` prefix.
+     * Updates multiple items in a Global Config in one request. Supply the required `items` array
+     * with the item operations to apply; the `edgeConfigId` must begin with the `ecfg_` prefix.
      *
      * Update multiple Global Config Items in batch.
      */
@@ -143,7 +150,7 @@ class GlobalConfigNamespace(private val clientConfig: ClientConfig) {
         items: List<PatchEdgeConfigItemsRequestItemsItem>,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.vercel.methods.GlobalConfig.PatchEdgeConfigItemsResponse {
         return dev.octri.showcase.vercel.methods.GlobalConfig.patchEdgeConfigItems(
             clientConfig,
@@ -151,13 +158,13 @@ class GlobalConfigNamespace(private val clientConfig: ClientConfig) {
             items,
             teamId,
             slug,
-            options
+            options,
         )
     }
 
     /**
-     * Retrieves the schema associated with a Global Config. Use `edgeConfigId` to select the config and `teamId` or
-     * `slug` to make the request on behalf of a team when needed.
+     * Retrieves the schema associated with a Global Config. Use `edgeConfigId` to select the config
+     * and `teamId` or `slug` to make the request on behalf of a team when needed.
      *
      * Returns the schema of a Global Config.
      */
@@ -165,20 +172,20 @@ class GlobalConfigNamespace(private val clientConfig: ClientConfig) {
         edgeConfigId: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Map<String, Any> {
         return dev.octri.showcase.vercel.methods.GlobalConfig.getEdgeConfigSchema(
             clientConfig,
             edgeConfigId,
             teamId,
             slug,
-            options
+            options,
         )
     }
 
     /**
-     * Updates the schema for a Global Config. Supply the required `definition` object; use `dryRun` to request a schema
-     * update without applying it, if supported by the API.
+     * Updates the schema for a Global Config. Supply the required `definition` object; use `dryRun`
+     * to request a schema update without applying it, if supported by the API.
      *
      * Update a Global Config's schema.
      */
@@ -188,7 +195,7 @@ class GlobalConfigNamespace(private val clientConfig: ClientConfig) {
         dryRun: String? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Map<String, Any> {
         return dev.octri.showcase.vercel.methods.GlobalConfig.patchEdgeConfigSchema(
             clientConfig,
@@ -197,13 +204,13 @@ class GlobalConfigNamespace(private val clientConfig: ClientConfig) {
             dryRun,
             teamId,
             slug,
-            options
+            options,
         )
     }
 
     /**
-     * Deletes the schema associated with a Global Config. Use `edgeConfigId` to select the config and `teamId` or
-     * `slug` to make the request on behalf of a team when needed.
+     * Deletes the schema associated with a Global Config. Use `edgeConfigId` to select the config
+     * and `teamId` or `slug` to make the request on behalf of a team when needed.
      *
      * Deletes the schema of existing Global Config.
      */
@@ -211,20 +218,21 @@ class GlobalConfigNamespace(private val clientConfig: ClientConfig) {
         edgeConfigId: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return dev.octri.showcase.vercel.methods.GlobalConfig.deleteEdgeConfigSchema(
             clientConfig,
             edgeConfigId,
             teamId,
             slug,
-            options
+            options,
         )
     }
 
     /**
-     * Retrieves a specific item from a Global Config. Use `edgeConfigId` to select the configuration and
-     * `edgeConfigItemKey` to identify the item; `edgeConfigId` must begin with `ecfg_`.
+     * Retrieves a specific item from a Global Config. Use `edgeConfigId` to select the
+     * configuration and `edgeConfigItemKey` to identify the item; `edgeConfigId` must begin with
+     * `ecfg_`.
      *
      * Returns a specific Global Config Item.
      */
@@ -233,7 +241,7 @@ class GlobalConfigNamespace(private val clientConfig: ClientConfig) {
         edgeConfigItemKey: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): GlobalConfigItem {
         return dev.octri.showcase.vercel.methods.GlobalConfig.getEdgeConfigItem(
             clientConfig,
@@ -241,14 +249,14 @@ class GlobalConfigNamespace(private val clientConfig: ClientConfig) {
             edgeConfigItemKey,
             teamId,
             slug,
-            options
+            options,
         )
     }
 
     /**
-     * Lists the tokens associated with a Global Config. Use `edgeConfigId` to select the Global Config and optionally
-     * `teamId` or `slug` to make the request on behalf of a team. The response includes token metadata and a masked
-     * token representation.
+     * Lists the tokens associated with a Global Config. Use `edgeConfigId` to select the Global
+     * Config and optionally `teamId` or `slug` to make the request on behalf of a team. The
+     * response includes token metadata and a masked token representation.
      *
      * Returns all tokens of a Global Config.
      */
@@ -256,20 +264,21 @@ class GlobalConfigNamespace(private val clientConfig: ClientConfig) {
         edgeConfigId: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<GlobalConfigToken> {
         return dev.octri.showcase.vercel.methods.GlobalConfig.getEdgeConfigTokens(
             clientConfig,
             edgeConfigId,
             teamId,
             slug,
-            options
+            options,
         )
     }
 
     /**
-     * Deletes one or more tokens from an existing Global Config. Provide token values or token IDs in the request body
-     * to choose which tokens to delete. Each supplied list must contain at least one item.
+     * Deletes one or more tokens from an existing Global Config. Provide token values or token IDs
+     * in the request body to choose which tokens to delete. Each supplied list must contain at
+     * least one item.
      *
      * Deletes one or more tokens of an existing Global Config.
      */
@@ -279,7 +288,7 @@ class GlobalConfigNamespace(private val clientConfig: ClientConfig) {
         slug: String? = null,
         tokens: List<String>? = null,
         ids: List<String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return dev.octri.showcase.vercel.methods.GlobalConfig.deleteEdgeConfigTokens(
             clientConfig,
@@ -288,14 +297,14 @@ class GlobalConfigNamespace(private val clientConfig: ClientConfig) {
             slug,
             tokens,
             ids,
-            options
+            options,
         )
     }
 
     /**
-     * Retrieves metadata for a specific Global Config token. Use `edgeConfigId` and `token` to identify the token whose
-     * metadata you need. The response includes a partially masked token representation and may include the full token
-     * for backwards compatibility.
+     * Retrieves metadata for a specific Global Config token. Use `edgeConfigId` and `token` to
+     * identify the token whose metadata you need. The response includes a partially masked token
+     * representation and may include the full token for backwards compatibility.
      *
      * Return meta data about a Global Config token.
      */
@@ -304,7 +313,7 @@ class GlobalConfigNamespace(private val clientConfig: ClientConfig) {
         token: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): GlobalConfigToken {
         return dev.octri.showcase.vercel.methods.GlobalConfig.getEdgeConfigToken(
             clientConfig,
@@ -312,13 +321,13 @@ class GlobalConfigNamespace(private val clientConfig: ClientConfig) {
             token,
             teamId,
             slug,
-            options
+            options,
         )
     }
 
     /**
-     * Creates a token for an existing Global Config. Provide a `label` to identify the token, with a maximum length of
-     * 52 characters. The 201 response includes the new token and its ID.
+     * Creates a token for an existing Global Config. Provide a `label` to identify the token, with
+     * a maximum length of 52 characters. The 201 response includes the new token and its ID.
      *
      * Adds a token to an existing Global Config.
      */
@@ -327,7 +336,7 @@ class GlobalConfigNamespace(private val clientConfig: ClientConfig) {
         label: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.vercel.methods.GlobalConfig.CreateEdgeConfigTokenResponse {
         return dev.octri.showcase.vercel.methods.GlobalConfig.createEdgeConfigToken(
             clientConfig,
@@ -335,14 +344,14 @@ class GlobalConfigNamespace(private val clientConfig: ClientConfig) {
             label,
             teamId,
             slug,
-            options
+            options,
         )
     }
 
     /**
      * Retrieves a specific version of a Global Config from backup storage. Use `edgeConfigId` and
-     * `edgeConfigBackupVersionId` to identify the configuration and backup version, and `teamId` or `slug` to make the
-     * request in a team context.
+     * `edgeConfigBackupVersionId` to identify the configuration and backup version, and `teamId` or
+     * `slug` to make the request in a team context.
      *
      * Retrieves a specific version of a Global Config from backup storage.
      */
@@ -351,7 +360,7 @@ class GlobalConfigNamespace(private val clientConfig: ClientConfig) {
         edgeConfigBackupVersionId: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): GetEdgeConfigBackupResponse {
         return dev.octri.showcase.vercel.methods.GlobalConfig.getEdgeConfigBackup(
             clientConfig,
@@ -359,14 +368,14 @@ class GlobalConfigNamespace(private val clientConfig: ClientConfig) {
             edgeConfigBackupVersionId,
             teamId,
             slug,
-            options
+            options,
         )
     }
 
     /**
-     * Restores a specific backup version of a Global Config. Use `edgeConfigId` and `edgeConfigBackupVersionId` to
-     * select the Global Config and the version to restore. The response reports the resulting digest, previous digest,
-     * restored backup version, and status.
+     * Restores a specific backup version of a Global Config. Use `edgeConfigId` and
+     * `edgeConfigBackupVersionId` to select the Global Config and the version to restore. The
+     * response reports the resulting digest, previous digest, restored backup version, and status.
      *
      * Restores a Global Config backup.
      */
@@ -375,7 +384,7 @@ class GlobalConfigNamespace(private val clientConfig: ClientConfig) {
         edgeConfigBackupVersionId: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.vercel.methods.GlobalConfig.RestoreEdgeConfigBackupResponse {
         return dev.octri.showcase.vercel.methods.GlobalConfig.restoreEdgeConfigBackup(
             clientConfig,
@@ -383,14 +392,14 @@ class GlobalConfigNamespace(private val clientConfig: ClientConfig) {
             edgeConfigBackupVersionId,
             teamId,
             slug,
-            options
+            options,
         )
     }
 
     /**
-     * Lists backups of a Global Config. Use `next` to continue from a pagination cursor, `limit` to control the number
-     * of results, and `metadata` to filter the backups. The response includes backup records and pagination
-     * information.
+     * Lists backups of a Global Config. Use `next` to continue from a pagination cursor, `limit` to
+     * control the number of results, and `metadata` to filter the backups. The response includes
+     * backup records and pagination information.
      *
      * Returns backups of a Global Config.
      */
@@ -401,7 +410,7 @@ class GlobalConfigNamespace(private val clientConfig: ClientConfig) {
         metadata: String? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.vercel.methods.GlobalConfig.GetEdgeConfigBackupsResponse {
         return dev.octri.showcase.vercel.methods.GlobalConfig.getEdgeConfigBackups(
             clientConfig,
@@ -411,37 +420,47 @@ class GlobalConfigNamespace(private val clientConfig: ClientConfig) {
             metadata,
             teamId,
             slug,
-            options
+            options,
         )
     }
 
-    /** These operations, each returning its [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * These operations, each returning its [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun withRawResponse(): WithRawResponse = WithRawResponse(clientConfig)
 
-    /** The operations of [GlobalConfigNamespace], returning the [SdkResponse] envelope around each result. */
+    /**
+     * The operations of [GlobalConfigNamespace], returning the [SdkResponse] envelope around each
+     * result.
+     */
     class WithRawResponse internal constructor(private val clientConfig: ClientConfig) {
         /**
-         * Lists all Global Configs available to the authenticated user. Use `teamId` or `slug` to perform the request
-         * on behalf of a team. Each result includes its identifier, name, digest, item count, size, and timestamps.
+         * Lists all Global Configs available to the authenticated user. Use `teamId` or `slug` to
+         * perform the request on behalf of a team. Each result includes its identifier, name,
+         * digest, item count, size, and timestamps.
          *
          * Returns all Global Configs.
          */
         suspend fun getEdgeConfigs(
             teamId: String? = null,
             slug: String? = null,
-            options: RequestOptions? = null
-        ): SdkResponse<List<dev.octri.showcase.vercel.methods.GlobalConfig.GetEdgeConfigsResponseItem>> {
+            options: RequestOptions? = null,
+        ): SdkResponse<
+            List<dev.octri.showcase.vercel.methods.GlobalConfig.GetEdgeConfigsResponseItem>
+        > {
             return dev.octri.showcase.vercel.methods.GlobalConfig.getEdgeConfigsWithRawResponse(
                 clientConfig,
                 teamId,
                 slug,
-                options
+                options,
             )
         }
 
         /**
-         * Creates a Global Config for the authenticated user or specified team. Supply a `slug` that is at most 64
-         * characters and contains only letters, numbers, underscores, or hyphens; you can also provide initial `items`.
+         * Creates a Global Config for the authenticated user or specified team. Supply a `slug`
+         * that is at most 64 characters and contains only letters, numbers, underscores, or
+         * hyphens; you can also provide initial `items`.
          *
          * Creates a Global Config.
          */
@@ -450,7 +469,7 @@ class GlobalConfigNamespace(private val clientConfig: ClientConfig) {
             teamId: String? = null,
             slug2: String? = null,
             items: Map<String, Any>? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<dev.octri.showcase.vercel.methods.GlobalConfig.CreateEdgeConfigResponse> {
             return dev.octri.showcase.vercel.methods.GlobalConfig.createEdgeConfigWithRawResponse(
                 clientConfig,
@@ -458,13 +477,13 @@ class GlobalConfigNamespace(private val clientConfig: ClientConfig) {
                 teamId,
                 slug2,
                 items,
-                options
+                options,
             )
         }
 
         /**
-         * Retrieves a Global Config by its identifier. Use `teamId` or `slug` to make the request on behalf of a team
-         * when needed.
+         * Retrieves a Global Config by its identifier. Use `teamId` or `slug` to make the request
+         * on behalf of a team when needed.
          *
          * Returns a Global Config.
          */
@@ -472,20 +491,20 @@ class GlobalConfigNamespace(private val clientConfig: ClientConfig) {
             edgeConfigId: String,
             teamId: String? = null,
             slug: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<dev.octri.showcase.vercel.methods.GlobalConfig.GetEdgeConfigResponse> {
             return dev.octri.showcase.vercel.methods.GlobalConfig.getEdgeConfigWithRawResponse(
                 clientConfig,
                 edgeConfigId,
                 teamId,
                 slug,
-                options
+                options,
             )
         }
 
         /**
-         * Replaces a Global Config's name. Supply the required `slug` in the request body; use `teamId` or `slug` to
-         * make the request on behalf of a team when needed.
+         * Replaces a Global Config's name. Supply the required `slug` in the request body; use
+         * `teamId` or `slug` to make the request on behalf of a team when needed.
          *
          * Updates a Global Config.
          */
@@ -494,7 +513,7 @@ class GlobalConfigNamespace(private val clientConfig: ClientConfig) {
             slug: String,
             teamId: String? = null,
             slug2: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<dev.octri.showcase.vercel.methods.GlobalConfig.UpdateEdgeConfigResponse> {
             return dev.octri.showcase.vercel.methods.GlobalConfig.updateEdgeConfigWithRawResponse(
                 clientConfig,
@@ -502,13 +521,13 @@ class GlobalConfigNamespace(private val clientConfig: ClientConfig) {
                 slug,
                 teamId,
                 slug2,
-                options
+                options,
             )
         }
 
         /**
-         * Deletes a Global Config by its identifier. Use `teamId` or `slug` to make the request on behalf of a team
-         * when needed; deletion removes the specified Global Config.
+         * Deletes a Global Config by its identifier. Use `teamId` or `slug` to make the request on
+         * behalf of a team when needed; deletion removes the specified Global Config.
          *
          * Delete a Global Config by id.
          */
@@ -516,20 +535,20 @@ class GlobalConfigNamespace(private val clientConfig: ClientConfig) {
             edgeConfigId: String,
             teamId: String? = null,
             slug: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Unit> {
             return dev.octri.showcase.vercel.methods.GlobalConfig.deleteEdgeConfigWithRawResponse(
                 clientConfig,
                 edgeConfigId,
                 teamId,
                 slug,
-                options
+                options,
             )
         }
 
         /**
-         * Lists all items in a Global Config. Use `edgeConfigId` to select the configuration, and `teamId` or `slug` to
-         * make the request on behalf of a team.
+         * Lists all items in a Global Config. Use `edgeConfigId` to select the configuration, and
+         * `teamId` or `slug` to make the request on behalf of a team.
          *
          * Returns all items of a Global Config.
          */
@@ -537,20 +556,21 @@ class GlobalConfigNamespace(private val clientConfig: ClientConfig) {
             edgeConfigId: String,
             teamId: String? = null,
             slug: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<List<GlobalConfigItem>> {
             return dev.octri.showcase.vercel.methods.GlobalConfig.getEdgeConfigItemsWithRawResponse(
                 clientConfig,
                 edgeConfigId,
                 teamId,
                 slug,
-                options
+                options,
             )
         }
 
         /**
-         * Updates multiple items in a Global Config in one request. Supply the required `items` array with the item
-         * operations to apply; the `edgeConfigId` must begin with the `ecfg_` prefix.
+         * Updates multiple items in a Global Config in one request. Supply the required `items`
+         * array with the item operations to apply; the `edgeConfigId` must begin with the `ecfg_`
+         * prefix.
          *
          * Update multiple Global Config Items in batch.
          */
@@ -559,21 +579,24 @@ class GlobalConfigNamespace(private val clientConfig: ClientConfig) {
             items: List<PatchEdgeConfigItemsRequestItemsItem>,
             teamId: String? = null,
             slug: String? = null,
-            options: RequestOptions? = null
-        ): SdkResponse<dev.octri.showcase.vercel.methods.GlobalConfig.PatchEdgeConfigItemsResponse> {
-            return dev.octri.showcase.vercel.methods.GlobalConfig.patchEdgeConfigItemsWithRawResponse(
-                clientConfig,
-                edgeConfigId,
-                items,
-                teamId,
-                slug,
-                options
-            )
+            options: RequestOptions? = null,
+        ): SdkResponse<
+            dev.octri.showcase.vercel.methods.GlobalConfig.PatchEdgeConfigItemsResponse
+        > {
+            return dev.octri.showcase.vercel.methods.GlobalConfig
+                .patchEdgeConfigItemsWithRawResponse(
+                    clientConfig,
+                    edgeConfigId,
+                    items,
+                    teamId,
+                    slug,
+                    options,
+                )
         }
 
         /**
-         * Retrieves the schema associated with a Global Config. Use `edgeConfigId` to select the config and `teamId` or
-         * `slug` to make the request on behalf of a team when needed.
+         * Retrieves the schema associated with a Global Config. Use `edgeConfigId` to select the
+         * config and `teamId` or `slug` to make the request on behalf of a team when needed.
          *
          * Returns the schema of a Global Config.
          */
@@ -581,20 +604,21 @@ class GlobalConfigNamespace(private val clientConfig: ClientConfig) {
             edgeConfigId: String,
             teamId: String? = null,
             slug: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Map<String, Any>> {
-            return dev.octri.showcase.vercel.methods.GlobalConfig.getEdgeConfigSchemaWithRawResponse(
-                clientConfig,
-                edgeConfigId,
-                teamId,
-                slug,
-                options
-            )
+            return dev.octri.showcase.vercel.methods.GlobalConfig
+                .getEdgeConfigSchemaWithRawResponse(
+                    clientConfig,
+                    edgeConfigId,
+                    teamId,
+                    slug,
+                    options,
+                )
         }
 
         /**
-         * Updates the schema for a Global Config. Supply the required `definition` object; use `dryRun` to request a
-         * schema update without applying it, if supported by the API.
+         * Updates the schema for a Global Config. Supply the required `definition` object; use
+         * `dryRun` to request a schema update without applying it, if supported by the API.
          *
          * Update a Global Config's schema.
          */
@@ -604,22 +628,23 @@ class GlobalConfigNamespace(private val clientConfig: ClientConfig) {
             dryRun: String? = null,
             teamId: String? = null,
             slug: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Map<String, Any>> {
-            return dev.octri.showcase.vercel.methods.GlobalConfig.patchEdgeConfigSchemaWithRawResponse(
-                clientConfig,
-                edgeConfigId,
-                definition,
-                dryRun,
-                teamId,
-                slug,
-                options
-            )
+            return dev.octri.showcase.vercel.methods.GlobalConfig
+                .patchEdgeConfigSchemaWithRawResponse(
+                    clientConfig,
+                    edgeConfigId,
+                    definition,
+                    dryRun,
+                    teamId,
+                    slug,
+                    options,
+                )
         }
 
         /**
-         * Deletes the schema associated with a Global Config. Use `edgeConfigId` to select the config and `teamId` or
-         * `slug` to make the request on behalf of a team when needed.
+         * Deletes the schema associated with a Global Config. Use `edgeConfigId` to select the
+         * config and `teamId` or `slug` to make the request on behalf of a team when needed.
          *
          * Deletes the schema of existing Global Config.
          */
@@ -627,20 +652,22 @@ class GlobalConfigNamespace(private val clientConfig: ClientConfig) {
             edgeConfigId: String,
             teamId: String? = null,
             slug: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Unit> {
-            return dev.octri.showcase.vercel.methods.GlobalConfig.deleteEdgeConfigSchemaWithRawResponse(
-                clientConfig,
-                edgeConfigId,
-                teamId,
-                slug,
-                options
-            )
+            return dev.octri.showcase.vercel.methods.GlobalConfig
+                .deleteEdgeConfigSchemaWithRawResponse(
+                    clientConfig,
+                    edgeConfigId,
+                    teamId,
+                    slug,
+                    options,
+                )
         }
 
         /**
-         * Retrieves a specific item from a Global Config. Use `edgeConfigId` to select the configuration and
-         * `edgeConfigItemKey` to identify the item; `edgeConfigId` must begin with `ecfg_`.
+         * Retrieves a specific item from a Global Config. Use `edgeConfigId` to select the
+         * configuration and `edgeConfigItemKey` to identify the item; `edgeConfigId` must begin
+         * with `ecfg_`.
          *
          * Returns a specific Global Config Item.
          */
@@ -649,7 +676,7 @@ class GlobalConfigNamespace(private val clientConfig: ClientConfig) {
             edgeConfigItemKey: String,
             teamId: String? = null,
             slug: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<GlobalConfigItem> {
             return dev.octri.showcase.vercel.methods.GlobalConfig.getEdgeConfigItemWithRawResponse(
                 clientConfig,
@@ -657,14 +684,14 @@ class GlobalConfigNamespace(private val clientConfig: ClientConfig) {
                 edgeConfigItemKey,
                 teamId,
                 slug,
-                options
+                options,
             )
         }
 
         /**
-         * Lists the tokens associated with a Global Config. Use `edgeConfigId` to select the Global Config and
-         * optionally `teamId` or `slug` to make the request on behalf of a team. The response includes token metadata
-         * and a masked token representation.
+         * Lists the tokens associated with a Global Config. Use `edgeConfigId` to select the Global
+         * Config and optionally `teamId` or `slug` to make the request on behalf of a team. The
+         * response includes token metadata and a masked token representation.
          *
          * Returns all tokens of a Global Config.
          */
@@ -672,20 +699,22 @@ class GlobalConfigNamespace(private val clientConfig: ClientConfig) {
             edgeConfigId: String,
             teamId: String? = null,
             slug: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<List<GlobalConfigToken>> {
-            return dev.octri.showcase.vercel.methods.GlobalConfig.getEdgeConfigTokensWithRawResponse(
-                clientConfig,
-                edgeConfigId,
-                teamId,
-                slug,
-                options
-            )
+            return dev.octri.showcase.vercel.methods.GlobalConfig
+                .getEdgeConfigTokensWithRawResponse(
+                    clientConfig,
+                    edgeConfigId,
+                    teamId,
+                    slug,
+                    options,
+                )
         }
 
         /**
-         * Deletes one or more tokens from an existing Global Config. Provide token values or token IDs in the request
-         * body to choose which tokens to delete. Each supplied list must contain at least one item.
+         * Deletes one or more tokens from an existing Global Config. Provide token values or token
+         * IDs in the request body to choose which tokens to delete. Each supplied list must contain
+         * at least one item.
          *
          * Deletes one or more tokens of an existing Global Config.
          */
@@ -695,23 +724,24 @@ class GlobalConfigNamespace(private val clientConfig: ClientConfig) {
             slug: String? = null,
             tokens: List<String>? = null,
             ids: List<String>? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Unit> {
-            return dev.octri.showcase.vercel.methods.GlobalConfig.deleteEdgeConfigTokensWithRawResponse(
-                clientConfig,
-                edgeConfigId,
-                teamId,
-                slug,
-                tokens,
-                ids,
-                options
-            )
+            return dev.octri.showcase.vercel.methods.GlobalConfig
+                .deleteEdgeConfigTokensWithRawResponse(
+                    clientConfig,
+                    edgeConfigId,
+                    teamId,
+                    slug,
+                    tokens,
+                    ids,
+                    options,
+                )
         }
 
         /**
-         * Retrieves metadata for a specific Global Config token. Use `edgeConfigId` and `token` to identify the token
-         * whose metadata you need. The response includes a partially masked token representation and may include the
-         * full token for backwards compatibility.
+         * Retrieves metadata for a specific Global Config token. Use `edgeConfigId` and `token` to
+         * identify the token whose metadata you need. The response includes a partially masked
+         * token representation and may include the full token for backwards compatibility.
          *
          * Return meta data about a Global Config token.
          */
@@ -720,7 +750,7 @@ class GlobalConfigNamespace(private val clientConfig: ClientConfig) {
             token: String,
             teamId: String? = null,
             slug: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<GlobalConfigToken> {
             return dev.octri.showcase.vercel.methods.GlobalConfig.getEdgeConfigTokenWithRawResponse(
                 clientConfig,
@@ -728,13 +758,14 @@ class GlobalConfigNamespace(private val clientConfig: ClientConfig) {
                 token,
                 teamId,
                 slug,
-                options
+                options,
             )
         }
 
         /**
-         * Creates a token for an existing Global Config. Provide a `label` to identify the token, with a maximum length
-         * of 52 characters. The 201 response includes the new token and its ID.
+         * Creates a token for an existing Global Config. Provide a `label` to identify the token,
+         * with a maximum length of 52 characters. The 201 response includes the new token and its
+         * ID.
          *
          * Adds a token to an existing Global Config.
          */
@@ -743,22 +774,25 @@ class GlobalConfigNamespace(private val clientConfig: ClientConfig) {
             label: String,
             teamId: String? = null,
             slug: String? = null,
-            options: RequestOptions? = null
-        ): SdkResponse<dev.octri.showcase.vercel.methods.GlobalConfig.CreateEdgeConfigTokenResponse> {
-            return dev.octri.showcase.vercel.methods.GlobalConfig.createEdgeConfigTokenWithRawResponse(
-                clientConfig,
-                edgeConfigId,
-                label,
-                teamId,
-                slug,
-                options
-            )
+            options: RequestOptions? = null,
+        ): SdkResponse<
+            dev.octri.showcase.vercel.methods.GlobalConfig.CreateEdgeConfigTokenResponse
+        > {
+            return dev.octri.showcase.vercel.methods.GlobalConfig
+                .createEdgeConfigTokenWithRawResponse(
+                    clientConfig,
+                    edgeConfigId,
+                    label,
+                    teamId,
+                    slug,
+                    options,
+                )
         }
 
         /**
-         * Retrieves a specific version of a Global Config from backup storage. Use `edgeConfigId` and
-         * `edgeConfigBackupVersionId` to identify the configuration and backup version, and `teamId` or `slug` to make
-         * the request in a team context.
+         * Retrieves a specific version of a Global Config from backup storage. Use `edgeConfigId`
+         * and `edgeConfigBackupVersionId` to identify the configuration and backup version, and
+         * `teamId` or `slug` to make the request in a team context.
          *
          * Retrieves a specific version of a Global Config from backup storage.
          */
@@ -767,22 +801,24 @@ class GlobalConfigNamespace(private val clientConfig: ClientConfig) {
             edgeConfigBackupVersionId: String,
             teamId: String? = null,
             slug: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<GetEdgeConfigBackupResponse> {
-            return dev.octri.showcase.vercel.methods.GlobalConfig.getEdgeConfigBackupWithRawResponse(
-                clientConfig,
-                edgeConfigId,
-                edgeConfigBackupVersionId,
-                teamId,
-                slug,
-                options
-            )
+            return dev.octri.showcase.vercel.methods.GlobalConfig
+                .getEdgeConfigBackupWithRawResponse(
+                    clientConfig,
+                    edgeConfigId,
+                    edgeConfigBackupVersionId,
+                    teamId,
+                    slug,
+                    options,
+                )
         }
 
         /**
-         * Restores a specific backup version of a Global Config. Use `edgeConfigId` and `edgeConfigBackupVersionId` to
-         * select the Global Config and the version to restore. The response reports the resulting digest, previous
-         * digest, restored backup version, and status.
+         * Restores a specific backup version of a Global Config. Use `edgeConfigId` and
+         * `edgeConfigBackupVersionId` to select the Global Config and the version to restore. The
+         * response reports the resulting digest, previous digest, restored backup version, and
+         * status.
          *
          * Restores a Global Config backup.
          */
@@ -791,22 +827,25 @@ class GlobalConfigNamespace(private val clientConfig: ClientConfig) {
             edgeConfigBackupVersionId: String,
             teamId: String? = null,
             slug: String? = null,
-            options: RequestOptions? = null
-        ): SdkResponse<dev.octri.showcase.vercel.methods.GlobalConfig.RestoreEdgeConfigBackupResponse> {
-            return dev.octri.showcase.vercel.methods.GlobalConfig.restoreEdgeConfigBackupWithRawResponse(
-                clientConfig,
-                edgeConfigId,
-                edgeConfigBackupVersionId,
-                teamId,
-                slug,
-                options
-            )
+            options: RequestOptions? = null,
+        ): SdkResponse<
+            dev.octri.showcase.vercel.methods.GlobalConfig.RestoreEdgeConfigBackupResponse
+        > {
+            return dev.octri.showcase.vercel.methods.GlobalConfig
+                .restoreEdgeConfigBackupWithRawResponse(
+                    clientConfig,
+                    edgeConfigId,
+                    edgeConfigBackupVersionId,
+                    teamId,
+                    slug,
+                    options,
+                )
         }
 
         /**
-         * Lists backups of a Global Config. Use `next` to continue from a pagination cursor, `limit` to control the
-         * number of results, and `metadata` to filter the backups. The response includes backup records and pagination
-         * information.
+         * Lists backups of a Global Config. Use `next` to continue from a pagination cursor,
+         * `limit` to control the number of results, and `metadata` to filter the backups. The
+         * response includes backup records and pagination information.
          *
          * Returns backups of a Global Config.
          */
@@ -817,19 +856,21 @@ class GlobalConfigNamespace(private val clientConfig: ClientConfig) {
             metadata: String? = null,
             teamId: String? = null,
             slug: String? = null,
-            options: RequestOptions? = null
-        ): SdkResponse<dev.octri.showcase.vercel.methods.GlobalConfig.GetEdgeConfigBackupsResponse> {
-            return dev.octri.showcase.vercel.methods.GlobalConfig.getEdgeConfigBackupsWithRawResponse(
-                clientConfig,
-                edgeConfigId,
-                next,
-                limit,
-                metadata,
-                teamId,
-                slug,
-                options
-            )
+            options: RequestOptions? = null,
+        ): SdkResponse<
+            dev.octri.showcase.vercel.methods.GlobalConfig.GetEdgeConfigBackupsResponse
+        > {
+            return dev.octri.showcase.vercel.methods.GlobalConfig
+                .getEdgeConfigBackupsWithRawResponse(
+                    clientConfig,
+                    edgeConfigId,
+                    next,
+                    limit,
+                    metadata,
+                    teamId,
+                    slug,
+                    options,
+                )
         }
-
     }
 }

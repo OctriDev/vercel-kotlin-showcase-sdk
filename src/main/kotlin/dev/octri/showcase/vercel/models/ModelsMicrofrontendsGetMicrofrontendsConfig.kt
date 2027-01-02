@@ -15,131 +15,140 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import com.fasterxml.jackson.databind.exc.MismatchedInputException
 import dev.octri.showcase.vercel.SdkResource
 
-/**
- * Development configuration for the default application.
- */
+/** Development configuration for the default application. */
 data class GetMicrofrontendsConfigResponseConfigApplicationsValueWithDevelopmentDevelopment(
     /**
-     * Fallback for local development, could point to any environment. This is required for the default app. This value
-     * is used as the fallback for child apps as well if they do not have a fallback. If passing a string, include the
-     * protocol (optional), host (required) and port (optional). For example: `this.ismyhost:8080`. If omitted, the
-     * protocol defaults to HTTPS. If omitted, the port defaults to `80` for HTTP and `443` for HTTPS. See vercel.com
+     * Fallback for local development, could point to any environment. This is required for the
+     * default app. This value is used as the fallback for child apps as well if they do not have a
+     * fallback. If passing a string, include the protocol (optional), host (required) and port
+     * (optional). For example: `this.ismyhost:8080`. If omitted, the protocol defaults to HTTPS. If
+     * omitted, the port defaults to `80` for HTTP and `443` for HTTPS. See vercel.com
      */
     val fallback: String,
-    val local: GetMicrofrontendsConfigResponseConfigApplicationsValueWithDevelopmentDevelopmentLocal? = null,
+    val local:
+        GetMicrofrontendsConfigResponseConfigApplicationsValueWithDevelopmentDevelopmentLocal? =
+        null,
     /**
-     * The task to run when starting the development server. Should reference a script in the package.json of the
-     * application. The default value is "dev". See vercel.com
+     * The task to run when starting the development server. Should reference a script in the
+     * package.json of the application. The default value is "dev". See vercel.com
      */
-    val task: String? = null
+    val task: String? = null,
 ) : SdkResource()
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class GetMicrofrontendsConfigResponseConfigApplicationsValueWithDevelopment(
-    /**
-     * Development configuration for the default application.
-     */
-    val development: GetMicrofrontendsConfigResponseConfigApplicationsValueWithDevelopmentDevelopment,
+    /** Development configuration for the default application. */
+    val development:
+        GetMicrofrontendsConfigResponseConfigApplicationsValueWithDevelopmentDevelopment,
     val projectId: String,
     /**
-     * The name used to run the application, e.g. the `name` field in the `package.json`. This is used by the local
-     * proxy to map the application config to the locally running app. This is only necessary when the application name
-     * does not match the `name` used in `package.json`. See vercel.com
+     * The name used to run the application, e.g. the `name` field in the `package.json`. This is
+     * used by the local proxy to map the application config to the locally running app. This is
+     * only necessary when the application name does not match the `name` used in `package.json`.
+     * See vercel.com
      */
-    val packageName: String? = null
+    val packageName: String? = null,
 ) : SdkResource(), GetMicrofrontendsConfigResponseConfigApplicationsValue
 
-/**
- * Groups of path expressions that are routed to this application. See vercel.com
- */
+/** Groups of path expressions that are routed to this application. See vercel.com */
 data class GetMicrofrontendsConfigResponseConfigApplicationsValueWithRoutingRoutingItem(
-    /**
-     * A list of path expressions that are routed to this application. See vercel.com
-     */
+    /** A list of path expressions that are routed to this application. See vercel.com */
     val paths: List<String>,
     /**
      * The name of the feature flag that controls routing for this group of paths. See vercel.com
      */
     val flag: String? = null,
-    /**
-     * Group name for the paths.
-     */
-    val group: String? = null
+    /** Group name for the paths. */
+    val group: String? = null,
 ) : SdkResource()
 
-/**
- * Development configuration for the child application.
- */
+/** Development configuration for the child application. */
 data class GetMicrofrontendsConfigResponseConfigApplicationsValueWithRoutingDevelopment(
     /**
-     * Fallback for local development, could point to any environment. If not provided for child apps, the fallback of
-     * the default app will be used. If passing a string, include the protocol (optional), host (required) and port
-     * (optional). For example: `this.ismyhost:8080`. If omitted, the protocol defaults to HTTPS. If omitted, the port
-     * defaults to `80` for HTTP and `443` for HTTPS. See vercel.com
+     * Fallback for local development, could point to any environment. If not provided for child
+     * apps, the fallback of the default app will be used. If passing a string, include the protocol
+     * (optional), host (required) and port (optional). For example: `this.ismyhost:8080`. If
+     * omitted, the protocol defaults to HTTPS. If omitted, the port defaults to `80` for HTTP and
+     * `443` for HTTPS. See vercel.com
      */
     val fallback: String? = null,
-    val local: GetMicrofrontendsConfigResponseConfigApplicationsValueWithRoutingDevelopmentLocal? = null,
+    val local: GetMicrofrontendsConfigResponseConfigApplicationsValueWithRoutingDevelopmentLocal? =
+        null,
     /**
-     * The task to run when starting the development server. Should reference a script in the package.json of the
-     * application. The default value is "dev". See vercel.com
+     * The task to run when starting the development server. Should reference a script in the
+     * package.json of the application. The default value is "dev". See vercel.com
      */
-    val task: String? = null
+    val task: String? = null,
 ) : SdkResource()
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class GetMicrofrontendsConfigResponseConfigApplicationsValueWithRouting(
-    /**
-     * Groups of path expressions that are routed to this application. See vercel.com
-     */
+    /** Groups of path expressions that are routed to this application. See vercel.com */
     val routing: List<GetMicrofrontendsConfigResponseConfigApplicationsValueWithRoutingRoutingItem>,
     val projectId: String,
     /**
-     * The name of the asset prefix to use instead of the auto-generated name. The asset prefix is used to prefix all
-     * paths to static assets, such as JS, CSS, or images that are served by a specific application. It is necessary to
-     * ensure there are no conflicts with other applications on the same domain. An auto-generated asset prefix of the
-     * form `vc-ap-<hash>` is used when this field is not provided. When this field is provided,
-     * `/${assetPrefix}/:path*` must also be added to the…
+     * The name of the asset prefix to use instead of the auto-generated name. The asset prefix is
+     * used to prefix all paths to static assets, such as JS, CSS, or images that are served by a
+     * specific application. It is necessary to ensure there are no conflicts with other
+     * applications on the same domain. An auto-generated asset prefix of the form `vc-ap-<hash>` is
+     * used when this field is not provided. When this field is provided, `/${assetPrefix}/:path*`
+     * must also be added to the…
      */
     val assetPrefix: String? = null,
+    /** Development configuration for the child application. */
+    val development: GetMicrofrontendsConfigResponseConfigApplicationsValueWithRoutingDevelopment? =
+        null,
     /**
-     * Development configuration for the child application.
+     * The name used to run the application, e.g. the `name` field in the `package.json`. This is
+     * used by the local proxy to map the application config to the locally running app. This is
+     * only necessary when the application name does not match the `name` used in `package.json`.
+     * See vercel.com
      */
-    val development: GetMicrofrontendsConfigResponseConfigApplicationsValueWithRoutingDevelopment? = null,
-    /**
-     * The name used to run the application, e.g. the `name` field in the `package.json`. This is used by the local
-     * proxy to map the application config to the locally running app. This is only necessary when the application name
-     * does not match the `name` used in `package.json`. See vercel.com
-     */
-    val packageName: String? = null
+    val packageName: String? = null,
 ) : SdkResource(), GetMicrofrontendsConfigResponseConfigApplicationsValue
 
 @JsonDeserialize(using = GetMicrofrontendsConfigResponseConfigApplicationsValue.Deserializer::class)
 sealed interface GetMicrofrontendsConfigResponseConfigApplicationsValue {
     /** Chooses the branch this payload is shaped like. */
-    class Deserializer : JsonDeserializer<GetMicrofrontendsConfigResponseConfigApplicationsValue>() {
+    class Deserializer :
+        JsonDeserializer<GetMicrofrontendsConfigResponseConfigApplicationsValue>() {
         override fun deserialize(
             parser: JsonParser,
             context: DeserializationContext,
         ): GetMicrofrontendsConfigResponseConfigApplicationsValue {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val ownedType = GetMicrofrontendsConfigResponseConfigApplicationsValueOwnedTypes.firstOrNull {
-                (keys, _) -> keys.any(node::has)
-            }?.second
-            val objectTypes: List<Class<out GetMicrofrontendsConfigResponseConfigApplicationsValue>> = listOf(
-                GetMicrofrontendsConfigResponseConfigApplicationsValueWithDevelopment::class.java,
-                GetMicrofrontendsConfigResponseConfigApplicationsValueWithRouting::class.java
-            )
-            dev.octri.showcase.vercel.sdkObjectBranch(
-                mapper,
-                node,
-                listOfNotNull(ownedType) + objectTypes
-            )?.let { return it }
+            val ownedType =
+                GetMicrofrontendsConfigResponseConfigApplicationsValueOwnedTypes.firstOrNull {
+                        (keys, _) ->
+                        keys.any(node::has)
+                    }
+                    ?.second
+            val objectTypes:
+                List<Class<out GetMicrofrontendsConfigResponseConfigApplicationsValue>> =
+                listOf(
+                    GetMicrofrontendsConfigResponseConfigApplicationsValueWithDevelopment::class
+                        .java,
+                    GetMicrofrontendsConfigResponseConfigApplicationsValueWithRouting::class.java,
+                )
+            dev.octri.showcase.vercel
+                .sdkObjectBranch(
+                    mapper,
+                    node,
+                    listOfNotNull(ownedType) + objectTypes,
+                )
+                ?.let {
+                    return it
+                }
             return when {
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    GetMicrofrontendsConfigResponseConfigApplicationsValue::class.java,
-                    "no GetMicrofrontendsConfigResponseConfigApplicationsValue branch accepts this payload")
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        GetMicrofrontendsConfigResponseConfigApplicationsValue::class.java,
+                        "no GetMicrofrontendsConfigResponseConfigApplicationsValue branch accepts this payload",
+                    )
             }
         }
     }
@@ -148,15 +157,21 @@ sealed interface GetMicrofrontendsConfigResponseConfigApplicationsValue {
 internal val GetMicrofrontendsConfigResponseConfigApplicationsValueOwnedTypes:
     List<Pair<List<String>, Class<out GetMicrofrontendsConfigResponseConfigApplicationsValue>>> =
     listOf(
-    listOf("assetPrefix", "routing") to GetMicrofrontendsConfigResponseConfigApplicationsValueWithRouting::class.java,
-)
+        listOf("assetPrefix", "routing") to
+            GetMicrofrontendsConfigResponseConfigApplicationsValueWithRouting::class.java
+    )
 
 @JsonDeserialize(
-    using = GetMicrofrontendsConfigResponseConfigApplicationsValueWithDevelopmentDevelopmentLocal.Deserializer::class
+    using =
+        GetMicrofrontendsConfigResponseConfigApplicationsValueWithDevelopmentDevelopmentLocal
+            .Deserializer::class
 )
 sealed interface GetMicrofrontendsConfigResponseConfigApplicationsValueWithDevelopmentDevelopmentLocal {
     /** Chooses the branch this payload is shaped like. */
-    class Deserializer : JsonDeserializer<GetMicrofrontendsConfigResponseConfigApplicationsValueWithDevelopmentDevelopmentLocal>() {
+    class Deserializer :
+        JsonDeserializer<
+            GetMicrofrontendsConfigResponseConfigApplicationsValueWithDevelopmentDevelopmentLocal
+        >() {
         override fun deserialize(
             parser: JsonParser,
             context: DeserializationContext,
@@ -164,36 +179,55 @@ sealed interface GetMicrofrontendsConfigResponseConfigApplicationsValueWithDevel
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                node.isNumber -> DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    GetMicrofrontendsConfigResponseConfigApplicationsValueWithDevelopmentDevelopmentLocal::class.java,
-                    "no GetMicrofrontendsConfigResponseConfigApplicationsValueWithDevelopmentDevelopmentLocal branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                node.isNumber ->
+                    DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        GetMicrofrontendsConfigResponseConfigApplicationsValueWithDevelopmentDevelopmentLocal::class
+                            .java,
+                        "no GetMicrofrontendsConfigResponseConfigApplicationsValueWithDevelopmentDevelopmentLocal branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class StringValue(@get:JsonValue val value: String) : GetMicrofrontendsConfigResponseConfigApplicationsValueWithDevelopmentDevelopmentLocal
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class StringValue(@get:JsonValue val value: String) :
+        GetMicrofrontendsConfigResponseConfigApplicationsValueWithDevelopmentDevelopmentLocal
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class DoubleValue(@get:JsonValue val value: Double) : GetMicrofrontendsConfigResponseConfigApplicationsValueWithDevelopmentDevelopmentLocal
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class DoubleValue(@get:JsonValue val value: Double) :
+        GetMicrofrontendsConfigResponseConfigApplicationsValueWithDevelopmentDevelopmentLocal
 
     companion object {
-        fun of(value: String): GetMicrofrontendsConfigResponseConfigApplicationsValueWithDevelopmentDevelopmentLocal =
+        fun of(
+            value: String
+        ): GetMicrofrontendsConfigResponseConfigApplicationsValueWithDevelopmentDevelopmentLocal =
             StringValue(value)
-        fun of(value: Double): GetMicrofrontendsConfigResponseConfigApplicationsValueWithDevelopmentDevelopmentLocal =
+
+        fun of(
+            value: Double
+        ): GetMicrofrontendsConfigResponseConfigApplicationsValueWithDevelopmentDevelopmentLocal =
             DoubleValue(value)
     }
 }
 
 @JsonDeserialize(
-    using = GetMicrofrontendsConfigResponseConfigApplicationsValueWithRoutingDevelopmentLocal.Deserializer::class
+    using =
+        GetMicrofrontendsConfigResponseConfigApplicationsValueWithRoutingDevelopmentLocal
+            .Deserializer::class
 )
 sealed interface GetMicrofrontendsConfigResponseConfigApplicationsValueWithRoutingDevelopmentLocal {
     /** Chooses the branch this payload is shaped like. */
-    class Deserializer : JsonDeserializer<GetMicrofrontendsConfigResponseConfigApplicationsValueWithRoutingDevelopmentLocal>() {
+    class Deserializer :
+        JsonDeserializer<
+            GetMicrofrontendsConfigResponseConfigApplicationsValueWithRoutingDevelopmentLocal
+        >() {
         override fun deserialize(
             parser: JsonParser,
             context: DeserializationContext,
@@ -201,26 +235,40 @@ sealed interface GetMicrofrontendsConfigResponseConfigApplicationsValueWithRouti
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                node.isNumber -> DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    GetMicrofrontendsConfigResponseConfigApplicationsValueWithRoutingDevelopmentLocal::class.java,
-                    "no GetMicrofrontendsConfigResponseConfigApplicationsValueWithRoutingDevelopmentLocal branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                node.isNumber ->
+                    DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        GetMicrofrontendsConfigResponseConfigApplicationsValueWithRoutingDevelopmentLocal::class
+                            .java,
+                        "no GetMicrofrontendsConfigResponseConfigApplicationsValueWithRoutingDevelopmentLocal branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class StringValue(@get:JsonValue val value: String) : GetMicrofrontendsConfigResponseConfigApplicationsValueWithRoutingDevelopmentLocal
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class StringValue(@get:JsonValue val value: String) :
+        GetMicrofrontendsConfigResponseConfigApplicationsValueWithRoutingDevelopmentLocal
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class DoubleValue(@get:JsonValue val value: Double) : GetMicrofrontendsConfigResponseConfigApplicationsValueWithRoutingDevelopmentLocal
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class DoubleValue(@get:JsonValue val value: Double) :
+        GetMicrofrontendsConfigResponseConfigApplicationsValueWithRoutingDevelopmentLocal
 
     companion object {
-        fun of(value: String): GetMicrofrontendsConfigResponseConfigApplicationsValueWithRoutingDevelopmentLocal =
+        fun of(
+            value: String
+        ): GetMicrofrontendsConfigResponseConfigApplicationsValueWithRoutingDevelopmentLocal =
             StringValue(value)
-        fun of(value: Double): GetMicrofrontendsConfigResponseConfigApplicationsValueWithRoutingDevelopmentLocal =
+
+        fun of(
+            value: Double
+        ): GetMicrofrontendsConfigResponseConfigApplicationsValueWithRoutingDevelopmentLocal =
             DoubleValue(value)
     }
 }

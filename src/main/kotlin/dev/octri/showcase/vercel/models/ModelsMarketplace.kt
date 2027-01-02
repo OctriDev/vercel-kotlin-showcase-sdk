@@ -18,13 +18,12 @@ import com.fasterxml.jackson.databind.exc.MismatchedInputException
 import dev.octri.showcase.vercel.SdkResource
 import java.time.OffsetDateTime
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class CreateEventRequestEventInstallationUpdated(
     val type: CreateEventRequestEventInstallationUpdatedTypeEnum,
-    /**
-     * The installation-level billing plan ID
-     */
-    val billingPlanId: String? = null
+    /** The installation-level billing plan ID */
+    val billingPlanId: String? = null,
 ) : SdkResource(), CreateEventRequestEvent
 
 enum class CreateEventRequestEventInstallationUpdatedTypeEnum(@JsonValue val value: String) {
@@ -35,22 +34,20 @@ enum class CreateEventRequestEventInstallationUpdatedTypeEnum(@JsonValue val val
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class CreateEventRequestEventResourceUpdated(
     val type: CreateEventRequestEventResourceUpdatedTypeEnum,
-    /**
-     * Partner provided resource ID
-     */
+    /** Partner provided resource ID */
     val resourceId: String,
-    /**
-     * Partner-provided product slug or id
-     */
-    val productId: String? = null
+    /** Partner-provided product slug or id */
+    val productId: String? = null,
 ) : SdkResource(), CreateEventRequestEvent
 
 enum class CreateEventRequestEventResourceUpdatedTypeEnum(@JsonValue val value: String) {
@@ -61,22 +58,32 @@ enum class CreateEventRequestEventResourceUpdatedTypeEnum(@JsonValue val value: 
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 @JsonTypeInfo(use = JsonTypeInfo.Id.NAME, property = "type", visible = true)
 @JsonSubTypes(
-    JsonSubTypes.Type(value = CreateEventRequestEventInstallationUpdated::class, name = "installation.updated"),
-    JsonSubTypes.Type(value = CreateEventRequestEventResourceUpdated::class, name = "resource.updated")
+    JsonSubTypes.Type(
+        value = CreateEventRequestEventInstallationUpdated::class,
+        name = "installation.updated",
+    ),
+    JsonSubTypes.Type(
+        value = CreateEventRequestEventResourceUpdated::class,
+        name = "resource.updated",
+    ),
 )
 sealed interface CreateEventRequestEvent
 
-@JsonDeserialize(using = GetIntegrationResourceResponseCustomClaimsClaimRulesItemClaimsValue.Deserializer::class)
+@JsonDeserialize(
+    using = GetIntegrationResourceResponseCustomClaimsClaimRulesItemClaimsValue.Deserializer::class
+)
 sealed interface GetIntegrationResourceResponseCustomClaimsClaimRulesItemClaimsValue {
     /** Chooses the branch this payload is shaped like. */
-    class Deserializer : JsonDeserializer<GetIntegrationResourceResponseCustomClaimsClaimRulesItemClaimsValue>() {
+    class Deserializer :
+        JsonDeserializer<GetIntegrationResourceResponseCustomClaimsClaimRulesItemClaimsValue>() {
         override fun deserialize(
             parser: JsonParser,
             context: DeserializationContext,
@@ -84,37 +91,59 @@ sealed interface GetIntegrationResourceResponseCustomClaimsClaimRulesItemClaimsV
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                node.isNumber -> DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
-                node.isArray -> ListValue(mapper.convertValue(node, object : TypeReference<List<String>>() {}))
-                node.isBoolean -> BooleanValue(mapper.convertValue(node, object : TypeReference<Boolean>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    GetIntegrationResourceResponseCustomClaimsClaimRulesItemClaimsValue::class.java,
-                    "no GetIntegrationResourceResponseCustomClaimsClaimRulesItemClaimsValue branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                node.isNumber ->
+                    DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
+                node.isArray ->
+                    ListValue(mapper.convertValue(node, object : TypeReference<List<String>>() {}))
+                node.isBoolean ->
+                    BooleanValue(mapper.convertValue(node, object : TypeReference<Boolean>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        GetIntegrationResourceResponseCustomClaimsClaimRulesItemClaimsValue::class
+                            .java,
+                        "no GetIntegrationResourceResponseCustomClaimsClaimRulesItemClaimsValue branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class StringValue(@get:JsonValue val value: String) : GetIntegrationResourceResponseCustomClaimsClaimRulesItemClaimsValue
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class StringValue(@get:JsonValue val value: String) :
+        GetIntegrationResourceResponseCustomClaimsClaimRulesItemClaimsValue
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class DoubleValue(@get:JsonValue val value: Double) : GetIntegrationResourceResponseCustomClaimsClaimRulesItemClaimsValue
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class DoubleValue(@get:JsonValue val value: Double) :
+        GetIntegrationResourceResponseCustomClaimsClaimRulesItemClaimsValue
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class ListValue(@get:JsonValue val value: List<String>) : GetIntegrationResourceResponseCustomClaimsClaimRulesItemClaimsValue
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class ListValue(@get:JsonValue val value: List<String>) :
+        GetIntegrationResourceResponseCustomClaimsClaimRulesItemClaimsValue
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class BooleanValue(@get:JsonValue val value: Boolean) : GetIntegrationResourceResponseCustomClaimsClaimRulesItemClaimsValue
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class BooleanValue(@get:JsonValue val value: Boolean) :
+        GetIntegrationResourceResponseCustomClaimsClaimRulesItemClaimsValue
 
     companion object {
-        fun of(value: String): GetIntegrationResourceResponseCustomClaimsClaimRulesItemClaimsValue = StringValue(value)
-        fun of(value: Double): GetIntegrationResourceResponseCustomClaimsClaimRulesItemClaimsValue = DoubleValue(value)
-        fun of(value: List<String>): GetIntegrationResourceResponseCustomClaimsClaimRulesItemClaimsValue =
-            ListValue(value)
-        fun of(value: Boolean): GetIntegrationResourceResponseCustomClaimsClaimRulesItemClaimsValue =
-            BooleanValue(value)
+        fun of(value: String): GetIntegrationResourceResponseCustomClaimsClaimRulesItemClaimsValue =
+            StringValue(value)
+
+        fun of(value: Double): GetIntegrationResourceResponseCustomClaimsClaimRulesItemClaimsValue =
+            DoubleValue(value)
+
+        fun of(
+            value: List<String>
+        ): GetIntegrationResourceResponseCustomClaimsClaimRulesItemClaimsValue = ListValue(value)
+
+        fun of(
+            value: Boolean
+        ): GetIntegrationResourceResponseCustomClaimsClaimRulesItemClaimsValue = BooleanValue(value)
     }
 }
 
@@ -130,55 +159,81 @@ sealed interface GetIntegrationResourceResponseMetadataValue {
             val node: JsonNode = parser.readValueAsTree()
             if (node.isArray) {
                 try {
-                    return ListValue(mapper.convertValue(node, object : TypeReference<List<String>>() {}))
+                    return ListValue(
+                        mapper.convertValue(node, object : TypeReference<List<String>>() {})
+                    )
                 } catch (ignored: IllegalArgumentException) {
                     // Not this branch.
                 }
             }
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                node.isNumber -> DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
-                node.isArray -> DoubleModelListValue(
-                    mapper.convertValue(node, object : TypeReference<List<Double>>() {})
-                )
-                node.isBoolean -> BooleanValue(mapper.convertValue(node, object : TypeReference<Boolean>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    GetIntegrationResourceResponseMetadataValue::class.java,
-                    "no GetIntegrationResourceResponseMetadataValue branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                node.isNumber ->
+                    DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
+                node.isArray ->
+                    DoubleModelListValue(
+                        mapper.convertValue(node, object : TypeReference<List<Double>>() {})
+                    )
+                node.isBoolean ->
+                    BooleanValue(mapper.convertValue(node, object : TypeReference<Boolean>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        GetIntegrationResourceResponseMetadataValue::class.java,
+                        "no GetIntegrationResourceResponseMetadataValue branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class StringValue(@get:JsonValue val value: String) : GetIntegrationResourceResponseMetadataValue
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class StringValue(@get:JsonValue val value: String) :
+        GetIntegrationResourceResponseMetadataValue
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class DoubleValue(@get:JsonValue val value: Double) : GetIntegrationResourceResponseMetadataValue
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class DoubleValue(@get:JsonValue val value: Double) :
+        GetIntegrationResourceResponseMetadataValue
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class ListValue(@get:JsonValue val value: List<String>) : GetIntegrationResourceResponseMetadataValue
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class ListValue(@get:JsonValue val value: List<String>) :
+        GetIntegrationResourceResponseMetadataValue
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class DoubleModelListValue(@get:JsonValue val value: List<Double>) : GetIntegrationResourceResponseMetadataValue
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class DoubleModelListValue(@get:JsonValue val value: List<Double>) :
+        GetIntegrationResourceResponseMetadataValue
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class BooleanValue(@get:JsonValue val value: Boolean) : GetIntegrationResourceResponseMetadataValue
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class BooleanValue(@get:JsonValue val value: Boolean) :
+        GetIntegrationResourceResponseMetadataValue
 
     companion object {
         fun of(value: String): GetIntegrationResourceResponseMetadataValue = StringValue(value)
+
         fun of(value: Double): GetIntegrationResourceResponseMetadataValue = DoubleValue(value)
+
         fun of(value: List<String>): GetIntegrationResourceResponseMetadataValue = ListValue(value)
+
         @JvmName("ofDoubleModelListValue")
-        fun of(value: List<Double>): GetIntegrationResourceResponseMetadataValue = DoubleModelListValue(value)
+        fun of(value: List<Double>): GetIntegrationResourceResponseMetadataValue =
+            DoubleModelListValue(value)
+
         fun of(value: Boolean): GetIntegrationResourceResponseMetadataValue = BooleanValue(value)
     }
 }
 
-@JsonDeserialize(using = GetIntegrationResourcesResponseResourcesItemMetadataValue.Deserializer::class)
+@JsonDeserialize(
+    using = GetIntegrationResourcesResponseResourcesItemMetadataValue.Deserializer::class
+)
 sealed interface GetIntegrationResourcesResponseResourcesItemMetadataValue {
     /** Chooses the branch this payload is shaped like. */
-    class Deserializer : JsonDeserializer<GetIntegrationResourcesResponseResourcesItemMetadataValue>() {
+    class Deserializer :
+        JsonDeserializer<GetIntegrationResourcesResponseResourcesItemMetadataValue>() {
         override fun deserialize(
             parser: JsonParser,
             context: DeserializationContext,
@@ -187,56 +242,85 @@ sealed interface GetIntegrationResourcesResponseResourcesItemMetadataValue {
             val node: JsonNode = parser.readValueAsTree()
             if (node.isArray) {
                 try {
-                    return ListValue(mapper.convertValue(node, object : TypeReference<List<String>>() {}))
+                    return ListValue(
+                        mapper.convertValue(node, object : TypeReference<List<String>>() {})
+                    )
                 } catch (ignored: IllegalArgumentException) {
                     // Not this branch.
                 }
             }
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                node.isNumber -> DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
-                node.isArray -> DoubleModelListValue(
-                    mapper.convertValue(node, object : TypeReference<List<Double>>() {})
-                )
-                node.isBoolean -> BooleanValue(mapper.convertValue(node, object : TypeReference<Boolean>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    GetIntegrationResourcesResponseResourcesItemMetadataValue::class.java,
-                    "no GetIntegrationResourcesResponseResourcesItemMetadataValue branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                node.isNumber ->
+                    DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
+                node.isArray ->
+                    DoubleModelListValue(
+                        mapper.convertValue(node, object : TypeReference<List<Double>>() {})
+                    )
+                node.isBoolean ->
+                    BooleanValue(mapper.convertValue(node, object : TypeReference<Boolean>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        GetIntegrationResourcesResponseResourcesItemMetadataValue::class.java,
+                        "no GetIntegrationResourcesResponseResourcesItemMetadataValue branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class StringValue(@get:JsonValue val value: String) : GetIntegrationResourcesResponseResourcesItemMetadataValue
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class StringValue(@get:JsonValue val value: String) :
+        GetIntegrationResourcesResponseResourcesItemMetadataValue
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class DoubleValue(@get:JsonValue val value: Double) : GetIntegrationResourcesResponseResourcesItemMetadataValue
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class DoubleValue(@get:JsonValue val value: Double) :
+        GetIntegrationResourcesResponseResourcesItemMetadataValue
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class ListValue(@get:JsonValue val value: List<String>) : GetIntegrationResourcesResponseResourcesItemMetadataValue
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class ListValue(@get:JsonValue val value: List<String>) :
+        GetIntegrationResourcesResponseResourcesItemMetadataValue
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class DoubleModelListValue(@get:JsonValue val value: List<Double>) : GetIntegrationResourcesResponseResourcesItemMetadataValue
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class DoubleModelListValue(@get:JsonValue val value: List<Double>) :
+        GetIntegrationResourcesResponseResourcesItemMetadataValue
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class BooleanValue(@get:JsonValue val value: Boolean) : GetIntegrationResourcesResponseResourcesItemMetadataValue
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class BooleanValue(@get:JsonValue val value: Boolean) :
+        GetIntegrationResourcesResponseResourcesItemMetadataValue
 
     companion object {
-        fun of(value: String): GetIntegrationResourcesResponseResourcesItemMetadataValue = StringValue(value)
-        fun of(value: Double): GetIntegrationResourcesResponseResourcesItemMetadataValue = DoubleValue(value)
-        fun of(value: List<String>): GetIntegrationResourcesResponseResourcesItemMetadataValue = ListValue(value)
+        fun of(value: String): GetIntegrationResourcesResponseResourcesItemMetadataValue =
+            StringValue(value)
+
+        fun of(value: Double): GetIntegrationResourcesResponseResourcesItemMetadataValue =
+            DoubleValue(value)
+
+        fun of(value: List<String>): GetIntegrationResourcesResponseResourcesItemMetadataValue =
+            ListValue(value)
+
         @JvmName("ofDoubleModelListValue")
         fun of(value: List<Double>): GetIntegrationResourcesResponseResourcesItemMetadataValue =
             DoubleModelListValue(value)
-        fun of(value: Boolean): GetIntegrationResourcesResponseResourcesItemMetadataValue = BooleanValue(value)
+
+        fun of(value: Boolean): GetIntegrationResourcesResponseResourcesItemMetadataValue =
+            BooleanValue(value)
     }
 }
 
-@JsonDeserialize(using = ImportResourceBodyCustomClaimsClaimRulesItemClaimsValue.Deserializer::class)
+@JsonDeserialize(
+    using = ImportResourceBodyCustomClaimsClaimRulesItemClaimsValue.Deserializer::class
+)
 sealed interface ImportResourceBodyCustomClaimsClaimRulesItemClaimsValue {
     /** Chooses the branch this payload is shaped like. */
-    class Deserializer : JsonDeserializer<ImportResourceBodyCustomClaimsClaimRulesItemClaimsValue>() {
+    class Deserializer :
+        JsonDeserializer<ImportResourceBodyCustomClaimsClaimRulesItemClaimsValue>() {
         override fun deserialize(
             parser: JsonParser,
             context: DeserializationContext,
@@ -244,121 +328,107 @@ sealed interface ImportResourceBodyCustomClaimsClaimRulesItemClaimsValue {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                node.isNumber -> DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
-                node.isBoolean -> BooleanValue(mapper.convertValue(node, object : TypeReference<Boolean>() {}))
-                node.isArray -> ListValue(mapper.convertValue(node, object : TypeReference<List<String>>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    ImportResourceBodyCustomClaimsClaimRulesItemClaimsValue::class.java,
-                    "no ImportResourceBodyCustomClaimsClaimRulesItemClaimsValue branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                node.isNumber ->
+                    DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
+                node.isBoolean ->
+                    BooleanValue(mapper.convertValue(node, object : TypeReference<Boolean>() {}))
+                node.isArray ->
+                    ListValue(mapper.convertValue(node, object : TypeReference<List<String>>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        ImportResourceBodyCustomClaimsClaimRulesItemClaimsValue::class.java,
+                        "no ImportResourceBodyCustomClaimsClaimRulesItemClaimsValue branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class StringValue(@get:JsonValue val value: String) : ImportResourceBodyCustomClaimsClaimRulesItemClaimsValue
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class StringValue(@get:JsonValue val value: String) :
+        ImportResourceBodyCustomClaimsClaimRulesItemClaimsValue
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class DoubleValue(@get:JsonValue val value: Double) : ImportResourceBodyCustomClaimsClaimRulesItemClaimsValue
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class DoubleValue(@get:JsonValue val value: Double) :
+        ImportResourceBodyCustomClaimsClaimRulesItemClaimsValue
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class BooleanValue(@get:JsonValue val value: Boolean) : ImportResourceBodyCustomClaimsClaimRulesItemClaimsValue
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class BooleanValue(@get:JsonValue val value: Boolean) :
+        ImportResourceBodyCustomClaimsClaimRulesItemClaimsValue
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class ListValue(@get:JsonValue val value: List<String>) : ImportResourceBodyCustomClaimsClaimRulesItemClaimsValue
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class ListValue(@get:JsonValue val value: List<String>) :
+        ImportResourceBodyCustomClaimsClaimRulesItemClaimsValue
 
     companion object {
-        fun of(value: String): ImportResourceBodyCustomClaimsClaimRulesItemClaimsValue = StringValue(value)
-        fun of(value: Double): ImportResourceBodyCustomClaimsClaimRulesItemClaimsValue = DoubleValue(value)
-        fun of(value: Boolean): ImportResourceBodyCustomClaimsClaimRulesItemClaimsValue = BooleanValue(value)
-        fun of(value: List<String>): ImportResourceBodyCustomClaimsClaimRulesItemClaimsValue = ListValue(value)
+        fun of(value: String): ImportResourceBodyCustomClaimsClaimRulesItemClaimsValue =
+            StringValue(value)
+
+        fun of(value: Double): ImportResourceBodyCustomClaimsClaimRulesItemClaimsValue =
+            DoubleValue(value)
+
+        fun of(value: Boolean): ImportResourceBodyCustomClaimsClaimRulesItemClaimsValue =
+            BooleanValue(value)
+
+        fun of(value: List<String>): ImportResourceBodyCustomClaimsClaimRulesItemClaimsValue =
+            ListValue(value)
     }
 }
 
 data class SubmitBillingDataBodyBillingObjectItemsItem(
-    /**
-     * Partner's billing plan ID.
-     */
+    /** Partner's billing plan ID. */
     val billingPlanId: String,
-    /**
-     * Line item name.
-     */
+    /** Line item name. */
     val name: String,
-    /**
-     * Price per unit.
-     */
+    /** Price per unit. */
     val price: String,
-    /**
-     * Quantity of units.
-     */
+    /** Quantity of units. */
     val quantity: Double,
-    /**
-     * Units of the quantity.
-     */
+    /** Units of the quantity. */
     val units: String,
-    /**
-     * Total amount.
-     */
+    /** Total amount. */
     val total: String,
-    /**
-     * Partner's resource ID.
-     */
+    /** Partner's resource ID. */
     val resourceId: String? = null,
-    /**
-     * Start and end are only needed if different from the period's start/end.
-     */
+    /** Start and end are only needed if different from the period's start/end. */
     val start: OffsetDateTime? = null,
-    /**
-     * Start and end are only needed if different from the period's start/end.
-     */
+    /** Start and end are only needed if different from the period's start/end. */
     val end: OffsetDateTime? = null,
-    /**
-     * Line item details.
-     */
-    val details: String? = null
+    /** Line item details. */
+    val details: String? = null,
 ) : SdkResource()
 
 data class SubmitBillingDataBodyBillingObjectDiscountsItem(
-    /**
-     * Partner's billing plan ID.
-     */
+    /** Partner's billing plan ID. */
     val billingPlanId: String,
-    /**
-     * Discount name.
-     */
+    /** Discount name. */
     val name: String,
-    /**
-     * Discount amount.
-     */
+    /** Discount amount. */
     val amount: String,
-    /**
-     * Partner's resource ID.
-     */
+    /** Partner's resource ID. */
     val resourceId: String? = null,
-    /**
-     * Start and end are only needed if different from the period's start/end.
-     */
+    /** Start and end are only needed if different from the period's start/end. */
     val start: OffsetDateTime? = null,
-    /**
-     * Start and end are only needed if different from the period's start/end.
-     */
+    /** Start and end are only needed if different from the period's start/end. */
     val end: OffsetDateTime? = null,
-    /**
-     * Discount details.
-     */
-    val details: String? = null
+    /** Discount details. */
+    val details: String? = null,
 ) : SdkResource()
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class SubmitBillingDataBodyBillingObject(
     val items: List<SubmitBillingDataBodyBillingObjectItemsItem>,
-    val discounts: List<SubmitBillingDataBodyBillingObjectDiscountsItem>? = null
+    val discounts: List<SubmitBillingDataBodyBillingObjectDiscountsItem>? = null,
 ) : SdkResource(), SubmitBillingDataBodyBilling
 
-/**
- * Billing data (interim invoicing data).
- */
+/** Billing data (interim invoicing data). */
 @JsonDeserialize(using = SubmitBillingDataBodyBilling.Deserializer::class)
 sealed interface SubmitBillingDataBodyBilling {
     /** Chooses the branch this payload is shaped like. */
@@ -369,9 +439,8 @@ sealed interface SubmitBillingDataBodyBilling {
         ): SubmitBillingDataBodyBilling {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val objectTypes: List<Class<out SubmitBillingDataBodyBilling>> = listOf(
-                SubmitBillingDataBodyBillingObject::class.java
-            )
+            val objectTypes: List<Class<out SubmitBillingDataBodyBilling>> =
+                listOf(SubmitBillingDataBodyBillingObject::class.java)
             for (objectType in objectTypes) {
                 try {
                     return mapper.convertValue(node, objectType)
@@ -380,39 +449,49 @@ sealed interface SubmitBillingDataBodyBilling {
                 }
             }
             return when {
-                node.isArray -> ListValue(
-                    mapper.convertValue(node, object : TypeReference<List<Map<String, Any>>>() {})
-                )
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    SubmitBillingDataBodyBilling::class.java,
-                    "no SubmitBillingDataBodyBilling branch accepts this payload")
+                node.isArray ->
+                    ListValue(
+                        mapper.convertValue(
+                            node,
+                            object : TypeReference<List<Map<String, Any>>>() {},
+                        )
+                    )
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        SubmitBillingDataBodyBilling::class.java,
+                        "no SubmitBillingDataBodyBilling branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class ListValue(@get:JsonValue val value: List<Map<String, Any>>) : SubmitBillingDataBodyBilling
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class ListValue(@get:JsonValue val value: List<Map<String, Any>>) :
+        SubmitBillingDataBodyBilling
 
     companion object {
         fun of(value: List<Map<String, Any>>): SubmitBillingDataBodyBilling = ListValue(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class UpdateInstallationRequestNotificationObject(
     val level: UpdateInstallationRequestNotificationObjectLevelEnum,
     val title: String,
     val message: String? = null,
-    val href: String? = null
+    val href: String? = null,
 ) : SdkResource(), UpdateInstallationRequestNotification
 
-class UpdateInstallationRequestNotificationObjectLevelEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class UpdateInstallationRequestNotificationObjectLevelEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is UpdateInstallationRequestNotificationObjectLevelEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -422,13 +501,12 @@ class UpdateInstallationRequestNotificationObjectLevelEnum private constructor(
         @JvmField val ERROR = UpdateInstallationRequestNotificationObjectLevelEnum("error")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = UpdateInstallationRequestNotificationObjectLevelEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = UpdateInstallationRequestNotificationObjectLevelEnum(value)
     }
 }
 
-/**
- * A notification to display to your customer. Send `null` to clear the current notification.
- */
+/** A notification to display to your customer. Send `null` to clear the current notification. */
 @JsonDeserialize(using = UpdateInstallationRequestNotification.Deserializer::class)
 sealed interface UpdateInstallationRequestNotification {
     /** Chooses the branch this payload is shaped like. */
@@ -439,9 +517,8 @@ sealed interface UpdateInstallationRequestNotification {
         ): UpdateInstallationRequestNotification {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val objectTypes: List<Class<out UpdateInstallationRequestNotification>> = listOf(
-                UpdateInstallationRequestNotificationObject::class.java
-            )
+            val objectTypes: List<Class<out UpdateInstallationRequestNotification>> =
+                listOf(UpdateInstallationRequestNotificationObject::class.java)
             for (objectType in objectTypes) {
                 try {
                     return mapper.convertValue(node, objectType)
@@ -450,16 +527,20 @@ sealed interface UpdateInstallationRequestNotification {
                 }
             }
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    UpdateInstallationRequestNotification::class.java,
-                    "no UpdateInstallationRequestNotification branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        UpdateInstallationRequestNotification::class.java,
+                        "no UpdateInstallationRequestNotification branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class StringValue(@get:JsonValue val value: String) : UpdateInstallationRequestNotification
 
     companion object {
@@ -467,10 +548,13 @@ sealed interface UpdateInstallationRequestNotification {
     }
 }
 
-@JsonDeserialize(using = UpdateResourceBodyCustomClaimsClaimRulesItemClaimsValue.Deserializer::class)
+@JsonDeserialize(
+    using = UpdateResourceBodyCustomClaimsClaimRulesItemClaimsValue.Deserializer::class
+)
 sealed interface UpdateResourceBodyCustomClaimsClaimRulesItemClaimsValue {
     /** Chooses the branch this payload is shaped like. */
-    class Deserializer : JsonDeserializer<UpdateResourceBodyCustomClaimsClaimRulesItemClaimsValue>() {
+    class Deserializer :
+        JsonDeserializer<UpdateResourceBodyCustomClaimsClaimRulesItemClaimsValue>() {
         override fun deserialize(
             parser: JsonParser,
             context: DeserializationContext,
@@ -478,56 +562,71 @@ sealed interface UpdateResourceBodyCustomClaimsClaimRulesItemClaimsValue {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                node.isNumber -> DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
-                node.isBoolean -> BooleanValue(mapper.convertValue(node, object : TypeReference<Boolean>() {}))
-                node.isArray -> ListValue(mapper.convertValue(node, object : TypeReference<List<String>>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    UpdateResourceBodyCustomClaimsClaimRulesItemClaimsValue::class.java,
-                    "no UpdateResourceBodyCustomClaimsClaimRulesItemClaimsValue branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                node.isNumber ->
+                    DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
+                node.isBoolean ->
+                    BooleanValue(mapper.convertValue(node, object : TypeReference<Boolean>() {}))
+                node.isArray ->
+                    ListValue(mapper.convertValue(node, object : TypeReference<List<String>>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        UpdateResourceBodyCustomClaimsClaimRulesItemClaimsValue::class.java,
+                        "no UpdateResourceBodyCustomClaimsClaimRulesItemClaimsValue branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class StringValue(@get:JsonValue val value: String) : UpdateResourceBodyCustomClaimsClaimRulesItemClaimsValue
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class StringValue(@get:JsonValue val value: String) :
+        UpdateResourceBodyCustomClaimsClaimRulesItemClaimsValue
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class DoubleValue(@get:JsonValue val value: Double) : UpdateResourceBodyCustomClaimsClaimRulesItemClaimsValue
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class DoubleValue(@get:JsonValue val value: Double) :
+        UpdateResourceBodyCustomClaimsClaimRulesItemClaimsValue
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class BooleanValue(@get:JsonValue val value: Boolean) : UpdateResourceBodyCustomClaimsClaimRulesItemClaimsValue
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class BooleanValue(@get:JsonValue val value: Boolean) :
+        UpdateResourceBodyCustomClaimsClaimRulesItemClaimsValue
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class ListValue(@get:JsonValue val value: List<String>) : UpdateResourceBodyCustomClaimsClaimRulesItemClaimsValue
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class ListValue(@get:JsonValue val value: List<String>) :
+        UpdateResourceBodyCustomClaimsClaimRulesItemClaimsValue
 
     companion object {
-        fun of(value: String): UpdateResourceBodyCustomClaimsClaimRulesItemClaimsValue = StringValue(value)
-        fun of(value: Double): UpdateResourceBodyCustomClaimsClaimRulesItemClaimsValue = DoubleValue(value)
-        fun of(value: Boolean): UpdateResourceBodyCustomClaimsClaimRulesItemClaimsValue = BooleanValue(value)
-        fun of(value: List<String>): UpdateResourceBodyCustomClaimsClaimRulesItemClaimsValue = ListValue(value)
+        fun of(value: String): UpdateResourceBodyCustomClaimsClaimRulesItemClaimsValue =
+            StringValue(value)
+
+        fun of(value: Double): UpdateResourceBodyCustomClaimsClaimRulesItemClaimsValue =
+            DoubleValue(value)
+
+        fun of(value: Boolean): UpdateResourceBodyCustomClaimsClaimRulesItemClaimsValue =
+            BooleanValue(value)
+
+        fun of(value: List<String>): UpdateResourceBodyCustomClaimsClaimRulesItemClaimsValue =
+            ListValue(value)
     }
 }
 
 /**
- * A map of environments to override values for the secret, used for setting different values across deployments in
- * production, preview, and development environments. Note: the same value will be used for all deployments in the given
- * environment.
+ * A map of environments to override values for the secret, used for setting different values across
+ * deployments in production, preview, and development environments. Note: the same value will be
+ * used for all deployments in the given environment.
  */
 data class UpdateResourceBodySecretsObjectSecretsItemEnvironmentOverrides(
-    /**
-     * Value used for development environment.
-     */
+    /** Value used for development environment. */
     val development: String? = null,
-    /**
-     * Value used for preview environment.
-     */
+    /** Value used for preview environment. */
     val preview: String? = null,
-    /**
-     * Value used for production environment.
-     */
-    val production: String? = null
+    /** Value used for production environment. */
+    val production: String? = null,
 ) : SdkResource()
 
 data class UpdateResourceBodySecretsObjectSecretsItem(
@@ -535,20 +634,20 @@ data class UpdateResourceBodySecretsObjectSecretsItem(
     val value: String,
     val prefix: String? = null,
     /**
-     * A map of environments to override values for the secret, used for setting different values across deployments in
-     * production, preview, and development environments. Note: the same value will be used for all deployments in the
-     * given environment.
+     * A map of environments to override values for the secret, used for setting different values
+     * across deployments in production, preview, and development environments. Note: the same value
+     * will be used for all deployments in the given environment.
      */
-    val environmentOverrides: UpdateResourceBodySecretsObjectSecretsItemEnvironmentOverrides? = null
+    val environmentOverrides: UpdateResourceBodySecretsObjectSecretsItemEnvironmentOverrides? =
+        null,
 ) : SdkResource()
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class UpdateResourceBodySecretsObject(
     val secrets: List<UpdateResourceBodySecretsObjectSecretsItem>,
-    /**
-     * If true, will only overwrite the provided secrets instead of replacing all secrets.
-     */
-    val partial: Boolean? = null
+    /** If true, will only overwrite the provided secrets instead of replacing all secrets. */
+    val partial: Boolean? = null,
 ) : SdkResource(), UpdateResourceBodySecrets
 
 @JsonDeserialize(using = UpdateResourceBodySecrets.Deserializer::class)
@@ -561,9 +660,8 @@ sealed interface UpdateResourceBodySecrets {
         ): UpdateResourceBodySecrets {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val objectTypes: List<Class<out UpdateResourceBodySecrets>> = listOf(
-                UpdateResourceBodySecretsObject::class.java
-            )
+            val objectTypes: List<Class<out UpdateResourceBodySecrets>> =
+                listOf(UpdateResourceBodySecretsObject::class.java)
             for (objectType in objectTypes) {
                 try {
                     return mapper.convertValue(node, objectType)
@@ -572,39 +670,49 @@ sealed interface UpdateResourceBodySecrets {
                 }
             }
             return when {
-                node.isArray -> ListValue(
-                    mapper.convertValue(node, object : TypeReference<List<Map<String, Any>>>() {})
-                )
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    UpdateResourceBodySecrets::class.java,
-                    "no UpdateResourceBodySecrets branch accepts this payload")
+                node.isArray ->
+                    ListValue(
+                        mapper.convertValue(
+                            node,
+                            object : TypeReference<List<Map<String, Any>>>() {},
+                        )
+                    )
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        UpdateResourceBodySecrets::class.java,
+                        "no UpdateResourceBodySecrets branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class ListValue(@get:JsonValue val value: List<Map<String, Any>>) : UpdateResourceBodySecrets
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class ListValue(@get:JsonValue val value: List<Map<String, Any>>) :
+        UpdateResourceBodySecrets
 
     companion object {
         fun of(value: List<Map<String, Any>>): UpdateResourceBodySecrets = ListValue(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class UpdateResourceRequestNotificationObject(
     val level: UpdateResourceRequestNotificationObjectLevelEnum,
     val title: String,
     val message: String? = null,
-    val href: String? = null
+    val href: String? = null,
 ) : SdkResource(), UpdateResourceRequestNotification
 
-class UpdateResourceRequestNotificationObjectLevelEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class UpdateResourceRequestNotificationObjectLevelEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is UpdateResourceRequestNotificationObjectLevelEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -614,7 +722,8 @@ class UpdateResourceRequestNotificationObjectLevelEnum private constructor(
         @JvmField val ERROR = UpdateResourceRequestNotificationObjectLevelEnum("error")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = UpdateResourceRequestNotificationObjectLevelEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = UpdateResourceRequestNotificationObjectLevelEnum(value)
     }
 }
 
@@ -628,9 +737,8 @@ sealed interface UpdateResourceRequestNotification {
         ): UpdateResourceRequestNotification {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val objectTypes: List<Class<out UpdateResourceRequestNotification>> = listOf(
-                UpdateResourceRequestNotificationObject::class.java
-            )
+            val objectTypes: List<Class<out UpdateResourceRequestNotification>> =
+                listOf(UpdateResourceRequestNotificationObject::class.java)
             for (objectType in objectTypes) {
                 try {
                     return mapper.convertValue(node, objectType)
@@ -639,16 +747,20 @@ sealed interface UpdateResourceRequestNotification {
                 }
             }
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    UpdateResourceRequestNotification::class.java,
-                    "no UpdateResourceRequestNotification branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        UpdateResourceRequestNotification::class.java,
+                        "no UpdateResourceRequestNotification branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class StringValue(@get:JsonValue val value: String) : UpdateResourceRequestNotification
 
     companion object {

@@ -24,34 +24,42 @@ sealed interface GetDomainPriceBadRequestError : dev.octri.showcase.vercel.Error
         ): GetDomainPriceBadRequestError {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val ownedType = GetDomainPriceBadRequestErrorOwnedTypes.firstOrNull {
-                (keys, _) -> keys.any(node::has)
-            }?.second
-            val objectTypes: List<Class<out GetDomainPriceBadRequestError>> = listOf(
-                BadRequest::class.java,
-                DomainTooShort::class.java,
-                TldNotSupported::class.java,
-                HttpApiDecodeError::class.java
-            )
-            dev.octri.showcase.vercel.sdkObjectBranch(
-                mapper,
-                node,
-                listOfNotNull(ownedType) + objectTypes
-            )?.let { return it }
+            val ownedType =
+                GetDomainPriceBadRequestErrorOwnedTypes.firstOrNull { (keys, _) ->
+                        keys.any(node::has)
+                    }
+                    ?.second
+            val objectTypes: List<Class<out GetDomainPriceBadRequestError>> =
+                listOf(
+                    BadRequest::class.java,
+                    DomainTooShort::class.java,
+                    TldNotSupported::class.java,
+                    HttpApiDecodeError::class.java,
+                )
+            dev.octri.showcase.vercel
+                .sdkObjectBranch(
+                    mapper,
+                    node,
+                    listOfNotNull(ownedType) + objectTypes,
+                )
+                ?.let {
+                    return it
+                }
             return when {
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    GetDomainPriceBadRequestError::class.java,
-                    "no GetDomainPriceBadRequestError branch accepts this payload")
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        GetDomainPriceBadRequestError::class.java,
+                        "no GetDomainPriceBadRequestError branch accepts this payload",
+                    )
             }
         }
     }
 }
 
-internal val GetDomainPriceBadRequestErrorOwnedTypes: List<Pair<List<String>, Class<out GetDomainPriceBadRequestError>>> =
-    listOf(
-    listOf("issues") to HttpApiDecodeError::class.java,
-)
+internal val GetDomainPriceBadRequestErrorOwnedTypes:
+    List<Pair<List<String>, Class<out GetDomainPriceBadRequestError>>> =
+    listOf(listOf("issues") to HttpApiDecodeError::class.java)
 
 @JsonDeserialize(using = GetDomainPriceResponsePurchasePrice.Deserializer::class)
 sealed interface GetDomainPriceResponsePurchasePrice {
@@ -64,24 +72,31 @@ sealed interface GetDomainPriceResponsePurchasePrice {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isNumber -> DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    GetDomainPriceResponsePurchasePrice::class.java,
-                    "no GetDomainPriceResponsePurchasePrice branch accepts this payload")
+                node.isNumber ->
+                    DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        GetDomainPriceResponsePurchasePrice::class.java,
+                        "no GetDomainPriceResponsePurchasePrice branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class DoubleValue(@get:JsonValue val value: Double) : GetDomainPriceResponsePurchasePrice
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class StringValue(@get:JsonValue val value: String) : GetDomainPriceResponsePurchasePrice
 
     companion object {
         fun of(value: Double): GetDomainPriceResponsePurchasePrice = DoubleValue(value)
+
         fun of(value: String): GetDomainPriceResponsePurchasePrice = StringValue(value)
     }
 }
@@ -97,24 +112,31 @@ sealed interface GetDomainPriceResponseRenewalPrice {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isNumber -> DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    GetDomainPriceResponseRenewalPrice::class.java,
-                    "no GetDomainPriceResponseRenewalPrice branch accepts this payload")
+                node.isNumber ->
+                    DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        GetDomainPriceResponseRenewalPrice::class.java,
+                        "no GetDomainPriceResponseRenewalPrice branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class DoubleValue(@get:JsonValue val value: Double) : GetDomainPriceResponseRenewalPrice
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class StringValue(@get:JsonValue val value: String) : GetDomainPriceResponseRenewalPrice
 
     companion object {
         fun of(value: Double): GetDomainPriceResponseRenewalPrice = DoubleValue(value)
+
         fun of(value: String): GetDomainPriceResponseRenewalPrice = StringValue(value)
     }
 }
@@ -130,24 +152,31 @@ sealed interface GetDomainPriceResponseTransferPrice {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isNumber -> DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    GetDomainPriceResponseTransferPrice::class.java,
-                    "no GetDomainPriceResponseTransferPrice branch accepts this payload")
+                node.isNumber ->
+                    DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        GetDomainPriceResponseTransferPrice::class.java,
+                        "no GetDomainPriceResponseTransferPrice branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class DoubleValue(@get:JsonValue val value: Double) : GetDomainPriceResponseTransferPrice
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class StringValue(@get:JsonValue val value: String) : GetDomainPriceResponseTransferPrice
 
     companion object {
         fun of(value: Double): GetDomainPriceResponseTransferPrice = DoubleValue(value)
+
         fun of(value: String): GetDomainPriceResponseTransferPrice = StringValue(value)
     }
 }

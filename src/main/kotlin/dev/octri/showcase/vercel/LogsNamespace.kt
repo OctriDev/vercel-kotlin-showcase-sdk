@@ -5,8 +5,9 @@ package dev.octri.showcase.vercel
 
 class LogsNamespace(private val clientConfig: ClientConfig) {
     /**
-     * Retrieves a stream of runtime logs for a deployment in a project. Use `projectId` and `deploymentId` to identify
-     * the deployment, and optionally set `teamId` or `slug` to specify the team context.
+     * Retrieves a stream of runtime logs for a deployment in a project. Use `projectId` and
+     * `deploymentId` to identify the deployment, and optionally set `teamId` or `slug` to specify
+     * the team context.
      *
      * Returns a stream of logs for a given deployment.
      */
@@ -15,7 +16,7 @@ class LogsNamespace(private val clientConfig: ClientConfig) {
         deploymentId: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.vercel.methods.Logs.GetRuntimeLogsResponse {
         return dev.octri.showcase.vercel.methods.Logs.getRuntimeLogs(
             clientConfig,
@@ -23,18 +24,24 @@ class LogsNamespace(private val clientConfig: ClientConfig) {
             deploymentId,
             teamId,
             slug,
-            options
+            options,
         )
     }
 
-    /** These operations, each returning its [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * These operations, each returning its [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun withRawResponse(): WithRawResponse = WithRawResponse(clientConfig)
 
-    /** The operations of [LogsNamespace], returning the [SdkResponse] envelope around each result. */
+    /**
+     * The operations of [LogsNamespace], returning the [SdkResponse] envelope around each result.
+     */
     class WithRawResponse internal constructor(private val clientConfig: ClientConfig) {
         /**
-         * Retrieves a stream of runtime logs for a deployment in a project. Use `projectId` and `deploymentId` to
-         * identify the deployment, and optionally set `teamId` or `slug` to specify the team context.
+         * Retrieves a stream of runtime logs for a deployment in a project. Use `projectId` and
+         * `deploymentId` to identify the deployment, and optionally set `teamId` or `slug` to
+         * specify the team context.
          *
          * Returns a stream of logs for a given deployment.
          */
@@ -43,7 +50,7 @@ class LogsNamespace(private val clientConfig: ClientConfig) {
             deploymentId: String,
             teamId: String? = null,
             slug: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<dev.octri.showcase.vercel.methods.Logs.GetRuntimeLogsResponse> {
             return dev.octri.showcase.vercel.methods.Logs.getRuntimeLogsWithRawResponse(
                 clientConfig,
@@ -51,9 +58,8 @@ class LogsNamespace(private val clientConfig: ClientConfig) {
                 deploymentId,
                 teamId,
                 slug,
-                options
+                options,
             )
         }
-
     }
 }

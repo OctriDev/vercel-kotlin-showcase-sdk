@@ -16,35 +16,42 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import com.fasterxml.jackson.databind.exc.MismatchedInputException
 import dev.octri.showcase.vercel.SdkResource
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class GetDeploymentResponseLambdasGitSourceGithubCustomHost(
     val host: String,
     val repoId: GetDeploymentResponseLambdasGitSourceGithubCustomHostRepoId,
     val type: GetDeploymentResponseLambdasGitSourceGithubCustomHostTypeEnum,
     val prId: Double? = null,
     val ref: String? = null,
-    val sha: String? = null
+    val sha: String? = null,
 ) : SdkResource(), GetDeploymentResponseLambdasGitSource
 
-class GetDeploymentResponseLambdasGitSourceGithubCustomHostTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class GetDeploymentResponseLambdasGitSourceGithubCustomHostTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is GetDeploymentResponseLambdasGitSourceGithubCustomHostTypeEnum && value == other.value
+        other is GetDeploymentResponseLambdasGitSourceGithubCustomHostTypeEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val GITHUB_CUSTOM_HOST = GetDeploymentResponseLambdasGitSourceGithubCustomHostTypeEnum("github-custom-host")
+        val GITHUB_CUSTOM_HOST =
+            GetDeploymentResponseLambdasGitSourceGithubCustomHostTypeEnum("github-custom-host")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = GetDeploymentResponseLambdasGitSourceGithubCustomHostTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            GetDeploymentResponseLambdasGitSourceGithubCustomHostTypeEnum(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class GetDeploymentResponseLambdasGitSourceGithubCustomHostWithOrg(
     val host: String,
     val org: String,
@@ -52,98 +59,117 @@ data class GetDeploymentResponseLambdasGitSourceGithubCustomHostWithOrg(
     val type: GetDeploymentResponseLambdasGitSourceGithubCustomHostWithOrgTypeEnum,
     val prId: Double? = null,
     val ref: String? = null,
-    val sha: String? = null
+    val sha: String? = null,
 ) : SdkResource(), GetDeploymentResponseLambdasGitSource
 
-class GetDeploymentResponseLambdasGitSourceGithubCustomHostWithOrgTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class GetDeploymentResponseLambdasGitSourceGithubCustomHostWithOrgTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is GetDeploymentResponseLambdasGitSourceGithubCustomHostWithOrgTypeEnum && value == other.value
+        other is GetDeploymentResponseLambdasGitSourceGithubCustomHostWithOrgTypeEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val GITHUB_CUSTOM_HOST = GetDeploymentResponseLambdasGitSourceGithubCustomHostWithOrgTypeEnum("github-custom-host")
+        val GITHUB_CUSTOM_HOST =
+            GetDeploymentResponseLambdasGitSourceGithubCustomHostWithOrgTypeEnum(
+                "github-custom-host"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = GetDeploymentResponseLambdasGitSourceGithubCustomHostWithOrgTypeEnum(value)
+        fun fromValue(value: String) =
+            GetDeploymentResponseLambdasGitSourceGithubCustomHostWithOrgTypeEnum(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class GetDeploymentResponseLambdasGitSourceGithubLimited(
     val repoId: GetDeploymentResponseLambdasGitSourceGithubLimitedRepoId,
     val type: GetDeploymentResponseLambdasGitSourceGithubLimitedTypeEnum,
     val prId: Double? = null,
     val ref: String? = null,
-    val sha: String? = null
+    val sha: String? = null,
 ) : SdkResource(), GetDeploymentResponseLambdasGitSource
 
-class GetDeploymentResponseLambdasGitSourceGithubLimitedTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class GetDeploymentResponseLambdasGitSourceGithubLimitedTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is GetDeploymentResponseLambdasGitSourceGithubLimitedTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val GITHUB_LIMITED = GetDeploymentResponseLambdasGitSourceGithubLimitedTypeEnum("github-limited")
+        @JvmField
+        val GITHUB_LIMITED =
+            GetDeploymentResponseLambdasGitSourceGithubLimitedTypeEnum("github-limited")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = GetDeploymentResponseLambdasGitSourceGithubLimitedTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            GetDeploymentResponseLambdasGitSourceGithubLimitedTypeEnum(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class GetDeploymentResponseLambdasGitSourceGithubLimitedWithOrg(
     val org: String,
     val repo: String,
     val type: GetDeploymentResponseLambdasGitSourceGithubLimitedWithOrgTypeEnum,
     val prId: Double? = null,
     val ref: String? = null,
-    val sha: String? = null
+    val sha: String? = null,
 ) : SdkResource(), GetDeploymentResponseLambdasGitSource
 
-class GetDeploymentResponseLambdasGitSourceGithubLimitedWithOrgTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class GetDeploymentResponseLambdasGitSourceGithubLimitedWithOrgTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is GetDeploymentResponseLambdasGitSourceGithubLimitedWithOrgTypeEnum && value == other.value
+        other is GetDeploymentResponseLambdasGitSourceGithubLimitedWithOrgTypeEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val GITHUB_LIMITED = GetDeploymentResponseLambdasGitSourceGithubLimitedWithOrgTypeEnum("github-limited")
+        val GITHUB_LIMITED =
+            GetDeploymentResponseLambdasGitSourceGithubLimitedWithOrgTypeEnum("github-limited")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = GetDeploymentResponseLambdasGitSourceGithubLimitedWithOrgTypeEnum(value)
+        fun fromValue(value: String) =
+            GetDeploymentResponseLambdasGitSourceGithubLimitedWithOrgTypeEnum(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class GetDeploymentResponseLambdasGitSourceGitlab(
     val projectId: GetDeploymentResponseLambdasGitSourceGitlabProjectId,
     val type: GetDeploymentResponseLambdasGitSourceGitlabTypeEnum,
     val prId: Double? = null,
     val ref: String? = null,
-    val sha: String? = null
+    val sha: String? = null,
 ) : SdkResource(), GetDeploymentResponseLambdasGitSource
 
-class GetDeploymentResponseLambdasGitSourceGitlabTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class GetDeploymentResponseLambdasGitSourceGitlabTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is GetDeploymentResponseLambdasGitSourceGitlabTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -151,83 +177,95 @@ class GetDeploymentResponseLambdasGitSourceGitlabTypeEnum private constructor(
         @JvmField val GITLAB = GetDeploymentResponseLambdasGitSourceGitlabTypeEnum("gitlab")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = GetDeploymentResponseLambdasGitSourceGitlabTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = GetDeploymentResponseLambdasGitSourceGitlabTypeEnum(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class GetDeploymentResponseLambdasGitSourceBitbucket(
     val repoUuid: String,
     val type: GetDeploymentResponseLambdasGitSourceBitbucketTypeEnum,
     val prId: Double? = null,
     val ref: String? = null,
     val sha: String? = null,
-    val workspaceUuid: String? = null
+    val workspaceUuid: String? = null,
 ) : SdkResource(), GetDeploymentResponseLambdasGitSource
 
-class GetDeploymentResponseLambdasGitSourceBitbucketTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class GetDeploymentResponseLambdasGitSourceBitbucketTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is GetDeploymentResponseLambdasGitSourceBitbucketTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val BITBUCKET = GetDeploymentResponseLambdasGitSourceBitbucketTypeEnum("bitbucket")
+        @JvmField
+        val BITBUCKET = GetDeploymentResponseLambdasGitSourceBitbucketTypeEnum("bitbucket")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = GetDeploymentResponseLambdasGitSourceBitbucketTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = GetDeploymentResponseLambdasGitSourceBitbucketTypeEnum(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class GetDeploymentResponseLambdasGitSourceBitbucketWithOwner(
     val owner: String,
     val slug: String,
     val type: GetDeploymentResponseLambdasGitSourceBitbucketWithOwnerTypeEnum,
     val prId: Double? = null,
     val ref: String? = null,
-    val sha: String? = null
+    val sha: String? = null,
 ) : SdkResource(), GetDeploymentResponseLambdasGitSource
 
-class GetDeploymentResponseLambdasGitSourceBitbucketWithOwnerTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class GetDeploymentResponseLambdasGitSourceBitbucketWithOwnerTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is GetDeploymentResponseLambdasGitSourceBitbucketWithOwnerTypeEnum && value == other.value
+        other is GetDeploymentResponseLambdasGitSourceBitbucketWithOwnerTypeEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val BITBUCKET = GetDeploymentResponseLambdasGitSourceBitbucketWithOwnerTypeEnum("bitbucket")
+        @JvmField
+        val BITBUCKET = GetDeploymentResponseLambdasGitSourceBitbucketWithOwnerTypeEnum("bitbucket")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = GetDeploymentResponseLambdasGitSourceBitbucketWithOwnerTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            GetDeploymentResponseLambdasGitSourceBitbucketWithOwnerTypeEnum(value)
     }
 }
 
 data class GetDeploymentResponseLambdasGitSourceVercelCommitMetadataAuthor(
     val date: String,
     val email: String,
-    val name: String
+    val name: String,
 ) : SdkResource()
 
 data class GetDeploymentResponseLambdasGitSourceVercelCommitMetadataCommitter(
     val date: String,
     val email: String,
-    val name: String
+    val name: String,
 ) : SdkResource()
 
 data class GetDeploymentResponseLambdasGitSourceVercelCommitMetadata(
     val author: GetDeploymentResponseLambdasGitSourceVercelCommitMetadataAuthor,
     val committer: GetDeploymentResponseLambdasGitSourceVercelCommitMetadataCommitter,
-    val message: String
+    val message: String,
 ) : SdkResource()
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class GetDeploymentResponseLambdasGitSourceVercel(
     val repoId: String,
     val sha: String,
@@ -237,15 +275,16 @@ data class GetDeploymentResponseLambdasGitSourceVercel(
     val prId: Double? = null,
     val ref: String? = null,
     val repo: String? = null,
-    val repoPushedAt: Double? = null
+    val repoPushedAt: Double? = null,
 ) : SdkResource(), GetDeploymentResponseLambdasGitSource
 
-class GetDeploymentResponseLambdasGitSourceVercelTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class GetDeploymentResponseLambdasGitSourceVercelTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is GetDeploymentResponseLambdasGitSourceVercelTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -253,58 +292,63 @@ class GetDeploymentResponseLambdasGitSourceVercelTypeEnum private constructor(
         @JvmField val VERCEL = GetDeploymentResponseLambdasGitSourceVercelTypeEnum("vercel")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = GetDeploymentResponseLambdasGitSourceVercelTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = GetDeploymentResponseLambdasGitSourceVercelTypeEnum(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class GetDeploymentResponseLambdasGitSourceCursorOrigin(
-    /**
-     * Origin repository id.
-     */
+    /** Origin repository id. */
     val repoId: String,
     val type: GetDeploymentResponseLambdasGitSourceCursorOriginTypeEnum,
-    /**
-     * Owner (namespace) slug.
-     */
+    /** Owner (namespace) slug. */
     val owner: String? = null,
     val prId: Double? = null,
     val ref: String? = null,
     val repo: String? = null,
-    val sha: String? = null
+    val sha: String? = null,
 ) : SdkResource(), GetDeploymentResponseLambdasGitSource
 
-class GetDeploymentResponseLambdasGitSourceCursorOriginTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class GetDeploymentResponseLambdasGitSourceCursorOriginTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is GetDeploymentResponseLambdasGitSourceCursorOriginTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val CURSOR_ORIGIN = GetDeploymentResponseLambdasGitSourceCursorOriginTypeEnum("cursor-origin")
+        @JvmField
+        val CURSOR_ORIGIN =
+            GetDeploymentResponseLambdasGitSourceCursorOriginTypeEnum("cursor-origin")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = GetDeploymentResponseLambdasGitSourceCursorOriginTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            GetDeploymentResponseLambdasGitSourceCursorOriginTypeEnum(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class GetDeploymentResponseLambdasGitSourceCustom(
     val gitUrl: String,
     val ref: String,
     val sha: String,
-    val type: GetDeploymentResponseLambdasGitSourceCustomTypeEnum
+    val type: GetDeploymentResponseLambdasGitSourceCustomTypeEnum,
 ) : SdkResource(), GetDeploymentResponseLambdasGitSource
 
-class GetDeploymentResponseLambdasGitSourceCustomTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class GetDeploymentResponseLambdasGitSourceCustomTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is GetDeploymentResponseLambdasGitSourceCustomTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -312,26 +356,29 @@ class GetDeploymentResponseLambdasGitSourceCustomTypeEnum private constructor(
         @JvmField val CUSTOM = GetDeploymentResponseLambdasGitSourceCustomTypeEnum("custom")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = GetDeploymentResponseLambdasGitSourceCustomTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = GetDeploymentResponseLambdasGitSourceCustomTypeEnum(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class GetDeploymentResponseLambdasGitSourceGithubWithRef(
     val ref: String,
     val repoId: Double,
     val sha: String,
     val type: GetDeploymentResponseLambdasGitSourceGithubWithRefTypeEnum,
     val org: String? = null,
-    val repo: String? = null
+    val repo: String? = null,
 ) : SdkResource(), GetDeploymentResponseLambdasGitSource
 
-class GetDeploymentResponseLambdasGitSourceGithubWithRefTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class GetDeploymentResponseLambdasGitSourceGithubWithRefTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is GetDeploymentResponseLambdasGitSourceGithubWithRefTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -339,11 +386,14 @@ class GetDeploymentResponseLambdasGitSourceGithubWithRefTypeEnum private constru
         @JvmField val GITHUB = GetDeploymentResponseLambdasGitSourceGithubWithRefTypeEnum("github")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = GetDeploymentResponseLambdasGitSourceGithubWithRefTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            GetDeploymentResponseLambdasGitSourceGithubWithRefTypeEnum(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class GetDeploymentResponseLambdasGitSourceGithubCustomHostWithRef(
     val host: String,
     val ref: String,
@@ -351,71 +401,84 @@ data class GetDeploymentResponseLambdasGitSourceGithubCustomHostWithRef(
     val sha: String,
     val type: GetDeploymentResponseLambdasGitSourceGithubCustomHostWithRefTypeEnum,
     val org: String? = null,
-    val repo: String? = null
+    val repo: String? = null,
 ) : SdkResource(), GetDeploymentResponseLambdasGitSource
 
-class GetDeploymentResponseLambdasGitSourceGithubCustomHostWithRefTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class GetDeploymentResponseLambdasGitSourceGithubCustomHostWithRefTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is GetDeploymentResponseLambdasGitSourceGithubCustomHostWithRefTypeEnum && value == other.value
+        other is GetDeploymentResponseLambdasGitSourceGithubCustomHostWithRefTypeEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val GITHUB_CUSTOM_HOST = GetDeploymentResponseLambdasGitSourceGithubCustomHostWithRefTypeEnum("github-custom-host")
+        val GITHUB_CUSTOM_HOST =
+            GetDeploymentResponseLambdasGitSourceGithubCustomHostWithRefTypeEnum(
+                "github-custom-host"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = GetDeploymentResponseLambdasGitSourceGithubCustomHostWithRefTypeEnum(value)
+        fun fromValue(value: String) =
+            GetDeploymentResponseLambdasGitSourceGithubCustomHostWithRefTypeEnum(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class GetDeploymentResponseLambdasGitSourceGithubLimitedWithRef(
     val ref: String,
     val repoId: Double,
     val sha: String,
     val type: GetDeploymentResponseLambdasGitSourceGithubLimitedWithRefTypeEnum,
     val org: String? = null,
-    val repo: String? = null
+    val repo: String? = null,
 ) : SdkResource(), GetDeploymentResponseLambdasGitSource
 
-class GetDeploymentResponseLambdasGitSourceGithubLimitedWithRefTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class GetDeploymentResponseLambdasGitSourceGithubLimitedWithRefTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is GetDeploymentResponseLambdasGitSourceGithubLimitedWithRefTypeEnum && value == other.value
+        other is GetDeploymentResponseLambdasGitSourceGithubLimitedWithRefTypeEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val GITHUB_LIMITED = GetDeploymentResponseLambdasGitSourceGithubLimitedWithRefTypeEnum("github-limited")
+        val GITHUB_LIMITED =
+            GetDeploymentResponseLambdasGitSourceGithubLimitedWithRefTypeEnum("github-limited")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = GetDeploymentResponseLambdasGitSourceGithubLimitedWithRefTypeEnum(value)
+        fun fromValue(value: String) =
+            GetDeploymentResponseLambdasGitSourceGithubLimitedWithRefTypeEnum(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class GetDeploymentResponseLambdasGitSourceGitlabWithRef(
     val projectId: Double,
     val ref: String,
     val sha: String,
-    val type: GetDeploymentResponseLambdasGitSourceGitlabWithRefTypeEnum
+    val type: GetDeploymentResponseLambdasGitSourceGitlabWithRefTypeEnum,
 ) : SdkResource(), GetDeploymentResponseLambdasGitSource
 
-class GetDeploymentResponseLambdasGitSourceGitlabWithRefTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class GetDeploymentResponseLambdasGitSourceGitlabWithRefTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is GetDeploymentResponseLambdasGitSourceGitlabWithRefTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -423,11 +486,14 @@ class GetDeploymentResponseLambdasGitSourceGitlabWithRefTypeEnum private constru
         @JvmField val GITLAB = GetDeploymentResponseLambdasGitSourceGitlabWithRefTypeEnum("gitlab")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = GetDeploymentResponseLambdasGitSourceGitlabWithRefTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            GetDeploymentResponseLambdasGitSourceGitlabWithRefTypeEnum(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class GetDeploymentResponseLambdasGitSourceBitbucketWithRef(
     val ref: String,
     val repoUuid: String,
@@ -435,45 +501,51 @@ data class GetDeploymentResponseLambdasGitSourceBitbucketWithRef(
     val type: GetDeploymentResponseLambdasGitSourceBitbucketWithRefTypeEnum,
     val workspaceUuid: String,
     val owner: String? = null,
-    val slug: String? = null
+    val slug: String? = null,
 ) : SdkResource(), GetDeploymentResponseLambdasGitSource
 
-class GetDeploymentResponseLambdasGitSourceBitbucketWithRefTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class GetDeploymentResponseLambdasGitSourceBitbucketWithRefTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is GetDeploymentResponseLambdasGitSourceBitbucketWithRefTypeEnum && value == other.value
+        other is GetDeploymentResponseLambdasGitSourceBitbucketWithRefTypeEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val BITBUCKET = GetDeploymentResponseLambdasGitSourceBitbucketWithRefTypeEnum("bitbucket")
+        @JvmField
+        val BITBUCKET = GetDeploymentResponseLambdasGitSourceBitbucketWithRefTypeEnum("bitbucket")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = GetDeploymentResponseLambdasGitSourceBitbucketWithRefTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            GetDeploymentResponseLambdasGitSourceBitbucketWithRefTypeEnum(value)
     }
 }
 
 data class GetDeploymentResponseLambdasGitSourceVercelWithOrgCommitMetadataAuthor(
     val date: String,
     val email: String,
-    val name: String
+    val name: String,
 ) : SdkResource()
 
 data class GetDeploymentResponseLambdasGitSourceVercelWithOrgCommitMetadataCommitter(
     val date: String,
     val email: String,
-    val name: String
+    val name: String,
 ) : SdkResource()
 
 data class GetDeploymentResponseLambdasGitSourceVercelWithOrgCommitMetadata(
     val author: GetDeploymentResponseLambdasGitSourceVercelWithOrgCommitMetadataAuthor,
     val committer: GetDeploymentResponseLambdasGitSourceVercelWithOrgCommitMetadataCommitter,
-    val message: String
+    val message: String,
 ) : SdkResource()
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class GetDeploymentResponseLambdasGitSourceVercelWithOrg(
     val org: String,
     val ref: String,
@@ -482,15 +554,16 @@ data class GetDeploymentResponseLambdasGitSourceVercelWithOrg(
     val type: GetDeploymentResponseLambdasGitSourceVercelWithOrgTypeEnum,
     val commitMetadata: GetDeploymentResponseLambdasGitSourceVercelWithOrgCommitMetadata? = null,
     val repoId: String? = null,
-    val repoPushedAt: Double? = null
+    val repoPushedAt: Double? = null,
 ) : SdkResource(), GetDeploymentResponseLambdasGitSource
 
-class GetDeploymentResponseLambdasGitSourceVercelWithOrgTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class GetDeploymentResponseLambdasGitSourceVercelWithOrgTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is GetDeploymentResponseLambdasGitSourceVercelWithOrgTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -498,36 +571,43 @@ class GetDeploymentResponseLambdasGitSourceVercelWithOrgTypeEnum private constru
         @JvmField val VERCEL = GetDeploymentResponseLambdasGitSourceVercelWithOrgTypeEnum("vercel")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = GetDeploymentResponseLambdasGitSourceVercelWithOrgTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            GetDeploymentResponseLambdasGitSourceVercelWithOrgTypeEnum(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class GetDeploymentResponseLambdasGitSourceCursorOriginWithOwner(
     val owner: String,
     val ref: String,
     val repo: String,
     val repoId: String,
     val sha: String,
-    val type: GetDeploymentResponseLambdasGitSourceCursorOriginWithOwnerTypeEnum
+    val type: GetDeploymentResponseLambdasGitSourceCursorOriginWithOwnerTypeEnum,
 ) : SdkResource(), GetDeploymentResponseLambdasGitSource
 
-class GetDeploymentResponseLambdasGitSourceCursorOriginWithOwnerTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class GetDeploymentResponseLambdasGitSourceCursorOriginWithOwnerTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is GetDeploymentResponseLambdasGitSourceCursorOriginWithOwnerTypeEnum && value == other.value
+        other is GetDeploymentResponseLambdasGitSourceCursorOriginWithOwnerTypeEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val CURSOR_ORIGIN = GetDeploymentResponseLambdasGitSourceCursorOriginWithOwnerTypeEnum("cursor-origin")
+        val CURSOR_ORIGIN =
+            GetDeploymentResponseLambdasGitSourceCursorOriginWithOwnerTypeEnum("cursor-origin")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = GetDeploymentResponseLambdasGitSourceCursorOriginWithOwnerTypeEnum(value)
+        fun fromValue(value: String) =
+            GetDeploymentResponseLambdasGitSourceCursorOriginWithOwnerTypeEnum(value)
     }
 }
 
@@ -541,54 +621,65 @@ sealed interface GetDeploymentResponseLambdasGitSource {
         ): GetDeploymentResponseLambdasGitSource {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val ownedType = GetDeploymentResponseLambdasGitSourceOwnedTypes.firstOrNull {
-                (keys, _) -> keys.any(node::has)
-            }?.second
-            val objectTypes: List<Class<out GetDeploymentResponseLambdasGitSource>> = listOf(
-                GetDeploymentResponseLambdasGitSourceGithub::class.java,
-                GetDeploymentResponseLambdasGitSourceGithubWithOrg::class.java,
-                GetDeploymentResponseLambdasGitSourceGithubCustomHost::class.java,
-                GetDeploymentResponseLambdasGitSourceGithubCustomHostWithOrg::class.java,
-                GetDeploymentResponseLambdasGitSourceGithubLimited::class.java,
-                GetDeploymentResponseLambdasGitSourceGithubLimitedWithOrg::class.java,
-                GetDeploymentResponseLambdasGitSourceGitlab::class.java,
-                GetDeploymentResponseLambdasGitSourceBitbucket::class.java,
-                GetDeploymentResponseLambdasGitSourceBitbucketWithOwner::class.java,
-                GetDeploymentResponseLambdasGitSourceVercel::class.java,
-                GetDeploymentResponseLambdasGitSourceCursorOrigin::class.java,
-                GetDeploymentResponseLambdasGitSourceCustom::class.java,
-                GetDeploymentResponseLambdasGitSourceGithubWithRef::class.java,
-                GetDeploymentResponseLambdasGitSourceGithubCustomHostWithRef::class.java,
-                GetDeploymentResponseLambdasGitSourceGithubLimitedWithRef::class.java,
-                GetDeploymentResponseLambdasGitSourceGitlabWithRef::class.java,
-                GetDeploymentResponseLambdasGitSourceBitbucketWithRef::class.java,
-                GetDeploymentResponseLambdasGitSourceVercelWithOrg::class.java,
-                GetDeploymentResponseLambdasGitSourceCursorOriginWithOwner::class.java
-            )
-            dev.octri.showcase.vercel.sdkObjectBranch(
-                mapper,
-                node,
-                listOfNotNull(ownedType) + objectTypes
-            )?.let { return it }
+            val ownedType =
+                GetDeploymentResponseLambdasGitSourceOwnedTypes.firstOrNull { (keys, _) ->
+                        keys.any(node::has)
+                    }
+                    ?.second
+            val objectTypes: List<Class<out GetDeploymentResponseLambdasGitSource>> =
+                listOf(
+                    GetDeploymentResponseLambdasGitSourceGithub::class.java,
+                    GetDeploymentResponseLambdasGitSourceGithubWithOrg::class.java,
+                    GetDeploymentResponseLambdasGitSourceGithubCustomHost::class.java,
+                    GetDeploymentResponseLambdasGitSourceGithubCustomHostWithOrg::class.java,
+                    GetDeploymentResponseLambdasGitSourceGithubLimited::class.java,
+                    GetDeploymentResponseLambdasGitSourceGithubLimitedWithOrg::class.java,
+                    GetDeploymentResponseLambdasGitSourceGitlab::class.java,
+                    GetDeploymentResponseLambdasGitSourceBitbucket::class.java,
+                    GetDeploymentResponseLambdasGitSourceBitbucketWithOwner::class.java,
+                    GetDeploymentResponseLambdasGitSourceVercel::class.java,
+                    GetDeploymentResponseLambdasGitSourceCursorOrigin::class.java,
+                    GetDeploymentResponseLambdasGitSourceCustom::class.java,
+                    GetDeploymentResponseLambdasGitSourceGithubWithRef::class.java,
+                    GetDeploymentResponseLambdasGitSourceGithubCustomHostWithRef::class.java,
+                    GetDeploymentResponseLambdasGitSourceGithubLimitedWithRef::class.java,
+                    GetDeploymentResponseLambdasGitSourceGitlabWithRef::class.java,
+                    GetDeploymentResponseLambdasGitSourceBitbucketWithRef::class.java,
+                    GetDeploymentResponseLambdasGitSourceVercelWithOrg::class.java,
+                    GetDeploymentResponseLambdasGitSourceCursorOriginWithOwner::class.java,
+                )
+            dev.octri.showcase.vercel
+                .sdkObjectBranch(
+                    mapper,
+                    node,
+                    listOfNotNull(ownedType) + objectTypes,
+                )
+                ?.let {
+                    return it
+                }
             return when {
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    GetDeploymentResponseLambdasGitSource::class.java,
-                    "no GetDeploymentResponseLambdasGitSource branch accepts this payload")
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        GetDeploymentResponseLambdasGitSource::class.java,
+                        "no GetDeploymentResponseLambdasGitSource branch accepts this payload",
+                    )
             }
         }
     }
 }
 
-internal val GetDeploymentResponseLambdasGitSourceOwnedTypes: List<Pair<List<String>, Class<out GetDeploymentResponseLambdasGitSource>>> =
-    listOf(
-    listOf("gitUrl") to GetDeploymentResponseLambdasGitSourceCustom::class.java,
-)
+internal val GetDeploymentResponseLambdasGitSourceOwnedTypes:
+    List<Pair<List<String>, Class<out GetDeploymentResponseLambdasGitSource>>> =
+    listOf(listOf("gitUrl") to GetDeploymentResponseLambdasGitSourceCustom::class.java)
 
-@JsonDeserialize(using = GetDeploymentResponseLambdasGitSourceGithubCustomHostRepoId.Deserializer::class)
+@JsonDeserialize(
+    using = GetDeploymentResponseLambdasGitSourceGithubCustomHostRepoId.Deserializer::class
+)
 sealed interface GetDeploymentResponseLambdasGitSourceGithubCustomHostRepoId {
     /** Chooses the branch this payload is shaped like. */
-    class Deserializer : JsonDeserializer<GetDeploymentResponseLambdasGitSourceGithubCustomHostRepoId>() {
+    class Deserializer :
+        JsonDeserializer<GetDeploymentResponseLambdasGitSourceGithubCustomHostRepoId>() {
         override fun deserialize(
             parser: JsonParser,
             context: DeserializationContext,
@@ -596,32 +687,46 @@ sealed interface GetDeploymentResponseLambdasGitSourceGithubCustomHostRepoId {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                node.isNumber -> DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    GetDeploymentResponseLambdasGitSourceGithubCustomHostRepoId::class.java,
-                    "no GetDeploymentResponseLambdasGitSourceGithubCustomHostRepoId branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                node.isNumber ->
+                    DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        GetDeploymentResponseLambdasGitSourceGithubCustomHostRepoId::class.java,
+                        "no GetDeploymentResponseLambdasGitSourceGithubCustomHostRepoId branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class StringValue(@get:JsonValue val value: String) : GetDeploymentResponseLambdasGitSourceGithubCustomHostRepoId
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class StringValue(@get:JsonValue val value: String) :
+        GetDeploymentResponseLambdasGitSourceGithubCustomHostRepoId
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class DoubleValue(@get:JsonValue val value: Double) : GetDeploymentResponseLambdasGitSourceGithubCustomHostRepoId
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class DoubleValue(@get:JsonValue val value: Double) :
+        GetDeploymentResponseLambdasGitSourceGithubCustomHostRepoId
 
     companion object {
-        fun of(value: String): GetDeploymentResponseLambdasGitSourceGithubCustomHostRepoId = StringValue(value)
-        fun of(value: Double): GetDeploymentResponseLambdasGitSourceGithubCustomHostRepoId = DoubleValue(value)
+        fun of(value: String): GetDeploymentResponseLambdasGitSourceGithubCustomHostRepoId =
+            StringValue(value)
+
+        fun of(value: Double): GetDeploymentResponseLambdasGitSourceGithubCustomHostRepoId =
+            DoubleValue(value)
     }
 }
 
-@JsonDeserialize(using = GetDeploymentResponseLambdasGitSourceGithubLimitedRepoId.Deserializer::class)
+@JsonDeserialize(
+    using = GetDeploymentResponseLambdasGitSourceGithubLimitedRepoId.Deserializer::class
+)
 sealed interface GetDeploymentResponseLambdasGitSourceGithubLimitedRepoId {
     /** Chooses the branch this payload is shaped like. */
-    class Deserializer : JsonDeserializer<GetDeploymentResponseLambdasGitSourceGithubLimitedRepoId>() {
+    class Deserializer :
+        JsonDeserializer<GetDeploymentResponseLambdasGitSourceGithubLimitedRepoId>() {
         override fun deserialize(
             parser: JsonParser,
             context: DeserializationContext,
@@ -629,24 +734,35 @@ sealed interface GetDeploymentResponseLambdasGitSourceGithubLimitedRepoId {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                node.isNumber -> DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    GetDeploymentResponseLambdasGitSourceGithubLimitedRepoId::class.java,
-                    "no GetDeploymentResponseLambdasGitSourceGithubLimitedRepoId branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                node.isNumber ->
+                    DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        GetDeploymentResponseLambdasGitSourceGithubLimitedRepoId::class.java,
+                        "no GetDeploymentResponseLambdasGitSourceGithubLimitedRepoId branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class StringValue(@get:JsonValue val value: String) : GetDeploymentResponseLambdasGitSourceGithubLimitedRepoId
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class StringValue(@get:JsonValue val value: String) :
+        GetDeploymentResponseLambdasGitSourceGithubLimitedRepoId
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class DoubleValue(@get:JsonValue val value: Double) : GetDeploymentResponseLambdasGitSourceGithubLimitedRepoId
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class DoubleValue(@get:JsonValue val value: Double) :
+        GetDeploymentResponseLambdasGitSourceGithubLimitedRepoId
 
     companion object {
-        fun of(value: String): GetDeploymentResponseLambdasGitSourceGithubLimitedRepoId = StringValue(value)
-        fun of(value: Double): GetDeploymentResponseLambdasGitSourceGithubLimitedRepoId = DoubleValue(value)
+        fun of(value: String): GetDeploymentResponseLambdasGitSourceGithubLimitedRepoId =
+            StringValue(value)
+
+        fun of(value: Double): GetDeploymentResponseLambdasGitSourceGithubLimitedRepoId =
+            DoubleValue(value)
     }
 }

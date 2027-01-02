@@ -17,7 +17,7 @@ object Networking {
 
     data class UpdateStaticIpsResponseItemAws(
         val subnetIds: List<String>,
-        val securityGroupId: String? = null
+        val securityGroupId: String? = null,
     ) : SdkResource()
 
     data class UpdateStaticIpsResponseItem(
@@ -28,19 +28,18 @@ object Networking {
         val passive: Boolean,
         val updatedAt: Double,
         val aws: UpdateStaticIpsResponseItemAws? = null,
-        val dc: String? = null
+        val dc: String? = null,
     ) : SdkResource()
 
     /**
-     * Lists Secure Compute networks. Use the inclusion parameters to control whether hosted zones, peering connections,
-     * and associated projects appear in the results, and use `search` to filter networks. The inclusion parameters
-     * default to `true` when omitted.
+     * Lists Secure Compute networks. Use the inclusion parameters to control whether hosted zones,
+     * peering connections, and associated projects appear in the results, and use `search` to
+     * filter networks. The inclusion parameters default to `true` when omitted.
      *
      * Allows to list Secure Compute networks.
      *
      * @param includeHostedZones Whether to include Hosted Zones in the response
-     * @param includePeeringConnections Whether to include VPC Peering connections in
-     *   the response
+     * @param includePeeringConnections Whether to include VPC Peering connections in the response
      * @param includeProjects Whether to include projects in the response
      * @param search The query to use as a filter for returned networks
      * @param teamId The Team identifier to perform the request on behalf of.
@@ -54,21 +53,25 @@ object Networking {
         search: String? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<Network> {
         return listNetworksWithRawResponse(
-            clientConfig,
-            includeHostedZones,
-            includePeeringConnections,
-            includeProjects,
-            search,
-            teamId,
-            slug,
-            options
-        ).data
+                clientConfig,
+                includeHostedZones,
+                includePeeringConnections,
+                includeProjects,
+                search,
+                teamId,
+                slug,
+                options,
+            )
+            .data
     }
 
-    /** [listNetworks], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [listNetworks], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun listNetworksWithRawResponse(
         clientConfig: ClientConfig,
         includeHostedZones: Boolean? = null,
@@ -77,7 +80,7 @@ object Networking {
         search: String? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<Network>> {
         if (search != null) {
             Validation.validateLength("search", search, Validation.LengthOpts(max = 255))
@@ -88,22 +91,26 @@ object Networking {
                 "GET",
                 "/v1/connect/networks",
                 config = clientConfig,
-                query = mapOf("includeHostedZones" to
-                        SdkClient.queryValue(includeHostedZones), "includePeeringConnections" to
-                        SdkClient.queryValue(includePeeringConnections),
+                query =
+                    mapOf(
+                        "includeHostedZones" to SdkClient.queryValue(includeHostedZones),
+                        "includePeeringConnections" to
+                            SdkClient.queryValue(includePeeringConnections),
                         "includeProjects" to SdkClient.queryValue(includeProjects),
                         "search" to SdkClient.queryValue(search),
                         "teamId" to SdkClient.queryValue(teamId),
-                        "slug" to SdkClient.queryValue(slug)),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
                 operationId = "listNetworks",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Creates a Secure Compute network. Supply `cidr`, `name`, and `region`; optionally provide two AWS availability
-     * zone IDs for the network. A 201 response returns the created network while it is being provisioned.
+     * Creates a Secure Compute network. Supply `cidr`, `name`, and `region`; optionally provide two
+     * AWS availability zone IDs for the network. A 201 response returns the created network while
+     * it is being provisioned.
      *
      * Allows to create a Secure Compute network.
      *
@@ -121,21 +128,25 @@ object Networking {
         teamId: String? = null,
         slug: String? = null,
         awsAvailabilityZoneIds: List<String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Network {
         return createNetworkWithRawResponse(
-            clientConfig,
-            cidr,
-            name,
-            region,
-            teamId,
-            slug,
-            awsAvailabilityZoneIds,
-            options
-        ).data
+                clientConfig,
+                cidr,
+                name,
+                region,
+                teamId,
+                slug,
+                awsAvailabilityZoneIds,
+                options,
+            )
+            .data
     }
 
-    /** [createNetwork], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [createNetwork], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun createNetworkWithRawResponse(
         clientConfig: ClientConfig,
         cidr: String,
@@ -144,7 +155,7 @@ object Networking {
         teamId: String? = null,
         slug: String? = null,
         awsAvailabilityZoneIds: List<String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Network> {
         Validation.validateLength("name", name, Validation.LengthOpts(max = 255))
 
@@ -152,7 +163,7 @@ object Networking {
             Validation.validateItems(
                 "awsAvailabilityZoneIds",
                 awsAvailabilityZoneIds,
-                Validation.LengthOpts(min = 2, max = 2)
+                Validation.LengthOpts(min = 2, max = 2),
             )
         }
 
@@ -161,19 +172,28 @@ object Networking {
                 "POST",
                 "/v1/connect/networks",
                 config = clientConfig,
-                query = mapOf("teamId" to SdkClient.queryValue(teamId), "slug" to SdkClient.queryValue(slug)),
-                body = SdkClient.bodyMap("cidr" to cidr, "name" to name, "region" to region, "awsAvailabilityZoneIds" to
-                        SdkClient.omitIfNull(awsAvailabilityZoneIds)),
+                query =
+                    mapOf(
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
+                body =
+                    SdkClient.bodyMap(
+                        "cidr" to cidr,
+                        "name" to name,
+                        "region" to region,
+                        "awsAvailabilityZoneIds" to SdkClient.omitIfNull(awsAvailabilityZoneIds),
+                    ),
                 operationId = "createNetwork",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Deletes a Secure Compute network by its identifier. Use `networkId` to select the network and the optional team
-     * parameters to make the request on behalf of a team. A 204 response confirms the deletion without returning a
-     * response body.
+     * Deletes a Secure Compute network by its identifier. Use `networkId` to select the network and
+     * the optional team parameters to make the request on behalf of a team. A 204 response confirms
+     * the deletion without returning a response body.
      *
      * Allows to delete a Secure Compute network.
      *
@@ -186,18 +206,21 @@ object Networking {
         networkId: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return deleteNetworkWithRawResponse(clientConfig, networkId, teamId, slug, options).data
     }
 
-    /** [deleteNetwork], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [deleteNetwork], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun deleteNetworkWithRawResponse(
         clientConfig: ClientConfig,
         networkId: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -205,17 +228,22 @@ object Networking {
                 "/v1/connect/networks" +
                     "/${SdkClient.encodePathSegment(networkId, name = "networkId")}",
                 config = clientConfig,
-                query = mapOf("teamId" to SdkClient.queryValue(teamId), "slug" to SdkClient.queryValue(slug)),
+                query =
+                    mapOf(
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
                 operationId = "deleteNetwork",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Updates the name of a Secure Compute network. Supply the new `name` in the request body; the network's other
-     * configuration is not changed by this operation. A 200 response returns the updated network object.
+     * Updates the name of a Secure Compute network. Supply the new `name` in the request body; the
+     * network's other configuration is not changed by this operation. A 200 response returns the
+     * updated network object.
      *
      * Allows to update a Secure Compute network.
      *
@@ -230,19 +258,23 @@ object Networking {
         name: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Network {
-        return updateNetworkWithRawResponse(clientConfig, networkId, name, teamId, slug, options).data
+        return updateNetworkWithRawResponse(clientConfig, networkId, name, teamId, slug, options)
+            .data
     }
 
-    /** [updateNetwork], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [updateNetwork], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun updateNetworkWithRawResponse(
         clientConfig: ClientConfig,
         networkId: String,
         name: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Network> {
         Validation.validateLength("name", name, Validation.LengthOpts(max = 255))
 
@@ -252,18 +284,22 @@ object Networking {
                 "/v1/connect/networks" +
                     "/${SdkClient.encodePathSegment(networkId, name = "networkId")}",
                 config = clientConfig,
-                query = mapOf("teamId" to SdkClient.queryValue(teamId), "slug" to SdkClient.queryValue(slug)),
+                query =
+                    mapOf(
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
                 body = SdkClient.bodyMap("name" to name),
                 operationId = "updateNetwork",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Retrieves a Secure Compute network by its identifier. Use `networkId` to select the network and the optional team
-     * parameters to make the request on behalf of a team. The response includes network configuration, status, and
-     * associated-resource metadata.
+     * Retrieves a Secure Compute network by its identifier. Use `networkId` to select the network
+     * and the optional team parameters to make the request on behalf of a team. The response
+     * includes network configuration, status, and associated-resource metadata.
      *
      * Allows to read a Secure Compute network.
      *
@@ -276,18 +312,21 @@ object Networking {
         networkId: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Network {
         return readNetworkWithRawResponse(clientConfig, networkId, teamId, slug, options).data
     }
 
-    /** [readNetwork], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [readNetwork], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun readNetworkWithRawResponse(
         clientConfig: ClientConfig,
         networkId: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Network> {
         return SdkClient.request<Network>(
             SdkClient.RequestSpec(
@@ -295,35 +334,38 @@ object Networking {
                 "/v1/connect/networks" +
                     "/${SdkClient.encodePathSegment(networkId, name = "networkId")}",
                 config = clientConfig,
-                query = mapOf("teamId" to SdkClient.queryValue(teamId), "slug" to SdkClient.queryValue(slug)),
+                query =
+                    mapOf(
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
                 operationId = "readNetwork",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Creates a PrivateLink endpoint connecting a project to an AWS VPC endpoint service. Supply `projectId`, `name`,
-     * `vercelRegion`, and `awsServiceName`; Advanced Networking must be enabled for the project in the selected Vercel
-     * region. The endpoint is provisioned asynchronously, and the 201 response includes its current status.
+     * Creates a PrivateLink endpoint connecting a project to an AWS VPC endpoint service. Supply
+     * `projectId`, `name`, `vercelRegion`, and `awsServiceName`; Advanced Networking must be
+     * enabled for the project in the selected Vercel region. The endpoint is provisioned
+     * asynchronously, and the 201 response includes its current status.
      *
      * Creates a PrivateLink endpoint for a project.
      *
      * @param projectId The project ID to create the PrivateLink endpoint for.
-     * @param name The name of the PrivateLink endpoint, used as its label in the
-     *   Vercel dashboard.
-     * @param vercelRegion The Vercel region to provision the endpoint in. Advanced
-     *   Networking must be enabled for the project in that region. The endpoint
-     *   service itself may live in another AWS region.
-     * @param awsServiceName The name of the AWS VPC endpoint service to connect to.
-     *   Its AWS region is read from the name; when that region differs from the one
-     *   behind `vercelRegion`, the service must allow cross-region access.
+     * @param name The name of the PrivateLink endpoint, used as its label in the Vercel dashboard.
+     * @param vercelRegion The Vercel region to provision the endpoint in. Advanced Networking must
+     *   be enabled for the project in that region. The endpoint service itself may live in another
+     *   AWS region.
+     * @param awsServiceName The name of the AWS VPC endpoint service to connect to. Its AWS region
+     *   is read from the name; when that region differs from the one behind `vercelRegion`, the
+     *   service must allow cross-region access.
      * @param teamId The Team identifier to perform the request on behalf of.
      * @param slug The Team slug to perform the request on behalf of.
-     * @param enablePrivateDns Whether to resolve the endpoint service through its
-     *   private DNS names, which are then returned in `privateDnsNames`. Defaults to
-     *   `false`, in which case the endpoint is reachable through the DNS names in
-     *   `awsDnsEntries`.
+     * @param enablePrivateDns Whether to resolve the endpoint service through its private DNS
+     *   names, which are then returned in `privateDnsNames`. Defaults to `false`, in which case the
+     *   endpoint is reachable through the DNS names in `awsDnsEntries`.
      */
     suspend fun createPrivateLinkEndpoint(
         clientConfig: ClientConfig,
@@ -334,23 +376,25 @@ object Networking {
         teamId: String? = null,
         slug: String? = null,
         enablePrivateDns: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): PrivateLinkEndpoint {
         return createPrivateLinkEndpointWithRawResponse(
-            clientConfig,
-            projectId,
-            name,
-            vercelRegion,
-            awsServiceName,
-            teamId,
-            slug,
-            enablePrivateDns,
-            options
-        ).data
+                clientConfig,
+                projectId,
+                name,
+                vercelRegion,
+                awsServiceName,
+                teamId,
+                slug,
+                enablePrivateDns,
+                options,
+            )
+            .data
     }
 
     /**
-     * [createPrivateLinkEndpoint], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [createPrivateLinkEndpoint], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun createPrivateLinkEndpointWithRawResponse(
         clientConfig: ClientConfig,
@@ -361,7 +405,7 @@ object Networking {
         teamId: String? = null,
         slug: String? = null,
         enablePrivateDns: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<PrivateLinkEndpoint> {
         Validation.validateLength("name", name, Validation.LengthOpts(max = 255))
 
@@ -370,24 +414,29 @@ object Networking {
                 "POST",
                 "/v1/networking/privatelink/endpoints",
                 config = clientConfig,
-                query = mapOf("teamId" to SdkClient.queryValue(teamId), "slug" to SdkClient.queryValue(slug)),
-                body = SdkClient.bodyMap(
-                    "projectId" to projectId,
-                    "name" to name,
-                    "vercelRegion" to vercelRegion,
-                    "awsServiceName" to awsServiceName,
-                    "enablePrivateDns" to SdkClient.omitIfNull(enablePrivateDns)
-                ),
+                query =
+                    mapOf(
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
+                body =
+                    SdkClient.bodyMap(
+                        "projectId" to projectId,
+                        "name" to name,
+                        "vercelRegion" to vercelRegion,
+                        "awsServiceName" to awsServiceName,
+                        "enablePrivateDns" to SdkClient.omitIfNull(enablePrivateDns),
+                    ),
                 operationId = "createPrivateLinkEndpoint",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Lists PrivateLink endpoints associated with a project. Supply `projectId` to scope the results, and use the
-     * optional team parameters to make the request on behalf of a team. Each result includes the endpoint's status and
-     * connection details.
+     * Lists PrivateLink endpoints associated with a project. Supply `projectId` to scope the
+     * results, and use the optional team parameters to make the request on behalf of a team. Each
+     * result includes the endpoint's status and connection details.
      *
      * Lists all PrivateLink endpoints for a project.
      *
@@ -400,41 +449,51 @@ object Networking {
         projectId: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<PrivateLinkEndpoint> {
-        return listPrivateLinkEndpointsWithRawResponse(clientConfig, projectId, teamId, slug, options).data
+        return listPrivateLinkEndpointsWithRawResponse(
+                clientConfig,
+                projectId,
+                teamId,
+                slug,
+                options,
+            )
+            .data
     }
 
     /**
-     * [listPrivateLinkEndpoints], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [listPrivateLinkEndpoints], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun listPrivateLinkEndpointsWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<PrivateLinkEndpoint>> {
         return SdkClient.request<List<PrivateLinkEndpoint>>(
             SdkClient.RequestSpec(
                 "GET",
                 "/v1/networking/privatelink/endpoints",
                 config = clientConfig,
-                query = mapOf(
-                    "projectId" to SdkClient.queryValue(projectId),
-                    "teamId" to SdkClient.queryValue(teamId),
-                    "slug" to SdkClient.queryValue(slug)
-                ),
+                query =
+                    mapOf(
+                        "projectId" to SdkClient.queryValue(projectId),
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
                 operationId = "listPrivateLinkEndpoints",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Retrieves a PrivateLink endpoint for a project. Supply `projectId` and `endpointId` to identify the endpoint, and
-     * use the optional team parameters to make the request on behalf of a team. The response includes endpoint status,
-     * service configuration, and available DNS names.
+     * Retrieves a PrivateLink endpoint for a project. Supply `projectId` and `endpointId` to
+     * identify the endpoint, and use the optional team parameters to make the request on behalf of
+     * a team. The response includes endpoint status, service configuration, and available DNS
+     * names.
      *
      * Reads a single PrivateLink endpoint.
      *
@@ -449,13 +508,22 @@ object Networking {
         projectId: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): PrivateLinkEndpoint {
-        return readPrivateLinkEndpointWithRawResponse(clientConfig, endpointId, projectId, teamId, slug, options).data
+        return readPrivateLinkEndpointWithRawResponse(
+                clientConfig,
+                endpointId,
+                projectId,
+                teamId,
+                slug,
+                options,
+            )
+            .data
     }
 
     /**
-     * [readPrivateLinkEndpoint], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [readPrivateLinkEndpoint], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun readPrivateLinkEndpointWithRawResponse(
         clientConfig: ClientConfig,
@@ -463,7 +531,7 @@ object Networking {
         projectId: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<PrivateLinkEndpoint> {
         return SdkClient.request<PrivateLinkEndpoint>(
             SdkClient.RequestSpec(
@@ -471,20 +539,21 @@ object Networking {
                 "/v1/networking/privatelink/endpoints" +
                     "/${SdkClient.encodePathSegment(endpointId, name = "endpointId")}",
                 config = clientConfig,
-                query = mapOf(
-                    "projectId" to SdkClient.queryValue(projectId),
-                    "teamId" to SdkClient.queryValue(teamId),
-                    "slug" to SdkClient.queryValue(slug)
-                ),
+                query =
+                    mapOf(
+                        "projectId" to SdkClient.queryValue(projectId),
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
                 operationId = "readPrivateLinkEndpoint",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Deletes a PrivateLink endpoint, including its project connections and installation records. Use this operation
-     * when you no longer need the endpoint or its associated records.
+     * Deletes a PrivateLink endpoint, including its project connections and installation records.
+     * Use this operation when you no longer need the endpoint or its associated records.
      *
      * Deletes a PrivateLink endpoint.
      *
@@ -499,13 +568,22 @@ object Networking {
         projectId: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
-        return deletePrivateLinkEndpointWithRawResponse(clientConfig, endpointId, projectId, teamId, slug, options).data
+        return deletePrivateLinkEndpointWithRawResponse(
+                clientConfig,
+                endpointId,
+                projectId,
+                teamId,
+                slug,
+                options,
+            )
+            .data
     }
 
     /**
-     * [deletePrivateLinkEndpoint], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [deletePrivateLinkEndpoint], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun deletePrivateLinkEndpointWithRawResponse(
         clientConfig: ClientConfig,
@@ -513,7 +591,7 @@ object Networking {
         projectId: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -521,22 +599,23 @@ object Networking {
                 "/v1/networking/privatelink/endpoints" +
                     "/${SdkClient.encodePathSegment(endpointId, name = "endpointId")}",
                 config = clientConfig,
-                query = mapOf(
-                    "projectId" to SdkClient.queryValue(projectId),
-                    "teamId" to SdkClient.queryValue(teamId),
-                    "slug" to SdkClient.queryValue(slug)
-                ),
+                query =
+                    mapOf(
+                        "projectId" to SdkClient.queryValue(projectId),
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
                 operationId = "deletePrivateLinkEndpoint",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Updates a PrivateLink endpoint's name or private DNS setting. Supply `name`, `enablePrivateDns`, or both; omitted
-     * values keep their current settings. When `enablePrivateDns` is true, the response includes the endpoint service's
-     * private DNS names.
+     * Updates a PrivateLink endpoint's name or private DNS setting. Supply `name`,
+     * `enablePrivateDns`, or both; omitted values keep their current settings. When
+     * `enablePrivateDns` is true, the response includes the endpoint service's private DNS names.
      *
      * Updates a PrivateLink endpoint (name, privateDns).
      *
@@ -544,12 +623,11 @@ object Networking {
      * @param projectId The project ID the PrivateLink endpoint belongs to.
      * @param teamId The Team identifier to perform the request on behalf of.
      * @param slug The Team slug to perform the request on behalf of.
-     * @param name A new name for the PrivateLink endpoint. When omitted, the current
-     *   name is kept.
-     * @param enablePrivateDns When `true`, resolves the endpoint service through its
-     *   private DNS names, which are then returned in `privateDnsNames`. When `false`,
-     *   clears them. When omitted, the current setting is kept. At least one of `name`
-     *   or `enablePrivateDns` must be provided.
+     * @param name A new name for the PrivateLink endpoint. When omitted, the current name is kept.
+     * @param enablePrivateDns When `true`, resolves the endpoint service through its private DNS
+     *   names, which are then returned in `privateDnsNames`. When `false`, clears them. When
+     *   omitted, the current setting is kept. At least one of `name` or `enablePrivateDns` must be
+     *   provided.
      */
     suspend fun updatePrivateLinkEndpoint(
         clientConfig: ClientConfig,
@@ -559,22 +637,24 @@ object Networking {
         slug: String? = null,
         name: String? = null,
         enablePrivateDns: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): PrivateLinkEndpoint {
         return updatePrivateLinkEndpointWithRawResponse(
-            clientConfig,
-            endpointId,
-            projectId,
-            teamId,
-            slug,
-            name,
-            enablePrivateDns,
-            options
-        ).data
+                clientConfig,
+                endpointId,
+                projectId,
+                teamId,
+                slug,
+                name,
+                enablePrivateDns,
+                options,
+            )
+            .data
     }
 
     /**
-     * [updatePrivateLinkEndpoint], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [updatePrivateLinkEndpoint], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun updatePrivateLinkEndpointWithRawResponse(
         clientConfig: ClientConfig,
@@ -584,7 +664,7 @@ object Networking {
         slug: String? = null,
         name: String? = null,
         enablePrivateDns: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<PrivateLinkEndpoint> {
         if (name != null) {
             Validation.validateLength("name", name, Validation.LengthOpts(max = 255))
@@ -596,25 +676,27 @@ object Networking {
                 "/v1/networking/privatelink/endpoints" +
                     "/${SdkClient.encodePathSegment(endpointId, name = "endpointId")}",
                 config = clientConfig,
-                query = mapOf(
-                    "projectId" to SdkClient.queryValue(projectId),
-                    "teamId" to SdkClient.queryValue(teamId),
-                    "slug" to SdkClient.queryValue(slug)
-                ),
-                body = SdkClient.bodyMap(
-                    "name" to SdkClient.omitIfNull(name),
-                    "enablePrivateDns" to SdkClient.omitIfNull(enablePrivateDns)
-                ),
+                query =
+                    mapOf(
+                        "projectId" to SdkClient.queryValue(projectId),
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
+                body =
+                    SdkClient.bodyMap(
+                        "name" to SdkClient.omitIfNull(name),
+                        "enablePrivateDns" to SdkClient.omitIfNull(enablePrivateDns),
+                    ),
                 operationId = "updatePrivateLinkEndpoint",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Configures Static IP settings for a project identified by its ID or name. Set `builds` to control Static IP usage
-     * for builds, or provide `regions` to select up to three regions. Include at least one of these fields to submit a
-     * configuration update.
+     * Configures Static IP settings for a project identified by its ID or name. Set `builds` to
+     * control Static IP usage for builds, or provide `regions` to select up to three regions.
+     * Include at least one of these fields to submit a configuration update.
      *
      * Allows configuring Static IPs for a project
      *
@@ -630,12 +712,24 @@ object Networking {
         slug: String? = null,
         builds: Boolean? = null,
         regions: List<String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<UpdateStaticIpsResponseItem> {
-        return updateStaticIpsWithRawResponse(clientConfig, idOrName, teamId, slug, builds, regions, options).data
+        return updateStaticIpsWithRawResponse(
+                clientConfig,
+                idOrName,
+                teamId,
+                slug,
+                builds,
+                regions,
+                options,
+            )
+            .data
     }
 
-    /** [updateStaticIps], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [updateStaticIps], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun updateStaticIpsWithRawResponse(
         clientConfig: ClientConfig,
         idOrName: String,
@@ -643,7 +737,7 @@ object Networking {
         slug: String? = null,
         builds: Boolean? = null,
         regions: List<String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<UpdateStaticIpsResponseItem>> {
         if (regions != null) {
             Validation.validateItems("regions", regions, Validation.LengthOpts(min = 0, max = 3))
@@ -655,15 +749,19 @@ object Networking {
                 "/v1/projects/${SdkClient.encodePathSegment(idOrName, name = "idOrName")}" +
                     "/shared-connect-links",
                 config = clientConfig,
-                query = mapOf("teamId" to SdkClient.queryValue(teamId), "slug" to SdkClient.queryValue(slug)),
-                body = SdkClient.bodyMap(
-                    "builds" to SdkClient.omitIfNull(builds),
-                    "regions" to SdkClient.omitIfNull(regions)
-                ),
+                query =
+                    mapOf(
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
+                body =
+                    SdkClient.bodyMap(
+                        "builds" to SdkClient.omitIfNull(builds),
+                        "regions" to SdkClient.omitIfNull(regions),
+                    ),
                 operationId = "updateStaticIps",
-                options = options
+                options = options,
             )
         )
     }
-
 }

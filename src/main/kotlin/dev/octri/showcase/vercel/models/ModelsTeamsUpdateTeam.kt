@@ -17,10 +17,10 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import com.fasterxml.jackson.databind.exc.MismatchedInputException
 import dev.octri.showcase.vercel.SdkResource
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-data class UpdateTeamBodySamlRolesValueObject(
-    val accessGroupId: String
-) : SdkResource(), UpdateTeamBodySamlRolesValue
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+data class UpdateTeamBodySamlRolesValueObject(val accessGroupId: String) :
+    SdkResource(), UpdateTeamBodySamlRolesValue
 
 @JsonDeserialize(using = UpdateTeamBodySamlRolesValue.Deserializer::class)
 sealed interface UpdateTeamBodySamlRolesValue {
@@ -32,9 +32,8 @@ sealed interface UpdateTeamBodySamlRolesValue {
         ): UpdateTeamBodySamlRolesValue {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val objectTypes: List<Class<out UpdateTeamBodySamlRolesValue>> = listOf(
-                UpdateTeamBodySamlRolesValueObject::class.java
-            )
+            val objectTypes: List<Class<out UpdateTeamBodySamlRolesValue>> =
+                listOf(UpdateTeamBodySamlRolesValueObject::class.java)
             for (objectType in objectTypes) {
                 try {
                     return mapper.convertValue(node, objectType)
@@ -43,16 +42,20 @@ sealed interface UpdateTeamBodySamlRolesValue {
                 }
             }
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    UpdateTeamBodySamlRolesValue::class.java,
-                    "no UpdateTeamBodySamlRolesValue branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        UpdateTeamBodySamlRolesValue::class.java,
+                        "no UpdateTeamBodySamlRolesValue branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class StringValue(@get:JsonValue val value: String) : UpdateTeamBodySamlRolesValue
 
     companion object {
@@ -60,18 +63,16 @@ sealed interface UpdateTeamBodySamlRolesValue {
     }
 }
 
-data class UpdateTeamRequestDefaultProjectJobsObjectLint(
-    val targets: List<String>
-) : SdkResource()
+data class UpdateTeamRequestDefaultProjectJobsObjectLint(val targets: List<String>) : SdkResource()
 
-data class UpdateTeamRequestDefaultProjectJobsObjectTypecheck(
-    val targets: List<String>
-) : SdkResource()
+data class UpdateTeamRequestDefaultProjectJobsObjectTypecheck(val targets: List<String>) :
+    SdkResource()
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class UpdateTeamRequestDefaultProjectJobsObject(
     val lint: UpdateTeamRequestDefaultProjectJobsObjectLint? = null,
-    val typecheck: UpdateTeamRequestDefaultProjectJobsObjectTypecheck? = null
+    val typecheck: UpdateTeamRequestDefaultProjectJobsObjectTypecheck? = null,
 ) : SdkResource(), UpdateTeamRequestDefaultProjectJobs
 
 @JsonDeserialize(using = UpdateTeamRequestDefaultProjectJobs.Deserializer::class)
@@ -84,9 +85,8 @@ sealed interface UpdateTeamRequestDefaultProjectJobs {
         ): UpdateTeamRequestDefaultProjectJobs {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val objectTypes: List<Class<out UpdateTeamRequestDefaultProjectJobs>> = listOf(
-                UpdateTeamRequestDefaultProjectJobsObject::class.java
-            )
+            val objectTypes: List<Class<out UpdateTeamRequestDefaultProjectJobs>> =
+                listOf(UpdateTeamRequestDefaultProjectJobsObject::class.java)
             for (objectType in objectTypes) {
                 try {
                     return mapper.convertValue(node, objectType)
@@ -95,16 +95,20 @@ sealed interface UpdateTeamRequestDefaultProjectJobs {
                 }
             }
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    UpdateTeamRequestDefaultProjectJobs::class.java,
-                    "no UpdateTeamRequestDefaultProjectJobs branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        UpdateTeamRequestDefaultProjectJobs::class.java,
+                        "no UpdateTeamRequestDefaultProjectJobs branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class StringValue(@get:JsonValue val value: String) : UpdateTeamRequestDefaultProjectJobs
 
     companion object {
@@ -112,10 +116,11 @@ sealed interface UpdateTeamRequestDefaultProjectJobs {
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class UpdateTeamRequestDeploymentPolicyObject(
     val gitSources: UpdateTeamRequestDeploymentPolicyObjectGitSources? = null,
-    val deploymentSources: UpdateTeamRequestDeploymentPolicyObjectDeploymentSources? = null
+    val deploymentSources: UpdateTeamRequestDeploymentPolicyObjectDeploymentSources? = null,
 ) : SdkResource(), UpdateTeamRequestDeploymentPolicy
 
 @JsonDeserialize(using = UpdateTeamRequestDeploymentPolicy.Deserializer::class)
@@ -128,9 +133,8 @@ sealed interface UpdateTeamRequestDeploymentPolicy {
         ): UpdateTeamRequestDeploymentPolicy {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val objectTypes: List<Class<out UpdateTeamRequestDeploymentPolicy>> = listOf(
-                UpdateTeamRequestDeploymentPolicyObject::class.java
-            )
+            val objectTypes: List<Class<out UpdateTeamRequestDeploymentPolicy>> =
+                listOf(UpdateTeamRequestDeploymentPolicyObject::class.java)
             for (objectType in objectTypes) {
                 try {
                     return mapper.convertValue(node, objectType)
@@ -139,16 +143,20 @@ sealed interface UpdateTeamRequestDeploymentPolicy {
                 }
             }
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    UpdateTeamRequestDeploymentPolicy::class.java,
-                    "no UpdateTeamRequestDeploymentPolicy branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        UpdateTeamRequestDeploymentPolicy::class.java,
+                        "no UpdateTeamRequestDeploymentPolicy branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class StringValue(@get:JsonValue val value: String) : UpdateTeamRequestDeploymentPolicy
 
     companion object {
@@ -156,10 +164,13 @@ sealed interface UpdateTeamRequestDeploymentPolicy {
     }
 }
 
-@JsonDeserialize(using = UpdateTeamRequestDeploymentPolicyObjectDeploymentSources.Deserializer::class)
+@JsonDeserialize(
+    using = UpdateTeamRequestDeploymentPolicyObjectDeploymentSources.Deserializer::class
+)
 sealed interface UpdateTeamRequestDeploymentPolicyObjectDeploymentSources {
     /** Chooses the branch this payload is shaped like. */
-    class Deserializer : JsonDeserializer<UpdateTeamRequestDeploymentPolicyObjectDeploymentSources>() {
+    class Deserializer :
+        JsonDeserializer<UpdateTeamRequestDeploymentPolicyObjectDeploymentSources>() {
         override fun deserialize(
             parser: JsonParser,
             context: DeserializationContext,
@@ -167,40 +178,57 @@ sealed interface UpdateTeamRequestDeploymentPolicyObjectDeploymentSources {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isArray -> ListValue(
-                    mapper.convertValue(node, object : TypeReference<List<Map<String, Any>>>() {})
-                )
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    UpdateTeamRequestDeploymentPolicyObjectDeploymentSources::class.java,
-                    "no UpdateTeamRequestDeploymentPolicyObjectDeploymentSources branch accepts this payload")
+                node.isArray ->
+                    ListValue(
+                        mapper.convertValue(
+                            node,
+                            object : TypeReference<List<Map<String, Any>>>() {},
+                        )
+                    )
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        UpdateTeamRequestDeploymentPolicyObjectDeploymentSources::class.java,
+                        "no UpdateTeamRequestDeploymentPolicyObjectDeploymentSources branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class ListValue(
-        @get:JsonValue val value: List<Map<String, Any>>
-    ) : UpdateTeamRequestDeploymentPolicyObjectDeploymentSources
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class ListValue(@get:JsonValue val value: List<Map<String, Any>>) :
+        UpdateTeamRequestDeploymentPolicyObjectDeploymentSources
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class StringValue(@get:JsonValue val value: String) : UpdateTeamRequestDeploymentPolicyObjectDeploymentSources
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class StringValue(@get:JsonValue val value: String) :
+        UpdateTeamRequestDeploymentPolicyObjectDeploymentSources
 
     companion object {
-        fun of(value: List<Map<String, Any>>): UpdateTeamRequestDeploymentPolicyObjectDeploymentSources =
-            ListValue(value)
-        fun of(value: String): UpdateTeamRequestDeploymentPolicyObjectDeploymentSources = StringValue(value)
+        fun of(
+            value: List<Map<String, Any>>
+        ): UpdateTeamRequestDeploymentPolicyObjectDeploymentSources = ListValue(value)
+
+        fun of(value: String): UpdateTeamRequestDeploymentPolicyObjectDeploymentSources =
+            StringValue(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class UpdateTeamRequestDeploymentPolicyObjectDeploymentSourcesItemEnvironmentsItemSystem(
-    val type: UpdateTeamRequestDeploymentPolicyObjectDeploymentSourcesItemEnvironmentsItemSystemTypeEnum,
-    val target: UpdateTeamRequestDeploymentPolicyObjectDeploymentSourcesItemEnvironmentsItemSystemTargetEnum
+    val type:
+        UpdateTeamRequestDeploymentPolicyObjectDeploymentSourcesItemEnvironmentsItemSystemTypeEnum,
+    val target:
+        UpdateTeamRequestDeploymentPolicyObjectDeploymentSourcesItemEnvironmentsItemSystemTargetEnum,
 ) : SdkResource(), UpdateTeamRequestDeploymentPolicyObjectDeploymentSourcesItemEnvironmentsItem
 
-enum class UpdateTeamRequestDeploymentPolicyObjectDeploymentSourcesItemEnvironmentsItemSystemTypeEnum(@JsonValue val value: String) {
+enum class UpdateTeamRequestDeploymentPolicyObjectDeploymentSourcesItemEnvironmentsItemSystemTypeEnum(
+    @JsonValue val value: String
+) {
     SYSTEM("system");
 
     override fun toString() = value
@@ -208,40 +236,56 @@ enum class UpdateTeamRequestDeploymentPolicyObjectDeploymentSourcesItemEnvironme
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-class UpdateTeamRequestDeploymentPolicyObjectDeploymentSourcesItemEnvironmentsItemSystemTargetEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class UpdateTeamRequestDeploymentPolicyObjectDeploymentSourcesItemEnvironmentsItemSystemTargetEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is UpdateTeamRequestDeploymentPolicyObjectDeploymentSourcesItemEnvironmentsItemSystemTargetEnum &&
+        other is
+            UpdateTeamRequestDeploymentPolicyObjectDeploymentSourcesItemEnvironmentsItemSystemTargetEnum &&
             value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val PRODUCTION = UpdateTeamRequestDeploymentPolicyObjectDeploymentSourcesItemEnvironmentsItemSystemTargetEnum("production")
+        val PRODUCTION =
+            UpdateTeamRequestDeploymentPolicyObjectDeploymentSourcesItemEnvironmentsItemSystemTargetEnum(
+                "production"
+            )
         @JvmField
-        val PREVIEW = UpdateTeamRequestDeploymentPolicyObjectDeploymentSourcesItemEnvironmentsItemSystemTargetEnum("preview")
+        val PREVIEW =
+            UpdateTeamRequestDeploymentPolicyObjectDeploymentSourcesItemEnvironmentsItemSystemTargetEnum(
+                "preview"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = UpdateTeamRequestDeploymentPolicyObjectDeploymentSourcesItemEnvironmentsItemSystemTargetEnum(value)
+        fun fromValue(value: String) =
+            UpdateTeamRequestDeploymentPolicyObjectDeploymentSourcesItemEnvironmentsItemSystemTargetEnum(
+                value
+            )
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class UpdateTeamRequestDeploymentPolicyObjectDeploymentSourcesItemEnvironmentsItemCustom(
-    val type: UpdateTeamRequestDeploymentPolicyObjectDeploymentSourcesItemEnvironmentsItemCustomTypeEnum,
-    val environmentId: String
+    val type:
+        UpdateTeamRequestDeploymentPolicyObjectDeploymentSourcesItemEnvironmentsItemCustomTypeEnum,
+    val environmentId: String,
 ) : SdkResource(), UpdateTeamRequestDeploymentPolicyObjectDeploymentSourcesItemEnvironmentsItem
 
-enum class UpdateTeamRequestDeploymentPolicyObjectDeploymentSourcesItemEnvironmentsItemCustomTypeEnum(@JsonValue val value: String) {
+enum class UpdateTeamRequestDeploymentPolicyObjectDeploymentSourcesItemEnvironmentsItemCustomTypeEnum(
+    @JsonValue val value: String
+) {
     CUSTOM("custom");
 
     override fun toString() = value
@@ -249,21 +293,24 @@ enum class UpdateTeamRequestDeploymentPolicyObjectDeploymentSourcesItemEnvironme
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 @JsonTypeInfo(use = JsonTypeInfo.Id.NAME, property = "type", visible = true)
 @JsonSubTypes(
     JsonSubTypes.Type(
-        value = UpdateTeamRequestDeploymentPolicyObjectDeploymentSourcesItemEnvironmentsItemSystem::class,
-        name = "system"
+        value =
+            UpdateTeamRequestDeploymentPolicyObjectDeploymentSourcesItemEnvironmentsItemSystem::class,
+        name = "system",
     ),
     JsonSubTypes.Type(
-        value = UpdateTeamRequestDeploymentPolicyObjectDeploymentSourcesItemEnvironmentsItemCustom::class,
-        name = "custom"
-    )
+        value =
+            UpdateTeamRequestDeploymentPolicyObjectDeploymentSourcesItemEnvironmentsItemCustom::class,
+        name = "custom",
+    ),
 )
 sealed interface UpdateTeamRequestDeploymentPolicyObjectDeploymentSourcesItemEnvironmentsItem
 
@@ -278,39 +325,55 @@ sealed interface UpdateTeamRequestDeploymentPolicyObjectGitSources {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isArray -> ListValue(
-                    mapper.convertValue(node, object : TypeReference<List<Map<String, Any>>>() {})
-                )
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    UpdateTeamRequestDeploymentPolicyObjectGitSources::class.java,
-                    "no UpdateTeamRequestDeploymentPolicyObjectGitSources branch accepts this payload")
+                node.isArray ->
+                    ListValue(
+                        mapper.convertValue(
+                            node,
+                            object : TypeReference<List<Map<String, Any>>>() {},
+                        )
+                    )
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        UpdateTeamRequestDeploymentPolicyObjectGitSources::class.java,
+                        "no UpdateTeamRequestDeploymentPolicyObjectGitSources branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class ListValue(
-        @get:JsonValue val value: List<Map<String, Any>>
-    ) : UpdateTeamRequestDeploymentPolicyObjectGitSources
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class ListValue(@get:JsonValue val value: List<Map<String, Any>>) :
+        UpdateTeamRequestDeploymentPolicyObjectGitSources
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class StringValue(@get:JsonValue val value: String) : UpdateTeamRequestDeploymentPolicyObjectGitSources
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class StringValue(@get:JsonValue val value: String) :
+        UpdateTeamRequestDeploymentPolicyObjectGitSources
 
     companion object {
-        fun of(value: List<Map<String, Any>>): UpdateTeamRequestDeploymentPolicyObjectGitSources = ListValue(value)
-        fun of(value: String): UpdateTeamRequestDeploymentPolicyObjectGitSources = StringValue(value)
+        fun of(value: List<Map<String, Any>>): UpdateTeamRequestDeploymentPolicyObjectGitSources =
+            ListValue(value)
+
+        fun of(value: String): UpdateTeamRequestDeploymentPolicyObjectGitSources =
+            StringValue(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class UpdateTeamRequestDeploymentPolicyObjectGitSourcesItemEnvironmentsItemSystem(
     val type: UpdateTeamRequestDeploymentPolicyObjectGitSourcesItemEnvironmentsItemSystemTypeEnum,
-    val target: UpdateTeamRequestDeploymentPolicyObjectGitSourcesItemEnvironmentsItemSystemTargetEnum
+    val target:
+        UpdateTeamRequestDeploymentPolicyObjectGitSourcesItemEnvironmentsItemSystemTargetEnum,
 ) : SdkResource(), UpdateTeamRequestDeploymentPolicyObjectGitSourcesItemEnvironmentsItem
 
-enum class UpdateTeamRequestDeploymentPolicyObjectGitSourcesItemEnvironmentsItemSystemTypeEnum(@JsonValue val value: String) {
+enum class UpdateTeamRequestDeploymentPolicyObjectGitSourcesItemEnvironmentsItemSystemTypeEnum(
+    @JsonValue val value: String
+) {
     SYSTEM("system");
 
     override fun toString() = value
@@ -318,40 +381,55 @@ enum class UpdateTeamRequestDeploymentPolicyObjectGitSourcesItemEnvironmentsItem
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-class UpdateTeamRequestDeploymentPolicyObjectGitSourcesItemEnvironmentsItemSystemTargetEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class UpdateTeamRequestDeploymentPolicyObjectGitSourcesItemEnvironmentsItemSystemTargetEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is UpdateTeamRequestDeploymentPolicyObjectGitSourcesItemEnvironmentsItemSystemTargetEnum &&
+        other is
+            UpdateTeamRequestDeploymentPolicyObjectGitSourcesItemEnvironmentsItemSystemTargetEnum &&
             value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val PRODUCTION = UpdateTeamRequestDeploymentPolicyObjectGitSourcesItemEnvironmentsItemSystemTargetEnum("production")
+        val PRODUCTION =
+            UpdateTeamRequestDeploymentPolicyObjectGitSourcesItemEnvironmentsItemSystemTargetEnum(
+                "production"
+            )
         @JvmField
-        val PREVIEW = UpdateTeamRequestDeploymentPolicyObjectGitSourcesItemEnvironmentsItemSystemTargetEnum("preview")
+        val PREVIEW =
+            UpdateTeamRequestDeploymentPolicyObjectGitSourcesItemEnvironmentsItemSystemTargetEnum(
+                "preview"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = UpdateTeamRequestDeploymentPolicyObjectGitSourcesItemEnvironmentsItemSystemTargetEnum(value)
+        fun fromValue(value: String) =
+            UpdateTeamRequestDeploymentPolicyObjectGitSourcesItemEnvironmentsItemSystemTargetEnum(
+                value
+            )
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class UpdateTeamRequestDeploymentPolicyObjectGitSourcesItemEnvironmentsItemCustom(
     val type: UpdateTeamRequestDeploymentPolicyObjectGitSourcesItemEnvironmentsItemCustomTypeEnum,
-    val environmentId: String
+    val environmentId: String,
 ) : SdkResource(), UpdateTeamRequestDeploymentPolicyObjectGitSourcesItemEnvironmentsItem
 
-enum class UpdateTeamRequestDeploymentPolicyObjectGitSourcesItemEnvironmentsItemCustomTypeEnum(@JsonValue val value: String) {
+enum class UpdateTeamRequestDeploymentPolicyObjectGitSourcesItemEnvironmentsItemCustomTypeEnum(
+    @JsonValue val value: String
+) {
     CUSTOM("custom");
 
     override fun toString() = value
@@ -359,8 +437,9 @@ enum class UpdateTeamRequestDeploymentPolicyObjectGitSourcesItemEnvironmentsItem
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
@@ -368,140 +447,187 @@ enum class UpdateTeamRequestDeploymentPolicyObjectGitSourcesItemEnvironmentsItem
 @JsonSubTypes(
     JsonSubTypes.Type(
         value = UpdateTeamRequestDeploymentPolicyObjectGitSourcesItemEnvironmentsItemSystem::class,
-        name = "system"
+        name = "system",
     ),
     JsonSubTypes.Type(
         value = UpdateTeamRequestDeploymentPolicyObjectGitSourcesItemEnvironmentsItemCustom::class,
-        name = "custom"
-    )
+        name = "custom",
+    ),
 )
 sealed interface UpdateTeamRequestDeploymentPolicyObjectGitSourcesItemEnvironmentsItem
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class UpdateTeamRequestDeploymentPolicyObjectGitSourcesItemSourcesItemWithOrg(
-    val provider: UpdateTeamRequestDeploymentPolicyObjectGitSourcesItemSourcesItemWithOrgProviderEnum,
+    val provider:
+        UpdateTeamRequestDeploymentPolicyObjectGitSourcesItemSourcesItemWithOrgProviderEnum,
     val org: String,
-    val repo: String? = null
+    val repo: String? = null,
 ) : SdkResource(), UpdateTeamRequestDeploymentPolicyObjectGitSourcesItemSourcesItem
 
-class UpdateTeamRequestDeploymentPolicyObjectGitSourcesItemSourcesItemWithOrgProviderEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class UpdateTeamRequestDeploymentPolicyObjectGitSourcesItemSourcesItemWithOrgProviderEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is UpdateTeamRequestDeploymentPolicyObjectGitSourcesItemSourcesItemWithOrgProviderEnum &&
+        other is
+            UpdateTeamRequestDeploymentPolicyObjectGitSourcesItemSourcesItemWithOrgProviderEnum &&
             value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val GITHUB = UpdateTeamRequestDeploymentPolicyObjectGitSourcesItemSourcesItemWithOrgProviderEnum("github")
+        val GITHUB =
+            UpdateTeamRequestDeploymentPolicyObjectGitSourcesItemSourcesItemWithOrgProviderEnum(
+                "github"
+            )
         @JvmField
-        val BITBUCKET = UpdateTeamRequestDeploymentPolicyObjectGitSourcesItemSourcesItemWithOrgProviderEnum("bitbucket")
+        val BITBUCKET =
+            UpdateTeamRequestDeploymentPolicyObjectGitSourcesItemSourcesItemWithOrgProviderEnum(
+                "bitbucket"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = UpdateTeamRequestDeploymentPolicyObjectGitSourcesItemSourcesItemWithOrgProviderEnum(value)
+        fun fromValue(value: String) =
+            UpdateTeamRequestDeploymentPolicyObjectGitSourcesItemSourcesItemWithOrgProviderEnum(
+                value
+            )
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class UpdateTeamRequestDeploymentPolicyObjectGitSourcesItemSourcesItemGitlab(
-    val provider: UpdateTeamRequestDeploymentPolicyObjectGitSourcesItemSourcesItemGitlabProviderEnum,
+    val provider:
+        UpdateTeamRequestDeploymentPolicyObjectGitSourcesItemSourcesItemGitlabProviderEnum,
     val namespace: String,
-    val project: String? = null
+    val project: String? = null,
 ) : SdkResource(), UpdateTeamRequestDeploymentPolicyObjectGitSourcesItemSourcesItem
 
-class UpdateTeamRequestDeploymentPolicyObjectGitSourcesItemSourcesItemGitlabProviderEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class UpdateTeamRequestDeploymentPolicyObjectGitSourcesItemSourcesItemGitlabProviderEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is UpdateTeamRequestDeploymentPolicyObjectGitSourcesItemSourcesItemGitlabProviderEnum &&
+        other is
+            UpdateTeamRequestDeploymentPolicyObjectGitSourcesItemSourcesItemGitlabProviderEnum &&
             value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val GITLAB = UpdateTeamRequestDeploymentPolicyObjectGitSourcesItemSourcesItemGitlabProviderEnum("gitlab")
+        val GITLAB =
+            UpdateTeamRequestDeploymentPolicyObjectGitSourcesItemSourcesItemGitlabProviderEnum(
+                "gitlab"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = UpdateTeamRequestDeploymentPolicyObjectGitSourcesItemSourcesItemGitlabProviderEnum(value)
+        fun fromValue(value: String) =
+            UpdateTeamRequestDeploymentPolicyObjectGitSourcesItemSourcesItemGitlabProviderEnum(
+                value
+            )
     }
 }
 
-@JsonDeserialize(using = UpdateTeamRequestDeploymentPolicyObjectGitSourcesItemSourcesItem.Deserializer::class)
+@JsonDeserialize(
+    using = UpdateTeamRequestDeploymentPolicyObjectGitSourcesItemSourcesItem.Deserializer::class
+)
 sealed interface UpdateTeamRequestDeploymentPolicyObjectGitSourcesItemSourcesItem {
     /** Chooses the branch this payload is shaped like. */
-    class Deserializer : JsonDeserializer<UpdateTeamRequestDeploymentPolicyObjectGitSourcesItemSourcesItem>() {
+    class Deserializer :
+        JsonDeserializer<UpdateTeamRequestDeploymentPolicyObjectGitSourcesItemSourcesItem>() {
         override fun deserialize(
             parser: JsonParser,
             context: DeserializationContext,
         ): UpdateTeamRequestDeploymentPolicyObjectGitSourcesItemSourcesItem {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val ownedType = UpdateTeamRequestDeploymentPolicyObjectGitSourcesItemSourcesItemOwnedTypes.firstOrNull {
-                (keys, _) -> keys.any(node::has)
-            }?.second
-            val objectTypes: List<Class<out UpdateTeamRequestDeploymentPolicyObjectGitSourcesItemSourcesItem>> = listOf(
-                UpdateTeamRequestDeploymentPolicyObjectGitSourcesItemSourcesItemWithOrg::class.java,
-                UpdateTeamRequestDeploymentPolicyObjectGitSourcesItemSourcesItemGitlab::class.java
-            )
-            dev.octri.showcase.vercel.sdkObjectBranch(
-                mapper,
-                node,
-                listOfNotNull(ownedType) + objectTypes
-            )?.let { return it }
+            val ownedType =
+                UpdateTeamRequestDeploymentPolicyObjectGitSourcesItemSourcesItemOwnedTypes
+                    .firstOrNull { (keys, _) ->
+                        keys.any(node::has)
+                    }
+                    ?.second
+            val objectTypes:
+                List<Class<out UpdateTeamRequestDeploymentPolicyObjectGitSourcesItemSourcesItem>> =
+                listOf(
+                    UpdateTeamRequestDeploymentPolicyObjectGitSourcesItemSourcesItemWithOrg::class
+                        .java,
+                    UpdateTeamRequestDeploymentPolicyObjectGitSourcesItemSourcesItemGitlab::class
+                        .java,
+                )
+            dev.octri.showcase.vercel
+                .sdkObjectBranch(
+                    mapper,
+                    node,
+                    listOfNotNull(ownedType) + objectTypes,
+                )
+                ?.let {
+                    return it
+                }
             return when {
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    UpdateTeamRequestDeploymentPolicyObjectGitSourcesItemSourcesItem::class.java,
-                    "no UpdateTeamRequestDeploymentPolicyObjectGitSourcesItemSourcesItem branch accepts this payload")
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        UpdateTeamRequestDeploymentPolicyObjectGitSourcesItemSourcesItem::class
+                            .java,
+                        "no UpdateTeamRequestDeploymentPolicyObjectGitSourcesItemSourcesItem branch accepts this payload",
+                    )
             }
         }
     }
 }
 
 internal val UpdateTeamRequestDeploymentPolicyObjectGitSourcesItemSourcesItemOwnedTypes:
-    List<Pair<List<String>, Class<out UpdateTeamRequestDeploymentPolicyObjectGitSourcesItemSourcesItem>>> =
+    List<
+        Pair<
+            List<String>,
+            Class<out UpdateTeamRequestDeploymentPolicyObjectGitSourcesItemSourcesItem>,
+        >
+    > =
     listOf(
-    listOf("org", "repo") to UpdateTeamRequestDeploymentPolicyObjectGitSourcesItemSourcesItemWithOrg::class.java,
-    listOf(
-        "namespace",
-        "project"
-    ) to UpdateTeamRequestDeploymentPolicyObjectGitSourcesItemSourcesItemGitlab::class.java,
-)
+        listOf("org", "repo") to
+            UpdateTeamRequestDeploymentPolicyObjectGitSourcesItemSourcesItemWithOrg::class.java,
+        listOf(
+            "namespace",
+            "project",
+        ) to UpdateTeamRequestDeploymentPolicyObjectGitSourcesItemSourcesItemGitlab::class.java,
+    )
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class UpdateTeamRequestNsnbConfigObject(
-    /**
-     * The NSNB preference for the team.
-     */
+    /** The NSNB preference for the team. */
     val preference: UpdateTeamRequestNsnbConfigObjectPreferenceEnum
 ) : SdkResource(), UpdateTeamRequestNsnbConfig
 
-/**
- * The NSNB preference for the team.
- */
-class UpdateTeamRequestNsnbConfigObjectPreferenceEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The NSNB preference for the team. */
+class UpdateTeamRequestNsnbConfigObjectPreferenceEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is UpdateTeamRequestNsnbConfigObjectPreferenceEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val AUTO_APPROVAL = UpdateTeamRequestNsnbConfigObjectPreferenceEnum("auto-approval")
-        @JvmField val MANUAL_APPROVAL = UpdateTeamRequestNsnbConfigObjectPreferenceEnum("manual-approval")
+        @JvmField
+        val AUTO_APPROVAL = UpdateTeamRequestNsnbConfigObjectPreferenceEnum("auto-approval")
+        @JvmField
+        val MANUAL_APPROVAL = UpdateTeamRequestNsnbConfigObjectPreferenceEnum("manual-approval")
         @JvmField val BLOCK = UpdateTeamRequestNsnbConfigObjectPreferenceEnum("block")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = UpdateTeamRequestNsnbConfigObjectPreferenceEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = UpdateTeamRequestNsnbConfigObjectPreferenceEnum(value)
     }
 }
 
@@ -515,9 +641,8 @@ sealed interface UpdateTeamRequestNsnbConfig {
         ): UpdateTeamRequestNsnbConfig {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val objectTypes: List<Class<out UpdateTeamRequestNsnbConfig>> = listOf(
-                UpdateTeamRequestNsnbConfigObject::class.java
-            )
+            val objectTypes: List<Class<out UpdateTeamRequestNsnbConfig>> =
+                listOf(UpdateTeamRequestNsnbConfigObject::class.java)
             for (objectType in objectTypes) {
                 try {
                     return mapper.convertValue(node, objectType)
@@ -526,16 +651,20 @@ sealed interface UpdateTeamRequestNsnbConfig {
                 }
             }
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    UpdateTeamRequestNsnbConfig::class.java,
-                    "no UpdateTeamRequestNsnbConfig branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        UpdateTeamRequestNsnbConfig::class.java,
+                        "no UpdateTeamRequestNsnbConfig branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class StringValue(@get:JsonValue val value: String) : UpdateTeamRequestNsnbConfig
 
     companion object {

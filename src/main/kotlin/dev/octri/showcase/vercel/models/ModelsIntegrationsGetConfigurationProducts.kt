@@ -15,70 +15,97 @@ data class GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesV
     val expr: String
 ) : SdkResource()
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueString(
-    val type: GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringTypeEnum,
+    val type:
+        GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringTypeEnum,
     @JsonProperty("ui:control")
-    val uiControl: GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringUiControlEnum,
+    val uiControl:
+        GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringUiControlEnum,
     val default: String? = null,
     val description: String? = null,
     val maxLength: Double? = null,
     val minLength: Double? = null,
     val pattern: String? = null,
     @JsonProperty("ui:description")
-    val uiDescription: GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringUiDescription? =
+    val uiDescription:
+        GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringUiDescription? =
         null,
     @JsonProperty("ui:disabled")
-    val uiDisabled: GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringUiDisabled? = null,
+    val uiDisabled:
+        GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringUiDisabled? =
+        null,
     @JsonProperty("ui:formatted-value")
-    val uiFormattedValue: GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringUiFormattedValue? =
+    val uiFormattedValue:
+        GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringUiFormattedValue? =
         null,
     @JsonProperty("ui:hidden")
-    val uiHidden: GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringUiHidden? = null,
+    val uiHidden:
+        GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringUiHidden? =
+        null,
     @JsonProperty("ui:label") val uiLabel: String? = null,
     @JsonProperty("ui:paid-only") val uiPaidOnly: Boolean? = null,
     @JsonProperty("ui:placeholder") val uiPlaceholder: String? = null,
     @JsonProperty("ui:read-only")
-    val uiReadOnly: GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringUiReadOnly? = null
+    val uiReadOnly:
+        GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringUiReadOnly? =
+        null,
 ) : SdkResource(), GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValue
 
-class GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringTypeEnum &&
+        other is
+            GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringTypeEnum &&
             value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val STRING = GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringTypeEnum("string")
+        val STRING =
+            GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringTypeEnum(
+                "string"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringTypeEnum(value)
+        fun fromValue(value: String) =
+            GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringTypeEnum(
+                value
+            )
     }
 }
 
-class GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringUiControlEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringUiControlEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringUiControlEnum &&
+        other is
+            GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringUiControlEnum &&
             value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val INPUT = GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringUiControlEnum("input")
+        val INPUT =
+            GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringUiControlEnum(
+                "input"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringUiControlEnum(value)
+        fun fromValue(value: String) =
+            GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringUiControlEnum(
+                value
+            )
     }
 }
 
@@ -86,67 +113,94 @@ data class GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesV
     val expr: String
 ) : SdkResource()
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueNumber(
-    val type: GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueNumberTypeEnum,
+    val type:
+        GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueNumberTypeEnum,
     @JsonProperty("ui:control")
-    val uiControl: GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueNumberUiControlEnum,
+    val uiControl:
+        GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueNumberUiControlEnum,
     val default: Double? = null,
     val description: String? = null,
     @JsonProperty("ui:description")
-    val uiDescription: GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueNumberUiDescription? =
+    val uiDescription:
+        GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueNumberUiDescription? =
         null,
     @JsonProperty("ui:disabled")
-    val uiDisabled: GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueNumberUiDisabled? = null,
+    val uiDisabled:
+        GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueNumberUiDisabled? =
+        null,
     @JsonProperty("ui:formatted-value")
-    val uiFormattedValue: GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueNumberUiFormattedValue? =
+    val uiFormattedValue:
+        GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueNumberUiFormattedValue? =
         null,
     @JsonProperty("ui:hidden")
-    val uiHidden: GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueNumberUiHidden? = null,
+    val uiHidden:
+        GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueNumberUiHidden? =
+        null,
     @JsonProperty("ui:label") val uiLabel: String? = null,
     @JsonProperty("ui:paid-only") val uiPaidOnly: Boolean? = null,
     @JsonProperty("ui:placeholder") val uiPlaceholder: String? = null,
     @JsonProperty("ui:read-only")
-    val uiReadOnly: GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueNumberUiReadOnly? = null
+    val uiReadOnly:
+        GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueNumberUiReadOnly? =
+        null,
 ) : SdkResource(), GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValue
 
-class GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueNumberTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueNumberTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueNumberTypeEnum &&
+        other is
+            GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueNumberTypeEnum &&
             value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val NUMBER = GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueNumberTypeEnum("number")
+        val NUMBER =
+            GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueNumberTypeEnum(
+                "number"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueNumberTypeEnum(value)
+        fun fromValue(value: String) =
+            GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueNumberTypeEnum(
+                value
+            )
     }
 }
 
-class GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueNumberUiControlEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueNumberUiControlEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueNumberUiControlEnum &&
+        other is
+            GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueNumberUiControlEnum &&
             value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val INPUT = GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueNumberUiControlEnum("input")
+        val INPUT =
+            GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueNumberUiControlEnum(
+                "input"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueNumberUiControlEnum(value)
+        fun fromValue(value: String) =
+            GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueNumberUiControlEnum(
+                value
+            )
     }
 }
 
@@ -154,92 +208,128 @@ data class GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesV
     val expr: String
 ) : SdkResource()
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueBoolean(
-    val type: GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueBooleanTypeEnum,
+    val type:
+        GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueBooleanTypeEnum,
     @JsonProperty("ui:control")
-    val uiControl: GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueBooleanUiControlEnum,
+    val uiControl:
+        GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueBooleanUiControlEnum,
     val default: Boolean? = null,
     val description: String? = null,
     @JsonProperty("ui:description")
-    val uiDescription: GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueBooleanUiDescription? =
+    val uiDescription:
+        GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueBooleanUiDescription? =
         null,
     @JsonProperty("ui:disabled")
-    val uiDisabled: GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueBooleanUiDisabled? = null,
+    val uiDisabled:
+        GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueBooleanUiDisabled? =
+        null,
     @JsonProperty("ui:formatted-value")
-    val uiFormattedValue: GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueBooleanUiFormattedValue? =
+    val uiFormattedValue:
+        GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueBooleanUiFormattedValue? =
         null,
     @JsonProperty("ui:hidden")
-    val uiHidden: GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueBooleanUiHidden? = null,
+    val uiHidden:
+        GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueBooleanUiHidden? =
+        null,
     @JsonProperty("ui:label") val uiLabel: String? = null,
     @JsonProperty("ui:paid-only") val uiPaidOnly: Boolean? = null,
     @JsonProperty("ui:read-only")
-    val uiReadOnly: GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueBooleanUiReadOnly? = null
+    val uiReadOnly:
+        GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueBooleanUiReadOnly? =
+        null,
 ) : SdkResource(), GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValue
 
-class GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueBooleanTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueBooleanTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueBooleanTypeEnum &&
+        other is
+            GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueBooleanTypeEnum &&
             value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val BOOLEAN = GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueBooleanTypeEnum("boolean")
+        val BOOLEAN =
+            GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueBooleanTypeEnum(
+                "boolean"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueBooleanTypeEnum(value)
+        fun fromValue(value: String) =
+            GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueBooleanTypeEnum(
+                value
+            )
     }
 }
 
-class GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueBooleanUiControlEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueBooleanUiControlEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueBooleanUiControlEnum &&
+        other is
+            GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueBooleanUiControlEnum &&
             value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val TOGGLE = GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueBooleanUiControlEnum("toggle")
+        val TOGGLE =
+            GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueBooleanUiControlEnum(
+                "toggle"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueBooleanUiControlEnum(value)
+        fun fromValue(value: String) =
+            GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueBooleanUiControlEnum(
+                value
+            )
     }
 }
 
 data class GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueArrayItems(
-    val type: GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueArrayItemsTypeEnum,
+    val type:
+        GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueArrayItemsTypeEnum,
     val default: Double? = null,
-    val description: String? = null
+    val description: String? = null,
 ) : SdkResource()
 
-class GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueArrayItemsTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueArrayItemsTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueArrayItemsTypeEnum &&
+        other is
+            GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueArrayItemsTypeEnum &&
             value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val NUMBER = GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueArrayItemsTypeEnum("number")
+        val NUMBER =
+            GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueArrayItemsTypeEnum(
+                "number"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueArrayItemsTypeEnum(value)
+        fun fromValue(value: String) =
+            GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueArrayItemsTypeEnum(
+                value
+            )
     }
 }
 
@@ -247,70 +337,97 @@ data class GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesV
     val expr: String
 ) : SdkResource()
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueArray(
     val items: GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueArrayItems,
-    val type: GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueArrayTypeEnum,
+    val type:
+        GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueArrayTypeEnum,
     @JsonProperty("ui:control")
-    val uiControl: GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueArrayUiControlEnum,
+    val uiControl:
+        GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueArrayUiControlEnum,
     @JsonProperty("ui:steps") val uiSteps: List<Double>,
     val default: List<Double>? = null,
     val description: String? = null,
     val maxItems: Double? = null,
     val minItems: Double? = null,
     @JsonProperty("ui:description")
-    val uiDescription: GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueArrayUiDescription? =
+    val uiDescription:
+        GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueArrayUiDescription? =
         null,
     @JsonProperty("ui:disabled")
-    val uiDisabled: GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueArrayUiDisabled? = null,
+    val uiDisabled:
+        GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueArrayUiDisabled? =
+        null,
     @JsonProperty("ui:formatted-value")
-    val uiFormattedValue: GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueArrayUiFormattedValue? =
+    val uiFormattedValue:
+        GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueArrayUiFormattedValue? =
         null,
     @JsonProperty("ui:hidden")
-    val uiHidden: GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueArrayUiHidden? = null,
+    val uiHidden:
+        GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueArrayUiHidden? =
+        null,
     @JsonProperty("ui:label") val uiLabel: String? = null,
     @JsonProperty("ui:paid-only") val uiPaidOnly: Boolean? = null,
     @JsonProperty("ui:read-only")
-    val uiReadOnly: GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueArrayUiReadOnly? = null
+    val uiReadOnly:
+        GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueArrayUiReadOnly? =
+        null,
 ) : SdkResource(), GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValue
 
-class GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueArrayTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueArrayTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueArrayTypeEnum &&
+        other is
+            GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueArrayTypeEnum &&
             value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val ARRAY = GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueArrayTypeEnum("array")
+        val ARRAY =
+            GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueArrayTypeEnum(
+                "array"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueArrayTypeEnum(value)
+        fun fromValue(value: String) =
+            GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueArrayTypeEnum(
+                value
+            )
     }
 }
 
-class GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueArrayUiControlEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueArrayUiControlEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueArrayUiControlEnum &&
+        other is
+            GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueArrayUiControlEnum &&
             value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val SLIDER = GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueArrayUiControlEnum("slider")
+        val SLIDER =
+            GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueArrayUiControlEnum(
+                "slider"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueArrayUiControlEnum(value)
+        fun fromValue(value: String) =
+            GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueArrayUiControlEnum(
+                value
+            )
     }
 }
 
@@ -318,85 +435,114 @@ data class GetConfigurationProductsResponseProductsItemMetadataSchemaValueString
     val label: String,
     val value: String,
     val description: String? = null,
-    val disabled: GetConfigurationProductsResponseProductsItemMetadataSchemaValueStringWithUiControlSelectUiOptionsItemDisabled? =
+    val disabled:
+        GetConfigurationProductsResponseProductsItemMetadataSchemaValueStringWithUiControlSelectUiOptionsItemDisabled? =
         null,
-    val hidden: GetConfigurationProductsResponseProductsItemMetadataSchemaValueStringWithUiControlSelectUiOptionsItemHidden? =
-        null
+    val hidden:
+        GetConfigurationProductsResponseProductsItemMetadataSchemaValueStringWithUiControlSelectUiOptionsItemHidden? =
+        null,
 ) : SdkResource()
 
 data class GetConfigurationProductsResponseProductsItemMetadataSchemaValueStringWithUiControlSelectUiFormattedValue(
     val expr: String
 ) : SdkResource()
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringWithUiControlSelect(
-    val type: GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringWithUiControlSelectTypeEnum,
+    val type:
+        GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringWithUiControlSelectTypeEnum,
     @JsonProperty("ui:control")
-    val uiControl: GetConfigurationProductsResponseProductsItemMetadataSchemaValueStringWithUiControlSelectUiControlEnum,
+    val uiControl:
+        GetConfigurationProductsResponseProductsItemMetadataSchemaValueStringWithUiControlSelectUiControlEnum,
     @JsonProperty("ui:options")
-    val uiOptions: List<GetConfigurationProductsResponseProductsItemMetadataSchemaValueStringWithUiControlSelectUiOptionsItem>,
+    val uiOptions:
+        List<
+            GetConfigurationProductsResponseProductsItemMetadataSchemaValueStringWithUiControlSelectUiOptionsItem
+        >,
     val default: String? = null,
     val description: String? = null,
     val maxLength: Double? = null,
     val minLength: Double? = null,
     val pattern: String? = null,
     @JsonProperty("ui:description")
-    val uiDescription: GetConfigurationProductsResponseProductsItemMetadataSchemaValueStringWithUiControlSelectUiDescription? =
+    val uiDescription:
+        GetConfigurationProductsResponseProductsItemMetadataSchemaValueStringWithUiControlSelectUiDescription? =
         null,
     @JsonProperty("ui:disabled")
-    val uiDisabled: GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringWithUiControlSelectUiDisabled? =
+    val uiDisabled:
+        GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringWithUiControlSelectUiDisabled? =
         null,
     @JsonProperty("ui:formatted-value")
-    val uiFormattedValue: GetConfigurationProductsResponseProductsItemMetadataSchemaValueStringWithUiControlSelectUiFormattedValue? =
+    val uiFormattedValue:
+        GetConfigurationProductsResponseProductsItemMetadataSchemaValueStringWithUiControlSelectUiFormattedValue? =
         null,
     @JsonProperty("ui:hidden")
-    val uiHidden: GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringWithUiControlSelectUiHidden? =
+    val uiHidden:
+        GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringWithUiControlSelectUiHidden? =
         null,
     @JsonProperty("ui:label") val uiLabel: String? = null,
     @JsonProperty("ui:paid-only") val uiPaidOnly: Boolean? = null,
     @JsonProperty("ui:placeholder") val uiPlaceholder: String? = null,
     @JsonProperty("ui:read-only")
-    val uiReadOnly: GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringWithUiControlSelectUiReadOnly? =
-        null
+    val uiReadOnly:
+        GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringWithUiControlSelectUiReadOnly? =
+        null,
 ) : SdkResource(), GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValue
 
-class GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringWithUiControlSelectTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringWithUiControlSelectTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringWithUiControlSelectTypeEnum &&
+        other is
+            GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringWithUiControlSelectTypeEnum &&
             value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val STRING = GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringWithUiControlSelectTypeEnum("string")
+        val STRING =
+            GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringWithUiControlSelectTypeEnum(
+                "string"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringWithUiControlSelectTypeEnum(value)
+        fun fromValue(value: String) =
+            GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringWithUiControlSelectTypeEnum(
+                value
+            )
     }
 }
 
-class GetConfigurationProductsResponseProductsItemMetadataSchemaValueStringWithUiControlSelectUiControlEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class GetConfigurationProductsResponseProductsItemMetadataSchemaValueStringWithUiControlSelectUiControlEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is GetConfigurationProductsResponseProductsItemMetadataSchemaValueStringWithUiControlSelectUiControlEnum &&
+        other is
+            GetConfigurationProductsResponseProductsItemMetadataSchemaValueStringWithUiControlSelectUiControlEnum &&
             value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val SELECT = GetConfigurationProductsResponseProductsItemMetadataSchemaValueStringWithUiControlSelectUiControlEnum("select")
+        val SELECT =
+            GetConfigurationProductsResponseProductsItemMetadataSchemaValueStringWithUiControlSelectUiControlEnum(
+                "select"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = GetConfigurationProductsResponseProductsItemMetadataSchemaValueStringWithUiControlSelectUiControlEnum(value)
+        fun fromValue(value: String) =
+            GetConfigurationProductsResponseProductsItemMetadataSchemaValueStringWithUiControlSelectUiControlEnum(
+                value
+            )
     }
 }
 
@@ -404,114 +550,152 @@ data class GetConfigurationProductsResponseProductsItemMetadataSchemaValueString
     val label: String,
     val value: String,
     val description: String? = null,
-    val disabled: GetConfigurationProductsResponseProductsItemMetadataValueStringWithUiControlRadioButtonUiOptionsItemDisabled? =
+    val disabled:
+        GetConfigurationProductsResponseProductsItemMetadataValueStringWithUiControlRadioButtonUiOptionsItemDisabled? =
         null,
-    val hidden: GetConfigurationProductsResponseProductsItemMetadataValueStringWithUiControlRadioButtonUiOptionsItemHidden? =
-        null
+    val hidden:
+        GetConfigurationProductsResponseProductsItemMetadataValueStringWithUiControlRadioButtonUiOptionsItemHidden? =
+        null,
 ) : SdkResource()
 
 data class GetConfigurationProductsResponseProductsItemMetadataSchemaValueStringWithUiControlRadioButtonUiFormattedValue(
     val expr: String
 ) : SdkResource()
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringWithUiControlRadioButton(
-    val type: GetConfigurationProductsResponseProductsItemMetadataSchemaValueStringWithUiControlRadioButtonTypeEnum,
+    val type:
+        GetConfigurationProductsResponseProductsItemMetadataSchemaValueStringWithUiControlRadioButtonTypeEnum,
     @JsonProperty("ui:control")
-    val uiControl: GetConfigurationProductsResponseProductsItemMetadataSchemaValueStringWithUiControlRadioButtonUiControlEnum,
+    val uiControl:
+        GetConfigurationProductsResponseProductsItemMetadataSchemaValueStringWithUiControlRadioButtonUiControlEnum,
     @JsonProperty("ui:options")
-    val uiOptions: List<GetConfigurationProductsResponseProductsItemMetadataSchemaValueStringWithUiControlRadioButtonUiOptionsItem>,
+    val uiOptions:
+        List<
+            GetConfigurationProductsResponseProductsItemMetadataSchemaValueStringWithUiControlRadioButtonUiOptionsItem
+        >,
     val default: String? = null,
     val description: String? = null,
     val maxLength: Double? = null,
     val minLength: Double? = null,
     val pattern: String? = null,
     @JsonProperty("ui:description")
-    val uiDescription: GetConfigurationProductsResponseProductsItemMetadataSchemaValueStringWithUiControlRadioButtonUiDescription? =
+    val uiDescription:
+        GetConfigurationProductsResponseProductsItemMetadataSchemaValueStringWithUiControlRadioButtonUiDescription? =
         null,
     @JsonProperty("ui:disabled")
-    val uiDisabled: GetConfigurationProductsResponseProductsItemMetadataSchemaValueStringWithUiControlRadioButtonUiDisabled? =
+    val uiDisabled:
+        GetConfigurationProductsResponseProductsItemMetadataSchemaValueStringWithUiControlRadioButtonUiDisabled? =
         null,
     @JsonProperty("ui:formatted-value")
-    val uiFormattedValue: GetConfigurationProductsResponseProductsItemMetadataSchemaValueStringWithUiControlRadioButtonUiFormattedValue? =
+    val uiFormattedValue:
+        GetConfigurationProductsResponseProductsItemMetadataSchemaValueStringWithUiControlRadioButtonUiFormattedValue? =
         null,
     @JsonProperty("ui:hidden")
-    val uiHidden: GetConfigurationProductsResponseProductsItemMetadataSchemaValueStringWithUiControlRadioButtonUiHidden? =
+    val uiHidden:
+        GetConfigurationProductsResponseProductsItemMetadataSchemaValueStringWithUiControlRadioButtonUiHidden? =
         null,
     @JsonProperty("ui:label") val uiLabel: String? = null,
     @JsonProperty("ui:paid-only") val uiPaidOnly: Boolean? = null,
     @JsonProperty("ui:placeholder") val uiPlaceholder: String? = null,
     @JsonProperty("ui:read-only")
-    val uiReadOnly: GetConfigurationProductsResponseProductsItemMetadataSchemaValueStringWithUiControlRadioButtonUiReadOnly? =
-        null
+    val uiReadOnly:
+        GetConfigurationProductsResponseProductsItemMetadataSchemaValueStringWithUiControlRadioButtonUiReadOnly? =
+        null,
 ) : SdkResource(), GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValue
 
-class GetConfigurationProductsResponseProductsItemMetadataSchemaValueStringWithUiControlRadioButtonTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class GetConfigurationProductsResponseProductsItemMetadataSchemaValueStringWithUiControlRadioButtonTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is GetConfigurationProductsResponseProductsItemMetadataSchemaValueStringWithUiControlRadioButtonTypeEnum &&
+        other is
+            GetConfigurationProductsResponseProductsItemMetadataSchemaValueStringWithUiControlRadioButtonTypeEnum &&
             value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val STRING = GetConfigurationProductsResponseProductsItemMetadataSchemaValueStringWithUiControlRadioButtonTypeEnum("string")
+        val STRING =
+            GetConfigurationProductsResponseProductsItemMetadataSchemaValueStringWithUiControlRadioButtonTypeEnum(
+                "string"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = GetConfigurationProductsResponseProductsItemMetadataSchemaValueStringWithUiControlRadioButtonTypeEnum(value)
+        fun fromValue(value: String) =
+            GetConfigurationProductsResponseProductsItemMetadataSchemaValueStringWithUiControlRadioButtonTypeEnum(
+                value
+            )
     }
 }
 
-class GetConfigurationProductsResponseProductsItemMetadataSchemaValueStringWithUiControlRadioButtonUiControlEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class GetConfigurationProductsResponseProductsItemMetadataSchemaValueStringWithUiControlRadioButtonUiControlEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is GetConfigurationProductsResponseProductsItemMetadataSchemaValueStringWithUiControlRadioButtonUiControlEnum &&
+        other is
+            GetConfigurationProductsResponseProductsItemMetadataSchemaValueStringWithUiControlRadioButtonUiControlEnum &&
             value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val RADIO_BUTTON = GetConfigurationProductsResponseProductsItemMetadataSchemaValueStringWithUiControlRadioButtonUiControlEnum("radio-button")
+        val RADIO_BUTTON =
+            GetConfigurationProductsResponseProductsItemMetadataSchemaValueStringWithUiControlRadioButtonUiControlEnum(
+                "radio-button"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = GetConfigurationProductsResponseProductsItemMetadataSchemaValueStringWithUiControlRadioButtonUiControlEnum(value)
+        fun fromValue(value: String) =
+            GetConfigurationProductsResponseProductsItemMetadataSchemaValueStringWithUiControlRadioButtonUiControlEnum(
+                value
+            )
     }
 }
 
 data class GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueArrayWithUiControlMultiSelectItems(
-    val type: GetConfigurationProductsResponseProductsItemMetadataSchemaValueArrayWithUiControlMultiSelectItemsTypeEnum,
+    val type:
+        GetConfigurationProductsResponseProductsItemMetadataSchemaValueArrayWithUiControlMultiSelectItemsTypeEnum,
     val default: String? = null,
     val description: String? = null,
     val maxLength: Double? = null,
     val minLength: Double? = null,
-    val pattern: String? = null
+    val pattern: String? = null,
 ) : SdkResource()
 
-class GetConfigurationProductsResponseProductsItemMetadataSchemaValueArrayWithUiControlMultiSelectItemsTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class GetConfigurationProductsResponseProductsItemMetadataSchemaValueArrayWithUiControlMultiSelectItemsTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is GetConfigurationProductsResponseProductsItemMetadataSchemaValueArrayWithUiControlMultiSelectItemsTypeEnum &&
+        other is
+            GetConfigurationProductsResponseProductsItemMetadataSchemaValueArrayWithUiControlMultiSelectItemsTypeEnum &&
             value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val STRING = GetConfigurationProductsResponseProductsItemMetadataSchemaValueArrayWithUiControlMultiSelectItemsTypeEnum("string")
+        val STRING =
+            GetConfigurationProductsResponseProductsItemMetadataSchemaValueArrayWithUiControlMultiSelectItemsTypeEnum(
+                "string"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = GetConfigurationProductsResponseProductsItemMetadataSchemaValueArrayWithUiControlMultiSelectItemsTypeEnum(value)
+        fun fromValue(value: String) =
+            GetConfigurationProductsResponseProductsItemMetadataSchemaValueArrayWithUiControlMultiSelectItemsTypeEnum(
+                value
+            )
     }
 }
 
@@ -519,86 +703,116 @@ data class GetConfigurationProductsResponseProductsItemMetadataSchemaValueArrayW
     val label: String,
     val value: String,
     val description: String? = null,
-    val disabled: GetConfigurationProductsResponseProductsItemMetadataValueArrayWithUiControlMultiSelectUiOptionsItemDisabled? =
+    val disabled:
+        GetConfigurationProductsResponseProductsItemMetadataValueArrayWithUiControlMultiSelectUiOptionsItemDisabled? =
         null,
-    val hidden: GetConfigurationProductsResponseProductsItemMetadataValueArrayWithUiControlMultiSelectUiOptionsItemHidden? =
-        null
+    val hidden:
+        GetConfigurationProductsResponseProductsItemMetadataValueArrayWithUiControlMultiSelectUiOptionsItemHidden? =
+        null,
 ) : SdkResource()
 
 data class GetConfigurationProductsResponseProductsItemMetadataSchemaValueArrayWithUiControlMultiSelectUiFormattedValue(
     val expr: String
 ) : SdkResource()
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueArrayWithUiControlMultiSelect(
-    val items: GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueArrayWithUiControlMultiSelectItems,
-    val type: GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueArrayWithUiControlMultiSelectTypeEnum,
+    val items:
+        GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueArrayWithUiControlMultiSelectItems,
+    val type:
+        GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueArrayWithUiControlMultiSelectTypeEnum,
     @JsonProperty("ui:control")
-    val uiControl: GetConfigurationProductsResponseProductsItemMetadataSchemaValueArrayWithUiControlMultiSelectUiControlEnum,
+    val uiControl:
+        GetConfigurationProductsResponseProductsItemMetadataSchemaValueArrayWithUiControlMultiSelectUiControlEnum,
     @JsonProperty("ui:options")
-    val uiOptions: List<GetConfigurationProductsResponseProductsItemMetadataSchemaValueArrayWithUiControlMultiSelectUiOptionsItem>,
+    val uiOptions:
+        List<
+            GetConfigurationProductsResponseProductsItemMetadataSchemaValueArrayWithUiControlMultiSelectUiOptionsItem
+        >,
     val default: List<String>? = null,
     val description: String? = null,
     val example: List<String>? = null,
     val maxItems: Double? = null,
     val minItems: Double? = null,
     @JsonProperty("ui:description")
-    val uiDescription: GetConfigurationProductsResponseProductsItemMetadataSchemaValueArrayWithUiControlMultiSelectUiDescription? =
+    val uiDescription:
+        GetConfigurationProductsResponseProductsItemMetadataSchemaValueArrayWithUiControlMultiSelectUiDescription? =
         null,
     @JsonProperty("ui:disabled")
-    val uiDisabled: GetConfigurationProductsResponseProductsItemMetadataSchemaValueArrayWithUiControlMultiSelectUiDisabled? =
+    val uiDisabled:
+        GetConfigurationProductsResponseProductsItemMetadataSchemaValueArrayWithUiControlMultiSelectUiDisabled? =
         null,
     @JsonProperty("ui:formatted-value")
-    val uiFormattedValue: GetConfigurationProductsResponseProductsItemMetadataSchemaValueArrayWithUiControlMultiSelectUiFormattedValue? =
+    val uiFormattedValue:
+        GetConfigurationProductsResponseProductsItemMetadataSchemaValueArrayWithUiControlMultiSelectUiFormattedValue? =
         null,
     @JsonProperty("ui:hidden")
-    val uiHidden: GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueArrayWithUiControlMultiSelectUiHidden? =
+    val uiHidden:
+        GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueArrayWithUiControlMultiSelectUiHidden? =
         null,
     @JsonProperty("ui:label") val uiLabel: String? = null,
     @JsonProperty("ui:paid-only") val uiPaidOnly: Boolean? = null,
     @JsonProperty("ui:placeholder") val uiPlaceholder: String? = null,
     @JsonProperty("ui:read-only")
-    val uiReadOnly: GetConfigurationProductsResponseProductsItemMetadataSchemaValueArrayWithUiControlMultiSelectUiReadOnly? =
-        null
+    val uiReadOnly:
+        GetConfigurationProductsResponseProductsItemMetadataSchemaValueArrayWithUiControlMultiSelectUiReadOnly? =
+        null,
 ) : SdkResource(), GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValue
 
-class GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueArrayWithUiControlMultiSelectTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueArrayWithUiControlMultiSelectTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueArrayWithUiControlMultiSelectTypeEnum &&
+        other is
+            GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueArrayWithUiControlMultiSelectTypeEnum &&
             value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val ARRAY = GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueArrayWithUiControlMultiSelectTypeEnum("array")
+        val ARRAY =
+            GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueArrayWithUiControlMultiSelectTypeEnum(
+                "array"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueArrayWithUiControlMultiSelectTypeEnum(value)
+        fun fromValue(value: String) =
+            GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueArrayWithUiControlMultiSelectTypeEnum(
+                value
+            )
     }
 }
 
-class GetConfigurationProductsResponseProductsItemMetadataSchemaValueArrayWithUiControlMultiSelectUiControlEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class GetConfigurationProductsResponseProductsItemMetadataSchemaValueArrayWithUiControlMultiSelectUiControlEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is GetConfigurationProductsResponseProductsItemMetadataSchemaValueArrayWithUiControlMultiSelectUiControlEnum &&
+        other is
+            GetConfigurationProductsResponseProductsItemMetadataSchemaValueArrayWithUiControlMultiSelectUiControlEnum &&
             value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val MULTI_SELECT = GetConfigurationProductsResponseProductsItemMetadataSchemaValueArrayWithUiControlMultiSelectUiControlEnum("multi-select")
+        val MULTI_SELECT =
+            GetConfigurationProductsResponseProductsItemMetadataSchemaValueArrayWithUiControlMultiSelectUiControlEnum(
+                "multi-select"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = GetConfigurationProductsResponseProductsItemMetadataSchemaValueArrayWithUiControlMultiSelectUiControlEnum(value)
+        fun fromValue(value: String) =
+            GetConfigurationProductsResponseProductsItemMetadataSchemaValueArrayWithUiControlMultiSelectUiControlEnum(
+                value
+            )
     }
 }
 
@@ -606,104 +820,140 @@ data class GetConfigurationProductsResponseProductsItemMetadataSchemaValueString
     val expr: String
 ) : SdkResource()
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringWithUiControlVercelRegion(
-    val type: GetConfigurationProductsResponseProductsItemMetadataSchemaValueStringWithUiControlVercelRegionTypeEnum,
+    val type:
+        GetConfigurationProductsResponseProductsItemMetadataSchemaValueStringWithUiControlVercelRegionTypeEnum,
     @JsonProperty("ui:control")
-    val uiControl: GetConfigurationProductsResponseProductsItemMetadataSchemaValueStringWithUiControlVercelRegionUiControlEnum,
+    val uiControl:
+        GetConfigurationProductsResponseProductsItemMetadataSchemaValueStringWithUiControlVercelRegionUiControlEnum,
     @JsonProperty("ui:options")
-    val uiOptions: List<GetConfigurationProductsResponseProductsItemMetadataSchemaValueStringWithUiControlVercelRegionUiOptionsItem>,
+    val uiOptions:
+        List<
+            GetConfigurationProductsResponseProductsItemMetadataSchemaValueStringWithUiControlVercelRegionUiOptionsItem
+        >,
     val default: String? = null,
     val description: String? = null,
     val maxLength: Double? = null,
     val minLength: Double? = null,
     val pattern: String? = null,
     @JsonProperty("ui:description")
-    val uiDescription: GetConfigurationProductsResponseProductsItemMetadataSchemaValueStringWithUiControlVercelRegionUiDescription? =
+    val uiDescription:
+        GetConfigurationProductsResponseProductsItemMetadataSchemaValueStringWithUiControlVercelRegionUiDescription? =
         null,
     @JsonProperty("ui:disabled")
-    val uiDisabled: GetConfigurationProductsResponseProductsItemMetadataSchemaValueStringWithUiControlVercelRegionUiDisabled? =
+    val uiDisabled:
+        GetConfigurationProductsResponseProductsItemMetadataSchemaValueStringWithUiControlVercelRegionUiDisabled? =
         null,
     @JsonProperty("ui:formatted-value")
-    val uiFormattedValue: GetConfigurationProductsResponseProductsItemMetadataSchemaValueStringWithUiControlVercelRegionUiFormattedValue? =
+    val uiFormattedValue:
+        GetConfigurationProductsResponseProductsItemMetadataSchemaValueStringWithUiControlVercelRegionUiFormattedValue? =
         null,
     @JsonProperty("ui:hidden")
-    val uiHidden: GetConfigurationProductsResponseProductsItemMetadataSchemaValueStringWithUiControlVercelRegionUiHidden? =
+    val uiHidden:
+        GetConfigurationProductsResponseProductsItemMetadataSchemaValueStringWithUiControlVercelRegionUiHidden? =
         null,
     @JsonProperty("ui:label") val uiLabel: String? = null,
     @JsonProperty("ui:paid-only") val uiPaidOnly: Boolean? = null,
     @JsonProperty("ui:placeholder") val uiPlaceholder: String? = null,
     @JsonProperty("ui:read-only")
-    val uiReadOnly: GetConfigurationProductsResponseProductsItemMetadataSchemaValueStringWithUiControlVercelRegionUiReadOnly? =
-        null
+    val uiReadOnly:
+        GetConfigurationProductsResponseProductsItemMetadataSchemaValueStringWithUiControlVercelRegionUiReadOnly? =
+        null,
 ) : SdkResource(), GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValue
 
-class GetConfigurationProductsResponseProductsItemMetadataSchemaValueStringWithUiControlVercelRegionTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class GetConfigurationProductsResponseProductsItemMetadataSchemaValueStringWithUiControlVercelRegionTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is GetConfigurationProductsResponseProductsItemMetadataSchemaValueStringWithUiControlVercelRegionTypeEnum &&
+        other is
+            GetConfigurationProductsResponseProductsItemMetadataSchemaValueStringWithUiControlVercelRegionTypeEnum &&
             value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val STRING = GetConfigurationProductsResponseProductsItemMetadataSchemaValueStringWithUiControlVercelRegionTypeEnum("string")
+        val STRING =
+            GetConfigurationProductsResponseProductsItemMetadataSchemaValueStringWithUiControlVercelRegionTypeEnum(
+                "string"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = GetConfigurationProductsResponseProductsItemMetadataSchemaValueStringWithUiControlVercelRegionTypeEnum(value)
+        fun fromValue(value: String) =
+            GetConfigurationProductsResponseProductsItemMetadataSchemaValueStringWithUiControlVercelRegionTypeEnum(
+                value
+            )
     }
 }
 
-class GetConfigurationProductsResponseProductsItemMetadataSchemaValueStringWithUiControlVercelRegionUiControlEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class GetConfigurationProductsResponseProductsItemMetadataSchemaValueStringWithUiControlVercelRegionUiControlEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is GetConfigurationProductsResponseProductsItemMetadataSchemaValueStringWithUiControlVercelRegionUiControlEnum &&
+        other is
+            GetConfigurationProductsResponseProductsItemMetadataSchemaValueStringWithUiControlVercelRegionUiControlEnum &&
             value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val VERCEL_REGION = GetConfigurationProductsResponseProductsItemMetadataSchemaValueStringWithUiControlVercelRegionUiControlEnum("vercel-region")
+        val VERCEL_REGION =
+            GetConfigurationProductsResponseProductsItemMetadataSchemaValueStringWithUiControlVercelRegionUiControlEnum(
+                "vercel-region"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = GetConfigurationProductsResponseProductsItemMetadataSchemaValueStringWithUiControlVercelRegionUiControlEnum(value)
+        fun fromValue(value: String) =
+            GetConfigurationProductsResponseProductsItemMetadataSchemaValueStringWithUiControlVercelRegionUiControlEnum(
+                value
+            )
     }
 }
 
 data class GetConfigurationProductsResponseProductsItemMetadataSchemaValueArrayWithUiControlMultiVercelRegionItems(
-    val type: GetConfigurationProductsResponseProductsItemMetadataValueArrayWithUiControlMultiVercelRegionItemsTypeEnum,
+    val type:
+        GetConfigurationProductsResponseProductsItemMetadataValueArrayWithUiControlMultiVercelRegionItemsTypeEnum,
     val default: String? = null,
     val description: String? = null,
     val maxLength: Double? = null,
     val minLength: Double? = null,
-    val pattern: String? = null
+    val pattern: String? = null,
 ) : SdkResource()
 
-class GetConfigurationProductsResponseProductsItemMetadataValueArrayWithUiControlMultiVercelRegionItemsTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class GetConfigurationProductsResponseProductsItemMetadataValueArrayWithUiControlMultiVercelRegionItemsTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is GetConfigurationProductsResponseProductsItemMetadataValueArrayWithUiControlMultiVercelRegionItemsTypeEnum &&
+        other is
+            GetConfigurationProductsResponseProductsItemMetadataValueArrayWithUiControlMultiVercelRegionItemsTypeEnum &&
             value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val STRING = GetConfigurationProductsResponseProductsItemMetadataValueArrayWithUiControlMultiVercelRegionItemsTypeEnum("string")
+        val STRING =
+            GetConfigurationProductsResponseProductsItemMetadataValueArrayWithUiControlMultiVercelRegionItemsTypeEnum(
+                "string"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = GetConfigurationProductsResponseProductsItemMetadataValueArrayWithUiControlMultiVercelRegionItemsTypeEnum(value)
+        fun fromValue(value: String) =
+            GetConfigurationProductsResponseProductsItemMetadataValueArrayWithUiControlMultiVercelRegionItemsTypeEnum(
+                value
+            )
     }
 }
 
@@ -711,55 +961,75 @@ data class GetConfigurationProductsResponseProductsItemMetadataValueArrayWithUiC
     val expr: String
 ) : SdkResource()
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueArrayWithUiControlMultiVercelRegion(
-    val items: GetConfigurationProductsResponseProductsItemMetadataSchemaValueArrayWithUiControlMultiVercelRegionItems,
-    val type: GetConfigurationProductsResponseProductsItemMetadataSchemaValueArrayWithUiControlMultiVercelRegionTypeEnum,
+    val items:
+        GetConfigurationProductsResponseProductsItemMetadataSchemaValueArrayWithUiControlMultiVercelRegionItems,
+    val type:
+        GetConfigurationProductsResponseProductsItemMetadataSchemaValueArrayWithUiControlMultiVercelRegionTypeEnum,
     @JsonProperty("ui:control")
-    val uiControl: GetConfigurationProductsResponseProductsItemMetadataValueArrayWithUiControlMultiVercelRegionUiControlEnum,
+    val uiControl:
+        GetConfigurationProductsResponseProductsItemMetadataValueArrayWithUiControlMultiVercelRegionUiControlEnum,
     @JsonProperty("ui:options")
-    val uiOptions: List<GetConfigurationProductsResponseProductsItemMetadataValueArrayWithUiControlMultiVercelRegionUiOptionsItem>,
+    val uiOptions:
+        List<
+            GetConfigurationProductsResponseProductsItemMetadataValueArrayWithUiControlMultiVercelRegionUiOptionsItem
+        >,
     val default: List<String>? = null,
     val description: String? = null,
     val example: List<String>? = null,
     val maxItems: Double? = null,
     val minItems: Double? = null,
     @JsonProperty("ui:description")
-    val uiDescription: GetConfigurationProductsResponseProductsItemMetadataValueArrayWithUiControlMultiVercelRegionUiDescription? =
+    val uiDescription:
+        GetConfigurationProductsResponseProductsItemMetadataValueArrayWithUiControlMultiVercelRegionUiDescription? =
         null,
     @JsonProperty("ui:disabled")
-    val uiDisabled: GetConfigurationProductsResponseProductsItemMetadataSchemaValueArrayWithUiControlMultiVercelRegionUiDisabled? =
+    val uiDisabled:
+        GetConfigurationProductsResponseProductsItemMetadataSchemaValueArrayWithUiControlMultiVercelRegionUiDisabled? =
         null,
     @JsonProperty("ui:formatted-value")
-    val uiFormattedValue: GetConfigurationProductsResponseProductsItemMetadataValueArrayWithUiControlMultiVercelRegionUiFormattedValue? =
+    val uiFormattedValue:
+        GetConfigurationProductsResponseProductsItemMetadataValueArrayWithUiControlMultiVercelRegionUiFormattedValue? =
         null,
     @JsonProperty("ui:hidden")
-    val uiHidden: GetConfigurationProductsResponseProductsItemMetadataSchemaValueArrayWithUiControlMultiVercelRegionUiHidden? =
+    val uiHidden:
+        GetConfigurationProductsResponseProductsItemMetadataSchemaValueArrayWithUiControlMultiVercelRegionUiHidden? =
         null,
     @JsonProperty("ui:label") val uiLabel: String? = null,
     @JsonProperty("ui:paid-only") val uiPaidOnly: Boolean? = null,
     @JsonProperty("ui:placeholder") val uiPlaceholder: String? = null,
     @JsonProperty("ui:read-only")
-    val uiReadOnly: GetConfigurationProductsResponseProductsItemMetadataSchemaValueArrayWithUiControlMultiVercelRegionUiReadOnly? =
-        null
+    val uiReadOnly:
+        GetConfigurationProductsResponseProductsItemMetadataSchemaValueArrayWithUiControlMultiVercelRegionUiReadOnly? =
+        null,
 ) : SdkResource(), GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValue
 
-class GetConfigurationProductsResponseProductsItemMetadataSchemaValueArrayWithUiControlMultiVercelRegionTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class GetConfigurationProductsResponseProductsItemMetadataSchemaValueArrayWithUiControlMultiVercelRegionTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is GetConfigurationProductsResponseProductsItemMetadataSchemaValueArrayWithUiControlMultiVercelRegionTypeEnum &&
+        other is
+            GetConfigurationProductsResponseProductsItemMetadataSchemaValueArrayWithUiControlMultiVercelRegionTypeEnum &&
             value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val ARRAY = GetConfigurationProductsResponseProductsItemMetadataSchemaValueArrayWithUiControlMultiVercelRegionTypeEnum("array")
+        val ARRAY =
+            GetConfigurationProductsResponseProductsItemMetadataSchemaValueArrayWithUiControlMultiVercelRegionTypeEnum(
+                "array"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = GetConfigurationProductsResponseProductsItemMetadataSchemaValueArrayWithUiControlMultiVercelRegionTypeEnum(value)
+        fun fromValue(value: String) =
+            GetConfigurationProductsResponseProductsItemMetadataSchemaValueArrayWithUiControlMultiVercelRegionTypeEnum(
+                value
+            )
     }
 }

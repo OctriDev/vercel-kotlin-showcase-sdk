@@ -12,107 +12,123 @@ import dev.octri.showcase.vercel.SdkResource
 
 data class GetDeploymentResponseLambdasServicesItemExperimentalServicesBuilderConfig(
     val buildCommand: String? = null,
-    /**
-     * Buildpack runtime slug (e.g. "ruby").
-     */
+    /** Buildpack runtime slug (e.g. "ruby"). */
     val buildpack: String? = null,
     val bundle: Boolean? = null,
     val bunVersion: String? = null,
-    /**
-     * Set when this build produces the named daemon.
-     */
-    val daemon: GetDeploymentResponseLambdasServicesItemExperimentalServicesBuilderConfigDaemon? = null,
+    /** Set when this build produces the named daemon. */
+    val daemon: GetDeploymentResponseLambdasServicesItemExperimentalServicesBuilderConfigDaemon? =
+        null,
     val debug: Boolean? = null,
     val devCommand: String? = null,
-    val excludeFiles: GetDeploymentResponseLambdasServicesItemExperimentalServicesBuilderConfigExcludeFiles? = null,
+    val excludeFiles:
+        GetDeploymentResponseLambdasServicesItemExperimentalServicesBuilderConfigExcludeFiles? =
+        null,
     val framework: String? = null,
-    val functions: Map<String, GetDeploymentResponseLambdasServicesItemExperimentalServicesBuilderConfigFunctionsValue>? =
+    val functions:
+        Map<
+            String,
+            GetDeploymentResponseLambdasServicesItemExperimentalServicesBuilderConfigFunctionsValue,
+        >? =
         null,
     val helpers: Boolean? = null,
     val import: Map<String, String>? = null,
-    val includeFiles: GetDeploymentResponseLambdasServicesItemExperimentalServicesBuilderConfigIncludeFiles? = null,
+    val includeFiles:
+        GetDeploymentResponseLambdasServicesItemExperimentalServicesBuilderConfigIncludeFiles? =
+        null,
     val installCommand: String? = null,
     val ldsflags: String? = null,
     val maxLambdaSize: String? = null,
     val middleware: Boolean? = null,
-    val middlewareMatcher: GetDeploymentResponseLambdasServicesItemExperimentalServicesBuilderConfigMiddlewareMatcher? =
+    val middlewareMatcher:
+        GetDeploymentResponseLambdasServicesItemExperimentalServicesBuilderConfigMiddlewareMatcher? =
         null,
-    /**
-     * Enforced runtime for explicitly configured Routing Middleware.
-     */
-    val middlewareRuntime: GetDeploymentResponseLambdasServicesItemExperimentalServicesBuilderConfigMiddlewareRuntimeEnum? =
+    /** Enforced runtime for explicitly configured Routing Middleware. */
+    val middlewareRuntime:
+        GetDeploymentResponseLambdasServicesItemExperimentalServicesBuilderConfigMiddlewareRuntimeEnum? =
         null,
     val nodeVersion: String? = null,
     val outputDirectory: String? = null,
-    val projectSettings: GetDeploymentResponseLambdasServicesItemExperimentalServicesBuilderConfigProjectSettings? =
+    val projectSettings:
+        GetDeploymentResponseLambdasServicesItemExperimentalServicesBuilderConfigProjectSettings? =
         null,
     val rust: String? = null,
-    /**
-     * Set when this build produces a function for schedule entrypoints.
-     */
-    val scheduleFunction: GetDeploymentResponseLambdasServicesItemExperimentalServicesBuilderConfigScheduleFunction? =
+    /** Set when this build produces a function for schedule entrypoints. */
+    val scheduleFunction:
+        GetDeploymentResponseLambdasServicesItemExperimentalServicesBuilderConfigScheduleFunction? =
         null,
-    /**
-     * Owning service name; scopes per-function config such as the v2beta consumer.
-     */
+    /** Owning service name; scopes per-function config such as the v2beta consumer. */
     val serviceName: String? = null,
-    val zeroConfig: Boolean? = null
+    val zeroConfig: Boolean? = null,
 ) : SdkResource()
 
-/**
- * Enforced runtime for explicitly configured Routing Middleware.
- */
-class GetDeploymentResponseLambdasServicesItemExperimentalServicesBuilderConfigMiddlewareRuntimeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** Enforced runtime for explicitly configured Routing Middleware. */
+class GetDeploymentResponseLambdasServicesItemExperimentalServicesBuilderConfigMiddlewareRuntimeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is GetDeploymentResponseLambdasServicesItemExperimentalServicesBuilderConfigMiddlewareRuntimeEnum &&
+        other is
+            GetDeploymentResponseLambdasServicesItemExperimentalServicesBuilderConfigMiddlewareRuntimeEnum &&
             value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val NODEJS = GetDeploymentResponseLambdasServicesItemExperimentalServicesBuilderConfigMiddlewareRuntimeEnum("nodejs")
+        val NODEJS =
+            GetDeploymentResponseLambdasServicesItemExperimentalServicesBuilderConfigMiddlewareRuntimeEnum(
+                "nodejs"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = GetDeploymentResponseLambdasServicesItemExperimentalServicesBuilderConfigMiddlewareRuntimeEnum(value)
+        fun fromValue(value: String) =
+            GetDeploymentResponseLambdasServicesItemExperimentalServicesBuilderConfigMiddlewareRuntimeEnum(
+                value
+            )
     }
 }
 
 data class GetDeploymentResponseLambdasServicesItemExperimentalServicesBuilder(
     val use: String,
     val config: GetDeploymentResponseLambdasServicesItemExperimentalServicesBuilderConfig? = null,
-    val src: String? = null
+    val src: String? = null,
 ) : SdkResource()
 
 data class GetDeploymentResponseLambdasServicesItemExperimentalServicesEnvValue(
     val service: String,
-    val type: GetDeploymentResponseLambdasServicesItemExperimentalServicesEnvValueTypeEnum
+    val type: GetDeploymentResponseLambdasServicesItemExperimentalServicesEnvValueTypeEnum,
 ) : SdkResource()
 
-class GetDeploymentResponseLambdasServicesItemExperimentalServicesEnvValueTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class GetDeploymentResponseLambdasServicesItemExperimentalServicesEnvValueTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is GetDeploymentResponseLambdasServicesItemExperimentalServicesEnvValueTypeEnum && value == other.value
+        other is GetDeploymentResponseLambdasServicesItemExperimentalServicesEnvValueTypeEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val SERVICE_REF = GetDeploymentResponseLambdasServicesItemExperimentalServicesEnvValueTypeEnum("service-ref")
+        val SERVICE_REF =
+            GetDeploymentResponseLambdasServicesItemExperimentalServicesEnvValueTypeEnum(
+                "service-ref"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = GetDeploymentResponseLambdasServicesItemExperimentalServicesEnvValueTypeEnum(value)
+        fun fromValue(value: String) =
+            GetDeploymentResponseLambdasServicesItemExperimentalServicesEnvValueTypeEnum(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class GetDeploymentResponseLambdasServicesItemExperimentalServices(
     val builder: GetDeploymentResponseLambdasServicesItemExperimentalServicesBuilder,
     val name: String,
@@ -121,22 +137,27 @@ data class GetDeploymentResponseLambdasServicesItemExperimentalServices(
     val workspace: String,
     val buildCommand: String? = null,
     val entrypoint: String? = null,
-    val env: Map<String, GetDeploymentResponseLambdasServicesItemExperimentalServicesEnvValue>? = null,
+    val env: Map<String, GetDeploymentResponseLambdasServicesItemExperimentalServicesEnvValue>? =
+        null,
     val framework: String? = null,
     val group: String? = null,
     val handlerFunction: String? = null,
     val installCommand: String? = null,
     val preDeployCommand: String? = null,
     val routePrefix: String? = null,
-    val routePrefixSource: GetDeploymentResponseLambdasServicesItemExperimentalServicesRoutePrefixSourceEnum? = null,
+    val routePrefixSource:
+        GetDeploymentResponseLambdasServicesItemExperimentalServicesRoutePrefixSourceEnum? =
+        null,
     val runtime: String? = null,
     val schedule: GetDeploymentResponseLambdasServicesItemExperimentalServicesSchedule? = null,
     val subdomain: String? = null,
     val topics: GetDeploymentResponseLambdasServicesItemExperimentalServicesTopics? = null,
-    val trigger: GetDeploymentResponseLambdasServicesItemExperimentalServicesTriggerEnum? = null
+    val trigger: GetDeploymentResponseLambdasServicesItemExperimentalServicesTriggerEnum? = null,
 ) : SdkResource(), GetDeploymentResponseLambdasServicesItem
 
-enum class GetDeploymentResponseLambdasServicesItemExperimentalServicesSchemaEnum(@JsonValue val value: String) {
+enum class GetDeploymentResponseLambdasServicesItemExperimentalServicesSchemaEnum(
+    @JsonValue val value: String
+) {
     EXPERIMENTALSERVICES("experimentalServices");
 
     override fun toString() = value
@@ -144,190 +165,256 @@ enum class GetDeploymentResponseLambdasServicesItemExperimentalServicesSchemaEnu
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-class GetDeploymentResponseLambdasServicesItemExperimentalServicesTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class GetDeploymentResponseLambdasServicesItemExperimentalServicesTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is GetDeploymentResponseLambdasServicesItemExperimentalServicesTypeEnum && value == other.value
-    override fun hashCode(): Int = value.hashCode()
-    override fun toString(): String = value
-
-    companion object {
-
-        @JvmField val CRON = GetDeploymentResponseLambdasServicesItemExperimentalServicesTypeEnum("cron")
-        @JvmField val JOB = GetDeploymentResponseLambdasServicesItemExperimentalServicesTypeEnum("job")
-        @JvmField val WEB = GetDeploymentResponseLambdasServicesItemExperimentalServicesTypeEnum("web")
-        @JvmField val WORKER = GetDeploymentResponseLambdasServicesItemExperimentalServicesTypeEnum("worker")
-
-        @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic
-        fun fromValue(value: String) = GetDeploymentResponseLambdasServicesItemExperimentalServicesTypeEnum(value)
-    }
-}
-
-class GetDeploymentResponseLambdasServicesItemExperimentalServicesRoutePrefixSourceEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean =
-        other is GetDeploymentResponseLambdasServicesItemExperimentalServicesRoutePrefixSourceEnum &&
+        other is GetDeploymentResponseLambdasServicesItemExperimentalServicesTypeEnum &&
             value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val CONFIGURED = GetDeploymentResponseLambdasServicesItemExperimentalServicesRoutePrefixSourceEnum("configured")
+        val CRON = GetDeploymentResponseLambdasServicesItemExperimentalServicesTypeEnum("cron")
         @JvmField
-        val GENERATED = GetDeploymentResponseLambdasServicesItemExperimentalServicesRoutePrefixSourceEnum("generated")
+        val JOB = GetDeploymentResponseLambdasServicesItemExperimentalServicesTypeEnum("job")
+        @JvmField
+        val WEB = GetDeploymentResponseLambdasServicesItemExperimentalServicesTypeEnum("web")
+        @JvmField
+        val WORKER = GetDeploymentResponseLambdasServicesItemExperimentalServicesTypeEnum("worker")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = GetDeploymentResponseLambdasServicesItemExperimentalServicesRoutePrefixSourceEnum(value)
+        fun fromValue(value: String) =
+            GetDeploymentResponseLambdasServicesItemExperimentalServicesTypeEnum(value)
     }
 }
 
-class GetDeploymentResponseLambdasServicesItemExperimentalServicesTriggerEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class GetDeploymentResponseLambdasServicesItemExperimentalServicesRoutePrefixSourceEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is GetDeploymentResponseLambdasServicesItemExperimentalServicesTriggerEnum && value == other.value
+        other is
+            GetDeploymentResponseLambdasServicesItemExperimentalServicesRoutePrefixSourceEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val QUEUE = GetDeploymentResponseLambdasServicesItemExperimentalServicesTriggerEnum("queue")
-        @JvmField val SCHEDULE = GetDeploymentResponseLambdasServicesItemExperimentalServicesTriggerEnum("schedule")
-        @JvmField val WORKFLOW = GetDeploymentResponseLambdasServicesItemExperimentalServicesTriggerEnum("workflow")
+        @JvmField
+        val CONFIGURED =
+            GetDeploymentResponseLambdasServicesItemExperimentalServicesRoutePrefixSourceEnum(
+                "configured"
+            )
+        @JvmField
+        val GENERATED =
+            GetDeploymentResponseLambdasServicesItemExperimentalServicesRoutePrefixSourceEnum(
+                "generated"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = GetDeploymentResponseLambdasServicesItemExperimentalServicesTriggerEnum(value)
+        fun fromValue(value: String) =
+            GetDeploymentResponseLambdasServicesItemExperimentalServicesRoutePrefixSourceEnum(value)
+    }
+}
+
+class GetDeploymentResponseLambdasServicesItemExperimentalServicesTriggerEnum
+private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is GetDeploymentResponseLambdasServicesItemExperimentalServicesTriggerEnum &&
+            value == other.value
+
+    override fun hashCode(): Int = value.hashCode()
+
+    override fun toString(): String = value
+
+    companion object {
+
+        @JvmField
+        val QUEUE = GetDeploymentResponseLambdasServicesItemExperimentalServicesTriggerEnum("queue")
+        @JvmField
+        val SCHEDULE =
+            GetDeploymentResponseLambdasServicesItemExperimentalServicesTriggerEnum("schedule")
+        @JvmField
+        val WORKFLOW =
+            GetDeploymentResponseLambdasServicesItemExperimentalServicesTriggerEnum("workflow")
+
+        @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+        @JvmStatic
+        fun fromValue(value: String) =
+            GetDeploymentResponseLambdasServicesItemExperimentalServicesTriggerEnum(value)
     }
 }
 
 data class GetDeploymentResponseLambdasServicesItemExperimentalServicesV2BuilderConfigDaemonResourcesRequests(
-    val memory: GetDeploymentResponseLambdasServicesItemExperimentalServicesV2BuilderConfigDaemonResourcesRequestsMemoryEnum
+    val memory:
+        GetDeploymentResponseLambdasServicesItemExperimentalServicesV2BuilderConfigDaemonResourcesRequestsMemoryEnum
 ) : SdkResource()
 
-class GetDeploymentResponseLambdasServicesItemExperimentalServicesV2BuilderConfigDaemonResourcesRequestsMemoryEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class GetDeploymentResponseLambdasServicesItemExperimentalServicesV2BuilderConfigDaemonResourcesRequestsMemoryEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is GetDeploymentResponseLambdasServicesItemExperimentalServicesV2BuilderConfigDaemonResourcesRequestsMemoryEnum &&
+        other is
+            GetDeploymentResponseLambdasServicesItemExperimentalServicesV2BuilderConfigDaemonResourcesRequestsMemoryEnum &&
             value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val V1GI = GetDeploymentResponseLambdasServicesItemExperimentalServicesV2BuilderConfigDaemonResourcesRequestsMemoryEnum("1Gi")
+        val V1GI =
+            GetDeploymentResponseLambdasServicesItemExperimentalServicesV2BuilderConfigDaemonResourcesRequestsMemoryEnum(
+                "1Gi"
+            )
         @JvmField
-        val V2GI = GetDeploymentResponseLambdasServicesItemExperimentalServicesV2BuilderConfigDaemonResourcesRequestsMemoryEnum("2Gi")
+        val V2GI =
+            GetDeploymentResponseLambdasServicesItemExperimentalServicesV2BuilderConfigDaemonResourcesRequestsMemoryEnum(
+                "2Gi"
+            )
         @JvmField
-        val V4GI = GetDeploymentResponseLambdasServicesItemExperimentalServicesV2BuilderConfigDaemonResourcesRequestsMemoryEnum("4Gi")
+        val V4GI =
+            GetDeploymentResponseLambdasServicesItemExperimentalServicesV2BuilderConfigDaemonResourcesRequestsMemoryEnum(
+                "4Gi"
+            )
         @JvmField
-        val V8GI = GetDeploymentResponseLambdasServicesItemExperimentalServicesV2BuilderConfigDaemonResourcesRequestsMemoryEnum("8Gi")
+        val V8GI =
+            GetDeploymentResponseLambdasServicesItemExperimentalServicesV2BuilderConfigDaemonResourcesRequestsMemoryEnum(
+                "8Gi"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = GetDeploymentResponseLambdasServicesItemExperimentalServicesV2BuilderConfigDaemonResourcesRequestsMemoryEnum(value)
+        fun fromValue(value: String) =
+            GetDeploymentResponseLambdasServicesItemExperimentalServicesV2BuilderConfigDaemonResourcesRequestsMemoryEnum(
+                value
+            )
     }
 }
 
 data class GetDeploymentResponseLambdasServicesItemExperimentalServicesV2BuilderConfigDaemonResources(
-    val requests: GetDeploymentResponseLambdasServicesItemExperimentalServicesV2BuilderConfigDaemonResourcesRequests
+    val requests:
+        GetDeploymentResponseLambdasServicesItemExperimentalServicesV2BuilderConfigDaemonResourcesRequests
 ) : SdkResource()
 
-/**
- * Set when this build produces the named daemon.
- */
+/** Set when this build produces the named daemon. */
 data class GetDeploymentResponseLambdasServicesItemExperimentalServicesV2BuilderConfigDaemon(
     val entrypoint: String,
     val root: String,
     val name: String,
     val command: List<String>? = null,
-    /**
-     * Instance counts by region.
-     */
+    /** Instance counts by region. */
     val instances: Map<String, Double>? = null,
-    /**
-     * Instance counts by region.
-     */
+    /** Instance counts by region. */
     val replicas: Map<String, Double>? = null,
-    val resources: GetDeploymentResponseLambdasServicesItemExperimentalServicesV2BuilderConfigDaemonResources? = null,
-    val terminationGracePeriodSeconds: Double? = null
+    val resources:
+        GetDeploymentResponseLambdasServicesItemExperimentalServicesV2BuilderConfigDaemonResources? =
+        null,
+    val terminationGracePeriodSeconds: Double? = null,
 ) : SdkResource()
 
 data class GetDeploymentResponseLambdasServicesItemExperimentalServicesV2BuilderConfigFunctionsValueAffinity(
-    val mode: GetDeploymentResponseLambdasServicesItemExperimentalServicesV2BuilderConfigFunctionsValueAffinityModeEnum
+    val mode:
+        GetDeploymentResponseLambdasServicesItemExperimentalServicesV2BuilderConfigFunctionsValueAffinityModeEnum
 ) : SdkResource()
 
-class GetDeploymentResponseLambdasServicesItemExperimentalServicesV2BuilderConfigFunctionsValueAffinityModeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class GetDeploymentResponseLambdasServicesItemExperimentalServicesV2BuilderConfigFunctionsValueAffinityModeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is GetDeploymentResponseLambdasServicesItemExperimentalServicesV2BuilderConfigFunctionsValueAffinityModeEnum &&
+        other is
+            GetDeploymentResponseLambdasServicesItemExperimentalServicesV2BuilderConfigFunctionsValueAffinityModeEnum &&
             value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val STRICT = GetDeploymentResponseLambdasServicesItemExperimentalServicesV2BuilderConfigFunctionsValueAffinityModeEnum("strict")
+        val STRICT =
+            GetDeploymentResponseLambdasServicesItemExperimentalServicesV2BuilderConfigFunctionsValueAffinityModeEnum(
+                "strict"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = GetDeploymentResponseLambdasServicesItemExperimentalServicesV2BuilderConfigFunctionsValueAffinityModeEnum(value)
+        fun fromValue(value: String) =
+            GetDeploymentResponseLambdasServicesItemExperimentalServicesV2BuilderConfigFunctionsValueAffinityModeEnum(
+                value
+            )
     }
 }
 
 data class GetDeploymentResponseLambdasServicesItemExperimentalServicesV2BuilderConfigFunctionsValue(
-    val affinity: GetDeploymentResponseLambdasServicesItemExperimentalServicesV2BuilderConfigFunctionsValueAffinity? =
+    val affinity:
+        GetDeploymentResponseLambdasServicesItemExperimentalServicesV2BuilderConfigFunctionsValueAffinity? =
         null,
-    val architecture: GetDeploymentResponseLambdasServicesItemExperimentalServicesV2BuilderConfigFunctionsValueArchitectureEnum? =
+    val architecture:
+        GetDeploymentResponseLambdasServicesItemExperimentalServicesV2BuilderConfigFunctionsValueArchitectureEnum? =
         null,
     val excludeFiles: String? = null,
-    val experimentalTriggers: List<GetDeploymentResponseLambdasServicesExperimentalServicesV2BuilderConfigFunctionsValueExperimentalTriggersItem>? =
+    val experimentalTriggers:
+        List<
+            GetDeploymentResponseLambdasServicesExperimentalServicesV2BuilderConfigFunctionsValueExperimentalTriggersItem
+        >? =
         null,
     val functionFailoverRegions: List<String>? = null,
     val includeFiles: String? = null,
     val maxConcurrency: Double? = null,
-    val maxDuration: GetDeploymentResponseLambdasServicesItemExperimentalServicesV2BuilderConfigFunctionsValueMaxDuration? =
+    val maxDuration:
+        GetDeploymentResponseLambdasServicesItemExperimentalServicesV2BuilderConfigFunctionsValueMaxDuration? =
         null,
     val memory: Double? = null,
     val regions: List<String>? = null,
     val runtime: String? = null,
-    val supportsCancellation: Boolean? = null
+    val supportsCancellation: Boolean? = null,
 ) : SdkResource()
 
-class GetDeploymentResponseLambdasServicesItemExperimentalServicesV2BuilderConfigFunctionsValueArchitectureEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class GetDeploymentResponseLambdasServicesItemExperimentalServicesV2BuilderConfigFunctionsValueArchitectureEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is GetDeploymentResponseLambdasServicesItemExperimentalServicesV2BuilderConfigFunctionsValueArchitectureEnum &&
+        other is
+            GetDeploymentResponseLambdasServicesItemExperimentalServicesV2BuilderConfigFunctionsValueArchitectureEnum &&
             value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val ARM64 = GetDeploymentResponseLambdasServicesItemExperimentalServicesV2BuilderConfigFunctionsValueArchitectureEnum("arm64")
+        val ARM64 =
+            GetDeploymentResponseLambdasServicesItemExperimentalServicesV2BuilderConfigFunctionsValueArchitectureEnum(
+                "arm64"
+            )
         @JvmField
-        val X86_64 = GetDeploymentResponseLambdasServicesItemExperimentalServicesV2BuilderConfigFunctionsValueArchitectureEnum("x86_64")
+        val X86_64 =
+            GetDeploymentResponseLambdasServicesItemExperimentalServicesV2BuilderConfigFunctionsValueArchitectureEnum(
+                "x86_64"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = GetDeploymentResponseLambdasServicesItemExperimentalServicesV2BuilderConfigFunctionsValueArchitectureEnum(value)
+        fun fromValue(value: String) =
+            GetDeploymentResponseLambdasServicesItemExperimentalServicesV2BuilderConfigFunctionsValueArchitectureEnum(
+                value
+            )
     }
 }
 
@@ -345,326 +432,398 @@ data class GetDeploymentResponseLambdasServicesItemExperimentalServicesV2Builder
     val nodeVersion: String? = null,
     val outputDirectory: String? = null,
     val rootDirectory: String? = null,
-    val sourceFilesOutsideRootDirectory: Boolean? = null
+    val sourceFilesOutsideRootDirectory: Boolean? = null,
 ) : SdkResource()
 
 data class GetDeploymentResponseLambdasServicesItemExperimentalServicesV2BuilderConfigScheduleFunctionEntrypointsItem(
-    /**
-     * Runtime-specific entrypoint locator from `vercel.json`.
-     */
+    /** Runtime-specific entrypoint locator from `vercel.json`. */
     val entrypoint: String,
-    /**
-     * Names of the schedules that dispatch to this entrypoint, in config order.
-     */
+    /** Names of the schedules that dispatch to this entrypoint, in config order. */
     val scheduleNames: List<String>,
-    /**
-     * Project-relative source file that contains the entrypoint.
-     */
-    val sourceFile: String
+    /** Project-relative source file that contains the entrypoint. */
+    val sourceFile: String,
 ) : SdkResource()
 
-/**
- * Set when this build produces a function for schedule entrypoints.
- */
+/** Set when this build produces a function for schedule entrypoints. */
 data class GetDeploymentResponseLambdasServicesItemExperimentalServicesV2BuilderConfigScheduleFunction(
-    val entrypoints: List<GetDeploymentResponseLambdasServicesItemExperimentalServicesV2BuilderConfigScheduleFunctionEntrypointsItem>,
-    /**
-     * Function output path every schedule in this build targets.
-     */
-    val outputPath: String
+    val entrypoints:
+        List<
+            GetDeploymentResponseLambdasServicesItemExperimentalServicesV2BuilderConfigScheduleFunctionEntrypointsItem
+        >,
+    /** Function output path every schedule in this build targets. */
+    val outputPath: String,
 ) : SdkResource()
 
 data class GetDeploymentResponseLambdasServicesItemExperimentalServicesV2BuilderConfig(
     val buildCommand: String? = null,
-    /**
-     * Buildpack runtime slug (e.g. "ruby").
-     */
+    /** Buildpack runtime slug (e.g. "ruby"). */
     val buildpack: String? = null,
     val bundle: Boolean? = null,
     val bunVersion: String? = null,
-    /**
-     * Set when this build produces the named daemon.
-     */
-    val daemon: GetDeploymentResponseLambdasServicesItemExperimentalServicesV2BuilderConfigDaemon? = null,
+    /** Set when this build produces the named daemon. */
+    val daemon: GetDeploymentResponseLambdasServicesItemExperimentalServicesV2BuilderConfigDaemon? =
+        null,
     val debug: Boolean? = null,
     val devCommand: String? = null,
-    val excludeFiles: GetDeploymentResponseLambdasServicesItemExperimentalServicesV2BuilderConfigExcludeFiles? = null,
+    val excludeFiles:
+        GetDeploymentResponseLambdasServicesItemExperimentalServicesV2BuilderConfigExcludeFiles? =
+        null,
     val framework: String? = null,
-    val functions: Map<String, GetDeploymentResponseLambdasServicesItemExperimentalServicesV2BuilderConfigFunctionsValue>? =
+    val functions:
+        Map<
+            String,
+            GetDeploymentResponseLambdasServicesItemExperimentalServicesV2BuilderConfigFunctionsValue,
+        >? =
         null,
     val helpers: Boolean? = null,
     val import: Map<String, String>? = null,
-    val includeFiles: GetDeploymentResponseLambdasServicesItemExperimentalServicesV2BuilderConfigIncludeFiles? = null,
+    val includeFiles:
+        GetDeploymentResponseLambdasServicesItemExperimentalServicesV2BuilderConfigIncludeFiles? =
+        null,
     val installCommand: String? = null,
     val ldsflags: String? = null,
     val maxLambdaSize: String? = null,
     val middleware: Boolean? = null,
-    val middlewareMatcher: GetDeploymentResponseLambdasServicesItemExperimentalServicesV2BuilderConfigMiddlewareMatcher? =
+    val middlewareMatcher:
+        GetDeploymentResponseLambdasServicesItemExperimentalServicesV2BuilderConfigMiddlewareMatcher? =
         null,
-    /**
-     * Enforced runtime for explicitly configured Routing Middleware.
-     */
-    val middlewareRuntime: GetDeploymentResponseLambdasServicesItemExperimentalServicesV2BuilderConfigMiddlewareRuntimeEnum? =
+    /** Enforced runtime for explicitly configured Routing Middleware. */
+    val middlewareRuntime:
+        GetDeploymentResponseLambdasServicesItemExperimentalServicesV2BuilderConfigMiddlewareRuntimeEnum? =
         null,
     val nodeVersion: String? = null,
     val outputDirectory: String? = null,
-    val projectSettings: GetDeploymentResponseLambdasServicesItemExperimentalServicesV2BuilderConfigProjectSettings? =
+    val projectSettings:
+        GetDeploymentResponseLambdasServicesItemExperimentalServicesV2BuilderConfigProjectSettings? =
         null,
     val rust: String? = null,
-    /**
-     * Set when this build produces a function for schedule entrypoints.
-     */
-    val scheduleFunction: GetDeploymentResponseLambdasServicesItemExperimentalServicesV2BuilderConfigScheduleFunction? =
+    /** Set when this build produces a function for schedule entrypoints. */
+    val scheduleFunction:
+        GetDeploymentResponseLambdasServicesItemExperimentalServicesV2BuilderConfigScheduleFunction? =
         null,
-    /**
-     * Owning service name; scopes per-function config such as the v2beta consumer.
-     */
+    /** Owning service name; scopes per-function config such as the v2beta consumer. */
     val serviceName: String? = null,
-    val zeroConfig: Boolean? = null
+    val zeroConfig: Boolean? = null,
 ) : SdkResource()
 
-/**
- * Enforced runtime for explicitly configured Routing Middleware.
- */
-class GetDeploymentResponseLambdasServicesItemExperimentalServicesV2BuilderConfigMiddlewareRuntimeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** Enforced runtime for explicitly configured Routing Middleware. */
+class GetDeploymentResponseLambdasServicesItemExperimentalServicesV2BuilderConfigMiddlewareRuntimeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is GetDeploymentResponseLambdasServicesItemExperimentalServicesV2BuilderConfigMiddlewareRuntimeEnum &&
+        other is
+            GetDeploymentResponseLambdasServicesItemExperimentalServicesV2BuilderConfigMiddlewareRuntimeEnum &&
             value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val NODEJS = GetDeploymentResponseLambdasServicesItemExperimentalServicesV2BuilderConfigMiddlewareRuntimeEnum("nodejs")
+        val NODEJS =
+            GetDeploymentResponseLambdasServicesItemExperimentalServicesV2BuilderConfigMiddlewareRuntimeEnum(
+                "nodejs"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = GetDeploymentResponseLambdasServicesItemExperimentalServicesV2BuilderConfigMiddlewareRuntimeEnum(value)
+        fun fromValue(value: String) =
+            GetDeploymentResponseLambdasServicesItemExperimentalServicesV2BuilderConfigMiddlewareRuntimeEnum(
+                value
+            )
     }
 }
 
-/**
- * Builder selected by the resolver.
- */
+/** Builder selected by the resolver. */
 data class GetDeploymentResponseLambdasServicesItemExperimentalServicesV2Builder(
     val use: String,
     val config: GetDeploymentResponseLambdasServicesItemExperimentalServicesV2BuilderConfig? = null,
-    val src: String? = null
+    val src: String? = null,
 ) : SdkResource()
 
-/**
- * Caller-side bindings to other services.
- */
+/** Caller-side bindings to other services. */
 data class GetDeploymentResponseLambdasServicesItemExperimentalServicesV2BindingsItem(
-    /**
-     * Environment variable name that will store the generated value
-     */
+    /** Environment variable name that will store the generated value */
     val env: String,
-    /**
-     * Generated value shape, must be `"url"`.
-     */
-    val format: GetDeploymentResponseLambdasServicesItemExperimentalServicesV2BindingsItemFormatEnum,
-    /**
-     * Target service name from `services`.
-     */
+    /** Generated value shape, must be `"url"`. */
+    val format:
+        GetDeploymentResponseLambdasServicesItemExperimentalServicesV2BindingsItemFormatEnum,
+    /** Target service name from `services`. */
     val service: String,
-    /**
-     * If present, must be `"service"` for Service-to-Service HTTP bindings.
-     */
-    val type: GetDeploymentResponseLambdasServicesItemExperimentalServicesV2BindingsItemTypeEnum? = null
+    /** If present, must be `"service"` for Service-to-Service HTTP bindings. */
+    val type: GetDeploymentResponseLambdasServicesItemExperimentalServicesV2BindingsItemTypeEnum? =
+        null,
 ) : SdkResource()
 
-/**
- * Generated value shape, must be `"url"`.
- */
-class GetDeploymentResponseLambdasServicesItemExperimentalServicesV2BindingsItemFormatEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** Generated value shape, must be `"url"`. */
+class GetDeploymentResponseLambdasServicesItemExperimentalServicesV2BindingsItemFormatEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is GetDeploymentResponseLambdasServicesItemExperimentalServicesV2BindingsItemFormatEnum &&
+        other is
+            GetDeploymentResponseLambdasServicesItemExperimentalServicesV2BindingsItemFormatEnum &&
             value == other.value
+
     override fun hashCode(): Int = value.hashCode()
-    override fun toString(): String = value
 
-    companion object {
-
-        @JvmField val URL = GetDeploymentResponseLambdasServicesItemExperimentalServicesV2BindingsItemFormatEnum("url")
-
-        @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic
-        fun fromValue(value: String) = GetDeploymentResponseLambdasServicesItemExperimentalServicesV2BindingsItemFormatEnum(value)
-    }
-}
-
-/**
- * If present, must be `"service"` for Service-to-Service HTTP bindings.
- */
-class GetDeploymentResponseLambdasServicesItemExperimentalServicesV2BindingsItemTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean =
-        other is GetDeploymentResponseLambdasServicesItemExperimentalServicesV2BindingsItemTypeEnum &&
-            value == other.value
-    override fun hashCode(): Int = value.hashCode()
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val SERVICE = GetDeploymentResponseLambdasServicesItemExperimentalServicesV2BindingsItemTypeEnum("service")
+        val URL =
+            GetDeploymentResponseLambdasServicesItemExperimentalServicesV2BindingsItemFormatEnum(
+                "url"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = GetDeploymentResponseLambdasServicesItemExperimentalServicesV2BindingsItemTypeEnum(value)
+        fun fromValue(value: String) =
+            GetDeploymentResponseLambdasServicesItemExperimentalServicesV2BindingsItemFormatEnum(
+                value
+            )
+    }
+}
+
+/** If present, must be `"service"` for Service-to-Service HTTP bindings. */
+class GetDeploymentResponseLambdasServicesItemExperimentalServicesV2BindingsItemTypeEnum
+private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is
+            GetDeploymentResponseLambdasServicesItemExperimentalServicesV2BindingsItemTypeEnum &&
+            value == other.value
+
+    override fun hashCode(): Int = value.hashCode()
+
+    override fun toString(): String = value
+
+    companion object {
+
+        @JvmField
+        val SERVICE =
+            GetDeploymentResponseLambdasServicesItemExperimentalServicesV2BindingsItemTypeEnum(
+                "service"
+            )
+
+        @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+        @JvmStatic
+        fun fromValue(value: String) =
+            GetDeploymentResponseLambdasServicesItemExperimentalServicesV2BindingsItemTypeEnum(
+                value
+            )
     }
 }
 
 data class GetDeploymentResponseLambdasServicesItemExperimentalServicesV2FunctionsValueAffinity(
-    val mode: GetDeploymentResponseLambdasServicesItemExperimentalServicesV2FunctionsValueAffinityModeEnum
+    val mode:
+        GetDeploymentResponseLambdasServicesItemExperimentalServicesV2FunctionsValueAffinityModeEnum
 ) : SdkResource()
 
-class GetDeploymentResponseLambdasServicesItemExperimentalServicesV2FunctionsValueAffinityModeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class GetDeploymentResponseLambdasServicesItemExperimentalServicesV2FunctionsValueAffinityModeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is GetDeploymentResponseLambdasServicesItemExperimentalServicesV2FunctionsValueAffinityModeEnum &&
+        other is
+            GetDeploymentResponseLambdasServicesItemExperimentalServicesV2FunctionsValueAffinityModeEnum &&
             value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val STRICT = GetDeploymentResponseLambdasServicesItemExperimentalServicesV2FunctionsValueAffinityModeEnum("strict")
+        val STRICT =
+            GetDeploymentResponseLambdasServicesItemExperimentalServicesV2FunctionsValueAffinityModeEnum(
+                "strict"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = GetDeploymentResponseLambdasServicesItemExperimentalServicesV2FunctionsValueAffinityModeEnum(value)
+        fun fromValue(value: String) =
+            GetDeploymentResponseLambdasServicesItemExperimentalServicesV2FunctionsValueAffinityModeEnum(
+                value
+            )
     }
 }
 
-/**
- * Function configuration scoped to this service.
- */
+/** Function configuration scoped to this service. */
 data class GetDeploymentResponseLambdasServicesItemExperimentalServicesV2FunctionsValue(
-    val affinity: GetDeploymentResponseLambdasServicesItemExperimentalServicesV2FunctionsValueAffinity? = null,
-    val architecture: GetDeploymentResponseLambdasServicesItemExperimentalServicesV2FunctionsValueArchitectureEnum? =
+    val affinity:
+        GetDeploymentResponseLambdasServicesItemExperimentalServicesV2FunctionsValueAffinity? =
+        null,
+    val architecture:
+        GetDeploymentResponseLambdasServicesItemExperimentalServicesV2FunctionsValueArchitectureEnum? =
         null,
     val excludeFiles: String? = null,
-    val experimentalTriggers: List<GetDeploymentResponseLambdasServicesItemExperimentalServicesV2FunctionsValueExperimentalTriggersItem>? =
+    val experimentalTriggers:
+        List<
+            GetDeploymentResponseLambdasServicesItemExperimentalServicesV2FunctionsValueExperimentalTriggersItem
+        >? =
         null,
     val functionFailoverRegions: List<String>? = null,
     val includeFiles: String? = null,
     val maxConcurrency: Double? = null,
-    val maxDuration: GetDeploymentResponseLambdasServicesItemExperimentalServicesV2FunctionsValueMaxDuration? = null,
+    val maxDuration:
+        GetDeploymentResponseLambdasServicesItemExperimentalServicesV2FunctionsValueMaxDuration? =
+        null,
     val memory: Double? = null,
     val regions: List<String>? = null,
     val runtime: String? = null,
-    val supportsCancellation: Boolean? = null
+    val supportsCancellation: Boolean? = null,
 ) : SdkResource()
 
-class GetDeploymentResponseLambdasServicesItemExperimentalServicesV2FunctionsValueArchitectureEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class GetDeploymentResponseLambdasServicesItemExperimentalServicesV2FunctionsValueArchitectureEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is GetDeploymentResponseLambdasServicesItemExperimentalServicesV2FunctionsValueArchitectureEnum &&
+        other is
+            GetDeploymentResponseLambdasServicesItemExperimentalServicesV2FunctionsValueArchitectureEnum &&
             value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val ARM64 = GetDeploymentResponseLambdasServicesItemExperimentalServicesV2FunctionsValueArchitectureEnum("arm64")
+        val ARM64 =
+            GetDeploymentResponseLambdasServicesItemExperimentalServicesV2FunctionsValueArchitectureEnum(
+                "arm64"
+            )
         @JvmField
-        val X86_64 = GetDeploymentResponseLambdasServicesItemExperimentalServicesV2FunctionsValueArchitectureEnum("x86_64")
+        val X86_64 =
+            GetDeploymentResponseLambdasServicesItemExperimentalServicesV2FunctionsValueArchitectureEnum(
+                "x86_64"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = GetDeploymentResponseLambdasServicesItemExperimentalServicesV2FunctionsValueArchitectureEnum(value)
+        fun fromValue(value: String) =
+            GetDeploymentResponseLambdasServicesItemExperimentalServicesV2FunctionsValueArchitectureEnum(
+                value
+            )
     }
 }
 
 data class GetDeploymentResponseLambdasServicesItemExperimentalServicesV2HeadersItemHeadersItem(
     val key: String,
-    val value: String
+    val value: String,
 ) : SdkResource()
 
 data class GetDeploymentResponseLambdasServicesItemExperimentalServicesV2HeadersItem(
-    val headers: List<GetDeploymentResponseLambdasServicesItemExperimentalServicesV2HeadersItemHeadersItem>,
+    val headers:
+        List<GetDeploymentResponseLambdasServicesItemExperimentalServicesV2HeadersItemHeadersItem>,
     val source: String,
-    val has: List<GetDeploymentResponseLambdasServicesItemExperimentalServicesV2HeadersItemHasItem>? = null,
-    val missing: List<GetDeploymentResponseLambdasServicesItemExperimentalServicesV2HeadersItemMissingItem>? = null
+    val has:
+        List<GetDeploymentResponseLambdasServicesItemExperimentalServicesV2HeadersItemHasItem>? =
+        null,
+    val missing:
+        List<
+            GetDeploymentResponseLambdasServicesItemExperimentalServicesV2HeadersItemMissingItem
+        >? =
+        null,
 ) : SdkResource()
 
 data class GetDeploymentResponseLambdasServicesItemExperimentalServicesV2RedirectsItem(
     val destination: String,
     val source: String,
     val env: List<String>? = null,
-    val has: List<GetDeploymentResponseLambdasServicesItemExperimentalServicesV2RedirectsItemHasItem>? = null,
-    val missing: List<GetDeploymentResponseLambdasServicesItemExperimentalServicesV2RedirectsItemMissingItem>? = null,
+    val has:
+        List<GetDeploymentResponseLambdasServicesItemExperimentalServicesV2RedirectsItemHasItem>? =
+        null,
+    val missing:
+        List<
+            GetDeploymentResponseLambdasServicesItemExperimentalServicesV2RedirectsItemMissingItem
+        >? =
+        null,
     val permanent: Boolean? = null,
-    val statusCode: Double? = null
+    val statusCode: Double? = null,
 ) : SdkResource()
 
 data class GetDeploymentResponseLambdasServicesItemExperimentalServicesV2RewritesItemTransformsItem(
     val args: String,
-    val op: GetDeploymentResponseLambdasServicesItemExperimentalServicesV2RewritesItemTransformsItemOpEnum,
-    val type: GetDeploymentResponseLambdasServicesItemExperimentalServicesV2RewritesItemTransformsItemTypeEnum,
-    val env: List<String>? = null
+    val op:
+        GetDeploymentResponseLambdasServicesItemExperimentalServicesV2RewritesItemTransformsItemOpEnum,
+    val type:
+        GetDeploymentResponseLambdasServicesItemExperimentalServicesV2RewritesItemTransformsItemTypeEnum,
+    val env: List<String>? = null,
 ) : SdkResource()
 
-class GetDeploymentResponseLambdasServicesItemExperimentalServicesV2RewritesItemTransformsItemOpEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class GetDeploymentResponseLambdasServicesItemExperimentalServicesV2RewritesItemTransformsItemOpEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is GetDeploymentResponseLambdasServicesItemExperimentalServicesV2RewritesItemTransformsItemOpEnum &&
+        other is
+            GetDeploymentResponseLambdasServicesItemExperimentalServicesV2RewritesItemTransformsItemOpEnum &&
             value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val SET = GetDeploymentResponseLambdasServicesItemExperimentalServicesV2RewritesItemTransformsItemOpEnum("set")
+        val SET =
+            GetDeploymentResponseLambdasServicesItemExperimentalServicesV2RewritesItemTransformsItemOpEnum(
+                "set"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = GetDeploymentResponseLambdasServicesItemExperimentalServicesV2RewritesItemTransformsItemOpEnum(value)
+        fun fromValue(value: String) =
+            GetDeploymentResponseLambdasServicesItemExperimentalServicesV2RewritesItemTransformsItemOpEnum(
+                value
+            )
     }
 }
 
-class GetDeploymentResponseLambdasServicesItemExperimentalServicesV2RewritesItemTransformsItemTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class GetDeploymentResponseLambdasServicesItemExperimentalServicesV2RewritesItemTransformsItemTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is GetDeploymentResponseLambdasServicesItemExperimentalServicesV2RewritesItemTransformsItemTypeEnum &&
+        other is
+            GetDeploymentResponseLambdasServicesItemExperimentalServicesV2RewritesItemTransformsItemTypeEnum &&
             value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val REQUEST_PATH = GetDeploymentResponseLambdasServicesItemExperimentalServicesV2RewritesItemTransformsItemTypeEnum("request.path")
+        val REQUEST_PATH =
+            GetDeploymentResponseLambdasServicesItemExperimentalServicesV2RewritesItemTransformsItemTypeEnum(
+                "request.path"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = GetDeploymentResponseLambdasServicesItemExperimentalServicesV2RewritesItemTransformsItemTypeEnum(value)
+        fun fromValue(value: String) =
+            GetDeploymentResponseLambdasServicesItemExperimentalServicesV2RewritesItemTransformsItemTypeEnum(
+                value
+            )
     }
 }
 
 data class GetDeploymentResponseLambdasServicesItemExperimentalServicesV2RewritesItem(
-    val destination: GetDeploymentResponseLambdasServicesItemExperimentalServicesV2RewritesItemDestination,
+    val destination:
+        GetDeploymentResponseLambdasServicesItemExperimentalServicesV2RewritesItemDestination,
     val source: String,
     val env: List<String>? = null,
-    val has: List<GetDeploymentResponseLambdasServicesItemExperimentalServicesV2RewritesItemHasItem>? = null,
-    val missing: List<GetDeploymentResponseLambdasServicesItemExperimentalServicesV2RewritesItemMissingItem>? = null,
+    val has:
+        List<GetDeploymentResponseLambdasServicesItemExperimentalServicesV2RewritesItemHasItem>? =
+        null,
+    val missing:
+        List<
+            GetDeploymentResponseLambdasServicesItemExperimentalServicesV2RewritesItemMissingItem
+        >? =
+        null,
     val respectOriginCacheControl: Boolean? = null,
     val statusCode: Double? = null,
-    val transforms: List<GetDeploymentResponseLambdasServicesItemExperimentalServicesV2RewritesItemTransformsItem>? =
-        null
+    val transforms:
+        List<
+            GetDeploymentResponseLambdasServicesItemExperimentalServicesV2RewritesItemTransformsItem
+        >? =
+        null,
 ) : SdkResource()

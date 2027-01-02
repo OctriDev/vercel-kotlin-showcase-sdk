@@ -20,17 +20,18 @@ data class CreateDeploymentCheckRunResponseWithCheckIdExpectationRef(
     val invocationAttempt: Double,
     val invocationId: String,
     val jobDefinitionId: String,
-    val jobRunAttempt: Double
+    val jobRunAttempt: Double,
 ) : SdkResource()
 
 data class CreateDeploymentCheckRunResponseWithCheckIdTaskSummary(
     val failed: Double,
     val pending: Double,
     val succeeded: Double,
-    val total: Double
+    val total: Double,
 ) : SdkResource()
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class CreateDeploymentCheckRunResponseWithCheckId(
     val createdAt: Double,
     val deploymentId: String,
@@ -47,9 +48,7 @@ data class CreateDeploymentCheckRunResponseWithCheckId(
     val conclusion: CreateDeploymentCheckRunResponseWithCheckIdConclusionEnum? = null,
     val conclusionText: String? = null,
     val expectationRef: CreateDeploymentCheckRunResponseWithCheckIdExpectationRef? = null,
-    /**
-     * Latest aggregate revision applied to this check run.
-     */
+    /** Latest aggregate revision applied to this check run. */
     val expectationRevision: Double? = null,
     val externalId: String? = null,
     val externalUrl: String? = null,
@@ -58,15 +57,16 @@ data class CreateDeploymentCheckRunResponseWithCheckId(
     val requires: CreateDeploymentCheckRunResponseWithCheckIdRequiresEnum? = null,
     val startedAt: Double? = null,
     val targets: List<String>? = null,
-    val taskSummary: CreateDeploymentCheckRunResponseWithCheckIdTaskSummary? = null
+    val taskSummary: CreateDeploymentCheckRunResponseWithCheckIdTaskSummary? = null,
 ) : SdkResource(), CreateDeploymentCheckRunResponse
 
-class CreateDeploymentCheckRunResponseWithCheckIdStatusEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class CreateDeploymentCheckRunResponseWithCheckIdStatusEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is CreateDeploymentCheckRunResponseWithCheckIdStatusEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -76,70 +76,90 @@ class CreateDeploymentCheckRunResponseWithCheckIdStatusEnum private constructor(
         @JvmField val RUNNING = CreateDeploymentCheckRunResponseWithCheckIdStatusEnum("running")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CreateDeploymentCheckRunResponseWithCheckIdStatusEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CreateDeploymentCheckRunResponseWithCheckIdStatusEnum(value)
     }
 }
 
-class CreateDeploymentCheckRunResponseWithCheckIdBlocksEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class CreateDeploymentCheckRunResponseWithCheckIdBlocksEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is CreateDeploymentCheckRunResponseWithCheckIdBlocksEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val BUILD_START = CreateDeploymentCheckRunResponseWithCheckIdBlocksEnum("build-start")
-        @JvmField val DEPLOYMENT_ALIAS = CreateDeploymentCheckRunResponseWithCheckIdBlocksEnum("deployment-alias")
         @JvmField
-        val DEPLOYMENT_PROMOTION = CreateDeploymentCheckRunResponseWithCheckIdBlocksEnum("deployment-promotion")
-        @JvmField val DEPLOYMENT_START = CreateDeploymentCheckRunResponseWithCheckIdBlocksEnum("deployment-start")
+        val BUILD_START = CreateDeploymentCheckRunResponseWithCheckIdBlocksEnum("build-start")
+        @JvmField
+        val DEPLOYMENT_ALIAS =
+            CreateDeploymentCheckRunResponseWithCheckIdBlocksEnum("deployment-alias")
+        @JvmField
+        val DEPLOYMENT_PROMOTION =
+            CreateDeploymentCheckRunResponseWithCheckIdBlocksEnum("deployment-promotion")
+        @JvmField
+        val DEPLOYMENT_START =
+            CreateDeploymentCheckRunResponseWithCheckIdBlocksEnum("deployment-start")
         @JvmField val NONE = CreateDeploymentCheckRunResponseWithCheckIdBlocksEnum("none")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CreateDeploymentCheckRunResponseWithCheckIdBlocksEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CreateDeploymentCheckRunResponseWithCheckIdBlocksEnum(value)
     }
 }
 
-class CreateDeploymentCheckRunResponseWithCheckIdConclusionEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class CreateDeploymentCheckRunResponseWithCheckIdConclusionEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is CreateDeploymentCheckRunResponseWithCheckIdConclusionEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val CANCELED = CreateDeploymentCheckRunResponseWithCheckIdConclusionEnum("canceled")
+        @JvmField
+        val CANCELED = CreateDeploymentCheckRunResponseWithCheckIdConclusionEnum("canceled")
         @JvmField val FAILED = CreateDeploymentCheckRunResponseWithCheckIdConclusionEnum("failed")
         @JvmField val NEUTRAL = CreateDeploymentCheckRunResponseWithCheckIdConclusionEnum("neutral")
         @JvmField val SKIPPED = CreateDeploymentCheckRunResponseWithCheckIdConclusionEnum("skipped")
-        @JvmField val SUCCEEDED = CreateDeploymentCheckRunResponseWithCheckIdConclusionEnum("succeeded")
+        @JvmField
+        val SUCCEEDED = CreateDeploymentCheckRunResponseWithCheckIdConclusionEnum("succeeded")
         @JvmField val TIMEOUT = CreateDeploymentCheckRunResponseWithCheckIdConclusionEnum("timeout")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CreateDeploymentCheckRunResponseWithCheckIdConclusionEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            CreateDeploymentCheckRunResponseWithCheckIdConclusionEnum(value)
     }
 }
 
-class CreateDeploymentCheckRunResponseWithCheckIdRequiresEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class CreateDeploymentCheckRunResponseWithCheckIdRequiresEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is CreateDeploymentCheckRunResponseWithCheckIdRequiresEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val BUILD_READY = CreateDeploymentCheckRunResponseWithCheckIdRequiresEnum("build-ready")
-        @JvmField val DEPLOYMENT_URL = CreateDeploymentCheckRunResponseWithCheckIdRequiresEnum("deployment-url")
+        @JvmField
+        val BUILD_READY = CreateDeploymentCheckRunResponseWithCheckIdRequiresEnum("build-ready")
+        @JvmField
+        val DEPLOYMENT_URL =
+            CreateDeploymentCheckRunResponseWithCheckIdRequiresEnum("deployment-url")
         @JvmField val NONE = CreateDeploymentCheckRunResponseWithCheckIdRequiresEnum("none")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CreateDeploymentCheckRunResponseWithCheckIdRequiresEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            CreateDeploymentCheckRunResponseWithCheckIdRequiresEnum(value)
     }
 }
 
@@ -147,17 +167,18 @@ data class CreateDeploymentCheckRunResponseWithoutCheckIdExpectationRef(
     val invocationAttempt: Double,
     val invocationId: String,
     val jobDefinitionId: String,
-    val jobRunAttempt: Double
+    val jobRunAttempt: Double,
 ) : SdkResource()
 
 data class CreateDeploymentCheckRunResponseWithoutCheckIdTaskSummary(
     val failed: Double,
     val pending: Double,
     val succeeded: Double,
-    val total: Double
+    val total: Double,
 ) : SdkResource()
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class CreateDeploymentCheckRunResponseWithoutCheckId(
     val createdAt: Double,
     val deploymentId: String,
@@ -173,9 +194,7 @@ data class CreateDeploymentCheckRunResponseWithoutCheckId(
     val conclusion: CreateDeploymentCheckRunResponseWithoutCheckIdConclusionEnum? = null,
     val conclusionText: String? = null,
     val expectationRef: CreateDeploymentCheckRunResponseWithoutCheckIdExpectationRef? = null,
-    /**
-     * Latest aggregate revision applied to this check run.
-     */
+    /** Latest aggregate revision applied to this check run. */
     val expectationRevision: Double? = null,
     val externalId: String? = null,
     val externalUrl: String? = null,
@@ -184,88 +203,117 @@ data class CreateDeploymentCheckRunResponseWithoutCheckId(
     val requires: CreateDeploymentCheckRunResponseWithoutCheckIdRequiresEnum? = null,
     val startedAt: Double? = null,
     val targets: List<String>? = null,
-    val taskSummary: CreateDeploymentCheckRunResponseWithoutCheckIdTaskSummary? = null
+    val taskSummary: CreateDeploymentCheckRunResponseWithoutCheckIdTaskSummary? = null,
 ) : SdkResource(), CreateDeploymentCheckRunResponse
 
-class CreateDeploymentCheckRunResponseWithoutCheckIdStatusEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class CreateDeploymentCheckRunResponseWithoutCheckIdStatusEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is CreateDeploymentCheckRunResponseWithoutCheckIdStatusEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val COMPLETED = CreateDeploymentCheckRunResponseWithoutCheckIdStatusEnum("completed")
+        @JvmField
+        val COMPLETED = CreateDeploymentCheckRunResponseWithoutCheckIdStatusEnum("completed")
         @JvmField val QUEUED = CreateDeploymentCheckRunResponseWithoutCheckIdStatusEnum("queued")
         @JvmField val RUNNING = CreateDeploymentCheckRunResponseWithoutCheckIdStatusEnum("running")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CreateDeploymentCheckRunResponseWithoutCheckIdStatusEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            CreateDeploymentCheckRunResponseWithoutCheckIdStatusEnum(value)
     }
 }
 
-class CreateDeploymentCheckRunResponseWithoutCheckIdBlocksEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class CreateDeploymentCheckRunResponseWithoutCheckIdBlocksEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is CreateDeploymentCheckRunResponseWithoutCheckIdBlocksEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val BUILD_START = CreateDeploymentCheckRunResponseWithoutCheckIdBlocksEnum("build-start")
-        @JvmField val DEPLOYMENT_ALIAS = CreateDeploymentCheckRunResponseWithoutCheckIdBlocksEnum("deployment-alias")
         @JvmField
-        val DEPLOYMENT_PROMOTION = CreateDeploymentCheckRunResponseWithoutCheckIdBlocksEnum("deployment-promotion")
-        @JvmField val DEPLOYMENT_START = CreateDeploymentCheckRunResponseWithoutCheckIdBlocksEnum("deployment-start")
+        val BUILD_START = CreateDeploymentCheckRunResponseWithoutCheckIdBlocksEnum("build-start")
+        @JvmField
+        val DEPLOYMENT_ALIAS =
+            CreateDeploymentCheckRunResponseWithoutCheckIdBlocksEnum("deployment-alias")
+        @JvmField
+        val DEPLOYMENT_PROMOTION =
+            CreateDeploymentCheckRunResponseWithoutCheckIdBlocksEnum("deployment-promotion")
+        @JvmField
+        val DEPLOYMENT_START =
+            CreateDeploymentCheckRunResponseWithoutCheckIdBlocksEnum("deployment-start")
         @JvmField val NONE = CreateDeploymentCheckRunResponseWithoutCheckIdBlocksEnum("none")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CreateDeploymentCheckRunResponseWithoutCheckIdBlocksEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            CreateDeploymentCheckRunResponseWithoutCheckIdBlocksEnum(value)
     }
 }
 
-class CreateDeploymentCheckRunResponseWithoutCheckIdConclusionEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class CreateDeploymentCheckRunResponseWithoutCheckIdConclusionEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is CreateDeploymentCheckRunResponseWithoutCheckIdConclusionEnum && value == other.value
+        other is CreateDeploymentCheckRunResponseWithoutCheckIdConclusionEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val CANCELED = CreateDeploymentCheckRunResponseWithoutCheckIdConclusionEnum("canceled")
-        @JvmField val FAILED = CreateDeploymentCheckRunResponseWithoutCheckIdConclusionEnum("failed")
-        @JvmField val NEUTRAL = CreateDeploymentCheckRunResponseWithoutCheckIdConclusionEnum("neutral")
-        @JvmField val SKIPPED = CreateDeploymentCheckRunResponseWithoutCheckIdConclusionEnum("skipped")
-        @JvmField val SUCCEEDED = CreateDeploymentCheckRunResponseWithoutCheckIdConclusionEnum("succeeded")
-        @JvmField val TIMEOUT = CreateDeploymentCheckRunResponseWithoutCheckIdConclusionEnum("timeout")
+        @JvmField
+        val CANCELED = CreateDeploymentCheckRunResponseWithoutCheckIdConclusionEnum("canceled")
+        @JvmField
+        val FAILED = CreateDeploymentCheckRunResponseWithoutCheckIdConclusionEnum("failed")
+        @JvmField
+        val NEUTRAL = CreateDeploymentCheckRunResponseWithoutCheckIdConclusionEnum("neutral")
+        @JvmField
+        val SKIPPED = CreateDeploymentCheckRunResponseWithoutCheckIdConclusionEnum("skipped")
+        @JvmField
+        val SUCCEEDED = CreateDeploymentCheckRunResponseWithoutCheckIdConclusionEnum("succeeded")
+        @JvmField
+        val TIMEOUT = CreateDeploymentCheckRunResponseWithoutCheckIdConclusionEnum("timeout")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CreateDeploymentCheckRunResponseWithoutCheckIdConclusionEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            CreateDeploymentCheckRunResponseWithoutCheckIdConclusionEnum(value)
     }
 }
 
-class CreateDeploymentCheckRunResponseWithoutCheckIdRequiresEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class CreateDeploymentCheckRunResponseWithoutCheckIdRequiresEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is CreateDeploymentCheckRunResponseWithoutCheckIdRequiresEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val BUILD_READY = CreateDeploymentCheckRunResponseWithoutCheckIdRequiresEnum("build-ready")
-        @JvmField val DEPLOYMENT_URL = CreateDeploymentCheckRunResponseWithoutCheckIdRequiresEnum("deployment-url")
+        @JvmField
+        val BUILD_READY = CreateDeploymentCheckRunResponseWithoutCheckIdRequiresEnum("build-ready")
+        @JvmField
+        val DEPLOYMENT_URL =
+            CreateDeploymentCheckRunResponseWithoutCheckIdRequiresEnum("deployment-url")
         @JvmField val NONE = CreateDeploymentCheckRunResponseWithoutCheckIdRequiresEnum("none")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CreateDeploymentCheckRunResponseWithoutCheckIdRequiresEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            CreateDeploymentCheckRunResponseWithoutCheckIdRequiresEnum(value)
     }
 }
 
@@ -279,188 +327,239 @@ sealed interface CreateDeploymentCheckRunResponse {
         ): CreateDeploymentCheckRunResponse {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val ownedType = CreateDeploymentCheckRunResponseOwnedTypes.firstOrNull {
-                (keys, _) -> keys.any(node::has)
-            }?.second
-            val objectTypes: List<Class<out CreateDeploymentCheckRunResponse>> = listOf(
-                CreateDeploymentCheckRunResponseWithCheckId::class.java,
-                CreateDeploymentCheckRunResponseWithoutCheckId::class.java
-            )
-            dev.octri.showcase.vercel.sdkObjectBranch(
-                mapper,
-                node,
-                listOfNotNull(ownedType) + objectTypes
-            )?.let { return it }
+            val ownedType =
+                CreateDeploymentCheckRunResponseOwnedTypes.firstOrNull { (keys, _) ->
+                        keys.any(node::has)
+                    }
+                    ?.second
+            val objectTypes: List<Class<out CreateDeploymentCheckRunResponse>> =
+                listOf(
+                    CreateDeploymentCheckRunResponseWithCheckId::class.java,
+                    CreateDeploymentCheckRunResponseWithoutCheckId::class.java,
+                )
+            dev.octri.showcase.vercel
+                .sdkObjectBranch(
+                    mapper,
+                    node,
+                    listOfNotNull(ownedType) + objectTypes,
+                )
+                ?.let {
+                    return it
+                }
             return when {
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    CreateDeploymentCheckRunResponse::class.java,
-                    "no CreateDeploymentCheckRunResponse branch accepts this payload")
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        CreateDeploymentCheckRunResponse::class.java,
+                        "no CreateDeploymentCheckRunResponse branch accepts this payload",
+                    )
             }
         }
     }
 }
 
-internal val CreateDeploymentCheckRunResponseOwnedTypes: List<Pair<List<String>, Class<out CreateDeploymentCheckRunResponse>>> =
-    listOf(
-    listOf("checkId") to CreateDeploymentCheckRunResponseWithCheckId::class.java,
-)
+internal val CreateDeploymentCheckRunResponseOwnedTypes:
+    List<Pair<List<String>, Class<out CreateDeploymentCheckRunResponse>>> =
+    listOf(listOf("checkId") to CreateDeploymentCheckRunResponseWithCheckId::class.java)
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class CreateDeploymentCheckRunResponseWithCheckIdSourceIntegration(
     val integrationConfigurationId: String,
     val integrationId: String,
     val kind: CreateDeploymentCheckRunResponseWithCheckIdSourceIntegrationKindEnum,
     val externalResourceId: String? = null,
-    val resourceId: String? = null
+    val resourceId: String? = null,
 ) : SdkResource(), CreateDeploymentCheckRunResponseWithCheckIdSource
 
-class CreateDeploymentCheckRunResponseWithCheckIdSourceIntegrationKindEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class CreateDeploymentCheckRunResponseWithCheckIdSourceIntegrationKindEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is CreateDeploymentCheckRunResponseWithCheckIdSourceIntegrationKindEnum && value == other.value
+        other is CreateDeploymentCheckRunResponseWithCheckIdSourceIntegrationKindEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val INTEGRATION = CreateDeploymentCheckRunResponseWithCheckIdSourceIntegrationKindEnum("integration")
+        @JvmField
+        val INTEGRATION =
+            CreateDeploymentCheckRunResponseWithCheckIdSourceIntegrationKindEnum("integration")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = CreateDeploymentCheckRunResponseWithCheckIdSourceIntegrationKindEnum(value)
+        fun fromValue(value: String) =
+            CreateDeploymentCheckRunResponseWithCheckIdSourceIntegrationKindEnum(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class CreateDeploymentCheckRunResponseWithCheckIdSourceWebhook(
     val kind: CreateDeploymentCheckRunResponseWithCheckIdSourceWebhookKindEnum,
-    val webhookId: String? = null
+    val webhookId: String? = null,
 ) : SdkResource(), CreateDeploymentCheckRunResponseWithCheckIdSource
 
-class CreateDeploymentCheckRunResponseWithCheckIdSourceWebhookKindEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class CreateDeploymentCheckRunResponseWithCheckIdSourceWebhookKindEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is CreateDeploymentCheckRunResponseWithCheckIdSourceWebhookKindEnum && value == other.value
+        other is CreateDeploymentCheckRunResponseWithCheckIdSourceWebhookKindEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val WEBHOOK = CreateDeploymentCheckRunResponseWithCheckIdSourceWebhookKindEnum("webhook")
+        @JvmField
+        val WEBHOOK = CreateDeploymentCheckRunResponseWithCheckIdSourceWebhookKindEnum("webhook")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = CreateDeploymentCheckRunResponseWithCheckIdSourceWebhookKindEnum(value)
+        fun fromValue(value: String) =
+            CreateDeploymentCheckRunResponseWithCheckIdSourceWebhookKindEnum(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class CreateDeploymentCheckRunResponseWithCheckIdSourceGitProvider(
     val externalCheckName: String,
     val kind: CreateDeploymentCheckRunResponseWithCheckIdSourceGitProviderKindEnum,
-    val provider: CreateDeploymentCheckRunResponseWithCheckIdSourceGitProviderProviderEnum
+    val provider: CreateDeploymentCheckRunResponseWithCheckIdSourceGitProviderProviderEnum,
 ) : SdkResource(), CreateDeploymentCheckRunResponseWithCheckIdSource
 
-class CreateDeploymentCheckRunResponseWithCheckIdSourceGitProviderKindEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class CreateDeploymentCheckRunResponseWithCheckIdSourceGitProviderKindEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is CreateDeploymentCheckRunResponseWithCheckIdSourceGitProviderKindEnum && value == other.value
+        other is CreateDeploymentCheckRunResponseWithCheckIdSourceGitProviderKindEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val GIT_PROVIDER = CreateDeploymentCheckRunResponseWithCheckIdSourceGitProviderKindEnum("git-provider")
+        val GIT_PROVIDER =
+            CreateDeploymentCheckRunResponseWithCheckIdSourceGitProviderKindEnum("git-provider")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = CreateDeploymentCheckRunResponseWithCheckIdSourceGitProviderKindEnum(value)
+        fun fromValue(value: String) =
+            CreateDeploymentCheckRunResponseWithCheckIdSourceGitProviderKindEnum(value)
     }
 }
 
-class CreateDeploymentCheckRunResponseWithCheckIdSourceGitProviderProviderEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class CreateDeploymentCheckRunResponseWithCheckIdSourceGitProviderProviderEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is CreateDeploymentCheckRunResponseWithCheckIdSourceGitProviderProviderEnum && value == other.value
+        other is CreateDeploymentCheckRunResponseWithCheckIdSourceGitProviderProviderEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val BITBUCKET = CreateDeploymentCheckRunResponseWithCheckIdSourceGitProviderProviderEnum("bitbucket")
-        @JvmField val GITHUB = CreateDeploymentCheckRunResponseWithCheckIdSourceGitProviderProviderEnum("github")
-        @JvmField val GITLAB = CreateDeploymentCheckRunResponseWithCheckIdSourceGitProviderProviderEnum("gitlab")
+        @JvmField
+        val BITBUCKET =
+            CreateDeploymentCheckRunResponseWithCheckIdSourceGitProviderProviderEnum("bitbucket")
+        @JvmField
+        val GITHUB =
+            CreateDeploymentCheckRunResponseWithCheckIdSourceGitProviderProviderEnum("github")
+        @JvmField
+        val GITLAB =
+            CreateDeploymentCheckRunResponseWithCheckIdSourceGitProviderProviderEnum("gitlab")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = CreateDeploymentCheckRunResponseWithCheckIdSourceGitProviderProviderEnum(value)
+        fun fromValue(value: String) =
+            CreateDeploymentCheckRunResponseWithCheckIdSourceGitProviderProviderEnum(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class CreateDeploymentCheckRunResponseWithCheckIdSourceVercelNativeCheck(
-    val origin: CreateDeploymentCheckRunResponseWithCheckIdSourceVercelNativeCheckOriginEnum? = null,
-    val subKind: CreateDeploymentCheckRunResponseWithCheckIdSourceVercelNativeCheckSubKindEnum? = null
+    val origin: CreateDeploymentCheckRunResponseWithCheckIdSourceVercelNativeCheckOriginEnum? =
+        null,
+    val subKind: CreateDeploymentCheckRunResponseWithCheckIdSourceVercelNativeCheckSubKindEnum? =
+        null,
 ) : SdkResource(), CreateDeploymentCheckRunResponseWithCheckIdSource
 
-class CreateDeploymentCheckRunResponseWithCheckIdSourceVercelNativeCheckOriginEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class CreateDeploymentCheckRunResponseWithCheckIdSourceVercelNativeCheckOriginEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is CreateDeploymentCheckRunResponseWithCheckIdSourceVercelNativeCheckOriginEnum && value == other.value
+        other is CreateDeploymentCheckRunResponseWithCheckIdSourceVercelNativeCheckOriginEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
-    override fun toString(): String = value
 
-    companion object {
-
-        @JvmField val API = CreateDeploymentCheckRunResponseWithCheckIdSourceVercelNativeCheckOriginEnum("api")
-        @JvmField
-        val PLATFORM = CreateDeploymentCheckRunResponseWithCheckIdSourceVercelNativeCheckOriginEnum("platform")
-
-        @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic
-        fun fromValue(value: String) = CreateDeploymentCheckRunResponseWithCheckIdSourceVercelNativeCheckOriginEnum(value)
-    }
-}
-
-class CreateDeploymentCheckRunResponseWithCheckIdSourceVercelNativeCheckSubKindEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean =
-        other is CreateDeploymentCheckRunResponseWithCheckIdSourceVercelNativeCheckSubKindEnum && value == other.value
-    override fun hashCode(): Int = value.hashCode()
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val VERCEL_NATIVE_CHECK = CreateDeploymentCheckRunResponseWithCheckIdSourceVercelNativeCheckSubKindEnum("vercel-native-check")
+        val API =
+            CreateDeploymentCheckRunResponseWithCheckIdSourceVercelNativeCheckOriginEnum("api")
+        @JvmField
+        val PLATFORM =
+            CreateDeploymentCheckRunResponseWithCheckIdSourceVercelNativeCheckOriginEnum("platform")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = CreateDeploymentCheckRunResponseWithCheckIdSourceVercelNativeCheckSubKindEnum(value)
+        fun fromValue(value: String) =
+            CreateDeploymentCheckRunResponseWithCheckIdSourceVercelNativeCheckOriginEnum(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+class CreateDeploymentCheckRunResponseWithCheckIdSourceVercelNativeCheckSubKindEnum
+private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is CreateDeploymentCheckRunResponseWithCheckIdSourceVercelNativeCheckSubKindEnum &&
+            value == other.value
+
+    override fun hashCode(): Int = value.hashCode()
+
+    override fun toString(): String = value
+
+    companion object {
+
+        @JvmField
+        val VERCEL_NATIVE_CHECK =
+            CreateDeploymentCheckRunResponseWithCheckIdSourceVercelNativeCheckSubKindEnum(
+                "vercel-native-check"
+            )
+
+        @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+        @JvmStatic
+        fun fromValue(value: String) =
+            CreateDeploymentCheckRunResponseWithCheckIdSourceVercelNativeCheckSubKindEnum(value)
+    }
+}
+
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class CreateDeploymentCheckRunResponseWithCheckIdSourceApi(
     val origin: CreateDeploymentCheckRunResponseWithCheckIdSourceApiOriginEnum,
     val selection: CreateDeploymentCheckRunResponseWithCheckIdSourceApiSelection,
-    val subKind: CreateDeploymentCheckRunResponseWithCheckIdSourceApiSubKindEnum
+    val subKind: CreateDeploymentCheckRunResponseWithCheckIdSourceApiSubKindEnum,
 ) : SdkResource(), CreateDeploymentCheckRunResponseWithCheckIdSource
 
-class CreateDeploymentCheckRunResponseWithCheckIdSourceApiOriginEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class CreateDeploymentCheckRunResponseWithCheckIdSourceApiOriginEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is CreateDeploymentCheckRunResponseWithCheckIdSourceApiOriginEnum && value == other.value
+        other is CreateDeploymentCheckRunResponseWithCheckIdSourceApiOriginEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -468,25 +567,32 @@ class CreateDeploymentCheckRunResponseWithCheckIdSourceApiOriginEnum private con
         @JvmField val API = CreateDeploymentCheckRunResponseWithCheckIdSourceApiOriginEnum("api")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CreateDeploymentCheckRunResponseWithCheckIdSourceApiOriginEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            CreateDeploymentCheckRunResponseWithCheckIdSourceApiOriginEnum(value)
     }
 }
 
-class CreateDeploymentCheckRunResponseWithCheckIdSourceApiSubKindEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class CreateDeploymentCheckRunResponseWithCheckIdSourceApiSubKindEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is CreateDeploymentCheckRunResponseWithCheckIdSourceApiSubKindEnum && value == other.value
+        other is CreateDeploymentCheckRunResponseWithCheckIdSourceApiSubKindEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val VERCEL_CI_CHECK = CreateDeploymentCheckRunResponseWithCheckIdSourceApiSubKindEnum("vercel-ci-check")
+        val VERCEL_CI_CHECK =
+            CreateDeploymentCheckRunResponseWithCheckIdSourceApiSubKindEnum("vercel-ci-check")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CreateDeploymentCheckRunResponseWithCheckIdSourceApiSubKindEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            CreateDeploymentCheckRunResponseWithCheckIdSourceApiSubKindEnum(value)
     }
 }
 
@@ -500,50 +606,65 @@ sealed interface CreateDeploymentCheckRunResponseWithCheckIdSource {
         ): CreateDeploymentCheckRunResponseWithCheckIdSource {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val ownedType = CreateDeploymentCheckRunResponseWithCheckIdSourceOwnedTypes.firstOrNull {
-                (keys, _) -> keys.any(node::has)
-            }?.second
-            val objectTypes: List<Class<out CreateDeploymentCheckRunResponseWithCheckIdSource>> = listOf(
-                CreateDeploymentCheckRunResponseWithCheckIdSourceIntegration::class.java,
-                CreateDeploymentCheckRunResponseWithCheckIdSourceWebhook::class.java,
-                CreateDeploymentCheckRunResponseWithCheckIdSourceGitProvider::class.java,
-                CreateDeploymentCheckRunResponseWithCheckIdSourceVercelNativeCheck::class.java,
-                CreateDeploymentCheckRunResponseWithCheckIdSourceApi::class.java
-            )
-            dev.octri.showcase.vercel.sdkObjectBranch(
-                mapper,
-                node,
-                listOfNotNull(ownedType) + objectTypes
-            )?.let { return it }
+            val ownedType =
+                CreateDeploymentCheckRunResponseWithCheckIdSourceOwnedTypes.firstOrNull { (keys, _)
+                        ->
+                        keys.any(node::has)
+                    }
+                    ?.second
+            val objectTypes: List<Class<out CreateDeploymentCheckRunResponseWithCheckIdSource>> =
+                listOf(
+                    CreateDeploymentCheckRunResponseWithCheckIdSourceIntegration::class.java,
+                    CreateDeploymentCheckRunResponseWithCheckIdSourceWebhook::class.java,
+                    CreateDeploymentCheckRunResponseWithCheckIdSourceGitProvider::class.java,
+                    CreateDeploymentCheckRunResponseWithCheckIdSourceVercelNativeCheck::class.java,
+                    CreateDeploymentCheckRunResponseWithCheckIdSourceApi::class.java,
+                )
+            dev.octri.showcase.vercel
+                .sdkObjectBranch(
+                    mapper,
+                    node,
+                    listOfNotNull(ownedType) + objectTypes,
+                )
+                ?.let {
+                    return it
+                }
             return when {
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    CreateDeploymentCheckRunResponseWithCheckIdSource::class.java,
-                    "no CreateDeploymentCheckRunResponseWithCheckIdSource branch accepts this payload")
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        CreateDeploymentCheckRunResponseWithCheckIdSource::class.java,
+                        "no CreateDeploymentCheckRunResponseWithCheckIdSource branch accepts this payload",
+                    )
             }
         }
     }
 }
 
-internal val CreateDeploymentCheckRunResponseWithCheckIdSourceOwnedTypes: List<Pair<List<String>, Class<out CreateDeploymentCheckRunResponseWithCheckIdSource>>> =
+internal val CreateDeploymentCheckRunResponseWithCheckIdSourceOwnedTypes:
+    List<Pair<List<String>, Class<out CreateDeploymentCheckRunResponseWithCheckIdSource>>> =
     listOf(
-    listOf(
-        "externalResourceId",
-        "integrationConfigurationId",
-        "integrationId",
-        "resourceId"
-    ) to CreateDeploymentCheckRunResponseWithCheckIdSourceIntegration::class.java,
-    listOf("webhookId") to CreateDeploymentCheckRunResponseWithCheckIdSourceWebhook::class.java,
-    listOf("externalCheckName", "provider") to CreateDeploymentCheckRunResponseWithCheckIdSourceGitProvider::class.java,
-    listOf("selection") to CreateDeploymentCheckRunResponseWithCheckIdSourceApi::class.java,
-)
+        listOf(
+            "externalResourceId",
+            "integrationConfigurationId",
+            "integrationId",
+            "resourceId",
+        ) to CreateDeploymentCheckRunResponseWithCheckIdSourceIntegration::class.java,
+        listOf("webhookId") to CreateDeploymentCheckRunResponseWithCheckIdSourceWebhook::class.java,
+        listOf("externalCheckName", "provider") to
+            CreateDeploymentCheckRunResponseWithCheckIdSourceGitProvider::class.java,
+        listOf("selection") to CreateDeploymentCheckRunResponseWithCheckIdSourceApi::class.java,
+    )
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class CreateDeploymentCheckRunResponseWithCheckIdSourceApiSelectionInvocation(
     val kind: CreateDeploymentCheckRunResponseWithCheckIdSourceApiSelectionInvocationKindEnum
 ) : SdkResource(), CreateDeploymentCheckRunResponseWithCheckIdSourceApiSelection
 
-enum class CreateDeploymentCheckRunResponseWithCheckIdSourceApiSelectionInvocationKindEnum(@JsonValue val value: String) {
+enum class CreateDeploymentCheckRunResponseWithCheckIdSourceApiSelectionInvocationKindEnum(
+    @JsonValue val value: String
+) {
     INVOCATION("invocation");
 
     override fun toString() = value
@@ -551,17 +672,21 @@ enum class CreateDeploymentCheckRunResponseWithCheckIdSourceApiSelectionInvocati
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class CreateDeploymentCheckRunResponseWithCheckIdSourceApiSelectionDeployment(
     val kind: CreateDeploymentCheckRunResponseWithCheckIdSourceApiSelectionDeploymentKindEnum
 ) : SdkResource(), CreateDeploymentCheckRunResponseWithCheckIdSourceApiSelection
 
-enum class CreateDeploymentCheckRunResponseWithCheckIdSourceApiSelectionDeploymentKindEnum(@JsonValue val value: String) {
+enum class CreateDeploymentCheckRunResponseWithCheckIdSourceApiSelectionDeploymentKindEnum(
+    @JsonValue val value: String
+) {
     DEPLOYMENT("deployment");
 
     override fun toString() = value
@@ -569,18 +694,22 @@ enum class CreateDeploymentCheckRunResponseWithCheckIdSourceApiSelectionDeployme
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class CreateDeploymentCheckRunResponseWithCheckIdSourceApiSelectionJob(
     val job: String,
-    val kind: CreateDeploymentCheckRunResponseWithCheckIdSourceApiSelectionJobKindEnum
+    val kind: CreateDeploymentCheckRunResponseWithCheckIdSourceApiSelectionJobKindEnum,
 ) : SdkResource(), CreateDeploymentCheckRunResponseWithCheckIdSourceApiSelection
 
-enum class CreateDeploymentCheckRunResponseWithCheckIdSourceApiSelectionJobKindEnum(@JsonValue val value: String) {
+enum class CreateDeploymentCheckRunResponseWithCheckIdSourceApiSelectionJobKindEnum(
+    @JsonValue val value: String
+) {
     JOB("job");
 
     override fun toString() = value
@@ -588,40 +717,50 @@ enum class CreateDeploymentCheckRunResponseWithCheckIdSourceApiSelectionJobKindE
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class CreateDeploymentCheckRunResponseWithCheckIdSourceApiSelectionTurborepo(
     val filters: List<String>,
     val job: CreateDeploymentCheckRunResponseWithCheckIdSourceApiSelectionTurborepoJobEnum,
     val kind: CreateDeploymentCheckRunResponseWithCheckIdSourceApiSelectionTurborepoKindEnum,
     val task: String,
-    val failIfNoMatch: Boolean? = null
+    val failIfNoMatch: Boolean? = null,
 ) : SdkResource(), CreateDeploymentCheckRunResponseWithCheckIdSourceApiSelection
 
-class CreateDeploymentCheckRunResponseWithCheckIdSourceApiSelectionTurborepoJobEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class CreateDeploymentCheckRunResponseWithCheckIdSourceApiSelectionTurborepoJobEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is CreateDeploymentCheckRunResponseWithCheckIdSourceApiSelectionTurborepoJobEnum && value == other.value
+        other is CreateDeploymentCheckRunResponseWithCheckIdSourceApiSelectionTurborepoJobEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val TURBOREPO = CreateDeploymentCheckRunResponseWithCheckIdSourceApiSelectionTurborepoJobEnum("Turborepo")
+        val TURBOREPO =
+            CreateDeploymentCheckRunResponseWithCheckIdSourceApiSelectionTurborepoJobEnum(
+                "Turborepo"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = CreateDeploymentCheckRunResponseWithCheckIdSourceApiSelectionTurborepoJobEnum(value)
+        fun fromValue(value: String) =
+            CreateDeploymentCheckRunResponseWithCheckIdSourceApiSelectionTurborepoJobEnum(value)
     }
 }
 
-enum class CreateDeploymentCheckRunResponseWithCheckIdSourceApiSelectionTurborepoKindEnum(@JsonValue val value: String) {
+enum class CreateDeploymentCheckRunResponseWithCheckIdSourceApiSelectionTurborepoKindEnum(
+    @JsonValue val value: String
+) {
     TURBOREPO("turborepo");
 
     override fun toString() = value
@@ -629,8 +768,9 @@ enum class CreateDeploymentCheckRunResponseWithCheckIdSourceApiSelectionTurborep
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
@@ -638,30 +778,36 @@ enum class CreateDeploymentCheckRunResponseWithCheckIdSourceApiSelectionTurborep
 @JsonSubTypes(
     JsonSubTypes.Type(
         value = CreateDeploymentCheckRunResponseWithCheckIdSourceApiSelectionInvocation::class,
-        name = "invocation"
+        name = "invocation",
     ),
     JsonSubTypes.Type(
         value = CreateDeploymentCheckRunResponseWithCheckIdSourceApiSelectionDeployment::class,
-        name = "deployment"
+        name = "deployment",
     ),
-    JsonSubTypes.Type(value = CreateDeploymentCheckRunResponseWithCheckIdSourceApiSelectionJob::class, name = "job"),
+    JsonSubTypes.Type(
+        value = CreateDeploymentCheckRunResponseWithCheckIdSourceApiSelectionJob::class,
+        name = "job",
+    ),
     JsonSubTypes.Type(
         value = CreateDeploymentCheckRunResponseWithCheckIdSourceApiSelectionTurborepo::class,
-        name = "turborepo"
-    )
+        name = "turborepo",
+    ),
 )
 sealed interface CreateDeploymentCheckRunResponseWithCheckIdSourceApiSelection
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class CreateDeploymentCheckRunResponseWithoutCheckIdSourceConfig(
     val invocationId: String,
     val jobDefinitionId: String,
     val origin: CreateDeploymentCheckRunResponseWithoutCheckIdSourceConfigOriginEnum,
     val subKind: CreateDeploymentCheckRunResponseWithoutCheckIdSourceConfigSubKindEnum,
-    val invocationAttempt: Double? = null
+    val invocationAttempt: Double? = null,
 ) : SdkResource(), CreateDeploymentCheckRunResponseWithoutCheckIdSource
 
-enum class CreateDeploymentCheckRunResponseWithoutCheckIdSourceConfigOriginEnum(@JsonValue val value: String) {
+enum class CreateDeploymentCheckRunResponseWithoutCheckIdSourceConfigOriginEnum(
+    @JsonValue val value: String
+) {
     CONFIG("config");
 
     override fun toString() = value
@@ -669,7 +815,8 @@ enum class CreateDeploymentCheckRunResponseWithoutCheckIdSourceConfigOriginEnum(
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }

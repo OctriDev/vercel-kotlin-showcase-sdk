@@ -22,26 +22,25 @@ data class AiGatewayBudget(
     val quotaEntityId: String,
     val refreshPeriod: AiGatewayBudgetRefreshPeriodEnum,
     /**
-     * The native Vercel id of the scoped entity. Team/project ids already carry their prefix, so this equals
-     * `quotaEntityId` (`team_…` / `prj_…`); for the api-key scope it is the api key id (the `api_key_id_` prefix
-     * stripped).
+     * The native Vercel id of the scoped entity. Team/project ids already carry their prefix, so
+     * this equals `quotaEntityId` (`team_…` / `prj_…`); for the api-key scope it is the api key id
+     * (the `api_key_id_` prefix stripped).
      */
     val scopeId: String,
     val scopeType: AiGatewayBudgetScopeTypeEnum,
     val updatedAt: Double,
     val alertThresholds: List<Double>? = null,
     val name: String? = null,
-    /**
-     * Set when the row is inherited from the team's budget default.
-     */
-    val source: AiGatewayBudgetSourceEnum? = null
+    /** Set when the row is inherited from the team's budget default. */
+    val source: AiGatewayBudgetSourceEnum? = null,
 ) : SdkResource()
 
-class AiGatewayBudgetRefreshPeriodEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is AiGatewayBudgetRefreshPeriodEnum && value == other.value
+class AiGatewayBudgetRefreshPeriodEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is AiGatewayBudgetRefreshPeriodEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -52,15 +51,17 @@ class AiGatewayBudgetRefreshPeriodEnum private constructor(
         @JvmField val WEEKLY = AiGatewayBudgetRefreshPeriodEnum("weekly")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = AiGatewayBudgetRefreshPeriodEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = AiGatewayBudgetRefreshPeriodEnum(value)
     }
 }
 
-class AiGatewayBudgetScopeTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is AiGatewayBudgetScopeTypeEnum && value == other.value
+class AiGatewayBudgetScopeTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is AiGatewayBudgetScopeTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -71,18 +72,18 @@ class AiGatewayBudgetScopeTypeEnum private constructor(
         @JvmField val USER = AiGatewayBudgetScopeTypeEnum("user")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = AiGatewayBudgetScopeTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = AiGatewayBudgetScopeTypeEnum(value)
     }
 }
 
-/**
- * Set when the row is inherited from the team's budget default.
- */
-class AiGatewayBudgetSourceEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is AiGatewayBudgetSourceEnum && value == other.value
+/** Set when the row is inherited from the team's budget default. */
+class AiGatewayBudgetSourceEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is AiGatewayBudgetSourceEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -90,7 +91,8 @@ class AiGatewayBudgetSourceEnum private constructor(
         @JvmField val DEFAULT = AiGatewayBudgetSourceEnum("default")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = AiGatewayBudgetSourceEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = AiGatewayBudgetSourceEnum(value)
     }
 }
 
@@ -101,14 +103,16 @@ data class AiGatewayBudgetDefault(
     val refreshPeriod: AiGatewayBudgetDefaultRefreshPeriodEnum,
     val scopeType: AiGatewayBudgetDefaultScopeTypeEnum,
     val updatedAt: Double,
-    val alertThresholds: List<Double>? = null
+    val alertThresholds: List<Double>? = null,
 ) : SdkResource()
 
-class AiGatewayBudgetDefaultRefreshPeriodEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is AiGatewayBudgetDefaultRefreshPeriodEnum && value == other.value
+class AiGatewayBudgetDefaultRefreshPeriodEnum
+private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is AiGatewayBudgetDefaultRefreshPeriodEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -119,15 +123,17 @@ class AiGatewayBudgetDefaultRefreshPeriodEnum private constructor(
         @JvmField val WEEKLY = AiGatewayBudgetDefaultRefreshPeriodEnum("weekly")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = AiGatewayBudgetDefaultRefreshPeriodEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = AiGatewayBudgetDefaultRefreshPeriodEnum(value)
     }
 }
 
-class AiGatewayBudgetDefaultScopeTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is AiGatewayBudgetDefaultScopeTypeEnum && value == other.value
+class AiGatewayBudgetDefaultScopeTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is AiGatewayBudgetDefaultScopeTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -138,38 +144,44 @@ class AiGatewayBudgetDefaultScopeTypeEnum private constructor(
         @JvmField val USER = AiGatewayBudgetDefaultScopeTypeEnum("user")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = AiGatewayBudgetDefaultScopeTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = AiGatewayBudgetDefaultScopeTypeEnum(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class AiGatewayEvaluationFallbackConditionWithConfidenceBelow(
     val confidenceBelow: Double,
-    val question: String? = null
+    val question: String? = null,
 ) : SdkResource(), AiGatewayEvaluationFallbackCondition
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class AiGatewayEvaluationFallbackConditionWithProbabilityBetween(
     val probabilityBetween: List<Double>,
-    val question: String? = null
+    val question: String? = null,
 ) : SdkResource(), AiGatewayEvaluationFallbackCondition
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class AiGatewayEvaluationFallbackConditionWithAny(
     val any: List<AiGatewayEvaluationFallbackCondition>
 ) : SdkResource(), AiGatewayEvaluationFallbackCondition
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class AiGatewayEvaluationFallbackConditionWithAll(
     val all: List<AiGatewayEvaluationFallbackCondition>
 ) : SdkResource(), AiGatewayEvaluationFallbackCondition
 
 data class AiGatewayEvaluationFallbackConditionWithAtLeastAtLeast(
     val conditions: List<AiGatewayEvaluationFallbackCondition>,
-    val count: Double
+    val count: Double,
 ) : SdkResource()
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class AiGatewayEvaluationFallbackConditionWithAtLeast(
     val atLeast: AiGatewayEvaluationFallbackConditionWithAtLeastAtLeast
 ) : SdkResource(), AiGatewayEvaluationFallbackCondition
@@ -180,7 +192,7 @@ data class AiGatewayEvaluationFallbackConditionWithAtLeast(
     JsonSubTypes.Type(value = AiGatewayEvaluationFallbackConditionWithProbabilityBetween::class),
     JsonSubTypes.Type(value = AiGatewayEvaluationFallbackConditionWithAny::class),
     JsonSubTypes.Type(value = AiGatewayEvaluationFallbackConditionWithAll::class),
-    JsonSubTypes.Type(value = AiGatewayEvaluationFallbackConditionWithAtLeast::class)
+    JsonSubTypes.Type(value = AiGatewayEvaluationFallbackConditionWithAtLeast::class),
 )
 sealed interface AiGatewayEvaluationFallbackCondition
 
@@ -190,16 +202,14 @@ typealias AiGatewayRouterSelectorOptionBag = Map<String, Any>
 
 data class AiGatewayRuleAction(
     val reason: String? = null,
-    val rewriteModel: String? = null
+    val rewriteModel: String? = null,
 ) : SdkResource()
 
-data class AiGatewayRuleMatch(
-    val model: String? = null
-) : SdkResource()
+data class AiGatewayRuleMatch(val model: String? = null) : SdkResource()
 
 /**
- * Public response shape for AI Gateway routing rules. Used so OpenAPI generation can avoid ElectroDB's recursive
- * EntityItem types.
+ * Public response shape for AI Gateway routing rules. Used so OpenAPI generation can avoid
+ * ElectroDB's recursive EntityItem types.
  */
 data class AiGatewayRule(
     val createdAt: Double,
@@ -213,14 +223,15 @@ data class AiGatewayRule(
     val deleted: Boolean? = null,
     val description: String? = null,
     val match: AiGatewayRuleMatch? = null,
-    val updatedBy: String? = null
+    val updatedBy: String? = null,
 ) : SdkResource()
 
-class AiGatewayRuleTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is AiGatewayRuleTypeEnum && value == other.value
+class AiGatewayRuleTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is AiGatewayRuleTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -229,82 +240,68 @@ class AiGatewayRuleTypeEnum private constructor(
         @JvmField val REWRITE = AiGatewayRuleTypeEnum("rewrite")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = AiGatewayRuleTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = AiGatewayRuleTypeEnum(value)
     }
 }
 
-/**
- * Per-provider region overrides keyed by provider slug.
- */
+/** Per-provider region overrides keyed by provider slug. */
 data class AiGatewayVirtualModelConfigInferenceRegionProvidersValue(
-    /**
-     * Geo zone (e.g. "us", "eu").
-     */
+    /** Geo zone (e.g. "us", "eu"). */
     val geoRegion: String? = null,
-    /**
-     * Provider-specific region identifier.
-     */
+    /** Provider-specific region identifier. */
     val providerRegion: String? = null,
-    /**
-     * Pin scope: `specific` (one provider region), `zone` (geo zone), or `global`.
-     */
-    val scope: AiGatewayVirtualModelConfigInferenceRegionProvidersValueScopeEnum? = null
+    /** Pin scope: `specific` (one provider region), `zone` (geo zone), or `global`. */
+    val scope: AiGatewayVirtualModelConfigInferenceRegionProvidersValueScopeEnum? = null,
 ) : SdkResource()
 
-/**
- * Pin scope: `specific` (one provider region), `zone` (geo zone), or `global`.
- */
-class AiGatewayVirtualModelConfigInferenceRegionProvidersValueScopeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** Pin scope: `specific` (one provider region), `zone` (geo zone), or `global`. */
+class AiGatewayVirtualModelConfigInferenceRegionProvidersValueScopeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is AiGatewayVirtualModelConfigInferenceRegionProvidersValueScopeEnum && value == other.value
+        other is AiGatewayVirtualModelConfigInferenceRegionProvidersValueScopeEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val GLOBAL = AiGatewayVirtualModelConfigInferenceRegionProvidersValueScopeEnum("global")
-        @JvmField val SPECIFIC = AiGatewayVirtualModelConfigInferenceRegionProvidersValueScopeEnum("specific")
-        @JvmField val ZONE = AiGatewayVirtualModelConfigInferenceRegionProvidersValueScopeEnum("zone")
+        @JvmField
+        val GLOBAL = AiGatewayVirtualModelConfigInferenceRegionProvidersValueScopeEnum("global")
+        @JvmField
+        val SPECIFIC = AiGatewayVirtualModelConfigInferenceRegionProvidersValueScopeEnum("specific")
+        @JvmField
+        val ZONE = AiGatewayVirtualModelConfigInferenceRegionProvidersValueScopeEnum("zone")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = AiGatewayVirtualModelConfigInferenceRegionProvidersValueScopeEnum(value)
+        fun fromValue(value: String) =
+            AiGatewayVirtualModelConfigInferenceRegionProvidersValueScopeEnum(value)
     }
 }
 
-/**
- * Region pinned on the VMC for system-credential routing (alias/router only).
- */
+/** Region pinned on the VMC for system-credential routing (alias/router only). */
 data class AiGatewayVirtualModelConfigInferenceRegion(
-    /**
-     * Geo zone (e.g. "us", "eu").
-     */
+    /** Geo zone (e.g. "us", "eu"). */
     val geoRegion: String? = null,
-    /**
-     * Provider-specific region identifier.
-     */
+    /** Provider-specific region identifier. */
     val providerRegion: String? = null,
-    /**
-     * Per-provider region overrides keyed by provider slug.
-     */
+    /** Per-provider region overrides keyed by provider slug. */
     val providers: Map<String, AiGatewayVirtualModelConfigInferenceRegionProvidersValue?>? = null,
-    /**
-     * Pin scope: `specific` (one provider region), `zone` (geo zone), or `global`.
-     */
-    val scope: AiGatewayVirtualModelConfigInferenceRegionScopeEnum? = null
+    /** Pin scope: `specific` (one provider region), `zone` (geo zone), or `global`. */
+    val scope: AiGatewayVirtualModelConfigInferenceRegionScopeEnum? = null,
 ) : SdkResource()
 
-/**
- * Pin scope: `specific` (one provider region), `zone` (geo zone), or `global`.
- */
-class AiGatewayVirtualModelConfigInferenceRegionScopeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** Pin scope: `specific` (one provider region), `zone` (geo zone), or `global`. */
+class AiGatewayVirtualModelConfigInferenceRegionScopeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is AiGatewayVirtualModelConfigInferenceRegionScopeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -314,20 +311,16 @@ class AiGatewayVirtualModelConfigInferenceRegionScopeEnum private constructor(
         @JvmField val ZONE = AiGatewayVirtualModelConfigInferenceRegionScopeEnum("zone")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = AiGatewayVirtualModelConfigInferenceRegionScopeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = AiGatewayVirtualModelConfigInferenceRegionScopeEnum(value)
     }
 }
 
-/**
- * Per-request provider timeouts in ms, keyed by provider slug for BYOK credentials.
- */
-data class AiGatewayVirtualModelConfigProviderTimeouts(
-    val byok: Map<String, Double>? = null
-) : SdkResource()
+/** Per-request provider timeouts in ms, keyed by provider slug for BYOK credentials. */
+data class AiGatewayVirtualModelConfigProviderTimeouts(val byok: Map<String, Double>? = null) :
+    SdkResource()
 
-/**
- * For kind=router: option slices keyed by selector name; each selector owns its slice's shape.
- */
+/** For kind=router: option slices keyed by selector name; each selector owns its slice's shape. */
 data class AiGatewayVirtualModelConfigSelectorOptions(
     /**
      * For kind=router: option slices keyed by selector name; each selector owns its slice's shape.
@@ -340,162 +333,96 @@ data class AiGatewayVirtualModelConfigSelectorOptions(
     /**
      * For kind=router: option slices keyed by selector name; each selector owns its slice's shape.
      */
-    val ttft: AiGatewayRouterSelectorOptionBag? = null
+    val ttft: AiGatewayRouterSelectorOptionBag? = null,
 ) : SdkResource()
 
-/**
- * Active and archived router configurations owned by the authenticated team.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Active and archived router configurations owned by the authenticated team. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 class AiGatewayVirtualModelConfig(
-    /**
-     * Creation timestamp (epoch ms).
-     */
+    /** Creation timestamp (epoch ms). */
     val createdAt: Double,
-    /**
-     * Whether this VMC is soft-deleted.
-     */
+    /** Whether this VMC is soft-deleted. */
     val deleted: Boolean,
-    /**
-     * VMC kind: alias, relay, or router.
-     */
+    /** VMC kind: alias, relay, or router. */
     val kind: String,
-    /**
-     * Team (owner) that owns this VMC.
-     */
+    /** Team (owner) that owns this VMC. */
     val ownerId: String,
-    /**
-     * UI lifecycle status: draft, active, or archived.
-     */
+    /** UI lifecycle status: draft, active, or archived. */
     val status: String,
-    /**
-     * Last update timestamp (epoch ms).
-     */
+    /** Last update timestamp (epoch ms). */
     val updatedAt: Double,
-    /**
-     * Client-facing alias used as the model slug in Gateway calls.
-     */
+    /** Client-facing alias used as the model slug in Gateway calls. */
     val virtualModelSlug: String,
-    /**
-     * Allow fallback from fast to standard providers on failure.
-     */
+    /** Allow fallback from fast to standard providers on failure. */
     val allowFallbackFromFast: Boolean? = null,
-    /**
-     * For kind=relay: URL the gateway forwards requests to as a transparent proxy.
-     */
+    /** For kind=relay: URL the gateway forwards requests to as a transparent proxy. */
     val baseUrl: String? = null,
-    /**
-     * BYOK credential IDs allowed for this VMC.
-     */
+    /** BYOK credential IDs allowed for this VMC. */
     val byokCredentialIds: List<String>? = null,
-    /**
-     * Use caching if available.
-     */
+    /** Use caching if available. */
     val caching: AiGatewayVirtualModelConfigCachingEnum? = null,
-    /**
-     * User or app id that created this VMC.
-     */
+    /** User or app id that created this VMC. */
     val createdBy: String? = null,
-    /**
-     * Optional description for UI.
-     */
+    /** Optional description for UI. */
     val description: String? = null,
-    /**
-     * Only use providers that will not train on your prompts.
-     */
+    /** Only use providers that will not train on your prompts. */
     val disallowPromptTraining: Boolean? = null,
-    /**
-     * Human-readable name for UI.
-     */
+    /** Human-readable name for UI. */
     val displayName: String? = null,
-    /**
-     * Limit providers to those with these features.
-     */
+    /** Limit providers to those with these features. */
     val has: List<AiGatewayVirtualModelConfigHasItemEnum>? = null,
-    /**
-     * Only use HIPAA-compliant providers.
-     */
+    /** Only use HIPAA-compliant providers. */
     val hipaaCompliant: Boolean? = null,
-    /**
-     * Region pinned on the VMC for system-credential routing (alias/router only).
-     */
+    /** Region pinned on the VMC for system-credential routing (alias/router only). */
     val inferenceRegion: AiGatewayVirtualModelConfigInferenceRegion? = null,
-    /**
-     * The concrete model-provider instance this VMC resolves to.
-     */
+    /** The concrete model-provider instance this VMC resolves to. */
     val instanceId: String? = null,
     /**
-     * For kind=router: ordered candidates, bare slugs/references or `{ slug, ...attributes }`. For kind=alias: ordered
-     * fallback model slugs, optionally led by one conditional `{ model, when }` entry, used when the primary model's
-     * answers match `when`.
+     * For kind=router: ordered candidates, bare slugs/references or `{ slug, ...attributes }`. For
+     * kind=alias: ordered fallback model slugs, optionally led by one conditional `{ model, when }`
+     * entry, used when the primary model's answers match `when`.
      */
     val models: List<AiGatewayVirtualModelConfigModelsItem>? = null,
-    /**
-     * Canonical model slug this VMC maps to (e.g. "creator/model"). Not used by kind=router.
-     */
+    /** Canonical model slug this VMC maps to (e.g. "creator/model"). Not used by kind=router. */
     val modelSlug: String? = null,
-    /**
-     * Observability tags attached to requests through this VMC.
-     */
+    /** Observability tags attached to requests through this VMC. */
     val observabilityTags: List<String>? = null,
-    /**
-     * Restrict routing to only these providers.
-     */
+    /** Restrict routing to only these providers. */
     val providerOnly: List<String>? = null,
-    /**
-     * Arbitrary per-provider AI SDK options, keyed by gateway provider slug.
-     */
+    /** Arbitrary per-provider AI SDK options, keyed by gateway provider slug. */
     val providerOptions: Map<String, AiGatewayProviderOptionBag>? = null,
-    /**
-     * Ordered list of providers to try as fallbacks on failure.
-     */
+    /** Ordered list of providers to try as fallbacks on failure. */
     val providerOrder: List<String>? = null,
-    /**
-     * Per-request provider timeouts in ms, keyed by provider slug for BYOK credentials.
-     */
+    /** Per-request provider timeouts in ms, keyed by provider slug for BYOK credentials. */
     val providerTimeouts: AiGatewayVirtualModelConfigProviderTimeouts? = null,
-    /**
-     * For kind=router: how to order candidates. Absent means declared order.
-     */
+    /** For kind=router: how to order candidates. Absent means declared order. */
     val selector: AiGatewayVirtualModelConfigSelectorEnum? = null,
     /**
      * For kind=router: option slices keyed by selector name; each selector owns its slice's shape.
      */
     val selectorOptions: AiGatewayVirtualModelConfigSelectorOptions? = null,
-    /**
-     * Service tier for providers that support it.
-     */
+    /** Service tier for providers that support it. */
     val serviceTier: AiGatewayVirtualModelConfigServiceTierEnum? = null,
-    /**
-     * Rank eligible providers by an attribute.
-     */
+    /** Rank eligible providers by an attribute. */
     val sort: AiGatewayVirtualModelConfigSortEnum? = null,
-    /**
-     * Only use fastest providers with short timeouts.
-     */
+    /** Only use fastest providers with short timeouts. */
     val speed: AiGatewayVirtualModelConfigSpeedEnum? = null,
-    /**
-     * User or app id that last updated this VMC.
-     */
+    /** User or app id that last updated this VMC. */
     val updatedBy: String? = null,
-    /**
-     * Visibility in listings: public, internal, or stealth.
-     */
+    /** Visibility in listings: public, internal, or stealth. */
     val visibility: String? = null,
-    /**
-     * Only use providers with zero data retention.
-     */
-    val zeroDataRetention: Boolean? = null
+    /** Only use providers with zero data retention. */
+    val zeroDataRetention: Boolean? = null,
 ) : SdkResource(), GetAiGatewayVirtualModelConfigResponse
 
-/**
- * Use caching if available.
- */
-class AiGatewayVirtualModelConfigCachingEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is AiGatewayVirtualModelConfigCachingEnum && value == other.value
+/** Use caching if available. */
+class AiGatewayVirtualModelConfigCachingEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is AiGatewayVirtualModelConfigCachingEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -503,41 +430,43 @@ class AiGatewayVirtualModelConfigCachingEnum private constructor(
         @JvmField val AUTO = AiGatewayVirtualModelConfigCachingEnum("auto")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = AiGatewayVirtualModelConfigCachingEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = AiGatewayVirtualModelConfigCachingEnum(value)
     }
 }
 
-/**
- * Limit providers to those with these features.
- */
-class AiGatewayVirtualModelConfigHasItemEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is AiGatewayVirtualModelConfigHasItemEnum && value == other.value
+/** Limit providers to those with these features. */
+class AiGatewayVirtualModelConfigHasItemEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is AiGatewayVirtualModelConfigHasItemEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField val IMPLICIT_CACHING = AiGatewayVirtualModelConfigHasItemEnum("implicit-caching")
         @JvmField val REASONING = AiGatewayVirtualModelConfigHasItemEnum("reasoning")
-        @JvmField val STRUCTURED_OUTPUT = AiGatewayVirtualModelConfigHasItemEnum("structured-output")
+        @JvmField
+        val STRUCTURED_OUTPUT = AiGatewayVirtualModelConfigHasItemEnum("structured-output")
         @JvmField val TOOL_USE = AiGatewayVirtualModelConfigHasItemEnum("tool-use")
         @JvmField val VISION = AiGatewayVirtualModelConfigHasItemEnum("vision")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = AiGatewayVirtualModelConfigHasItemEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = AiGatewayVirtualModelConfigHasItemEnum(value)
     }
 }
 
-/**
- * For kind=router: how to order candidates. Absent means declared order.
- */
-class AiGatewayVirtualModelConfigSelectorEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is AiGatewayVirtualModelConfigSelectorEnum && value == other.value
+/** For kind=router: how to order candidates. Absent means declared order. */
+class AiGatewayVirtualModelConfigSelectorEnum
+private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is AiGatewayVirtualModelConfigSelectorEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -547,19 +476,19 @@ class AiGatewayVirtualModelConfigSelectorEnum private constructor(
         @JvmField val TTFT = AiGatewayVirtualModelConfigSelectorEnum("ttft")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = AiGatewayVirtualModelConfigSelectorEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = AiGatewayVirtualModelConfigSelectorEnum(value)
     }
 }
 
-/**
- * Service tier for providers that support it.
- */
-class AiGatewayVirtualModelConfigServiceTierEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** Service tier for providers that support it. */
+class AiGatewayVirtualModelConfigServiceTierEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is AiGatewayVirtualModelConfigServiceTierEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -569,18 +498,18 @@ class AiGatewayVirtualModelConfigServiceTierEnum private constructor(
         @JvmField val PRIORITY = AiGatewayVirtualModelConfigServiceTierEnum("priority")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = AiGatewayVirtualModelConfigServiceTierEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = AiGatewayVirtualModelConfigServiceTierEnum(value)
     }
 }
 
-/**
- * Rank eligible providers by an attribute.
- */
-class AiGatewayVirtualModelConfigSortEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is AiGatewayVirtualModelConfigSortEnum && value == other.value
+/** Rank eligible providers by an attribute. */
+class AiGatewayVirtualModelConfigSortEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is AiGatewayVirtualModelConfigSortEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -593,18 +522,18 @@ class AiGatewayVirtualModelConfigSortEnum private constructor(
         @JvmField val TTFT = AiGatewayVirtualModelConfigSortEnum("ttft")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = AiGatewayVirtualModelConfigSortEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = AiGatewayVirtualModelConfigSortEnum(value)
     }
 }
 
-/**
- * Only use fastest providers with short timeouts.
- */
-class AiGatewayVirtualModelConfigSpeedEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is AiGatewayVirtualModelConfigSpeedEnum && value == other.value
+/** Only use fastest providers with short timeouts. */
+class AiGatewayVirtualModelConfigSpeedEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is AiGatewayVirtualModelConfigSpeedEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -612,6 +541,7 @@ class AiGatewayVirtualModelConfigSpeedEnum private constructor(
         @JvmField val FAST = AiGatewayVirtualModelConfigSpeedEnum("fast")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = AiGatewayVirtualModelConfigSpeedEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = AiGatewayVirtualModelConfigSpeedEnum(value)
     }
 }

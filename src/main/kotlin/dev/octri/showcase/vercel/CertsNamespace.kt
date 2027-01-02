@@ -5,8 +5,9 @@ package dev.octri.showcase.vercel
 
 class CertsNamespace(private val clientConfig: ClientConfig) {
     /**
-     * Retrieves a certificate by its identifier. Use `teamId` or `slug` to specify the team context for the request.
-     * The response includes the certificate's common names, renewal setting, and creation and expiration timestamps.
+     * Retrieves a certificate by its identifier. Use `teamId` or `slug` to specify the team context
+     * for the request. The response includes the certificate's common names, renewal setting, and
+     * creation and expiration timestamps.
      *
      * Get cert by id
      */
@@ -14,14 +15,20 @@ class CertsNamespace(private val clientConfig: ClientConfig) {
         id: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.vercel.methods.Certs.GetCertByIdResponse {
-        return dev.octri.showcase.vercel.methods.Certs.getCertById(clientConfig, id, teamId, slug, options)
+        return dev.octri.showcase.vercel.methods.Certs.getCertById(
+            clientConfig,
+            id,
+            teamId,
+            slug,
+            options,
+        )
     }
 
     /**
-     * Deletes a certificate identified by its certificate ID. Use `teamId` or `slug` to scope the request to a team.
-     * The response object confirms the removal.
+     * Deletes a certificate identified by its certificate ID. Use `teamId` or `slug` to scope the
+     * request to a team. The response object confirms the removal.
      *
      * Remove cert
      */
@@ -29,29 +36,36 @@ class CertsNamespace(private val clientConfig: ClientConfig) {
         id: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Map<String, Any> {
-        return dev.octri.showcase.vercel.methods.Certs.removeCert(clientConfig, id, teamId, slug, options)
+        return dev.octri.showcase.vercel.methods.Certs.removeCert(
+            clientConfig,
+            id,
+            teamId,
+            slug,
+            options,
+        )
     }
 
     /**
-     * Lists certificates available to the authenticated user or team. Use `teamId` or `slug` to scope the request to a
-     * team. The response includes certificate details and pagination information.
+     * Lists certificates available to the authenticated user or team. Use `teamId` or `slug` to
+     * scope the request to a team. The response includes certificate details and pagination
+     * information.
      *
      * Get certs
      */
     suspend fun get(
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.vercel.methods.Certs.GetCertsResponse {
         return dev.octri.showcase.vercel.methods.Certs.getCerts(clientConfig, teamId, slug, options)
     }
 
     /**
-     * Issues a new certificate for the common names you provide. Supply `cns` to specify the common names for which the
-     * certificate should be issued. The response includes the certificate identifier, common names, and certificate
-     * dates.
+     * Issues a new certificate for the common names you provide. Supply `cns` to specify the common
+     * names for which the certificate should be issued. The response includes the certificate
+     * identifier, common names, and certificate dates.
      *
      * Issue a new cert
      */
@@ -59,15 +73,21 @@ class CertsNamespace(private val clientConfig: ClientConfig) {
         teamId: String? = null,
         slug: String? = null,
         cns: List<String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.vercel.methods.Certs.IssueCertResponse {
-        return dev.octri.showcase.vercel.methods.Certs.issueCert(clientConfig, teamId, slug, cns, options)
+        return dev.octri.showcase.vercel.methods.Certs.issueCert(
+            clientConfig,
+            teamId,
+            slug,
+            cns,
+            options,
+        )
     }
 
     /**
-     * Uploads a certificate using its certificate authority, key, and certificate data. Provide `ca`, `key`, and `cert`
-     * in the request body; you can also set `skipValidation` to control certificate validation. The response includes
-     * the uploaded certificate details.
+     * Uploads a certificate using its certificate authority, key, and certificate data. Provide
+     * `ca`, `key`, and `cert` in the request body; you can also set `skipValidation` to control
+     * certificate validation. The response includes the uploaded certificate details.
      *
      * Upload a cert
      */
@@ -78,7 +98,7 @@ class CertsNamespace(private val clientConfig: ClientConfig) {
         teamId: String? = null,
         slug: String? = null,
         skipValidation: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.vercel.methods.Certs.UploadCertResponse {
         return dev.octri.showcase.vercel.methods.Certs.uploadCert(
             clientConfig,
@@ -88,19 +108,24 @@ class CertsNamespace(private val clientConfig: ClientConfig) {
             teamId,
             slug,
             skipValidation,
-            options
+            options,
         )
     }
 
-    /** These operations, each returning its [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * These operations, each returning its [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun withRawResponse(): WithRawResponse = WithRawResponse(clientConfig)
 
-    /** The operations of [CertsNamespace], returning the [SdkResponse] envelope around each result. */
+    /**
+     * The operations of [CertsNamespace], returning the [SdkResponse] envelope around each result.
+     */
     class WithRawResponse internal constructor(private val clientConfig: ClientConfig) {
         /**
-         * Retrieves a certificate by its identifier. Use `teamId` or `slug` to specify the team context for the
-         * request. The response includes the certificate's common names, renewal setting, and creation and expiration
-         * timestamps.
+         * Retrieves a certificate by its identifier. Use `teamId` or `slug` to specify the team
+         * context for the request. The response includes the certificate's common names, renewal
+         * setting, and creation and expiration timestamps.
          *
          * Get cert by id
          */
@@ -108,20 +133,20 @@ class CertsNamespace(private val clientConfig: ClientConfig) {
             id: String,
             teamId: String? = null,
             slug: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<dev.octri.showcase.vercel.methods.Certs.GetCertByIdResponse> {
             return dev.octri.showcase.vercel.methods.Certs.getCertByIdWithRawResponse(
                 clientConfig,
                 id,
                 teamId,
                 slug,
-                options
+                options,
             )
         }
 
         /**
-         * Deletes a certificate identified by its certificate ID. Use `teamId` or `slug` to scope the request to a
-         * team. The response object confirms the removal.
+         * Deletes a certificate identified by its certificate ID. Use `teamId` or `slug` to scope
+         * the request to a team. The response object confirms the removal.
          *
          * Remove cert
          */
@@ -129,35 +154,41 @@ class CertsNamespace(private val clientConfig: ClientConfig) {
             id: String,
             teamId: String? = null,
             slug: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Map<String, Any>> {
             return dev.octri.showcase.vercel.methods.Certs.removeCertWithRawResponse(
                 clientConfig,
                 id,
                 teamId,
                 slug,
-                options
+                options,
             )
         }
 
         /**
-         * Lists certificates available to the authenticated user or team. Use `teamId` or `slug` to scope the request
-         * to a team. The response includes certificate details and pagination information.
+         * Lists certificates available to the authenticated user or team. Use `teamId` or `slug` to
+         * scope the request to a team. The response includes certificate details and pagination
+         * information.
          *
          * Get certs
          */
         suspend fun get(
             teamId: String? = null,
             slug: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<dev.octri.showcase.vercel.methods.Certs.GetCertsResponse> {
-            return dev.octri.showcase.vercel.methods.Certs.getCertsWithRawResponse(clientConfig, teamId, slug, options)
+            return dev.octri.showcase.vercel.methods.Certs.getCertsWithRawResponse(
+                clientConfig,
+                teamId,
+                slug,
+                options,
+            )
         }
 
         /**
-         * Issues a new certificate for the common names you provide. Supply `cns` to specify the common names for which
-         * the certificate should be issued. The response includes the certificate identifier, common names, and
-         * certificate dates.
+         * Issues a new certificate for the common names you provide. Supply `cns` to specify the
+         * common names for which the certificate should be issued. The response includes the
+         * certificate identifier, common names, and certificate dates.
          *
          * Issue a new cert
          */
@@ -165,21 +196,21 @@ class CertsNamespace(private val clientConfig: ClientConfig) {
             teamId: String? = null,
             slug: String? = null,
             cns: List<String>? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<dev.octri.showcase.vercel.methods.Certs.IssueCertResponse> {
             return dev.octri.showcase.vercel.methods.Certs.issueCertWithRawResponse(
                 clientConfig,
                 teamId,
                 slug,
                 cns,
-                options
+                options,
             )
         }
 
         /**
-         * Uploads a certificate using its certificate authority, key, and certificate data. Provide `ca`, `key`, and
-         * `cert` in the request body; you can also set `skipValidation` to control certificate validation. The response
-         * includes the uploaded certificate details.
+         * Uploads a certificate using its certificate authority, key, and certificate data. Provide
+         * `ca`, `key`, and `cert` in the request body; you can also set `skipValidation` to control
+         * certificate validation. The response includes the uploaded certificate details.
          *
          * Upload a cert
          */
@@ -190,7 +221,7 @@ class CertsNamespace(private val clientConfig: ClientConfig) {
             teamId: String? = null,
             slug: String? = null,
             skipValidation: Boolean? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<dev.octri.showcase.vercel.methods.Certs.UploadCertResponse> {
             return dev.octri.showcase.vercel.methods.Certs.uploadCertWithRawResponse(
                 clientConfig,
@@ -200,9 +231,8 @@ class CertsNamespace(private val clientConfig: ClientConfig) {
                 teamId,
                 slug,
                 skipValidation,
-                options
+                options,
             )
         }
-
     }
 }

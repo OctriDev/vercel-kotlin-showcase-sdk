@@ -16,44 +16,28 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import com.fasterxml.jackson.databind.exc.MismatchedInputException
 import dev.octri.showcase.vercel.SdkResource
 
-/**
- * A deployment file tree entry
- */
+/** A deployment file tree entry */
 data class FileTree(
-    /**
-     * The file "mode" indicating file type and permissions.
-     */
+    /** The file "mode" indicating file type and permissions. */
     val mode: Double,
-    /**
-     * The name of the file tree entry
-     */
+    /** The name of the file tree entry */
     val name: String,
-    /**
-     * String indicating the type of file tree entry.
-     */
+    /** String indicating the type of file tree entry. */
     val type: FileTreeTypeEnum,
-    /**
-     * The list of children files of the directory (only valid for the `directory` type)
-     */
+    /** The list of children files of the directory (only valid for the `directory` type) */
     val children: List<FileTree>? = null,
-    /**
-     * The content-type of the file (only valid for the `file` type)
-     */
+    /** The content-type of the file (only valid for the `file` type) */
     val contentType: String? = null,
-    /**
-     * The unique identifier of the file (only valid for the `file` type)
-     */
-    val uid: String? = null
+    /** The unique identifier of the file (only valid for the `file` type) */
+    val uid: String? = null,
 ) : SdkResource()
 
-/**
- * String indicating the type of file tree entry.
- */
-class FileTreeTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** String indicating the type of file tree entry. */
+class FileTreeTypeEnum private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean = other is FileTreeTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -66,7 +50,8 @@ class FileTreeTypeEnum private constructor(
         @JvmField val SYMLINK = FileTreeTypeEnum("symlink")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = FileTreeTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = FileTreeTypeEnum(value)
     }
 }
 
@@ -81,48 +66,70 @@ sealed interface FlagJSONValue {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                node.isNumber -> DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
-                node.isArray -> ListValue(mapper.convertValue(node, object : TypeReference<List<FlagJSONValue?>>() {}))
-                node.isObject -> MapValue(
-                    mapper.convertValue(node, object : TypeReference<Map<String, FlagJSONValue?>>() {})
-                )
-                node.isBoolean -> BooleanValue(mapper.convertValue(node, object : TypeReference<Boolean>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser, FlagJSONValue::class.java, "no FlagJSONValue branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                node.isNumber ->
+                    DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
+                node.isArray ->
+                    ListValue(
+                        mapper.convertValue(node, object : TypeReference<List<FlagJSONValue?>>() {})
+                    )
+                node.isObject ->
+                    MapValue(
+                        mapper.convertValue(
+                            node,
+                            object : TypeReference<Map<String, FlagJSONValue?>>() {},
+                        )
+                    )
+                node.isBoolean ->
+                    BooleanValue(mapper.convertValue(node, object : TypeReference<Boolean>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        FlagJSONValue::class.java,
+                        "no FlagJSONValue branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class StringValue(@get:JsonValue val value: String) : FlagJSONValue
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class DoubleValue(@get:JsonValue val value: Double) : FlagJSONValue
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class ListValue(@get:JsonValue val value: List<FlagJSONValue?>) : FlagJSONValue
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class MapValue(@get:JsonValue val value: Map<String, FlagJSONValue?>) : FlagJSONValue
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class BooleanValue(@get:JsonValue val value: Boolean) : FlagJSONValue
 
     companion object {
         fun of(value: String): FlagJSONValue = StringValue(value)
+
         fun of(value: Double): FlagJSONValue = DoubleValue(value)
+
         fun of(value: List<FlagJSONValue?>): FlagJSONValue = ListValue(value)
+
         fun of(value: Map<String, FlagJSONValue?>): FlagJSONValue = MapValue(value)
+
         fun of(value: Boolean): FlagJSONValue = BooleanValue(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class UploadFileResponseObject(
-    /**
-     * Array of URLs where the file was updated
-     */
+    /** Array of URLs where the file was updated */
     val urls: List<String>
 ) : SdkResource(), UploadFileResponse
 
@@ -136,7 +143,8 @@ sealed interface UploadFileResponse {
         ): UploadFileResponse {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val objectTypes: List<Class<out UploadFileResponse>> = listOf(UploadFileResponseObject::class.java)
+            val objectTypes: List<Class<out UploadFileResponse>> =
+                listOf(UploadFileResponseObject::class.java)
             for (objectType in objectTypes) {
                 try {
                     return mapper.convertValue(node, objectType)
@@ -145,14 +153,22 @@ sealed interface UploadFileResponse {
                 }
             }
             return when {
-                node.isObject -> MapValue(mapper.convertValue(node, object : TypeReference<Map<String, Any>>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser, UploadFileResponse::class.java, "no UploadFileResponse branch accepts this payload")
+                node.isObject ->
+                    MapValue(
+                        mapper.convertValue(node, object : TypeReference<Map<String, Any>>() {})
+                    )
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        UploadFileResponse::class.java,
+                        "no UploadFileResponse branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class MapValue(@get:JsonValue val value: Map<String, Any>) : UploadFileResponse
 
     companion object {

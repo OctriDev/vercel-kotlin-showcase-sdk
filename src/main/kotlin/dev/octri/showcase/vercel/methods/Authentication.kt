@@ -17,66 +17,58 @@ import dev.octri.showcase.vercel.models.ListAuthTokensResponse
 
 object Authentication {
 
-    /**
-     * Successful response.
-     */
+    /** Successful response. */
     data class CreateAuthTokenResponse(
         /**
-         * The authentication token's actual value. This token is only provided in this response, and can never be
-         * retrieved again in the future. Be sure to save it somewhere safe!
+         * The authentication token's actual value. This token is only provided in this response,
+         * and can never be retrieved again in the future. Be sure to save it somewhere safe!
          */
         val bearerToken: String,
-        /**
-         * Authentication token metadata.
-         */
-        val token: AuthToken
+        /** Authentication token metadata. */
+        val token: AuthToken,
     ) : SdkResource()
 
-    /**
-     * Successful response.
-     */
+    /** Successful response. */
     data class GetAuthTokenResponse(
-        /**
-         * Authentication token metadata.
-         */
+        /** Authentication token metadata. */
         val token: AuthToken
     ) : SdkResource()
 
-    /**
-     * Authentication token successfully deleted.
-     */
+    /** Authentication token successfully deleted. */
     data class DeleteAuthTokenResponse(
-        /**
-         * The unique identifier of the token that was deleted.
-         */
+        /** The unique identifier of the token that was deleted. */
         val tokenId: String
     ) : SdkResource()
 
     /**
-     * Exchanges an integration authorization code or refresh token for an OIDC token response. Use the
-     * authorization-code flow after receiving a `code`, or the refresh flow with a `refresh_token`; each flow requires
-     * its corresponding `grant_type` and client credentials. Do not persist the returned `id_token`, because it
-     * expires.
+     * Exchanges an integration authorization code or refresh token for an OIDC token response. Use
+     * the authorization-code flow after receiving a `code`, or the refresh flow with a
+     * `refresh_token`; each flow requires its corresponding `grant_type` and client credentials. Do
+     * not persist the returned `id_token`, because it expires.
      *
-     * During the autorization process, Vercel sends the user to the provider redirectLoginUrl, that includes the OAuth
-     * authorization `code` parameter. The provider then calls the SSO Token Exchange endpoint with the sent code and
-     * receives the OIDC token. They log the user in based on this token and redirects the user back to the Vercel
-     * account using deep-link parameters included the redirectLoginUrl. Providers should not persist the returned
-     * `id_token` in a database since the…
+     * During the autorization process, Vercel sends the user to the provider redirectLoginUrl, that
+     * includes the OAuth authorization `code` parameter. The provider then calls the SSO Token
+     * Exchange endpoint with the sent code and receives the OIDC token. They log the user in based
+     * on this token and redirects the user back to the Vercel account using deep-link parameters
+     * included the redirectLoginUrl. Providers should not persist the returned `id_token` in a
+     * database since the…
      */
     suspend fun exchangeSsoToken(
         clientConfig: ClientConfig,
         body: ExchangeSsoTokenBody,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ExchangeSsoTokenResponse {
         return exchangeSsoTokenWithRawResponse(clientConfig, body, options).data
     }
 
-    /** [exchangeSsoToken], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [exchangeSsoToken], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun exchangeSsoTokenWithRawResponse(
         clientConfig: ClientConfig,
         body: ExchangeSsoTokenBody,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ExchangeSsoTokenResponse> {
         return SdkClient.request<ExchangeSsoTokenResponse>(
             SdkClient.RequestSpec(
@@ -85,25 +77,31 @@ object Authentication {
                 config = clientConfig,
                 body = body,
                 operationId = "exchangeSsoToken",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Lists authentication tokens for the authenticated user. The response includes token records and pagination
-     * metadata for reviewing the user's tokens.
+     * Lists authentication tokens for the authenticated user. The response includes token records
+     * and pagination metadata for reviewing the user's tokens.
      *
      * Retrieve a list of the current User's authentication tokens.
      */
-    suspend fun listAuthTokens(clientConfig: ClientConfig, options: RequestOptions? = null): ListAuthTokensResponse {
+    suspend fun listAuthTokens(
+        clientConfig: ClientConfig,
+        options: RequestOptions? = null,
+    ): ListAuthTokensResponse {
         return listAuthTokensWithRawResponse(clientConfig, options).data
     }
 
-    /** [listAuthTokens], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [listAuthTokens], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun listAuthTokensWithRawResponse(
         clientConfig: ClientConfig,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ListAuthTokensResponse> {
         return SdkClient.request<ListAuthTokensResponse>(
             SdkClient.RequestSpec(
@@ -111,18 +109,20 @@ object Authentication {
                 "/v6/user/tokens",
                 config = clientConfig,
                 operationId = "listAuthTokens",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Creates an authentication token for the authenticated user, optionally scoped to a team or project and with an
-     * optional expiration time. Supply `name` to identify the token. Save the returned `bearerToken` when you create
-     * it, because the API provides its value only in this response.
+     * Creates an authentication token for the authenticated user, optionally scoped to a team or
+     * project and with an optional expiration time. Supply `name` to identify the token. Save the
+     * returned `bearerToken` when you create it, because the API provides its value only in this
+     * response.
      *
-     * Creates and returns a new authentication token for the currently authenticated User. The `bearerToken` property
-     * is only provided once, in the response body, so be sure to save it on the client for use with API requests.
+     * Creates and returns a new authentication token for the currently authenticated User. The
+     * `bearerToken` property is only provided once, in the response body, so be sure to save it on
+     * the client for use with API requests.
      *
      * @param teamId The Team identifier to perform the request on behalf of.
      * @param slug The Team slug to perform the request on behalf of.
@@ -135,12 +135,24 @@ object Authentication {
         slug: String? = null,
         expiresAt: Double? = null,
         projectId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CreateAuthTokenResponse {
-        return createAuthTokenWithRawResponse(clientConfig, name, teamId, slug, expiresAt, projectId, options).data
+        return createAuthTokenWithRawResponse(
+                clientConfig,
+                name,
+                teamId,
+                slug,
+                expiresAt,
+                projectId,
+                options,
+            )
+            .data
     }
 
-    /** [createAuthToken], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [createAuthToken], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun createAuthTokenWithRawResponse(
         clientConfig: ClientConfig,
         name: String,
@@ -148,48 +160,58 @@ object Authentication {
         slug: String? = null,
         expiresAt: Double? = null,
         projectId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<CreateAuthTokenResponse> {
         return SdkClient.request<CreateAuthTokenResponse>(
             SdkClient.RequestSpec(
                 "POST",
                 "/v3/user/tokens",
                 config = clientConfig,
-                query = mapOf("teamId" to SdkClient.queryValue(teamId), "slug" to SdkClient.queryValue(slug)),
-                body = SdkClient.bodyMap(
-                    "name" to name,
-                    "expiresAt" to SdkClient.omitIfNull(expiresAt),
-                    "projectId" to SdkClient.omitIfNull(projectId)
-                ),
+                query =
+                    mapOf(
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
+                body =
+                    SdkClient.bodyMap(
+                        "name" to name,
+                        "expiresAt" to SdkClient.omitIfNull(expiresAt),
+                        "projectId" to SdkClient.omitIfNull(projectId),
+                    ),
                 operationId = "createAuthToken",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Retrieves metadata for an authentication token belonging to the authenticated user. Use `tokenId` to identify the
-     * token, or pass `current` to retrieve metadata for the token used to authenticate the request.
+     * Retrieves metadata for an authentication token belonging to the authenticated user. Use
+     * `tokenId` to identify the token, or pass `current` to retrieve metadata for the token used to
+     * authenticate the request.
      *
-     * Retrieve metadata about an authentication token belonging to the currently authenticated User.
+     * Retrieve metadata about an authentication token belonging to the currently authenticated
+     * User.
      *
-     * @param tokenId The identifier of the token to retrieve. The special value
-     *   "current" may be supplied, which returns the metadata for the token that the
-     *   current HTTP request is authenticated with.
+     * @param tokenId The identifier of the token to retrieve. The special value "current" may be
+     *   supplied, which returns the metadata for the token that the current HTTP request is
+     *   authenticated with.
      */
     suspend fun getAuthToken(
         clientConfig: ClientConfig,
         tokenId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): GetAuthTokenResponse {
         return getAuthTokenWithRawResponse(clientConfig, tokenId, options).data
     }
 
-    /** [getAuthToken], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [getAuthToken], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun getAuthTokenWithRawResponse(
         clientConfig: ClientConfig,
         tokenId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<GetAuthTokenResponse> {
         return SdkClient.request<GetAuthTokenResponse>(
             SdkClient.RequestSpec(
@@ -197,56 +219,61 @@ object Authentication {
                 "/v5/user/tokens/${SdkClient.encodePathSegment(tokenId, name = "tokenId")}",
                 config = clientConfig,
                 operationId = "getAuthToken",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Deletes an authentication token, invalidating it for future HTTP requests. Pass `current` as `tokenId` to
-     * invalidate the token used to authenticate the request; the logout parameters apply only when deleting that token.
+     * Deletes an authentication token, invalidating it for future HTTP requests. Pass `current` as
+     * `tokenId` to invalidate the token used to authenticate the request; the logout parameters
+     * apply only when deleting that token.
      *
-     * Invalidate an authentication token, such that it will no longer be valid for future HTTP requests.
+     * Invalidate an authentication token, such that it will no longer be valid for future HTTP
+     * requests.
      *
-     * @param tokenId The identifier of the token to invalidate. The special value
-     *   "current" may be supplied, which invalidates the token that the HTTP request
-     *   was authenticated with.
-     * @param reason Identifies an explicit logout for the deletion event. Only
-     *   applies when tokenId is current.
-     * @param logoutSource The product the caller is logging out of. Only applies
-     *   when reason is logout and tokenId is current.
+     * @param tokenId The identifier of the token to invalidate. The special value "current" may be
+     *   supplied, which invalidates the token that the HTTP request was authenticated with.
+     * @param reason Identifies an explicit logout for the deletion event. Only applies when tokenId
+     *   is current.
+     * @param logoutSource The product the caller is logging out of. Only applies when reason is
+     *   logout and tokenId is current.
      */
     suspend fun deleteAuthToken(
         clientConfig: ClientConfig,
         tokenId: String,
         reason: DeleteAuthTokenReason? = null,
         logoutSource: DeleteAuthTokenLogoutSource? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): DeleteAuthTokenResponse {
-        return deleteAuthTokenWithRawResponse(clientConfig, tokenId, reason, logoutSource, options).data
+        return deleteAuthTokenWithRawResponse(clientConfig, tokenId, reason, logoutSource, options)
+            .data
     }
 
-    /** [deleteAuthToken], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [deleteAuthToken], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun deleteAuthTokenWithRawResponse(
         clientConfig: ClientConfig,
         tokenId: String,
         reason: DeleteAuthTokenReason? = null,
         logoutSource: DeleteAuthTokenLogoutSource? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<DeleteAuthTokenResponse> {
         return SdkClient.request<DeleteAuthTokenResponse>(
             SdkClient.RequestSpec(
                 "DELETE",
                 "/v3/user/tokens/${SdkClient.encodePathSegment(tokenId, name = "tokenId")}",
                 config = clientConfig,
-                query = mapOf(
-                    "reason" to SdkClient.queryValue(reason),
-                    "logoutSource" to SdkClient.queryValue(logoutSource)
-                ),
+                query =
+                    mapOf(
+                        "reason" to SdkClient.queryValue(reason),
+                        "logoutSource" to SdkClient.queryValue(logoutSource),
+                    ),
                 operationId = "deleteAuthToken",
-                options = options
+                options = options,
             )
         )
     }
-
 }

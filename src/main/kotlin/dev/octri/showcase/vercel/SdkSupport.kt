@@ -18,8 +18,8 @@ import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.transform
 
 /**
- * What the API sends bit by bit, each item as it arrives. Reading to the end closes the
- * connection. A caller that may stop earlier reads it in [use], which closes it then.
+ * What the API sends bit by bit, each item as it arrives. Reading to the end closes the connection.
+ * A caller that may stop earlier reads it in [use], which closes it then.
  */
 class SdkStream<out T>
 internal constructor(
@@ -33,10 +33,14 @@ internal constructor(
 }
 
 /**
- * What [event] holds. An event named `error` ends the stream, unless the API declares a model
- * for it.
+ * What [event] holds. An event named `error` ends the stream, unless the API declares a model for
+ * it.
  */
-private fun <T> eventValue(event: SdkClient.SdkStreamEvent, errorFrames: Boolean, read: () -> T): T {
+private fun <T> eventValue(
+    event: SdkClient.SdkStreamEvent,
+    errorFrames: Boolean,
+    read: () -> T,
+): T {
 
     val isFrame = errorFrames && holdsError(event.data)
     if (event.event != "error" && !isFrame) return read()
@@ -56,21 +60,19 @@ private fun <T> eventValue(event: SdkClient.SdkStreamEvent, errorFrames: Boolean
 }
 
 private fun holdsError(data: String): Boolean =
-    "\"error\"" in data && runCatching { SdkClient.mapper.readTree(data)["error"].isObject }.getOrDefault(false)
+    "\"error\"" in data &&
+        runCatching { SdkClient.mapper.readTree(data)["error"].isObject }.getOrDefault(false)
 
 // A stream event arrives inside a response that already succeeded.
 private const val EVENT_STATUS = 200
 
 /**
- * The events of a stream up to its `[DONE]`, each as [read] decodes it. With [errorFrames], an event
- * that holds an `error` object is the error that ended the stream.
+ * The events of a stream up to its `[DONE]`, each as [read] decodes it. With [errorFrames], an
+ * event that holds an `error` object is the error that ended the stream.
  */
-
 internal fun <T> sdkEvents(
     stream: SdkStream<SdkClient.SdkStreamEvent>,
-
     errorFrames: Boolean = false,
-
     read: (SdkClient.SdkStreamEvent) -> T,
 ): SdkStream<T> =
     SdkStream(
@@ -105,11 +107,13 @@ internal fun <R, T, S : Any> sdkPages(
 }
 
 /** The items of all pages, one after the other. */
+internal fun <T> sdkItems(pages: Flow<SdkPage<*, T>>): Flow<T> = pages.transform { page ->
+    page.items.forEach { emit(it) }
+}
 
-internal fun <T> sdkItems(pages: Flow<SdkPage<*, T>>): Flow<T> =
-    pages.transform { page -> page.items.forEach { emit(it) } }
-
-/** Writes [file] through [write]. It appears once it is complete, and not at all when that fails. */
+/**
+ * Writes [file] through [write]. It appears once it is complete, and not at all when that fails.
+ */
 internal inline fun sdkSave(file: Path, write: (OutputStream) -> Unit) {
     val partial = file.resolveSibling("${file.fileName}.part-${java.util.UUID.randomUUID()}")
     try {
@@ -124,10 +128,13 @@ internal inline fun sdkSave(file: Path, write: (OutputStream) -> Unit) {
 internal fun <T : Any> sdkNulls(model: T, fields: Set<KProperty1<T, Any?>>): Map<String, Any?> {
     if (fields.isEmpty()) return emptyMap()
     val names =
-        model::class.constructors.flatMap { it.parameters }.associate { parameter ->
-            val renamed = parameter.annotations.filterIsInstance<JsonProperty>()
-            parameter.name to (renamed.firstOrNull()?.value ?: parameter.name)
-        }
+        model::class
+            .constructors
+            .flatMap { it.parameters }
+            .associate { parameter ->
+                val renamed = parameter.annotations.filterIsInstance<JsonProperty>()
+                parameter.name to (renamed.firstOrNull()?.value ?: parameter.name)
+            }
     return fields.filter { it.get(model) == null }.associate { (names[it.name] ?: it.name) to null }
 }
 
@@ -139,18 +146,29 @@ internal fun numberText(value: Double): String =
  * [value] without the class a union holds a plain value in: its text, number or list. A model, a
  * list, a map and a plain value stay as they are.
  */
-internal fun plainValue(value: Any?): Any? = when (value) {
-    null, is CharSequence, is Number, is Boolean, is Enum<*>, is Iterable<*>, is Array<*>, is Map<*, *> -> value
-    is ByteArray, is Temporal, is SdkResource -> value
-    is SdkClient.UploadFile, is SdkClient.MultipartPart -> value
-    else -> {
-        val node = SdkClient.mapper.valueToTree<JsonNode>(value)
-        when {
-            node.isObject -> value
-            node.isArray -> node.toList()
-            node.isBinary -> node.binaryValue()
-            node.isDouble -> node.doubleValue()
-            else -> node.asText()
+internal fun plainValue(value: Any?): Any? =
+    when (value) {
+        null,
+        is CharSequence,
+        is Number,
+        is Boolean,
+        is Enum<*>,
+        is Iterable<*>,
+        is Array<*>,
+        is Map<*, *> -> value
+        is ByteArray,
+        is Temporal,
+        is SdkResource -> value
+        is SdkClient.UploadFile,
+        is SdkClient.MultipartPart -> value
+        else -> {
+            val node = SdkClient.mapper.valueToTree<JsonNode>(value)
+            when {
+                node.isObject -> value
+                node.isArray -> node.toList()
+                node.isBinary -> node.binaryValue()
+                node.isDouble -> node.doubleValue()
+                else -> node.asText()
+            }
         }
     }
-}

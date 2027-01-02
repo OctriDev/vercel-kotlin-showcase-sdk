@@ -6,463 +6,739 @@ package dev.octri.showcase.vercel.models
 import com.fasterxml.jackson.annotation.JsonCreator
 import com.fasterxml.jackson.annotation.JsonValue
 
-class GetMicrofrontendsInGroupResponseProjectsItemSecurityManagedRulesVercelRulesetActionEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class GetMicrofrontendsInGroupResponseProjectsItemSecurityManagedRulesVercelRulesetActionEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is GetMicrofrontendsInGroupResponseProjectsItemSecurityManagedRulesVercelRulesetActionEnum &&
+        other is
+            GetMicrofrontendsInGroupResponseProjectsItemSecurityManagedRulesVercelRulesetActionEnum &&
             value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val CHALLENGE = GetMicrofrontendsInGroupResponseProjectsItemSecurityManagedRulesVercelRulesetActionEnum("challenge")
+        val CHALLENGE =
+            GetMicrofrontendsInGroupResponseProjectsItemSecurityManagedRulesVercelRulesetActionEnum(
+                "challenge"
+            )
         @JvmField
-        val DENY = GetMicrofrontendsInGroupResponseProjectsItemSecurityManagedRulesVercelRulesetActionEnum("deny")
+        val DENY =
+            GetMicrofrontendsInGroupResponseProjectsItemSecurityManagedRulesVercelRulesetActionEnum(
+                "deny"
+            )
         @JvmField
-        val LOG = GetMicrofrontendsInGroupResponseProjectsItemSecurityManagedRulesVercelRulesetActionEnum("log")
+        val LOG =
+            GetMicrofrontendsInGroupResponseProjectsItemSecurityManagedRulesVercelRulesetActionEnum(
+                "log"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = GetMicrofrontendsInGroupResponseProjectsItemSecurityManagedRulesVercelRulesetActionEnum(value)
+        fun fromValue(value: String) =
+            GetMicrofrontendsInGroupResponseProjectsItemSecurityManagedRulesVercelRulesetActionEnum(
+                value
+            )
     }
 }
 
-class GetMicrofrontendsInGroupResponseProjectsItemSecurityRulesetsValueActionEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class GetMicrofrontendsInGroupResponseProjectsItemSecurityRulesetsValueActionEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is GetMicrofrontendsInGroupResponseProjectsItemSecurityRulesetsValueActionEnum && value == other.value
-    override fun hashCode(): Int = value.hashCode()
-    override fun toString(): String = value
-
-    companion object {
-
-        @JvmField val ALLOW = GetMicrofrontendsInGroupResponseProjectsItemSecurityRulesetsValueActionEnum("allow")
-        @JvmField val BYPASS = GetMicrofrontendsInGroupResponseProjectsItemSecurityRulesetsValueActionEnum("bypass")
-        @JvmField
-        val CHALLENGE = GetMicrofrontendsInGroupResponseProjectsItemSecurityRulesetsValueActionEnum("challenge")
-        @JvmField val DENY = GetMicrofrontendsInGroupResponseProjectsItemSecurityRulesetsValueActionEnum("deny")
-        @JvmField val LOG = GetMicrofrontendsInGroupResponseProjectsItemSecurityRulesetsValueActionEnum("log")
-        @JvmField
-        val RATE_LIMIT = GetMicrofrontendsInGroupResponseProjectsItemSecurityRulesetsValueActionEnum("rate_limit")
-        @JvmField val REDIRECT = GetMicrofrontendsInGroupResponseProjectsItemSecurityRulesetsValueActionEnum("redirect")
-
-        @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic
-        fun fromValue(value: String) = GetMicrofrontendsInGroupResponseProjectsItemSecurityRulesetsValueActionEnum(value)
-    }
-}
-
-class GetMicrofrontendsInGroupResponseProjectsItemSecurityRulesetsValueRateLimitActionEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean =
-        other is GetMicrofrontendsInGroupResponseProjectsItemSecurityRulesetsValueRateLimitActionEnum &&
+        other is GetMicrofrontendsInGroupResponseProjectsItemSecurityRulesetsValueActionEnum &&
             value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val CHALLENGE = GetMicrofrontendsInGroupResponseProjectsItemSecurityRulesetsValueRateLimitActionEnum("challenge")
+        val ALLOW =
+            GetMicrofrontendsInGroupResponseProjectsItemSecurityRulesetsValueActionEnum("allow")
         @JvmField
-        val DENY = GetMicrofrontendsInGroupResponseProjectsItemSecurityRulesetsValueRateLimitActionEnum("deny")
-        @JvmField val LOG = GetMicrofrontendsInGroupResponseProjectsItemSecurityRulesetsValueRateLimitActionEnum("log")
+        val BYPASS =
+            GetMicrofrontendsInGroupResponseProjectsItemSecurityRulesetsValueActionEnum("bypass")
         @JvmField
-        val RATE_LIMIT = GetMicrofrontendsInGroupResponseProjectsItemSecurityRulesetsValueRateLimitActionEnum("rate_limit")
+        val CHALLENGE =
+            GetMicrofrontendsInGroupResponseProjectsItemSecurityRulesetsValueActionEnum("challenge")
+        @JvmField
+        val DENY =
+            GetMicrofrontendsInGroupResponseProjectsItemSecurityRulesetsValueActionEnum("deny")
+        @JvmField
+        val LOG = GetMicrofrontendsInGroupResponseProjectsItemSecurityRulesetsValueActionEnum("log")
+        @JvmField
+        val RATE_LIMIT =
+            GetMicrofrontendsInGroupResponseProjectsItemSecurityRulesetsValueActionEnum(
+                "rate_limit"
+            )
+        @JvmField
+        val REDIRECT =
+            GetMicrofrontendsInGroupResponseProjectsItemSecurityRulesetsValueActionEnum("redirect")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = GetMicrofrontendsInGroupResponseProjectsItemSecurityRulesetsValueRateLimitActionEnum(value)
+        fun fromValue(value: String) =
+            GetMicrofrontendsInGroupResponseProjectsItemSecurityRulesetsValueActionEnum(value)
     }
 }
 
-class GetMicrofrontendsInGroupResponseProjectsItemSecurityRulesetsValueRateLimitAlgoEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class GetMicrofrontendsInGroupResponseProjectsItemSecurityRulesetsValueRateLimitActionEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is GetMicrofrontendsInGroupResponseProjectsItemSecurityRulesetsValueRateLimitAlgoEnum &&
+        other is
+            GetMicrofrontendsInGroupResponseProjectsItemSecurityRulesetsValueRateLimitActionEnum &&
             value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val FIXED_WINDOW = GetMicrofrontendsInGroupResponseProjectsItemSecurityRulesetsValueRateLimitAlgoEnum("fixed_window")
+        val CHALLENGE =
+            GetMicrofrontendsInGroupResponseProjectsItemSecurityRulesetsValueRateLimitActionEnum(
+                "challenge"
+            )
         @JvmField
-        val TOKEN_BUCKET = GetMicrofrontendsInGroupResponseProjectsItemSecurityRulesetsValueRateLimitAlgoEnum("token_bucket")
+        val DENY =
+            GetMicrofrontendsInGroupResponseProjectsItemSecurityRulesetsValueRateLimitActionEnum(
+                "deny"
+            )
+        @JvmField
+        val LOG =
+            GetMicrofrontendsInGroupResponseProjectsItemSecurityRulesetsValueRateLimitActionEnum(
+                "log"
+            )
+        @JvmField
+        val RATE_LIMIT =
+            GetMicrofrontendsInGroupResponseProjectsItemSecurityRulesetsValueRateLimitActionEnum(
+                "rate_limit"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = GetMicrofrontendsInGroupResponseProjectsItemSecurityRulesetsValueRateLimitAlgoEnum(value)
+        fun fromValue(value: String) =
+            GetMicrofrontendsInGroupResponseProjectsItemSecurityRulesetsValueRateLimitActionEnum(
+                value
+            )
     }
 }
 
-/**
- * Framework slug, when the service has one (omitted otherwise).
- */
-class GetMicrofrontendsInGroupResponseProjectsItemServicesItemFrameworkEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class GetMicrofrontendsInGroupResponseProjectsItemSecurityRulesetsValueRateLimitAlgoEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is GetMicrofrontendsInGroupResponseProjectsItemServicesItemFrameworkEnum && value == other.value
-    override fun hashCode(): Int = value.hashCode()
-    override fun toString(): String = value
-
-    companion object {
-
-        @JvmField val ACTIX_WEB = GetMicrofrontendsInGroupResponseProjectsItemServicesItemFrameworkEnum("actix-web")
-        @JvmField val ANGULAR = GetMicrofrontendsInGroupResponseProjectsItemServicesItemFrameworkEnum("angular")
-        @JvmField val ASH = GetMicrofrontendsInGroupResponseProjectsItemServicesItemFrameworkEnum("ash")
-        @JvmField val ASTRO = GetMicrofrontendsInGroupResponseProjectsItemServicesItemFrameworkEnum("astro")
-        @JvmField val AXUM = GetMicrofrontendsInGroupResponseProjectsItemServicesItemFrameworkEnum("axum")
-        @JvmField val BLITZJS = GetMicrofrontendsInGroupResponseProjectsItemServicesItemFrameworkEnum("blitzjs")
-        @JvmField val BRUNCH = GetMicrofrontendsInGroupResponseProjectsItemServicesItemFrameworkEnum("brunch")
-        @JvmField val BUN = GetMicrofrontendsInGroupResponseProjectsItemServicesItemFrameworkEnum("bun")
-        @JvmField val CONTAINER = GetMicrofrontendsInGroupResponseProjectsItemServicesItemFrameworkEnum("container")
-        @JvmField
-        val CREATE_REACT_APP = GetMicrofrontendsInGroupResponseProjectsItemServicesItemFrameworkEnum("create-react-app")
-        @JvmField val DJANGO = GetMicrofrontendsInGroupResponseProjectsItemServicesItemFrameworkEnum("django")
-        @JvmField val DOCUSAURUS = GetMicrofrontendsInGroupResponseProjectsItemServicesItemFrameworkEnum("docusaurus")
-        @JvmField
-        val DOCUSAURUS_2 = GetMicrofrontendsInGroupResponseProjectsItemServicesItemFrameworkEnum("docusaurus-2")
-        @JvmField val DOJO = GetMicrofrontendsInGroupResponseProjectsItemServicesItemFrameworkEnum("dojo")
-        @JvmField val ELEVENTY = GetMicrofrontendsInGroupResponseProjectsItemServicesItemFrameworkEnum("eleventy")
-        @JvmField val ELYSIA = GetMicrofrontendsInGroupResponseProjectsItemServicesItemFrameworkEnum("elysia")
-        @JvmField val EMBER = GetMicrofrontendsInGroupResponseProjectsItemServicesItemFrameworkEnum("ember")
-        @JvmField val EVE = GetMicrofrontendsInGroupResponseProjectsItemServicesItemFrameworkEnum("eve")
-        @JvmField val EXPRESS = GetMicrofrontendsInGroupResponseProjectsItemServicesItemFrameworkEnum("express")
-        @JvmField val FACTORY_EVE = GetMicrofrontendsInGroupResponseProjectsItemServicesItemFrameworkEnum("factory-eve")
-        @JvmField val FASTAPI = GetMicrofrontendsInGroupResponseProjectsItemServicesItemFrameworkEnum("fastapi")
-        @JvmField val FASTHTML = GetMicrofrontendsInGroupResponseProjectsItemServicesItemFrameworkEnum("fasthtml")
-        @JvmField val FASTIFY = GetMicrofrontendsInGroupResponseProjectsItemServicesItemFrameworkEnum("fastify")
-        @JvmField val FLASK = GetMicrofrontendsInGroupResponseProjectsItemServicesItemFrameworkEnum("flask")
-        @JvmField val GATSBY = GetMicrofrontendsInGroupResponseProjectsItemServicesItemFrameworkEnum("gatsby")
-        @JvmField val GO = GetMicrofrontendsInGroupResponseProjectsItemServicesItemFrameworkEnum("go")
-        @JvmField val GRIDSOME = GetMicrofrontendsInGroupResponseProjectsItemServicesItemFrameworkEnum("gridsome")
-        @JvmField val H3 = GetMicrofrontendsInGroupResponseProjectsItemServicesItemFrameworkEnum("h3")
-        @JvmField val HEXO = GetMicrofrontendsInGroupResponseProjectsItemServicesItemFrameworkEnum("hexo")
-        @JvmField val HONO = GetMicrofrontendsInGroupResponseProjectsItemServicesItemFrameworkEnum("hono")
-        @JvmField val HUGO = GetMicrofrontendsInGroupResponseProjectsItemServicesItemFrameworkEnum("hugo")
-        @JvmField val HYDROGEN = GetMicrofrontendsInGroupResponseProjectsItemServicesItemFrameworkEnum("hydrogen")
-        @JvmField
-        val IONIC_ANGULAR = GetMicrofrontendsInGroupResponseProjectsItemServicesItemFrameworkEnum("ionic-angular")
-        @JvmField val IONIC_REACT = GetMicrofrontendsInGroupResponseProjectsItemServicesItemFrameworkEnum("ionic-react")
-        @JvmField val JEKYLL = GetMicrofrontendsInGroupResponseProjectsItemServicesItemFrameworkEnum("jekyll")
-        @JvmField val KOA = GetMicrofrontendsInGroupResponseProjectsItemServicesItemFrameworkEnum("koa")
-        @JvmField val MASTRA = GetMicrofrontendsInGroupResponseProjectsItemServicesItemFrameworkEnum("mastra")
-        @JvmField val MIDDLEMAN = GetMicrofrontendsInGroupResponseProjectsItemServicesItemFrameworkEnum("middleman")
-        @JvmField val NESTJS = GetMicrofrontendsInGroupResponseProjectsItemServicesItemFrameworkEnum("nestjs")
-        @JvmField val NEXTJS = GetMicrofrontendsInGroupResponseProjectsItemServicesItemFrameworkEnum("nextjs")
-        @JvmField val NITRO = GetMicrofrontendsInGroupResponseProjectsItemServicesItemFrameworkEnum("nitro")
-        @JvmField val NODE = GetMicrofrontendsInGroupResponseProjectsItemServicesItemFrameworkEnum("node")
-        @JvmField val NUXTJS = GetMicrofrontendsInGroupResponseProjectsItemServicesItemFrameworkEnum("nuxtjs")
-        @JvmField val PARCEL = GetMicrofrontendsInGroupResponseProjectsItemServicesItemFrameworkEnum("parcel")
-        @JvmField val POLYMER = GetMicrofrontendsInGroupResponseProjectsItemServicesItemFrameworkEnum("polymer")
-        @JvmField val PREACT = GetMicrofrontendsInGroupResponseProjectsItemServicesItemFrameworkEnum("preact")
-        @JvmField val PYTHON = GetMicrofrontendsInGroupResponseProjectsItemServicesItemFrameworkEnum("python")
-        @JvmField
-        val REACT_ROUTER = GetMicrofrontendsInGroupResponseProjectsItemServicesItemFrameworkEnum("react-router")
-        @JvmField val REDWOODJS = GetMicrofrontendsInGroupResponseProjectsItemServicesItemFrameworkEnum("redwoodjs")
-        @JvmField val REMIX = GetMicrofrontendsInGroupResponseProjectsItemServicesItemFrameworkEnum("remix")
-        @JvmField val RUBY = GetMicrofrontendsInGroupResponseProjectsItemServicesItemFrameworkEnum("ruby")
-        @JvmField val RUST = GetMicrofrontendsInGroupResponseProjectsItemServicesItemFrameworkEnum("rust")
-        @JvmField val SABER = GetMicrofrontendsInGroupResponseProjectsItemServicesItemFrameworkEnum("saber")
-        @JvmField val SANITY = GetMicrofrontendsInGroupResponseProjectsItemServicesItemFrameworkEnum("sanity")
-        @JvmField val SANITY_V2 = GetMicrofrontendsInGroupResponseProjectsItemServicesItemFrameworkEnum("sanity-v2")
-        @JvmField val SAPPER = GetMicrofrontendsInGroupResponseProjectsItemServicesItemFrameworkEnum("sapper")
-        @JvmField val SCULLY = GetMicrofrontendsInGroupResponseProjectsItemServicesItemFrameworkEnum("scully")
-        @JvmField val SERVICES = GetMicrofrontendsInGroupResponseProjectsItemServicesItemFrameworkEnum("services")
-        @JvmField val SOLIDSTART = GetMicrofrontendsInGroupResponseProjectsItemServicesItemFrameworkEnum("solidstart")
-        @JvmField
-        val SOLIDSTART_1 = GetMicrofrontendsInGroupResponseProjectsItemServicesItemFrameworkEnum("solidstart-1")
-        @JvmField val STENCIL = GetMicrofrontendsInGroupResponseProjectsItemServicesItemFrameworkEnum("stencil")
-        @JvmField val STORYBOOK = GetMicrofrontendsInGroupResponseProjectsItemServicesItemFrameworkEnum("storybook")
-        @JvmField val SVELTE = GetMicrofrontendsInGroupResponseProjectsItemServicesItemFrameworkEnum("svelte")
-        @JvmField val SVELTEKIT = GetMicrofrontendsInGroupResponseProjectsItemServicesItemFrameworkEnum("sveltekit")
-        @JvmField val SVELTEKIT_1 = GetMicrofrontendsInGroupResponseProjectsItemServicesItemFrameworkEnum("sveltekit-1")
-        @JvmField
-        val TANSTACK_START = GetMicrofrontendsInGroupResponseProjectsItemServicesItemFrameworkEnum("tanstack-start")
-        @JvmField
-        val TANSTACK_START_LOVABLE = GetMicrofrontendsInGroupResponseProjectsItemServicesItemFrameworkEnum("tanstack-start-lovable")
-        @JvmField val UMIJS = GetMicrofrontendsInGroupResponseProjectsItemServicesItemFrameworkEnum("umijs")
-        @JvmField val VITE = GetMicrofrontendsInGroupResponseProjectsItemServicesItemFrameworkEnum("vite")
-        @JvmField val VITEPRESS = GetMicrofrontendsInGroupResponseProjectsItemServicesItemFrameworkEnum("vitepress")
-        @JvmField val VUE = GetMicrofrontendsInGroupResponseProjectsItemServicesItemFrameworkEnum("vue")
-        @JvmField val VUEPRESS = GetMicrofrontendsInGroupResponseProjectsItemServicesItemFrameworkEnum("vuepress")
-        @JvmField val XMCP = GetMicrofrontendsInGroupResponseProjectsItemServicesItemFrameworkEnum("xmcp")
-        @JvmField val ZOLA = GetMicrofrontendsInGroupResponseProjectsItemServicesItemFrameworkEnum("zola")
-
-        @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic
-        fun fromValue(value: String) = GetMicrofrontendsInGroupResponseProjectsItemServicesItemFrameworkEnum(value)
-    }
-}
-
-/**
- * Service kind (Service.type). Omitted for schemas that do not define one.
- */
-class GetMicrofrontendsInGroupResponseProjectsItemServicesItemServiceTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean =
-        other is GetMicrofrontendsInGroupResponseProjectsItemServicesItemServiceTypeEnum && value == other.value
-    override fun hashCode(): Int = value.hashCode()
-    override fun toString(): String = value
-
-    companion object {
-
-        @JvmField val CRON = GetMicrofrontendsInGroupResponseProjectsItemServicesItemServiceTypeEnum("cron")
-        @JvmField val JOB = GetMicrofrontendsInGroupResponseProjectsItemServicesItemServiceTypeEnum("job")
-        @JvmField val WEB = GetMicrofrontendsInGroupResponseProjectsItemServicesItemServiceTypeEnum("web")
-        @JvmField val WORKER = GetMicrofrontendsInGroupResponseProjectsItemServicesItemServiceTypeEnum("worker")
-
-        @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic
-        fun fromValue(value: String) = GetMicrofrontendsInGroupResponseProjectsItemServicesItemServiceTypeEnum(value)
-    }
-}
-
-class GetMicrofrontendsInGroupResponseProjectsItemSsoProtectionApril2026SecurityIncidentMigrationAppliedFromEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean =
-        other is GetMicrofrontendsInGroupResponseProjectsItemSsoProtectionApril2026SecurityIncidentMigrationAppliedFromEnum &&
+        other is
+            GetMicrofrontendsInGroupResponseProjectsItemSecurityRulesetsValueRateLimitAlgoEnum &&
             value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val ALL = GetMicrofrontendsInGroupResponseProjectsItemSsoProtectionApril2026SecurityIncidentMigrationAppliedFromEnum("all")
+        val FIXED_WINDOW =
+            GetMicrofrontendsInGroupResponseProjectsItemSecurityRulesetsValueRateLimitAlgoEnum(
+                "fixed_window"
+            )
         @JvmField
-        val ALL_EXCEPT_CUSTOM_DOMAINS = GetMicrofrontendsInGroupResponseProjectsItemSsoProtectionApril2026SecurityIncidentMigrationAppliedFromEnum("all_except_custom_domains")
+        val TOKEN_BUCKET =
+            GetMicrofrontendsInGroupResponseProjectsItemSecurityRulesetsValueRateLimitAlgoEnum(
+                "token_bucket"
+            )
+
+        @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+        @JvmStatic
+        fun fromValue(value: String) =
+            GetMicrofrontendsInGroupResponseProjectsItemSecurityRulesetsValueRateLimitAlgoEnum(
+                value
+            )
+    }
+}
+
+/** Framework slug, when the service has one (omitted otherwise). */
+class GetMicrofrontendsInGroupResponseProjectsItemServicesItemFrameworkEnum
+private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is GetMicrofrontendsInGroupResponseProjectsItemServicesItemFrameworkEnum &&
+            value == other.value
+
+    override fun hashCode(): Int = value.hashCode()
+
+    override fun toString(): String = value
+
+    companion object {
+
         @JvmField
-        val PREVIEW = GetMicrofrontendsInGroupResponseProjectsItemSsoProtectionApril2026SecurityIncidentMigrationAppliedFromEnum("preview")
+        val ACTIX_WEB =
+            GetMicrofrontendsInGroupResponseProjectsItemServicesItemFrameworkEnum("actix-web")
+        @JvmField
+        val ANGULAR =
+            GetMicrofrontendsInGroupResponseProjectsItemServicesItemFrameworkEnum("angular")
+        @JvmField
+        val ASH = GetMicrofrontendsInGroupResponseProjectsItemServicesItemFrameworkEnum("ash")
+        @JvmField
+        val ASTRO = GetMicrofrontendsInGroupResponseProjectsItemServicesItemFrameworkEnum("astro")
+        @JvmField
+        val AXUM = GetMicrofrontendsInGroupResponseProjectsItemServicesItemFrameworkEnum("axum")
+        @JvmField
+        val BLITZJS =
+            GetMicrofrontendsInGroupResponseProjectsItemServicesItemFrameworkEnum("blitzjs")
+        @JvmField
+        val BRUNCH = GetMicrofrontendsInGroupResponseProjectsItemServicesItemFrameworkEnum("brunch")
+        @JvmField
+        val BUN = GetMicrofrontendsInGroupResponseProjectsItemServicesItemFrameworkEnum("bun")
+        @JvmField
+        val CONTAINER =
+            GetMicrofrontendsInGroupResponseProjectsItemServicesItemFrameworkEnum("container")
+        @JvmField
+        val CREATE_REACT_APP =
+            GetMicrofrontendsInGroupResponseProjectsItemServicesItemFrameworkEnum(
+                "create-react-app"
+            )
+        @JvmField
+        val DJANGO = GetMicrofrontendsInGroupResponseProjectsItemServicesItemFrameworkEnum("django")
+        @JvmField
+        val DOCUSAURUS =
+            GetMicrofrontendsInGroupResponseProjectsItemServicesItemFrameworkEnum("docusaurus")
+        @JvmField
+        val DOCUSAURUS_2 =
+            GetMicrofrontendsInGroupResponseProjectsItemServicesItemFrameworkEnum("docusaurus-2")
+        @JvmField
+        val DOJO = GetMicrofrontendsInGroupResponseProjectsItemServicesItemFrameworkEnum("dojo")
+        @JvmField
+        val ELEVENTY =
+            GetMicrofrontendsInGroupResponseProjectsItemServicesItemFrameworkEnum("eleventy")
+        @JvmField
+        val ELYSIA = GetMicrofrontendsInGroupResponseProjectsItemServicesItemFrameworkEnum("elysia")
+        @JvmField
+        val EMBER = GetMicrofrontendsInGroupResponseProjectsItemServicesItemFrameworkEnum("ember")
+        @JvmField
+        val EVE = GetMicrofrontendsInGroupResponseProjectsItemServicesItemFrameworkEnum("eve")
+        @JvmField
+        val EXPRESS =
+            GetMicrofrontendsInGroupResponseProjectsItemServicesItemFrameworkEnum("express")
+        @JvmField
+        val FACTORY_EVE =
+            GetMicrofrontendsInGroupResponseProjectsItemServicesItemFrameworkEnum("factory-eve")
+        @JvmField
+        val FASTAPI =
+            GetMicrofrontendsInGroupResponseProjectsItemServicesItemFrameworkEnum("fastapi")
+        @JvmField
+        val FASTHTML =
+            GetMicrofrontendsInGroupResponseProjectsItemServicesItemFrameworkEnum("fasthtml")
+        @JvmField
+        val FASTIFY =
+            GetMicrofrontendsInGroupResponseProjectsItemServicesItemFrameworkEnum("fastify")
+        @JvmField
+        val FLASK = GetMicrofrontendsInGroupResponseProjectsItemServicesItemFrameworkEnum("flask")
+        @JvmField
+        val GATSBY = GetMicrofrontendsInGroupResponseProjectsItemServicesItemFrameworkEnum("gatsby")
+        @JvmField
+        val GO = GetMicrofrontendsInGroupResponseProjectsItemServicesItemFrameworkEnum("go")
+        @JvmField
+        val GRIDSOME =
+            GetMicrofrontendsInGroupResponseProjectsItemServicesItemFrameworkEnum("gridsome")
+        @JvmField
+        val H3 = GetMicrofrontendsInGroupResponseProjectsItemServicesItemFrameworkEnum("h3")
+        @JvmField
+        val HEXO = GetMicrofrontendsInGroupResponseProjectsItemServicesItemFrameworkEnum("hexo")
+        @JvmField
+        val HONO = GetMicrofrontendsInGroupResponseProjectsItemServicesItemFrameworkEnum("hono")
+        @JvmField
+        val HUGO = GetMicrofrontendsInGroupResponseProjectsItemServicesItemFrameworkEnum("hugo")
+        @JvmField
+        val HYDROGEN =
+            GetMicrofrontendsInGroupResponseProjectsItemServicesItemFrameworkEnum("hydrogen")
+        @JvmField
+        val IONIC_ANGULAR =
+            GetMicrofrontendsInGroupResponseProjectsItemServicesItemFrameworkEnum("ionic-angular")
+        @JvmField
+        val IONIC_REACT =
+            GetMicrofrontendsInGroupResponseProjectsItemServicesItemFrameworkEnum("ionic-react")
+        @JvmField
+        val JEKYLL = GetMicrofrontendsInGroupResponseProjectsItemServicesItemFrameworkEnum("jekyll")
+        @JvmField
+        val KOA = GetMicrofrontendsInGroupResponseProjectsItemServicesItemFrameworkEnum("koa")
+        @JvmField
+        val MASTRA = GetMicrofrontendsInGroupResponseProjectsItemServicesItemFrameworkEnum("mastra")
+        @JvmField
+        val MIDDLEMAN =
+            GetMicrofrontendsInGroupResponseProjectsItemServicesItemFrameworkEnum("middleman")
+        @JvmField
+        val NESTJS = GetMicrofrontendsInGroupResponseProjectsItemServicesItemFrameworkEnum("nestjs")
+        @JvmField
+        val NEXTJS = GetMicrofrontendsInGroupResponseProjectsItemServicesItemFrameworkEnum("nextjs")
+        @JvmField
+        val NITRO = GetMicrofrontendsInGroupResponseProjectsItemServicesItemFrameworkEnum("nitro")
+        @JvmField
+        val NODE = GetMicrofrontendsInGroupResponseProjectsItemServicesItemFrameworkEnum("node")
+        @JvmField
+        val NUXTJS = GetMicrofrontendsInGroupResponseProjectsItemServicesItemFrameworkEnum("nuxtjs")
+        @JvmField
+        val PARCEL = GetMicrofrontendsInGroupResponseProjectsItemServicesItemFrameworkEnum("parcel")
+        @JvmField
+        val POLYMER =
+            GetMicrofrontendsInGroupResponseProjectsItemServicesItemFrameworkEnum("polymer")
+        @JvmField
+        val PREACT = GetMicrofrontendsInGroupResponseProjectsItemServicesItemFrameworkEnum("preact")
+        @JvmField
+        val PYTHON = GetMicrofrontendsInGroupResponseProjectsItemServicesItemFrameworkEnum("python")
+        @JvmField
+        val REACT_ROUTER =
+            GetMicrofrontendsInGroupResponseProjectsItemServicesItemFrameworkEnum("react-router")
+        @JvmField
+        val REDWOODJS =
+            GetMicrofrontendsInGroupResponseProjectsItemServicesItemFrameworkEnum("redwoodjs")
+        @JvmField
+        val REMIX = GetMicrofrontendsInGroupResponseProjectsItemServicesItemFrameworkEnum("remix")
+        @JvmField
+        val RUBY = GetMicrofrontendsInGroupResponseProjectsItemServicesItemFrameworkEnum("ruby")
+        @JvmField
+        val RUST = GetMicrofrontendsInGroupResponseProjectsItemServicesItemFrameworkEnum("rust")
+        @JvmField
+        val SABER = GetMicrofrontendsInGroupResponseProjectsItemServicesItemFrameworkEnum("saber")
+        @JvmField
+        val SANITY = GetMicrofrontendsInGroupResponseProjectsItemServicesItemFrameworkEnum("sanity")
+        @JvmField
+        val SANITY_V2 =
+            GetMicrofrontendsInGroupResponseProjectsItemServicesItemFrameworkEnum("sanity-v2")
+        @JvmField
+        val SAPPER = GetMicrofrontendsInGroupResponseProjectsItemServicesItemFrameworkEnum("sapper")
+        @JvmField
+        val SCULLY = GetMicrofrontendsInGroupResponseProjectsItemServicesItemFrameworkEnum("scully")
+        @JvmField
+        val SERVICES =
+            GetMicrofrontendsInGroupResponseProjectsItemServicesItemFrameworkEnum("services")
+        @JvmField
+        val SOLIDSTART =
+            GetMicrofrontendsInGroupResponseProjectsItemServicesItemFrameworkEnum("solidstart")
+        @JvmField
+        val SOLIDSTART_1 =
+            GetMicrofrontendsInGroupResponseProjectsItemServicesItemFrameworkEnum("solidstart-1")
+        @JvmField
+        val STENCIL =
+            GetMicrofrontendsInGroupResponseProjectsItemServicesItemFrameworkEnum("stencil")
+        @JvmField
+        val STORYBOOK =
+            GetMicrofrontendsInGroupResponseProjectsItemServicesItemFrameworkEnum("storybook")
+        @JvmField
+        val SVELTE = GetMicrofrontendsInGroupResponseProjectsItemServicesItemFrameworkEnum("svelte")
+        @JvmField
+        val SVELTEKIT =
+            GetMicrofrontendsInGroupResponseProjectsItemServicesItemFrameworkEnum("sveltekit")
+        @JvmField
+        val SVELTEKIT_1 =
+            GetMicrofrontendsInGroupResponseProjectsItemServicesItemFrameworkEnum("sveltekit-1")
+        @JvmField
+        val TANSTACK_START =
+            GetMicrofrontendsInGroupResponseProjectsItemServicesItemFrameworkEnum("tanstack-start")
+        @JvmField
+        val TANSTACK_START_LOVABLE =
+            GetMicrofrontendsInGroupResponseProjectsItemServicesItemFrameworkEnum(
+                "tanstack-start-lovable"
+            )
+        @JvmField
+        val UMIJS = GetMicrofrontendsInGroupResponseProjectsItemServicesItemFrameworkEnum("umijs")
+        @JvmField
+        val VITE = GetMicrofrontendsInGroupResponseProjectsItemServicesItemFrameworkEnum("vite")
+        @JvmField
+        val VITEPRESS =
+            GetMicrofrontendsInGroupResponseProjectsItemServicesItemFrameworkEnum("vitepress")
+        @JvmField
+        val VUE = GetMicrofrontendsInGroupResponseProjectsItemServicesItemFrameworkEnum("vue")
+        @JvmField
+        val VUEPRESS =
+            GetMicrofrontendsInGroupResponseProjectsItemServicesItemFrameworkEnum("vuepress")
+        @JvmField
+        val XMCP = GetMicrofrontendsInGroupResponseProjectsItemServicesItemFrameworkEnum("xmcp")
+        @JvmField
+        val ZOLA = GetMicrofrontendsInGroupResponseProjectsItemServicesItemFrameworkEnum("zola")
+
+        @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+        @JvmStatic
+        fun fromValue(value: String) =
+            GetMicrofrontendsInGroupResponseProjectsItemServicesItemFrameworkEnum(value)
+    }
+}
+
+/** Service kind (Service.type). Omitted for schemas that do not define one. */
+class GetMicrofrontendsInGroupResponseProjectsItemServicesItemServiceTypeEnum
+private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is GetMicrofrontendsInGroupResponseProjectsItemServicesItemServiceTypeEnum &&
+            value == other.value
+
+    override fun hashCode(): Int = value.hashCode()
+
+    override fun toString(): String = value
+
+    companion object {
+
+        @JvmField
+        val CRON = GetMicrofrontendsInGroupResponseProjectsItemServicesItemServiceTypeEnum("cron")
+        @JvmField
+        val JOB = GetMicrofrontendsInGroupResponseProjectsItemServicesItemServiceTypeEnum("job")
+        @JvmField
+        val WEB = GetMicrofrontendsInGroupResponseProjectsItemServicesItemServiceTypeEnum("web")
+        @JvmField
+        val WORKER =
+            GetMicrofrontendsInGroupResponseProjectsItemServicesItemServiceTypeEnum("worker")
+
+        @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+        @JvmStatic
+        fun fromValue(value: String) =
+            GetMicrofrontendsInGroupResponseProjectsItemServicesItemServiceTypeEnum(value)
+    }
+}
+
+class GetMicrofrontendsInGroupResponseProjectsItemSsoProtectionApril2026SecurityIncidentMigrationAppliedFromEnum
+private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is
+            GetMicrofrontendsInGroupResponseProjectsItemSsoProtectionApril2026SecurityIncidentMigrationAppliedFromEnum &&
+            value == other.value
+
+    override fun hashCode(): Int = value.hashCode()
+
+    override fun toString(): String = value
+
+    companion object {
+
+        @JvmField
+        val ALL =
+            GetMicrofrontendsInGroupResponseProjectsItemSsoProtectionApril2026SecurityIncidentMigrationAppliedFromEnum(
+                "all"
+            )
+        @JvmField
+        val ALL_EXCEPT_CUSTOM_DOMAINS =
+            GetMicrofrontendsInGroupResponseProjectsItemSsoProtectionApril2026SecurityIncidentMigrationAppliedFromEnum(
+                "all_except_custom_domains"
+            )
+        @JvmField
+        val PREVIEW =
+            GetMicrofrontendsInGroupResponseProjectsItemSsoProtectionApril2026SecurityIncidentMigrationAppliedFromEnum(
+                "preview"
+            )
         @JvmField
         val PROD_DEPLOYMENT_URLS_AND_ALL_PREVIEWS =
-            GetMicrofrontendsInGroupResponseProjectsItemSsoProtectionApril2026SecurityIncidentMigrationAppliedFromEnum("prod_deployment_urls_and_all_previews")
+            GetMicrofrontendsInGroupResponseProjectsItemSsoProtectionApril2026SecurityIncidentMigrationAppliedFromEnum(
+                "prod_deployment_urls_and_all_previews"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = GetMicrofrontendsInGroupResponseProjectsItemSsoProtectionApril2026SecurityIncidentMigrationAppliedFromEnum(value)
+        fun fromValue(value: String) =
+            GetMicrofrontendsInGroupResponseProjectsItemSsoProtectionApril2026SecurityIncidentMigrationAppliedFromEnum(
+                value
+            )
     }
 }
 
-class GetMicrofrontendsInGroupResponseProjectsItemSsoProtectionCve55182MigrationAppliedFromEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class GetMicrofrontendsInGroupResponseProjectsItemSsoProtectionCve55182MigrationAppliedFromEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is GetMicrofrontendsInGroupResponseProjectsItemSsoProtectionCve55182MigrationAppliedFromEnum &&
+        other is
+            GetMicrofrontendsInGroupResponseProjectsItemSsoProtectionCve55182MigrationAppliedFromEnum &&
             value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val ALL = GetMicrofrontendsInGroupResponseProjectsItemSsoProtectionCve55182MigrationAppliedFromEnum("all")
+        val ALL =
+            GetMicrofrontendsInGroupResponseProjectsItemSsoProtectionCve55182MigrationAppliedFromEnum(
+                "all"
+            )
         @JvmField
-        val ALL_EXCEPT_CUSTOM_DOMAINS = GetMicrofrontendsInGroupResponseProjectsItemSsoProtectionCve55182MigrationAppliedFromEnum("all_except_custom_domains")
+        val ALL_EXCEPT_CUSTOM_DOMAINS =
+            GetMicrofrontendsInGroupResponseProjectsItemSsoProtectionCve55182MigrationAppliedFromEnum(
+                "all_except_custom_domains"
+            )
         @JvmField
-        val PREVIEW = GetMicrofrontendsInGroupResponseProjectsItemSsoProtectionCve55182MigrationAppliedFromEnum("preview")
+        val PREVIEW =
+            GetMicrofrontendsInGroupResponseProjectsItemSsoProtectionCve55182MigrationAppliedFromEnum(
+                "preview"
+            )
         @JvmField
         val PROD_DEPLOYMENT_URLS_AND_ALL_PREVIEWS =
-            GetMicrofrontendsInGroupResponseProjectsItemSsoProtectionCve55182MigrationAppliedFromEnum("prod_deployment_urls_and_all_previews")
+            GetMicrofrontendsInGroupResponseProjectsItemSsoProtectionCve55182MigrationAppliedFromEnum(
+                "prod_deployment_urls_and_all_previews"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = GetMicrofrontendsInGroupResponseProjectsItemSsoProtectionCve55182MigrationAppliedFromEnum(value)
+        fun fromValue(value: String) =
+            GetMicrofrontendsInGroupResponseProjectsItemSsoProtectionCve55182MigrationAppliedFromEnum(
+                value
+            )
     }
 }
 
-class GetMicrofrontendsInGroupResponseProjectsItemSsoProtectionDeploymentTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class GetMicrofrontendsInGroupResponseProjectsItemSsoProtectionDeploymentTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is GetMicrofrontendsInGroupResponseProjectsItemSsoProtectionDeploymentTypeEnum && value == other.value
+        other is GetMicrofrontendsInGroupResponseProjectsItemSsoProtectionDeploymentTypeEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val ALL = GetMicrofrontendsInGroupResponseProjectsItemSsoProtectionDeploymentTypeEnum("all")
         @JvmField
-        val ALL_EXCEPT_CUSTOM_DOMAINS = GetMicrofrontendsInGroupResponseProjectsItemSsoProtectionDeploymentTypeEnum("all_except_custom_domains")
-        @JvmField val PREVIEW = GetMicrofrontendsInGroupResponseProjectsItemSsoProtectionDeploymentTypeEnum("preview")
+        val ALL = GetMicrofrontendsInGroupResponseProjectsItemSsoProtectionDeploymentTypeEnum("all")
+        @JvmField
+        val ALL_EXCEPT_CUSTOM_DOMAINS =
+            GetMicrofrontendsInGroupResponseProjectsItemSsoProtectionDeploymentTypeEnum(
+                "all_except_custom_domains"
+            )
+        @JvmField
+        val PREVIEW =
+            GetMicrofrontendsInGroupResponseProjectsItemSsoProtectionDeploymentTypeEnum("preview")
         @JvmField
         val PROD_DEPLOYMENT_URLS_AND_ALL_PREVIEWS =
-            GetMicrofrontendsInGroupResponseProjectsItemSsoProtectionDeploymentTypeEnum("prod_deployment_urls_and_all_previews")
+            GetMicrofrontendsInGroupResponseProjectsItemSsoProtectionDeploymentTypeEnum(
+                "prod_deployment_urls_and_all_previews"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = GetMicrofrontendsInGroupResponseProjectsItemSsoProtectionDeploymentTypeEnum(value)
+        fun fromValue(value: String) =
+            GetMicrofrontendsInGroupResponseProjectsItemSsoProtectionDeploymentTypeEnum(value)
     }
 }
 
-/**
- * The type of matching to perform
- */
-class GetMicrofrontendsInGroupResponseProjectsItemTargetsValueBranchMatcherTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The type of matching to perform */
+class GetMicrofrontendsInGroupResponseProjectsItemTargetsValueBranchMatcherTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is GetMicrofrontendsInGroupResponseProjectsItemTargetsValueBranchMatcherTypeEnum && value == other.value
+        other is GetMicrofrontendsInGroupResponseProjectsItemTargetsValueBranchMatcherTypeEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val ENDSWITH = GetMicrofrontendsInGroupResponseProjectsItemTargetsValueBranchMatcherTypeEnum("endsWith")
-        @JvmField val EQUALS = GetMicrofrontendsInGroupResponseProjectsItemTargetsValueBranchMatcherTypeEnum("equals")
+        val ENDSWITH =
+            GetMicrofrontendsInGroupResponseProjectsItemTargetsValueBranchMatcherTypeEnum(
+                "endsWith"
+            )
         @JvmField
-        val STARTSWITH = GetMicrofrontendsInGroupResponseProjectsItemTargetsValueBranchMatcherTypeEnum("startsWith")
+        val EQUALS =
+            GetMicrofrontendsInGroupResponseProjectsItemTargetsValueBranchMatcherTypeEnum("equals")
+        @JvmField
+        val STARTSWITH =
+            GetMicrofrontendsInGroupResponseProjectsItemTargetsValueBranchMatcherTypeEnum(
+                "startsWith"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = GetMicrofrontendsInGroupResponseProjectsItemTargetsValueBranchMatcherTypeEnum(value)
+        fun fromValue(value: String) =
+            GetMicrofrontendsInGroupResponseProjectsItemTargetsValueBranchMatcherTypeEnum(value)
     }
 }
 
-class GetMicrofrontendsInGroupResponseProjectsItemTargetsValueChecksConclusionEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class GetMicrofrontendsInGroupResponseProjectsItemTargetsValueChecksConclusionEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is GetMicrofrontendsInGroupResponseProjectsItemTargetsValueChecksConclusionEnum && value == other.value
+        other is GetMicrofrontendsInGroupResponseProjectsItemTargetsValueChecksConclusionEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val CANCELED = GetMicrofrontendsInGroupResponseProjectsItemTargetsValueChecksConclusionEnum("canceled")
-        @JvmField val FAILED = GetMicrofrontendsInGroupResponseProjectsItemTargetsValueChecksConclusionEnum("failed")
-        @JvmField val SKIPPED = GetMicrofrontendsInGroupResponseProjectsItemTargetsValueChecksConclusionEnum("skipped")
+        val CANCELED =
+            GetMicrofrontendsInGroupResponseProjectsItemTargetsValueChecksConclusionEnum("canceled")
         @JvmField
-        val SUCCEEDED = GetMicrofrontendsInGroupResponseProjectsItemTargetsValueChecksConclusionEnum("succeeded")
+        val FAILED =
+            GetMicrofrontendsInGroupResponseProjectsItemTargetsValueChecksConclusionEnum("failed")
+        @JvmField
+        val SKIPPED =
+            GetMicrofrontendsInGroupResponseProjectsItemTargetsValueChecksConclusionEnum("skipped")
+        @JvmField
+        val SUCCEEDED =
+            GetMicrofrontendsInGroupResponseProjectsItemTargetsValueChecksConclusionEnum(
+                "succeeded"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = GetMicrofrontendsInGroupResponseProjectsItemTargetsValueChecksConclusionEnum(value)
+        fun fromValue(value: String) =
+            GetMicrofrontendsInGroupResponseProjectsItemTargetsValueChecksConclusionEnum(value)
     }
 }
 
-class GetMicrofrontendsInGroupResponseProjectsItemTargetsValueChecksStateEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class GetMicrofrontendsInGroupResponseProjectsItemTargetsValueChecksStateEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is GetMicrofrontendsInGroupResponseProjectsItemTargetsValueChecksStateEnum && value == other.value
+        other is GetMicrofrontendsInGroupResponseProjectsItemTargetsValueChecksStateEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val COMPLETED = GetMicrofrontendsInGroupResponseProjectsItemTargetsValueChecksStateEnum("completed")
-        @JvmField val REGISTERED = GetMicrofrontendsInGroupResponseProjectsItemTargetsValueChecksStateEnum("registered")
-        @JvmField val RUNNING = GetMicrofrontendsInGroupResponseProjectsItemTargetsValueChecksStateEnum("running")
+        @JvmField
+        val COMPLETED =
+            GetMicrofrontendsInGroupResponseProjectsItemTargetsValueChecksStateEnum("completed")
+        @JvmField
+        val REGISTERED =
+            GetMicrofrontendsInGroupResponseProjectsItemTargetsValueChecksStateEnum("registered")
+        @JvmField
+        val RUNNING =
+            GetMicrofrontendsInGroupResponseProjectsItemTargetsValueChecksStateEnum("running")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = GetMicrofrontendsInGroupResponseProjectsItemTargetsValueChecksStateEnum(value)
+        fun fromValue(value: String) =
+            GetMicrofrontendsInGroupResponseProjectsItemTargetsValueChecksStateEnum(value)
     }
 }
 
-class GetMicrofrontendsInGroupResponseProjectsItemTargetsValuePlanEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class GetMicrofrontendsInGroupResponseProjectsItemTargetsValuePlanEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is GetMicrofrontendsInGroupResponseProjectsItemTargetsValuePlanEnum && value == other.value
+        other is GetMicrofrontendsInGroupResponseProjectsItemTargetsValuePlanEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val ENTERPRISE = GetMicrofrontendsInGroupResponseProjectsItemTargetsValuePlanEnum("enterprise")
-        @JvmField val HOBBY = GetMicrofrontendsInGroupResponseProjectsItemTargetsValuePlanEnum("hobby")
+        @JvmField
+        val ENTERPRISE =
+            GetMicrofrontendsInGroupResponseProjectsItemTargetsValuePlanEnum("enterprise")
+        @JvmField
+        val HOBBY = GetMicrofrontendsInGroupResponseProjectsItemTargetsValuePlanEnum("hobby")
         @JvmField val PRO = GetMicrofrontendsInGroupResponseProjectsItemTargetsValuePlanEnum("pro")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = GetMicrofrontendsInGroupResponseProjectsItemTargetsValuePlanEnum(value)
+        fun fromValue(value: String) =
+            GetMicrofrontendsInGroupResponseProjectsItemTargetsValuePlanEnum(value)
     }
 }
 
-class GetMicrofrontendsInGroupResponseProjectsItemTargetsValueReadyStateEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class GetMicrofrontendsInGroupResponseProjectsItemTargetsValueReadyStateEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is GetMicrofrontendsInGroupResponseProjectsItemTargetsValueReadyStateEnum && value == other.value
+        other is GetMicrofrontendsInGroupResponseProjectsItemTargetsValueReadyStateEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val BLOCKED = GetMicrofrontendsInGroupResponseProjectsItemTargetsValueReadyStateEnum("BLOCKED")
-        @JvmField val BUILDING = GetMicrofrontendsInGroupResponseProjectsItemTargetsValueReadyStateEnum("BUILDING")
-        @JvmField val CANCELED = GetMicrofrontendsInGroupResponseProjectsItemTargetsValueReadyStateEnum("CANCELED")
-        @JvmField val ERROR = GetMicrofrontendsInGroupResponseProjectsItemTargetsValueReadyStateEnum("ERROR")
         @JvmField
-        val INITIALIZING = GetMicrofrontendsInGroupResponseProjectsItemTargetsValueReadyStateEnum("INITIALIZING")
-        @JvmField val QUEUED = GetMicrofrontendsInGroupResponseProjectsItemTargetsValueReadyStateEnum("QUEUED")
-        @JvmField val READY = GetMicrofrontendsInGroupResponseProjectsItemTargetsValueReadyStateEnum("READY")
+        val BLOCKED =
+            GetMicrofrontendsInGroupResponseProjectsItemTargetsValueReadyStateEnum("BLOCKED")
+        @JvmField
+        val BUILDING =
+            GetMicrofrontendsInGroupResponseProjectsItemTargetsValueReadyStateEnum("BUILDING")
+        @JvmField
+        val CANCELED =
+            GetMicrofrontendsInGroupResponseProjectsItemTargetsValueReadyStateEnum("CANCELED")
+        @JvmField
+        val ERROR = GetMicrofrontendsInGroupResponseProjectsItemTargetsValueReadyStateEnum("ERROR")
+        @JvmField
+        val INITIALIZING =
+            GetMicrofrontendsInGroupResponseProjectsItemTargetsValueReadyStateEnum("INITIALIZING")
+        @JvmField
+        val QUEUED =
+            GetMicrofrontendsInGroupResponseProjectsItemTargetsValueReadyStateEnum("QUEUED")
+        @JvmField
+        val READY = GetMicrofrontendsInGroupResponseProjectsItemTargetsValueReadyStateEnum("READY")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = GetMicrofrontendsInGroupResponseProjectsItemTargetsValueReadyStateEnum(value)
+        fun fromValue(value: String) =
+            GetMicrofrontendsInGroupResponseProjectsItemTargetsValueReadyStateEnum(value)
     }
 }
 
-class GetMicrofrontendsInGroupResponseProjectsItemTargetsValueReadySubstateEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class GetMicrofrontendsInGroupResponseProjectsItemTargetsValueReadySubstateEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is GetMicrofrontendsInGroupResponseProjectsItemTargetsValueReadySubstateEnum && value == other.value
+        other is GetMicrofrontendsInGroupResponseProjectsItemTargetsValueReadySubstateEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val PROMOTED = GetMicrofrontendsInGroupResponseProjectsItemTargetsValueReadySubstateEnum("PROMOTED")
-        @JvmField val ROLLING = GetMicrofrontendsInGroupResponseProjectsItemTargetsValueReadySubstateEnum("ROLLING")
-        @JvmField val STAGED = GetMicrofrontendsInGroupResponseProjectsItemTargetsValueReadySubstateEnum("STAGED")
+        @JvmField
+        val PROMOTED =
+            GetMicrofrontendsInGroupResponseProjectsItemTargetsValueReadySubstateEnum("PROMOTED")
+        @JvmField
+        val ROLLING =
+            GetMicrofrontendsInGroupResponseProjectsItemTargetsValueReadySubstateEnum("ROLLING")
+        @JvmField
+        val STAGED =
+            GetMicrofrontendsInGroupResponseProjectsItemTargetsValueReadySubstateEnum("STAGED")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = GetMicrofrontendsInGroupResponseProjectsItemTargetsValueReadySubstateEnum(value)
+        fun fromValue(value: String) =
+            GetMicrofrontendsInGroupResponseProjectsItemTargetsValueReadySubstateEnum(value)
     }
 }
 
-class GetMicrofrontendsInGroupResponseProjectsItemTargetsValueTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class GetMicrofrontendsInGroupResponseProjectsItemTargetsValueTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is GetMicrofrontendsInGroupResponseProjectsItemTargetsValueTypeEnum && value == other.value
+        other is GetMicrofrontendsInGroupResponseProjectsItemTargetsValueTypeEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val LAMBDAS = GetMicrofrontendsInGroupResponseProjectsItemTargetsValueTypeEnum("LAMBDAS")
+        @JvmField
+        val LAMBDAS = GetMicrofrontendsInGroupResponseProjectsItemTargetsValueTypeEnum("LAMBDAS")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = GetMicrofrontendsInGroupResponseProjectsItemTargetsValueTypeEnum(value)
+        fun fromValue(value: String) =
+            GetMicrofrontendsInGroupResponseProjectsItemTargetsValueTypeEnum(value)
     }
 }
 
-class GetMicrofrontendsInGroupResponseProjectsItemTierEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class GetMicrofrontendsInGroupResponseProjectsItemTierEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is GetMicrofrontendsInGroupResponseProjectsItemTierEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -470,66 +746,87 @@ class GetMicrofrontendsInGroupResponseProjectsItemTierEnum private constructor(
         @JvmField val PRIORITY = GetMicrofrontendsInGroupResponseProjectsItemTierEnum("priority")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = GetMicrofrontendsInGroupResponseProjectsItemTierEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = GetMicrofrontendsInGroupResponseProjectsItemTierEnum(value)
     }
 }
 
 /**
- * Which tracing destination this rule applies to. `internal` is the hidden Vercel production-tracing drain (internal
- * delivery); `external` is any customer-configured drain. Derived from the owning drain's delivery type when project
- * tracing is computed; absent on configs persisted before this field existed.
+ * Which tracing destination this rule applies to. `internal` is the hidden Vercel
+ * production-tracing drain (internal delivery); `external` is any customer-configured drain.
+ * Derived from the owning drain's delivery type when project tracing is computed; absent on configs
+ * persisted before this field existed.
  */
-class GetMicrofrontendsInGroupResponseProjectsItemTracingSamplingRulesItemDestinationEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class GetMicrofrontendsInGroupResponseProjectsItemTracingSamplingRulesItemDestinationEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is GetMicrofrontendsInGroupResponseProjectsItemTracingSamplingRulesItemDestinationEnum &&
+        other is
+            GetMicrofrontendsInGroupResponseProjectsItemTracingSamplingRulesItemDestinationEnum &&
             value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val EXTERNAL = GetMicrofrontendsInGroupResponseProjectsItemTracingSamplingRulesItemDestinationEnum("external")
+        val EXTERNAL =
+            GetMicrofrontendsInGroupResponseProjectsItemTracingSamplingRulesItemDestinationEnum(
+                "external"
+            )
         @JvmField
-        val INTERNAL = GetMicrofrontendsInGroupResponseProjectsItemTracingSamplingRulesItemDestinationEnum("internal")
+        val INTERNAL =
+            GetMicrofrontendsInGroupResponseProjectsItemTracingSamplingRulesItemDestinationEnum(
+                "internal"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = GetMicrofrontendsInGroupResponseProjectsItemTracingSamplingRulesItemDestinationEnum(value)
+        fun fromValue(value: String) =
+            GetMicrofrontendsInGroupResponseProjectsItemTracingSamplingRulesItemDestinationEnum(
+                value
+            )
     }
 }
 
-class GetMicrofrontendsInGroupResponseProjectsItemTracingSamplingRulesItemEnvEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class GetMicrofrontendsInGroupResponseProjectsItemTracingSamplingRulesItemEnvEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is GetMicrofrontendsInGroupResponseProjectsItemTracingSamplingRulesItemEnvEnum && value == other.value
+        other is GetMicrofrontendsInGroupResponseProjectsItemTracingSamplingRulesItemEnvEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val PREVIEW = GetMicrofrontendsInGroupResponseProjectsItemTracingSamplingRulesItemEnvEnum("preview")
         @JvmField
-        val PRODUCTION = GetMicrofrontendsInGroupResponseProjectsItemTracingSamplingRulesItemEnvEnum("production")
+        val PREVIEW =
+            GetMicrofrontendsInGroupResponseProjectsItemTracingSamplingRulesItemEnvEnum("preview")
+        @JvmField
+        val PRODUCTION =
+            GetMicrofrontendsInGroupResponseProjectsItemTracingSamplingRulesItemEnvEnum(
+                "production"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = GetMicrofrontendsInGroupResponseProjectsItemTracingSamplingRulesItemEnvEnum(value)
+        fun fromValue(value: String) =
+            GetMicrofrontendsInGroupResponseProjectsItemTracingSamplingRulesItemEnvEnum(value)
     }
 }
 
-/**
- * Billing mode. Always 'flat' for flat-rate projects.
- */
-class GetMicrofrontendsInGroupResponseProjectsItemUsageStatusKindEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** Billing mode. Always 'flat' for flat-rate projects. */
+class GetMicrofrontendsInGroupResponseProjectsItemUsageStatusKindEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is GetMicrofrontendsInGroupResponseProjectsItemUsageStatusKindEnum && value == other.value
+        other is GetMicrofrontendsInGroupResponseProjectsItemUsageStatusKindEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -537,6 +834,8 @@ class GetMicrofrontendsInGroupResponseProjectsItemUsageStatusKindEnum private co
         @JvmField val FLAT = GetMicrofrontendsInGroupResponseProjectsItemUsageStatusKindEnum("flat")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = GetMicrofrontendsInGroupResponseProjectsItemUsageStatusKindEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            GetMicrofrontendsInGroupResponseProjectsItemUsageStatusKindEnum(value)
     }
 }

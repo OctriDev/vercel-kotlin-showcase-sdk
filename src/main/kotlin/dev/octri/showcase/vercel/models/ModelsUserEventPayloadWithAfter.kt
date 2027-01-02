@@ -11,40 +11,36 @@ import com.fasterxml.jackson.databind.JsonDeserializer
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import dev.octri.showcase.vercel.SdkResource
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class UserEventPayloadWithAfter(
     /**
-     * A full point-in-time snapshot of an OIDC exchange policy, captured on every lifecycle event so the audit trail
-     * records exactly what the policy looked like. Mirrors the management endpoints' public response shape.
+     * A full point-in-time snapshot of an OIDC exchange policy, captured on every lifecycle event
+     * so the audit trail records exactly what the policy looked like. Mirrors the management
+     * endpoints' public response shape.
      */
     val after: UserEventPayloadWithAfterAfter,
     /**
-     * A full point-in-time snapshot of an OIDC exchange policy, captured on every lifecycle event so the audit trail
-     * records exactly what the policy looked like. Mirrors the management endpoints' public response shape.
+     * A full point-in-time snapshot of an OIDC exchange policy, captured on every lifecycle event
+     * so the audit trail records exactly what the policy looked like. Mirrors the management
+     * endpoints' public response shape.
      */
     val before: UserEventPayloadWithAfterBefore,
-    val appName: String? = null
+    val appName: String? = null,
 ) : SdkResource(), UserEventPayload
 
-data class UserEventPayloadV0GeolocationCountryNames(
-    val en: String
-) : SdkResource()
+data class UserEventPayloadV0GeolocationCountryNames(val en: String) : SdkResource()
 
 data class UserEventPayloadV0GeolocationCountry(
     val names: UserEventPayloadV0GeolocationCountryNames
 ) : SdkResource()
 
-data class UserEventPayloadV0GeolocationCityNames(
-    val en: String
-) : SdkResource()
+data class UserEventPayloadV0GeolocationCityNames(val en: String) : SdkResource()
 
-data class UserEventPayloadV0GeolocationCity(
-    val names: UserEventPayloadV0GeolocationCityNames
-) : SdkResource()
+data class UserEventPayloadV0GeolocationCity(val names: UserEventPayloadV0GeolocationCityNames) :
+    SdkResource()
 
-data class UserEventPayloadV0GeolocationMostSpecificSubdivisionNames(
-    val en: String
-) : SdkResource()
+data class UserEventPayloadV0GeolocationMostSpecificSubdivisionNames(val en: String) : SdkResource()
 
 data class UserEventPayloadV0GeolocationMostSpecificSubdivision(
     val names: UserEventPayloadV0GeolocationMostSpecificSubdivisionNames
@@ -55,81 +51,57 @@ data class UserEventPayloadV0Geolocation(
     val city: UserEventPayloadV0GeolocationCity? = null,
     @JsonProperty("most_specific_subdivision")
     val mostSpecificSubdivision: UserEventPayloadV0GeolocationMostSpecificSubdivision? = null,
-    val regionName: String? = null
+    val regionName: String? = null,
 ) : SdkResource()
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class UserEventPayloadV0(
-    /**
-     * How the token was issued. Always `'manual'` for explicit PAT creation.
-     */
+    /** How the token was issued. Always `'manual'` for explicit PAT creation. */
     val origin: UserEventPayloadV0OriginEnum,
     /**
-     * Scope of the token: - `'user'`: full-account token (not tied to any team). - `'team'`: scoped to a single team. -
-     * `'project'`: scoped to a single project within a team.
+     * Scope of the token: - `'user'`: full-account token (not tied to any team). - `'team'`: scoped
+     * to a single team. - `'project'`: scoped to a single project within a team.
      */
     val scope: UserEventPayloadV0ScopeEnum,
-    /**
-     * The token's public ID.
-     */
+    /** The token's public ID. */
     val tokenId: String,
-    /**
-     * User-supplied name of the token.
-     */
+    /** User-supplied name of the token. */
     val tokenName: String,
     val createdByParentTeamId: String? = null,
-    /**
-     * Unix epoch milliseconds. Absent when the token never expires.
-     */
+    /** Unix epoch milliseconds. Absent when the token never expires. */
     val expiresAt: Double? = null,
     val geolocation: UserEventPayloadV0Geolocation? = null,
-    /**
-     * Whether the token was issued with RFC 9396 authorization details.
-     */
+    /** Whether the token was issued with RFC 9396 authorization details. */
     val hasAuthorizationDetails: Boolean? = null,
     val ip: String? = null,
-    /**
-     * Present when `scope` is `'project'`.
-     */
+    /** Present when `scope` is `'project'`. */
     val projectId: String? = null,
-    /**
-     * Present when `scope` is `'project'`.
-     */
+    /** Present when `scope` is `'project'`. */
     val projectName: String? = null,
-    /**
-     * Present when `scope` is `'project'`.
-     */
+    /** Present when `scope` is `'project'`. */
     val projectScope: UserEventPayloadV0ProjectScopeEnum? = null,
     val reqId: String? = null,
     val reqUrl: String? = null,
     val source: UserEventPayloadV0SourceEnum? = null,
-    /**
-     * Present when `scope` is `'team'` or `'project'`.
-     */
+    /** Present when `scope` is `'team'` or `'project'`. */
     val teamId: String? = null,
-    /**
-     * Present when `scope` is `'team'` or `'project'`.
-     */
+    /** Present when `scope` is `'team'` or `'project'`. */
     val teamSlug: String? = null,
-    /**
-     * The token prefix used when showing a safe checksum-style fingerprint.
-     */
+    /** The token prefix used when showing a safe checksum-style fingerprint. */
     val tokenPrefix: UserEventPayloadV0TokenPrefixEnum? = null,
-    /**
-     * The token checksum suffix.
-     */
+    /** The token checksum suffix. */
     val tokenSuffix: String? = null,
-    val userAgent: String? = null
+    val userAgent: String? = null,
 ) : SdkResource(), UserEventPayload
 
-/**
- * How the token was issued. Always `'manual'` for explicit PAT creation.
- */
-class UserEventPayloadV0OriginEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is UserEventPayloadV0OriginEnum && value == other.value
+/** How the token was issued. Always `'manual'` for explicit PAT creation. */
+class UserEventPayloadV0OriginEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is UserEventPayloadV0OriginEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -153,19 +125,21 @@ class UserEventPayloadV0OriginEnum private constructor(
         @JvmField val TOKEN_EXCHANGE_OIDC = UserEventPayloadV0OriginEnum("token-exchange-oidc")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = UserEventPayloadV0OriginEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = UserEventPayloadV0OriginEnum(value)
     }
 }
 
 /**
- * Scope of the token: - `'user'`: full-account token (not tied to any team). - `'team'`: scoped to a single team. -
- * `'project'`: scoped to a single project within a team.
+ * Scope of the token: - `'user'`: full-account token (not tied to any team). - `'team'`: scoped to
+ * a single team. - `'project'`: scoped to a single project within a team.
  */
-class UserEventPayloadV0ScopeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is UserEventPayloadV0ScopeEnum && value == other.value
+class UserEventPayloadV0ScopeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is UserEventPayloadV0ScopeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -175,18 +149,18 @@ class UserEventPayloadV0ScopeEnum private constructor(
         @JvmField val USER = UserEventPayloadV0ScopeEnum("user")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = UserEventPayloadV0ScopeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = UserEventPayloadV0ScopeEnum(value)
     }
 }
 
-/**
- * Present when `scope` is `'project'`.
- */
-class UserEventPayloadV0ProjectScopeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is UserEventPayloadV0ProjectScopeEnum && value == other.value
+/** Present when `scope` is `'project'`. */
+class UserEventPayloadV0ProjectScopeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is UserEventPayloadV0ProjectScopeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -195,15 +169,17 @@ class UserEventPayloadV0ProjectScopeEnum private constructor(
         @JvmField val PROJECT_ONLY = UserEventPayloadV0ProjectScopeEnum("project-only")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = UserEventPayloadV0ProjectScopeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = UserEventPayloadV0ProjectScopeEnum(value)
     }
 }
 
-class UserEventPayloadV0SourceEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is UserEventPayloadV0SourceEnum && value == other.value
+class UserEventPayloadV0SourceEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is UserEventPayloadV0SourceEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -211,18 +187,18 @@ class UserEventPayloadV0SourceEnum private constructor(
         @JvmField val V0 = UserEventPayloadV0SourceEnum("v0")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = UserEventPayloadV0SourceEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = UserEventPayloadV0SourceEnum(value)
     }
 }
 
-/**
- * The token prefix used when showing a safe checksum-style fingerprint.
- */
-class UserEventPayloadV0TokenPrefixEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is UserEventPayloadV0TokenPrefixEnum && value == other.value
+/** The token prefix used when showing a safe checksum-style fingerprint. */
+class UserEventPayloadV0TokenPrefixEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is UserEventPayloadV0TokenPrefixEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -230,29 +206,25 @@ class UserEventPayloadV0TokenPrefixEnum private constructor(
         @JvmField val VCP = UserEventPayloadV0TokenPrefixEnum("vcp_")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = UserEventPayloadV0TokenPrefixEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = UserEventPayloadV0TokenPrefixEnum(value)
     }
 }
 
-data class UserEventPayloadLogoutGeolocationCountryNames(
-    val en: String
-) : SdkResource()
+data class UserEventPayloadLogoutGeolocationCountryNames(val en: String) : SdkResource()
 
 data class UserEventPayloadLogoutGeolocationCountry(
     val names: UserEventPayloadLogoutGeolocationCountryNames
 ) : SdkResource()
 
-data class UserEventPayloadLogoutGeolocationCityNames(
-    val en: String
-) : SdkResource()
+data class UserEventPayloadLogoutGeolocationCityNames(val en: String) : SdkResource()
 
 data class UserEventPayloadLogoutGeolocationCity(
     val names: UserEventPayloadLogoutGeolocationCityNames
 ) : SdkResource()
 
-data class UserEventPayloadLogoutGeolocationMostSpecificSubdivisionNames(
-    val en: String
-) : SdkResource()
+data class UserEventPayloadLogoutGeolocationMostSpecificSubdivisionNames(val en: String) :
+    SdkResource()
 
 data class UserEventPayloadLogoutGeolocationMostSpecificSubdivision(
     val names: UserEventPayloadLogoutGeolocationMostSpecificSubdivisionNames
@@ -263,14 +235,13 @@ data class UserEventPayloadLogoutGeolocation(
     val city: UserEventPayloadLogoutGeolocationCity? = null,
     @JsonProperty("most_specific_subdivision")
     val mostSpecificSubdivision: UserEventPayloadLogoutGeolocationMostSpecificSubdivision? = null,
-    val regionName: String? = null
+    val regionName: String? = null,
 ) : SdkResource()
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class UserEventPayloadLogout(
-    /**
-     * The token's public ID.
-     */
+    /** The token's public ID. */
     val actorTokenId: String,
     val tokenId: String,
     val tokenName: String,
@@ -289,14 +260,15 @@ data class UserEventPayloadLogout(
     val scope: UserEventPayloadLogoutScopeEnum? = null,
     val source: UserEventPayloadLogoutSourceEnum? = null,
     val teamId: String? = null,
-    val userAgent: String? = null
+    val userAgent: String? = null,
 ) : SdkResource(), UserEventPayload
 
-class UserEventPayloadLogoutLogoutSourceEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is UserEventPayloadLogoutLogoutSourceEnum && value == other.value
+class UserEventPayloadLogoutLogoutSourceEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is UserEventPayloadLogoutLogoutSourceEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -305,15 +277,17 @@ class UserEventPayloadLogoutLogoutSourceEnum private constructor(
         @JvmField val VERCEL = UserEventPayloadLogoutLogoutSourceEnum("vercel")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = UserEventPayloadLogoutLogoutSourceEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = UserEventPayloadLogoutLogoutSourceEnum(value)
     }
 }
 
-class UserEventPayloadLogoutOriginEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is UserEventPayloadLogoutOriginEnum && value == other.value
+class UserEventPayloadLogoutOriginEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is UserEventPayloadLogoutOriginEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -337,15 +311,17 @@ class UserEventPayloadLogoutOriginEnum private constructor(
         @JvmField val TOKEN_EXCHANGE_OIDC = UserEventPayloadLogoutOriginEnum("token-exchange-oidc")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = UserEventPayloadLogoutOriginEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = UserEventPayloadLogoutOriginEnum(value)
     }
 }
 
-class UserEventPayloadLogoutReasonEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is UserEventPayloadLogoutReasonEnum && value == other.value
+class UserEventPayloadLogoutReasonEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is UserEventPayloadLogoutReasonEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -353,15 +329,17 @@ class UserEventPayloadLogoutReasonEnum private constructor(
         @JvmField val LOGOUT = UserEventPayloadLogoutReasonEnum("logout")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = UserEventPayloadLogoutReasonEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = UserEventPayloadLogoutReasonEnum(value)
     }
 }
 
-class UserEventPayloadLogoutScopeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is UserEventPayloadLogoutScopeEnum && value == other.value
+class UserEventPayloadLogoutScopeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is UserEventPayloadLogoutScopeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -371,15 +349,17 @@ class UserEventPayloadLogoutScopeEnum private constructor(
         @JvmField val USER = UserEventPayloadLogoutScopeEnum("user")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = UserEventPayloadLogoutScopeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = UserEventPayloadLogoutScopeEnum(value)
     }
 }
 
-class UserEventPayloadLogoutSourceEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is UserEventPayloadLogoutSourceEnum && value == other.value
+class UserEventPayloadLogoutSourceEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is UserEventPayloadLogoutSourceEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -387,21 +367,20 @@ class UserEventPayloadLogoutSourceEnum private constructor(
         @JvmField val V0 = UserEventPayloadLogoutSourceEnum("v0")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = UserEventPayloadLogoutSourceEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = UserEventPayloadLogoutSourceEnum(value)
     }
 }
 
-data class UserEventPayloadWithActorTokenIdAndDeletedCountGeolocationCountryNames(
-    val en: String
-) : SdkResource()
+data class UserEventPayloadWithActorTokenIdAndDeletedCountGeolocationCountryNames(val en: String) :
+    SdkResource()
 
 data class UserEventPayloadWithActorTokenIdAndDeletedCountGeolocationCountry(
     val names: UserEventPayloadWithActorTokenIdAndDeletedCountGeolocationCountryNames
 ) : SdkResource()
 
-data class UserEventPayloadWithActorTokenIdAndDeletedCountGeolocationCityNames(
-    val en: String
-) : SdkResource()
+data class UserEventPayloadWithActorTokenIdAndDeletedCountGeolocationCityNames(val en: String) :
+    SdkResource()
 
 data class UserEventPayloadWithActorTokenIdAndDeletedCountGeolocationCity(
     val names: UserEventPayloadWithActorTokenIdAndDeletedCountGeolocationCityNames
@@ -412,28 +391,29 @@ data class UserEventPayloadWithActorTokenIdAndDeletedCountGeolocationMostSpecifi
 ) : SdkResource()
 
 data class UserEventPayloadWithActorTokenIdAndDeletedCountGeolocationMostSpecificSubdivision(
-    val names: UserEventPayloadWithActorTokenIdAndDeletedCountGeolocationMostSpecificSubdivisionNames
+    val names:
+        UserEventPayloadWithActorTokenIdAndDeletedCountGeolocationMostSpecificSubdivisionNames
 ) : SdkResource()
 
 data class UserEventPayloadWithActorTokenIdAndDeletedCountGeolocation(
     val country: UserEventPayloadWithActorTokenIdAndDeletedCountGeolocationCountry,
     val city: UserEventPayloadWithActorTokenIdAndDeletedCountGeolocationCity? = null,
     @JsonProperty("most_specific_subdivision")
-    val mostSpecificSubdivision: UserEventPayloadWithActorTokenIdAndDeletedCountGeolocationMostSpecificSubdivision? =
+    val mostSpecificSubdivision:
+        UserEventPayloadWithActorTokenIdAndDeletedCountGeolocationMostSpecificSubdivision? =
         null,
-    val regionName: String? = null
+    val regionName: String? = null,
 ) : SdkResource()
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class UserEventPayloadWithActorTokenIdAndDeletedCount(
-    /**
-     * The token's public ID.
-     */
+    /** The token's public ID. */
     val actorTokenId: String,
     val deletedCount: Double,
     val geolocation: UserEventPayloadWithActorTokenIdAndDeletedCountGeolocation? = null,
     val ip: String? = null,
     val reqId: String? = null,
     val reqUrl: String? = null,
-    val userAgent: String? = null
+    val userAgent: String? = null,
 ) : SdkResource(), UserEventPayload

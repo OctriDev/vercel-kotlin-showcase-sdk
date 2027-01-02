@@ -9,5 +9,5 @@ data class RateLimitNotice(
     val remaining: Long,
     val reset: Long,
     val resetMs: Long,
-    val total: Long
+    val total: Long,
 ) : SdkResource()

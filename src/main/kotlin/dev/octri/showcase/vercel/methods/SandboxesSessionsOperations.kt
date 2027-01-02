@@ -23,19 +23,17 @@ import dev.octri.showcase.vercel.sdkEvents
 
 internal object SandboxesListSessionsOperation {
     /**
-     * Lists sessions for a sandbox, with results paginated by an opaque cursor and sorted by creation time. Filter by
-     * project and sandbox name, and use `limit`, `cursor`, and `sortOrder` to shape the results. The response includes
-     * session records and pagination metadata.
+     * Lists sessions for a sandbox, with results paginated by an opaque cursor and sorted by
+     * creation time. Filter by project and sandbox name, and use `limit`, `cursor`, and `sortOrder`
+     * to shape the results. The response includes session records and pagination metadata.
      *
-     * Retrieves a paginated list of sessions belonging to a specific sandbox. Results are sorted by creation time and
-     * paginated using an opaque cursor.
+     * Retrieves a paginated list of sessions belonging to a specific sandbox. Results are sorted by
+     * creation time and paginated using an opaque cursor.
      *
-     * @param project The unique identifier or name of the project to list sessions
-     *   for.
-     * @param name Filter sessions by sandbox name. Only sessions belonging to the
-     *   specified sandbox are returned.
-     * @param limit Maximum number of sessions to return in the response. Used for
-     *   pagination.
+     * @param project The unique identifier or name of the project to list sessions for.
+     * @param name Filter sessions by sandbox name. Only sessions belonging to the specified sandbox
+     *   are returned.
+     * @param limit Maximum number of sessions to return in the response. Used for pagination.
      * @param cursor Opaque pagination cursor from a previous response.
      * @param sortOrder Sort direction for results by creation time.
      * @param teamId The Team identifier to perform the request on behalf of.
@@ -50,22 +48,26 @@ internal object SandboxesListSessionsOperation {
         sortOrder: ListSessionsSortOrder? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ListSessionsResponse {
         return listSessionsWithRawResponse(
-            clientConfig,
-            project,
-            name,
-            limit,
-            cursor,
-            sortOrder,
-            teamId,
-            slug,
-            options
-        ).data
+                clientConfig,
+                project,
+                name,
+                limit,
+                cursor,
+                sortOrder,
+                teamId,
+                slug,
+                options,
+            )
+            .data
     }
 
-    /** [listSessions], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [listSessions], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun listSessionsWithRawResponse(
         clientConfig: ClientConfig,
         project: String? = null,
@@ -75,7 +77,7 @@ internal object SandboxesListSessionsOperation {
         sortOrder: ListSessionsSortOrder? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ListSessionsResponse> {
         if (name != null) {
             Validation.validateLength("name", name, Validation.LengthOpts(max = 128))
@@ -91,17 +93,18 @@ internal object SandboxesListSessionsOperation {
                 "GET",
                 "/v2/sandboxes/sessions",
                 config = clientConfig,
-                query = mapOf(
-                    "project" to SdkClient.queryValue(project),
-                    "name" to SdkClient.queryValue(name),
-                    "limit" to SdkClient.queryValue(limit),
-                    "cursor" to SdkClient.queryValue(cursor),
-                    "sortOrder" to SdkClient.queryValue(sortOrder),
-                    "teamId" to SdkClient.queryValue(teamId),
-                    "slug" to SdkClient.queryValue(slug)
-                ),
+                query =
+                    mapOf(
+                        "project" to SdkClient.queryValue(project),
+                        "name" to SdkClient.queryValue(name),
+                        "limit" to SdkClient.queryValue(limit),
+                        "cursor" to SdkClient.queryValue(cursor),
+                        "sortOrder" to SdkClient.queryValue(sortOrder),
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
                 operationId = "listSessions",
-                options = options
+                options = options,
             )
         )
     }
@@ -109,12 +112,12 @@ internal object SandboxesListSessionsOperation {
 
 internal object SandboxesGetSessionOperation {
     /**
-     * Retrieves details for a specific sandbox session, including its status, resource configuration, and exposed
-     * routes. Use `sessionId` to identify the session to inspect. The response includes the session object and its
-     * routes.
+     * Retrieves details for a specific sandbox session, including its status, resource
+     * configuration, and exposed routes. Use `sessionId` to identify the session to inspect. The
+     * response includes the session object and its routes.
      *
-     * Retrieves detailed information about a specific session, including its current status, resource configuration,
-     * and exposed routes.
+     * Retrieves detailed information about a specific session, including its current status,
+     * resource configuration, and exposed routes.
      *
      * @param sessionId The unique identifier of the session to retrieve.
      * @param teamId The Team identifier to perform the request on behalf of.
@@ -125,18 +128,21 @@ internal object SandboxesGetSessionOperation {
         sessionId: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Sandboxes.GetSessionResponse {
         return getSessionWithRawResponse(clientConfig, sessionId, teamId, slug, options).data
     }
 
-    /** [getSession], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [getSession], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun getSessionWithRawResponse(
         clientConfig: ClientConfig,
         sessionId: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Sandboxes.GetSessionResponse> {
         return SdkClient.request<Sandboxes.GetSessionResponse>(
             SdkClient.RequestSpec(
@@ -144,9 +150,13 @@ internal object SandboxesGetSessionOperation {
                 "/v2/sandboxes/sessions" +
                     "/${SdkClient.encodePathSegment(sessionId, name = "sessionId")}",
                 config = clientConfig,
-                query = mapOf("teamId" to SdkClient.queryValue(teamId), "slug" to SdkClient.queryValue(slug)),
+                query =
+                    mapOf(
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
                 operationId = "getSession",
-                options = options
+                options = options,
             )
         )
     }
@@ -154,11 +164,12 @@ internal object SandboxesGetSessionOperation {
 
 internal object SandboxesListSessionCommandsOperation {
     /**
-     * Lists commands executed in a session, including their current status, exit codes, and execution times. Use
-     * `sessionId` to select the session; results are ordered from most recent to oldest.
+     * Lists commands executed in a session, including their current status, exit codes, and
+     * execution times. Use `sessionId` to select the session; results are ordered from most recent
+     * to oldest.
      *
-     * Retrieves a list of all commands that have been executed in a session, including their current status, exit
-     * codes, and execution times, ordered from the most recent to the oldest.
+     * Retrieves a list of all commands that have been executed in a session, including their
+     * current status, exit codes, and execution times, ordered from the most recent to the oldest.
      *
      * @param sessionId The unique identifier of the session to list commands for.
      * @param teamId The Team identifier to perform the request on behalf of.
@@ -169,18 +180,22 @@ internal object SandboxesListSessionCommandsOperation {
         sessionId: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Sandboxes.ListSessionCommandsResponse {
-        return listSessionCommandsWithRawResponse(clientConfig, sessionId, teamId, slug, options).data
+        return listSessionCommandsWithRawResponse(clientConfig, sessionId, teamId, slug, options)
+            .data
     }
 
-    /** [listSessionCommands], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [listSessionCommands], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun listSessionCommandsWithRawResponse(
         clientConfig: ClientConfig,
         sessionId: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Sandboxes.ListSessionCommandsResponse> {
         return SdkClient.request<Sandboxes.ListSessionCommandsResponse>(
             SdkClient.RequestSpec(
@@ -188,9 +203,13 @@ internal object SandboxesListSessionCommandsOperation {
                 "/v2/sandboxes/sessions" +
                     "/${SdkClient.encodePathSegment(sessionId, name = "sessionId")}/cmd",
                 config = clientConfig,
-                query = mapOf("teamId" to SdkClient.queryValue(teamId), "slug" to SdkClient.queryValue(slug)),
+                query =
+                    mapOf(
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
                 operationId = "listSessionCommands",
-                options = options
+                options = options,
             )
         )
     }
@@ -198,38 +217,35 @@ internal object SandboxesListSessionCommandsOperation {
 
 internal object SandboxesRunSessionCommandOperation {
     /**
-     * Submits a shell command for execution in a session and returns a command ID for tracking its progress. Use `wait`
-     * to stream status updates until the command finishes; set `logs` as well to stream execution output in real time.
+     * Submits a shell command for execution in a session and returns a command ID for tracking its
+     * progress. Use `wait` to stream status updates until the command finishes; set `logs` as well
+     * to stream execution output in real time.
      *
-     * Executes a shell command inside a running session. The command runs asynchronously and returns immediately with a
-     * command ID that can be used to track its progress and retrieve its output. Optionally, use the `wait` parameter
-     * to stream the command status until completion.
+     * Executes a shell command inside a running session. The command runs asynchronously and
+     * returns immediately with a command ID that can be used to track its progress and retrieve its
+     * output. Optionally, use the `wait` parameter to stream the command status until completion.
      *
-     * @param sessionId The unique identifier of the session in which to execute the
-     *   command.
+     * @param sessionId The unique identifier of the session in which to execute the command.
      * @param cmdId The unique identifier of the command to stream logs for.
-     * @param command The executable or shell command to run. This is the program
-     *   name without arguments.
+     * @param command The executable or shell command to run. This is the program name without
+     *   arguments.
      * @param teamId The Team identifier to perform the request on behalf of.
      * @param slug The Team slug to perform the request on behalf of.
-     * @param args Arguments to pass to the command. Each argument should be a
-     *   separate array element.
-     * @param cwd The working directory in which to execute the command. Defaults to
-     *   the sandbox home directory if not specified.
-     * @param env Additional environment variables to set for this command. These are
-     *   merged with the sandbox environment.
+     * @param args Arguments to pass to the command. Each argument should be a separate array
+     *   element.
+     * @param cwd The working directory in which to execute the command. Defaults to the sandbox
+     *   home directory if not specified.
+     * @param env Additional environment variables to set for this command. These are merged with
+     *   the sandbox environment.
      * @param sudo Execute the command with root (superuser) privileges.
-     * @param wait If true, returns an ND-JSON stream that emits the command status
-     *   when started and again when finished. Useful for synchronously waiting for
-     *   command completion.
-     * @param logs If true, stream the logs of the command execution in real-time via
-     *   ND-JSON. This is only applicable if `wait` is also true.
-     * @param timeout Maximum duration in milliseconds the command may run before it
-     *   is killed with SIGKILL, up to 5 hours. Enforced at exec time, independently of
-     *   `wait`.
-     * @param attachStdin If true, keeps the command stdin open so it can be written
-     *   to with the stdin endpoint while the command runs. When false, the command
-     *   reads from an empty stdin.
+     * @param wait If true, returns an ND-JSON stream that emits the command status when started and
+     *   again when finished. Useful for synchronously waiting for command completion.
+     * @param logs If true, stream the logs of the command execution in real-time via ND-JSON. This
+     *   is only applicable if `wait` is also true.
+     * @param timeout Maximum duration in milliseconds the command may run before it is killed with
+     *   SIGKILL, up to 5 hours. Enforced at exec time, independently of `wait`.
+     * @param attachStdin If true, keeps the command stdin open so it can be written to with the
+     *   stdin endpoint while the command runs. When false, the command reads from an empty stdin.
      */
     suspend fun runSessionCommand(
         clientConfig: ClientConfig,
@@ -246,28 +262,32 @@ internal object SandboxesRunSessionCommandOperation {
         logs: Boolean? = null,
         timeout: Long? = null,
         attachStdin: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Sandboxes.RunSessionCommandResponseData {
         return runSessionCommandWithRawResponse(
-            clientConfig,
-            sessionId,
-            cmdId,
-            command,
-            teamId,
-            slug,
-            args,
-            cwd,
-            env,
-            sudo,
-            wait,
-            logs,
-            timeout,
-            attachStdin,
-            options
-        ).data
+                clientConfig,
+                sessionId,
+                cmdId,
+                command,
+                teamId,
+                slug,
+                args,
+                cwd,
+                env,
+                sudo,
+                wait,
+                logs,
+                timeout,
+                attachStdin,
+                options,
+            )
+            .data
     }
 
-    /** [runSessionCommand], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [runSessionCommand], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun runSessionCommandWithRawResponse(
         clientConfig: ClientConfig,
         sessionId: String,
@@ -283,10 +303,14 @@ internal object SandboxesRunSessionCommandOperation {
         logs: Boolean? = null,
         timeout: Long? = null,
         attachStdin: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Sandboxes.RunSessionCommandResponseData> {
         if (timeout != null) {
-            Validation.validateRange("timeout", timeout, Validation.RangeOpts(min = 100.0, max = 18000000.0))
+            Validation.validateRange(
+                "timeout",
+                timeout,
+                Validation.RangeOpts(min = 100.0, max = 18000000.0),
+            )
         }
 
         return SdkClient.request<Sandboxes.RunSessionCommandResponseData>(
@@ -295,24 +319,26 @@ internal object SandboxesRunSessionCommandOperation {
                 "/v2/sandboxes/sessions" +
                     "/${SdkClient.encodePathSegment(sessionId, name = "sessionId")}/cmd",
                 config = clientConfig,
-                query = mapOf(
-                    "cmdId" to SdkClient.queryValue(cmdId),
-                    "teamId" to SdkClient.queryValue(teamId),
-                    "slug" to SdkClient.queryValue(slug)
-                ),
-                body = SdkClient.bodyMap(
-                    "command" to command,
-                    "args" to SdkClient.omitIfNull(args),
-                    "cwd" to SdkClient.omitIfNull(cwd),
-                    "env" to SdkClient.omitIfNull(env),
-                    "sudo" to SdkClient.omitIfNull(sudo),
-                    "wait" to SdkClient.omitIfNull(wait),
-                    "logs" to SdkClient.omitIfNull(logs),
-                    "timeout" to SdkClient.omitIfNull(timeout),
-                    "attachStdin" to SdkClient.omitIfNull(attachStdin)
-                ),
+                query =
+                    mapOf(
+                        "cmdId" to SdkClient.queryValue(cmdId),
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
+                body =
+                    SdkClient.bodyMap(
+                        "command" to command,
+                        "args" to SdkClient.omitIfNull(args),
+                        "cwd" to SdkClient.omitIfNull(cwd),
+                        "env" to SdkClient.omitIfNull(env),
+                        "sudo" to SdkClient.omitIfNull(sudo),
+                        "wait" to SdkClient.omitIfNull(wait),
+                        "logs" to SdkClient.omitIfNull(logs),
+                        "timeout" to SdkClient.omitIfNull(timeout),
+                        "attachStdin" to SdkClient.omitIfNull(attachStdin),
+                    ),
                 operationId = "runSessionCommand",
-                options = options
+                options = options,
             )
         )
     }
@@ -320,38 +346,35 @@ internal object SandboxesRunSessionCommandOperation {
 
 internal object SandboxesRunSessionCommandStreamOperation {
     /**
-     * Submits a shell command for execution in a session and returns a command ID for tracking its progress. Use `wait`
-     * to stream status updates until the command finishes; set `logs` as well to stream execution output in real time.
+     * Submits a shell command for execution in a session and returns a command ID for tracking its
+     * progress. Use `wait` to stream status updates until the command finishes; set `logs` as well
+     * to stream execution output in real time.
      *
-     * Executes a shell command inside a running session. The command runs asynchronously and returns immediately with a
-     * command ID that can be used to track its progress and retrieve its output. Optionally, use the `wait` parameter
-     * to stream the command status until completion.
+     * Executes a shell command inside a running session. The command runs asynchronously and
+     * returns immediately with a command ID that can be used to track its progress and retrieve its
+     * output. Optionally, use the `wait` parameter to stream the command status until completion.
      *
-     * @param sessionId The unique identifier of the session in which to execute the
-     *   command.
+     * @param sessionId The unique identifier of the session in which to execute the command.
      * @param cmdId The unique identifier of the command to stream logs for.
-     * @param command The executable or shell command to run. This is the program
-     *   name without arguments.
+     * @param command The executable or shell command to run. This is the program name without
+     *   arguments.
      * @param teamId The Team identifier to perform the request on behalf of.
      * @param slug The Team slug to perform the request on behalf of.
-     * @param args Arguments to pass to the command. Each argument should be a
-     *   separate array element.
-     * @param cwd The working directory in which to execute the command. Defaults to
-     *   the sandbox home directory if not specified.
-     * @param env Additional environment variables to set for this command. These are
-     *   merged with the sandbox environment.
+     * @param args Arguments to pass to the command. Each argument should be a separate array
+     *   element.
+     * @param cwd The working directory in which to execute the command. Defaults to the sandbox
+     *   home directory if not specified.
+     * @param env Additional environment variables to set for this command. These are merged with
+     *   the sandbox environment.
      * @param sudo Execute the command with root (superuser) privileges.
-     * @param wait If true, returns an ND-JSON stream that emits the command status
-     *   when started and again when finished. Useful for synchronously waiting for
-     *   command completion.
-     * @param logs If true, stream the logs of the command execution in real-time via
-     *   ND-JSON. This is only applicable if `wait` is also true.
-     * @param timeout Maximum duration in milliseconds the command may run before it
-     *   is killed with SIGKILL, up to 5 hours. Enforced at exec time, independently of
-     *   `wait`.
-     * @param attachStdin If true, keeps the command stdin open so it can be written
-     *   to with the stdin endpoint while the command runs. When false, the command
-     *   reads from an empty stdin.
+     * @param wait If true, returns an ND-JSON stream that emits the command status when started and
+     *   again when finished. Useful for synchronously waiting for command completion.
+     * @param logs If true, stream the logs of the command execution in real-time via ND-JSON. This
+     *   is only applicable if `wait` is also true.
+     * @param timeout Maximum duration in milliseconds the command may run before it is killed with
+     *   SIGKILL, up to 5 hours. Enforced at exec time, independently of `wait`.
+     * @param attachStdin If true, keeps the command stdin open so it can be written to with the
+     *   stdin endpoint while the command runs. When false, the command reads from an empty stdin.
      */
     fun runSessionCommandStream(
         clientConfig: ClientConfig,
@@ -368,63 +391,64 @@ internal object SandboxesRunSessionCommandStreamOperation {
         logs: Boolean? = null,
         timeout: Long? = null,
         attachStdin: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkStream<RunSessionCommandResponse> {
         return sdkEvents(
             SdkClient.stream(
-            SdkClient.RequestSpec(
-                "POST",
-                "/v2/sandboxes/sessions" +
-                    "/${SdkClient.encodePathSegment(sessionId, name = "sessionId")}/cmd",
-                config = clientConfig,
-                query = mapOf(
-                    "cmdId" to SdkClient.queryValue(cmdId),
-                    "teamId" to SdkClient.queryValue(teamId),
-                    "slug" to SdkClient.queryValue(slug)
-                ),
-                body = SdkClient.bodyMap(
-                    "command" to command,
-                    "args" to SdkClient.omitIfNull(args),
-                    "cwd" to SdkClient.omitIfNull(cwd),
-                    "env" to SdkClient.omitIfNull(env),
-                    "sudo" to SdkClient.omitIfNull(sudo),
-                    "wait" to SdkClient.omitIfNull(wait),
-                    "logs" to SdkClient.omitIfNull(logs),
-                    "timeout" to SdkClient.omitIfNull(timeout),
-                    "attachStdin" to SdkClient.omitIfNull(attachStdin)
-                ),
-                contentType = "application/json",
-                operationId = "runSessionCommandStream",
-                streamFormat = "ndjson",
-                streamMediaType = "application/x-ndjson",
-                chunkDomain = "bytes",
-                options = options
-            )
-        ),
+                SdkClient.RequestSpec(
+                    "POST",
+                    "/v2/sandboxes/sessions" +
+                        "/${SdkClient.encodePathSegment(sessionId, name = "sessionId")}/cmd",
+                    config = clientConfig,
+                    query =
+                        mapOf(
+                            "cmdId" to SdkClient.queryValue(cmdId),
+                            "teamId" to SdkClient.queryValue(teamId),
+                            "slug" to SdkClient.queryValue(slug),
+                        ),
+                    body =
+                        SdkClient.bodyMap(
+                            "command" to command,
+                            "args" to SdkClient.omitIfNull(args),
+                            "cwd" to SdkClient.omitIfNull(cwd),
+                            "env" to SdkClient.omitIfNull(env),
+                            "sudo" to SdkClient.omitIfNull(sudo),
+                            "wait" to SdkClient.omitIfNull(wait),
+                            "logs" to SdkClient.omitIfNull(logs),
+                            "timeout" to SdkClient.omitIfNull(timeout),
+                            "attachStdin" to SdkClient.omitIfNull(attachStdin),
+                        ),
+                    contentType = "application/json",
+                    operationId = "runSessionCommandStream",
+                    streamFormat = "ndjson",
+                    streamMediaType = "application/x-ndjson",
+                    chunkDomain = "bytes",
+                    options = options,
+                )
+            ),
             errorFrames = true,
-
         ) { event ->
             try {
-                    SdkClient.mapper.readValue(event.data, RunSessionCommandResponse::class.java)
-                } catch (error: JsonProcessingException) {
-                    SdkClient.rethrowEventDecode(error, event.data)
-                }
+                SdkClient.mapper.readValue(event.data, RunSessionCommandResponse::class.java)
+            } catch (error: JsonProcessingException) {
+                SdkClient.rethrowEventDecode(error, event.data)
+            }
         }
     }
 }
 
 internal object SandboxesGetSessionCommandOperation {
     /**
-     * Retrieves the status and details of a command executed in a session, including its exit code if it has finished.
-     * Set `wait` to true to block the request until the command finishes.
+     * Retrieves the status and details of a command executed in a session, including its exit code
+     * if it has finished. Set `wait` to true to block the request until the command finishes.
      *
-     * Retrieves the current status and details of a command executed in a session. Use the `wait` parameter to block
-     * until the command finishes execution.
+     * Retrieves the current status and details of a command executed in a session. Use the `wait`
+     * parameter to block until the command finishes execution.
      *
      * @param sessionId The unique identifier of the session containing the command.
      * @param cmdId The unique identifier of the command to retrieve.
-     * @param wait If set to "true", the request will block until the command
-     *   finishes execution. Useful for synchronously waiting for command completion.
+     * @param wait If set to "true", the request will block until the command finishes execution.
+     *   Useful for synchronously waiting for command completion.
      * @param teamId The Team identifier to perform the request on behalf of.
      * @param slug The Team slug to perform the request on behalf of.
      */
@@ -435,12 +459,24 @@ internal object SandboxesGetSessionCommandOperation {
         wait: GetSessionCommandWait? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Sandboxes.GetSessionCommandResponse {
-        return getSessionCommandWithRawResponse(clientConfig, sessionId, cmdId, wait, teamId, slug, options).data
+        return getSessionCommandWithRawResponse(
+                clientConfig,
+                sessionId,
+                cmdId,
+                wait,
+                teamId,
+                slug,
+                options,
+            )
+            .data
     }
 
-    /** [getSessionCommand], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [getSessionCommand], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun getSessionCommandWithRawResponse(
         clientConfig: ClientConfig,
         sessionId: String,
@@ -448,7 +484,7 @@ internal object SandboxesGetSessionCommandOperation {
         wait: GetSessionCommandWait? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Sandboxes.GetSessionCommandResponse> {
         return SdkClient.request<Sandboxes.GetSessionCommandResponse>(
             SdkClient.RequestSpec(
@@ -457,13 +493,14 @@ internal object SandboxesGetSessionCommandOperation {
                     "/${SdkClient.encodePathSegment(sessionId, name = "sessionId")}/cmd" +
                     "/${SdkClient.encodePathSegment(cmdId, name = "cmdId")}",
                 config = clientConfig,
-                query = mapOf(
-                    "wait" to SdkClient.queryValue(wait),
-                    "teamId" to SdkClient.queryValue(teamId),
-                    "slug" to SdkClient.queryValue(slug)
-                ),
+                query =
+                    mapOf(
+                        "wait" to SdkClient.queryValue(wait),
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
                 operationId = "getSessionCommand",
-                options = options
+                options = options,
             )
         )
     }
@@ -471,16 +508,18 @@ internal object SandboxesGetSessionCommandOperation {
 
 internal object SandboxesKillSessionCommandOperation {
     /**
-     * Triggers termination of a running command in a session by sending it a signal. Use signal 15 (SIGTERM) for
-     * graceful termination or signal 9 (SIGKILL) to forcefully stop the process; the command must still be running.
+     * Triggers termination of a running command in a session by sending it a signal. Use signal 15
+     * (SIGTERM) for graceful termination or signal 9 (SIGKILL) to forcefully stop the process; the
+     * command must still be running.
      *
-     * Sends a signal to terminate a running command in a session. The signal can be used to gracefully stop (SIGTERM)
-     * or forcefully kill (SIGKILL) the process. The command must still be running for this operation to succeed.
+     * Sends a signal to terminate a running command in a session. The signal can be used to
+     * gracefully stop (SIGTERM) or forcefully kill (SIGKILL) the process. The command must still be
+     * running for this operation to succeed.
      *
      * @param cmdId The unique identifier of the command to terminate.
      * @param sessionId The unique identifier of the session containing the command.
-     * @param signal The POSIX signal number to send to the process. Common values:
-     *   15 (SIGTERM) for graceful termination, 9 (SIGKILL) for forced termination.
+     * @param signal The POSIX signal number to send to the process. Common values: 15 (SIGTERM) for
+     *   graceful termination, 9 (SIGKILL) for forced termination.
      * @param teamId The Team identifier to perform the request on behalf of.
      * @param slug The Team slug to perform the request on behalf of.
      */
@@ -491,12 +530,24 @@ internal object SandboxesKillSessionCommandOperation {
         signal: Double,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Sandboxes.KillSessionCommandResponse {
-        return killSessionCommandWithRawResponse(clientConfig, cmdId, sessionId, signal, teamId, slug, options).data
+        return killSessionCommandWithRawResponse(
+                clientConfig,
+                cmdId,
+                sessionId,
+                signal,
+                teamId,
+                slug,
+                options,
+            )
+            .data
     }
 
-    /** [killSessionCommand], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [killSessionCommand], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun killSessionCommandWithRawResponse(
         clientConfig: ClientConfig,
         cmdId: String,
@@ -504,7 +555,7 @@ internal object SandboxesKillSessionCommandOperation {
         signal: Double,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Sandboxes.KillSessionCommandResponse> {
         return SdkClient.request<Sandboxes.KillSessionCommandResponse>(
             SdkClient.RequestSpec(
@@ -513,10 +564,14 @@ internal object SandboxesKillSessionCommandOperation {
                     "/${SdkClient.encodePathSegment(sessionId, name = "sessionId")}/cmd" +
                     "/${SdkClient.encodePathSegment(cmdId, name = "cmdId")}/kill",
                 config = clientConfig,
-                query = mapOf("teamId" to SdkClient.queryValue(teamId), "slug" to SdkClient.queryValue(slug)),
+                query =
+                    mapOf(
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
                 body = SdkClient.bodyMap("signal" to signal),
                 operationId = "killSessionCommand",
-                options = options
+                options = options,
             )
         )
     }
@@ -524,28 +579,28 @@ internal object SandboxesKillSessionCommandOperation {
 
 internal object SandboxesWriteSessionCommandStdinOperation {
     /**
-     * Writes data to a running command's stdin and can close stdin after the write. The command must have started with
-     * `attachStdin` enabled; send writes one at a time to preserve order, and use `offset` to make retries safe when
-     * the response includes `bytesWritten`.
+     * Writes data to a running command's stdin and can close stdin after the write. The command
+     * must have started with `attachStdin` enabled; send writes one at a time to preserve order,
+     * and use `offset` to make retries safe when the response includes `bytesWritten`.
      *
-     * Writes data to the stdin of a running command, and optionally closes it. The command must have been started with
-     * `attachStdin` set to true. Writes are applied in the order they are received. Send them one at a time to keep the
-     * data in order. A write returns once the command has accepted the data, and fails with a 504 after 30 seconds if
-     * the command is not reading stdin. Each write counts against the sandbox control plane rate limit, so batch small
-     * writes where possible. Set…
+     * Writes data to the stdin of a running command, and optionally closes it. The command must
+     * have been started with `attachStdin` set to true. Writes are applied in the order they are
+     * received. Send them one at a time to keep the data in order. A write returns once the command
+     * has accepted the data, and fails with a 504 after 30 seconds if the command is not reading
+     * stdin. Each write counts against the sandbox control plane rate limit, so batch small writes
+     * where possible. Set…
      *
      * @param cmdId The unique identifier of the command to write to.
      * @param sessionId The unique identifier of the session containing the command.
      * @param teamId The Team identifier to perform the request on behalf of.
      * @param slug The Team slug to perform the request on behalf of.
-     * @param data Base64-encoded bytes to write to the command stdin. The request
-     *   body is limited to 1 MB, so send at most about 700 KB of data per request.
-     * @param offset The position in the command stdin where `data` starts. Bytes
-     *   before the total already written are skipped, so a resent request does not
-     *   write them twice. Fails with 409 if it is past the bytes written so far.
-     *   Without it, `data` is appended.
-     * @param close If true, closes the command stdin after writing `data`. Use this
-     *   for commands that wait for end of input.
+     * @param data Base64-encoded bytes to write to the command stdin. The request body is limited
+     *   to 1 MB, so send at most about 700 KB of data per request.
+     * @param offset The position in the command stdin where `data` starts. Bytes before the total
+     *   already written are skipped, so a resent request does not write them twice. Fails with 409
+     *   if it is past the bytes written so far. Without it, `data` is appended.
+     * @param close If true, closes the command stdin after writing `data`. Use this for commands
+     *   that wait for end of input.
      */
     suspend fun writeSessionCommandStdin(
         clientConfig: ClientConfig,
@@ -556,23 +611,25 @@ internal object SandboxesWriteSessionCommandStdinOperation {
         data: String? = null,
         offset: Long? = null,
         close: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Sandboxes.WriteSessionCommandStdinResponse {
         return writeSessionCommandStdinWithRawResponse(
-            clientConfig,
-            cmdId,
-            sessionId,
-            teamId,
-            slug,
-            data,
-            offset,
-            close,
-            options
-        ).data
+                clientConfig,
+                cmdId,
+                sessionId,
+                teamId,
+                slug,
+                data,
+                offset,
+                close,
+                options,
+            )
+            .data
     }
 
     /**
-     * [writeSessionCommandStdin], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [writeSessionCommandStdin], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun writeSessionCommandStdinWithRawResponse(
         clientConfig: ClientConfig,
@@ -583,7 +640,7 @@ internal object SandboxesWriteSessionCommandStdinOperation {
         data: String? = null,
         offset: Long? = null,
         close: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Sandboxes.WriteSessionCommandStdinResponse> {
         if (data != null) {
             Validation.validateLength("data", data, Validation.LengthOpts(max = 1000000))
@@ -600,14 +657,19 @@ internal object SandboxesWriteSessionCommandStdinOperation {
                     "/${SdkClient.encodePathSegment(sessionId, name = "sessionId")}/cmd" +
                     "/${SdkClient.encodePathSegment(cmdId, name = "cmdId")}/stdin",
                 config = clientConfig,
-                query = mapOf("teamId" to SdkClient.queryValue(teamId), "slug" to SdkClient.queryValue(slug)),
-                body = SdkClient.bodyMap(
-                    "data" to SdkClient.omitIfNull(data),
-                    "offset" to SdkClient.omitIfNull(offset),
-                    "close" to SdkClient.omitIfNull(close)
-                ),
+                query =
+                    mapOf(
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
+                body =
+                    SdkClient.bodyMap(
+                        "data" to SdkClient.omitIfNull(data),
+                        "offset" to SdkClient.omitIfNull(offset),
+                        "close" to SdkClient.omitIfNull(close),
+                    ),
                 operationId = "writeSessionCommandStdin",
-                options = options
+                options = options,
             )
         )
     }
@@ -615,11 +677,12 @@ internal object SandboxesWriteSessionCommandStdinOperation {
 
 internal object SandboxesGetSessionCommandLogsOperation {
     /**
-     * Streams command output in real time as newline-delimited JSON (ND-JSON). Each stream entry includes output data
-     * and a stream type such as `stdout`, `stderr`, or `error`.
+     * Streams command output in real time as newline-delimited JSON (ND-JSON). Each stream entry
+     * includes output data and a stream type such as `stdout`, `stderr`, or `error`.
      *
-     * Streams the output of a command in real-time using newline-delimited JSON (ND-JSON). Each entry includes the
-     * output data and stream type. Stream types include `stdout`, `stderr`, and `error` (for stream failures).
+     * Streams the output of a command in real-time using newline-delimited JSON (ND-JSON). Each
+     * entry includes the output data and stream type. Stream types include `stdout`, `stderr`, and
+     * `error` (for stream failures).
      *
      * @param sessionId The unique identifier of the session containing the command.
      * @param cmdId The unique identifier of the command to stream logs for.
@@ -632,43 +695,47 @@ internal object SandboxesGetSessionCommandLogsOperation {
         cmdId: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkStream<GetSessionCommandLogsResponse> {
         return sdkEvents(
             SdkClient.stream(
-            SdkClient.RequestSpec(
-                "GET",
-                "/v2/sandboxes/sessions" +
-                    "/${SdkClient.encodePathSegment(sessionId, name = "sessionId")}/cmd" +
-                    "/${SdkClient.encodePathSegment(cmdId, name = "cmdId")}/logs",
-                config = clientConfig,
-                query = mapOf("teamId" to SdkClient.queryValue(teamId), "slug" to SdkClient.queryValue(slug)),
-                operationId = "getSessionCommandLogs",
-                streamFormat = "ndjson",
-                streamMediaType = "application/x-ndjson",
-                chunkDomain = "bytes",
-                options = options
-            )
-        ),
+                SdkClient.RequestSpec(
+                    "GET",
+                    "/v2/sandboxes/sessions" +
+                        "/${SdkClient.encodePathSegment(sessionId, name = "sessionId")}/cmd" +
+                        "/${SdkClient.encodePathSegment(cmdId, name = "cmdId")}/logs",
+                    config = clientConfig,
+                    query =
+                        mapOf(
+                            "teamId" to SdkClient.queryValue(teamId),
+                            "slug" to SdkClient.queryValue(slug),
+                        ),
+                    operationId = "getSessionCommandLogs",
+                    streamFormat = "ndjson",
+                    streamMediaType = "application/x-ndjson",
+                    chunkDomain = "bytes",
+                    options = options,
+                )
+            ),
             errorFrames = true,
-
         ) { event ->
             try {
-                    SdkClient.mapper.readValue(event.data, GetSessionCommandLogsResponse::class.java)
-                } catch (error: JsonProcessingException) {
-                    SdkClient.rethrowEventDecode(error, event.data)
-                }
+                SdkClient.mapper.readValue(event.data, GetSessionCommandLogsResponse::class.java)
+            } catch (error: JsonProcessingException) {
+                SdkClient.rethrowEventDecode(error, event.data)
+            }
         }
     }
 }
 
 internal object SandboxesStopSessionOperation {
     /**
-     * Stops a running session and releases its allocated resources, terminating all processes within it. This action
-     * cannot be undone, and the stopped session cannot be restarted.
+     * Stops a running session and releases its allocated resources, terminating all processes
+     * within it. This action cannot be undone, and the stopped session cannot be restarted.
      *
-     * Stops a running session and releases its allocated resources. All running processes within the session will be
-     * terminated. This action cannot be undone. A stopped session cannot be restarted.
+     * Stops a running session and releases its allocated resources. All running processes within
+     * the session will be terminated. This action cannot be undone. A stopped session cannot be
+     * restarted.
      *
      * @param sessionId The unique identifier of the session to stop.
      * @param teamId The Team identifier to perform the request on behalf of.
@@ -679,18 +746,21 @@ internal object SandboxesStopSessionOperation {
         sessionId: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): StopSessionResponse {
         return stopSessionWithRawResponse(clientConfig, sessionId, teamId, slug, options).data
     }
 
-    /** [stopSession], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [stopSession], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun stopSessionWithRawResponse(
         clientConfig: ClientConfig,
         sessionId: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<StopSessionResponse> {
         return SdkClient.request<StopSessionResponse>(
             SdkClient.RequestSpec(
@@ -698,9 +768,13 @@ internal object SandboxesStopSessionOperation {
                 "/v2/sandboxes/sessions" +
                     "/${SdkClient.encodePathSegment(sessionId, name = "sessionId")}/stop",
                 config = clientConfig,
-                query = mapOf("teamId" to SdkClient.queryValue(teamId), "slug" to SdkClient.queryValue(slug)),
+                query =
+                    mapOf(
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
                 operationId = "stopSession",
-                options = options
+                options = options,
             )
         )
     }
@@ -708,16 +782,17 @@ internal object SandboxesStopSessionOperation {
 
 internal object SandboxesExtendSessionTimeoutOperation {
     /**
-     * Extends the maximum execution time of a running session. Supply the additional duration in milliseconds; the
-     * session must be active, and the resulting timeout cannot exceed your account's maximum allowed limit.
+     * Extends the maximum execution time of a running session. Supply the additional duration in
+     * milliseconds; the session must be active, and the resulting timeout cannot exceed your
+     * account's maximum allowed limit.
      *
-     * Extends the maximum execution time of a running session. The session must be active and able to accept commands.
-     * The total timeout cannot exceed the maximum allowed limit for your account.
+     * Extends the maximum execution time of a running session. The session must be active and able
+     * to accept commands. The total timeout cannot exceed the maximum allowed limit for your
+     * account.
      *
-     * @param sessionId The unique identifier of the session to extend the timeout
-     *   for.
-     * @param duration The amount of time in milliseconds to add to the current
-     *   timeout. Must be at least 1000ms (1 second).
+     * @param sessionId The unique identifier of the session to extend the timeout for.
+     * @param duration The amount of time in milliseconds to add to the current timeout. Must be at
+     *   least 1000ms (1 second).
      * @param teamId The Team identifier to perform the request on behalf of.
      * @param slug The Team slug to perform the request on behalf of.
      */
@@ -727,19 +802,30 @@ internal object SandboxesExtendSessionTimeoutOperation {
         duration: Double,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Sandboxes.ExtendSessionTimeoutResponse {
-        return extendSessionTimeoutWithRawResponse(clientConfig, sessionId, duration, teamId, slug, options).data
+        return extendSessionTimeoutWithRawResponse(
+                clientConfig,
+                sessionId,
+                duration,
+                teamId,
+                slug,
+                options,
+            )
+            .data
     }
 
-    /** [extendSessionTimeout], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [extendSessionTimeout], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun extendSessionTimeoutWithRawResponse(
         clientConfig: ClientConfig,
         sessionId: String,
         duration: Double,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Sandboxes.ExtendSessionTimeoutResponse> {
         Validation.validateRange("duration", duration, Validation.RangeOpts(min = 1000.0))
 
@@ -749,10 +835,14 @@ internal object SandboxesExtendSessionTimeoutOperation {
                 "/v2/sandboxes/sessions" +
                     "/${SdkClient.encodePathSegment(sessionId, name = "sessionId")}/extend-timeout",
                 config = clientConfig,
-                query = mapOf("teamId" to SdkClient.queryValue(teamId), "slug" to SdkClient.queryValue(slug)),
+                query =
+                    mapOf(
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
                 body = SdkClient.bodyMap("duration" to duration),
                 operationId = "extendSessionTimeout",
-                options = options
+                options = options,
             )
         )
     }
@@ -760,15 +850,16 @@ internal object SandboxesExtendSessionTimeoutOperation {
 
 internal object SandboxesUpdateSessionNetworkPolicyOperation {
     /**
-     * Replaces the network access policy for a running session, controlling which external hosts it can reach. This is
-     * a full replacement, so any previously configured network rules are overwritten; choose the policy mode and rules
-     * for the complete configuration you want applied.
+     * Replaces the network access policy for a running session, controlling which external hosts it
+     * can reach. This is a full replacement, so any previously configured network rules are
+     * overwritten; choose the policy mode and rules for the complete configuration you want
+     * applied.
      *
-     * Replaces the network access policy of a running session. Use this to control which external hosts the session can
-     * communicate with. This is a full replacement. Any previously configured network rules will be overwritten.
+     * Replaces the network access policy of a running session. Use this to control which external
+     * hosts the session can communicate with. This is a full replacement. Any previously configured
+     * network rules will be overwritten.
      *
-     * @param sessionId The unique identifier of the session to update the network
-     *   policy for.
+     * @param sessionId The unique identifier of the session to update the network policy for.
      * @param teamId The Team identifier to perform the request on behalf of.
      * @param slug The Team slug to perform the request on behalf of.
      */
@@ -778,13 +869,22 @@ internal object SandboxesUpdateSessionNetworkPolicyOperation {
         teamId: String? = null,
         slug: String? = null,
         body: UpdateSessionNetworkPolicyBody? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Sandboxes.UpdateSessionNetworkPolicyResponse {
-        return updateSessionNetworkPolicyWithRawResponse(clientConfig, sessionId, teamId, slug, body, options).data
+        return updateSessionNetworkPolicyWithRawResponse(
+                clientConfig,
+                sessionId,
+                teamId,
+                slug,
+                body,
+                options,
+            )
+            .data
     }
 
     /**
-     * [updateSessionNetworkPolicy], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [updateSessionNetworkPolicy], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun updateSessionNetworkPolicyWithRawResponse(
         clientConfig: ClientConfig,
@@ -792,7 +892,7 @@ internal object SandboxesUpdateSessionNetworkPolicyOperation {
         teamId: String? = null,
         slug: String? = null,
         body: UpdateSessionNetworkPolicyBody? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Sandboxes.UpdateSessionNetworkPolicyResponse> {
         return SdkClient.request<Sandboxes.UpdateSessionNetworkPolicyResponse>(
             SdkClient.RequestSpec(
@@ -800,10 +900,14 @@ internal object SandboxesUpdateSessionNetworkPolicyOperation {
                 "/v2/sandboxes/sessions" +
                     "/${SdkClient.encodePathSegment(sessionId, name = "sessionId")}/network-policy",
                 config = clientConfig,
-                query = mapOf("teamId" to SdkClient.queryValue(teamId), "slug" to SdkClient.queryValue(slug)),
+                query =
+                    mapOf(
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
                 body = body,
                 operationId = "updateSessionNetworkPolicy",
-                options = options
+                options = options,
             )
         )
     }
@@ -811,19 +915,20 @@ internal object SandboxesUpdateSessionNetworkPolicyOperation {
 
 internal object SandboxesReadSessionFileOperation {
     /**
-     * Retrieves a file from a session's filesystem. Supply `path` to identify the file and optionally use `cwd` to
-     * resolve a relative path from a different base directory. The file is returned as a binary stream for download.
+     * Retrieves a file from a session's filesystem. Supply `path` to identify the file and
+     * optionally use `cwd` to resolve a relative path from a different base directory. The file is
+     * returned as a binary stream for download.
      *
-     * Downloads the contents of a file from a session's filesystem. The file content is returned as a binary stream
-     * with appropriate Content-Disposition headers for file download.
+     * Downloads the contents of a file from a session's filesystem. The file content is returned as
+     * a binary stream with appropriate Content-Disposition headers for file download.
      *
      * @param sessionId The unique identifier of the session to read the file from.
-     * @param path The path of the file to read. Can be absolute or relative to the
-     *   working directory.
+     * @param path The path of the file to read. Can be absolute or relative to the working
+     *   directory.
      * @param teamId The Team identifier to perform the request on behalf of.
      * @param slug The Team slug to perform the request on behalf of.
-     * @param cwd The base directory for resolving relative paths. If not specified,
-     *   paths are resolved from the sandbox home directory.
+     * @param cwd The base directory for resolving relative paths. If not specified, paths are
+     *   resolved from the sandbox home directory.
      */
     suspend fun readSessionFile(
         clientConfig: ClientConfig,
@@ -832,12 +937,24 @@ internal object SandboxesReadSessionFileOperation {
         teamId: String? = null,
         slug: String? = null,
         cwd: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ByteArray {
-        return readSessionFileWithRawResponse(clientConfig, sessionId, path, teamId, slug, cwd, options).data
+        return readSessionFileWithRawResponse(
+                clientConfig,
+                sessionId,
+                path,
+                teamId,
+                slug,
+                cwd,
+                options,
+            )
+            .data
     }
 
-    /** [readSessionFile], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [readSessionFile], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun readSessionFileWithRawResponse(
         clientConfig: ClientConfig,
         sessionId: String,
@@ -845,7 +962,7 @@ internal object SandboxesReadSessionFileOperation {
         teamId: String? = null,
         slug: String? = null,
         cwd: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ByteArray> {
         return SdkClient.request<ByteArray>(
             SdkClient.RequestSpec(
@@ -853,11 +970,15 @@ internal object SandboxesReadSessionFileOperation {
                 "/v2/sandboxes/sessions" +
                     "/${SdkClient.encodePathSegment(sessionId, name = "sessionId")}/fs/read",
                 config = clientConfig,
-                query = mapOf("teamId" to SdkClient.queryValue(teamId), "slug" to SdkClient.queryValue(slug)),
+                query =
+                    mapOf(
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
                 body = SdkClient.bodyMap("path" to path, "cwd" to SdkClient.omitIfNull(cwd)),
                 operationId = "readSessionFile",
                 decoder = SdkClient.ResponseDecoder.BYTES,
-                options = options
+                options = options,
             )
         )
     }
@@ -865,23 +986,22 @@ internal object SandboxesReadSessionFileOperation {
 
 internal object SandboxesCreateSessionDirectoryOperation {
     /**
-     * Creates a directory in a session's filesystem. Supply `path` for the directory location and use `cwd` to resolve
-     * a relative path from a different base directory. Parent directories are created recursively by default; set
-     * `recursive` to false to require them to exist.
+     * Creates a directory in a session's filesystem. Supply `path` for the directory location and
+     * use `cwd` to resolve a relative path from a different base directory. Parent directories are
+     * created recursively by default; set `recursive` to false to require them to exist.
      *
-     * Creates a new directory in a session's filesystem. By default, parent directories are created recursively if they
-     * don't exist (similar to `mkdir -p`).
+     * Creates a new directory in a session's filesystem. By default, parent directories are created
+     * recursively if they don't exist (similar to `mkdir -p`).
      *
-     * @param sessionId The unique identifier of the session to create the directory
-     *   in.
-     * @param path The path of the directory to create. Can be absolute or relative
-     *   to the working directory.
+     * @param sessionId The unique identifier of the session to create the directory in.
+     * @param path The path of the directory to create. Can be absolute or relative to the working
+     *   directory.
      * @param teamId The Team identifier to perform the request on behalf of.
      * @param slug The Team slug to perform the request on behalf of.
-     * @param cwd The base directory for resolving relative paths. If not specified,
-     *   paths are resolved from the sandbox home directory.
-     * @param recursive If true, creates parent directories as needed (like `mkdir
-     *   -p`). If false, fails if parent directories do not exist.
+     * @param cwd The base directory for resolving relative paths. If not specified, paths are
+     *   resolved from the sandbox home directory.
+     * @param recursive If true, creates parent directories as needed (like `mkdir -p`). If false,
+     *   fails if parent directories do not exist.
      */
     suspend fun createSessionDirectory(
         clientConfig: ClientConfig,
@@ -891,21 +1011,25 @@ internal object SandboxesCreateSessionDirectoryOperation {
         slug: String? = null,
         cwd: String? = null,
         recursive: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Map<String, Any> {
         return createSessionDirectoryWithRawResponse(
-            clientConfig,
-            sessionId,
-            path,
-            teamId,
-            slug,
-            cwd,
-            recursive,
-            options
-        ).data
+                clientConfig,
+                sessionId,
+                path,
+                teamId,
+                slug,
+                cwd,
+                recursive,
+                options,
+            )
+            .data
     }
 
-    /** [createSessionDirectory], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [createSessionDirectory], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun createSessionDirectoryWithRawResponse(
         clientConfig: ClientConfig,
         sessionId: String,
@@ -914,7 +1038,7 @@ internal object SandboxesCreateSessionDirectoryOperation {
         slug: String? = null,
         cwd: String? = null,
         recursive: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Map<String, Any>> {
         return SdkClient.request<Map<String, Any>>(
             SdkClient.RequestSpec(
@@ -922,14 +1046,19 @@ internal object SandboxesCreateSessionDirectoryOperation {
                 "/v2/sandboxes/sessions" +
                     "/${SdkClient.encodePathSegment(sessionId, name = "sessionId")}/fs/mkdir",
                 config = clientConfig,
-                query = mapOf("teamId" to SdkClient.queryValue(teamId), "slug" to SdkClient.queryValue(slug)),
-                body = SdkClient.bodyMap(
-                    "path" to path,
-                    "cwd" to SdkClient.omitIfNull(cwd),
-                    "recursive" to SdkClient.omitIfNull(recursive)
-                ),
+                query =
+                    mapOf(
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
+                body =
+                    SdkClient.bodyMap(
+                        "path" to path,
+                        "cwd" to SdkClient.omitIfNull(cwd),
+                        "recursive" to SdkClient.omitIfNull(recursive),
+                    ),
                 operationId = "createSessionDirectory",
-                options = options
+                options = options,
             )
         )
     }
@@ -937,19 +1066,20 @@ internal object SandboxesCreateSessionDirectoryOperation {
 
 internal object SandboxesWriteSessionFilesOperation {
     /**
-     * Writes files to a session's filesystem by uploading and extracting a gzipped tarball. Send the archive with
-     * `Content-Type: application/gzip`; use `x-cwd` to choose an extraction directory. When `x-cwd` is omitted, files
-     * are extracted to the sandbox home directory.
+     * Writes files to a session's filesystem by uploading and extracting a gzipped tarball. Send
+     * the archive with `Content-Type: application/gzip`; use `x-cwd` to choose an extraction
+     * directory. When `x-cwd` is omitted, files are extracted to the sandbox home directory.
      *
-     * Uploads and extracts files to a session's filesystem. Files must be uploaded as a gzipped tarball (`.tar.gz`)
-     * with the `Content-Type` header set to `application/gzip`. The tarball contents are extracted to the session's
-     * working directory, or to a custom directory specified via the `x-cwd` header.
+     * Uploads and extracts files to a session's filesystem. Files must be uploaded as a gzipped
+     * tarball (`.tar.gz`) with the `Content-Type` header set to `application/gzip`. The tarball
+     * contents are extracted to the session's working directory, or to a custom directory specified
+     * via the `x-cwd` header.
      *
      * @param sessionId The unique identifier of the session to write files to.
      * @param teamId The Team identifier to perform the request on behalf of.
      * @param slug The Team slug to perform the request on behalf of.
-     * @param xCwd The target directory where the tarball contents will be extracted.
-     *   If not specified, files are extracted to the sandbox home directory.
+     * @param xCwd The target directory where the tarball contents will be extracted. If not
+     *   specified, files are extracted to the sandbox home directory.
      */
     suspend fun writeSessionFiles(
         clientConfig: ClientConfig,
@@ -957,19 +1087,30 @@ internal object SandboxesWriteSessionFilesOperation {
         teamId: String? = null,
         slug: String? = null,
         xCwd: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Map<String, Any> {
-        return writeSessionFilesWithRawResponse(clientConfig, sessionId, teamId, slug, xCwd, options).data
+        return writeSessionFilesWithRawResponse(
+                clientConfig,
+                sessionId,
+                teamId,
+                slug,
+                xCwd,
+                options,
+            )
+            .data
     }
 
-    /** [writeSessionFiles], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [writeSessionFiles], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun writeSessionFilesWithRawResponse(
         clientConfig: ClientConfig,
         sessionId: String,
         teamId: String? = null,
         slug: String? = null,
         xCwd: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Map<String, Any>> {
         return SdkClient.request<Map<String, Any>>(
             SdkClient.RequestSpec(
@@ -977,10 +1118,14 @@ internal object SandboxesWriteSessionFilesOperation {
                 "/v2/sandboxes/sessions" +
                     "/${SdkClient.encodePathSegment(sessionId, name = "sessionId")}/fs/write",
                 config = clientConfig,
-                query = mapOf("teamId" to SdkClient.queryValue(teamId), "slug" to SdkClient.queryValue(slug)),
+                query =
+                    mapOf(
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
                 operationId = "writeSessionFiles",
                 extraHeaders = SdkClient.headers("x-cwd" to SdkClient.headerValue(xCwd, false)),
-                options = options
+                options = options,
             )
         )
     }
@@ -988,20 +1133,21 @@ internal object SandboxesWriteSessionFilesOperation {
 
 internal object SandboxesCreateSandboxesSessionsBySessionIdSnapshotV2Operation {
     /**
-     * Creates a point-in-time snapshot of a running session's filesystem. Use a snapshot to restore the filesystem
-     * later or initialize another session with the same environment; the session must be running and able to accept
-     * commands. The source session is terminated after the snapshot is created.
-     *
-     * Creates a point-in-time snapshot of a running session's filesystem. Snapshots can be used to quickly restore a
-     * session to a previous state or to create new sessions with pre-configured environments. The session must be
-     * running and able to accept commands for a snapshot to be created. The session will be terminated after the
+     * Creates a point-in-time snapshot of a running session's filesystem. Use a snapshot to restore
+     * the filesystem later or initialize another session with the same environment; the session
+     * must be running and able to accept commands. The source session is terminated after the
      * snapshot is created.
+     *
+     * Creates a point-in-time snapshot of a running session's filesystem. Snapshots can be used to
+     * quickly restore a session to a previous state or to create new sessions with pre-configured
+     * environments. The session must be running and able to accept commands for a snapshot to be
+     * created. The session will be terminated after the snapshot is created.
      *
      * @param sessionId The unique identifier of the session to snapshot.
      * @param teamId The Team identifier to perform the request on behalf of.
      * @param slug The Team slug to perform the request on behalf of.
-     * @param expiration The number of milliseconds after which the snapshot will
-     *   expire and be deleted. Use 0 for no expiration.
+     * @param expiration The number of milliseconds after which the snapshot will expire and be
+     *   deleted. Use 0 for no expiration.
      */
     suspend fun createSandboxesSessionsBySessionIdSnapshotV2(
         clientConfig: ClientConfig,
@@ -1009,21 +1155,22 @@ internal object SandboxesCreateSandboxesSessionsBySessionIdSnapshotV2Operation {
         teamId: String? = null,
         slug: String? = null,
         expiration: CreateSandboxesSessionsBySessionIdSnapshotV2BodyExpiration? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Sandboxes.CreateSandboxesSessionsBySessionIdSnapshotV2Response {
         return createSandboxesSessionsBySessionIdSnapshotV2WithRawResponse(
-            clientConfig,
-            sessionId,
-            teamId,
-            slug,
-            expiration,
-            options
-        ).data
+                clientConfig,
+                sessionId,
+                teamId,
+                slug,
+                expiration,
+                options,
+            )
+            .data
     }
 
     /**
-     * [createSandboxesSessionsBySessionIdSnapshotV2], returning the [SdkResponse] envelope: status code, headers,
-     * request ID and latency.
+     * [createSandboxesSessionsBySessionIdSnapshotV2], returning the [SdkResponse] envelope: status
+     * code, headers, request ID and latency.
      */
     suspend fun createSandboxesSessionsBySessionIdSnapshotV2WithRawResponse(
         clientConfig: ClientConfig,
@@ -1031,7 +1178,7 @@ internal object SandboxesCreateSandboxesSessionsBySessionIdSnapshotV2Operation {
         teamId: String? = null,
         slug: String? = null,
         expiration: CreateSandboxesSessionsBySessionIdSnapshotV2BodyExpiration? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Sandboxes.CreateSandboxesSessionsBySessionIdSnapshotV2Response> {
         return SdkClient.request<Sandboxes.CreateSandboxesSessionsBySessionIdSnapshotV2Response>(
             SdkClient.RequestSpec(
@@ -1039,10 +1186,14 @@ internal object SandboxesCreateSandboxesSessionsBySessionIdSnapshotV2Operation {
                 "/v2/sandboxes/sessions" +
                     "/${SdkClient.encodePathSegment(sessionId, name = "sessionId")}/snapshot",
                 config = clientConfig,
-                query = mapOf("teamId" to SdkClient.queryValue(teamId), "slug" to SdkClient.queryValue(slug)),
+                query =
+                    mapOf(
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
                 body = SdkClient.bodyMap("expiration" to SdkClient.omitIfNull(expiration)),
                 operationId = "createSandboxesSessionsBySessionIdSnapshotV2",
-                options = options
+                options = options,
             )
         )
     }
@@ -1050,23 +1201,25 @@ internal object SandboxesCreateSandboxesSessionsBySessionIdSnapshotV2Operation {
 
 internal object SandboxesCreateSandboxesSessionsBySessionIdSnapshotV3Operation {
     /**
-     * Creates a point-in-time snapshot of a running session's filesystem. Use a snapshot to restore the filesystem
-     * later or initialize another session with the same environment; the session must be running and able to accept
-     * commands. The source session is terminated after the snapshot is created, and snapshots default to a seven-day
-     * expiration when neither the request nor sandbox configuration sets one.
+     * Creates a point-in-time snapshot of a running session's filesystem. Use a snapshot to restore
+     * the filesystem later or initialize another session with the same environment; the session
+     * must be running and able to accept commands. The source session is terminated after the
+     * snapshot is created, and snapshots default to a seven-day expiration when neither the request
+     * nor sandbox configuration sets one.
      *
-     * Creates a point-in-time snapshot of a running session's filesystem. Snapshots can be used to quickly restore a
-     * session to a previous state or to create new sessions with pre-configured environments. The session must be
-     * running and able to accept commands for a snapshot to be created. The session will be terminated after the
-     * snapshot is created. Unlike v2, snapshots expire after 7 days when neither the request nor the sandbox
-     * configuration specifies an expiration.
+     * Creates a point-in-time snapshot of a running session's filesystem. Snapshots can be used to
+     * quickly restore a session to a previous state or to create new sessions with pre-configured
+     * environments. The session must be running and able to accept commands for a snapshot to be
+     * created. The session will be terminated after the snapshot is created. Unlike v2, snapshots
+     * expire after 7 days when neither the request nor the sandbox configuration specifies an
+     * expiration.
      *
      * @param sessionId The unique identifier of the session to snapshot.
      * @param teamId The Team identifier to perform the request on behalf of.
      * @param slug The Team slug to perform the request on behalf of.
-     * @param expiration The number of milliseconds after which the snapshot will
-     *   expire and be deleted. Defaults to 7 days when neither this field nor the
-     *   sandbox configuration specifies an expiration. Use 0 for no expiration.
+     * @param expiration The number of milliseconds after which the snapshot will expire and be
+     *   deleted. Defaults to 7 days when neither this field nor the sandbox configuration specifies
+     *   an expiration. Use 0 for no expiration.
      */
     suspend fun createSandboxesSessionsBySessionIdSnapshotV3(
         clientConfig: ClientConfig,
@@ -1074,21 +1227,22 @@ internal object SandboxesCreateSandboxesSessionsBySessionIdSnapshotV3Operation {
         teamId: String? = null,
         slug: String? = null,
         expiration: CreateSandboxesSessionsBySessionIdSnapshotV3BodyExpiration? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Sandboxes.CreateSandboxesSessionsBySessionIdSnapshotV3Response {
         return createSandboxesSessionsBySessionIdSnapshotV3WithRawResponse(
-            clientConfig,
-            sessionId,
-            teamId,
-            slug,
-            expiration,
-            options
-        ).data
+                clientConfig,
+                sessionId,
+                teamId,
+                slug,
+                expiration,
+                options,
+            )
+            .data
     }
 
     /**
-     * [createSandboxesSessionsBySessionIdSnapshotV3], returning the [SdkResponse] envelope: status code, headers,
-     * request ID and latency.
+     * [createSandboxesSessionsBySessionIdSnapshotV3], returning the [SdkResponse] envelope: status
+     * code, headers, request ID and latency.
      */
     suspend fun createSandboxesSessionsBySessionIdSnapshotV3WithRawResponse(
         clientConfig: ClientConfig,
@@ -1096,7 +1250,7 @@ internal object SandboxesCreateSandboxesSessionsBySessionIdSnapshotV3Operation {
         teamId: String? = null,
         slug: String? = null,
         expiration: CreateSandboxesSessionsBySessionIdSnapshotV3BodyExpiration? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Sandboxes.CreateSandboxesSessionsBySessionIdSnapshotV3Response> {
         return SdkClient.request<Sandboxes.CreateSandboxesSessionsBySessionIdSnapshotV3Response>(
             SdkClient.RequestSpec(
@@ -1104,10 +1258,14 @@ internal object SandboxesCreateSandboxesSessionsBySessionIdSnapshotV3Operation {
                 "/v3/sandboxes/sessions" +
                     "/${SdkClient.encodePathSegment(sessionId, name = "sessionId")}/snapshot",
                 config = clientConfig,
-                query = mapOf("teamId" to SdkClient.queryValue(teamId), "slug" to SdkClient.queryValue(slug)),
+                query =
+                    mapOf(
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
                 body = SdkClient.bodyMap("expiration" to SdkClient.omitIfNull(expiration)),
                 operationId = "createSandboxesSessionsBySessionIdSnapshotV3",
-                options = options
+                options = options,
             )
         )
     }

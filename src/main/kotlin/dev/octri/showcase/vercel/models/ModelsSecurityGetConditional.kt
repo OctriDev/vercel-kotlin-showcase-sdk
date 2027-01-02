@@ -22,109 +22,208 @@ data class GetConditionalBypassResponseWithOnlyResultResultItemConditionsItem(
     val type: GetConditionalBypassResponseWithOnlyResultResultItemConditionsItemTypeEnum,
     val key: String? = null,
     val neg: Boolean? = null,
-    val value: GetConditionalBypassResponseWithOnlyResultResultItemConditionsItemValue? = null
+    val value: GetConditionalBypassResponseWithOnlyResultResultItemConditionsItemValue? = null,
 ) : SdkResource()
 
-class GetConditionalBypassResponseWithOnlyResultResultItemConditionsItemOpEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class GetConditionalBypassResponseWithOnlyResultResultItemConditionsItemOpEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is GetConditionalBypassResponseWithOnlyResultResultItemConditionsItemOpEnum && value == other.value
+        other is GetConditionalBypassResponseWithOnlyResultResultItemConditionsItemOpEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val EQ = GetConditionalBypassResponseWithOnlyResultResultItemConditionsItemOpEnum("eq")
-        @JvmField val EX = GetConditionalBypassResponseWithOnlyResultResultItemConditionsItemOpEnum("ex")
-        @JvmField val GT = GetConditionalBypassResponseWithOnlyResultResultItemConditionsItemOpEnum("gt")
-        @JvmField val GTE = GetConditionalBypassResponseWithOnlyResultResultItemConditionsItemOpEnum("gte")
-        @JvmField val INC = GetConditionalBypassResponseWithOnlyResultResultItemConditionsItemOpEnum("inc")
-        @JvmField val LIST = GetConditionalBypassResponseWithOnlyResultResultItemConditionsItemOpEnum("list")
-        @JvmField val LT = GetConditionalBypassResponseWithOnlyResultResultItemConditionsItemOpEnum("lt")
-        @JvmField val LTE = GetConditionalBypassResponseWithOnlyResultResultItemConditionsItemOpEnum("lte")
-        @JvmField val NEQ = GetConditionalBypassResponseWithOnlyResultResultItemConditionsItemOpEnum("neq")
-        @JvmField val NEX = GetConditionalBypassResponseWithOnlyResultResultItemConditionsItemOpEnum("nex")
-        @JvmField val NINC = GetConditionalBypassResponseWithOnlyResultResultItemConditionsItemOpEnum("ninc")
-        @JvmField val PRE = GetConditionalBypassResponseWithOnlyResultResultItemConditionsItemOpEnum("pre")
-        @JvmField val RE = GetConditionalBypassResponseWithOnlyResultResultItemConditionsItemOpEnum("re")
-        @JvmField val SUB = GetConditionalBypassResponseWithOnlyResultResultItemConditionsItemOpEnum("sub")
-        @JvmField val SUF = GetConditionalBypassResponseWithOnlyResultResultItemConditionsItemOpEnum("suf")
+        @JvmField
+        val EQ = GetConditionalBypassResponseWithOnlyResultResultItemConditionsItemOpEnum("eq")
+        @JvmField
+        val EX = GetConditionalBypassResponseWithOnlyResultResultItemConditionsItemOpEnum("ex")
+        @JvmField
+        val GT = GetConditionalBypassResponseWithOnlyResultResultItemConditionsItemOpEnum("gt")
+        @JvmField
+        val GTE = GetConditionalBypassResponseWithOnlyResultResultItemConditionsItemOpEnum("gte")
+        @JvmField
+        val INC = GetConditionalBypassResponseWithOnlyResultResultItemConditionsItemOpEnum("inc")
+        @JvmField
+        val LIST = GetConditionalBypassResponseWithOnlyResultResultItemConditionsItemOpEnum("list")
+        @JvmField
+        val LT = GetConditionalBypassResponseWithOnlyResultResultItemConditionsItemOpEnum("lt")
+        @JvmField
+        val LTE = GetConditionalBypassResponseWithOnlyResultResultItemConditionsItemOpEnum("lte")
+        @JvmField
+        val NEQ = GetConditionalBypassResponseWithOnlyResultResultItemConditionsItemOpEnum("neq")
+        @JvmField
+        val NEX = GetConditionalBypassResponseWithOnlyResultResultItemConditionsItemOpEnum("nex")
+        @JvmField
+        val NINC = GetConditionalBypassResponseWithOnlyResultResultItemConditionsItemOpEnum("ninc")
+        @JvmField
+        val PRE = GetConditionalBypassResponseWithOnlyResultResultItemConditionsItemOpEnum("pre")
+        @JvmField
+        val RE = GetConditionalBypassResponseWithOnlyResultResultItemConditionsItemOpEnum("re")
+        @JvmField
+        val SUB = GetConditionalBypassResponseWithOnlyResultResultItemConditionsItemOpEnum("sub")
+        @JvmField
+        val SUF = GetConditionalBypassResponseWithOnlyResultResultItemConditionsItemOpEnum("suf")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = GetConditionalBypassResponseWithOnlyResultResultItemConditionsItemOpEnum(value)
+        fun fromValue(value: String) =
+            GetConditionalBypassResponseWithOnlyResultResultItemConditionsItemOpEnum(value)
     }
 }
 
-class GetConditionalBypassResponseWithOnlyResultResultItemConditionsItemTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class GetConditionalBypassResponseWithOnlyResultResultItemConditionsItemTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is GetConditionalBypassResponseWithOnlyResultResultItemConditionsItemTypeEnum && value == other.value
+        other is GetConditionalBypassResponseWithOnlyResultResultItemConditionsItemTypeEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val BOT_CATEGORY = GetConditionalBypassResponseWithOnlyResultResultItemConditionsItemTypeEnum("bot_category")
-        @JvmField val BOT_NAME = GetConditionalBypassResponseWithOnlyResultResultItemConditionsItemTypeEnum("bot_name")
+        val BOT_CATEGORY =
+            GetConditionalBypassResponseWithOnlyResultResultItemConditionsItemTypeEnum(
+                "bot_category"
+            )
         @JvmField
-        val BOT_PROTECTION = GetConditionalBypassResponseWithOnlyResultResultItemConditionsItemTypeEnum("bot_protection")
+        val BOT_NAME =
+            GetConditionalBypassResponseWithOnlyResultResultItemConditionsItemTypeEnum("bot_name")
         @JvmField
-        val BOT_STATUS = GetConditionalBypassResponseWithOnlyResultResultItemConditionsItemTypeEnum("bot_status")
-        @JvmField val COOKIE = GetConditionalBypassResponseWithOnlyResultResultItemConditionsItemTypeEnum("cookie")
+        val BOT_PROTECTION =
+            GetConditionalBypassResponseWithOnlyResultResultItemConditionsItemTypeEnum(
+                "bot_protection"
+            )
         @JvmField
-        val DOMAIN_ENVIRONMENT = GetConditionalBypassResponseWithOnlyResultResultItemConditionsItemTypeEnum("domain_environment")
+        val BOT_STATUS =
+            GetConditionalBypassResponseWithOnlyResultResultItemConditionsItemTypeEnum("bot_status")
         @JvmField
-        val ENVIRONMENT = GetConditionalBypassResponseWithOnlyResultResultItemConditionsItemTypeEnum("environment")
+        val COOKIE =
+            GetConditionalBypassResponseWithOnlyResultResultItemConditionsItemTypeEnum("cookie")
         @JvmField
-        val GEO_AS_NUMBER = GetConditionalBypassResponseWithOnlyResultResultItemConditionsItemTypeEnum("geo_as_number")
-        @JvmField val GEO_CITY = GetConditionalBypassResponseWithOnlyResultResultItemConditionsItemTypeEnum("geo_city")
+        val DOMAIN_ENVIRONMENT =
+            GetConditionalBypassResponseWithOnlyResultResultItemConditionsItemTypeEnum(
+                "domain_environment"
+            )
         @JvmField
-        val GEO_CONTINENT = GetConditionalBypassResponseWithOnlyResultResultItemConditionsItemTypeEnum("geo_continent")
+        val ENVIRONMENT =
+            GetConditionalBypassResponseWithOnlyResultResultItemConditionsItemTypeEnum(
+                "environment"
+            )
         @JvmField
-        val GEO_COUNTRY = GetConditionalBypassResponseWithOnlyResultResultItemConditionsItemTypeEnum("geo_country")
+        val GEO_AS_NUMBER =
+            GetConditionalBypassResponseWithOnlyResultResultItemConditionsItemTypeEnum(
+                "geo_as_number"
+            )
         @JvmField
-        val GEO_COUNTRY_REGION = GetConditionalBypassResponseWithOnlyResultResultItemConditionsItemTypeEnum("geo_country_region")
-        @JvmField val HEADER = GetConditionalBypassResponseWithOnlyResultResultItemConditionsItemTypeEnum("header")
-        @JvmField val HOST = GetConditionalBypassResponseWithOnlyResultResultItemConditionsItemTypeEnum("host")
+        val GEO_CITY =
+            GetConditionalBypassResponseWithOnlyResultResultItemConditionsItemTypeEnum("geo_city")
         @JvmField
-        val IP_ADDRESS = GetConditionalBypassResponseWithOnlyResultResultItemConditionsItemTypeEnum("ip_address")
+        val GEO_CONTINENT =
+            GetConditionalBypassResponseWithOnlyResultResultItemConditionsItemTypeEnum(
+                "geo_continent"
+            )
         @JvmField
-        val JA3_DIGEST = GetConditionalBypassResponseWithOnlyResultResultItemConditionsItemTypeEnum("ja3_digest")
+        val GEO_COUNTRY =
+            GetConditionalBypassResponseWithOnlyResultResultItemConditionsItemTypeEnum(
+                "geo_country"
+            )
         @JvmField
-        val JA4_DIGEST = GetConditionalBypassResponseWithOnlyResultResultItemConditionsItemTypeEnum("ja4_digest")
-        @JvmField val METHOD = GetConditionalBypassResponseWithOnlyResultResultItemConditionsItemTypeEnum("method")
-        @JvmField val PATH = GetConditionalBypassResponseWithOnlyResultResultItemConditionsItemTypeEnum("path")
-        @JvmField val PROTOCOL = GetConditionalBypassResponseWithOnlyResultResultItemConditionsItemTypeEnum("protocol")
-        @JvmField val QUERY = GetConditionalBypassResponseWithOnlyResultResultItemConditionsItemTypeEnum("query")
+        val GEO_COUNTRY_REGION =
+            GetConditionalBypassResponseWithOnlyResultResultItemConditionsItemTypeEnum(
+                "geo_country_region"
+            )
         @JvmField
-        val RATE_LIMIT_API_ID = GetConditionalBypassResponseWithOnlyResultResultItemConditionsItemTypeEnum("rate_limit_api_id")
-        @JvmField val RAW_PATH = GetConditionalBypassResponseWithOnlyResultResultItemConditionsItemTypeEnum("raw_path")
-        @JvmField val REGION = GetConditionalBypassResponseWithOnlyResultResultItemConditionsItemTypeEnum("region")
+        val HEADER =
+            GetConditionalBypassResponseWithOnlyResultResultItemConditionsItemTypeEnum("header")
         @JvmField
-        val RESPONSE_CODE = GetConditionalBypassResponseWithOnlyResultResultItemConditionsItemTypeEnum("response_code")
-        @JvmField val ROUTE = GetConditionalBypassResponseWithOnlyResultResultItemConditionsItemTypeEnum("route")
-        @JvmField val RULESET = GetConditionalBypassResponseWithOnlyResultResultItemConditionsItemTypeEnum("ruleset")
-        @JvmField val SCHEME = GetConditionalBypassResponseWithOnlyResultResultItemConditionsItemTypeEnum("scheme")
+        val HOST =
+            GetConditionalBypassResponseWithOnlyResultResultItemConditionsItemTypeEnum("host")
         @JvmField
-        val SERVER_ACTION = GetConditionalBypassResponseWithOnlyResultResultItemConditionsItemTypeEnum("server_action")
+        val IP_ADDRESS =
+            GetConditionalBypassResponseWithOnlyResultResultItemConditionsItemTypeEnum("ip_address")
         @JvmField
-        val SHARED_CONDITION = GetConditionalBypassResponseWithOnlyResultResultItemConditionsItemTypeEnum("shared_condition")
+        val JA3_DIGEST =
+            GetConditionalBypassResponseWithOnlyResultResultItemConditionsItemTypeEnum("ja3_digest")
         @JvmField
-        val TARGET_PATH = GetConditionalBypassResponseWithOnlyResultResultItemConditionsItemTypeEnum("target_path")
+        val JA4_DIGEST =
+            GetConditionalBypassResponseWithOnlyResultResultItemConditionsItemTypeEnum("ja4_digest")
         @JvmField
-        val TRAFFIC_SOURCE = GetConditionalBypassResponseWithOnlyResultResultItemConditionsItemTypeEnum("traffic_source")
+        val METHOD =
+            GetConditionalBypassResponseWithOnlyResultResultItemConditionsItemTypeEnum("method")
         @JvmField
-        val TRUSTED_SOURCE = GetConditionalBypassResponseWithOnlyResultResultItemConditionsItemTypeEnum("trusted_source")
+        val PATH =
+            GetConditionalBypassResponseWithOnlyResultResultItemConditionsItemTypeEnum("path")
         @JvmField
-        val USER_AGENT = GetConditionalBypassResponseWithOnlyResultResultItemConditionsItemTypeEnum("user_agent")
+        val PROTOCOL =
+            GetConditionalBypassResponseWithOnlyResultResultItemConditionsItemTypeEnum("protocol")
+        @JvmField
+        val QUERY =
+            GetConditionalBypassResponseWithOnlyResultResultItemConditionsItemTypeEnum("query")
+        @JvmField
+        val RATE_LIMIT_API_ID =
+            GetConditionalBypassResponseWithOnlyResultResultItemConditionsItemTypeEnum(
+                "rate_limit_api_id"
+            )
+        @JvmField
+        val RAW_PATH =
+            GetConditionalBypassResponseWithOnlyResultResultItemConditionsItemTypeEnum("raw_path")
+        @JvmField
+        val REGION =
+            GetConditionalBypassResponseWithOnlyResultResultItemConditionsItemTypeEnum("region")
+        @JvmField
+        val RESPONSE_CODE =
+            GetConditionalBypassResponseWithOnlyResultResultItemConditionsItemTypeEnum(
+                "response_code"
+            )
+        @JvmField
+        val ROUTE =
+            GetConditionalBypassResponseWithOnlyResultResultItemConditionsItemTypeEnum("route")
+        @JvmField
+        val RULESET =
+            GetConditionalBypassResponseWithOnlyResultResultItemConditionsItemTypeEnum("ruleset")
+        @JvmField
+        val SCHEME =
+            GetConditionalBypassResponseWithOnlyResultResultItemConditionsItemTypeEnum("scheme")
+        @JvmField
+        val SERVER_ACTION =
+            GetConditionalBypassResponseWithOnlyResultResultItemConditionsItemTypeEnum(
+                "server_action"
+            )
+        @JvmField
+        val SHARED_CONDITION =
+            GetConditionalBypassResponseWithOnlyResultResultItemConditionsItemTypeEnum(
+                "shared_condition"
+            )
+        @JvmField
+        val TARGET_PATH =
+            GetConditionalBypassResponseWithOnlyResultResultItemConditionsItemTypeEnum(
+                "target_path"
+            )
+        @JvmField
+        val TRAFFIC_SOURCE =
+            GetConditionalBypassResponseWithOnlyResultResultItemConditionsItemTypeEnum(
+                "traffic_source"
+            )
+        @JvmField
+        val TRUSTED_SOURCE =
+            GetConditionalBypassResponseWithOnlyResultResultItemConditionsItemTypeEnum(
+                "trusted_source"
+            )
+        @JvmField
+        val USER_AGENT =
+            GetConditionalBypassResponseWithOnlyResultResultItemConditionsItemTypeEnum("user_agent")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = GetConditionalBypassResponseWithOnlyResultResultItemConditionsItemTypeEnum(value)
+        fun fromValue(value: String) =
+            GetConditionalBypassResponseWithOnlyResultResultItemConditionsItemTypeEnum(value)
     }
 }
 
@@ -132,7 +231,8 @@ data class GetConditionalBypassResponseWithOnlyResultResultItem(
     val conditions: List<GetConditionalBypassResponseWithOnlyResultResultItemConditionsItem>
 ) : SdkResource()
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class GetConditionalBypassResponseWithOnlyResult(
     val result: List<GetConditionalBypassResponseWithOnlyResultResultItem>
 ) : SdkResource(), GetConditionalBypassResponse
@@ -142,160 +242,324 @@ data class GetConditionalBypassResponseWithPaginationPagination(
 ) : SdkResource()
 
 data class GetConditionalBypassResponseWithPaginationResultItemConditionGroupItemConditionsItem(
-    val op: GetConditionalBypassResponseWithPaginationResultItemConditionGroupItemConditionsItemOpEnum,
-    val type: GetConditionalBypassResponseWithPaginationResultItemConditionGroupItemConditionsItemTypeEnum,
+    val op:
+        GetConditionalBypassResponseWithPaginationResultItemConditionGroupItemConditionsItemOpEnum,
+    val type:
+        GetConditionalBypassResponseWithPaginationResultItemConditionGroupItemConditionsItemTypeEnum,
     val key: String? = null,
     val neg: Boolean? = null,
-    val value: GetConditionalBypassResponseWithPaginationResultItemConditionGroupItemConditionsItemValue? = null
+    val value:
+        GetConditionalBypassResponseWithPaginationResultItemConditionGroupItemConditionsItemValue? =
+        null,
 ) : SdkResource()
 
-class GetConditionalBypassResponseWithPaginationResultItemConditionGroupItemConditionsItemOpEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class GetConditionalBypassResponseWithPaginationResultItemConditionGroupItemConditionsItemOpEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is GetConditionalBypassResponseWithPaginationResultItemConditionGroupItemConditionsItemOpEnum &&
+        other is
+            GetConditionalBypassResponseWithPaginationResultItemConditionGroupItemConditionsItemOpEnum &&
             value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val EQ = GetConditionalBypassResponseWithPaginationResultItemConditionGroupItemConditionsItemOpEnum("eq")
+        val EQ =
+            GetConditionalBypassResponseWithPaginationResultItemConditionGroupItemConditionsItemOpEnum(
+                "eq"
+            )
         @JvmField
-        val EX = GetConditionalBypassResponseWithPaginationResultItemConditionGroupItemConditionsItemOpEnum("ex")
+        val EX =
+            GetConditionalBypassResponseWithPaginationResultItemConditionGroupItemConditionsItemOpEnum(
+                "ex"
+            )
         @JvmField
-        val GT = GetConditionalBypassResponseWithPaginationResultItemConditionGroupItemConditionsItemOpEnum("gt")
+        val GT =
+            GetConditionalBypassResponseWithPaginationResultItemConditionGroupItemConditionsItemOpEnum(
+                "gt"
+            )
         @JvmField
-        val GTE = GetConditionalBypassResponseWithPaginationResultItemConditionGroupItemConditionsItemOpEnum("gte")
+        val GTE =
+            GetConditionalBypassResponseWithPaginationResultItemConditionGroupItemConditionsItemOpEnum(
+                "gte"
+            )
         @JvmField
-        val INC = GetConditionalBypassResponseWithPaginationResultItemConditionGroupItemConditionsItemOpEnum("inc")
+        val INC =
+            GetConditionalBypassResponseWithPaginationResultItemConditionGroupItemConditionsItemOpEnum(
+                "inc"
+            )
         @JvmField
-        val LIST = GetConditionalBypassResponseWithPaginationResultItemConditionGroupItemConditionsItemOpEnum("list")
+        val LIST =
+            GetConditionalBypassResponseWithPaginationResultItemConditionGroupItemConditionsItemOpEnum(
+                "list"
+            )
         @JvmField
-        val LT = GetConditionalBypassResponseWithPaginationResultItemConditionGroupItemConditionsItemOpEnum("lt")
+        val LT =
+            GetConditionalBypassResponseWithPaginationResultItemConditionGroupItemConditionsItemOpEnum(
+                "lt"
+            )
         @JvmField
-        val LTE = GetConditionalBypassResponseWithPaginationResultItemConditionGroupItemConditionsItemOpEnum("lte")
+        val LTE =
+            GetConditionalBypassResponseWithPaginationResultItemConditionGroupItemConditionsItemOpEnum(
+                "lte"
+            )
         @JvmField
-        val NEQ = GetConditionalBypassResponseWithPaginationResultItemConditionGroupItemConditionsItemOpEnum("neq")
+        val NEQ =
+            GetConditionalBypassResponseWithPaginationResultItemConditionGroupItemConditionsItemOpEnum(
+                "neq"
+            )
         @JvmField
-        val NEX = GetConditionalBypassResponseWithPaginationResultItemConditionGroupItemConditionsItemOpEnum("nex")
+        val NEX =
+            GetConditionalBypassResponseWithPaginationResultItemConditionGroupItemConditionsItemOpEnum(
+                "nex"
+            )
         @JvmField
-        val NINC = GetConditionalBypassResponseWithPaginationResultItemConditionGroupItemConditionsItemOpEnum("ninc")
+        val NINC =
+            GetConditionalBypassResponseWithPaginationResultItemConditionGroupItemConditionsItemOpEnum(
+                "ninc"
+            )
         @JvmField
-        val PRE = GetConditionalBypassResponseWithPaginationResultItemConditionGroupItemConditionsItemOpEnum("pre")
+        val PRE =
+            GetConditionalBypassResponseWithPaginationResultItemConditionGroupItemConditionsItemOpEnum(
+                "pre"
+            )
         @JvmField
-        val RE = GetConditionalBypassResponseWithPaginationResultItemConditionGroupItemConditionsItemOpEnum("re")
+        val RE =
+            GetConditionalBypassResponseWithPaginationResultItemConditionGroupItemConditionsItemOpEnum(
+                "re"
+            )
         @JvmField
-        val SUB = GetConditionalBypassResponseWithPaginationResultItemConditionGroupItemConditionsItemOpEnum("sub")
+        val SUB =
+            GetConditionalBypassResponseWithPaginationResultItemConditionGroupItemConditionsItemOpEnum(
+                "sub"
+            )
         @JvmField
-        val SUF = GetConditionalBypassResponseWithPaginationResultItemConditionGroupItemConditionsItemOpEnum("suf")
+        val SUF =
+            GetConditionalBypassResponseWithPaginationResultItemConditionGroupItemConditionsItemOpEnum(
+                "suf"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = GetConditionalBypassResponseWithPaginationResultItemConditionGroupItemConditionsItemOpEnum(value)
+        fun fromValue(value: String) =
+            GetConditionalBypassResponseWithPaginationResultItemConditionGroupItemConditionsItemOpEnum(
+                value
+            )
     }
 }
 
-class GetConditionalBypassResponseWithPaginationResultItemConditionGroupItemConditionsItemTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class GetConditionalBypassResponseWithPaginationResultItemConditionGroupItemConditionsItemTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is GetConditionalBypassResponseWithPaginationResultItemConditionGroupItemConditionsItemTypeEnum &&
+        other is
+            GetConditionalBypassResponseWithPaginationResultItemConditionGroupItemConditionsItemTypeEnum &&
             value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val BOT_CATEGORY = GetConditionalBypassResponseWithPaginationResultItemConditionGroupItemConditionsItemTypeEnum("bot_category")
+        val BOT_CATEGORY =
+            GetConditionalBypassResponseWithPaginationResultItemConditionGroupItemConditionsItemTypeEnum(
+                "bot_category"
+            )
         @JvmField
-        val BOT_NAME = GetConditionalBypassResponseWithPaginationResultItemConditionGroupItemConditionsItemTypeEnum("bot_name")
+        val BOT_NAME =
+            GetConditionalBypassResponseWithPaginationResultItemConditionGroupItemConditionsItemTypeEnum(
+                "bot_name"
+            )
         @JvmField
-        val BOT_PROTECTION = GetConditionalBypassResponseWithPaginationResultItemConditionGroupItemConditionsItemTypeEnum("bot_protection")
+        val BOT_PROTECTION =
+            GetConditionalBypassResponseWithPaginationResultItemConditionGroupItemConditionsItemTypeEnum(
+                "bot_protection"
+            )
         @JvmField
-        val BOT_STATUS = GetConditionalBypassResponseWithPaginationResultItemConditionGroupItemConditionsItemTypeEnum("bot_status")
+        val BOT_STATUS =
+            GetConditionalBypassResponseWithPaginationResultItemConditionGroupItemConditionsItemTypeEnum(
+                "bot_status"
+            )
         @JvmField
-        val COOKIE = GetConditionalBypassResponseWithPaginationResultItemConditionGroupItemConditionsItemTypeEnum("cookie")
+        val COOKIE =
+            GetConditionalBypassResponseWithPaginationResultItemConditionGroupItemConditionsItemTypeEnum(
+                "cookie"
+            )
         @JvmField
-        val DOMAIN_ENVIRONMENT = GetConditionalBypassResponseWithPaginationResultItemConditionGroupItemConditionsItemTypeEnum("domain_environment")
+        val DOMAIN_ENVIRONMENT =
+            GetConditionalBypassResponseWithPaginationResultItemConditionGroupItemConditionsItemTypeEnum(
+                "domain_environment"
+            )
         @JvmField
-        val ENVIRONMENT = GetConditionalBypassResponseWithPaginationResultItemConditionGroupItemConditionsItemTypeEnum("environment")
+        val ENVIRONMENT =
+            GetConditionalBypassResponseWithPaginationResultItemConditionGroupItemConditionsItemTypeEnum(
+                "environment"
+            )
         @JvmField
-        val GEO_AS_NUMBER = GetConditionalBypassResponseWithPaginationResultItemConditionGroupItemConditionsItemTypeEnum("geo_as_number")
+        val GEO_AS_NUMBER =
+            GetConditionalBypassResponseWithPaginationResultItemConditionGroupItemConditionsItemTypeEnum(
+                "geo_as_number"
+            )
         @JvmField
-        val GEO_CITY = GetConditionalBypassResponseWithPaginationResultItemConditionGroupItemConditionsItemTypeEnum("geo_city")
+        val GEO_CITY =
+            GetConditionalBypassResponseWithPaginationResultItemConditionGroupItemConditionsItemTypeEnum(
+                "geo_city"
+            )
         @JvmField
-        val GEO_CONTINENT = GetConditionalBypassResponseWithPaginationResultItemConditionGroupItemConditionsItemTypeEnum("geo_continent")
+        val GEO_CONTINENT =
+            GetConditionalBypassResponseWithPaginationResultItemConditionGroupItemConditionsItemTypeEnum(
+                "geo_continent"
+            )
         @JvmField
-        val GEO_COUNTRY = GetConditionalBypassResponseWithPaginationResultItemConditionGroupItemConditionsItemTypeEnum("geo_country")
+        val GEO_COUNTRY =
+            GetConditionalBypassResponseWithPaginationResultItemConditionGroupItemConditionsItemTypeEnum(
+                "geo_country"
+            )
         @JvmField
-        val GEO_COUNTRY_REGION = GetConditionalBypassResponseWithPaginationResultItemConditionGroupItemConditionsItemTypeEnum("geo_country_region")
+        val GEO_COUNTRY_REGION =
+            GetConditionalBypassResponseWithPaginationResultItemConditionGroupItemConditionsItemTypeEnum(
+                "geo_country_region"
+            )
         @JvmField
-        val HEADER = GetConditionalBypassResponseWithPaginationResultItemConditionGroupItemConditionsItemTypeEnum("header")
+        val HEADER =
+            GetConditionalBypassResponseWithPaginationResultItemConditionGroupItemConditionsItemTypeEnum(
+                "header"
+            )
         @JvmField
-        val HOST = GetConditionalBypassResponseWithPaginationResultItemConditionGroupItemConditionsItemTypeEnum("host")
+        val HOST =
+            GetConditionalBypassResponseWithPaginationResultItemConditionGroupItemConditionsItemTypeEnum(
+                "host"
+            )
         @JvmField
-        val IP_ADDRESS = GetConditionalBypassResponseWithPaginationResultItemConditionGroupItemConditionsItemTypeEnum("ip_address")
+        val IP_ADDRESS =
+            GetConditionalBypassResponseWithPaginationResultItemConditionGroupItemConditionsItemTypeEnum(
+                "ip_address"
+            )
         @JvmField
-        val JA3_DIGEST = GetConditionalBypassResponseWithPaginationResultItemConditionGroupItemConditionsItemTypeEnum("ja3_digest")
+        val JA3_DIGEST =
+            GetConditionalBypassResponseWithPaginationResultItemConditionGroupItemConditionsItemTypeEnum(
+                "ja3_digest"
+            )
         @JvmField
-        val JA4_DIGEST = GetConditionalBypassResponseWithPaginationResultItemConditionGroupItemConditionsItemTypeEnum("ja4_digest")
+        val JA4_DIGEST =
+            GetConditionalBypassResponseWithPaginationResultItemConditionGroupItemConditionsItemTypeEnum(
+                "ja4_digest"
+            )
         @JvmField
-        val METHOD = GetConditionalBypassResponseWithPaginationResultItemConditionGroupItemConditionsItemTypeEnum("method")
+        val METHOD =
+            GetConditionalBypassResponseWithPaginationResultItemConditionGroupItemConditionsItemTypeEnum(
+                "method"
+            )
         @JvmField
-        val PATH = GetConditionalBypassResponseWithPaginationResultItemConditionGroupItemConditionsItemTypeEnum("path")
+        val PATH =
+            GetConditionalBypassResponseWithPaginationResultItemConditionGroupItemConditionsItemTypeEnum(
+                "path"
+            )
         @JvmField
-        val PROTOCOL = GetConditionalBypassResponseWithPaginationResultItemConditionGroupItemConditionsItemTypeEnum("protocol")
+        val PROTOCOL =
+            GetConditionalBypassResponseWithPaginationResultItemConditionGroupItemConditionsItemTypeEnum(
+                "protocol"
+            )
         @JvmField
-        val QUERY = GetConditionalBypassResponseWithPaginationResultItemConditionGroupItemConditionsItemTypeEnum("query")
+        val QUERY =
+            GetConditionalBypassResponseWithPaginationResultItemConditionGroupItemConditionsItemTypeEnum(
+                "query"
+            )
         @JvmField
-        val RATE_LIMIT_API_ID = GetConditionalBypassResponseWithPaginationResultItemConditionGroupItemConditionsItemTypeEnum("rate_limit_api_id")
+        val RATE_LIMIT_API_ID =
+            GetConditionalBypassResponseWithPaginationResultItemConditionGroupItemConditionsItemTypeEnum(
+                "rate_limit_api_id"
+            )
         @JvmField
-        val RAW_PATH = GetConditionalBypassResponseWithPaginationResultItemConditionGroupItemConditionsItemTypeEnum("raw_path")
+        val RAW_PATH =
+            GetConditionalBypassResponseWithPaginationResultItemConditionGroupItemConditionsItemTypeEnum(
+                "raw_path"
+            )
         @JvmField
-        val REGION = GetConditionalBypassResponseWithPaginationResultItemConditionGroupItemConditionsItemTypeEnum("region")
+        val REGION =
+            GetConditionalBypassResponseWithPaginationResultItemConditionGroupItemConditionsItemTypeEnum(
+                "region"
+            )
         @JvmField
-        val RESPONSE_CODE = GetConditionalBypassResponseWithPaginationResultItemConditionGroupItemConditionsItemTypeEnum("response_code")
+        val RESPONSE_CODE =
+            GetConditionalBypassResponseWithPaginationResultItemConditionGroupItemConditionsItemTypeEnum(
+                "response_code"
+            )
         @JvmField
-        val ROUTE = GetConditionalBypassResponseWithPaginationResultItemConditionGroupItemConditionsItemTypeEnum("route")
+        val ROUTE =
+            GetConditionalBypassResponseWithPaginationResultItemConditionGroupItemConditionsItemTypeEnum(
+                "route"
+            )
         @JvmField
-        val RULESET = GetConditionalBypassResponseWithPaginationResultItemConditionGroupItemConditionsItemTypeEnum("ruleset")
+        val RULESET =
+            GetConditionalBypassResponseWithPaginationResultItemConditionGroupItemConditionsItemTypeEnum(
+                "ruleset"
+            )
         @JvmField
-        val SCHEME = GetConditionalBypassResponseWithPaginationResultItemConditionGroupItemConditionsItemTypeEnum("scheme")
+        val SCHEME =
+            GetConditionalBypassResponseWithPaginationResultItemConditionGroupItemConditionsItemTypeEnum(
+                "scheme"
+            )
         @JvmField
-        val SERVER_ACTION = GetConditionalBypassResponseWithPaginationResultItemConditionGroupItemConditionsItemTypeEnum("server_action")
+        val SERVER_ACTION =
+            GetConditionalBypassResponseWithPaginationResultItemConditionGroupItemConditionsItemTypeEnum(
+                "server_action"
+            )
         @JvmField
-        val SHARED_CONDITION = GetConditionalBypassResponseWithPaginationResultItemConditionGroupItemConditionsItemTypeEnum("shared_condition")
+        val SHARED_CONDITION =
+            GetConditionalBypassResponseWithPaginationResultItemConditionGroupItemConditionsItemTypeEnum(
+                "shared_condition"
+            )
         @JvmField
-        val TARGET_PATH = GetConditionalBypassResponseWithPaginationResultItemConditionGroupItemConditionsItemTypeEnum("target_path")
+        val TARGET_PATH =
+            GetConditionalBypassResponseWithPaginationResultItemConditionGroupItemConditionsItemTypeEnum(
+                "target_path"
+            )
         @JvmField
-        val TRAFFIC_SOURCE = GetConditionalBypassResponseWithPaginationResultItemConditionGroupItemConditionsItemTypeEnum("traffic_source")
+        val TRAFFIC_SOURCE =
+            GetConditionalBypassResponseWithPaginationResultItemConditionGroupItemConditionsItemTypeEnum(
+                "traffic_source"
+            )
         @JvmField
-        val TRUSTED_SOURCE = GetConditionalBypassResponseWithPaginationResultItemConditionGroupItemConditionsItemTypeEnum("trusted_source")
+        val TRUSTED_SOURCE =
+            GetConditionalBypassResponseWithPaginationResultItemConditionGroupItemConditionsItemTypeEnum(
+                "trusted_source"
+            )
         @JvmField
-        val USER_AGENT = GetConditionalBypassResponseWithPaginationResultItemConditionGroupItemConditionsItemTypeEnum("user_agent")
+        val USER_AGENT =
+            GetConditionalBypassResponseWithPaginationResultItemConditionGroupItemConditionsItemTypeEnum(
+                "user_agent"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = GetConditionalBypassResponseWithPaginationResultItemConditionGroupItemConditionsItemTypeEnum(value)
+        fun fromValue(value: String) =
+            GetConditionalBypassResponseWithPaginationResultItemConditionGroupItemConditionsItemTypeEnum(
+                value
+            )
     }
 }
 
 data class GetConditionalBypassResponseWithPaginationResultItemConditionGroupItem(
-    val conditions: List<GetConditionalBypassResponseWithPaginationResultItemConditionGroupItemConditionsItem>
+    val conditions:
+        List<GetConditionalBypassResponseWithPaginationResultItemConditionGroupItemConditionsItem>
 ) : SdkResource()
 
 data class GetConditionalBypassResponseWithPaginationResultItem(
-    val conditionGroup: List<GetConditionalBypassResponseWithPaginationResultItemConditionGroupItem>,
-    val domain: String
+    val conditionGroup:
+        List<GetConditionalBypassResponseWithPaginationResultItemConditionGroupItem>,
+    val domain: String,
 ) : SdkResource()
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class GetConditionalBypassResponseWithPagination(
     val pagination: GetConditionalBypassResponseWithPaginationPagination,
-    val result: List<GetConditionalBypassResponseWithPaginationResultItem>
+    val result: List<GetConditionalBypassResponseWithPaginationResultItem>,
 ) : SdkResource(), GetConditionalBypassResponse
 
 @JsonDeserialize(using = GetConditionalBypassResponse.Deserializer::class)
@@ -308,37 +572,51 @@ sealed interface GetConditionalBypassResponse {
         ): GetConditionalBypassResponse {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val ownedType = GetConditionalBypassResponseOwnedTypes.firstOrNull {
-                (keys, _) -> keys.any(node::has)
-            }?.second
-            val objectTypes: List<Class<out GetConditionalBypassResponse>> = listOf(
-                GetConditionalBypassResponseWithOnlyResult::class.java,
-                GetConditionalBypassResponseWithPagination::class.java
-            )
-            dev.octri.showcase.vercel.sdkObjectBranch(
-                mapper,
-                node,
-                listOfNotNull(ownedType) + objectTypes
-            )?.let { return it }
+            val ownedType =
+                GetConditionalBypassResponseOwnedTypes.firstOrNull { (keys, _) ->
+                        keys.any(node::has)
+                    }
+                    ?.second
+            val objectTypes: List<Class<out GetConditionalBypassResponse>> =
+                listOf(
+                    GetConditionalBypassResponseWithOnlyResult::class.java,
+                    GetConditionalBypassResponseWithPagination::class.java,
+                )
+            dev.octri.showcase.vercel
+                .sdkObjectBranch(
+                    mapper,
+                    node,
+                    listOfNotNull(ownedType) + objectTypes,
+                )
+                ?.let {
+                    return it
+                }
             return when {
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    GetConditionalBypassResponse::class.java,
-                    "no GetConditionalBypassResponse branch accepts this payload")
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        GetConditionalBypassResponse::class.java,
+                        "no GetConditionalBypassResponse branch accepts this payload",
+                    )
             }
         }
     }
 }
 
-internal val GetConditionalBypassResponseOwnedTypes: List<Pair<List<String>, Class<out GetConditionalBypassResponse>>> =
-    listOf(
-    listOf("pagination") to GetConditionalBypassResponseWithPagination::class.java,
-)
+internal val GetConditionalBypassResponseOwnedTypes:
+    List<Pair<List<String>, Class<out GetConditionalBypassResponse>>> =
+    listOf(listOf("pagination") to GetConditionalBypassResponseWithPagination::class.java)
 
-@JsonDeserialize(using = GetConditionalBypassResponseWithOnlyResultResultItemConditionsItemValue.Deserializer::class)
+@JsonDeserialize(
+    using =
+        GetConditionalBypassResponseWithOnlyResultResultItemConditionsItemValue.Deserializer::class
+)
 sealed interface GetConditionalBypassResponseWithOnlyResultResultItemConditionsItemValue {
     /** Chooses the branch this payload is shaped like. */
-    class Deserializer : JsonDeserializer<GetConditionalBypassResponseWithOnlyResultResultItemConditionsItemValue>() {
+    class Deserializer :
+        JsonDeserializer<
+            GetConditionalBypassResponseWithOnlyResultResultItemConditionsItemValue
+        >() {
         override fun deserialize(
             parser: JsonParser,
             context: DeserializationContext,
@@ -346,42 +624,67 @@ sealed interface GetConditionalBypassResponseWithOnlyResultResultItemConditionsI
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                node.isNumber -> DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
-                node.isArray -> ListValue(mapper.convertValue(node, object : TypeReference<List<String>>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    GetConditionalBypassResponseWithOnlyResultResultItemConditionsItemValue::class.java,
-                    "no GetConditionalBypassResponseWithOnlyResultResultItemConditionsItemValue branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                node.isNumber ->
+                    DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
+                node.isArray ->
+                    ListValue(mapper.convertValue(node, object : TypeReference<List<String>>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        GetConditionalBypassResponseWithOnlyResultResultItemConditionsItemValue::class
+                            .java,
+                        "no GetConditionalBypassResponseWithOnlyResultResultItemConditionsItemValue branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class StringValue(@get:JsonValue val value: String) : GetConditionalBypassResponseWithOnlyResultResultItemConditionsItemValue
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class StringValue(@get:JsonValue val value: String) :
+        GetConditionalBypassResponseWithOnlyResultResultItemConditionsItemValue
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class DoubleValue(@get:JsonValue val value: Double) : GetConditionalBypassResponseWithOnlyResultResultItemConditionsItemValue
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class DoubleValue(@get:JsonValue val value: Double) :
+        GetConditionalBypassResponseWithOnlyResultResultItemConditionsItemValue
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class ListValue(@get:JsonValue val value: List<String>) : GetConditionalBypassResponseWithOnlyResultResultItemConditionsItemValue
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class ListValue(@get:JsonValue val value: List<String>) :
+        GetConditionalBypassResponseWithOnlyResultResultItemConditionsItemValue
 
     companion object {
-        fun of(value: String): GetConditionalBypassResponseWithOnlyResultResultItemConditionsItemValue =
+        fun of(
+            value: String
+        ): GetConditionalBypassResponseWithOnlyResultResultItemConditionsItemValue =
             StringValue(value)
-        fun of(value: Double): GetConditionalBypassResponseWithOnlyResultResultItemConditionsItemValue =
+
+        fun of(
+            value: Double
+        ): GetConditionalBypassResponseWithOnlyResultResultItemConditionsItemValue =
             DoubleValue(value)
-        fun of(value: List<String>): GetConditionalBypassResponseWithOnlyResultResultItemConditionsItemValue =
+
+        fun of(
+            value: List<String>
+        ): GetConditionalBypassResponseWithOnlyResultResultItemConditionsItemValue =
             ListValue(value)
     }
 }
 
 @JsonDeserialize(
-    using = GetConditionalBypassResponseWithPaginationResultItemConditionGroupItemConditionsItemValue.Deserializer::class
+    using =
+        GetConditionalBypassResponseWithPaginationResultItemConditionGroupItemConditionsItemValue
+            .Deserializer::class
 )
 sealed interface GetConditionalBypassResponseWithPaginationResultItemConditionGroupItemConditionsItemValue {
     /** Chooses the branch this payload is shaped like. */
-    class Deserializer : JsonDeserializer<GetConditionalBypassResponseWithPaginationResultItemConditionGroupItemConditionsItemValue>() {
+    class Deserializer :
+        JsonDeserializer<
+            GetConditionalBypassResponseWithPaginationResultItemConditionGroupItemConditionsItemValue
+        >() {
         override fun deserialize(
             parser: JsonParser,
             context: DeserializationContext,
@@ -389,32 +692,52 @@ sealed interface GetConditionalBypassResponseWithPaginationResultItemConditionGr
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                node.isNumber -> DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
-                node.isArray -> ListValue(mapper.convertValue(node, object : TypeReference<List<String>>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    GetConditionalBypassResponseWithPaginationResultItemConditionGroupItemConditionsItemValue::class.java,
-                    "no GetConditionalBypassResponseWithPaginationResultItemConditionGroupItemConditionsItemValue branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                node.isNumber ->
+                    DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
+                node.isArray ->
+                    ListValue(mapper.convertValue(node, object : TypeReference<List<String>>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        GetConditionalBypassResponseWithPaginationResultItemConditionGroupItemConditionsItemValue::class
+                            .java,
+                        "no GetConditionalBypassResponseWithPaginationResultItemConditionGroupItemConditionsItemValue branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class StringValue(@get:JsonValue val value: String) : GetConditionalBypassResponseWithPaginationResultItemConditionGroupItemConditionsItemValue
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class StringValue(@get:JsonValue val value: String) :
+        GetConditionalBypassResponseWithPaginationResultItemConditionGroupItemConditionsItemValue
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class DoubleValue(@get:JsonValue val value: Double) : GetConditionalBypassResponseWithPaginationResultItemConditionGroupItemConditionsItemValue
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class DoubleValue(@get:JsonValue val value: Double) :
+        GetConditionalBypassResponseWithPaginationResultItemConditionGroupItemConditionsItemValue
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class ListValue(@get:JsonValue val value: List<String>) : GetConditionalBypassResponseWithPaginationResultItemConditionGroupItemConditionsItemValue
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class ListValue(@get:JsonValue val value: List<String>) :
+        GetConditionalBypassResponseWithPaginationResultItemConditionGroupItemConditionsItemValue
 
     companion object {
-        fun of(value: String): GetConditionalBypassResponseWithPaginationResultItemConditionGroupItemConditionsItemValue =
+        fun of(
+            value: String
+        ): GetConditionalBypassResponseWithPaginationResultItemConditionGroupItemConditionsItemValue =
             StringValue(value)
-        fun of(value: Double): GetConditionalBypassResponseWithPaginationResultItemConditionGroupItemConditionsItemValue =
+
+        fun of(
+            value: Double
+        ): GetConditionalBypassResponseWithPaginationResultItemConditionGroupItemConditionsItemValue =
             DoubleValue(value)
-        fun of(value: List<String>): GetConditionalBypassResponseWithPaginationResultItemConditionGroupItemConditionsItemValue =
+
+        fun of(
+            value: List<String>
+        ): GetConditionalBypassResponseWithPaginationResultItemConditionGroupItemConditionsItemValue =
             ListValue(value)
     }
 }

@@ -38,8 +38,8 @@ import kotlinx.coroutines.flow.Flow
 object AiGateway {
 
     /**
-     * Creates a virtual model configuration (VMC) for a team. Use `teamId` or `slug` to select the team on whose behalf
-     * to make the request. A 201 response returns the created VMC.
+     * Creates a virtual model configuration (VMC) for a team. Use `teamId` or `slug` to select the
+     * team on whose behalf to make the request. A 201 response returns the created VMC.
      *
      * Create a virtual model config (VMC)
      *
@@ -50,37 +50,42 @@ object AiGateway {
         clientConfig: ClientConfig,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): AiGatewayVirtualModelConfig {
-        return createAiGatewayVirtualModelConfigWithRawResponse(clientConfig, teamId, slug, options).data
+        return createAiGatewayVirtualModelConfigWithRawResponse(clientConfig, teamId, slug, options)
+            .data
     }
 
     /**
-     * [createAiGatewayVirtualModelConfig], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [createAiGatewayVirtualModelConfig], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun createAiGatewayVirtualModelConfigWithRawResponse(
         clientConfig: ClientConfig,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<AiGatewayVirtualModelConfig> {
         return SdkClient.request<AiGatewayVirtualModelConfig>(
             SdkClient.RequestSpec(
                 "POST",
                 "/ai-gateway/virtual-model-configs",
                 config = clientConfig,
-                query = mapOf("teamId" to SdkClient.queryValue(teamId), "slug" to SdkClient.queryValue(slug)),
+                query =
+                    mapOf(
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
                 operationId = "createAiGatewayVirtualModelConfig",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Retrieves a virtual model configuration or a page of configurations for a team. Use `ownerId` or
-     * `virtualModelSlug` to identify configurations, and `limit` and `cursor` to request a page. The response contains
-     * either a configuration or a paginated result.
+     * Retrieves a virtual model configuration or a page of configurations for a team. Use `ownerId`
+     * or `virtualModelSlug` to identify configurations, and `limit` and `cursor` to request a page.
+     * The response contains either a configuration or a paginated result.
      *
      * Get a virtual model config
      *
@@ -95,23 +100,24 @@ object AiGateway {
         cursor: String? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): GetAiGatewayVirtualModelConfigResponse {
         return getAiGatewayVirtualModelConfigWithRawResponse(
-            clientConfig,
-            ownerId,
-            virtualModelSlug,
-            limit,
-            cursor,
-            teamId,
-            slug,
-            options
-        ).data
+                clientConfig,
+                ownerId,
+                virtualModelSlug,
+                limit,
+                cursor,
+                teamId,
+                slug,
+                options,
+            )
+            .data
     }
 
     /**
-     * [getAiGatewayVirtualModelConfig], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [getAiGatewayVirtualModelConfig], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun getAiGatewayVirtualModelConfigWithRawResponse(
         clientConfig: ClientConfig,
@@ -121,7 +127,7 @@ object AiGateway {
         cursor: String? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<GetAiGatewayVirtualModelConfigResponse> {
         if (limit != null) {
             Validation.validateRange("limit", limit, Validation.RangeOpts(min = 1.0))
@@ -132,23 +138,24 @@ object AiGateway {
                 "GET",
                 "/ai-gateway/virtual-model-configs",
                 config = clientConfig,
-                query = mapOf(
-                    "ownerId" to SdkClient.queryValue(ownerId),
-                    "virtualModelSlug" to SdkClient.queryValue(virtualModelSlug),
-                    "limit" to SdkClient.queryValue(limit),
-                    "cursor" to SdkClient.queryValue(cursor),
-                    "teamId" to SdkClient.queryValue(teamId),
-                    "slug" to SdkClient.queryValue(slug)
-                ),
+                query =
+                    mapOf(
+                        "ownerId" to SdkClient.queryValue(ownerId),
+                        "virtualModelSlug" to SdkClient.queryValue(virtualModelSlug),
+                        "limit" to SdkClient.queryValue(limit),
+                        "cursor" to SdkClient.queryValue(cursor),
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
                 operationId = "getAiGatewayVirtualModelConfig",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Updates a virtual model configuration. Use `teamId` or `slug` to select the team on whose behalf to make the
-     * request. A 200 response returns the configuration after the update.
+     * Updates a virtual model configuration. Use `teamId` or `slug` to select the team on whose
+     * behalf to make the request. A 200 response returns the configuration after the update.
      *
      * Update a virtual model config
      *
@@ -159,36 +166,42 @@ object AiGateway {
         clientConfig: ClientConfig,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): AiGatewayVirtualModelConfig {
-        return updateAiGatewayVirtualModelConfigWithRawResponse(clientConfig, teamId, slug, options).data
+        return updateAiGatewayVirtualModelConfigWithRawResponse(clientConfig, teamId, slug, options)
+            .data
     }
 
     /**
-     * [updateAiGatewayVirtualModelConfig], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [updateAiGatewayVirtualModelConfig], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun updateAiGatewayVirtualModelConfigWithRawResponse(
         clientConfig: ClientConfig,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<AiGatewayVirtualModelConfig> {
         return SdkClient.request<AiGatewayVirtualModelConfig>(
             SdkClient.RequestSpec(
                 "PATCH",
                 "/ai-gateway/virtual-model-configs",
                 config = clientConfig,
-                query = mapOf("teamId" to SdkClient.queryValue(teamId), "slug" to SdkClient.queryValue(slug)),
+                query =
+                    mapOf(
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
                 operationId = "updateAiGatewayVirtualModelConfig",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Deletes a virtual model configuration by its slug using a soft delete. Specify `virtualModelSlug` to identify the
-     * configuration and optionally use `ownerId`, `teamId`, or `slug` to select the owner context.
+     * Deletes a virtual model configuration by its slug using a soft delete. Specify
+     * `virtualModelSlug` to identify the configuration and optionally use `ownerId`, `teamId`, or
+     * `slug` to select the owner context.
      *
      * Delete a virtual model config (soft delete)
      *
@@ -204,24 +217,25 @@ object AiGateway {
         actingUserAgent: String? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return deleteAiGatewayVirtualModelConfigWithRawResponse(
-            clientConfig,
-            virtualModelSlug,
-            ownerId,
-            updatedBy,
-            actingIp,
-            actingUserAgent,
-            teamId,
-            slug,
-            options
-        ).data
+                clientConfig,
+                virtualModelSlug,
+                ownerId,
+                updatedBy,
+                actingIp,
+                actingUserAgent,
+                teamId,
+                slug,
+                options,
+            )
+            .data
     }
 
     /**
-     * [deleteAiGatewayVirtualModelConfig], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [deleteAiGatewayVirtualModelConfig], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun deleteAiGatewayVirtualModelConfigWithRawResponse(
         clientConfig: ClientConfig,
@@ -232,36 +246,38 @@ object AiGateway {
         actingUserAgent: String? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
                 "DELETE",
                 "/ai-gateway/virtual-model-configs",
                 config = clientConfig,
-                query = mapOf(
-                    "virtualModelSlug" to SdkClient.queryValue(virtualModelSlug),
-                    "ownerId" to SdkClient.queryValue(ownerId),
-                    "updatedBy" to SdkClient.queryValue(updatedBy),
-                    "actingIp" to SdkClient.queryValue(actingIp),
-                    "actingUserAgent" to SdkClient.queryValue(actingUserAgent),
-                    "teamId" to SdkClient.queryValue(teamId),
-                    "slug" to SdkClient.queryValue(slug)
-                ),
+                query =
+                    mapOf(
+                        "virtualModelSlug" to SdkClient.queryValue(virtualModelSlug),
+                        "ownerId" to SdkClient.queryValue(ownerId),
+                        "updatedBy" to SdkClient.queryValue(updatedBy),
+                        "actingIp" to SdkClient.queryValue(actingIp),
+                        "actingUserAgent" to SdkClient.queryValue(actingUserAgent),
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
                 operationId = "deleteAiGatewayVirtualModelConfig",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Lists virtual model configurations for a team or across teams. Use `limit` and `cursor` to retrieve a page; team
-     * results are ordered by `virtualModelSlug`, while cross-team results are ordered newest first. Set
-     * `includeArchived` to `false` to omit archived configurations.
+     * Lists virtual model configurations for a team or across teams. Use `limit` and `cursor` to
+     * retrieve a page; team results are ordered by `virtualModelSlug`, while cross-team results are
+     * ordered newest first. Set `includeArchived` to `false` to omit archived configurations.
      *
-     * List virtual model configs. For a team, returns all of its VMCs, or with `limit` or `cursor` one page ordered by
-     * `virtualModelSlug`. Across teams, pages newest-first. `includeArchived=false` omits archived VMCs.
+     * List virtual model configs. For a team, returns all of its VMCs, or with `limit` or `cursor`
+     * one page ordered by `virtualModelSlug`. Across teams, pages newest-first.
+     * `includeArchived=false` omits archived VMCs.
      *
      * @param teamId The Team identifier to perform the request on behalf of.
      * @param slug The Team slug to perform the request on behalf of.
@@ -274,23 +290,24 @@ object AiGateway {
         includeArchived: ListAiGatewayVirtualModelConfigsIncludeArchived? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): AiGatewayVirtualModelConfigList {
         return listAiGatewayVirtualModelConfigsWithRawResponse(
-            clientConfig,
-            ownerId,
-            limit,
-            cursor,
-            includeArchived,
-            teamId,
-            slug,
-            options
-        ).data
+                clientConfig,
+                ownerId,
+                limit,
+                cursor,
+                includeArchived,
+                teamId,
+                slug,
+                options,
+            )
+            .data
     }
 
     /**
-     * [listAiGatewayVirtualModelConfigs], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [listAiGatewayVirtualModelConfigs], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun listAiGatewayVirtualModelConfigsWithRawResponse(
         clientConfig: ClientConfig,
@@ -300,7 +317,7 @@ object AiGateway {
         includeArchived: ListAiGatewayVirtualModelConfigsIncludeArchived? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<AiGatewayVirtualModelConfigList> {
         if (limit != null) {
             Validation.validateRange("limit", limit, Validation.RangeOpts(min = 1.0))
@@ -311,27 +328,29 @@ object AiGateway {
                 "GET",
                 "/ai-gateway/virtual-model-configs/list",
                 config = clientConfig,
-                query = mapOf(
-                    "ownerId" to SdkClient.queryValue(ownerId),
-                    "limit" to SdkClient.queryValue(limit),
-                    "cursor" to SdkClient.queryValue(cursor),
-                    "includeArchived" to SdkClient.queryValue(includeArchived),
-                    "teamId" to SdkClient.queryValue(teamId),
-                    "slug" to SdkClient.queryValue(slug)
-                ),
+                query =
+                    mapOf(
+                        "ownerId" to SdkClient.queryValue(ownerId),
+                        "limit" to SdkClient.queryValue(limit),
+                        "cursor" to SdkClient.queryValue(cursor),
+                        "includeArchived" to SdkClient.queryValue(includeArchived),
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
                 operationId = "listAiGatewayVirtualModelConfigs",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Lists virtual model configurations for a team or across teams. Use `limit` and `cursor` to retrieve a page; team
-     * results are ordered by `virtualModelSlug`, while cross-team results are ordered newest first. Set
-     * `includeArchived` to `false` to omit archived configurations.
+     * Lists virtual model configurations for a team or across teams. Use `limit` and `cursor` to
+     * retrieve a page; team results are ordered by `virtualModelSlug`, while cross-team results are
+     * ordered newest first. Set `includeArchived` to `false` to omit archived configurations.
      *
-     * List virtual model configs. For a team, returns all of its VMCs, or with `limit` or `cursor` one page ordered by
-     * `virtualModelSlug`. Across teams, pages newest-first. `includeArchived=false` omits archived VMCs.
+     * List virtual model configs. For a team, returns all of its VMCs, or with `limit` or `cursor`
+     * one page ordered by `virtualModelSlug`. Across teams, pages newest-first.
+     * `includeArchived=false` omits archived VMCs.
      *
      * @param teamId The Team identifier to perform the request on behalf of.
      * @param slug The Team slug to perform the request on behalf of.
@@ -344,7 +363,7 @@ object AiGateway {
         includeArchived: ListAiGatewayVirtualModelConfigsIncludeArchived? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<AiGatewayVirtualModelConfig> =
         sdkItems(
             listAiGatewayVirtualModelConfigsPages(
@@ -355,11 +374,13 @@ object AiGateway {
                 includeArchived,
                 teamId,
                 slug,
-                options
+                options,
             )
         )
 
-    /** The pages of [listAiGatewayVirtualModelConfigsPaginated], each with the answer it came in. */
+    /**
+     * The pages of [listAiGatewayVirtualModelConfigsPaginated], each with the answer it came in.
+     */
     fun listAiGatewayVirtualModelConfigsPages(
         clientConfig: ClientConfig,
         ownerId: String? = null,
@@ -368,28 +389,30 @@ object AiGateway {
         includeArchived: ListAiGatewayVirtualModelConfigsIncludeArchived? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<AiGatewayVirtualModelConfigList, AiGatewayVirtualModelConfig>> = sdkPages(cursor) { position ->
-        val answer = listAiGatewayVirtualModelConfigs(
-            clientConfig,
-            ownerId,
-            limit,
-            position,
-            includeArchived,
-            teamId,
-            slug,
-            options
-        )
-        val found = answer.virtualModelConfigs.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next = answer.cursor?.takeIf { it.isNotEmpty() }
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<AiGatewayVirtualModelConfigList, AiGatewayVirtualModelConfig>> =
+        sdkPages(cursor) { position ->
+            val answer =
+                listAiGatewayVirtualModelConfigs(
+                    clientConfig,
+                    ownerId,
+                    limit,
+                    position,
+                    includeArchived,
+                    teamId,
+                    slug,
+                    options,
+                )
+            val found = answer.virtualModelConfigs.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next = answer.cursor?.takeIf { it.isNotEmpty() }
+            Triple(answer, found, next)
+        }
 
     /**
-     * Retrieves a virtual model configuration by its path slug. Use `ownerId` to scope the lookup to an owner, and
-     * `teamId` or `slug` to select the team on whose behalf to make the request. The response contains the matching
-     * VMC.
+     * Retrieves a virtual model configuration by its path slug. Use `ownerId` to scope the lookup
+     * to an owner, and `teamId` or `slug` to select the team on whose behalf to make the request.
+     * The response contains the matching VMC.
      *
      * Get a virtual model config by path slug
      *
@@ -402,21 +425,22 @@ object AiGateway {
         ownerId: String? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): AiGatewayVirtualModelConfig {
         return getAiGatewayVirtualModelConfigBySlugWithRawResponse(
-            clientConfig,
-            vmcSlug,
-            ownerId,
-            teamId,
-            slug,
-            options
-        ).data
+                clientConfig,
+                vmcSlug,
+                ownerId,
+                teamId,
+                slug,
+                options,
+            )
+            .data
     }
 
     /**
-     * [getAiGatewayVirtualModelConfigBySlug], returning the [SdkResponse] envelope: status code, headers, request ID
-     * and latency.
+     * [getAiGatewayVirtualModelConfigBySlug], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun getAiGatewayVirtualModelConfigBySlugWithRawResponse(
         clientConfig: ClientConfig,
@@ -424,7 +448,7 @@ object AiGateway {
         ownerId: String? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<AiGatewayVirtualModelConfig> {
         return SdkClient.request<AiGatewayVirtualModelConfig>(
             SdkClient.RequestSpec(
@@ -432,20 +456,21 @@ object AiGateway {
                 "/ai-gateway/virtual-model-configs" +
                     "/${SdkClient.encodePathSegment(vmcSlug, name = "vmcSlug")}",
                 config = clientConfig,
-                query = mapOf(
-                    "ownerId" to SdkClient.queryValue(ownerId),
-                    "teamId" to SdkClient.queryValue(teamId),
-                    "slug" to SdkClient.queryValue(slug)
-                ),
+                query =
+                    mapOf(
+                        "ownerId" to SdkClient.queryValue(ownerId),
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
                 operationId = "getAiGatewayVirtualModelConfigBySlug",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Updates a virtual model configuration identified by its path slug. Use `teamId` or `slug` to select the team on
-     * whose behalf to make the request. A 200 response returns the updated VMC.
+     * Updates a virtual model configuration identified by its path slug. Use `teamId` or `slug` to
+     * select the team on whose behalf to make the request. A 200 response returns the updated VMC.
      *
      * Update a virtual model config by path slug
      *
@@ -457,21 +482,28 @@ object AiGateway {
         vmcSlug: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): AiGatewayVirtualModelConfig {
-        return updateAiGatewayVirtualModelConfigBySlugWithRawResponse(clientConfig, vmcSlug, teamId, slug, options).data
+        return updateAiGatewayVirtualModelConfigBySlugWithRawResponse(
+                clientConfig,
+                vmcSlug,
+                teamId,
+                slug,
+                options,
+            )
+            .data
     }
 
     /**
-     * [updateAiGatewayVirtualModelConfigBySlug], returning the [SdkResponse] envelope: status code, headers, request ID
-     * and latency.
+     * [updateAiGatewayVirtualModelConfigBySlug], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun updateAiGatewayVirtualModelConfigBySlugWithRawResponse(
         clientConfig: ClientConfig,
         vmcSlug: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<AiGatewayVirtualModelConfig> {
         return SdkClient.request<AiGatewayVirtualModelConfig>(
             SdkClient.RequestSpec(
@@ -479,16 +511,21 @@ object AiGateway {
                 "/ai-gateway/virtual-model-configs" +
                     "/${SdkClient.encodePathSegment(vmcSlug, name = "vmcSlug")}",
                 config = clientConfig,
-                query = mapOf("teamId" to SdkClient.queryValue(teamId), "slug" to SdkClient.queryValue(slug)),
+                query =
+                    mapOf(
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
                 operationId = "updateAiGatewayVirtualModelConfigBySlug",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Deletes a virtual model configuration identified by its path slug using a soft delete. Specify `vmcSlug` to
-     * select the configuration, and optionally use `ownerId`, `teamId`, or `slug` to scope the operation.
+     * Deletes a virtual model configuration identified by its path slug using a soft delete.
+     * Specify `vmcSlug` to select the configuration, and optionally use `ownerId`, `teamId`, or
+     * `slug` to scope the operation.
      *
      * Delete a virtual model config by path slug (soft delete)
      *
@@ -504,24 +541,25 @@ object AiGateway {
         actingUserAgent: String? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return deleteAiGatewayVirtualModelConfigBySlugWithRawResponse(
-            clientConfig,
-            vmcSlug,
-            ownerId,
-            updatedBy,
-            actingIp,
-            actingUserAgent,
-            teamId,
-            slug,
-            options
-        ).data
+                clientConfig,
+                vmcSlug,
+                ownerId,
+                updatedBy,
+                actingIp,
+                actingUserAgent,
+                teamId,
+                slug,
+                options,
+            )
+            .data
     }
 
     /**
-     * [deleteAiGatewayVirtualModelConfigBySlug], returning the [SdkResponse] envelope: status code, headers, request ID
-     * and latency.
+     * [deleteAiGatewayVirtualModelConfigBySlug], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun deleteAiGatewayVirtualModelConfigBySlugWithRawResponse(
         clientConfig: ClientConfig,
@@ -532,7 +570,7 @@ object AiGateway {
         actingUserAgent: String? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -540,31 +578,32 @@ object AiGateway {
                 "/ai-gateway/virtual-model-configs" +
                     "/${SdkClient.encodePathSegment(vmcSlug, name = "vmcSlug")}",
                 config = clientConfig,
-                query = mapOf(
-                    "ownerId" to SdkClient.queryValue(ownerId),
-                    "updatedBy" to SdkClient.queryValue(updatedBy),
-                    "actingIp" to SdkClient.queryValue(actingIp),
-                    "actingUserAgent" to SdkClient.queryValue(actingUserAgent),
-                    "teamId" to SdkClient.queryValue(teamId),
-                    "slug" to SdkClient.queryValue(slug)
-                ),
+                query =
+                    mapOf(
+                        "ownerId" to SdkClient.queryValue(ownerId),
+                        "updatedBy" to SdkClient.queryValue(updatedBy),
+                        "actingIp" to SdkClient.queryValue(actingIp),
+                        "actingUserAgent" to SdkClient.queryValue(actingUserAgent),
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
                 operationId = "deleteAiGatewayVirtualModelConfigBySlug",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Lists the authenticated team's active and archived AI Gateway routers. Use `ownerId` only for trusted-origin
-     * requests; public callers select their team with `teamId` or `slug`. The response contains the team's router
-     * configurations.
+     * Lists the authenticated team's active and archived AI Gateway routers. Use `ownerId` only for
+     * trusted-origin requests; public callers select their team with `teamId` or `slug`. The
+     * response contains the team's router configurations.
      *
      * List the authenticated team's active and archived custom routers.
      *
-     * @param ownerId The owner (team) ID to list routers for. Only trusted-origin
-     *   callers use this. Public callers select their team with `teamId` or `slug`,
-     *   and a supplied ownerId never overrides the authenticated team.
+     * @param ownerId The owner (team) ID to list routers for. Only trusted-origin callers use this.
+     *   Public callers select their team with `teamId` or `slug`, and a supplied ownerId never
+     *   overrides the authenticated team.
      * @param teamId The Team identifier to perform the request on behalf of.
      * @param slug The Team slug to perform the request on behalf of.
      */
@@ -573,38 +612,44 @@ object AiGateway {
         ownerId: String? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): AiGatewayRouterList {
-        return listAiGatewayRoutersWithRawResponse(clientConfig, ownerId, teamId, slug, options).data
+        return listAiGatewayRoutersWithRawResponse(clientConfig, ownerId, teamId, slug, options)
+            .data
     }
 
-    /** [listAiGatewayRouters], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [listAiGatewayRouters], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun listAiGatewayRoutersWithRawResponse(
         clientConfig: ClientConfig,
         ownerId: String? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<AiGatewayRouterList> {
         return SdkClient.request<AiGatewayRouterList>(
             SdkClient.RequestSpec(
                 "GET",
                 "/v1/ai-gateway/routers",
                 config = clientConfig,
-                query = mapOf(
-                    "ownerId" to SdkClient.queryValue(ownerId),
-                    "teamId" to SdkClient.queryValue(teamId),
-                    "slug" to SdkClient.queryValue(slug)
-                ),
+                query =
+                    mapOf(
+                        "ownerId" to SdkClient.queryValue(ownerId),
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
                 operationId = "listAiGatewayRouters",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Creates a routing rule for the authenticated team. Use `teamId` or `slug` to select the team context when needed.
-     * A 201 response returns the created rule, including its identifier and configuration.
+     * Creates a routing rule for the authenticated team. Use `teamId` or `slug` to select the team
+     * context when needed. A 201 response returns the created rule, including its identifier and
+     * configuration.
      *
      * Create a routing rule
      *
@@ -615,41 +660,49 @@ object AiGateway {
         clientConfig: ClientConfig,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): AiGatewayRule {
         return createAiGatewayRuleWithRawResponse(clientConfig, teamId, slug, options).data
     }
 
-    /** [createAiGatewayRule], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [createAiGatewayRule], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun createAiGatewayRuleWithRawResponse(
         clientConfig: ClientConfig,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<AiGatewayRule> {
         return SdkClient.request<AiGatewayRule>(
             SdkClient.RequestSpec(
                 "POST",
                 "/ai-gateway/rules",
                 config = clientConfig,
-                query = mapOf("teamId" to SdkClient.queryValue(teamId), "slug" to SdkClient.queryValue(slug)),
+                query =
+                    mapOf(
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
                 operationId = "createAiGatewayRule",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Lists the authenticated team's AI Gateway routing rules, ordered from oldest to newest. Use `includeDisabled` to
-     * control whether disabled rules are included, and use `limit` and `cursor` to retrieve a page of results. Paged
-     * responses include `nextCursor` for the next request; it is null on the last page.
+     * Lists the authenticated team's AI Gateway routing rules, ordered from oldest to newest. Use
+     * `includeDisabled` to control whether disabled rules are included, and use `limit` and
+     * `cursor` to retrieve a page of results. Paged responses include `nextCursor` for the next
+     * request; it is null on the last page.
      *
-     * List the authenticated team's routing rules, oldest first. Without `limit` or `cursor`, returns every rule. With
-     * either, returns one page and a `nextCursor` for the next page (null on the last page). Paging reads and sorts the
-     * team's rules server-side, which is fine at current rule counts.
+     * List the authenticated team's routing rules, oldest first. Without `limit` or `cursor`,
+     * returns every rule. With either, returns one page and a `nextCursor` for the next page (null
+     * on the last page). Paging reads and sorts the team's rules server-side, which is fine at
+     * current rule counts.
      *
-     * @param limit Maximum number of rules to return (capped at 200). Enables
-     *   pagination.
+     * @param limit Maximum number of rules to return (capped at 200). Enables pagination.
      * @param cursor Opaque cursor returned by a prior call as nextCursor.
      * @param teamId The Team identifier to perform the request on behalf of.
      * @param slug The Team slug to perform the request on behalf of.
@@ -661,20 +714,24 @@ object AiGateway {
         cursor: String? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): AiGatewayRuleList {
         return listAiGatewayRulesWithRawResponse(
-            clientConfig,
-            includeDisabled,
-            limit,
-            cursor,
-            teamId,
-            slug,
-            options
-        ).data
+                clientConfig,
+                includeDisabled,
+                limit,
+                cursor,
+                teamId,
+                slug,
+                options,
+            )
+            .data
     }
 
-    /** [listAiGatewayRules], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [listAiGatewayRules], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun listAiGatewayRulesWithRawResponse(
         clientConfig: ClientConfig,
         includeDisabled: ListAiGatewayRulesIncludeDisabled? = null,
@@ -682,7 +739,7 @@ object AiGateway {
         cursor: String? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<AiGatewayRuleList> {
         if (limit != null) {
             Validation.validateRange("limit", limit, Validation.RangeOpts(min = 1.0))
@@ -693,30 +750,32 @@ object AiGateway {
                 "GET",
                 "/ai-gateway/rules",
                 config = clientConfig,
-                query = mapOf(
-                    "includeDisabled" to SdkClient.queryValue(includeDisabled),
-                    "limit" to SdkClient.queryValue(limit),
-                    "cursor" to SdkClient.queryValue(cursor),
-                    "teamId" to SdkClient.queryValue(teamId),
-                    "slug" to SdkClient.queryValue(slug)
-                ),
+                query =
+                    mapOf(
+                        "includeDisabled" to SdkClient.queryValue(includeDisabled),
+                        "limit" to SdkClient.queryValue(limit),
+                        "cursor" to SdkClient.queryValue(cursor),
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
                 operationId = "listAiGatewayRules",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Lists the authenticated team's AI Gateway routing rules, ordered from oldest to newest. Use `includeDisabled` to
-     * control whether disabled rules are included, and use `limit` and `cursor` to retrieve a page of results. Paged
-     * responses include `nextCursor` for the next request; it is null on the last page.
+     * Lists the authenticated team's AI Gateway routing rules, ordered from oldest to newest. Use
+     * `includeDisabled` to control whether disabled rules are included, and use `limit` and
+     * `cursor` to retrieve a page of results. Paged responses include `nextCursor` for the next
+     * request; it is null on the last page.
      *
-     * List the authenticated team's routing rules, oldest first. Without `limit` or `cursor`, returns every rule. With
-     * either, returns one page and a `nextCursor` for the next page (null on the last page). Paging reads and sorts the
-     * team's rules server-side, which is fine at current rule counts.
+     * List the authenticated team's routing rules, oldest first. Without `limit` or `cursor`,
+     * returns every rule. With either, returns one page and a `nextCursor` for the next page (null
+     * on the last page). Paging reads and sorts the team's rules server-side, which is fine at
+     * current rule counts.
      *
-     * @param limit Maximum number of rules to return (capped at 200). Enables
-     *   pagination.
+     * @param limit Maximum number of rules to return (capped at 200). Enables pagination.
      * @param cursor Opaque cursor returned by a prior call as nextCursor.
      * @param teamId The Team identifier to perform the request on behalf of.
      * @param slug The Team slug to perform the request on behalf of.
@@ -728,9 +787,19 @@ object AiGateway {
         cursor: String? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<AiGatewayRule> =
-        sdkItems(listAiGatewayRulesPages(clientConfig, includeDisabled, limit, cursor, teamId, slug, options))
+        sdkItems(
+            listAiGatewayRulesPages(
+                clientConfig,
+                includeDisabled,
+                limit,
+                cursor,
+                teamId,
+                slug,
+                options,
+            )
+        )
 
     /** The pages of [listAiGatewayRulesPaginated], each with the answer it came in. */
     fun listAiGatewayRulesPages(
@@ -740,18 +809,29 @@ object AiGateway {
         cursor: String? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<AiGatewayRuleList, AiGatewayRule>> = sdkPages(cursor) { position ->
-        val answer = listAiGatewayRules(clientConfig, includeDisabled, limit, position, teamId, slug, options)
-        val found = answer.rules.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next = answer.nextCursor?.takeIf { it.isNotEmpty() }
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<AiGatewayRuleList, AiGatewayRule>> =
+        sdkPages(cursor) { position ->
+            val answer =
+                listAiGatewayRules(
+                    clientConfig,
+                    includeDisabled,
+                    limit,
+                    position,
+                    teamId,
+                    slug,
+                    options,
+                )
+            val found = answer.rules.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next = answer.nextCursor?.takeIf { it.isNotEmpty() }
+            Triple(answer, found, next)
+        }
 
     /**
-     * Updates a routing rule's enabled state, action, or description for the authenticated team. Use `teamId` or `slug`
-     * to select the team context when needed. A 200 response returns the updated rule and its current configuration.
+     * Updates a routing rule's enabled state, action, or description for the authenticated team.
+     * Use `teamId` or `slug` to select the team context when needed. A 200 response returns the
+     * updated rule and its current configuration.
      *
      * Update a routing rule (enabled, action, or description)
      *
@@ -762,34 +842,41 @@ object AiGateway {
         clientConfig: ClientConfig,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): AiGatewayRule {
         return updateAiGatewayRuleWithRawResponse(clientConfig, teamId, slug, options).data
     }
 
-    /** [updateAiGatewayRule], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [updateAiGatewayRule], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun updateAiGatewayRuleWithRawResponse(
         clientConfig: ClientConfig,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<AiGatewayRule> {
         return SdkClient.request<AiGatewayRule>(
             SdkClient.RequestSpec(
                 "PATCH",
                 "/ai-gateway/rules",
                 config = clientConfig,
-                query = mapOf("teamId" to SdkClient.queryValue(teamId), "slug" to SdkClient.queryValue(slug)),
+                query =
+                    mapOf(
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
                 operationId = "updateAiGatewayRule",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Deletes a routing rule from the authenticated team's active rules; deletion is soft, so the rule is not
-     * necessarily permanently removed. Supply the rule's `ruleId` and use `teamId` or `slug` to select the team context
-     * when needed.
+     * Deletes a routing rule from the authenticated team's active rules; deletion is soft, so the
+     * rule is not necessarily permanently removed. Supply the rule's `ruleId` and use `teamId` or
+     * `slug` to select the team context when needed.
      *
      * Delete a routing rule (soft delete)
      *
@@ -801,51 +888,56 @@ object AiGateway {
         ruleId: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return deleteAiGatewayRuleWithRawResponse(clientConfig, ruleId, teamId, slug, options).data
     }
 
-    /** [deleteAiGatewayRule], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [deleteAiGatewayRule], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun deleteAiGatewayRuleWithRawResponse(
         clientConfig: ClientConfig,
         ruleId: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
                 "DELETE",
                 "/ai-gateway/rules",
                 config = clientConfig,
-                query = mapOf(
-                    "ruleId" to SdkClient.queryValue(ruleId),
-                    "teamId" to SdkClient.queryValue(teamId),
-                    "slug" to SdkClient.queryValue(slug)
-                ),
+                query =
+                    mapOf(
+                        "ruleId" to SdkClient.queryValue(ruleId),
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
                 operationId = "deleteAiGatewayRule",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Lists the authenticated team's AI Gateway budgets as a flat list, with optional filtering by scope. Use
-     * `scopeType` to filter by team, project, user, or API key, and use `limit` and `cursor` to paginate results. Paged
-     * responses include `nextCursor` and `defaultCoveredCounts`.
+     * Lists the authenticated team's AI Gateway budgets as a flat list, with optional filtering by
+     * scope. Use `scopeType` to filter by team, project, user, or API key, and use `limit` and
+     * `cursor` to paginate results. Paged responses include `nextCursor` and
+     * `defaultCoveredCounts`.
      *
-     * List the team's AI Gateway budgets (team/project/user scopes, plus default-covered api-key spend) as a flat list,
-     * optionally filtered by scope. Without `limit` or `cursor`, returns every budget. With either, returns one page
-     * ordered by `quotaEntityId` plus `nextCursor` (null on the last page) and `defaultCoveredCounts`. Paging still
-     * reads the full merge server-side: the gateway meter list it joins has no cursor.
+     * List the team's AI Gateway budgets (team/project/user scopes, plus default-covered api-key
+     * spend) as a flat list, optionally filtered by scope. Without `limit` or `cursor`, returns
+     * every budget. With either, returns one page ordered by `quotaEntityId` plus `nextCursor`
+     * (null on the last page) and `defaultCoveredCounts`. Paging still reads the full merge
+     * server-side: the gateway meter list it joins has no cursor.
      *
      * @param scopeType Restrict the list to a single budget scope.
-     * @param includeDefaultCovered Whether to include rows inherited from a budget
-     *   default (`source: "default"`). Defaults to true.
-     * @param limit Maximum number of budgets to return (capped at 200). Enables
-     *   pagination.
+     * @param includeDefaultCovered Whether to include rows inherited from a budget default
+     *   (`source: "default"`). Defaults to true.
+     * @param limit Maximum number of budgets to return (capped at 200). Enables pagination.
      * @param cursor Opaque cursor returned by a prior call as nextCursor.
      * @param teamId The Team identifier to perform the request on behalf of.
      * @param slug The Team slug to perform the request on behalf of.
@@ -858,21 +950,25 @@ object AiGateway {
         cursor: String? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): AiGatewayBudgetList {
         return listAiGatewayBudgetsWithRawResponse(
-            clientConfig,
-            scopeType,
-            includeDefaultCovered,
-            limit,
-            cursor,
-            teamId,
-            slug,
-            options
-        ).data
+                clientConfig,
+                scopeType,
+                includeDefaultCovered,
+                limit,
+                cursor,
+                teamId,
+                slug,
+                options,
+            )
+            .data
     }
 
-    /** [listAiGatewayBudgets], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [listAiGatewayBudgets], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun listAiGatewayBudgetsWithRawResponse(
         clientConfig: ClientConfig,
         scopeType: ListAiGatewayBudgetsScopeType? = null,
@@ -881,7 +977,7 @@ object AiGateway {
         cursor: String? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<AiGatewayBudgetList> {
         if (limit != null) {
             Validation.validateRange("limit", limit, Validation.RangeOpts(min = 1.0))
@@ -892,33 +988,37 @@ object AiGateway {
                 "GET",
                 "/ai-gateway/budgets/list",
                 config = clientConfig,
-                query = mapOf("scopeType" to SdkClient.queryValue(scopeType), "includeDefaultCovered" to
-                        SdkClient.queryValue(includeDefaultCovered),
+                query =
+                    mapOf(
+                        "scopeType" to SdkClient.queryValue(scopeType),
+                        "includeDefaultCovered" to SdkClient.queryValue(includeDefaultCovered),
                         "limit" to SdkClient.queryValue(limit),
                         "cursor" to SdkClient.queryValue(cursor),
                         "teamId" to SdkClient.queryValue(teamId),
-                        "slug" to SdkClient.queryValue(slug)),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
                 operationId = "listAiGatewayBudgets",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Lists the authenticated team's AI Gateway budgets as a flat list, with optional filtering by scope. Use
-     * `scopeType` to filter by team, project, user, or API key, and use `limit` and `cursor` to paginate results. Paged
-     * responses include `nextCursor` and `defaultCoveredCounts`.
+     * Lists the authenticated team's AI Gateway budgets as a flat list, with optional filtering by
+     * scope. Use `scopeType` to filter by team, project, user, or API key, and use `limit` and
+     * `cursor` to paginate results. Paged responses include `nextCursor` and
+     * `defaultCoveredCounts`.
      *
-     * List the team's AI Gateway budgets (team/project/user scopes, plus default-covered api-key spend) as a flat list,
-     * optionally filtered by scope. Without `limit` or `cursor`, returns every budget. With either, returns one page
-     * ordered by `quotaEntityId` plus `nextCursor` (null on the last page) and `defaultCoveredCounts`. Paging still
-     * reads the full merge server-side: the gateway meter list it joins has no cursor.
+     * List the team's AI Gateway budgets (team/project/user scopes, plus default-covered api-key
+     * spend) as a flat list, optionally filtered by scope. Without `limit` or `cursor`, returns
+     * every budget. With either, returns one page ordered by `quotaEntityId` plus `nextCursor`
+     * (null on the last page) and `defaultCoveredCounts`. Paging still reads the full merge
+     * server-side: the gateway meter list it joins has no cursor.
      *
      * @param scopeType Restrict the list to a single budget scope.
-     * @param includeDefaultCovered Whether to include rows inherited from a budget
-     *   default (`source: "default"`). Defaults to true.
-     * @param limit Maximum number of budgets to return (capped at 200). Enables
-     *   pagination.
+     * @param includeDefaultCovered Whether to include rows inherited from a budget default
+     *   (`source: "default"`). Defaults to true.
+     * @param limit Maximum number of budgets to return (capped at 200). Enables pagination.
      * @param cursor Opaque cursor returned by a prior call as nextCursor.
      * @param teamId The Team identifier to perform the request on behalf of.
      * @param slug The Team slug to perform the request on behalf of.
@@ -931,7 +1031,7 @@ object AiGateway {
         cursor: String? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<AiGatewayBudget> =
         sdkItems(
             listAiGatewayBudgetsPages(
@@ -942,7 +1042,7 @@ object AiGateway {
                 cursor,
                 teamId,
                 slug,
-                options
+                options,
             )
         )
 
@@ -955,28 +1055,30 @@ object AiGateway {
         cursor: String? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<AiGatewayBudgetList, AiGatewayBudget>> = sdkPages(cursor) { position ->
-        val answer = listAiGatewayBudgets(
-            clientConfig,
-            scopeType,
-            includeDefaultCovered,
-            limit,
-            position,
-            teamId,
-            slug,
-            options
-        )
-        val found = answer.budgets.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next = answer.nextCursor?.takeIf { it.isNotEmpty() }
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<AiGatewayBudgetList, AiGatewayBudget>> =
+        sdkPages(cursor) { position ->
+            val answer =
+                listAiGatewayBudgets(
+                    clientConfig,
+                    scopeType,
+                    includeDefaultCovered,
+                    limit,
+                    position,
+                    teamId,
+                    slug,
+                    options,
+                )
+            val found = answer.budgets.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next = answer.nextCursor?.takeIf { it.isNotEmpty() }
+            Triple(answer, found, next)
+        }
 
     /**
-     * Creates or updates an AI Gateway budget for a team, project, or user scope. Supply `scopeType` and `limitAmount`,
-     * and include `projectId` or `userId` when the selected scope requires it. The response contains the saved budget
-     * and its current spend and configuration.
+     * Creates or updates an AI Gateway budget for a team, project, or user scope. Supply
+     * `scopeType` and `limitAmount`, and include `projectId` or `userId` when the selected scope
+     * requires it. The response contains the saved budget and its current spend and configuration.
      *
      * Create or update a team-, project-, or user-scope AI Gateway budget.
      *
@@ -998,24 +1100,28 @@ object AiGateway {
         refreshPeriod: UpsertAiGatewayBudgetRefreshPeriodEnum? = null,
         includeByokInQuota: Boolean? = null,
         alertThresholds: List<UpsertAiGatewayBudgetAlertThresholdsItemEnum>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): AiGatewayBudget {
         return upsertAiGatewayBudgetWithRawResponse(
-            clientConfig,
-            scopeType,
-            limitAmount,
-            teamId,
-            slug,
-            projectId,
-            userId,
-            refreshPeriod,
-            includeByokInQuota,
-            alertThresholds,
-            options
-        ).data
+                clientConfig,
+                scopeType,
+                limitAmount,
+                teamId,
+                slug,
+                projectId,
+                userId,
+                refreshPeriod,
+                includeByokInQuota,
+                alertThresholds,
+                options,
+            )
+            .data
     }
 
-    /** [upsertAiGatewayBudget], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [upsertAiGatewayBudget], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun upsertAiGatewayBudgetWithRawResponse(
         clientConfig: ClientConfig,
         scopeType: UpsertAiGatewayBudgetScopeTypeEnum,
@@ -1027,7 +1133,7 @@ object AiGateway {
         refreshPeriod: UpsertAiGatewayBudgetRefreshPeriodEnum? = null,
         includeByokInQuota: Boolean? = null,
         alertThresholds: List<UpsertAiGatewayBudgetAlertThresholdsItemEnum>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<AiGatewayBudget> {
         Validation.validateRange("limitAmount", limitAmount, Validation.RangeOpts(min = 1.0))
 
@@ -1036,26 +1142,31 @@ object AiGateway {
                 "PUT",
                 "/ai-gateway/budgets",
                 config = clientConfig,
-                query = mapOf("teamId" to SdkClient.queryValue(teamId), "slug" to SdkClient.queryValue(slug)),
-                body = SdkClient.bodyMap(
-                    "scopeType" to scopeType,
-                    "limitAmount" to limitAmount,
-                    "projectId" to SdkClient.omitIfNull(projectId),
-                    "userId" to SdkClient.omitIfNull(userId),
-                    "refreshPeriod" to SdkClient.omitIfNull(refreshPeriod),
-                    "includeByokInQuota" to
-                            SdkClient.omitIfNull(includeByokInQuota),
-                            "alertThresholds" to SdkClient.omitIfNull(alertThresholds)),
+                query =
+                    mapOf(
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
+                body =
+                    SdkClient.bodyMap(
+                        "scopeType" to scopeType,
+                        "limitAmount" to limitAmount,
+                        "projectId" to SdkClient.omitIfNull(projectId),
+                        "userId" to SdkClient.omitIfNull(userId),
+                        "refreshPeriod" to SdkClient.omitIfNull(refreshPeriod),
+                        "includeByokInQuota" to SdkClient.omitIfNull(includeByokInQuota),
+                        "alertThresholds" to SdkClient.omitIfNull(alertThresholds),
+                    ),
                 operationId = "upsertAiGatewayBudget",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Archives an AI Gateway budget for a team, project, or user scope. Set `scopeType` and include `projectId` or
-     * `userId` when the selected scope requires it. The response returns the archived budget and its current
-     * configuration.
+     * Archives an AI Gateway budget for a team, project, or user scope. Set `scopeType` and include
+     * `projectId` or `userId` when the selected scope requires it. The response returns the
+     * archived budget and its current configuration.
      *
      * Archive a team-, project-, or user-scope AI Gateway budget.
      *
@@ -1072,20 +1183,24 @@ object AiGateway {
         userId: String? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): AiGatewayBudget {
         return archiveAiGatewayBudgetWithRawResponse(
-            clientConfig,
-            scopeType,
-            projectId,
-            userId,
-            teamId,
-            slug,
-            options
-        ).data
+                clientConfig,
+                scopeType,
+                projectId,
+                userId,
+                teamId,
+                slug,
+                options,
+            )
+            .data
     }
 
-    /** [archiveAiGatewayBudget], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [archiveAiGatewayBudget], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun archiveAiGatewayBudgetWithRawResponse(
         clientConfig: ClientConfig,
         scopeType: ArchiveAiGatewayBudgetScopeType,
@@ -1093,33 +1208,35 @@ object AiGateway {
         userId: String? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<AiGatewayBudget> {
         return SdkClient.request<AiGatewayBudget>(
             SdkClient.RequestSpec(
                 "DELETE",
                 "/ai-gateway/budgets",
                 config = clientConfig,
-                query = mapOf(
-                    "scopeType" to SdkClient.queryValue(scopeType),
-                    "projectId" to SdkClient.queryValue(projectId),
-                    "userId" to SdkClient.queryValue(userId),
-                    "teamId" to SdkClient.queryValue(teamId),
-                    "slug" to SdkClient.queryValue(slug)
-                ),
+                query =
+                    mapOf(
+                        "scopeType" to SdkClient.queryValue(scopeType),
+                        "projectId" to SdkClient.queryValue(projectId),
+                        "userId" to SdkClient.queryValue(userId),
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
                 operationId = "archiveAiGatewayBudget",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Lists the authenticated team's AI Gateway budget defaults as a flat list, with one entry for each scope that has
-     * a default. An empty `defaults` array is a normal result when no defaults are configured. Use `teamId` or `slug`
-     * to select the team context when needed.
+     * Lists the authenticated team's AI Gateway budget defaults as a flat list, with one entry for
+     * each scope that has a default. An empty `defaults` array is a normal result when no defaults
+     * are configured. Use `teamId` or `slug` to select the team context when needed.
      *
-     * List the team's AI Gateway budget defaults as a flat per-scope list (one row per team/project/api-key/user scope
-     * with a default set). An empty list is a normal state for the dashboard.
+     * List the team's AI Gateway budget defaults as a flat per-scope list (one row per
+     * team/project/api-key/user scope with a default set). An empty list is a normal state for the
+     * dashboard.
      *
      * @param teamId The Team identifier to perform the request on behalf of.
      * @param slug The Team slug to perform the request on behalf of.
@@ -1128,38 +1245,44 @@ object AiGateway {
         clientConfig: ClientConfig,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): AiGatewayBudgetDefaultList {
         return listAiGatewayBudgetDefaultsWithRawResponse(clientConfig, teamId, slug, options).data
     }
 
     /**
-     * [listAiGatewayBudgetDefaults], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [listAiGatewayBudgetDefaults], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun listAiGatewayBudgetDefaultsWithRawResponse(
         clientConfig: ClientConfig,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<AiGatewayBudgetDefaultList> {
         return SdkClient.request<AiGatewayBudgetDefaultList>(
             SdkClient.RequestSpec(
                 "GET",
                 "/ai-gateway/budgets/defaults/list",
                 config = clientConfig,
-                query = mapOf("teamId" to SdkClient.queryValue(teamId), "slug" to SdkClient.queryValue(slug)),
+                query =
+                    mapOf(
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
                 operationId = "listAiGatewayBudgetDefaults",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Creates or updates an AI Gateway budget default for one scope. Supply `scopeType` and `limitAmount`; only team
-     * owners and admins have authority to manage these defaults. The response returns the saved default configuration.
+     * Creates or updates an AI Gateway budget default for one scope. Supply `scopeType` and
+     * `limitAmount`; only team owners and admins have authority to manage these defaults. The
+     * response returns the saved default configuration.
      *
-     * Create or update an AI Gateway budget default for one scope. Team-level authority only (owners/admins).
+     * Create or update an AI Gateway budget default for one scope. Team-level authority only
+     * (owners/admins).
      *
      * @param limitAmount Default budget limit in dollars.
      * @param teamId The Team identifier to perform the request on behalf of.
@@ -1173,23 +1296,24 @@ object AiGateway {
         slug: String? = null,
         refreshPeriod: UpsertAiGatewayBudgetDefaultRefreshPeriodEnum? = null,
         alertThresholds: List<UpsertAiGatewayBudgetDefaultAlertThresholdsItemEnum>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): AiGatewayBudgetDefault {
         return upsertAiGatewayBudgetDefaultWithRawResponse(
-            clientConfig,
-            scopeType,
-            limitAmount,
-            teamId,
-            slug,
-            refreshPeriod,
-            alertThresholds,
-            options
-        ).data
+                clientConfig,
+                scopeType,
+                limitAmount,
+                teamId,
+                slug,
+                refreshPeriod,
+                alertThresholds,
+                options,
+            )
+            .data
     }
 
     /**
-     * [upsertAiGatewayBudgetDefault], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [upsertAiGatewayBudgetDefault], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun upsertAiGatewayBudgetDefaultWithRawResponse(
         clientConfig: ClientConfig,
@@ -1199,7 +1323,7 @@ object AiGateway {
         slug: String? = null,
         refreshPeriod: UpsertAiGatewayBudgetDefaultRefreshPeriodEnum? = null,
         alertThresholds: List<UpsertAiGatewayBudgetDefaultAlertThresholdsItemEnum>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<AiGatewayBudgetDefault> {
         Validation.validateRange("limitAmount", limitAmount, Validation.RangeOpts(min = 1.0))
 
@@ -1208,23 +1332,28 @@ object AiGateway {
                 "PUT",
                 "/ai-gateway/budgets/defaults",
                 config = clientConfig,
-                query = mapOf("teamId" to SdkClient.queryValue(teamId), "slug" to SdkClient.queryValue(slug)),
-                body = SdkClient.bodyMap(
-                    "scopeType" to scopeType,
-                    "limitAmount" to limitAmount,
-                    "refreshPeriod" to SdkClient.omitIfNull(refreshPeriod),
-                    "alertThresholds" to SdkClient.omitIfNull(alertThresholds)
-                ),
+                query =
+                    mapOf(
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
+                body =
+                    SdkClient.bodyMap(
+                        "scopeType" to scopeType,
+                        "limitAmount" to limitAmount,
+                        "refreshPeriod" to SdkClient.omitIfNull(refreshPeriod),
+                        "alertThresholds" to SdkClient.omitIfNull(alertThresholds),
+                    ),
                 operationId = "upsertAiGatewayBudgetDefault",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Deletes an AI Gateway budget default for one scope by archiving it. Set `scopeType` to identify the scope; only
-     * team owners and admins have authority to manage budget defaults. A 204 response confirms the default was
-     * archived.
+     * Deletes an AI Gateway budget default for one scope by archiving it. Set `scopeType` to
+     * identify the scope; only team owners and admins have authority to manage budget defaults. A
+     * 204 response confirms the default was archived.
      *
      * Delete an AI Gateway budget default for one scope. Team-level authority only (owners/admins).
      *
@@ -1237,37 +1366,44 @@ object AiGateway {
         scopeType: ArchiveAiGatewayBudgetDefaultScopeType,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
-        return archiveAiGatewayBudgetDefaultWithRawResponse(clientConfig, scopeType, teamId, slug, options).data
+        return archiveAiGatewayBudgetDefaultWithRawResponse(
+                clientConfig,
+                scopeType,
+                teamId,
+                slug,
+                options,
+            )
+            .data
     }
 
     /**
-     * [archiveAiGatewayBudgetDefault], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [archiveAiGatewayBudgetDefault], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun archiveAiGatewayBudgetDefaultWithRawResponse(
         clientConfig: ClientConfig,
         scopeType: ArchiveAiGatewayBudgetDefaultScopeType,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
                 "DELETE",
                 "/ai-gateway/budgets/defaults",
                 config = clientConfig,
-                query = mapOf(
-                    "scopeType" to SdkClient.queryValue(scopeType),
-                    "teamId" to SdkClient.queryValue(teamId),
-                    "slug" to SdkClient.queryValue(slug)
-                ),
+                query =
+                    mapOf(
+                        "scopeType" to SdkClient.queryValue(scopeType),
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
                 operationId = "archiveAiGatewayBudgetDefault",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
-                options = options
+                options = options,
             )
         )
     }
-
 }

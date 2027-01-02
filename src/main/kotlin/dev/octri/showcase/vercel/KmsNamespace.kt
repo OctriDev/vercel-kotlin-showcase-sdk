@@ -15,65 +15,90 @@ import dev.octri.showcase.vercel.models.UpdateKmsIssuerPolicyResponse
 
 class KmsNamespace(private val clientConfig: ClientConfig) {
     /**
-     * Signs a base64-encoded message with an issuer's active KMS signing key. Authenticate with a Vercel OIDC token in
-     * the `Authorization` header, and ensure the issuer's policies allow the workload to sign. The response identifies
-     * the signing key and provides the standard-base64 signature over the decoded message bytes.
+     * Signs a base64-encoded message with an issuer's active KMS signing key. Authenticate with a
+     * Vercel OIDC token in the `Authorization` header, and ensure the issuer's policies allow the
+     * workload to sign. The response identifies the signing key and provides the standard-base64
+     * signature over the decoded message bytes.
      *
-     * Sign a raw message with a KMS issuer's active signing key. Authenticate the request with a Vercel OIDC token in
-     * the `Authorization: Bearer` header; the issuer's policies decide which workloads are allowed to sign. The
-     * response `signature` is standard-base64 of the raw signature over the decoded message bytes. `keyId`,
-     * `algorithm`, and `fingerprint` identify the signing key in the issuer's JWKS.
+     * Sign a raw message with a KMS issuer's active signing key. Authenticate the request with a
+     * Vercel OIDC token in the `Authorization: Bearer` header; the issuer's policies decide which
+     * workloads are allowed to sign. The response `signature` is standard-base64 of the raw
+     * signature over the decoded message bytes. `keyId`, `algorithm`, and `fingerprint` identify
+     * the signing key in the issuer's JWKS.
      */
     suspend fun signMessage(
         issuerId: String,
         message: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.vercel.methods.Kms.SignKmsMessageResponse {
-        return dev.octri.showcase.vercel.methods.Kms.signKmsMessage(clientConfig, issuerId, message, options)
+        return dev.octri.showcase.vercel.methods.Kms.signKmsMessage(
+            clientConfig,
+            issuerId,
+            message,
+            options,
+        )
     }
 
     /**
-     * Signs a JWT with an issuer's active KMS signing key. Authenticate with a Vercel OIDC token in the `Authorization`
-     * header, and ensure the issuer's policies allow the workload to sign. You can provide claims and additional token
-     * headers, or omit them to sign a token with default settings.
+     * Signs a JWT with an issuer's active KMS signing key. Authenticate with a Vercel OIDC token in
+     * the `Authorization` header, and ensure the issuer's policies allow the workload to sign. You
+     * can provide claims and additional token headers, or omit them to sign a token with default
+     * settings.
      *
-     * Sign a JWT with a KMS issuer's active signing key. Authenticate the request with a Vercel OIDC token in the
-     * `Authorization: Bearer` header; the issuer's policies decide which workloads are allowed to sign. `keyId`,
-     * `algorithm`, and `fingerprint` identify the signing key in the issuer's JWKS.
+     * Sign a JWT with a KMS issuer's active signing key. Authenticate the request with a Vercel
+     * OIDC token in the `Authorization: Bearer` header; the issuer's policies decide which
+     * workloads are allowed to sign. `keyId`, `algorithm`, and `fingerprint` identify the signing
+     * key in the issuer's JWKS.
      */
     suspend fun signToken(
         issuerId: String,
         claims: Map<String, Any>? = null,
         headers: Map<String, Any>? = null,
         ttl: Double? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.vercel.methods.Kms.SignKmsTokenResponse {
-        return dev.octri.showcase.vercel.methods.Kms.signKmsToken(clientConfig, issuerId, claims, headers, ttl, options)
+        return dev.octri.showcase.vercel.methods.Kms.signKmsToken(
+            clientConfig,
+            issuerId,
+            claims,
+            headers,
+            ttl,
+            options,
+        )
     }
 
     /**
-     * Lists KMS issuers belonging to the authenticated user's team. Use `limit` to control the page size and `next` to
-     * continue from a previous page; `teamId` or `slug` can scope the request to a team.
+     * Lists KMS issuers belonging to the authenticated user's team. Use `limit` to control the page
+     * size and `next` to continue from a previous page; `teamId` or `slug` can scope the request to
+     * a team.
      *
-     * Retrieve the list of KMS issuers that belong to the authenticated team. The results are paginated.
+     * Retrieve the list of KMS issuers that belong to the authenticated team. The results are
+     * paginated.
      */
     suspend fun listIssuers(
         limit: Long? = null,
         next: String? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.vercel.methods.Kms.ListKmsIssuersResponse {
-        return dev.octri.showcase.vercel.methods.Kms.listKmsIssuers(clientConfig, limit, next, teamId, slug, options)
+        return dev.octri.showcase.vercel.methods.Kms.listKmsIssuers(
+            clientConfig,
+            limit,
+            next,
+            teamId,
+            slug,
+            options,
+        )
     }
 
     /**
-     * Creates a KMS issuer for the authenticated user's team to own asymmetric signing keys. Supply `name` and
-     * optionally configure the signing `algorithm`, claims validation schema, policy, or imported private key. The
-     * response includes the issuer and its signing keys.
+     * Creates a KMS issuer for the authenticated user's team to own asymmetric signing keys. Supply
+     * `name` and optionally configure the signing `algorithm`, claims validation schema, policy, or
+     * imported private key. The response includes the issuer and its signing keys.
      *
-     * Create a new KMS issuer for the authenticated team. An issuer owns the asymmetric signing keys that are used to
-     * sign tokens and messages.
+     * Create a new KMS issuer for the authenticated team. An issuer owns the asymmetric signing
+     * keys that are used to sign tokens and messages.
      */
     suspend fun createIssuer(
         name: String,
@@ -84,7 +109,7 @@ class KmsNamespace(private val clientConfig: ClientConfig) {
         policy: CreateKmsIssuerRequestPolicy? = null,
         importKey: String? = null,
         importKeyId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.vercel.methods.Kms.CreateKmsIssuerResponse {
         return dev.octri.showcase.vercel.methods.Kms.createKmsIssuer(
             clientConfig,
@@ -96,17 +121,18 @@ class KmsNamespace(private val clientConfig: ClientConfig) {
             policy,
             importKey,
             importKeyId,
-            options
+            options,
         )
     }
 
     /**
-     * Creates a signing key for a KMS issuer. Use `activation` to choose automatic or manual activation, and optionally
-     * configure the grace period before the previous key is revoked. For manual activation, use the activate endpoint
-     * after the new key is ready.
+     * Creates a signing key for a KMS issuer. Use `activation` to choose automatic or manual
+     * activation, and optionally configure the grace period before the previous key is revoked. For
+     * manual activation, use the activate endpoint after the new key is ready.
      *
-     * Create a new signing key for a KMS issuer. Depending on the activation mode, the key is activated automatically
-     * once its public key has propagated, or manually via the activate endpoint.
+     * Create a new signing key for a KMS issuer. Depending on the activation mode, the key is
+     * activated automatically once its public key has propagated, or manually via the activate
+     * endpoint.
      */
     suspend fun createSigningKey(
         issuerId: String,
@@ -117,7 +143,7 @@ class KmsNamespace(private val clientConfig: ClientConfig) {
         revokePreviousAt: CreateKmsSigningKeyBodyRevokePreviousAt? = null,
         importKey: String? = null,
         importKeyId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.vercel.methods.Kms.CreateKmsSigningKeyResponse {
         return dev.octri.showcase.vercel.methods.Kms.createKmsSigningKey(
             clientConfig,
@@ -129,14 +155,14 @@ class KmsNamespace(private val clientConfig: ClientConfig) {
             revokePreviousAt,
             importKey,
             importKeyId,
-            options
+            options,
         )
     }
 
     /**
-     * Activates a pending signing key so the issuer begins signing with it. Optionally set `revokePreviousAfterHours`
-     * to control how long the previously active key remains in use after activation. Use the key identifier returned
-     * when the signing key was created.
+     * Activates a pending signing key so the issuer begins signing with it. Optionally set
+     * `revokePreviousAfterHours` to control how long the previously active key remains in use after
+     * activation. Use the key identifier returned when the signing key was created.
      *
      * Activate a pending signing key so the issuer starts signing with it.
      */
@@ -146,7 +172,7 @@ class KmsNamespace(private val clientConfig: ClientConfig) {
         teamId: String? = null,
         slug: String? = null,
         revokePreviousAfterHours: Double? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.vercel.methods.Kms.ActivateKmsSigningKeyResponse {
         return dev.octri.showcase.vercel.methods.Kms.activateKmsSigningKey(
             clientConfig,
@@ -155,13 +181,14 @@ class KmsNamespace(private val clientConfig: ClientConfig) {
             teamId,
             slug,
             revokePreviousAfterHours,
-            options
+            options,
         )
     }
 
     /**
-     * Revokes a signing key immediately when it is already scheduled for revocation. Identify the issuer and key with
-     * `issuerId` and `keyId`. The response contains the updated issuer and its signing keys.
+     * Revokes a signing key immediately when it is already scheduled for revocation. Identify the
+     * issuer and key with `issuerId` and `keyId`. The response contains the updated issuer and its
+     * signing keys.
      *
      * Immediately revoke a signing key that is already scheduled for revocation.
      */
@@ -170,7 +197,7 @@ class KmsNamespace(private val clientConfig: ClientConfig) {
         keyId: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.vercel.methods.Kms.RevokeKmsSigningKeyResponse {
         return dev.octri.showcase.vercel.methods.Kms.revokeKmsSigningKey(
             clientConfig,
@@ -178,31 +205,38 @@ class KmsNamespace(private val clientConfig: ClientConfig) {
             keyId,
             teamId,
             slug,
-            options
+            options,
         )
     }
 
     /**
-     * Retrieves a KMS issuer by its identifier. Use a team bearer token for issuer management access or an OIDC token
-     * authorized by one of the issuer's policies for signing access. An OIDC-authorized response omits policies because
-     * that token does not grant management access.
+     * Retrieves a KMS issuer by its identifier. Use a team bearer token for issuer management
+     * access or an OIDC token authorized by one of the issuer's policies for signing access. An
+     * OIDC-authorized response omits policies because that token does not grant management access.
      *
-     * Retrieve a single KMS issuer by its ID. Accepts either a team bearer token (existing path) or an OIDC token
-     * authorized by one of the issuer's policies (e.g. a connex-grant token). The OIDC path returns the issuer without
-     * policies, since a policy token only proves signing access, not management access.
+     * Retrieve a single KMS issuer by its ID. Accepts either a team bearer token (existing path) or
+     * an OIDC token authorized by one of the issuer's policies (e.g. a connex-grant token). The
+     * OIDC path returns the issuer without policies, since a policy token only proves signing
+     * access, not management access.
      */
     suspend fun getIssuer(
         issuerId: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.vercel.methods.Kms.GetKmsIssuerResponse {
-        return dev.octri.showcase.vercel.methods.Kms.getKmsIssuer(clientConfig, issuerId, teamId, slug, options)
+        return dev.octri.showcase.vercel.methods.Kms.getKmsIssuer(
+            clientConfig,
+            issuerId,
+            teamId,
+            slug,
+            options,
+        )
     }
 
     /**
-     * Updates a KMS issuer's name or claims schema. Include one or both fields to change; pass `null` for
-     * `claimsSchema` to remove the schema. The response contains the updated issuer.
+     * Updates a KMS issuer's name or claims schema. Include one or both fields to change; pass
+     * `null` for `claimsSchema` to remove the schema. The response contains the updated issuer.
      *
      * Update a KMS issuer's name or claims schema.
      */
@@ -212,7 +246,7 @@ class KmsNamespace(private val clientConfig: ClientConfig) {
         slug: String? = null,
         name: String? = null,
         claimsSchema: Map<String, Any>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.vercel.methods.Kms.UpdateKmsIssuerResponse {
         return dev.octri.showcase.vercel.methods.Kms.updateKmsIssuer(
             clientConfig,
@@ -221,13 +255,14 @@ class KmsNamespace(private val clientConfig: ClientConfig) {
             slug,
             name,
             claimsSchema,
-            options
+            options,
         )
     }
 
     /**
-     * Deletes a KMS issuer and its signing keys. Use `issuerId` to identify the issuer and optionally provide `teamId`
-     * or `slug` to select the team scope. The operation removes the issuer and its associated keys.
+     * Deletes a KMS issuer and its signing keys. Use `issuerId` to identify the issuer and
+     * optionally provide `teamId` or `slug` to select the team scope. The operation removes the
+     * issuer and its associated keys.
      *
      * Delete a KMS issuer and its signing keys.
      */
@@ -235,17 +270,25 @@ class KmsNamespace(private val clientConfig: ClientConfig) {
         issuerId: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
-        return dev.octri.showcase.vercel.methods.Kms.deleteKmsIssuer(clientConfig, issuerId, teamId, slug, options)
+        return dev.octri.showcase.vercel.methods.Kms.deleteKmsIssuer(
+            clientConfig,
+            issuerId,
+            teamId,
+            slug,
+            options,
+        )
     }
 
     /**
-     * Creates a policy on a KMS issuer that grants a project's deployments permission to sign with the issuer. Supply
-     * `kind`, `projectId`, and at least one `environments` entry; optionally include `tokenClaims` for claims to add to
-     * signed tokens. The response returns the created policy.
+     * Creates a policy on a KMS issuer that grants a project's deployments permission to sign with
+     * the issuer. Supply `kind`, `projectId`, and at least one `environments` entry; optionally
+     * include `tokenClaims` for claims to add to signed tokens. The response returns the created
+     * policy.
      *
-     * Attach a policy to a KMS issuer that grants a project's deployments permission to sign with it.
+     * Attach a policy to a KMS issuer that grants a project's deployments permission to sign with
+     * it.
      */
     suspend fun createIssuerPolicy(
         issuerId: String,
@@ -255,7 +298,7 @@ class KmsNamespace(private val clientConfig: ClientConfig) {
         teamId: String? = null,
         slug: String? = null,
         tokenClaims: Map<String, Any>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CreateKmsIssuerPolicyResponse {
         return dev.octri.showcase.vercel.methods.Kms.createKmsIssuerPolicy(
             clientConfig,
@@ -266,14 +309,14 @@ class KmsNamespace(private val clientConfig: ClientConfig) {
             teamId,
             slug,
             tokenClaims,
-            options
+            options,
         )
     }
 
     /**
-     * Updates an existing KMS issuer policy's environments or token claims. Use `environments` to change where a
-     * project-grant policy applies, and `tokenClaims` to change the claims included in signed JWTs. Pass `null` for
-     * `tokenClaims` to remove the claims.
+     * Updates an existing KMS issuer policy's environments or token claims. Use `environments` to
+     * change where a project-grant policy applies, and `tokenClaims` to change the claims included
+     * in signed JWTs. Pass `null` for `tokenClaims` to remove the claims.
      *
      * Update an existing KMS issuer policy's environments or token claims.
      */
@@ -285,7 +328,7 @@ class KmsNamespace(private val clientConfig: ClientConfig) {
         slug: String? = null,
         environments: List<String>? = null,
         tokenClaims: Map<String, Any>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): UpdateKmsIssuerPolicyResponse {
         return dev.octri.showcase.vercel.methods.Kms.updateKmsIssuerPolicy(
             clientConfig,
@@ -296,13 +339,13 @@ class KmsNamespace(private val clientConfig: ClientConfig) {
             slug,
             environments,
             tokenClaims,
-            options
+            options,
         )
     }
 
     /**
-     * Deletes a policy from a KMS issuer. Use `issuerId`, `kind`, and `policyKey` to identify the issuer policy, and
-     * use `teamId` or `slug` to specify the team context when needed.
+     * Deletes a policy from a KMS issuer. Use `issuerId`, `kind`, and `policyKey` to identify the
+     * issuer policy, and use `teamId` or `slug` to specify the team context when needed.
      *
      * Remove a policy from a KMS issuer.
      */
@@ -312,7 +355,7 @@ class KmsNamespace(private val clientConfig: ClientConfig) {
         policyKey: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return dev.octri.showcase.vercel.methods.Kms.deleteKmsIssuerPolicy(
             clientConfig,
@@ -321,53 +364,62 @@ class KmsNamespace(private val clientConfig: ClientConfig) {
             policyKey,
             teamId,
             slug,
-            options
+            options,
         )
     }
 
-    /** These operations, each returning its [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * These operations, each returning its [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun withRawResponse(): WithRawResponse = WithRawResponse(clientConfig)
 
-    /** The operations of [KmsNamespace], returning the [SdkResponse] envelope around each result. */
+    /**
+     * The operations of [KmsNamespace], returning the [SdkResponse] envelope around each result.
+     */
     class WithRawResponse internal constructor(private val clientConfig: ClientConfig) {
         /**
-         * Signs a base64-encoded message with an issuer's active KMS signing key. Authenticate with a Vercel OIDC token
-         * in the `Authorization` header, and ensure the issuer's policies allow the workload to sign. The response
-         * identifies the signing key and provides the standard-base64 signature over the decoded message bytes.
+         * Signs a base64-encoded message with an issuer's active KMS signing key. Authenticate with
+         * a Vercel OIDC token in the `Authorization` header, and ensure the issuer's policies allow
+         * the workload to sign. The response identifies the signing key and provides the
+         * standard-base64 signature over the decoded message bytes.
          *
-         * Sign a raw message with a KMS issuer's active signing key. Authenticate the request with a Vercel OIDC token
-         * in the `Authorization: Bearer` header; the issuer's policies decide which workloads are allowed to sign. The
-         * response `signature` is standard-base64 of the raw signature over the decoded message bytes. `keyId`,
-         * `algorithm`, and `fingerprint` identify the signing key in the issuer's JWKS.
+         * Sign a raw message with a KMS issuer's active signing key. Authenticate the request with
+         * a Vercel OIDC token in the `Authorization: Bearer` header; the issuer's policies decide
+         * which workloads are allowed to sign. The response `signature` is standard-base64 of the
+         * raw signature over the decoded message bytes. `keyId`, `algorithm`, and `fingerprint`
+         * identify the signing key in the issuer's JWKS.
          */
         suspend fun signMessage(
             issuerId: String,
             message: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<dev.octri.showcase.vercel.methods.Kms.SignKmsMessageResponse> {
             return dev.octri.showcase.vercel.methods.Kms.signKmsMessageWithRawResponse(
                 clientConfig,
                 issuerId,
                 message,
-                options
+                options,
             )
         }
 
         /**
-         * Signs a JWT with an issuer's active KMS signing key. Authenticate with a Vercel OIDC token in the
-         * `Authorization` header, and ensure the issuer's policies allow the workload to sign. You can provide claims
-         * and additional token headers, or omit them to sign a token with default settings.
+         * Signs a JWT with an issuer's active KMS signing key. Authenticate with a Vercel OIDC
+         * token in the `Authorization` header, and ensure the issuer's policies allow the workload
+         * to sign. You can provide claims and additional token headers, or omit them to sign a
+         * token with default settings.
          *
-         * Sign a JWT with a KMS issuer's active signing key. Authenticate the request with a Vercel OIDC token in the
-         * `Authorization: Bearer` header; the issuer's policies decide which workloads are allowed to sign. `keyId`,
-         * `algorithm`, and `fingerprint` identify the signing key in the issuer's JWKS.
+         * Sign a JWT with a KMS issuer's active signing key. Authenticate the request with a Vercel
+         * OIDC token in the `Authorization: Bearer` header; the issuer's policies decide which
+         * workloads are allowed to sign. `keyId`, `algorithm`, and `fingerprint` identify the
+         * signing key in the issuer's JWKS.
          */
         suspend fun signToken(
             issuerId: String,
             claims: Map<String, Any>? = null,
             headers: Map<String, Any>? = null,
             ttl: Double? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<dev.octri.showcase.vercel.methods.Kms.SignKmsTokenResponse> {
             return dev.octri.showcase.vercel.methods.Kms.signKmsTokenWithRawResponse(
                 clientConfig,
@@ -375,22 +427,24 @@ class KmsNamespace(private val clientConfig: ClientConfig) {
                 claims,
                 headers,
                 ttl,
-                options
+                options,
             )
         }
 
         /**
-         * Lists KMS issuers belonging to the authenticated user's team. Use `limit` to control the page size and `next`
-         * to continue from a previous page; `teamId` or `slug` can scope the request to a team.
+         * Lists KMS issuers belonging to the authenticated user's team. Use `limit` to control the
+         * page size and `next` to continue from a previous page; `teamId` or `slug` can scope the
+         * request to a team.
          *
-         * Retrieve the list of KMS issuers that belong to the authenticated team. The results are paginated.
+         * Retrieve the list of KMS issuers that belong to the authenticated team. The results are
+         * paginated.
          */
         suspend fun listIssuers(
             limit: Long? = null,
             next: String? = null,
             teamId: String? = null,
             slug: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<dev.octri.showcase.vercel.methods.Kms.ListKmsIssuersResponse> {
             return dev.octri.showcase.vercel.methods.Kms.listKmsIssuersWithRawResponse(
                 clientConfig,
@@ -398,17 +452,17 @@ class KmsNamespace(private val clientConfig: ClientConfig) {
                 next,
                 teamId,
                 slug,
-                options
+                options,
             )
         }
 
         /**
-         * Creates a KMS issuer for the authenticated user's team to own asymmetric signing keys. Supply `name` and
-         * optionally configure the signing `algorithm`, claims validation schema, policy, or imported private key. The
-         * response includes the issuer and its signing keys.
+         * Creates a KMS issuer for the authenticated user's team to own asymmetric signing keys.
+         * Supply `name` and optionally configure the signing `algorithm`, claims validation schema,
+         * policy, or imported private key. The response includes the issuer and its signing keys.
          *
-         * Create a new KMS issuer for the authenticated team. An issuer owns the asymmetric signing keys that are used
-         * to sign tokens and messages.
+         * Create a new KMS issuer for the authenticated team. An issuer owns the asymmetric signing
+         * keys that are used to sign tokens and messages.
          */
         suspend fun createIssuer(
             name: String,
@@ -419,7 +473,7 @@ class KmsNamespace(private val clientConfig: ClientConfig) {
             policy: CreateKmsIssuerRequestPolicy? = null,
             importKey: String? = null,
             importKeyId: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<dev.octri.showcase.vercel.methods.Kms.CreateKmsIssuerResponse> {
             return dev.octri.showcase.vercel.methods.Kms.createKmsIssuerWithRawResponse(
                 clientConfig,
@@ -431,17 +485,18 @@ class KmsNamespace(private val clientConfig: ClientConfig) {
                 policy,
                 importKey,
                 importKeyId,
-                options
+                options,
             )
         }
 
         /**
-         * Creates a signing key for a KMS issuer. Use `activation` to choose automatic or manual activation, and
-         * optionally configure the grace period before the previous key is revoked. For manual activation, use the
-         * activate endpoint after the new key is ready.
+         * Creates a signing key for a KMS issuer. Use `activation` to choose automatic or manual
+         * activation, and optionally configure the grace period before the previous key is revoked.
+         * For manual activation, use the activate endpoint after the new key is ready.
          *
-         * Create a new signing key for a KMS issuer. Depending on the activation mode, the key is activated
-         * automatically once its public key has propagated, or manually via the activate endpoint.
+         * Create a new signing key for a KMS issuer. Depending on the activation mode, the key is
+         * activated automatically once its public key has propagated, or manually via the activate
+         * endpoint.
          */
         suspend fun createSigningKey(
             issuerId: String,
@@ -452,7 +507,7 @@ class KmsNamespace(private val clientConfig: ClientConfig) {
             revokePreviousAt: CreateKmsSigningKeyBodyRevokePreviousAt? = null,
             importKey: String? = null,
             importKeyId: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<dev.octri.showcase.vercel.methods.Kms.CreateKmsSigningKeyResponse> {
             return dev.octri.showcase.vercel.methods.Kms.createKmsSigningKeyWithRawResponse(
                 clientConfig,
@@ -464,14 +519,14 @@ class KmsNamespace(private val clientConfig: ClientConfig) {
                 revokePreviousAt,
                 importKey,
                 importKeyId,
-                options
+                options,
             )
         }
 
         /**
          * Activates a pending signing key so the issuer begins signing with it. Optionally set
-         * `revokePreviousAfterHours` to control how long the previously active key remains in use after activation. Use
-         * the key identifier returned when the signing key was created.
+         * `revokePreviousAfterHours` to control how long the previously active key remains in use
+         * after activation. Use the key identifier returned when the signing key was created.
          *
          * Activate a pending signing key so the issuer starts signing with it.
          */
@@ -481,7 +536,7 @@ class KmsNamespace(private val clientConfig: ClientConfig) {
             teamId: String? = null,
             slug: String? = null,
             revokePreviousAfterHours: Double? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<dev.octri.showcase.vercel.methods.Kms.ActivateKmsSigningKeyResponse> {
             return dev.octri.showcase.vercel.methods.Kms.activateKmsSigningKeyWithRawResponse(
                 clientConfig,
@@ -490,13 +545,14 @@ class KmsNamespace(private val clientConfig: ClientConfig) {
                 teamId,
                 slug,
                 revokePreviousAfterHours,
-                options
+                options,
             )
         }
 
         /**
-         * Revokes a signing key immediately when it is already scheduled for revocation. Identify the issuer and key
-         * with `issuerId` and `keyId`. The response contains the updated issuer and its signing keys.
+         * Revokes a signing key immediately when it is already scheduled for revocation. Identify
+         * the issuer and key with `issuerId` and `keyId`. The response contains the updated issuer
+         * and its signing keys.
          *
          * Immediately revoke a signing key that is already scheduled for revocation.
          */
@@ -505,7 +561,7 @@ class KmsNamespace(private val clientConfig: ClientConfig) {
             keyId: String,
             teamId: String? = null,
             slug: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<dev.octri.showcase.vercel.methods.Kms.RevokeKmsSigningKeyResponse> {
             return dev.octri.showcase.vercel.methods.Kms.revokeKmsSigningKeyWithRawResponse(
                 clientConfig,
@@ -513,37 +569,39 @@ class KmsNamespace(private val clientConfig: ClientConfig) {
                 keyId,
                 teamId,
                 slug,
-                options
+                options,
             )
         }
 
         /**
-         * Retrieves a KMS issuer by its identifier. Use a team bearer token for issuer management access or an OIDC
-         * token authorized by one of the issuer's policies for signing access. An OIDC-authorized response omits
-         * policies because that token does not grant management access.
+         * Retrieves a KMS issuer by its identifier. Use a team bearer token for issuer management
+         * access or an OIDC token authorized by one of the issuer's policies for signing access. An
+         * OIDC-authorized response omits policies because that token does not grant management
+         * access.
          *
-         * Retrieve a single KMS issuer by its ID. Accepts either a team bearer token (existing path) or an OIDC token
-         * authorized by one of the issuer's policies (e.g. a connex-grant token). The OIDC path returns the issuer
-         * without policies, since a policy token only proves signing access, not management access.
+         * Retrieve a single KMS issuer by its ID. Accepts either a team bearer token (existing
+         * path) or an OIDC token authorized by one of the issuer's policies (e.g. a connex-grant
+         * token). The OIDC path returns the issuer without policies, since a policy token only
+         * proves signing access, not management access.
          */
         suspend fun getIssuer(
             issuerId: String,
             teamId: String? = null,
             slug: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<dev.octri.showcase.vercel.methods.Kms.GetKmsIssuerResponse> {
             return dev.octri.showcase.vercel.methods.Kms.getKmsIssuerWithRawResponse(
                 clientConfig,
                 issuerId,
                 teamId,
                 slug,
-                options
+                options,
             )
         }
 
         /**
-         * Updates a KMS issuer's name or claims schema. Include one or both fields to change; pass `null` for
-         * `claimsSchema` to remove the schema. The response contains the updated issuer.
+         * Updates a KMS issuer's name or claims schema. Include one or both fields to change; pass
+         * `null` for `claimsSchema` to remove the schema. The response contains the updated issuer.
          *
          * Update a KMS issuer's name or claims schema.
          */
@@ -553,7 +611,7 @@ class KmsNamespace(private val clientConfig: ClientConfig) {
             slug: String? = null,
             name: String? = null,
             claimsSchema: Map<String, Any>? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<dev.octri.showcase.vercel.methods.Kms.UpdateKmsIssuerResponse> {
             return dev.octri.showcase.vercel.methods.Kms.updateKmsIssuerWithRawResponse(
                 clientConfig,
@@ -562,13 +620,14 @@ class KmsNamespace(private val clientConfig: ClientConfig) {
                 slug,
                 name,
                 claimsSchema,
-                options
+                options,
             )
         }
 
         /**
-         * Deletes a KMS issuer and its signing keys. Use `issuerId` to identify the issuer and optionally provide
-         * `teamId` or `slug` to select the team scope. The operation removes the issuer and its associated keys.
+         * Deletes a KMS issuer and its signing keys. Use `issuerId` to identify the issuer and
+         * optionally provide `teamId` or `slug` to select the team scope. The operation removes the
+         * issuer and its associated keys.
          *
          * Delete a KMS issuer and its signing keys.
          */
@@ -576,23 +635,25 @@ class KmsNamespace(private val clientConfig: ClientConfig) {
             issuerId: String,
             teamId: String? = null,
             slug: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Unit> {
             return dev.octri.showcase.vercel.methods.Kms.deleteKmsIssuerWithRawResponse(
                 clientConfig,
                 issuerId,
                 teamId,
                 slug,
-                options
+                options,
             )
         }
 
         /**
-         * Creates a policy on a KMS issuer that grants a project's deployments permission to sign with the issuer.
-         * Supply `kind`, `projectId`, and at least one `environments` entry; optionally include `tokenClaims` for
-         * claims to add to signed tokens. The response returns the created policy.
+         * Creates a policy on a KMS issuer that grants a project's deployments permission to sign
+         * with the issuer. Supply `kind`, `projectId`, and at least one `environments` entry;
+         * optionally include `tokenClaims` for claims to add to signed tokens. The response returns
+         * the created policy.
          *
-         * Attach a policy to a KMS issuer that grants a project's deployments permission to sign with it.
+         * Attach a policy to a KMS issuer that grants a project's deployments permission to sign
+         * with it.
          */
         suspend fun createIssuerPolicy(
             issuerId: String,
@@ -602,7 +663,7 @@ class KmsNamespace(private val clientConfig: ClientConfig) {
             teamId: String? = null,
             slug: String? = null,
             tokenClaims: Map<String, Any>? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<CreateKmsIssuerPolicyResponse> {
             return dev.octri.showcase.vercel.methods.Kms.createKmsIssuerPolicyWithRawResponse(
                 clientConfig,
@@ -613,14 +674,14 @@ class KmsNamespace(private val clientConfig: ClientConfig) {
                 teamId,
                 slug,
                 tokenClaims,
-                options
+                options,
             )
         }
 
         /**
-         * Updates an existing KMS issuer policy's environments or token claims. Use `environments` to change where a
-         * project-grant policy applies, and `tokenClaims` to change the claims included in signed JWTs. Pass `null` for
-         * `tokenClaims` to remove the claims.
+         * Updates an existing KMS issuer policy's environments or token claims. Use `environments`
+         * to change where a project-grant policy applies, and `tokenClaims` to change the claims
+         * included in signed JWTs. Pass `null` for `tokenClaims` to remove the claims.
          *
          * Update an existing KMS issuer policy's environments or token claims.
          */
@@ -632,7 +693,7 @@ class KmsNamespace(private val clientConfig: ClientConfig) {
             slug: String? = null,
             environments: List<String>? = null,
             tokenClaims: Map<String, Any>? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<UpdateKmsIssuerPolicyResponse> {
             return dev.octri.showcase.vercel.methods.Kms.updateKmsIssuerPolicyWithRawResponse(
                 clientConfig,
@@ -643,13 +704,13 @@ class KmsNamespace(private val clientConfig: ClientConfig) {
                 slug,
                 environments,
                 tokenClaims,
-                options
+                options,
             )
         }
 
         /**
-         * Deletes a policy from a KMS issuer. Use `issuerId`, `kind`, and `policyKey` to identify the issuer policy,
-         * and use `teamId` or `slug` to specify the team context when needed.
+         * Deletes a policy from a KMS issuer. Use `issuerId`, `kind`, and `policyKey` to identify
+         * the issuer policy, and use `teamId` or `slug` to specify the team context when needed.
          *
          * Remove a policy from a KMS issuer.
          */
@@ -659,7 +720,7 @@ class KmsNamespace(private val clientConfig: ClientConfig) {
             policyKey: String,
             teamId: String? = null,
             slug: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Unit> {
             return dev.octri.showcase.vercel.methods.Kms.deleteKmsIssuerPolicyWithRawResponse(
                 clientConfig,
@@ -668,9 +729,8 @@ class KmsNamespace(private val clientConfig: ClientConfig) {
                 policyKey,
                 teamId,
                 slug,
-                options
+                options,
             )
         }
-
     }
 }

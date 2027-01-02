@@ -12,31 +12,31 @@ import dev.octri.showcase.vercel.SdkResource
 
 data class SegmentDataExcludeValueValueItem(
     val value: String,
-    val note: String? = null
+    val note: String? = null,
 ) : SdkResource()
 
 data class SegmentDataIncludeValueValueItem(
     val value: String,
-    val note: String? = null
+    val note: String? = null,
 ) : SdkResource()
 
-data class SegmentDataRulesItemConditionsItemCmpOptions(
-    val ignoreCase: Boolean? = null
-) : SdkResource()
+data class SegmentDataRulesItemConditionsItemCmpOptions(val ignoreCase: Boolean? = null) :
+    SdkResource()
 
 data class SegmentDataRulesItemConditionsItem(
     val cmp: SegmentDataRulesItemConditionsItemCmpEnum,
     val lhs: SegmentDataRulesItemConditionsItemLhs,
     val cmpOptions: SegmentDataRulesItemConditionsItemCmpOptions? = null,
-    val rhs: SegmentDataRulesItemConditionsItemRhs? = null
+    val rhs: SegmentDataRulesItemConditionsItemRhs? = null,
 ) : SdkResource()
 
-class SegmentDataRulesItemConditionsItemCmpEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class SegmentDataRulesItemConditionsItemCmpEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is SegmentDataRulesItemConditionsItemCmpEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -66,32 +66,32 @@ class SegmentDataRulesItemConditionsItemCmpEnum private constructor(
         @JvmField val STARTSWITH_2 = SegmentDataRulesItemConditionsItemCmpEnum("startsWith")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = SegmentDataRulesItemConditionsItemCmpEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = SegmentDataRulesItemConditionsItemCmpEnum(value)
     }
 }
 
 data class SegmentDataRulesItem(
     val conditions: List<SegmentDataRulesItemConditionsItem>,
     val id: String,
-    val outcome: SegmentDataRulesItemOutcome
+    val outcome: SegmentDataRulesItemOutcome,
 ) : SdkResource()
 
 data class SegmentData(
     val exclude: Map<String, Map<String, List<SegmentDataExcludeValueValueItem>>>? = null,
     val include: Map<String, Map<String, List<SegmentDataIncludeValueValueItem>>>? = null,
-    val rules: List<SegmentDataRulesItem>? = null
+    val rules: List<SegmentDataRulesItem>? = null,
 ) : SdkResource()
 
 data class SegmentMetadataCreator(
     val id: String,
-    val name: String
+    val name: String,
 ) : SdkResource()
 
-data class SegmentMetadata(
-    val creator: SegmentMetadataCreator? = null
-) : SdkResource()
+data class SegmentMetadata(val creator: SegmentMetadataCreator? = null) : SdkResource()
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class Segment(
     val createdAt: Double,
     val data: SegmentData,
@@ -106,14 +106,14 @@ data class Segment(
     val description: String? = null,
     val usedByFlags: List<String>? = null,
     val usedBySegments: List<String>? = null,
-    val metadata: SegmentMetadata? = null
+    val metadata: SegmentMetadata? = null,
 ) : SdkResource(), UpdateFlagSegmentResponse
 
-class SegmentTypeNameEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class SegmentTypeNameEnum private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean = other is SegmentTypeNameEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -121,6 +121,7 @@ class SegmentTypeNameEnum private constructor(
         @JvmField val SEGMENT = SegmentTypeNameEnum("segment")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = SegmentTypeNameEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = SegmentTypeNameEnum(value)
     }
 }

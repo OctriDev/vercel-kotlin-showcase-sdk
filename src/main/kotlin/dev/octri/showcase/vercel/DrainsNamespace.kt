@@ -19,9 +19,9 @@ import dev.octri.showcase.vercel.models.UpdateDrainStatusEnum
 
 class DrainsNamespace(private val clientConfig: ClientConfig) {
     /**
-     * Creates a new Drain with the supplied configuration. Provide `name`, `projects`, and `schemas`; configure
-     * `delivery` and optionally scope the Drain to project IDs with `projectIds`. You can also set filters, sampling
-     * rules, transforms, and a source.
+     * Creates a new Drain with the supplied configuration. Provide `name`, `projects`, and
+     * `schemas`; configure `delivery` and optionally scope the Drain to project IDs with
+     * `projectIds`. You can also set filters, sampling rules, transforms, and a source.
      *
      * Create a new Drain with the provided configuration.
      */
@@ -35,9 +35,10 @@ class DrainsNamespace(private val clientConfig: ClientConfig) {
         filter: dev.octri.showcase.vercel.methods.Drains.CreateDrainFilter? = null,
         delivery: CreateDrainRequestDelivery? = null,
         sampling: List<dev.octri.showcase.vercel.methods.Drains.CreateDrainSamplingItem>? = null,
-        transforms: List<dev.octri.showcase.vercel.methods.Drains.CreateDrainTransformsItem>? = null,
+        transforms: List<dev.octri.showcase.vercel.methods.Drains.CreateDrainTransformsItem>? =
+            null,
         source: CreateDrainRequestSource? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CreateDrainResponse {
         return dev.octri.showcase.vercel.methods.Drains.createDrain(
             clientConfig,
@@ -52,13 +53,13 @@ class DrainsNamespace(private val clientConfig: ClientConfig) {
             sampling,
             transforms,
             source,
-            options
+            options,
         )
     }
 
     /**
-     * Lists drains owned by the authenticated team. Use `projectId` to filter the results and `includeMetadata` to
-     * control whether metadata is included; metadata is excluded by default.
+     * Lists drains owned by the authenticated team. Use `projectId` to filter the results and
+     * `includeMetadata` to control whether metadata is included; metadata is excluded by default.
      *
      * Allows to retrieve the list of Drains of the authenticated team.
      */
@@ -67,7 +68,7 @@ class DrainsNamespace(private val clientConfig: ClientConfig) {
         includeMetadata: Boolean? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.vercel.methods.Drains.GetDrainsResponse {
         return dev.octri.showcase.vercel.methods.Drains.getDrains(
             clientConfig,
@@ -75,13 +76,13 @@ class DrainsNamespace(private val clientConfig: ClientConfig) {
             includeMetadata,
             teamId,
             slug,
-            options
+            options,
         )
     }
 
     /**
-     * Deletes a specific Drain identified by its path parameter. Use `teamId` or `slug` to perform the request on
-     * behalf of a team. The successful response has no content.
+     * Deletes a specific Drain identified by its path parameter. Use `teamId` or `slug` to perform
+     * the request on behalf of a team. The successful response has no content.
      *
      * Delete a specific Drain by passing the drain id in the URL.
      */
@@ -89,14 +90,20 @@ class DrainsNamespace(private val clientConfig: ClientConfig) {
         id: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
-        return dev.octri.showcase.vercel.methods.Drains.deleteDrain(clientConfig, id, teamId, slug, options)
+        return dev.octri.showcase.vercel.methods.Drains.deleteDrain(
+            clientConfig,
+            id,
+            teamId,
+            slug,
+            options,
+        )
     }
 
     /**
-     * Retrieves a Drain by its identifier. Use `id` in the path to select the Drain, and use `teamId` or `slug` to make
-     * the request on behalf of a team.
+     * Retrieves a Drain by its identifier. Use `id` in the path to select the Drain, and use
+     * `teamId` or `slug` to make the request on behalf of a team.
      *
      * Get the information for a specific Drain by passing the drain id in the URL.
      */
@@ -104,15 +111,21 @@ class DrainsNamespace(private val clientConfig: ClientConfig) {
         id: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): GetDrainResponse {
-        return dev.octri.showcase.vercel.methods.Drains.getDrain(clientConfig, id, teamId, slug, options)
+        return dev.octri.showcase.vercel.methods.Drains.getDrain(
+            clientConfig,
+            id,
+            teamId,
+            slug,
+            options,
+        )
     }
 
     /**
-     * Updates the configuration of an existing Drain. Send only the fields you want to change, such as `name`,
-     * `delivery`, or `status`; `status` can be `enabled` or `disabled`. You can also update its project scope, schemas,
-     * sampling rules, transforms, filter, or source.
+     * Updates the configuration of an existing Drain. Send only the fields you want to change, such
+     * as `name`, `delivery`, or `status`; `status` can be `enabled` or `disabled`. You can also
+     * update its project scope, schemas, sampling rules, transforms, filter, or source.
      *
      * Update the configuration of an existing drain.
      */
@@ -127,10 +140,11 @@ class DrainsNamespace(private val clientConfig: ClientConfig) {
         schemas: Map<String, Map<String, Any>>? = null,
         delivery: UpdateDrainRequestDelivery? = null,
         sampling: List<dev.octri.showcase.vercel.methods.Drains.UpdateDrainSamplingItem>? = null,
-        transforms: List<dev.octri.showcase.vercel.methods.Drains.UpdateDrainTransformsItem>? = null,
+        transforms: List<dev.octri.showcase.vercel.methods.Drains.UpdateDrainTransformsItem>? =
+            null,
         status: UpdateDrainStatusEnum? = null,
         source: UpdateDrainRequestSource? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): UpdateDrainResponse {
         return dev.octri.showcase.vercel.methods.Drains.updateDrain(
             clientConfig,
@@ -147,13 +161,14 @@ class DrainsNamespace(private val clientConfig: ClientConfig) {
             transforms,
             status,
             source,
-            options
+            options,
         )
     }
 
     /**
-     * Validates a Drain delivery configuration by sending sample events. Provide `schemas` and `delivery` to check the
-     * configuration without creating or updating a Drain. The response reports the validation result.
+     * Validates a Drain delivery configuration by sending sample events. Provide `schemas` and
+     * `delivery` to check the configuration without creating or updating a Drain. The response
+     * reports the validation result.
      *
      * Validate the delivery configuration of a Drain using sample events.
      */
@@ -162,7 +177,7 @@ class DrainsNamespace(private val clientConfig: ClientConfig) {
         delivery: TestDrainRequestDelivery,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): TestDrainResponse {
         return dev.octri.showcase.vercel.methods.Drains.testDrain(
             clientConfig,
@@ -170,19 +185,24 @@ class DrainsNamespace(private val clientConfig: ClientConfig) {
             delivery,
             teamId,
             slug,
-            options
+            options,
         )
     }
 
-    /** These operations, each returning its [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * These operations, each returning its [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun withRawResponse(): WithRawResponse = WithRawResponse(clientConfig)
 
-    /** The operations of [DrainsNamespace], returning the [SdkResponse] envelope around each result. */
+    /**
+     * The operations of [DrainsNamespace], returning the [SdkResponse] envelope around each result.
+     */
     class WithRawResponse internal constructor(private val clientConfig: ClientConfig) {
         /**
-         * Creates a new Drain with the supplied configuration. Provide `name`, `projects`, and `schemas`; configure
-         * `delivery` and optionally scope the Drain to project IDs with `projectIds`. You can also set filters,
-         * sampling rules, transforms, and a source.
+         * Creates a new Drain with the supplied configuration. Provide `name`, `projects`, and
+         * `schemas`; configure `delivery` and optionally scope the Drain to project IDs with
+         * `projectIds`. You can also set filters, sampling rules, transforms, and a source.
          *
          * Create a new Drain with the provided configuration.
          */
@@ -195,10 +215,12 @@ class DrainsNamespace(private val clientConfig: ClientConfig) {
             projectIds: List<String>? = null,
             filter: dev.octri.showcase.vercel.methods.Drains.CreateDrainFilter? = null,
             delivery: CreateDrainRequestDelivery? = null,
-            sampling: List<dev.octri.showcase.vercel.methods.Drains.CreateDrainSamplingItem>? = null,
-            transforms: List<dev.octri.showcase.vercel.methods.Drains.CreateDrainTransformsItem>? = null,
+            sampling: List<dev.octri.showcase.vercel.methods.Drains.CreateDrainSamplingItem>? =
+                null,
+            transforms: List<dev.octri.showcase.vercel.methods.Drains.CreateDrainTransformsItem>? =
+                null,
             source: CreateDrainRequestSource? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<CreateDrainResponse> {
             return dev.octri.showcase.vercel.methods.Drains.createDrainWithRawResponse(
                 clientConfig,
@@ -213,13 +235,14 @@ class DrainsNamespace(private val clientConfig: ClientConfig) {
                 sampling,
                 transforms,
                 source,
-                options
+                options,
             )
         }
 
         /**
-         * Lists drains owned by the authenticated team. Use `projectId` to filter the results and `includeMetadata` to
-         * control whether metadata is included; metadata is excluded by default.
+         * Lists drains owned by the authenticated team. Use `projectId` to filter the results and
+         * `includeMetadata` to control whether metadata is included; metadata is excluded by
+         * default.
          *
          * Allows to retrieve the list of Drains of the authenticated team.
          */
@@ -228,7 +251,7 @@ class DrainsNamespace(private val clientConfig: ClientConfig) {
             includeMetadata: Boolean? = null,
             teamId: String? = null,
             slug: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<dev.octri.showcase.vercel.methods.Drains.GetDrainsResponse> {
             return dev.octri.showcase.vercel.methods.Drains.getDrainsWithRawResponse(
                 clientConfig,
@@ -236,13 +259,13 @@ class DrainsNamespace(private val clientConfig: ClientConfig) {
                 includeMetadata,
                 teamId,
                 slug,
-                options
+                options,
             )
         }
 
         /**
-         * Deletes a specific Drain identified by its path parameter. Use `teamId` or `slug` to perform the request on
-         * behalf of a team. The successful response has no content.
+         * Deletes a specific Drain identified by its path parameter. Use `teamId` or `slug` to
+         * perform the request on behalf of a team. The successful response has no content.
          *
          * Delete a specific Drain by passing the drain id in the URL.
          */
@@ -250,20 +273,20 @@ class DrainsNamespace(private val clientConfig: ClientConfig) {
             id: String,
             teamId: String? = null,
             slug: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Unit> {
             return dev.octri.showcase.vercel.methods.Drains.deleteDrainWithRawResponse(
                 clientConfig,
                 id,
                 teamId,
                 slug,
-                options
+                options,
             )
         }
 
         /**
-         * Retrieves a Drain by its identifier. Use `id` in the path to select the Drain, and use `teamId` or `slug` to
-         * make the request on behalf of a team.
+         * Retrieves a Drain by its identifier. Use `id` in the path to select the Drain, and use
+         * `teamId` or `slug` to make the request on behalf of a team.
          *
          * Get the information for a specific Drain by passing the drain id in the URL.
          */
@@ -271,21 +294,21 @@ class DrainsNamespace(private val clientConfig: ClientConfig) {
             id: String,
             teamId: String? = null,
             slug: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<GetDrainResponse> {
             return dev.octri.showcase.vercel.methods.Drains.getDrainWithRawResponse(
                 clientConfig,
                 id,
                 teamId,
                 slug,
-                options
+                options,
             )
         }
 
         /**
-         * Updates the configuration of an existing Drain. Send only the fields you want to change, such as `name`,
-         * `delivery`, or `status`; `status` can be `enabled` or `disabled`. You can also update its project scope,
-         * schemas, sampling rules, transforms, filter, or source.
+         * Updates the configuration of an existing Drain. Send only the fields you want to change,
+         * such as `name`, `delivery`, or `status`; `status` can be `enabled` or `disabled`. You can
+         * also update its project scope, schemas, sampling rules, transforms, filter, or source.
          *
          * Update the configuration of an existing drain.
          */
@@ -299,11 +322,13 @@ class DrainsNamespace(private val clientConfig: ClientConfig) {
             filter: UpdateDrainRequestFilter? = null,
             schemas: Map<String, Map<String, Any>>? = null,
             delivery: UpdateDrainRequestDelivery? = null,
-            sampling: List<dev.octri.showcase.vercel.methods.Drains.UpdateDrainSamplingItem>? = null,
-            transforms: List<dev.octri.showcase.vercel.methods.Drains.UpdateDrainTransformsItem>? = null,
+            sampling: List<dev.octri.showcase.vercel.methods.Drains.UpdateDrainSamplingItem>? =
+                null,
+            transforms: List<dev.octri.showcase.vercel.methods.Drains.UpdateDrainTransformsItem>? =
+                null,
             status: UpdateDrainStatusEnum? = null,
             source: UpdateDrainRequestSource? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<UpdateDrainResponse> {
             return dev.octri.showcase.vercel.methods.Drains.updateDrainWithRawResponse(
                 clientConfig,
@@ -320,13 +345,14 @@ class DrainsNamespace(private val clientConfig: ClientConfig) {
                 transforms,
                 status,
                 source,
-                options
+                options,
             )
         }
 
         /**
-         * Validates a Drain delivery configuration by sending sample events. Provide `schemas` and `delivery` to check
-         * the configuration without creating or updating a Drain. The response reports the validation result.
+         * Validates a Drain delivery configuration by sending sample events. Provide `schemas` and
+         * `delivery` to check the configuration without creating or updating a Drain. The response
+         * reports the validation result.
          *
          * Validate the delivery configuration of a Drain using sample events.
          */
@@ -335,7 +361,7 @@ class DrainsNamespace(private val clientConfig: ClientConfig) {
             delivery: TestDrainRequestDelivery,
             teamId: String? = null,
             slug: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<TestDrainResponse> {
             return dev.octri.showcase.vercel.methods.Drains.testDrainWithRawResponse(
                 clientConfig,
@@ -343,9 +369,8 @@ class DrainsNamespace(private val clientConfig: ClientConfig) {
                 delivery,
                 teamId,
                 slug,
-                options
+                options,
             )
         }
-
     }
 }

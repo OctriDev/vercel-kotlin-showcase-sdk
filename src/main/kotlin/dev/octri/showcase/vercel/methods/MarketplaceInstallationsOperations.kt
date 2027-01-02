@@ -25,14 +25,14 @@ import kotlin.Deprecated
 
 internal object MarketplaceUpdateInstallationOperation {
     /**
-     * Updates an integration installation's status, external identifier, billing plan, or notification. Supply only the
-     * fields you want to change; `status` must use one of the listed installation states, and sending `null` for
-     * `notification` clears it.
+     * Updates an integration installation's status, external identifier, billing plan, or
+     * notification. Supply only the fields you want to change; `status` must use one of the listed
+     * installation states, and sending `null` for `notification` clears it.
      *
      * This endpoint updates an integration installation.
      *
-     * @param notification A notification to display to your customer. Send `null` to
-     *   clear the current notification.
+     * @param notification A notification to display to your customer. Send `null` to clear the
+     *   current notification.
      */
     suspend fun updateInstallation(
         clientConfig: ClientConfig,
@@ -41,20 +41,24 @@ internal object MarketplaceUpdateInstallationOperation {
         externalId: String? = null,
         billingPlan: Marketplace.UpdateInstallationBillingPlan? = null,
         notification: UpdateInstallationRequestNotification? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return updateInstallationWithRawResponse(
-            clientConfig,
-            integrationConfigurationId,
-            status,
-            externalId,
-            billingPlan,
-            notification,
-            options
-        ).data
+                clientConfig,
+                integrationConfigurationId,
+                status,
+                externalId,
+                billingPlan,
+                notification,
+                options,
+            )
+            .data
     }
 
-    /** [updateInstallation], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [updateInstallation], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun updateInstallationWithRawResponse(
         clientConfig: ClientConfig,
         integrationConfigurationId: String,
@@ -62,7 +66,7 @@ internal object MarketplaceUpdateInstallationOperation {
         externalId: String? = null,
         billingPlan: Marketplace.UpdateInstallationBillingPlan? = null,
         notification: UpdateInstallationRequestNotification? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -70,15 +74,16 @@ internal object MarketplaceUpdateInstallationOperation {
                 "/v1/installations" +
                     "/${SdkClient.encodePathSegment(integrationConfigurationId, name = "integrationConfigurationId")}",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "status" to SdkClient.omitIfNull(status),
-                    "externalId" to SdkClient.omitIfNull(externalId),
-                    "billingPlan" to SdkClient.omitIfNull(billingPlan),
-                    "notification" to SdkClient.omitIfNull(notification)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "status" to SdkClient.omitIfNull(status),
+                        "externalId" to SdkClient.omitIfNull(externalId),
+                        "billingPlan" to SdkClient.omitIfNull(billingPlan),
+                        "notification" to SdkClient.omitIfNull(notification),
+                    ),
                 operationId = "updateInstallation",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
-                options = options
+                options = options,
             )
         )
     }
@@ -86,25 +91,28 @@ internal object MarketplaceUpdateInstallationOperation {
 
 internal object MarketplaceGetAccountInfoOperation {
     /**
-     * Retrieves account contact information and the team name associated with an integration installation. Use the
-     * installation identifier to look up the best available contact, which can change as team members and their roles
-     * change.
+     * Retrieves account contact information and the team name associated with an integration
+     * installation. Use the installation identifier to look up the best available contact, which
+     * can change as team members and their roles change.
      *
      * Fetches the best account or user’s contact info
      */
     suspend fun getAccountInfo(
         clientConfig: ClientConfig,
         integrationConfigurationId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Marketplace.GetAccountInfoResponse {
         return getAccountInfoWithRawResponse(clientConfig, integrationConfigurationId, options).data
     }
 
-    /** [getAccountInfo], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [getAccountInfo], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun getAccountInfoWithRawResponse(
         clientConfig: ClientConfig,
         integrationConfigurationId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Marketplace.GetAccountInfoResponse> {
         return SdkClient.request<Marketplace.GetAccountInfoResponse>(
             SdkClient.RequestSpec(
@@ -114,7 +122,7 @@ internal object MarketplaceGetAccountInfoOperation {
                     "/account",
                 config = clientConfig,
                 operationId = "getAccountInfo",
-                options = options
+                options = options,
             )
         )
     }
@@ -122,26 +130,32 @@ internal object MarketplaceGetAccountInfoOperation {
 
 internal object MarketplaceGetMemberOperation {
     /**
-     * Retrieves the role and other available information for a member of an integration installation. Use the member's
-     * user ID from the SSO OIDC token's `user_id` claim to identify the member.
+     * Retrieves the role and other available information for a member of an integration
+     * installation. Use the member's user ID from the SSO OIDC token's `user_id` claim to identify
+     * the member.
      *
-     * Returns the member role and other information for a given member ID ("user_id" claim in the SSO OIDC token).
+     * Returns the member role and other information for a given member ID ("user_id" claim in the
+     * SSO OIDC token).
      */
     suspend fun getMember(
         clientConfig: ClientConfig,
         integrationConfigurationId: String,
         memberId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Marketplace.GetMemberResponse {
-        return getMemberWithRawResponse(clientConfig, integrationConfigurationId, memberId, options).data
+        return getMemberWithRawResponse(clientConfig, integrationConfigurationId, memberId, options)
+            .data
     }
 
-    /** [getMember], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [getMember], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun getMemberWithRawResponse(
         clientConfig: ClientConfig,
         integrationConfigurationId: String,
         memberId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Marketplace.GetMemberResponse> {
         return SdkClient.request<Marketplace.GetMemberResponse>(
             SdkClient.RequestSpec(
@@ -151,7 +165,7 @@ internal object MarketplaceGetMemberOperation {
                     "/member/${SdkClient.encodePathSegment(memberId, name = "memberId")}",
                 config = clientConfig,
                 operationId = "getMember",
-                options = options
+                options = options,
             )
         )
     }
@@ -159,42 +173,45 @@ internal object MarketplaceGetMemberOperation {
 
 internal object MarketplaceRotateInstallationCredentialOperation {
     /**
-     * Rotates an installation credential by issuing a replacement access token. Authenticate with the credential being
-     * replaced and the integration's client secret; the previous credential remains valid until you explicitly revoke
-     * it, so store the replacement before completing that step.
+     * Rotates an installation credential by issuing a replacement access token. Authenticate with
+     * the credential being replaced and the integration's client secret; the previous credential
+     * remains valid until you explicitly revoke it, so store the replacement before completing that
+     * step.
      *
-     * Issues a replacement access token for an installation, so a partner can rotate a credential it believes is
-     * compromised without the customer having to reinstall. Authenticated by the credential being replaced plus the
-     * integration's client secret: a leaked access token on its own cannot rotate itself, which would otherwise let an
-     * attacker take over the installation and lock the partner out. The previous credential intentionally stays valid
-     * so in-flight requests keep working.…
+     * Issues a replacement access token for an installation, so a partner can rotate a credential
+     * it believes is compromised without the customer having to reinstall. Authenticated by the
+     * credential being replaced plus the integration's client secret: a leaked access token on its
+     * own cannot rotate itself, which would otherwise let an attacker take over the installation
+     * and lock the partner out. The previous credential intentionally stays valid so in-flight
+     * requests keep working.…
      */
     suspend fun rotateInstallationCredential(
         clientConfig: ClientConfig,
         integrationConfigurationId: String,
         clientSecret: String,
         clientId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Marketplace.RotateInstallationCredentialResponse {
         return rotateInstallationCredentialWithRawResponse(
-            clientConfig,
-            integrationConfigurationId,
-            clientSecret,
-            clientId,
-            options
-        ).data
+                clientConfig,
+                integrationConfigurationId,
+                clientSecret,
+                clientId,
+                options,
+            )
+            .data
     }
 
     /**
-     * [rotateInstallationCredential], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [rotateInstallationCredential], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun rotateInstallationCredentialWithRawResponse(
         clientConfig: ClientConfig,
         integrationConfigurationId: String,
         clientSecret: String,
         clientId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Marketplace.RotateInstallationCredentialResponse> {
         Validation.validateLength("client_secret", clientSecret, Validation.LengthOpts(max = 512))
 
@@ -205,12 +222,13 @@ internal object MarketplaceRotateInstallationCredentialOperation {
                     "/${SdkClient.encodePathSegment(integrationConfigurationId, name = "integrationConfigurationId")}" +
                     "/credentials/rotate",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "client_secret" to clientSecret,
-                    "client_id" to SdkClient.omitIfNull(clientId)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "client_secret" to clientSecret,
+                        "client_id" to SdkClient.omitIfNull(clientId),
+                    ),
                 operationId = "rotateInstallationCredential",
-                options = options
+                options = options,
             )
         )
     }
@@ -218,15 +236,16 @@ internal object MarketplaceRotateInstallationCredentialOperation {
 
 internal object MarketplaceRevokeInstallationCredentialOperation {
     /**
-     * Revokes a superseded credential for an integration installation after you have rotated it. Authenticate with a
-     * live installation credential and the integration's client secret, then name the old credential in the request
-     * body; the last live credential cannot be revoked.
+     * Revokes a superseded credential for an integration installation after you have rotated it.
+     * Authenticate with a live installation credential and the integration's client secret, then
+     * name the old credential in the request body; the last live credential cannot be revoked.
      *
-     * Retires a superseded installation credential, so a partner can complete a rotation it started with `POST
-     * /credentials/rotate` — the leaked credential stops working without the customer having to reinstall.
-     * Authenticated by a live installation credential plus the integration's client secret. The credential to retire is
-     * named in the body rather than being the one that authenticates, so the ordinary flow is: rotate, store the
-     * replacement, then authenticate with the replacement…
+     * Retires a superseded installation credential, so a partner can complete a rotation it started
+     * with `POST /credentials/rotate` — the leaked credential stops working without the customer
+     * having to reinstall. Authenticated by a live installation credential plus the integration's
+     * client secret. The credential to retire is named in the body rather than being the one that
+     * authenticates, so the ordinary flow is: rotate, store the replacement, then authenticate with
+     * the replacement…
      */
     suspend fun revokeInstallationCredential(
         clientConfig: ClientConfig,
@@ -234,21 +253,22 @@ internal object MarketplaceRevokeInstallationCredentialOperation {
         token: String,
         clientSecret: String,
         clientId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Marketplace.RevokeInstallationCredentialResponse {
         return revokeInstallationCredentialWithRawResponse(
-            clientConfig,
-            integrationConfigurationId,
-            token,
-            clientSecret,
-            clientId,
-            options
-        ).data
+                clientConfig,
+                integrationConfigurationId,
+                token,
+                clientSecret,
+                clientId,
+                options,
+            )
+            .data
     }
 
     /**
-     * [revokeInstallationCredential], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [revokeInstallationCredential], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun revokeInstallationCredentialWithRawResponse(
         clientConfig: ClientConfig,
@@ -256,7 +276,7 @@ internal object MarketplaceRevokeInstallationCredentialOperation {
         token: String,
         clientSecret: String,
         clientId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Marketplace.RevokeInstallationCredentialResponse> {
         Validation.validateLength("token", token, Validation.LengthOpts(max = 512))
 
@@ -269,13 +289,14 @@ internal object MarketplaceRevokeInstallationCredentialOperation {
                     "/${SdkClient.encodePathSegment(integrationConfigurationId, name = "integrationConfigurationId")}" +
                     "/credentials/revoke",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "token" to token,
-                    "client_secret" to clientSecret,
-                    "client_id" to SdkClient.omitIfNull(clientId)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "token" to token,
+                        "client_secret" to clientSecret,
+                        "client_id" to SdkClient.omitIfNull(clientId),
+                    ),
                 operationId = "revokeInstallationCredential",
-                options = options
+                options = options,
             )
         )
     }
@@ -283,31 +304,37 @@ internal object MarketplaceRevokeInstallationCredentialOperation {
 
 internal object MarketplaceCreateEventOperation {
     /**
-     * Submits an event to notify Vercel about a change to an installation or one of its resources. Send an installation
-     * update when its billing plan changes outside Vercel, or a resource update when a linked resource's state changes;
-     * Vercel uses its read APIs to retrieve the updated state.
+     * Submits an event to notify Vercel about a change to an installation or one of its resources.
+     * Send an installation update when its billing plan changes outside Vercel, or a resource
+     * update when a linked resource's state changes; Vercel uses its read APIs to retrieve the
+     * updated state.
      *
-     * Partner notifies Vercel of any changes made to an Installation or a Resource. Vercel is expected to use
-     * `list-resources` and other read APIs to get the new state. `resource.updated` event should be dispatched when any
-     * state of a resource linked to Vercel is modified by the partner. `installation.updated` event should be
-     * dispatched when an installation's billing plan is changed via the provider instead of Vercel. Resource update use
-     * cases: - The user renames a database in the…
+     * Partner notifies Vercel of any changes made to an Installation or a Resource. Vercel is
+     * expected to use `list-resources` and other read APIs to get the new state. `resource.updated`
+     * event should be dispatched when any state of a resource linked to Vercel is modified by the
+     * partner. `installation.updated` event should be dispatched when an installation's billing
+     * plan is changed via the provider instead of Vercel. Resource update use cases: - The user
+     * renames a database in the…
      */
     suspend fun createEvent(
         clientConfig: ClientConfig,
         integrationConfigurationId: String,
         event: CreateEventRequestEvent,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
-        return createEventWithRawResponse(clientConfig, integrationConfigurationId, event, options).data
+        return createEventWithRawResponse(clientConfig, integrationConfigurationId, event, options)
+            .data
     }
 
-    /** [createEvent], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [createEvent], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun createEventWithRawResponse(
         clientConfig: ClientConfig,
         integrationConfigurationId: String,
         event: CreateEventRequestEvent,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -319,7 +346,7 @@ internal object MarketplaceCreateEventOperation {
                 body = SdkClient.bodyMap("event" to event),
                 operationId = "createEvent",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
-                options = options
+                options = options,
             )
         )
     }
@@ -327,26 +354,33 @@ internal object MarketplaceCreateEventOperation {
 
 internal object MarketplaceGetIntegrationResourcesOperation {
     /**
-     * Lists the resources associated with an integration installation. Use the installation identifier to retrieve its
-     * resources, including each resource's partner and product identifiers and its name.
+     * Lists the resources associated with an integration installation. Use the installation
+     * identifier to retrieve its resources, including each resource's partner and product
+     * identifiers and its name.
      *
      * Get all resources for a given installation ID.
      */
     suspend fun getIntegrationResources(
         clientConfig: ClientConfig,
         integrationConfigurationId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Marketplace.GetIntegrationResourcesResponse {
-        return getIntegrationResourcesWithRawResponse(clientConfig, integrationConfigurationId, options).data
+        return getIntegrationResourcesWithRawResponse(
+                clientConfig,
+                integrationConfigurationId,
+                options,
+            )
+            .data
     }
 
     /**
-     * [getIntegrationResources], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [getIntegrationResources], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun getIntegrationResourcesWithRawResponse(
         clientConfig: ClientConfig,
         integrationConfigurationId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Marketplace.GetIntegrationResourcesResponse> {
         return SdkClient.request<Marketplace.GetIntegrationResourcesResponse>(
             SdkClient.RequestSpec(
@@ -356,7 +390,7 @@ internal object MarketplaceGetIntegrationResourcesOperation {
                     "/resources",
                 config = clientConfig,
                 operationId = "getIntegrationResources",
-                options = options
+                options = options,
             )
         )
     }
@@ -364,31 +398,39 @@ internal object MarketplaceGetIntegrationResourcesOperation {
 
 internal object MarketplaceGetIntegrationResourceOperation {
     /**
-     * Retrieves a resource associated with an integration installation by its partner-provided ID. Use both path
-     * identifiers to scope the lookup to the installation that owns the resource.
+     * Retrieves a resource associated with an integration installation by its partner-provided ID.
+     * Use both path identifiers to scope the lookup to the installation that owns the resource.
      *
      * Get a resource by its partner ID.
      *
-     * @param integrationConfigurationId The ID of the integration configuration
-     *   (installation) the resource belongs to
-     * @param resourceId The ID provided by the 3rd party provider for the given
-     *   resource
+     * @param integrationConfigurationId The ID of the integration configuration (installation) the
+     *   resource belongs to
+     * @param resourceId The ID provided by the 3rd party provider for the given resource
      */
     suspend fun getIntegrationResource(
         clientConfig: ClientConfig,
         integrationConfigurationId: String,
         resourceId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Marketplace.GetIntegrationResourceResponse {
-        return getIntegrationResourceWithRawResponse(clientConfig, integrationConfigurationId, resourceId, options).data
+        return getIntegrationResourceWithRawResponse(
+                clientConfig,
+                integrationConfigurationId,
+                resourceId,
+                options,
+            )
+            .data
     }
 
-    /** [getIntegrationResource], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [getIntegrationResource], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun getIntegrationResourceWithRawResponse(
         clientConfig: ClientConfig,
         integrationConfigurationId: String,
         resourceId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Marketplace.GetIntegrationResourceResponse> {
         return SdkClient.request<Marketplace.GetIntegrationResourceResponse>(
             SdkClient.RequestSpec(
@@ -398,7 +440,7 @@ internal object MarketplaceGetIntegrationResourceOperation {
                     "/resources/${SdkClient.encodePathSegment(resourceId, name = "resourceId")}",
                 config = clientConfig,
                 operationId = "getIntegrationResource",
-                options = options
+                options = options,
             )
         )
     }
@@ -406,8 +448,9 @@ internal object MarketplaceGetIntegrationResourceOperation {
 
 internal object MarketplaceDeleteIntegrationResourceOperation {
     /**
-     * Deletes a resource owned by an installation. Use `integrationConfigurationId` and `resourceId` to identify the
-     * installation and resource to remove. A 204 response confirms the deletion without returning a response body.
+     * Deletes a resource owned by an installation. Use `integrationConfigurationId` and
+     * `resourceId` to identify the installation and resource to remove. A 204 response confirms the
+     * deletion without returning a response body.
      *
      * Delete a resource owned by the selected installation ID.
      */
@@ -415,24 +458,26 @@ internal object MarketplaceDeleteIntegrationResourceOperation {
         clientConfig: ClientConfig,
         integrationConfigurationId: String,
         resourceId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return deleteIntegrationResourceWithRawResponse(
-            clientConfig,
-            integrationConfigurationId,
-            resourceId,
-            options
-        ).data
+                clientConfig,
+                integrationConfigurationId,
+                resourceId,
+                options,
+            )
+            .data
     }
 
     /**
-     * [deleteIntegrationResource], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [deleteIntegrationResource], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun deleteIntegrationResourceWithRawResponse(
         clientConfig: ClientConfig,
         integrationConfigurationId: String,
         resourceId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -443,7 +488,7 @@ internal object MarketplaceDeleteIntegrationResourceOperation {
                 config = clientConfig,
                 operationId = "deleteIntegrationResource",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
-                options = options
+                options = options,
             )
         )
     }
@@ -451,17 +496,19 @@ internal object MarketplaceDeleteIntegrationResourceOperation {
 
 internal object MarketplaceImportResourceOperation {
     /**
-     * Imports or upserts a resource into an integration installation, including resources created independently in the
-     * provider's system. Use this operation to synchronize an existing resource to Vercel; for a user-initiated import,
-     * call it before redirecting the user back to Vercel.
+     * Imports or upserts a resource into an integration installation, including resources created
+     * independently in the provider's system. Use this operation to synchronize an existing
+     * resource to Vercel; for a user-initiated import, call it before redirecting the user back to
+     * Vercel.
      *
-     * This endpoint imports (upserts) a resource to Vercel's installation. This may be needed if resources can be
-     * independently created on the partner's side and need to be synchronized to Vercel. When importing as part of the
-     * user-initiated import flow, call this endpoint before redirecting the user back to Vercel. See the Import
-     * existing resources flow for the full contract.
+     * This endpoint imports (upserts) a resource to Vercel's installation. This may be needed if
+     * resources can be independently created on the partner's side and need to be synchronized to
+     * Vercel. When importing as part of the user-initiated import flow, call this endpoint before
+     * redirecting the user back to Vercel. See the Import existing resources flow for the full
+     * contract.
      *
-     * @param customClaims Custom claims embedded in the resource tokens Vercel mints
-     *   for this resource.
+     * @param customClaims Custom claims embedded in the resource tokens Vercel mints for this
+     *   resource.
      */
     suspend fun importResource(
         clientConfig: ClientConfig,
@@ -477,27 +524,31 @@ internal object MarketplaceImportResourceOperation {
         extras: Map<String, Any>? = null,
         secrets: List<Marketplace.ImportResourceSecretsItem>? = null,
         customClaims: Marketplace.ImportResourceCustomClaims? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Marketplace.ImportResourceResponse {
         return importResourceWithRawResponse(
-            clientConfig,
-            integrationConfigurationId,
-            resourceId,
-            productId,
-            name,
-            status,
-            ownership,
-            metadata,
-            billingPlan,
-            notification,
-            extras,
-            secrets,
-            customClaims,
-            options
-        ).data
+                clientConfig,
+                integrationConfigurationId,
+                resourceId,
+                productId,
+                name,
+                status,
+                ownership,
+                metadata,
+                billingPlan,
+                notification,
+                extras,
+                secrets,
+                customClaims,
+                options,
+            )
+            .data
     }
 
-    /** [importResource], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [importResource], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun importResourceWithRawResponse(
         clientConfig: ClientConfig,
         integrationConfigurationId: String,
@@ -512,7 +563,7 @@ internal object MarketplaceImportResourceOperation {
         extras: Map<String, Any>? = null,
         secrets: List<Marketplace.ImportResourceSecretsItem>? = null,
         customClaims: Marketplace.ImportResourceCustomClaims? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Marketplace.ImportResourceResponse> {
         return SdkClient.request<Marketplace.ImportResourceResponse>(
             SdkClient.RequestSpec(
@@ -521,20 +572,21 @@ internal object MarketplaceImportResourceOperation {
                     "/${SdkClient.encodePathSegment(integrationConfigurationId, name = "integrationConfigurationId")}" +
                     "/resources/${SdkClient.encodePathSegment(resourceId, name = "resourceId")}",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "productId" to productId,
-                    "name" to name,
-                    "status" to status,
-                    "ownership" to SdkClient.omitIfNull(ownership),
-                    "metadata" to SdkClient.omitIfNull(metadata),
-                    "billingPlan" to SdkClient.omitIfNull(billingPlan),
-                    "notification" to SdkClient.omitIfNull(notification),
-                    "extras" to SdkClient.omitIfNull(extras),
-                    "secrets" to SdkClient.omitIfNull(secrets),
-                    "customClaims" to SdkClient.omitIfNull(customClaims)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "productId" to productId,
+                        "name" to name,
+                        "status" to status,
+                        "ownership" to SdkClient.omitIfNull(ownership),
+                        "metadata" to SdkClient.omitIfNull(metadata),
+                        "billingPlan" to SdkClient.omitIfNull(billingPlan),
+                        "notification" to SdkClient.omitIfNull(notification),
+                        "extras" to SdkClient.omitIfNull(extras),
+                        "secrets" to SdkClient.omitIfNull(secrets),
+                        "customClaims" to SdkClient.omitIfNull(customClaims),
+                    ),
                 operationId = "importResource",
-                options = options
+                options = options,
             )
         )
     }
@@ -542,14 +594,15 @@ internal object MarketplaceImportResourceOperation {
 
 internal object MarketplaceUpdateResourceOperation {
     /**
-     * Updates selected properties of an existing resource in an integration installation. Send only the fields you want
-     * to change; use the path identifiers to target the resource within its installation.
+     * Updates selected properties of an existing resource in an integration installation. Send only
+     * the fields you want to change; use the path identifiers to target the resource within its
+     * installation.
      *
-     * This endpoint updates an existing resource in the installation. All parameters are optional, allowing partial
-     * updates.
+     * This endpoint updates an existing resource in the installation. All parameters are optional,
+     * allowing partial updates.
      *
-     * @param customClaims Custom claims embedded in the resource tokens Vercel mints
-     *   for this resource.
+     * @param customClaims Custom claims embedded in the resource tokens Vercel mints for this
+     *   resource.
      */
     suspend fun updateResource(
         clientConfig: ClientConfig,
@@ -564,26 +617,30 @@ internal object MarketplaceUpdateResourceOperation {
         extras: Map<String, Any>? = null,
         secrets: UpdateResourceBodySecrets? = null,
         customClaims: Marketplace.UpdateResourceCustomClaims? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Marketplace.UpdateResourceResponse {
         return updateResourceWithRawResponse(
-            clientConfig,
-            integrationConfigurationId,
-            resourceId,
-            ownership,
-            name,
-            status,
-            metadata,
-            billingPlan,
-            notification,
-            extras,
-            secrets,
-            customClaims,
-            options
-        ).data
+                clientConfig,
+                integrationConfigurationId,
+                resourceId,
+                ownership,
+                name,
+                status,
+                metadata,
+                billingPlan,
+                notification,
+                extras,
+                secrets,
+                customClaims,
+                options,
+            )
+            .data
     }
 
-    /** [updateResource], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [updateResource], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun updateResourceWithRawResponse(
         clientConfig: ClientConfig,
         integrationConfigurationId: String,
@@ -597,7 +654,7 @@ internal object MarketplaceUpdateResourceOperation {
         extras: Map<String, Any>? = null,
         secrets: UpdateResourceBodySecrets? = null,
         customClaims: Marketplace.UpdateResourceCustomClaims? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Marketplace.UpdateResourceResponse> {
         return SdkClient.request<Marketplace.UpdateResourceResponse>(
             SdkClient.RequestSpec(
@@ -606,19 +663,20 @@ internal object MarketplaceUpdateResourceOperation {
                     "/${SdkClient.encodePathSegment(integrationConfigurationId, name = "integrationConfigurationId")}" +
                     "/resources/${SdkClient.encodePathSegment(resourceId, name = "resourceId")}",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "ownership" to SdkClient.omitIfNull(ownership),
-                    "name" to SdkClient.omitIfNull(name),
-                    "status" to SdkClient.omitIfNull(status),
-                    "metadata" to SdkClient.omitIfNull(metadata),
-                    "billingPlan" to SdkClient.omitIfNull(billingPlan),
-                    "notification" to SdkClient.omitIfNull(notification),
-                    "extras" to SdkClient.omitIfNull(extras),
-                    "secrets" to SdkClient.omitIfNull(secrets),
-                    "customClaims" to SdkClient.omitIfNull(customClaims)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "ownership" to SdkClient.omitIfNull(ownership),
+                        "name" to SdkClient.omitIfNull(name),
+                        "status" to SdkClient.omitIfNull(status),
+                        "metadata" to SdkClient.omitIfNull(metadata),
+                        "billingPlan" to SdkClient.omitIfNull(billingPlan),
+                        "notification" to SdkClient.omitIfNull(notification),
+                        "extras" to SdkClient.omitIfNull(extras),
+                        "secrets" to SdkClient.omitIfNull(secrets),
+                        "customClaims" to SdkClient.omitIfNull(customClaims),
+                    ),
                 operationId = "updateResource",
-                options = options
+                options = options,
             )
         )
     }
@@ -626,23 +684,23 @@ internal object MarketplaceUpdateResourceOperation {
 
 internal object MarketplaceSubmitBillingDataOperation {
     /**
-     * Submits billing and usage data for an installation. Send the latest data at least daily, and ideally hourly,
-     * using the installation's billing period, billing entries, and usage metrics. Authorize the request with the
-     * installation's `credentials.access_token`.
+     * Submits billing and usage data for an installation. Send the latest data at least daily, and
+     * ideally hourly, using the installation's billing period, billing entries, and usage metrics.
+     * Authorize the request with the installation's `credentials.access_token`.
      *
-     * Sends the billing and usage data. The partner should do this at least once a day and ideally once per hour. Use
-     * the `credentials.access_token` we provided in the Upsert Installation body to authorize this request.
+     * Sends the billing and usage data. The partner should do this at least once a day and ideally
+     * once per hour. Use the `credentials.access_token` we provided in the Upsert Installation body
+     * to authorize this request.
      *
-     * @param timestamp Server time of your integration, used to determine the most
-     *   recent data for race conditions & updates. Only the latest usage data for a
-     *   given day, week, and month will be kept.
-     * @param eod End of Day, the UTC datetime for when the end of the billing/usage
-     *   day is in UTC time. This tells us which day the usage data is for, and also
-     *   allows for your "end of day" to be different from UTC 00:00:00. eod must be
-     *   within the period dates, and cannot be older than 24h earlier from our
-     *   server's current time.
-     * @param period Period for the billing cycle. The period end date cannot be
-     *   older than 24 hours earlier than our current server's time.
+     * @param timestamp Server time of your integration, used to determine the most recent data for
+     *   race conditions & updates. Only the latest usage data for a given day, week, and month will
+     *   be kept.
+     * @param eod End of Day, the UTC datetime for when the end of the billing/usage day is in UTC
+     *   time. This tells us which day the usage data is for, and also allows for your "end of day"
+     *   to be different from UTC 00:00:00. eod must be within the period dates, and cannot be older
+     *   than 24h earlier from our server's current time.
+     * @param period Period for the billing cycle. The period end date cannot be older than 24 hours
+     *   earlier than our current server's time.
      * @param billing Billing data (interim invoicing data).
      */
     suspend fun submitBillingData(
@@ -653,21 +711,25 @@ internal object MarketplaceSubmitBillingDataOperation {
         period: Marketplace.SubmitBillingDataPeriod,
         billing: SubmitBillingDataBodyBilling,
         usage: List<Marketplace.SubmitBillingDataUsageItem>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return submitBillingDataWithRawResponse(
-            clientConfig,
-            integrationConfigurationId,
-            timestamp,
-            eod,
-            period,
-            billing,
-            usage,
-            options
-        ).data
+                clientConfig,
+                integrationConfigurationId,
+                timestamp,
+                eod,
+                period,
+                billing,
+                usage,
+                options,
+            )
+            .data
     }
 
-    /** [submitBillingData], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [submitBillingData], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun submitBillingDataWithRawResponse(
         clientConfig: ClientConfig,
         integrationConfigurationId: String,
@@ -676,7 +738,7 @@ internal object MarketplaceSubmitBillingDataOperation {
         period: Marketplace.SubmitBillingDataPeriod,
         billing: SubmitBillingDataBodyBilling,
         usage: List<Marketplace.SubmitBillingDataUsageItem>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         Validation.validateDateTime("timestamp", timestamp)
 
@@ -689,16 +751,17 @@ internal object MarketplaceSubmitBillingDataOperation {
                     "/${SdkClient.encodePathSegment(integrationConfigurationId, name = "integrationConfigurationId")}" +
                     "/billing",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "timestamp" to timestamp,
-                    "eod" to eod,
-                    "period" to period,
-                    "billing" to billing,
-                    "usage" to usage
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "timestamp" to timestamp,
+                        "eod" to eod,
+                        "period" to period,
+                        "billing" to billing,
+                        "usage" to usage,
+                    ),
                 operationId = "submitBillingData",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
-                options = options
+                options = options,
             )
         )
     }
@@ -706,23 +769,25 @@ internal object MarketplaceSubmitBillingDataOperation {
 
 internal object MarketplaceSubmitInvoiceOperation {
     /**
-     * Submits an invoice for an installation to the billing system for delivery to the customer. Include the invoice
-     * date, billing period, and invoice items; the resource must be eligible for the selected active subscription plan
-     * during that period. Send interim subscription usage data hourly before submitting the invoice.
+     * Submits an invoice for an installation to the billing system for delivery to the customer.
+     * Include the invoice date, billing period, and invoice items; the resource must be eligible
+     * for the selected active subscription plan during that period. Send interim subscription usage
+     * data hourly before submitting the invoice.
      *
-     * This endpoint allows the partner to submit an invoice to Vercel. The invoice is created in Vercel's billing
-     * system and sent to the customer. Depending on the type of billing plan, the invoice can be sent at a time of
-     * signup, at the start of the billing period, or at the end of the billing period. Use the
-     * `credentials.access_token` we provided in the Upsert Installation body to authorize this request. There are
-     * several limitations to the invoice submission: 1. A resource can…
+     * This endpoint allows the partner to submit an invoice to Vercel. The invoice is created in
+     * Vercel's billing system and sent to the customer. Depending on the type of billing plan, the
+     * invoice can be sent at a time of signup, at the start of the billing period, or at the end of
+     * the billing period. Use the `credentials.access_token` we provided in the Upsert Installation
+     * body to authorize this request. There are several limitations to the invoice submission: 1. A
+     * resource can…
      *
      * @param invoiceDate Invoice date. Must be within the period's start and end.
      * @param period Subscription period for this billing cycle.
-     * @param externalId Partner-provided invoice identifier. If provided, it must be
-     *   unique for this installation.
+     * @param externalId Partner-provided invoice identifier. If provided, it must be unique for
+     *   this installation.
      * @param memo Additional memo for the invoice.
-     * @param final Set this to `true` if this is the final invoice for the
-     *   installation. Can only be set when the installation is pending deletion.
+     * @param final Set this to `true` if this is the final invoice for the installation. Can only
+     *   be set when the installation is pending deletion.
      * @param test Test mode
      */
     suspend fun submitInvoice(
@@ -736,24 +801,28 @@ internal object MarketplaceSubmitInvoiceOperation {
         discounts: List<Marketplace.SubmitInvoiceDiscountsItem>? = null,
         final: Boolean? = null,
         test: Marketplace.SubmitInvoiceTest? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Marketplace.SubmitInvoiceResponse {
         return submitInvoiceWithRawResponse(
-            clientConfig,
-            integrationConfigurationId,
-            invoiceDate,
-            period,
-            items,
-            externalId,
-            memo,
-            discounts,
-            final,
-            test,
-            options
-        ).data
+                clientConfig,
+                integrationConfigurationId,
+                invoiceDate,
+                period,
+                items,
+                externalId,
+                memo,
+                discounts,
+                final,
+                test,
+                options,
+            )
+            .data
     }
 
-    /** [submitInvoice], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [submitInvoice], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun submitInvoiceWithRawResponse(
         clientConfig: ClientConfig,
         integrationConfigurationId: String,
@@ -765,7 +834,7 @@ internal object MarketplaceSubmitInvoiceOperation {
         discounts: List<Marketplace.SubmitInvoiceDiscountsItem>? = null,
         final: Boolean? = null,
         test: Marketplace.SubmitInvoiceTest? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Marketplace.SubmitInvoiceResponse> {
         Validation.validateDateTime("invoiceDate", invoiceDate)
 
@@ -776,18 +845,19 @@ internal object MarketplaceSubmitInvoiceOperation {
                     "/${SdkClient.encodePathSegment(integrationConfigurationId, name = "integrationConfigurationId")}" +
                     "/billing/invoices",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "invoiceDate" to invoiceDate,
-                    "period" to period,
-                    "items" to items,
-                    "externalId" to SdkClient.omitIfNull(externalId),
-                    "memo" to SdkClient.omitIfNull(memo),
-                    "discounts" to SdkClient.omitIfNull(discounts),
-                    "final" to SdkClient.omitIfNull(final),
-                    "test" to SdkClient.omitIfNull(test)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "invoiceDate" to invoiceDate,
+                        "period" to period,
+                        "items" to items,
+                        "externalId" to SdkClient.omitIfNull(externalId),
+                        "memo" to SdkClient.omitIfNull(memo),
+                        "discounts" to SdkClient.omitIfNull(discounts),
+                        "final" to SdkClient.omitIfNull(final),
+                        "test" to SdkClient.omitIfNull(test),
+                    ),
                 operationId = "submitInvoice",
-                options = options
+                options = options,
             )
         )
     }
@@ -795,28 +865,38 @@ internal object MarketplaceSubmitInvoiceOperation {
 
 internal object MarketplaceFinalizeInstallationOperation {
     /**
-     * Finalizes an installation after a customer requests uninstall and you have submitted any remaining invoices.
-     * Finalization indicates that you will submit no further invoices and allows uninstall to proceed after outstanding
-     * invoices are paid. Authorize the request with the installation's `credentials.access_token`.
+     * Finalizes an installation after a customer requests uninstall and you have submitted any
+     * remaining invoices. Finalization indicates that you will submit no further invoices and
+     * allows uninstall to proceed after outstanding invoices are paid. Authorize the request with
+     * the installation's `credentials.access_token`.
      *
-     * This endpoint allows the partner to mark an installation as finalized. This means you will not send any more
-     * invoices for the installation. Use this after a customer has requested uninstall and you have sent any remaining
-     * invoices. This will allow the uninstall process to proceed immediately after all invoices have been paid. Use the
-     * `credentials.access_token` we provided in the Upsert Installation body to authorize this request.
+     * This endpoint allows the partner to mark an installation as finalized. This means you will
+     * not send any more invoices for the installation. Use this after a customer has requested
+     * uninstall and you have sent any remaining invoices. This will allow the uninstall process to
+     * proceed immediately after all invoices have been paid. Use the `credentials.access_token` we
+     * provided in the Upsert Installation body to authorize this request.
      */
     suspend fun finalizeInstallation(
         clientConfig: ClientConfig,
         integrationConfigurationId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
-        return finalizeInstallationWithRawResponse(clientConfig, integrationConfigurationId, options).data
+        return finalizeInstallationWithRawResponse(
+                clientConfig,
+                integrationConfigurationId,
+                options,
+            )
+            .data
     }
 
-    /** [finalizeInstallation], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [finalizeInstallation], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun finalizeInstallationWithRawResponse(
         clientConfig: ClientConfig,
         integrationConfigurationId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -827,7 +907,7 @@ internal object MarketplaceFinalizeInstallationOperation {
                 config = clientConfig,
                 operationId = "finalizeInstallation",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
-                options = options
+                options = options,
             )
         )
     }
@@ -835,28 +915,39 @@ internal object MarketplaceFinalizeInstallationOperation {
 
 internal object MarketplaceGetInvoiceOperation {
     /**
-     * Retrieves invoice details and status for an installation. Use the installation and invoice identifiers to select
-     * the invoice, and use the returned state and timestamps to track its billing lifecycle. Consult billing events
-     * through webhooks when you need invoice event notifications.
+     * Retrieves invoice details and status for an installation. Use the installation and invoice
+     * identifiers to select the invoice, and use the returned state and timestamps to track its
+     * billing lifecycle. Consult billing events through webhooks when you need invoice event
+     * notifications.
      *
-     * Get Invoice details and status for a given invoice ID. See Billing Events with Webhooks documentation on how to
-     * receive invoice events. This endpoint is used to retrieve the invoice details.
+     * Get Invoice details and status for a given invoice ID. See Billing Events with Webhooks
+     * documentation on how to receive invoice events. This endpoint is used to retrieve the invoice
+     * details.
      */
     suspend fun getInvoice(
         clientConfig: ClientConfig,
         integrationConfigurationId: String,
         invoiceId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Marketplace.GetInvoiceResponse {
-        return getInvoiceWithRawResponse(clientConfig, integrationConfigurationId, invoiceId, options).data
+        return getInvoiceWithRawResponse(
+                clientConfig,
+                integrationConfigurationId,
+                invoiceId,
+                options,
+            )
+            .data
     }
 
-    /** [getInvoice], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [getInvoice], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun getInvoiceWithRawResponse(
         clientConfig: ClientConfig,
         integrationConfigurationId: String,
         invoiceId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Marketplace.GetInvoiceResponse> {
         return SdkClient.request<Marketplace.GetInvoiceResponse>(
             SdkClient.RequestSpec(
@@ -866,7 +957,7 @@ internal object MarketplaceGetInvoiceOperation {
                     "/billing/invoices/${SdkClient.encodePathSegment(invoiceId, name = "invoiceId")}",
                 config = clientConfig,
                 operationId = "getInvoice",
-                options = options
+                options = options,
             )
         )
     }
@@ -874,15 +965,16 @@ internal object MarketplaceGetInvoiceOperation {
 
 internal object MarketplaceUpdateInvoiceOperation {
     /**
-     * Submits a refund request for an invoice previously created through the invoice submission operation. Provide the
-     * refund reason and amount along with the `refund` action. The requested amount cannot exceed the invoice total.
+     * Submits a refund request for an invoice previously created through the invoice submission
+     * operation. Provide the refund reason and amount along with the `refund` action. The requested
+     * amount cannot exceed the invoice total.
      *
-     * This endpoint allows the partner to request a refund for an invoice to Vercel. The invoice is created using the
-     * Submit Invoice API.
+     * This endpoint allows the partner to request a refund for an invoice to Vercel. The invoice is
+     * created using the Submit Invoice API.
      *
      * @param reason Refund reason.
-     * @param total The total amount to be refunded. Must be less than or equal to
-     *   the total amount of the invoice.
+     * @param total The total amount to be refunded. Must be less than or equal to the total amount
+     *   of the invoice.
      */
     suspend fun updateInvoice(
         clientConfig: ClientConfig,
@@ -891,20 +983,24 @@ internal object MarketplaceUpdateInvoiceOperation {
         action: UpdateInvoiceActionEnum,
         reason: String,
         total: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return updateInvoiceWithRawResponse(
-            clientConfig,
-            integrationConfigurationId,
-            invoiceId,
-            action,
-            reason,
-            total,
-            options
-        ).data
+                clientConfig,
+                integrationConfigurationId,
+                invoiceId,
+                action,
+                reason,
+                total,
+                options,
+            )
+            .data
     }
 
-    /** [updateInvoice], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [updateInvoice], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun updateInvoiceWithRawResponse(
         clientConfig: ClientConfig,
         integrationConfigurationId: String,
@@ -912,7 +1008,7 @@ internal object MarketplaceUpdateInvoiceOperation {
         action: UpdateInvoiceActionEnum,
         reason: String,
         total: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         Validation.validatePattern("total", total, "^[0-9]+(\\.[0-9]+)?$")
 
@@ -927,7 +1023,7 @@ internal object MarketplaceUpdateInvoiceOperation {
                 body = SdkClient.bodyMap("action" to action, "reason" to reason, "total" to total),
                 operationId = "updateInvoice",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
-                options = options
+                options = options,
             )
         )
     }
@@ -935,42 +1031,46 @@ internal object MarketplaceUpdateInvoiceOperation {
 
 internal object MarketplaceSubmitPrepaymentBalancesOperation {
     /**
-     * Submits prepayment credit balances for an installation. Send the latest balances at least daily, and ideally
-     * hourly, so the billing system can use their USD values to evaluate automatic purchase thresholds. Authorize the
-     * request with the installation's `credentials.access_token`.
+     * Submits prepayment credit balances for an installation. Send the latest balances at least
+     * daily, and ideally hourly, so the billing system can use their USD values to evaluate
+     * automatic purchase thresholds. Authorize the request with the installation's
+     * `credentials.access_token`.
      *
-     * Sends the prepayment balances. The partner should do this at least once a day and ideally once per hour. Use the
-     * `credentials.access_token` we provided in the Upsert Installation body to authorize this request.
+     * Sends the prepayment balances. The partner should do this at least once a day and ideally
+     * once per hour. Use the `credentials.access_token` we provided in the Upsert Installation body
+     * to authorize this request.
      *
-     * @param timestamp Server time of your integration, used to determine the most
-     *   recent data for race conditions & updates. Only the latest usage data for a
-     *   given day, week, and month will be kept.
+     * @param timestamp Server time of your integration, used to determine the most recent data for
+     *   race conditions & updates. Only the latest usage data for a given day, week, and month will
+     *   be kept.
      */
     suspend fun submitPrepaymentBalances(
         clientConfig: ClientConfig,
         integrationConfigurationId: String,
         timestamp: OffsetDateTime,
         balances: List<Marketplace.SubmitPrepaymentBalancesBalancesItem>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return submitPrepaymentBalancesWithRawResponse(
-            clientConfig,
-            integrationConfigurationId,
-            timestamp,
-            balances,
-            options
-        ).data
+                clientConfig,
+                integrationConfigurationId,
+                timestamp,
+                balances,
+                options,
+            )
+            .data
     }
 
     /**
-     * [submitPrepaymentBalances], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [submitPrepaymentBalances], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun submitPrepaymentBalancesWithRawResponse(
         clientConfig: ClientConfig,
         integrationConfigurationId: String,
         timestamp: OffsetDateTime,
         balances: List<Marketplace.SubmitPrepaymentBalancesBalancesItem>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         Validation.validateDateTime("timestamp", timestamp)
 
@@ -984,7 +1084,7 @@ internal object MarketplaceSubmitPrepaymentBalancesOperation {
                 body = SdkClient.bodyMap("timestamp" to timestamp, "balances" to balances),
                 operationId = "submitPrepaymentBalances",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
-                options = options
+                options = options,
             )
         )
     }
@@ -992,20 +1092,21 @@ internal object MarketplaceSubmitPrepaymentBalancesOperation {
 
 internal object MarketplaceUpdateResourceSecretsOperation {
     /**
-     * Replaces the secrets for a resource connected to an installation. This operation is deprecated and has been
-     * replaced by PUT /v1/installations/{integrationConfigurationId}/resources/{resourceId}/secrets; existing connected
-     * projects may continue using old secrets until you redeploy them. Use `partial` to update only the supplied
-     * secrets instead of replacing the full set.
+     * Replaces the secrets for a resource connected to an installation. This operation is
+     * deprecated and has been replaced by PUT
+     * /v1/installations/{integrationConfigurationId}/resources/{resourceId}/secrets; existing
+     * connected projects may continue using old secrets until you redeploy them. Use `partial` to
+     * update only the supplied secrets instead of replacing the full set.
      *
-     * This endpoint is deprecated and replaced with the endpoint Update Resource Secrets. This endpoint updates the
-     * secrets of a resource. If a resource has projects connected, the connected secrets are updated with the new
-     * secrets. The old secrets may still be used by existing connected projects because they are not automatically
-     * redeployed. Redeployment is a manual action and must be completed by the user. All new project connections will
-     * use the new secrets. Use cases for this…
+     * This endpoint is deprecated and replaced with the endpoint Update Resource Secrets. This
+     * endpoint updates the secrets of a resource. If a resource has projects connected, the
+     * connected secrets are updated with the new secrets. The old secrets may still be used by
+     * existing connected projects because they are not automatically redeployed. Redeployment is a
+     * manual action and must be completed by the user. All new project connections will use the new
+     * secrets. Use cases for this…
      *
      * @param partial If true, will only update the provided secrets
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -1016,20 +1117,24 @@ internal object MarketplaceUpdateResourceSecretsOperation {
         resourceId: String,
         secrets: List<Marketplace.UpdateResourceSecretsSecretsItem>,
         partial: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return updateResourceSecretsWithRawResponse(
-            clientConfig,
-            integrationConfigurationId,
-            integrationProductIdOrSlug,
-            resourceId,
-            secrets,
-            partial,
-            options
-        ).data
+                clientConfig,
+                integrationConfigurationId,
+                integrationProductIdOrSlug,
+                resourceId,
+                secrets,
+                partial,
+                options,
+            )
+            .data
     }
 
-    /** [updateResourceSecrets], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [updateResourceSecrets], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     suspend fun updateResourceSecretsWithRawResponse(
         clientConfig: ClientConfig,
@@ -1038,7 +1143,7 @@ internal object MarketplaceUpdateResourceSecretsOperation {
         resourceId: String,
         secrets: List<Marketplace.UpdateResourceSecretsSecretsItem>,
         partial: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -1050,10 +1155,14 @@ internal object MarketplaceUpdateResourceSecretsOperation {
                     "/resources/${SdkClient.encodePathSegment(resourceId, name = "resourceId")}" +
                     "/secrets",
                 config = clientConfig,
-                body = SdkClient.bodyMap("secrets" to secrets, "partial" to SdkClient.omitIfNull(partial)),
+                body =
+                    SdkClient.bodyMap(
+                        "secrets" to secrets,
+                        "partial" to SdkClient.omitIfNull(partial),
+                    ),
                 operationId = "updateResourceSecrets",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
-                options = options
+                options = options,
             )
         )
     }
@@ -1061,18 +1170,20 @@ internal object MarketplaceUpdateResourceSecretsOperation {
 
 internal object MarketplaceUpdateResourceSecretsByIdOperation {
     /**
-     * Replaces the secrets for a resource connected to an installation. Existing connected projects may continue using
-     * old secrets because they are not redeployed automatically, while new project connections use the updated secrets.
-     * Set `partial` to `true` to overwrite only the supplied secrets rather than replacing all secrets.
+     * Replaces the secrets for a resource connected to an installation. Existing connected projects
+     * may continue using old secrets because they are not redeployed automatically, while new
+     * project connections use the updated secrets. Set `partial` to `true` to overwrite only the
+     * supplied secrets rather than replacing all secrets.
      *
-     * This endpoint updates the secrets of a resource. If a resource has projects connected, the connected secrets are
-     * updated with the new secrets. The old secrets may still be used by existing connected projects because they are
-     * not automatically redeployed. Redeployment is a manual action and must be completed by the user. All new project
-     * connections will use the new secrets. Use cases for this endpoint: - Resetting the credentials of a database in
-     * the partner. If the user…
+     * This endpoint updates the secrets of a resource. If a resource has projects connected, the
+     * connected secrets are updated with the new secrets. The old secrets may still be used by
+     * existing connected projects because they are not automatically redeployed. Redeployment is a
+     * manual action and must be completed by the user. All new project connections will use the new
+     * secrets. Use cases for this endpoint: - Resetting the credentials of a database in the
+     * partner. If the user…
      *
-     * @param partial If true, will only overwrite the provided secrets instead of
-     *   replacing all secrets.
+     * @param partial If true, will only overwrite the provided secrets instead of replacing all
+     *   secrets.
      */
     suspend fun updateResourceSecretsById(
         clientConfig: ClientConfig,
@@ -1080,20 +1191,22 @@ internal object MarketplaceUpdateResourceSecretsByIdOperation {
         resourceId: String,
         secrets: List<Marketplace.UpdateResourceSecretsByIdSecretsItem>,
         partial: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return updateResourceSecretsByIdWithRawResponse(
-            clientConfig,
-            integrationConfigurationId,
-            resourceId,
-            secrets,
-            partial,
-            options
-        ).data
+                clientConfig,
+                integrationConfigurationId,
+                resourceId,
+                secrets,
+                partial,
+                options,
+            )
+            .data
     }
 
     /**
-     * [updateResourceSecretsById], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [updateResourceSecretsById], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun updateResourceSecretsByIdWithRawResponse(
         clientConfig: ClientConfig,
@@ -1101,7 +1214,7 @@ internal object MarketplaceUpdateResourceSecretsByIdOperation {
         resourceId: String,
         secrets: List<Marketplace.UpdateResourceSecretsByIdSecretsItem>,
         partial: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -1111,10 +1224,14 @@ internal object MarketplaceUpdateResourceSecretsByIdOperation {
                     "/resources/${SdkClient.encodePathSegment(resourceId, name = "resourceId")}" +
                     "/secrets",
                 config = clientConfig,
-                body = SdkClient.bodyMap("secrets" to secrets, "partial" to SdkClient.omitIfNull(partial)),
+                body =
+                    SdkClient.bodyMap(
+                        "secrets" to secrets,
+                        "partial" to SdkClient.omitIfNull(partial),
+                    ),
                 operationId = "updateResourceSecretsById",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
-                options = options
+                options = options,
             )
         )
     }
@@ -1122,8 +1239,9 @@ internal object MarketplaceUpdateResourceSecretsByIdOperation {
 
 internal object MarketplaceCreateInstallationsByIdExperimentationItemsOperation {
     /**
-     * Creates one or more experimentation items for an integration resource. Supply an `items` array whose entries
-     * identify each item with `id`, `slug`, and `origin`; each item can also include category and descriptive metadata.
+     * Creates one or more experimentation items for an integration resource. Supply an `items`
+     * array whose entries identify each item with `id`, `slug`, and `origin`; each item can also
+     * include category and descriptive metadata.
      *
      * Create one or multiple experimentation items
      */
@@ -1131,28 +1249,35 @@ internal object MarketplaceCreateInstallationsByIdExperimentationItemsOperation 
         clientConfig: ClientConfig,
         integrationConfigurationId: String,
         resourceId: String,
-        items: List<Marketplace.CreateInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationItemsItemsItem>,
-        options: RequestOptions? = null
+        items:
+            List<
+                Marketplace.CreateInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationItemsItemsItem
+            >,
+        options: RequestOptions? = null,
     ): Unit {
         return createInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationItemsWithRawResponse(
-            clientConfig,
-            integrationConfigurationId,
-            resourceId,
-            items,
-            options
-        ).data
+                clientConfig,
+                integrationConfigurationId,
+                resourceId,
+                items,
+                options,
+            )
+            .data
     }
 
     /**
-     * [createInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationItems], returning the
-     * [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [createInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationItems],
+     * returning the [SdkResponse] envelope: status code, headers, request ID and latency.
      */
     suspend fun createInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationItemsWithRawResponse(
         clientConfig: ClientConfig,
         integrationConfigurationId: String,
         resourceId: String,
-        items: List<Marketplace.CreateInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationItemsItemsItem>,
-        options: RequestOptions? = null
+        items:
+            List<
+                Marketplace.CreateInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationItemsItemsItem
+            >,
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         Validation.validateItems("items", items, Validation.LengthOpts(max = 50))
 
@@ -1165,9 +1290,10 @@ internal object MarketplaceCreateInstallationsByIdExperimentationItemsOperation 
                     "/experimentation/items",
                 config = clientConfig,
                 body = SdkClient.bodyMap("items" to items),
-                operationId = "createInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationItems",
+                operationId =
+                    "createInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationItems",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
-                options = options
+                options = options,
             )
         )
     }
@@ -1175,8 +1301,9 @@ internal object MarketplaceCreateInstallationsByIdExperimentationItemsOperation 
 
 internal object MarketplaceUpdateInstallationsByIntegrationItemsByIdOperation {
     /**
-     * Updates an existing experimentation item for an integration resource. Identify the item with `itemId` and provide
-     * its required `slug` and `origin`, along with any other fields you want to change.
+     * Updates an existing experimentation item for an integration resource. Identify the item with
+     * `itemId` and provide its required `slug` and `origin`, along with any other fields you want
+     * to change.
      *
      * Patch an existing experimentation item
      */
@@ -1188,34 +1315,36 @@ internal object MarketplaceUpdateInstallationsByIntegrationItemsByIdOperation {
         slug: String,
         origin: String,
         name: String? = null,
-        category: UpdateInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationItemsByItemIdCategoryEnum? =
+        category:
+            UpdateInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationItemsByItemIdCategoryEnum? =
             null,
         description: String? = null,
         isArchived: Boolean? = null,
         createdAt: Double? = null,
         updatedAt: Double? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return updateInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationItemsByItemIdWithRawResponse(
-            clientConfig,
-            integrationConfigurationId,
-            resourceId,
-            itemId,
-            slug,
-            origin,
-            name,
-            category,
-            description,
-            isArchived,
-            createdAt,
-            updatedAt,
-            options
-        ).data
+                clientConfig,
+                integrationConfigurationId,
+                resourceId,
+                itemId,
+                slug,
+                origin,
+                name,
+                category,
+                description,
+                isArchived,
+                createdAt,
+                updatedAt,
+                options,
+            )
+            .data
     }
 
     /**
-     * [updateInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationItemsByItemId], returning the
-     * [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [updateInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationItemsByItemId],
+     * returning the [SdkResponse] envelope: status code, headers, request ID and latency.
      */
     suspend fun updateInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationItemsByItemIdWithRawResponse(
         clientConfig: ClientConfig,
@@ -1225,13 +1354,14 @@ internal object MarketplaceUpdateInstallationsByIntegrationItemsByIdOperation {
         slug: String,
         origin: String,
         name: String? = null,
-        category: UpdateInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationItemsByItemIdCategoryEnum? =
+        category:
+            UpdateInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationItemsByItemIdCategoryEnum? =
             null,
         description: String? = null,
         isArchived: Boolean? = null,
         createdAt: Double? = null,
         updatedAt: Double? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         Validation.validateLength("slug", slug, Validation.LengthOpts(max = 1024))
 
@@ -1253,19 +1383,21 @@ internal object MarketplaceUpdateInstallationsByIntegrationItemsByIdOperation {
                     "/resources/${SdkClient.encodePathSegment(resourceId, name = "resourceId")}" +
                     "/experimentation/items/${SdkClient.encodePathSegment(itemId, name = "itemId")}",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "slug" to slug,
-                    "origin" to origin,
-                    "name" to SdkClient.omitIfNull(name),
-                    "category" to SdkClient.omitIfNull(category),
-                    "description" to SdkClient.omitIfNull(description),
-                    "isArchived" to SdkClient.omitIfNull(isArchived),
-                    "createdAt" to SdkClient.omitIfNull(createdAt),
-                    "updatedAt" to SdkClient.omitIfNull(updatedAt)
-                ),
-                operationId = "updateInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationItemsByItemId",
+                body =
+                    SdkClient.bodyMap(
+                        "slug" to slug,
+                        "origin" to origin,
+                        "name" to SdkClient.omitIfNull(name),
+                        "category" to SdkClient.omitIfNull(category),
+                        "description" to SdkClient.omitIfNull(description),
+                        "isArchived" to SdkClient.omitIfNull(isArchived),
+                        "createdAt" to SdkClient.omitIfNull(createdAt),
+                        "updatedAt" to SdkClient.omitIfNull(updatedAt),
+                    ),
+                operationId =
+                    "updateInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationItemsByItemId",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
-                options = options
+                options = options,
             )
         )
     }
@@ -1273,8 +1405,8 @@ internal object MarketplaceUpdateInstallationsByIntegrationItemsByIdOperation {
 
 internal object MarketplaceDeleteInstallationsByIntegrationItemsByIdOperation {
     /**
-     * Deletes an experimentation item from an integration resource. Use `integrationConfigurationId`, `resourceId`, and
-     * `itemId` to identify the item to remove.
+     * Deletes an experimentation item from an integration resource. Use
+     * `integrationConfigurationId`, `resourceId`, and `itemId` to identify the item to remove.
      *
      * Delete an existing experimentation item
      */
@@ -1283,27 +1415,28 @@ internal object MarketplaceDeleteInstallationsByIntegrationItemsByIdOperation {
         integrationConfigurationId: String,
         resourceId: String,
         itemId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return deleteInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationItemsByItemIdWithRawResponse(
-            clientConfig,
-            integrationConfigurationId,
-            resourceId,
-            itemId,
-            options
-        ).data
+                clientConfig,
+                integrationConfigurationId,
+                resourceId,
+                itemId,
+                options,
+            )
+            .data
     }
 
     /**
-     * [deleteInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationItemsByItemId], returning the
-     * [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [deleteInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationItemsByItemId],
+     * returning the [SdkResponse] envelope: status code, headers, request ID and latency.
      */
     suspend fun deleteInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationItemsByItemIdWithRawResponse(
         clientConfig: ClientConfig,
         integrationConfigurationId: String,
         resourceId: String,
         itemId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -1313,9 +1446,10 @@ internal object MarketplaceDeleteInstallationsByIntegrationItemsByIdOperation {
                     "/resources/${SdkClient.encodePathSegment(resourceId, name = "resourceId")}" +
                     "/experimentation/items/${SdkClient.encodePathSegment(itemId, name = "itemId")}",
                 config = clientConfig,
-                operationId = "deleteInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationItemsByItemId",
+                operationId =
+                    "deleteInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationItemsByItemId",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
-                options = options
+                options = options,
             )
         )
     }
@@ -1323,36 +1457,37 @@ internal object MarketplaceDeleteInstallationsByIntegrationItemsByIdOperation {
 
 internal object MarketplaceHeadInstallationsByExperimentationGlobalConfigOperation {
     /**
-     * Checks whether the user-provided Global Config associated with an integration resource is available. Use this
-     * operation when the user has enabled Global Config syncing to check the configuration; the documented response
-     * schema includes `digest`, `items`, and `updatedAt`.
+     * Checks whether the user-provided Global Config associated with an integration resource is
+     * available. Use this operation when the user has enabled Global Config syncing to check the
+     * configuration; the documented response schema includes `digest`, `items`, and `updatedAt`.
      *
-     * When the user enabled Global Config syncing, then this endpoint can be used by the partner to fetch the contents
-     * of the Global Config.
+     * When the user enabled Global Config syncing, then this endpoint can be used by the partner to
+     * fetch the contents of the Global Config.
      */
     suspend fun headInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationGlobalConfig(
         clientConfig: ClientConfig,
         integrationConfigurationId: String,
         resourceId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return headInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationGlobalConfigWithRawResponse(
-            clientConfig,
-            integrationConfigurationId,
-            resourceId,
-            options
-        ).data
+                clientConfig,
+                integrationConfigurationId,
+                resourceId,
+                options,
+            )
+            .data
     }
 
     /**
-     * [headInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationGlobalConfig], returning the
-     * [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [headInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationGlobalConfig],
+     * returning the [SdkResponse] envelope: status code, headers, request ID and latency.
      */
     suspend fun headInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationGlobalConfigWithRawResponse(
         clientConfig: ClientConfig,
         integrationConfigurationId: String,
         resourceId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -1362,9 +1497,10 @@ internal object MarketplaceHeadInstallationsByExperimentationGlobalConfigOperati
                     "/resources/${SdkClient.encodePathSegment(resourceId, name = "resourceId")}" +
                     "/experimentation/global-config",
                 config = clientConfig,
-                operationId = "headInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationGlobalConfig",
+                operationId =
+                    "headInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationGlobalConfig",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
-                options = options
+                options = options,
             )
         )
     }
@@ -1372,38 +1508,43 @@ internal object MarketplaceHeadInstallationsByExperimentationGlobalConfigOperati
 
 internal object MarketplaceGetInstallationsByExperimentationGlobalConfigOperation {
     /**
-     * Retrieves the user-provided Global Config associated with an integration resource. Use this operation when the
-     * user has enabled Global Config syncing to read the current configuration; the response includes `digest`,
-     * `items`, and `updatedAt`.
+     * Retrieves the user-provided Global Config associated with an integration resource. Use this
+     * operation when the user has enabled Global Config syncing to read the current configuration;
+     * the response includes `digest`, `items`, and `updatedAt`.
      *
-     * When the user enabled Global Config syncing, then this endpoint can be used by the partner to fetch the contents
-     * of the Global Config.
+     * When the user enabled Global Config syncing, then this endpoint can be used by the partner to
+     * fetch the contents of the Global Config.
      */
     suspend fun getInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationGlobalConfig(
         clientConfig: ClientConfig,
         integrationConfigurationId: String,
         resourceId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Marketplace.GetInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationGlobalConfigResponse {
         return getInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationGlobalConfigWithRawResponse(
-            clientConfig,
-            integrationConfigurationId,
-            resourceId,
-            options
-        ).data
+                clientConfig,
+                integrationConfigurationId,
+                resourceId,
+                options,
+            )
+            .data
     }
 
     /**
-     * [getInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationGlobalConfig], returning the
-     * [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [getInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationGlobalConfig],
+     * returning the [SdkResponse] envelope: status code, headers, request ID and latency.
      */
     suspend fun getInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationGlobalConfigWithRawResponse(
         clientConfig: ClientConfig,
         integrationConfigurationId: String,
         resourceId: String,
-        options: RequestOptions? = null
-    ): SdkResponse<Marketplace.GetInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationGlobalConfigResponse> {
-        return SdkClient.request<Marketplace.GetInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationGlobalConfigResponse>(
+        options: RequestOptions? = null,
+    ): SdkResponse<
+        Marketplace.GetInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationGlobalConfigResponse
+    > {
+        return SdkClient.request<
+            Marketplace.GetInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationGlobalConfigResponse
+        >(
             SdkClient.RequestSpec(
                 "GET",
                 "/v1/installations" +
@@ -1411,8 +1552,9 @@ internal object MarketplaceGetInstallationsByExperimentationGlobalConfigOperatio
                     "/resources/${SdkClient.encodePathSegment(resourceId, name = "resourceId")}" +
                     "/experimentation/global-config",
                 config = clientConfig,
-                operationId = "getInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationGlobalConfig",
-                options = options
+                operationId =
+                    "getInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationGlobalConfig",
+                options = options,
             )
         )
     }

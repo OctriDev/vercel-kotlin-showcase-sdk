@@ -6,14 +6,13 @@ package dev.octri.showcase.vercel.models
 import com.fasterxml.jackson.annotation.JsonCreator
 import com.fasterxml.jackson.annotation.JsonValue
 
-/**
- * "after"/"before" require referenceId.
- */
-class AddRoutePositionPlacementEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is AddRoutePositionPlacementEnum && value == other.value
+/** "after"/"before" require referenceId. */
+class AddRoutePositionPlacementEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is AddRoutePositionPlacementEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -24,15 +23,17 @@ class AddRoutePositionPlacementEnum private constructor(
         @JvmField val BEFORE = AddRoutePositionPlacementEnum("before")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = AddRoutePositionPlacementEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = AddRoutePositionPlacementEnum(value)
     }
 }
 
-class AddRouteRouteRouteHasItemTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is AddRouteRouteRouteHasItemTypeEnum && value == other.value
+class AddRouteRouteRouteHasItemTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is AddRouteRouteRouteHasItemTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -43,15 +44,17 @@ class AddRouteRouteRouteHasItemTypeEnum private constructor(
         @JvmField val QUERY = AddRouteRouteRouteHasItemTypeEnum("query")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = AddRouteRouteRouteHasItemTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = AddRouteRouteRouteHasItemTypeEnum(value)
     }
 }
 
-class AddRouteRouteRouteMissingItemTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is AddRouteRouteRouteMissingItemTypeEnum && value == other.value
+class AddRouteRouteRouteMissingItemTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is AddRouteRouteRouteMissingItemTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -62,15 +65,17 @@ class AddRouteRouteRouteMissingItemTypeEnum private constructor(
         @JvmField val QUERY = AddRouteRouteRouteMissingItemTypeEnum("query")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = AddRouteRouteRouteMissingItemTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = AddRouteRouteRouteMissingItemTypeEnum(value)
     }
 }
 
-class AddRouteRouteRouteTransformsItemOpEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is AddRouteRouteRouteTransformsItemOpEnum && value == other.value
+class AddRouteRouteRouteTransformsItemOpEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is AddRouteRouteRouteTransformsItemOpEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -80,37 +85,40 @@ class AddRouteRouteRouteTransformsItemOpEnum private constructor(
         @JvmField val DELETE = AddRouteRouteRouteTransformsItemOpEnum("delete")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = AddRouteRouteRouteTransformsItemOpEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = AddRouteRouteRouteTransformsItemOpEnum(value)
     }
 }
 
-class AddRouteRouteRouteTransformsItemTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class AddRouteRouteRouteTransformsItemTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is AddRouteRouteRouteTransformsItemTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField val REQUEST_HEADERS = AddRouteRouteRouteTransformsItemTypeEnum("request.headers")
         @JvmField val REQUEST_QUERY = AddRouteRouteRouteTransformsItemTypeEnum("request.query")
-        @JvmField val RESPONSE_HEADERS = AddRouteRouteRouteTransformsItemTypeEnum("response.headers")
+        @JvmField
+        val RESPONSE_HEADERS = AddRouteRouteRouteTransformsItemTypeEnum("response.headers")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = AddRouteRouteRouteTransformsItemTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = AddRouteRouteRouteTransformsItemTypeEnum(value)
     }
 }
 
-/**
- * Pattern syntax type. If not provided, inferred from pattern.
- */
-class AddRouteRouteSrcSyntaxEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is AddRouteRouteSrcSyntaxEnum && value == other.value
+/** Pattern syntax type. If not provided, inferred from pattern. */
+class AddRouteRouteSrcSyntaxEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is AddRouteRouteSrcSyntaxEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -120,16 +128,18 @@ class AddRouteRouteSrcSyntaxEnum private constructor(
         @JvmField val REGEX = AddRouteRouteSrcSyntaxEnum("regex")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = AddRouteRouteSrcSyntaxEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = AddRouteRouteSrcSyntaxEnum(value)
     }
 }
 
-class AddRouteResponseRouteRouteMitigateActionEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class AddRouteResponseRouteRouteMitigateActionEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is AddRouteResponseRouteRouteMitigateActionEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -138,15 +148,17 @@ class AddRouteResponseRouteRouteMitigateActionEnum private constructor(
         @JvmField val DENY = AddRouteResponseRouteRouteMitigateActionEnum("deny")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = AddRouteResponseRouteRouteMitigateActionEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = AddRouteResponseRouteRouteMitigateActionEnum(value)
     }
 }
 
-class AddRouteResponseRouteRouteTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is AddRouteResponseRouteRouteTypeEnum && value == other.value
+class AddRouteResponseRouteRouteTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is AddRouteResponseRouteRouteTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -157,18 +169,18 @@ class AddRouteResponseRouteRouteTypeEnum private constructor(
         @JvmField val TRANSFORM = AddRouteResponseRouteRouteTypeEnum("transform")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = AddRouteResponseRouteRouteTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = AddRouteResponseRouteRouteTypeEnum(value)
     }
 }
 
-/**
- * The syntax type of the source pattern. Determines how the pattern is compiled to regex.
- */
-class AddRouteResponseRouteSrcSyntaxEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is AddRouteResponseRouteSrcSyntaxEnum && value == other.value
+/** The syntax type of the source pattern. Determines how the pattern is compiled to regex. */
+class AddRouteResponseRouteSrcSyntaxEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is AddRouteResponseRouteSrcSyntaxEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -178,16 +190,18 @@ class AddRouteResponseRouteSrcSyntaxEnum private constructor(
         @JvmField val REGEX = AddRouteResponseRouteSrcSyntaxEnum("regex")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = AddRouteResponseRouteSrcSyntaxEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = AddRouteResponseRouteSrcSyntaxEnum(value)
     }
 }
 
-class StageRoutesRoutesItemRouteHasItemTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class StageRoutesRoutesItemRouteHasItemTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is StageRoutesRoutesItemRouteHasItemTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -198,16 +212,18 @@ class StageRoutesRoutesItemRouteHasItemTypeEnum private constructor(
         @JvmField val QUERY = StageRoutesRoutesItemRouteHasItemTypeEnum("query")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = StageRoutesRoutesItemRouteHasItemTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = StageRoutesRoutesItemRouteHasItemTypeEnum(value)
     }
 }
 
-class StageRoutesRoutesItemRouteMissingItemTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class StageRoutesRoutesItemRouteMissingItemTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is StageRoutesRoutesItemRouteMissingItemTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -218,16 +234,18 @@ class StageRoutesRoutesItemRouteMissingItemTypeEnum private constructor(
         @JvmField val QUERY = StageRoutesRoutesItemRouteMissingItemTypeEnum("query")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = StageRoutesRoutesItemRouteMissingItemTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = StageRoutesRoutesItemRouteMissingItemTypeEnum(value)
     }
 }
 
-class StageRoutesRoutesItemRouteTransformsItemOpEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class StageRoutesRoutesItemRouteTransformsItemOpEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is StageRoutesRoutesItemRouteTransformsItemOpEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -237,34 +255,41 @@ class StageRoutesRoutesItemRouteTransformsItemOpEnum private constructor(
         @JvmField val DELETE = StageRoutesRoutesItemRouteTransformsItemOpEnum("delete")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = StageRoutesRoutesItemRouteTransformsItemOpEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = StageRoutesRoutesItemRouteTransformsItemOpEnum(value)
     }
 }
 
-class StageRoutesRoutesItemRouteTransformsItemTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class StageRoutesRoutesItemRouteTransformsItemTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is StageRoutesRoutesItemRouteTransformsItemTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val REQUEST_HEADERS = StageRoutesRoutesItemRouteTransformsItemTypeEnum("request.headers")
-        @JvmField val REQUEST_QUERY = StageRoutesRoutesItemRouteTransformsItemTypeEnum("request.query")
-        @JvmField val RESPONSE_HEADERS = StageRoutesRoutesItemRouteTransformsItemTypeEnum("response.headers")
+        @JvmField
+        val REQUEST_HEADERS = StageRoutesRoutesItemRouteTransformsItemTypeEnum("request.headers")
+        @JvmField
+        val REQUEST_QUERY = StageRoutesRoutesItemRouteTransformsItemTypeEnum("request.query")
+        @JvmField
+        val RESPONSE_HEADERS = StageRoutesRoutesItemRouteTransformsItemTypeEnum("response.headers")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = StageRoutesRoutesItemRouteTransformsItemTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = StageRoutesRoutesItemRouteTransformsItemTypeEnum(value)
     }
 }
 
-class EditRouteRouteRouteHasItemTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is EditRouteRouteRouteHasItemTypeEnum && value == other.value
+class EditRouteRouteRouteHasItemTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is EditRouteRouteRouteHasItemTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -275,15 +300,17 @@ class EditRouteRouteRouteHasItemTypeEnum private constructor(
         @JvmField val QUERY = EditRouteRouteRouteHasItemTypeEnum("query")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = EditRouteRouteRouteHasItemTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = EditRouteRouteRouteHasItemTypeEnum(value)
     }
 }
 
-class EditRouteRouteRouteMissingItemTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is EditRouteRouteRouteMissingItemTypeEnum && value == other.value
+class EditRouteRouteRouteMissingItemTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is EditRouteRouteRouteMissingItemTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -294,15 +321,18 @@ class EditRouteRouteRouteMissingItemTypeEnum private constructor(
         @JvmField val QUERY = EditRouteRouteRouteMissingItemTypeEnum("query")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = EditRouteRouteRouteMissingItemTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = EditRouteRouteRouteMissingItemTypeEnum(value)
     }
 }
 
-class EditRouteRouteRouteTransformsItemOpEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is EditRouteRouteRouteTransformsItemOpEnum && value == other.value
+class EditRouteRouteRouteTransformsItemOpEnum
+private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is EditRouteRouteRouteTransformsItemOpEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -312,37 +342,40 @@ class EditRouteRouteRouteTransformsItemOpEnum private constructor(
         @JvmField val DELETE = EditRouteRouteRouteTransformsItemOpEnum("delete")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = EditRouteRouteRouteTransformsItemOpEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = EditRouteRouteRouteTransformsItemOpEnum(value)
     }
 }
 
-class EditRouteRouteRouteTransformsItemTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class EditRouteRouteRouteTransformsItemTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is EditRouteRouteRouteTransformsItemTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField val REQUEST_HEADERS = EditRouteRouteRouteTransformsItemTypeEnum("request.headers")
         @JvmField val REQUEST_QUERY = EditRouteRouteRouteTransformsItemTypeEnum("request.query")
-        @JvmField val RESPONSE_HEADERS = EditRouteRouteRouteTransformsItemTypeEnum("response.headers")
+        @JvmField
+        val RESPONSE_HEADERS = EditRouteRouteRouteTransformsItemTypeEnum("response.headers")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = EditRouteRouteRouteTransformsItemTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = EditRouteRouteRouteTransformsItemTypeEnum(value)
     }
 }
 
-/**
- * Pattern syntax type. If not provided, inferred from pattern.
- */
-class EditRouteRouteSrcSyntaxEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is EditRouteRouteSrcSyntaxEnum && value == other.value
+/** Pattern syntax type. If not provided, inferred from pattern. */
+class EditRouteRouteSrcSyntaxEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is EditRouteRouteSrcSyntaxEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -352,16 +385,18 @@ class EditRouteRouteSrcSyntaxEnum private constructor(
         @JvmField val REGEX = EditRouteRouteSrcSyntaxEnum("regex")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = EditRouteRouteSrcSyntaxEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = EditRouteRouteSrcSyntaxEnum(value)
     }
 }
 
-class EditRouteResponseRouteRouteMitigateActionEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class EditRouteResponseRouteRouteMitigateActionEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is EditRouteResponseRouteRouteMitigateActionEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -370,15 +405,17 @@ class EditRouteResponseRouteRouteMitigateActionEnum private constructor(
         @JvmField val DENY = EditRouteResponseRouteRouteMitigateActionEnum("deny")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = EditRouteResponseRouteRouteMitigateActionEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = EditRouteResponseRouteRouteMitigateActionEnum(value)
     }
 }
 
-class EditRouteResponseRouteRouteTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is EditRouteResponseRouteRouteTypeEnum && value == other.value
+class EditRouteResponseRouteRouteTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is EditRouteResponseRouteRouteTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -389,18 +426,18 @@ class EditRouteResponseRouteRouteTypeEnum private constructor(
         @JvmField val TRANSFORM = EditRouteResponseRouteRouteTypeEnum("transform")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = EditRouteResponseRouteRouteTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = EditRouteResponseRouteRouteTypeEnum(value)
     }
 }
 
-/**
- * The syntax type of the source pattern. Determines how the pattern is compiled to regex.
- */
-class EditRouteResponseRouteSrcSyntaxEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is EditRouteResponseRouteSrcSyntaxEnum && value == other.value
+/** The syntax type of the source pattern. Determines how the pattern is compiled to regex. */
+class EditRouteResponseRouteSrcSyntaxEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is EditRouteResponseRouteSrcSyntaxEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -410,16 +447,18 @@ class EditRouteResponseRouteSrcSyntaxEnum private constructor(
         @JvmField val REGEX = EditRouteResponseRouteSrcSyntaxEnum("regex")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = EditRouteResponseRouteSrcSyntaxEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = EditRouteResponseRouteSrcSyntaxEnum(value)
     }
 }
 
-class GenerateRouteResponseRouteActionsItemHeadersItemOpEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class GenerateRouteResponseRouteActionsItemHeadersItemOpEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is GenerateRouteResponseRouteActionsItemHeadersItemOpEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -429,37 +468,44 @@ class GenerateRouteResponseRouteActionsItemHeadersItemOpEnum private constructor
         @JvmField val SET = GenerateRouteResponseRouteActionsItemHeadersItemOpEnum("set")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = GenerateRouteResponseRouteActionsItemHeadersItemOpEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = GenerateRouteResponseRouteActionsItemHeadersItemOpEnum(value)
     }
 }
 
-class GenerateRouteResponseRouteActionsItemSubTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class GenerateRouteResponseRouteActionsItemSubTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is GenerateRouteResponseRouteActionsItemSubTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val RESPONSE_HEADERS = GenerateRouteResponseRouteActionsItemSubTypeEnum("response-headers")
         @JvmField
-        val TRANSFORM_REQUEST_HEADER = GenerateRouteResponseRouteActionsItemSubTypeEnum("transform-request-header")
+        val RESPONSE_HEADERS = GenerateRouteResponseRouteActionsItemSubTypeEnum("response-headers")
         @JvmField
-        val TRANSFORM_REQUEST_QUERY = GenerateRouteResponseRouteActionsItemSubTypeEnum("transform-request-query")
+        val TRANSFORM_REQUEST_HEADER =
+            GenerateRouteResponseRouteActionsItemSubTypeEnum("transform-request-header")
+        @JvmField
+        val TRANSFORM_REQUEST_QUERY =
+            GenerateRouteResponseRouteActionsItemSubTypeEnum("transform-request-query")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = GenerateRouteResponseRouteActionsItemSubTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = GenerateRouteResponseRouteActionsItemSubTypeEnum(value)
     }
 }
 
-class GenerateRouteResponseRouteActionsItemTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class GenerateRouteResponseRouteActionsItemTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is GenerateRouteResponseRouteActionsItemTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -470,16 +516,18 @@ class GenerateRouteResponseRouteActionsItemTypeEnum private constructor(
         @JvmField val SET_STATUS = GenerateRouteResponseRouteActionsItemTypeEnum("set-status")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = GenerateRouteResponseRouteActionsItemTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = GenerateRouteResponseRouteActionsItemTypeEnum(value)
     }
 }
 
-class GenerateRouteResponseRouteConditionsItemFieldEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class GenerateRouteResponseRouteConditionsItemFieldEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is GenerateRouteResponseRouteConditionsItemFieldEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -490,16 +538,18 @@ class GenerateRouteResponseRouteConditionsItemFieldEnum private constructor(
         @JvmField val QUERY = GenerateRouteResponseRouteConditionsItemFieldEnum("query")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = GenerateRouteResponseRouteConditionsItemFieldEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = GenerateRouteResponseRouteConditionsItemFieldEnum(value)
     }
 }
 
-class GenerateRouteResponseRouteConditionsItemOperatorEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class GenerateRouteResponseRouteConditionsItemOperatorEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is GenerateRouteResponseRouteConditionsItemOperatorEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -510,34 +560,39 @@ class GenerateRouteResponseRouteConditionsItemOperatorEnum private constructor(
         @JvmField val RE = GenerateRouteResponseRouteConditionsItemOperatorEnum("re")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = GenerateRouteResponseRouteConditionsItemOperatorEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = GenerateRouteResponseRouteConditionsItemOperatorEnum(value)
     }
 }
 
-class GenerateRouteResponseRoutePathConditionSyntaxEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class GenerateRouteResponseRoutePathConditionSyntaxEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is GenerateRouteResponseRoutePathConditionSyntaxEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField val EQUALS = GenerateRouteResponseRoutePathConditionSyntaxEnum("equals")
-        @JvmField val PATH_TO_REGEXP = GenerateRouteResponseRoutePathConditionSyntaxEnum("path-to-regexp")
+        @JvmField
+        val PATH_TO_REGEXP = GenerateRouteResponseRoutePathConditionSyntaxEnum("path-to-regexp")
         @JvmField val REGEX = GenerateRouteResponseRoutePathConditionSyntaxEnum("regex")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = GenerateRouteResponseRoutePathConditionSyntaxEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = GenerateRouteResponseRoutePathConditionSyntaxEnum(value)
     }
 }
 
-class UpdateRouteVersionsActionEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is UpdateRouteVersionsActionEnum && value == other.value
+class UpdateRouteVersionsActionEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is UpdateRouteVersionsActionEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -547,6 +602,7 @@ class UpdateRouteVersionsActionEnum private constructor(
         @JvmField val DISCARD = UpdateRouteVersionsActionEnum("discard")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = UpdateRouteVersionsActionEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = UpdateRouteVersionsActionEnum(value)
     }
 }

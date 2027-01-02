@@ -106,190 +106,167 @@ import kotlin.reflect.KProperty1
 import kotlinx.coroutines.flow.Flow
 
 object Deployments {
-    /**
-     * Populates initial git metadata for different git providers.
-     */
+    /** Populates initial git metadata for different git providers. */
     data class CreateDeploymentGitMetadata(
-        /**
-         * The git repository's remote origin url
-         */
+        /** The git repository's remote origin url */
         val remoteUrl: String? = null,
-        /**
-         * The name of the author of the commit
-         */
+        /** The name of the author of the commit */
         val commitAuthorName: String? = null,
-        /**
-         * The email of the author of the commit
-         */
+        /** The email of the author of the commit */
         val commitAuthorEmail: String? = null,
-        /**
-         * The commit message
-         */
+        /** The commit message */
         val commitMessage: String? = null,
-        /**
-         * The branch on which the commit was made
-         */
+        /** The branch on which the commit was made */
         val commitRef: String? = null,
-        /**
-         * The hash of the commit
-         */
+        /** The hash of the commit */
         val commitSha: String? = null,
         /**
          * Whether or not there have been modifications to the working tree since the latest commit
          */
         val dirty: Boolean? = null,
-        /**
-         * True if process.env.CI was set when deploying
-         */
+        /** True if process.env.CI was set when deploying */
         val ci: Boolean? = null,
-        /**
-         * The type of CI system used
-         */
+        /** The type of CI system used */
         val ciType: String? = null,
         /**
-         * The username used for the Git Provider (e.g. GitHub) if their CI (e.g. GitHub Actions) was used, if available
+         * The username used for the Git Provider (e.g. GitHub) if their CI (e.g. GitHub Actions)
+         * was used, if available
          */
         val ciGitProviderUsername: String? = null,
         /**
-         * The visibility of the Git repository if their CI (e.g. GitHub Actions) was used, if available
+         * The visibility of the Git repository if their CI (e.g. GitHub Actions) was used, if
+         * available
          */
         val ciGitRepoVisibility: String? = null,
         /**
-         * Path of the deployed directory relative to the detected git repository root. Empty string when deploying from
-         * the repository root.
+         * Path of the deployed directory relative to the detected git repository root. Empty string
+         * when deploying from the repository root.
          */
-        val rootDirectory: String? = null
+        val rootDirectory: String? = null,
     ) : SdkResource()
 
     /**
-     * Project settings that will be applied to the deployment. It is required for the first deployment of a project and
-     * will be saved for any following deployments
+     * Project settings that will be applied to the deployment. It is required for the first
+     * deployment of a project and will be saved for any following deployments
      */
     data class CreateDeploymentProjectSettings(
         /**
-         * The build command for this project. When `null` is used this value will be automatically detected
+         * The build command for this project. When `null` is used this value will be automatically
+         * detected
          */
         val buildCommand: String? = null,
         val commandForIgnoringBuildStep: String? = null,
         /**
-         * The dev command for this project. When `null` is used this value will be automatically detected
+         * The dev command for this project. When `null` is used this value will be automatically
+         * detected
          */
         val devCommand: String? = null,
         /**
-         * The framework that is being used for this project. When `null` is used no framework is selected
+         * The framework that is being used for this project. When `null` is used no framework is
+         * selected
          */
         val framework: CreateDeploymentProjectSettingsFrameworkEnum? = null,
         /**
-         * The install command for this project. When `null` is used this value will be automatically detected
+         * The install command for this project. When `null` is used this value will be
+         * automatically detected
          */
         val installCommand: String? = null,
-        /**
-         * Override the Node.js version that should be used for this deployment
-         */
+        /** Override the Node.js version that should be used for this deployment */
         val nodeVersion: CreateDeploymentProjectSettingsNodeVersionEnum? = null,
         /**
-         * The output directory of the project. When `null` is used this value will be automatically detected
+         * The output directory of the project. When `null` is used this value will be automatically
+         * detected
          */
         val outputDirectory: String? = null,
         /**
-         * The name of a directory or relative path to the source code of your project. When `null` is used it will
-         * default to the project root
+         * The name of a directory or relative path to the source code of your project. When `null`
+         * is used it will default to the project root
          */
         val rootDirectory: String? = null,
-        /**
-         * The region to deploy Serverless Functions in this project
-         */
+        /** The region to deploy Serverless Functions in this project */
         val serverlessFunctionRegion: String? = null,
         /**
-         * Opts-out of the message prompting a CLI user to connect a Git repository in `vercel link`.
+         * Opts-out of the message prompting a CLI user to connect a Git repository in `vercel
+         * link`.
          */
         val skipGitConnectDuringLink: Boolean? = null,
         /**
-         * Indicates if there are source files outside of the root directory, typically used for monorepos
+         * Indicates if there are source files outside of the root directory, typically used for
+         * monorepos
          */
         val sourceFilesOutsideRootDirectory: Boolean? = null,
         /**
-         * The fields to send as null, such as `CreateDeploymentProjectSettings::buildCommand`. Any other null is left
-         * out.
+         * The fields to send as null, such as `CreateDeploymentProjectSettings::buildCommand`. Any
+         * other null is left out.
          */
         @get:JsonIgnore
-        val clear: Set<KProperty1<CreateDeploymentProjectSettings, Any?>> = emptySet()
+        val clear: Set<KProperty1<CreateDeploymentProjectSettings, Any?>> = emptySet(),
     ) : SdkResource() {
-        @JsonAnyGetter
-        internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+        @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
     }
 
-    data class CancelDeploymentResponseBuild(
-        val env: List<String>
-    ) : SdkResource()
+    data class CancelDeploymentResponseBuild(val env: List<String>) : SdkResource()
 
-    /**
-     * Information about the deployment creator
-     */
+    /** Information about the deployment creator */
     data class CancelDeploymentResponseCreator(
         /**
-         * Stable creator id across principal types (user id, app id, integration configuration id, or `system`).
+         * Stable creator id across principal types (user id, app id, integration configuration id,
+         * or `system`).
          */
         val uid: String,
-        /**
-         * The avatar of the user that created the deployment
-         */
+        /** The avatar of the user that created the deployment */
         val avatar: String? = null,
-        /**
-         * Principal type of the deployment creator.
-         */
+        /** Principal type of the deployment creator. */
         val type: CancelDeploymentResponseCreatorTypeEnum? = null,
-        /**
-         * The username of the user that created the deployment
-         */
-        val username: String? = null
+        /** The username of the user that created the deployment */
+        val username: String? = null,
     ) : SdkResource()
 
     data class CancelDeploymentResponseDuration(
-        /**
-         * Unix timestamp in milliseconds when the build container exited.
-         */
+        /** Unix timestamp in milliseconds when the build container exited. */
         val endTime: Double? = null,
         /**
-         * Build-container exit Unix timestamp in milliseconds, capped at 45 minutes after `startTime`.
+         * Build-container exit Unix timestamp in milliseconds, capped at 45 minutes after
+         * `startTime`.
          */
         val endTimeCapped: Double? = null,
-        /**
-         * Unix timestamp in milliseconds when the deployment entered BUILDING.
-         */
+        /** Unix timestamp in milliseconds when the deployment entered BUILDING. */
         val startTime: Double? = null,
         /**
-         * Billable build-container duration in milliseconds, capped at 45 minutes, rounded up to a whole minute, with a
-         * one-minute minimum.
+         * Billable build-container duration in milliseconds, capped at 45 minutes, rounded up to a
+         * whole minute, with a one-minute minimum.
          */
         val timeForBilling: Double? = null,
         /**
-         * Milliseconds from entering BUILDING until the build container exited, without the billing cap.
+         * Milliseconds from entering BUILDING until the build container exited, without the billing
+         * cap.
          */
         val timeToContainerExit: Double? = null,
         /**
-         * Build-container duration in milliseconds, capped at 45 minutes and without billing rounding.
+         * Build-container duration in milliseconds, capped at 45 minutes and without billing
+         * rounding.
          */
         val timeToContainerExitCapped: Double? = null,
         /**
          * Milliseconds from entering BUILDING until the deployment reached its current ready state.
          */
-        val timeToReady: Double? = null
+        val timeToReady: Double? = null,
     ) : SdkResource()
 
     data class CancelDeploymentResponseProjectSettingsSpeedInsights(
         val id: String,
         val canceledAt: Double? = null,
         /**
-         * When the first free (not Speed Insights Plus) production data point was observed, in ms. Set once by
-         * subscriber-analytics-events; projects that already had data before this field shipped get it backfilled on
-         * their next batch, so it reads "first free data point observed", not necessarily "first ever".
+         * When the first free (not Speed Insights Plus) production data point was observed, in ms.
+         * Set once by subscriber-analytics-events; projects that already had data before this field
+         * shipped get it backfilled on their next batch, so it reads "first free data point
+         * observed", not necessarily "first ever".
          */
         val dataReceivedAt: Double? = null,
         val disabledAt: Double? = null,
         val enabledAt: Double? = null,
         val hasData: Boolean? = null,
-        val paidAt: Double? = null
+        val paidAt: Double? = null,
     ) : SdkResource()
 
     data class CancelDeploymentResponseProjectSettingsWebAnalytics(
@@ -297,7 +274,7 @@ object Deployments {
         val canceledAt: Double? = null,
         val disabledAt: Double? = null,
         val enabledAt: Double? = null,
-        val hasData: Boolean? = null
+        val hasData: Boolean? = null,
     ) : SdkResource()
 
     data class CancelDeploymentResponseProjectSettings(
@@ -309,158 +286,130 @@ object Deployments {
         val nodeVersion: CancelDeploymentResponseProjectSettingsNodeVersionEnum? = null,
         val outputDirectory: String? = null,
         val speedInsights: CancelDeploymentResponseProjectSettingsSpeedInsights? = null,
-        val webAnalytics: CancelDeploymentResponseProjectSettingsWebAnalytics? = null
+        val webAnalytics: CancelDeploymentResponseProjectSettingsWebAnalytics? = null,
     ) : SdkResource()
 
     /**
-     * An object that will contain a `code` and a `message` when the aliasing fails, otherwise the value will be `null`
+     * An object that will contain a `code` and a `message` when the aliasing fails, otherwise the
+     * value will be `null`
      */
     data class CancelDeploymentResponseAliasError(
         val code: String,
-        val message: String
+        val message: String,
     ) : SdkResource()
 
     data class CancelDeploymentResponseAliasWarning(
         val code: String,
         val message: String,
         val action: String? = null,
-        val link: String? = null
+        val link: String? = null,
     ) : SdkResource()
 
-    /**
-     * Commit metadata from the git commit author
-     */
+    /** Commit metadata from the git commit author */
     data class CancelDeploymentResponseAttributionCommitMeta(
-        /**
-         * Email from git commit author
-         */
+        /** Email from git commit author */
         val email: String? = null,
-        /**
-         * Whether the commit was signed/verified (GitHub only, others return undefined)
-         */
+        /** Whether the commit was signed/verified (GitHub only, others return undefined) */
         val isVerified: Boolean? = null,
-        /**
-         * Name from git commit author
-         */
-        val name: String? = null
+        /** Name from git commit author */
+        val name: String? = null,
     ) : SdkResource()
 
-    /**
-     * Git provider user associated with the commit author email (only set if resolved)
-     */
+    /** Git provider user associated with the commit author email (only set if resolved) */
     data class CancelDeploymentResponseAttributionGitUser(
         val id: CancelDeploymentResponseAttributionGitUserId,
-        /**
-         * Git provider username/login
-         */
+        /** Git provider username/login */
         val login: String,
-        /**
-         * The git provider (github, gitlab, bitbucket)
-         */
+        /** The git provider (github, gitlab, bitbucket) */
         val provider: String? = null,
-        /**
-         * User type
-         */
-        val type: String? = null
+        /** User type */
+        val type: String? = null,
     ) : SdkResource()
 
-    /**
-     * Vercel user linked to the git provider account (only set if resolved)
-     */
+    /** Vercel user linked to the git provider account (only set if resolved) */
     data class CancelDeploymentResponseAttributionVercelUser(
-        /**
-         * Vercel user ID
-         */
+        /** Vercel user ID */
         val id: String,
-        /**
-         * Vercel username
-         */
+        /** Vercel username */
         val username: String,
-        /**
-         * Team roles at time of deployment
-         */
-        val teamRoles: List<String>? = null
+        /** Team roles at time of deployment */
+        val teamRoles: List<String>? = null,
     ) : SdkResource()
 
     /**
-     * Attribution metadata for the deployment, linking commit author to git and Vercel users. Only populated when the
-     * `enable-deployment-attribution` flag is enabled.
+     * Attribution metadata for the deployment, linking commit author to git and Vercel users. Only
+     * populated when the `enable-deployment-attribution` flag is enabled.
      */
     data class CancelDeploymentResponseAttribution(
-        /**
-         * Commit metadata from the git commit author
-         */
+        /** Commit metadata from the git commit author */
         val commitMeta: CancelDeploymentResponseAttributionCommitMeta? = null,
-        /**
-         * Git provider user associated with the commit author email (only set if resolved)
-         */
+        /** Git provider user associated with the commit author email (only set if resolved) */
         val gitUser: CancelDeploymentResponseAttributionGitUser? = null,
-        /**
-         * Vercel user linked to the git provider account (only set if resolved)
-         */
-        val vercelUser: CancelDeploymentResponseAttributionVercelUser? = null
+        /** Vercel user linked to the git provider account (only set if resolved) */
+        val vercelUser: CancelDeploymentResponseAttributionVercelUser? = null,
     ) : SdkResource()
 
     data class CancelDeploymentResponseBuildsItem(
         val use: String,
         val config: Map<String, Any>? = null,
-        val src: String? = null
+        val src: String? = null,
     ) : SdkResource()
 
     /**
-     * Condensed check data. Retrieve individual check and check run data using api-checks v2 routes.
+     * Condensed check data. Retrieve individual check and check run data using api-checks v2
+     * routes.
      */
     data class CancelDeploymentResponseChecksDeploymentAlias(
         val startedAt: Double,
         val state: CancelDeploymentResponseChecksDeploymentAliasStateEnum,
-        val completedAt: Double? = null
+        val completedAt: Double? = null,
     ) : SdkResource()
 
     data class CancelDeploymentResponseChecks(
         /**
-         * Condensed check data. Retrieve individual check and check run data using api-checks v2 routes.
+         * Condensed check data. Retrieve individual check and check run data using api-checks v2
+         * routes.
          */
-        @JsonProperty("deployment-alias") val deploymentAlias: CancelDeploymentResponseChecksDeploymentAlias
+        @JsonProperty("deployment-alias")
+        val deploymentAlias: CancelDeploymentResponseChecksDeploymentAlias
     ) : SdkResource()
 
-    /**
-     * Build resource configuration snapshot for this deployment.
-     */
+    /** Build resource configuration snapshot for this deployment. */
     data class CancelDeploymentResponseConfigResourceConfigBuildQueue(
-        /**
-         * Build resource configuration snapshot for this deployment.
-         */
-        val configuration: CancelDeploymentResponseConfigResourceConfigBuildQueueConfigurationEnum? = null
+        /** Build resource configuration snapshot for this deployment. */
+        val configuration:
+            CancelDeploymentResponseConfigResourceConfigBuildQueueConfigurationEnum? =
+            null
     ) : SdkResource()
 
     data class CancelDeploymentResponseConfigResourceConfigBuildMachine(
-        /**
-         * Machine type that was used for the build.
-         */
-        val purchaseType: CancelDeploymentResponseConfigResourceConfigBuildMachinePurchaseTypeEnum? = null
+        /** Machine type that was used for the build. */
+        val purchaseType:
+            CancelDeploymentResponseConfigResourceConfigBuildMachinePurchaseTypeEnum? =
+            null
     ) : SdkResource()
 
-    /**
-     * Build resource configuration snapshot for this deployment.
-     */
+    /** Build resource configuration snapshot for this deployment. */
     data class CancelDeploymentResponseConfigResourceConfig(
-        /**
-         * Build resource configuration snapshot for this deployment.
-         */
+        /** Build resource configuration snapshot for this deployment. */
         val buildQueue: CancelDeploymentResponseConfigResourceConfigBuildQueue? = null,
         /**
-         * When elastic concurrency is used for this deployment, a value is set. The value tells the reason where the
-         * setting was coming from. - TEAM_SETTING: Inherited from team settings - PROJECT_SETTING: Inherited from
-         * project settings - SKIP_QUEUE: Manually triggered by user to skip the queues
+         * When elastic concurrency is used for this deployment, a value is set. The value tells the
+         * reason where the setting was coming from. - TEAM_SETTING: Inherited from team settings -
+         * PROJECT_SETTING: Inherited from project settings - SKIP_QUEUE: Manually triggered by user
+         * to skip the queues
          */
-        val elasticConcurrency: CancelDeploymentResponseConfigResourceConfigElasticConcurrencyEnum? = null,
-        val buildMachine: CancelDeploymentResponseConfigResourceConfigBuildMachine? = null
+        val elasticConcurrency:
+            CancelDeploymentResponseConfigResourceConfigElasticConcurrencyEnum? =
+            null,
+        val buildMachine: CancelDeploymentResponseConfigResourceConfigBuildMachine? = null,
     ) : SdkResource()
 
     /**
-     * Since February 2025 the configuration must include snapshot data at the time of deployment creation to capture
-     * properties for the /deployments/:id/config endpoint utilized for displaying Deployment Configuration on the
-     * frontend This is optional because older deployments may not have this data captured
+     * Since February 2025 the configuration must include snapshot data at the time of deployment
+     * creation to capture properties for the /deployments/:id/config endpoint utilized for
+     * displaying Deployment Configuration on the frontend This is optional because older
+     * deployments may not have this data captured
      */
     data class CancelDeploymentResponseConfig(
         val functionMemoryType: CancelDeploymentResponseConfigFunctionMemoryTypeEnum,
@@ -469,16 +418,14 @@ object Deployments {
         @get:JsonInclude val secureComputeFallbackRegion: String?,
         @get:JsonInclude val secureComputePrimaryRegion: String?,
         @JsonProperty("isUsingActiveCPU") val isUsingActiveCpu: Boolean? = null,
-        /**
-         * Build resource configuration snapshot for this deployment.
-         */
+        /** Build resource configuration snapshot for this deployment. */
         val resourceConfig: CancelDeploymentResponseConfigResourceConfig? = null,
-        val version: Double? = null
+        val version: Double? = null,
     ) : SdkResource()
 
     data class CancelDeploymentResponseCronsItem(
         val path: String,
-        val schedule: String
+        val schedule: String,
     ) : SdkResource()
 
     data class CancelDeploymentResponseFunctionsValueAffinity(
@@ -489,7 +436,9 @@ object Deployments {
         val affinity: CancelDeploymentResponseFunctionsValueAffinity? = null,
         val architecture: CancelDeploymentResponseFunctionsValueArchitectureEnum? = null,
         val excludeFiles: String? = null,
-        val experimentalTriggers: List<CancelDeploymentResponseFunctionsValueExperimentalTriggersItem>? = null,
+        val experimentalTriggers:
+            List<CancelDeploymentResponseFunctionsValueExperimentalTriggersItem>? =
+            null,
         val functionFailoverRegions: List<String>? = null,
         val includeFiles: String? = null,
         val maxConcurrency: Double? = null,
@@ -497,48 +446,41 @@ object Deployments {
         val memory: Double? = null,
         val regions: List<String>? = null,
         val runtime: String? = null,
-        val supportsCancellation: Boolean? = null
+        val supportsCancellation: Boolean? = null,
     ) : SdkResource()
 
     data class CancelDeploymentResponseImagesLocalPatternsItem(
         /**
-         * Can be literal or wildcard. Single `*` matches a single path segment. Double `**` matches any number of path
-         * segments.
+         * Can be literal or wildcard. Single `*` matches a single path segment. Double `**` matches
+         * any number of path segments.
          */
         val pathname: String? = null,
-        /**
-         * Can be literal query string such as `?v=1` or empty string meaning no query string.
-         */
-        val search: String? = null
+        /** Can be literal query string such as `?v=1` or empty string meaning no query string. */
+        val search: String? = null,
     ) : SdkResource()
 
     data class CancelDeploymentResponseImagesRemotePatternsItem(
         /**
-         * Can be literal or wildcard. Single `*` matches a single subdomain. Double `**` matches any number of
-         * subdomains.
+         * Can be literal or wildcard. Single `*` matches a single subdomain. Double `**` matches
+         * any number of subdomains.
          */
         val hostname: String,
         /**
-         * Can be literal or wildcard. Single `*` matches a single path segment. Double `**` matches any number of path
-         * segments.
+         * Can be literal or wildcard. Single `*` matches a single path segment. Double `**` matches
+         * any number of path segments.
          */
         val pathname: String? = null,
-        /**
-         * Can be literal port such as `8080` or empty string meaning no port.
-         */
+        /** Can be literal port such as `8080` or empty string meaning no port. */
         val port: String? = null,
-        /**
-         * Must be `http` or `https`.
-         */
+        /** Must be `http` or `https`. */
         val protocol: CancelDeploymentResponseImagesRemotePatternsItemProtocolEnum? = null,
-        /**
-         * Can be literal query string such as `?v=1` or empty string meaning no query string.
-         */
-        val search: String? = null
+        /** Can be literal query string such as `?v=1` or empty string meaning no query string. */
+        val search: String? = null,
     ) : SdkResource()
 
     data class CancelDeploymentResponseImages(
-        val contentDispositionType: CancelDeploymentResponseImagesContentDispositionTypeEnum? = null,
+        val contentDispositionType: CancelDeploymentResponseImagesContentDispositionTypeEnum? =
+            null,
         val contentSecurityPolicy: String? = null,
         @JsonProperty("dangerouslyAllowSVG") val dangerouslyAllowSvg: Boolean? = null,
         val domains: List<String>? = null,
@@ -547,7 +489,7 @@ object Deployments {
         @JsonProperty("minimumCacheTTL") val minimumCacheTtl: Double? = null,
         val qualities: List<Double>? = null,
         val remotePatterns: List<CancelDeploymentResponseImagesRemotePatternsItem>? = null,
-        val sizes: List<Double>? = null
+        val sizes: List<Double>? = null,
     ) : SdkResource()
 
     data class CancelDeploymentResponseIntegrations(
@@ -556,39 +498,34 @@ object Deployments {
         val claimedAt: Double? = null,
         val completedAt: Double? = null,
         val skippedAt: Double? = null,
-        val skippedBy: String? = null
+        val skippedBy: String? = null,
     ) : SdkResource()
 
     data class CancelDeploymentResponseLambdasItemOutputItem(
         val functionName: String,
-        val path: String
+        val path: String,
     ) : SdkResource()
 
-    /**
-     * A partial representation of a Build used by the deployment endpoint.
-     */
+    /** A partial representation of a Build used by the deployment endpoint. */
     data class CancelDeploymentResponseLambdasItem(
         val id: String,
         val output: List<CancelDeploymentResponseLambdasItemOutputItem>,
         val createdAt: Double? = null,
         val entrypoint: String? = null,
         val readyState: CancelDeploymentResponseLambdasItemReadyStateEnum? = null,
-        val readyStateAt: Double? = null
+        val readyStateAt: Double? = null,
     ) : SdkResource()
 
     /**
-     * Present when deployment was created with manual provisioning enabled, either explicitly or via the experimental
-     * BYOC git flow. The deployment stays in INITIALIZING until /continue is called.
+     * Present when deployment was created with manual provisioning enabled, either explicitly or
+     * via the experimental BYOC git flow. The deployment stays in INITIALIZING until /continue is
+     * called.
      */
     data class CancelDeploymentResponseManualProvisioning(
-        /**
-         * Current provisioning state
-         */
+        /** Current provisioning state */
         val state: CancelDeploymentResponseManualProvisioningStateEnum,
-        /**
-         * Timestamp when manual provisioning completed
-         */
-        val completedAt: Double? = null
+        /** Timestamp when manual provisioning completed */
+        val completedAt: Double? = null,
     ) : SdkResource()
 
     data class CancelDeploymentResponseOidcTokenClaims(
@@ -604,227 +541,196 @@ object Deployments {
         @JsonProperty("custom_environment_id") val customEnvironmentId: String? = null,
         @JsonProperty("deployment_id") val deploymentId: String? = null,
         @JsonProperty("mfe_group_ids") val mfeGroupIds: List<String>? = null,
-        val plan: String? = null
+        val plan: String? = null,
     ) : SdkResource()
 
-    /**
-     * The user on the external platform who triggered the deployment.
-     */
+    /** The user on the external platform who triggered the deployment. */
     data class CancelDeploymentResponsePlatformCreator(
-        /**
-         * Display name of the platform user.
-         */
+        /** Display name of the platform user. */
         val name: String,
-        /**
-         * URL of the platform user's avatar image.
-         */
-        val avatar: String? = null
+        /** URL of the platform user's avatar image. */
+        val avatar: String? = null,
     ) : SdkResource()
 
-    /**
-     * Reference back to the entity on the platform that initiated the deployment.
-     */
+    /** Reference back to the entity on the platform that initiated the deployment. */
     data class CancelDeploymentResponsePlatformOrigin(
-        /**
-         * Whether the value is an opaque identifier or a URL.
-         */
+        /** Whether the value is an opaque identifier or a URL. */
         val type: CancelDeploymentResponsePlatformOriginTypeEnum,
-        /**
-         * The identifier or URL pointing to the originating entity.
-         */
-        val value: String
+        /** The identifier or URL pointing to the originating entity. */
+        val value: String,
     ) : SdkResource()
 
-    /**
-     * The external platform that created the deployment (e.g. its display name).
-     */
+    /** The external platform that created the deployment (e.g. its display name). */
     data class CancelDeploymentResponsePlatformSource(
-        /**
-         * Display name of the platform.
-         */
+        /** Display name of the platform. */
         val name: String
     ) : SdkResource()
 
     /**
-     * Metadata about the source platform that triggered the deployment. Allows us to map a deployment back to a
-     * platform (e.g. the chat that created it)
+     * Metadata about the source platform that triggered the deployment. Allows us to map a
+     * deployment back to a platform (e.g. the chat that created it)
      */
     data class CancelDeploymentResponsePlatform(
-        /**
-         * The user on the external platform who triggered the deployment.
-         */
+        /** The user on the external platform who triggered the deployment. */
         val creator: CancelDeploymentResponsePlatformCreator,
-        /**
-         * Reference back to the entity on the platform that initiated the deployment.
-         */
+        /** Reference back to the entity on the platform that initiated the deployment. */
         val origin: CancelDeploymentResponsePlatformOrigin,
-        /**
-         * The external platform that created the deployment (e.g. its display name).
-         */
+        /** The external platform that created the deployment (e.g. its display name). */
         val source: CancelDeploymentResponsePlatformSource,
-        /**
-         * Arbitrary key-value metadata provided by the platform.
-         */
-        val meta: Map<String, String>? = null
+        /** Arbitrary key-value metadata provided by the platform. */
+        val meta: Map<String, String>? = null,
     ) : SdkResource()
 
-    /**
-     * The public project information associated with the deployment.
-     */
+    /** The public project information associated with the deployment. */
     data class CancelDeploymentResponseProject(
         val id: String,
         val name: String,
-        val framework: String? = null
+        val framework: String? = null,
     ) : SdkResource()
 
     /**
-     * Build machine configuration recorded for this deployment's build. See {@link DeploymentBuildMachine}. Distinct
-     * from the team/user `resourceConfig.buildMachine`, which only carries `default`.
+     * Build machine configuration recorded for this deployment's build. See {@link
+     * DeploymentBuildMachine}. Distinct from the team/user `resourceConfig.buildMachine`, which
+     * only carries `default`.
      */
     data class CancelDeploymentResponseResourceConfigBuildMachine(
         /**
-         * Number of cores the build machine ran with. Set at dispatch time once the build lands on a hive.
+         * Number of cores the build machine ran with. Set at dispatch time once the build lands on
+         * a hive.
          */
         val cores: Double? = null,
         /**
-         * The build machine tier included with the customer's plan. For most customers this is standard; enhanced
-         * entitlements include enhanced, while `none` means every build is billed at its purchase type.
+         * The build machine tier included with the customer's plan. For most customers this is
+         * standard; enhanced entitlements include enhanced, while `none` means every build is
+         * billed at its purchase type.
          */
-        val defaultPurchaseType: CancelDeploymentResponseResourceConfigBuildMachineDefaultPurchaseTypeEnum? = null,
+        val defaultPurchaseType:
+            CancelDeploymentResponseResourceConfigBuildMachineDefaultPurchaseTypeEnum? =
+            null,
         /**
          * Whether the build ran on a fixed or elastic machine. Used to drive billing for the build.
          */
-        val machineSelectionType: CancelDeploymentResponseResourceConfigBuildMachineMachineSelectionTypeEnum? = null,
+        val machineSelectionType:
+            CancelDeploymentResponseResourceConfigBuildMachineMachineSelectionTypeEnum? =
+            null,
         /**
-         * Memory, in MiB, the build machine ran with. Set at dispatch time once the build lands on a hive.
+         * Memory, in MiB, the build machine ran with. Set at dispatch time once the build lands on
+         * a hive.
          */
         val memory: Double? = null,
         /**
-         * Machine type which was purchased/selected for this build. `basic` is the 2vCPU tier, recorded on the
-         * deployment so the build pipeline can detect a basic build without consulting the project.
+         * Machine type which was purchased/selected for this build. `basic` is the 2vCPU tier,
+         * recorded on the deployment so the build pipeline can detect a basic build without
+         * consulting the project.
          */
-        val purchaseType: CancelDeploymentResponseResourceConfigBuildMachinePurchaseTypeEnum? = null,
+        val purchaseType: CancelDeploymentResponseResourceConfigBuildMachinePurchaseTypeEnum? =
+            null,
         /**
-         * The setting which selected the build machine when the deployment was created. Frozen here so later project or
-         * team changes do not rewrite its history.
+         * The setting which selected the build machine when the deployment was created. Frozen here
+         * so later project or team changes do not rewrite its history.
          */
-        val selectionSource: CancelDeploymentResponseResourceConfigBuildMachineSelectionSourceEnum? = null
+        val selectionSource:
+            CancelDeploymentResponseResourceConfigBuildMachineSelectionSourceEnum? =
+            null,
     ) : SdkResource()
 
     data class CancelDeploymentResponseResourceConfig(
         /**
-         * Build machine configuration recorded for this deployment's build. See {@link DeploymentBuildMachine}.
-         * Distinct from the team/user `resourceConfig.buildMachine`, which only carries `default`.
+         * Build machine configuration recorded for this deployment's build. See {@link
+         * DeploymentBuildMachine}. Distinct from the team/user `resourceConfig.buildMachine`, which
+         * only carries `default`.
          */
         val buildMachine: CancelDeploymentResponseResourceConfigBuildMachine? = null
     ) : SdkResource()
 
-    /**
-     * NSNB Blocked metadata
-     */
+    /** NSNB Blocked metadata */
     data class CancelDeploymentResponseSeatBlock(
         /**
-         * The NSNB decision code for the seat block. Future change: We should consolidate block types.
+         * The NSNB decision code for the seat block. Future change: We should consolidate block
+         * types.
          */
         val blockCode: CancelDeploymentResponseSeatBlockBlockCodeEnum,
-        /**
-         * The git provider type associated with gitUserId.
-         */
+        /** The git provider type associated with gitUserId. */
         val gitProvider: CancelDeploymentResponseSeatBlockGitProviderEnum? = null,
         val gitUserId: CancelDeploymentResponseSeatBlockGitUserId? = null,
         /**
-         * Determines if the user was verified during the block. In the git integration case, the commit sender was the
-         * author.
+         * Determines if the user was verified during the block. In the git integration case, the
+         * commit sender was the author.
          */
         val isVerified: Boolean? = null,
-        /**
-         * The blocked vercel user ID.
-         */
-        val userId: String? = null
+        /** The blocked vercel user ID. */
+        val userId: String? = null,
     ) : SdkResource()
 
-    /**
-     * The team that owns the deployment if any
-     */
+    /** The team that owns the deployment if any */
     data class CancelDeploymentResponseTeam(
         val id: String,
         val name: String,
         val slug: String,
-        val avatar: String? = null
+        val avatar: String? = null,
     ) : SdkResource()
 
     /**
-     * Returns the updated deployment object with `readyState` set to `CANCELED`. The build has been stopped and this
-     * action is irreversible.
+     * Returns the updated deployment object with `readyState` set to `CANCELED`. The build has been
+     * stopped and this action is irreversible.
      */
     class CancelDeploymentResponse(
         /**
-         * A boolean that will be true when the aliases from the alias property were assigned successfully
+         * A boolean that will be true when the aliases from the alias property were assigned
+         * successfully
          */
         val aliasAssigned: Boolean,
         val bootedAt: Double,
         val build: CancelDeploymentResponseBuild,
         val buildingAt: Double,
         val buildSkipped: Boolean,
-        /**
-         * A number containing the date when the deployment was created in milliseconds
-         */
+        /** A number containing the date when the deployment was created in milliseconds */
         val createdAt: Double,
         val createdIn: String,
-        /**
-         * Information about the deployment creator
-         */
+        /** Information about the deployment creator */
         val creator: CancelDeploymentResponseCreator,
         val duration: CancelDeploymentResponseDuration,
         val env: List<String>,
-        /**
-         * A string holding the unique ID of the deployment
-         */
+        /** A string holding the unique ID of the deployment */
         val id: String,
         @get:JsonInclude val inspectorUrl: String?,
         val isInConcurrentBuildsQueue: Boolean,
         val isInSystemBuildsQueue: Boolean,
         val meta: Map<String, String>,
         /**
-         * The name of the project associated with the deployment at the time that the deployment was created
+         * The name of the project associated with the deployment at the time that the deployment
+         * was created
          */
         val name: String,
         val ownerId: String,
         val plan: CancelDeploymentResponsePlanEnum,
         val projectId: String,
         val projectSettings: CancelDeploymentResponseProjectSettings,
-        /**
-         * A boolean representing if the deployment is public or not. By default this is `false`
-         */
+        /** A boolean representing if the deployment is public or not. By default this is `false` */
         val public: Boolean,
         /**
-         * The state of the deployment depending on the process of deploying, or if it is ready or in an error state
+         * The state of the deployment depending on the process of deploying, or if it is ready or
+         * in an error state
          */
         val readyState: CancelDeploymentResponseReadyStateEnum,
-        /**
-         * The regions the deployment exists in
-         */
+        /** The regions the deployment exists in */
         val regions: List<String>,
         @get:JsonInclude val routes: List<CancelDeploymentResponseRoutesItem>?,
         val status: CancelDeploymentResponseStatusEnum,
         val type: CancelDeploymentResponseTypeEnum,
-        /**
-         * A string with the unique URL of the deployment
-         */
+        /** A string with the unique URL of the deployment */
         val url: String,
-        /**
-         * The platform version that was used to create the deployment.
-         */
+        /** The platform version that was used to create the deployment. */
         val version: Long,
         /**
-         * A list of all the aliases (default aliases, staging aliases and production aliases) that were assigned upon
-         * deployment creation
+         * A list of all the aliases (default aliases, staging aliases and production aliases) that
+         * were assigned upon deployment creation
          */
         val alias: List<String>? = null,
         val aliasAssignedAt: CancelDeploymentResponseAliasAssignedAt? = null,
         /**
-         * An object that will contain a `code` and a `message` when the aliasing fails, otherwise the value will be
-         * `null`
+         * An object that will contain a `code` and a `message` when the aliasing fails, otherwise
+         * the value will be `null`
          */
         val aliasError: CancelDeploymentResponseAliasError? = null,
         val aliasFinal: String? = null,
@@ -832,19 +738,15 @@ object Deployments {
         val alwaysRefuseToBuild: Boolean? = null,
         val atproto: CancelDeploymentResponseAtproto? = null,
         /**
-         * Attribution metadata for the deployment, linking commit author to git and Vercel users. Only populated when
-         * the `enable-deployment-attribution` flag is enabled.
+         * Attribution metadata for the deployment, linking commit author to git and Vercel users.
+         * Only populated when the `enable-deployment-attribution` flag is enabled.
          */
         val attribution: CancelDeploymentResponseAttribution? = null,
-        /**
-         * applies to custom domains only, defaults to `true`
-         */
+        /** applies to custom domains only, defaults to `true` */
         val autoAssignCustomDomains: Boolean? = null,
         val automaticAliases: List<String>? = null,
         val buildArtifactUrls: List<String>? = null,
-        /**
-         * Since April 2025 it necessary for On-Demand Concurrency Minutes calculation
-         */
+        /** Since April 2025 it necessary for On-Demand Concurrency Minutes calculation */
         val buildContainerFinishedAt: Double? = null,
         val buildErrorAt: Double? = null,
         val builds: List<CancelDeploymentResponseBuildsItem>? = null,
@@ -853,9 +755,10 @@ object Deployments {
         val checksConclusion: CancelDeploymentResponseChecksConclusionEnum? = null,
         val checksState: CancelDeploymentResponseChecksStateEnum? = null,
         /**
-         * Since February 2025 the configuration must include snapshot data at the time of deployment creation to
-         * capture properties for the /deployments/:id/config endpoint utilized for displaying Deployment Configuration
-         * on the frontend This is optional because older deployments may not have this data captured
+         * Since February 2025 the configuration must include snapshot data at the time of
+         * deployment creation to capture properties for the /deployments/:id/config endpoint
+         * utilized for displaying Deployment Configuration on the frontend This is optional because
+         * older deployments may not have this data captured
          */
         val config: CancelDeploymentResponseConfig? = null,
         val connectBuildsEnabled: Boolean? = null,
@@ -866,9 +769,7 @@ object Deployments {
          * Computed field that is only available for deployments with a microfrontend configuration.
          */
         val defaultRoute: String? = null,
-        /**
-         * A number containing the date when the deployment was deleted at milliseconds
-         */
+        /** A number containing the date when the deployment was deleted at milliseconds */
         val deletedAt: Double? = null,
         val errorCode: String? = null,
         val errorLink: String? = null,
@@ -882,346 +783,250 @@ object Deployments {
         val initReadyAt: Double? = null,
         val integrations: CancelDeploymentResponseIntegrations? = null,
         val isFirstBranchDeployment: Boolean? = null,
-        /**
-         * Whether this deployment completed through the instant static fast path.
-         */
+        /** Whether this deployment completed through the instant static fast path. */
         val isInstantStatic: Boolean? = null,
         val lambdas: List<CancelDeploymentResponseLambdasItem>? = null,
         /**
-         * Present when deployment was created with manual provisioning enabled, either explicitly or via the
-         * experimental BYOC git flow. The deployment stays in INITIALIZING until /continue is called.
+         * Present when deployment was created with manual provisioning enabled, either explicitly
+         * or via the experimental BYOC git flow. The deployment stays in INITIALIZING until
+         * /continue is called.
          */
         val manualProvisioning: CancelDeploymentResponseManualProvisioning? = null,
         val microfrontends: CancelDeploymentResponseMicrofrontends? = null,
         val monorepoManager: String? = null,
-        /**
-         * If set it overrides the `projectSettings.nodeVersion` for this deployment.
-         */
+        /** If set it overrides the `projectSettings.nodeVersion` for this deployment. */
         val nodeVersion: CancelDeploymentResponseNodeVersionEnum? = null,
         val oidcTokenClaims: CancelDeploymentResponseOidcTokenClaims? = null,
         val oomReport: CancelDeploymentResponseOomReportEnum? = null,
         val originCacheRegion: String? = null,
         /**
-         * Since November 2023 this field defines a Secure Compute network that will only be used to deploy passive
-         * lambdas to (as in passiveRegions)
+         * Since November 2023 this field defines a Secure Compute network that will only be used to
+         * deploy passive lambdas to (as in passiveRegions)
          */
         val passiveConnectConfigurationId: String? = null,
         /**
-         * Since November 2023 this field defines a set of regions that we will deploy the lambda to passively Lambdas
-         * will be deployed to these regions but only invoked if all of the primary `regions` are marked as out of
-         * service
+         * Since November 2023 this field defines a set of regions that we will deploy the lambda to
+         * passively Lambdas will be deployed to these regions but only invoked if all of the
+         * primary `regions` are marked as out of service
          */
         val passiveRegions: List<String>? = null,
         /**
-         * Metadata about the source platform that triggered the deployment. Allows us to map a deployment back to a
-         * platform (e.g. the chat that created it)
+         * Metadata about the source platform that triggered the deployment. Allows us to map a
+         * deployment back to a platform (e.g. the chat that created it)
          */
         val platform: CancelDeploymentResponsePlatform? = null,
         val prebuilt: Boolean? = null,
-        /**
-         * Whether or not preview comments are enabled for the deployment
-         */
+        /** Whether or not preview comments are enabled for the deployment */
         val previewCommentsEnabled: Boolean? = null,
-        /**
-         * The public project information associated with the deployment.
-         */
+        /** The public project information associated with the deployment. */
         val project: CancelDeploymentResponseProject? = null,
         val ready: Double? = null,
         val readyStateReason: String? = null,
         /**
-         * Substate of deployment when readyState is 'READY' Tracks whether or not deployment has seen production
-         * traffic: - STAGED: never seen production traffic - ROLLING: in the process of having production traffic
-         * gradually transitioned. - PROMOTED: has seen production traffic
+         * Substate of deployment when readyState is 'READY' Tracks whether or not deployment has
+         * seen production traffic: - STAGED: never seen production traffic - ROLLING: in the
+         * process of having production traffic gradually transitioned. - PROMOTED: has seen
+         * production traffic
          */
         val readySubstate: CancelDeploymentResponseReadySubstateEnum? = null,
         val resourceConfig: CancelDeploymentResponseResourceConfig? = null,
-        /**
-         * NSNB Blocked metadata
-         */
+        /** NSNB Blocked metadata */
         val seatBlock: CancelDeploymentResponseSeatBlock? = null,
         /**
-         * Services detected during build from vercel.json experimentalServices or auto-detected from project structure.
-         * Used to inject service URLs as environment variables at runtime.
+         * Services detected during build from vercel.json experimentalServices or auto-detected
+         * from project structure. Used to inject service URLs as environment variables at runtime.
          */
         val services: List<CancelDeploymentResponseServicesItem>? = null,
-        /**
-         * flag to indicate if the deployment was deleted by retention policy
-         */
+        /** flag to indicate if the deployment was deleted by retention policy */
         val softDeletedByRetention: Boolean? = null,
         /**
-         * Where was the deployment created from. Best-effort guess for metrics only — not authoritative; do not gate
-         * behavior on it.
+         * Where was the deployment created from. Best-effort guess for metrics only — not
+         * authoritative; do not gate behavior on it.
          */
         val source: CancelDeploymentResponseSourceEnum? = null,
         /**
-         * If defined, either `staging` if a staging alias in the format `<project>.<team>.now.sh` was assigned upon
-         * creation, or `production` if the aliases from `alias` were assigned. `null` value indicates the "preview"
-         * deployment.
+         * If defined, either `staging` if a staging alias in the format `<project>.<team>.now.sh`
+         * was assigned upon creation, or `production` if the aliases from `alias` were assigned.
+         * `null` value indicates the "preview" deployment.
          */
         val target: CancelDeploymentResponseTargetEnum? = null,
-        /**
-         * The team that owns the deployment if any
-         */
+        /** The team that owns the deployment if any */
         val team: CancelDeploymentResponseTeam? = null,
         val ttyBuildLogs: Boolean? = null,
-        /**
-         * A number containing the date when the deployment was undeleted at milliseconds
-         */
+        /** A number containing the date when the deployment was undeleted at milliseconds */
         val undeletedAt: Double? = null,
-        /**
-         * An array of domains that were provided by the user when creating the Deployment.
-         */
+        /** An array of domains that were provided by the user when creating the Deployment. */
         val userAliases: List<String>? = null,
         /**
-         * Since January 2025 User-configured deployment ID for skew protection with pre-built deployments. This is set
-         * when users configure a custom deploymentId in their next.config.js file. This allows Next.js to use skew
-         * protection even when deployments are pre-built outside of Vercel's build system.
+         * Since January 2025 User-configured deployment ID for skew protection with pre-built
+         * deployments. This is set when users configure a custom deploymentId in their
+         * next.config.js file. This allows Next.js to use skew protection even when deployments are
+         * pre-built outside of Vercel's build system.
          */
-        val userConfiguredDeploymentId: String? = null
+        val userConfiguredDeploymentId: String? = null,
     ) : SdkResource()
 
-    /**
-     * Metadata information of the deployment creator.
-     */
+    /** Metadata information of the deployment creator. */
     data class GetDeploymentsResponseDeploymentsItemCreator(
         /**
-         * Stable creator id across principal types. This may be a user ID, an app ID, an integration configuration ID,
-         * or `system`.
+         * Stable creator id across principal types. This may be a user ID, an app ID, an
+         * integration configuration ID, or `system`.
          */
         val uid: String,
-        /**
-         * The email address of the user.
-         */
+        /** The email address of the user. */
         val email: String? = null,
-        /**
-         * The GitHub login of the user.
-         */
+        /** The GitHub login of the user. */
         val githubLogin: String? = null,
-        /**
-         * The GitLab login of the user.
-         */
+        /** The GitLab login of the user. */
         val gitlabLogin: String? = null,
         /**
-         * Principal type of the deployment creator. Defaults to `"user"` if absent (legacy deployments created before
-         * principal attribution was recorded).
+         * Principal type of the deployment creator. Defaults to `"user"` if absent (legacy
+         * deployments created before principal attribution was recorded).
          */
         val type: GetDeploymentsResponseDeploymentsItemCreatorTypeEnum? = null,
-        /**
-         * The username of the user.
-         */
-        val username: String? = null
+        /** The username of the user. */
+        val username: String? = null,
     ) : SdkResource()
 
-    /**
-     * An error object in case aliasing of the deployment failed.
-     */
+    /** An error object in case aliasing of the deployment failed. */
     data class GetDeploymentsResponseDeploymentsItemAliasError(
         val code: String,
-        val message: String
+        val message: String,
     ) : SdkResource()
 
-    /**
-     * Commit metadata from the git commit author
-     */
+    /** Commit metadata from the git commit author */
     data class GetDeploymentsResponseDeploymentsItemAttributionCommitMeta(
-        /**
-         * Email from git commit author
-         */
+        /** Email from git commit author */
         val email: String? = null,
-        /**
-         * Whether the commit was signed/verified (GitHub only, others return undefined)
-         */
+        /** Whether the commit was signed/verified (GitHub only, others return undefined) */
         val isVerified: Boolean? = null,
-        /**
-         * Name from git commit author
-         */
-        val name: String? = null
+        /** Name from git commit author */
+        val name: String? = null,
     ) : SdkResource()
 
-    /**
-     * Git provider user associated with the commit author email (only set if resolved)
-     */
+    /** Git provider user associated with the commit author email (only set if resolved) */
     data class GetDeploymentsResponseDeploymentsItemAttributionGitUser(
         val id: GetDeploymentsResponseDeploymentsItemAttributionGitUserId,
-        /**
-         * Git provider username/login
-         */
+        /** Git provider username/login */
         val login: String,
-        /**
-         * The git provider (github, gitlab, bitbucket)
-         */
+        /** The git provider (github, gitlab, bitbucket) */
         val provider: String? = null,
-        /**
-         * User type
-         */
-        val type: String? = null
+        /** User type */
+        val type: String? = null,
     ) : SdkResource()
 
-    /**
-     * Vercel user linked to the git provider account (only set if resolved)
-     */
+    /** Vercel user linked to the git provider account (only set if resolved) */
     data class GetDeploymentsResponseDeploymentsItemAttributionVercelUser(
-        /**
-         * Vercel user ID
-         */
+        /** Vercel user ID */
         val id: String,
-        /**
-         * Vercel username
-         */
+        /** Vercel username */
         val username: String,
-        /**
-         * Team roles at time of deployment
-         */
-        val teamRoles: List<String>? = null
+        /** Team roles at time of deployment */
+        val teamRoles: List<String>? = null,
     ) : SdkResource()
 
-    /**
-     * Commit attribution metadata
-     */
+    /** Commit attribution metadata */
     data class GetDeploymentsResponseDeploymentsItemAttribution(
-        /**
-         * Commit metadata from the git commit author
-         */
+        /** Commit metadata from the git commit author */
         val commitMeta: GetDeploymentsResponseDeploymentsItemAttributionCommitMeta? = null,
-        /**
-         * Git provider user associated with the commit author email (only set if resolved)
-         */
+        /** Git provider user associated with the commit author email (only set if resolved) */
         val gitUser: GetDeploymentsResponseDeploymentsItemAttributionGitUser? = null,
-        /**
-         * Vercel user linked to the git provider account (only set if resolved)
-         */
-        val vercelUser: GetDeploymentsResponseDeploymentsItemAttributionVercelUser? = null
+        /** Vercel user linked to the git provider account (only set if resolved) */
+        val vercelUser: GetDeploymentsResponseDeploymentsItemAttributionVercelUser? = null,
     ) : SdkResource()
 
     /**
-     * Detailed information about v2 deployment checks. Includes information about blocked workflows in the deployment
-     * lifecycle.
+     * Detailed information about v2 deployment checks. Includes information about blocked workflows
+     * in the deployment lifecycle.
      */
     data class GetDeploymentsResponseDeploymentsItemChecksDeploymentAlias(
         val startedAt: Double,
         val state: GetDeploymentsResponseDeploymentsItemChecksDeploymentAliasStateEnum,
-        val completedAt: Double? = null
+        val completedAt: Double? = null,
     ) : SdkResource()
 
     /**
-     * Detailed information about v2 deployment checks. Includes information about blocked workflows in the deployment
-     * lifecycle.
+     * Detailed information about v2 deployment checks. Includes information about blocked workflows
+     * in the deployment lifecycle.
      */
     data class GetDeploymentsResponseDeploymentsItemChecks(
         /**
-         * Detailed information about v2 deployment checks. Includes information about blocked workflows in the
-         * deployment lifecycle.
+         * Detailed information about v2 deployment checks. Includes information about blocked
+         * workflows in the deployment lifecycle.
          */
         @JsonProperty("deployment-alias")
         val deploymentAlias: GetDeploymentsResponseDeploymentsItemChecksDeploymentAlias
     ) : SdkResource()
 
-    /**
-     * The custom environment used for this deployment, if any
-     */
+    /** The custom environment used for this deployment, if any */
     data class GetDeploymentsResponseDeploymentsItemCustomEnvironment(
         val id: String,
-        val slug: String? = null
+        val slug: String? = null,
     ) : SdkResource()
 
     data class GetDeploymentsResponseDeploymentsItemManualProvisioning(
-        /**
-         * Current provisioning state
-         */
+        /** Current provisioning state */
         val state: GetDeploymentsResponseDeploymentsItemManualProvisioningStateEnum,
-        /**
-         * Timestamp when manual provisioning completed
-         */
-        val completedAt: Double? = null
+        /** Timestamp when manual provisioning completed */
+        val completedAt: Double? = null,
     ) : SdkResource()
 
-    /**
-     * The user on the external platform who triggered the deployment.
-     */
+    /** The user on the external platform who triggered the deployment. */
     data class GetDeploymentsResponseDeploymentsItemPlatformCreator(
-        /**
-         * Display name of the platform user.
-         */
+        /** Display name of the platform user. */
         val name: String,
-        /**
-         * URL of the platform user's avatar image.
-         */
-        val avatar: String? = null
+        /** URL of the platform user's avatar image. */
+        val avatar: String? = null,
     ) : SdkResource()
 
-    /**
-     * Reference back to the entity on the platform that initiated the deployment.
-     */
+    /** Reference back to the entity on the platform that initiated the deployment. */
     data class GetDeploymentsResponseDeploymentsItemPlatformOrigin(
-        /**
-         * Whether the value is an opaque identifier or a URL.
-         */
+        /** Whether the value is an opaque identifier or a URL. */
         val type: GetDeploymentsResponseDeploymentsItemPlatformOriginTypeEnum,
-        /**
-         * The identifier or URL pointing to the originating entity.
-         */
-        val value: String
+        /** The identifier or URL pointing to the originating entity. */
+        val value: String,
     ) : SdkResource()
 
-    /**
-     * The external platform that created the deployment (e.g. its display name).
-     */
+    /** The external platform that created the deployment (e.g. its display name). */
     data class GetDeploymentsResponseDeploymentsItemPlatformSource(
-        /**
-         * Display name of the platform.
-         */
+        /** Display name of the platform. */
         val name: String
     ) : SdkResource()
 
-    /**
-     * Metadata about the source platform that triggered the deployment.
-     */
+    /** Metadata about the source platform that triggered the deployment. */
     data class GetDeploymentsResponseDeploymentsItemPlatform(
-        /**
-         * The user on the external platform who triggered the deployment.
-         */
+        /** The user on the external platform who triggered the deployment. */
         val creator: GetDeploymentsResponseDeploymentsItemPlatformCreator,
-        /**
-         * Reference back to the entity on the platform that initiated the deployment.
-         */
+        /** Reference back to the entity on the platform that initiated the deployment. */
         val origin: GetDeploymentsResponseDeploymentsItemPlatformOrigin,
-        /**
-         * The external platform that created the deployment (e.g. its display name).
-         */
+        /** The external platform that created the deployment (e.g. its display name). */
         val source: GetDeploymentsResponseDeploymentsItemPlatformSource,
-        /**
-         * Arbitrary key-value metadata provided by the platform.
-         */
-        val meta: Map<String, String>? = null
+        /** Arbitrary key-value metadata provided by the platform. */
+        val meta: Map<String, String>? = null,
     ) : SdkResource()
 
-    /**
-     * Since June '23
-     */
+    /** Since June '23 */
     data class GetDeploymentsResponseDeploymentsItemProjectSettingsGitComments(
-        /**
-         * Whether the Vercel bot should comment on commits
-         */
+        /** Whether the Vercel bot should comment on commits */
         val onCommit: Boolean,
-        /**
-         * Whether the Vercel bot should comment on PRs
-         */
-        val onPullRequest: Boolean
+        /** Whether the Vercel bot should comment on PRs */
+        val onPullRequest: Boolean,
     ) : SdkResource()
 
     data class GetDeploymentsResponseDeploymentsItemProjectSettingsSpeedInsights(
         val id: String,
         val canceledAt: Double? = null,
         /**
-         * When the first free (not Speed Insights Plus) production data point was observed, in ms. Set once by
-         * subscriber-analytics-events; projects that already had data before this field shipped get it backfilled on
-         * their next batch, so it reads "first free data point observed", not necessarily "first ever".
+         * When the first free (not Speed Insights Plus) production data point was observed, in ms.
+         * Set once by subscriber-analytics-events; projects that already had data before this field
+         * shipped get it backfilled on their next batch, so it reads "first free data point
+         * observed", not necessarily "first ever".
          */
         val dataReceivedAt: Double? = null,
         val disabledAt: Double? = null,
         val enabledAt: Double? = null,
         val hasData: Boolean? = null,
-        val paidAt: Double? = null
+        val paidAt: Double? = null,
     ) : SdkResource()
 
     data class GetDeploymentsResponseDeploymentsItemProjectSettingsWebAnalytics(
@@ -1229,12 +1034,10 @@ object Deployments {
         val canceledAt: Double? = null,
         val disabledAt: Double? = null,
         val enabledAt: Double? = null,
-        val hasData: Boolean? = null
+        val hasData: Boolean? = null,
     ) : SdkResource()
 
-    /**
-     * The project settings which was used for this deployment
-     */
+    /** The project settings which was used for this deployment */
     data class GetDeploymentsResponseDeploymentsItemProjectSettings(
         val buildCommand: String? = null,
         val commandForIgnoringBuildStep: String? = null,
@@ -1242,229 +1045,154 @@ object Deployments {
         val customerSupportCodeVisibility: Boolean? = null,
         val devCommand: String? = null,
         val framework: GetDeploymentsResponseDeploymentsItemProjectSettingsFrameworkEnum? = null,
-        /**
-         * Since June '23
-         */
+        /** Since June '23 */
         val gitComments: GetDeploymentsResponseDeploymentsItemProjectSettingsGitComments? = null,
         val gitForkProtection: Boolean? = null,
         @JsonProperty("gitLFS") val gitLfs: Boolean? = null,
         val installCommand: String? = null,
-        val nodeVersion: GetDeploymentsResponseDeploymentsItemProjectSettingsNodeVersionEnum? = null,
+        val nodeVersion: GetDeploymentsResponseDeploymentsItemProjectSettingsNodeVersionEnum? =
+            null,
         val outputDirectory: String? = null,
         val rootDirectory: String? = null,
         val skipGitConnectDuringLink: Boolean? = null,
         val sourceFilesOutsideRootDirectory: Boolean? = null,
-        val speedInsights: GetDeploymentsResponseDeploymentsItemProjectSettingsSpeedInsights? = null,
-        val webAnalytics: GetDeploymentsResponseDeploymentsItemProjectSettingsWebAnalytics? = null
+        val speedInsights: GetDeploymentsResponseDeploymentsItemProjectSettingsSpeedInsights? =
+            null,
+        val webAnalytics: GetDeploymentsResponseDeploymentsItemProjectSettingsWebAnalytics? = null,
     ) : SdkResource()
 
-    /**
-     * NSNB Blocked metadata
-     */
+    /** NSNB Blocked metadata */
     data class GetDeploymentsResponseDeploymentsItemSeatBlock(
         /**
-         * The NSNB decision code for the seat block. Future change: We should consolidate block types.
+         * The NSNB decision code for the seat block. Future change: We should consolidate block
+         * types.
          */
         val blockCode: GetDeploymentsResponseDeploymentsItemSeatBlockBlockCodeEnum,
-        /**
-         * The git provider type associated with gitUserId.
-         */
+        /** The git provider type associated with gitUserId. */
         val gitProvider: GetDeploymentsResponseDeploymentsItemSeatBlockGitProviderEnum? = null,
         val gitUserId: GetDeploymentsResponseDeploymentsItemSeatBlockGitUserId? = null,
         /**
-         * Determines if the user was verified during the block. In the git integration case, the commit sender was the
-         * author.
+         * Determines if the user was verified during the block. In the git integration case, the
+         * commit sender was the author.
          */
         val isVerified: Boolean? = null,
-        /**
-         * The blocked vercel user ID.
-         */
-        val userId: String? = null
+        /** The blocked vercel user ID. */
+        val userId: String? = null,
     ) : SdkResource()
 
     class GetDeploymentsResponseDeploymentsItem(
-        /**
-         * Timestamp of when the deployment got created.
-         */
+        /** Timestamp of when the deployment got created. */
         val created: Double,
         val createdAt: Double,
-        /**
-         * Metadata information of the deployment creator.
-         */
+        /** Metadata information of the deployment creator. */
         val creator: GetDeploymentsResponseDeploymentsItemCreator,
-        /**
-         * Vercel URL to inspect the deployment.
-         */
+        /** Vercel URL to inspect the deployment. */
         @get:JsonInclude val inspectorUrl: String?,
-        /**
-         * The name of the deployment.
-         */
+        /** The name of the deployment. */
         val name: String,
-        /**
-         * The project ID of the deployment
-         */
+        /** The project ID of the deployment */
         val projectId: String,
         val readyState: GetDeploymentsResponseDeploymentsItemReadyStateEnum,
-        /**
-         * The type of the deployment.
-         */
+        /** The type of the deployment. */
         val type: GetDeploymentsResponseDeploymentsItemTypeEnum,
-        /**
-         * The unique identifier of the deployment.
-         */
+        /** The unique identifier of the deployment. */
         val uid: String,
-        /**
-         * The URL of the deployment.
-         */
+        /** The URL of the deployment. */
         val url: String,
         val aliasAssigned: GetDeploymentsResponseDeploymentsItemAliasAssigned? = null,
-        /**
-         * An error object in case aliasing of the deployment failed.
-         */
+        /** An error object in case aliasing of the deployment failed. */
         val aliasError: GetDeploymentsResponseDeploymentsItemAliasError? = null,
-        /**
-         * Commit attribution metadata
-         */
+        /** Commit attribution metadata */
         val attribution: GetDeploymentsResponseDeploymentsItemAttribution? = null,
-        /**
-         * Timestamp of when the deployment started building at.
-         */
+        /** Timestamp of when the deployment started building at. */
         val buildingAt: Double? = null,
         /**
-         * Detailed information about v2 deployment checks. Includes information about blocked workflows in the
-         * deployment lifecycle.
+         * Detailed information about v2 deployment checks. Includes information about blocked
+         * workflows in the deployment lifecycle.
          */
         val checks: GetDeploymentsResponseDeploymentsItemChecks? = null,
-        /**
-         * Conclusion for checks
-         */
+        /** Conclusion for checks */
         val checksConclusion: GetDeploymentsResponseDeploymentsItemChecksConclusionEnum? = null,
-        /**
-         * State of all registered checks
-         */
+        /** State of all registered checks */
         val checksState: GetDeploymentsResponseDeploymentsItemChecksStateEnum? = null,
-        /**
-         * The flag saying if Secure Compute network is used for builds
-         */
+        /** The flag saying if Secure Compute network is used for builds */
         val connectBuildsEnabled: Boolean? = null,
-        /**
-         * The ID of Secure Compute network used for this deployment
-         */
+        /** The ID of Secure Compute network used for this deployment */
         val connectConfigurationId: String? = null,
-        /**
-         * The custom environment used for this deployment, if any
-         */
+        /** The custom environment used for this deployment, if any */
         val customEnvironment: GetDeploymentsResponseDeploymentsItemCustomEnvironment? = null,
         /**
-         * The default route that should be used for screenshots and links if configured with microfrontends.
+         * The default route that should be used for screenshots and links if configured with
+         * microfrontends.
          */
         val defaultRoute: String? = null,
-        /**
-         * Timestamp of when the deployment got deleted.
-         */
+        /** Timestamp of when the deployment got deleted. */
         val deleted: Double? = null,
-        /**
-         * Error code when the deployment is in an error state.
-         */
+        /** Error code when the deployment is in an error state. */
         val errorCode: String? = null,
-        /**
-         * Error message when the deployment is in an canceled or error state.
-         */
+        /** Error message when the deployment is in an canceled or error state. */
         val errorMessage: String? = null,
-        /**
-         * The expiration configured by the project retention policy
-         */
+        /** The expiration configured by the project retention policy */
         val expiration: Double? = null,
-        /**
-         * Deployment can be used for instant rollback
-         */
+        /** Deployment can be used for instant rollback */
         val isRollbackCandidate: Boolean? = null,
         val manualProvisioning: GetDeploymentsResponseDeploymentsItemManualProvisioning? = null,
-        /**
-         * Metadata information from the Git provider.
-         */
+        /** Metadata information from the Git provider. */
         val meta: Map<String, String>? = null,
-        /**
-         * Indicates if the deployment encountered an out-of-memory error.
-         */
+        /** Indicates if the deployment encountered an out-of-memory error. */
         val oomReport: GetDeploymentsResponseDeploymentsItemOomReportEnum? = null,
-        /**
-         * The ID of Secure Compute network used for this deployment's passive functions
-         */
+        /** The ID of Secure Compute network used for this deployment's passive functions */
         val passiveConnectConfigurationId: String? = null,
-        /**
-         * Metadata about the source platform that triggered the deployment.
-         */
+        /** Metadata about the source platform that triggered the deployment. */
         val platform: GetDeploymentsResponseDeploymentsItemPlatform? = null,
         val prebuilt: Boolean? = null,
-        /**
-         * The project settings which was used for this deployment
-         */
+        /** The project settings which was used for this deployment */
         val projectSettings: GetDeploymentsResponseDeploymentsItemProjectSettings? = null,
-        /**
-         * The expiration proposed to replace the existing expiration
-         */
+        /** The expiration proposed to replace the existing expiration */
         val proposedExpiration: Double? = null,
-        /**
-         * Timestamp of when the deployment got ready.
-         */
+        /** Timestamp of when the deployment got ready. */
         val ready: Double? = null,
         /**
-         * Substate of deployment when readyState is 'READY' Tracks whether or not deployment has seen production
-         * traffic: - STAGED: never seen production traffic - ROLLING: in the process of gradually transitioning
-         * production traffic - PROMOTED: has seen production traffic
+         * Substate of deployment when readyState is 'READY' Tracks whether or not deployment has
+         * seen production traffic: - STAGED: never seen production traffic - ROLLING: in the
+         * process of gradually transitioning production traffic - PROMOTED: has seen production
+         * traffic
          */
         val readySubstate: GetDeploymentsResponseDeploymentsItemReadySubstateEnum? = null,
-        /**
-         * NSNB Blocked metadata
-         */
+        /** NSNB Blocked metadata */
         val seatBlock: GetDeploymentsResponseDeploymentsItemSeatBlock? = null,
-        /**
-         * Optional flag to indicate if the deployment was soft deleted by retention policy.
-         */
+        /** Optional flag to indicate if the deployment was soft deleted by retention policy. */
         val softDeletedByRetention: Boolean? = null,
-        /**
-         * The source of the deployment.
-         */
+        /** The source of the deployment. */
         val source: GetDeploymentsResponseDeploymentsItemSourceEnum? = null,
-        /**
-         * In which state is the deployment.
-         */
+        /** In which state is the deployment. */
         val state: GetDeploymentsResponseDeploymentsItemStateEnum? = null,
-        /**
-         * On which environment has the deployment been deployed to.
-         */
+        /** On which environment has the deployment been deployed to. */
         val target: GetDeploymentsResponseDeploymentsItemTargetEnum? = null,
-        /**
-         * Timestamp of when the deployment was undeleted.
-         */
-        val undeleted: Double? = null
+        /** Timestamp of when the deployment was undeleted. */
+        val undeleted: Double? = null,
     ) : SdkResource()
 
     data class GetDeploymentsResponse(
         val deployments: List<GetDeploymentsResponseDeploymentsItem>,
         /**
-         * This object contains information related to the pagination of the current request, including the necessary
-         * parameters to get the next or previous page of data.
+         * This object contains information related to the pagination of the current request,
+         * including the necessary parameters to get the next or previous page of data.
          */
-        val pagination: Pagination
+        val pagination: Pagination,
     ) : SdkResource()
 
     data class DeleteDeploymentResponse(
-        /**
-         * A constant with the final state of the deployment.
-         */
+        /** A constant with the final state of the deployment. */
         val state: DeleteDeploymentResponseStateEnum,
-        /**
-         * The removed deployment ID.
-         */
-        val uid: String
+        /** The removed deployment ID. */
+        val uid: String,
     ) : SdkResource()
 
     /**
-     * Retrieves build logs and events for a deployment, either as JSON or as a live stream. Use `idOrUrl` to identify
-     * the deployment and `name` to select a build; use `since`, `until`, and `statusCode` to filter events. Set
-     * `follow` to `1` to receive live events as they happen.
+     * Retrieves build logs and events for a deployment, either as JSON or as a live stream. Use
+     * `idOrUrl` to identify the deployment and `name` to select a build; use `since`, `until`, and
+     * `statusCode` to filter events. Set `follow` to `1` to receive live events as they happen.
      */
     suspend fun getDeploymentEvents(
         clientConfig: ClientConfig,
@@ -1480,29 +1208,30 @@ object Deployments {
         builds: GetDeploymentEventsBuildsEnum? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<GetDeploymentEventsResponseItem?> =
-        dev.octri.showcase.vercel.methods.DeploymentsGetDeploymentEventsOperation.getDeploymentEvents(
-            clientConfig,
-            idOrUrl,
-            direction,
-            follow,
-            limit,
-            name,
-            since,
-            until,
-            statusCode,
-            delimiter,
-            builds,
-            teamId,
-            slug,
-            options,
-        )
+        dev.octri.showcase.vercel.methods.DeploymentsGetDeploymentEventsOperation
+            .getDeploymentEvents(
+                clientConfig,
+                idOrUrl,
+                direction,
+                follow,
+                limit,
+                name,
+                since,
+                until,
+                statusCode,
+                delimiter,
+                builds,
+                teamId,
+                slug,
+                options,
+            )
 
     /**
-     * Retrieves build logs and events for a deployment, either as JSON or as a live stream. Use `idOrUrl` to identify
-     * the deployment and `name` to select a build; use `since`, `until`, and `statusCode` to filter events. Set
-     * `follow` to `1` to receive live events as they happen.
+     * Retrieves build logs and events for a deployment, either as JSON or as a live stream. Use
+     * `idOrUrl` to identify the deployment and `name` to select a build; use `since`, `until`, and
+     * `statusCode` to filter events. Set `follow` to `1` to receive live events as they happen.
      */
     suspend fun getDeploymentEventsWithRawResponse(
         clientConfig: ClientConfig,
@@ -1518,29 +1247,31 @@ object Deployments {
         builds: GetDeploymentEventsBuildsEnum? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<GetDeploymentEventsResponseItem?>> =
-        dev.octri.showcase.vercel.methods.DeploymentsGetDeploymentEventsOperation.getDeploymentEventsWithRawResponse(
-            clientConfig,
-            idOrUrl,
-            direction,
-            follow,
-            limit,
-            name,
-            since,
-            until,
-            statusCode,
-            delimiter,
-            builds,
-            teamId,
-            slug,
-            options,
-        )
+        dev.octri.showcase.vercel.methods.DeploymentsGetDeploymentEventsOperation
+            .getDeploymentEventsWithRawResponse(
+                clientConfig,
+                idOrUrl,
+                direction,
+                follow,
+                limit,
+                name,
+                since,
+                until,
+                statusCode,
+                delimiter,
+                builds,
+                teamId,
+                slug,
+                options,
+            )
 
     /**
-     * Updates an integration action associated with a deployment resource. Use the path parameters to identify the
-     * deployment, integration installation, resource, and action, then provide any action status or outcome details in
-     * the body. The update is accepted asynchronously with a 202 response.
+     * Updates an integration action associated with a deployment resource. Use the path parameters
+     * to identify the deployment, integration installation, resource, and action, then provide any
+     * action status or outcome details in the body. The update is accepted asynchronously with a
+     * 202 response.
      */
     suspend fun updateIntegrationDeploymentAction(
         clientConfig: ClientConfig,
@@ -1552,25 +1283,27 @@ object Deployments {
         statusText: String? = null,
         statusUrl: String? = null,
         outcomes: List<UpdateIntegrationDeploymentActionRequestOutcomesItem>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit =
-        dev.octri.showcase.vercel.methods.DeploymentsUpdateIntegrationDeploymentActionOperation.updateIntegrationDeploymentAction(
-            clientConfig,
-            deploymentId,
-            integrationConfigurationId,
-            resourceId,
-            action,
-            status,
-            statusText,
-            statusUrl,
-            outcomes,
-            options,
-        )
+        dev.octri.showcase.vercel.methods.DeploymentsUpdateIntegrationDeploymentActionOperation
+            .updateIntegrationDeploymentAction(
+                clientConfig,
+                deploymentId,
+                integrationConfigurationId,
+                resourceId,
+                action,
+                status,
+                statusText,
+                statusUrl,
+                outcomes,
+                options,
+            )
 
     /**
-     * Updates an integration action associated with a deployment resource. Use the path parameters to identify the
-     * deployment, integration installation, resource, and action, then provide any action status or outcome details in
-     * the body. The update is accepted asynchronously with a 202 response.
+     * Updates an integration action associated with a deployment resource. Use the path parameters
+     * to identify the deployment, integration installation, resource, and action, then provide any
+     * action status or outcome details in the body. The update is accepted asynchronously with a
+     * 202 response.
      */
     suspend fun updateIntegrationDeploymentActionWithRawResponse(
         clientConfig: ClientConfig,
@@ -1582,25 +1315,27 @@ object Deployments {
         statusText: String? = null,
         statusUrl: String? = null,
         outcomes: List<UpdateIntegrationDeploymentActionRequestOutcomesItem>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> =
-        dev.octri.showcase.vercel.methods.DeploymentsUpdateIntegrationDeploymentActionOperation.updateIntegrationDeploymentActionWithRawResponse(
-            clientConfig,
-            deploymentId,
-            integrationConfigurationId,
-            resourceId,
-            action,
-            status,
-            statusText,
-            statusUrl,
-            outcomes,
-            options,
-        )
+        dev.octri.showcase.vercel.methods.DeploymentsUpdateIntegrationDeploymentActionOperation
+            .updateIntegrationDeploymentActionWithRawResponse(
+                clientConfig,
+                deploymentId,
+                integrationConfigurationId,
+                resourceId,
+                action,
+                status,
+                statusText,
+                statusUrl,
+                outcomes,
+                options,
+            )
 
     /**
-     * Retrieves deployment information by deployment ID or hostname. Use `withGitRepoInfo` to include Git commit,
-     * branch, and repository metadata; the response includes additional private details when the authenticated user or
-     * team owns the deployment. Otherwise, you receive a reduced view with public information.
+     * Retrieves deployment information by deployment ID or hostname. Use `withGitRepoInfo` to
+     * include Git commit, branch, and repository metadata; the response includes additional private
+     * details when the authenticated user or team owns the deployment. Otherwise, you receive a
+     * reduced view with public information.
      */
     suspend fun getDeployment(
         clientConfig: ClientConfig,
@@ -1608,7 +1343,7 @@ object Deployments {
         withGitRepoInfo: String? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): GetDeploymentResponse =
         dev.octri.showcase.vercel.methods.DeploymentsGetDeploymentOperation.getDeployment(
             clientConfig,
@@ -1620,9 +1355,10 @@ object Deployments {
         )
 
     /**
-     * Retrieves deployment information by deployment ID or hostname. Use `withGitRepoInfo` to include Git commit,
-     * branch, and repository metadata; the response includes additional private details when the authenticated user or
-     * team owns the deployment. Otherwise, you receive a reduced view with public information.
+     * Retrieves deployment information by deployment ID or hostname. Use `withGitRepoInfo` to
+     * include Git commit, branch, and repository metadata; the response includes additional private
+     * details when the authenticated user or team owns the deployment. Otherwise, you receive a
+     * reduced view with public information.
      */
     suspend fun getDeploymentWithRawResponse(
         clientConfig: ClientConfig,
@@ -1630,22 +1366,23 @@ object Deployments {
         withGitRepoInfo: String? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<GetDeploymentResponse> =
-        dev.octri.showcase.vercel.methods.DeploymentsGetDeploymentOperation.getDeploymentWithRawResponse(
-            clientConfig,
-            idOrUrl,
-            withGitRepoInfo,
-            teamId,
-            slug,
-            options,
-        )
+        dev.octri.showcase.vercel.methods.DeploymentsGetDeploymentOperation
+            .getDeploymentWithRawResponse(
+                clientConfig,
+                idOrUrl,
+                withGitRepoInfo,
+                teamId,
+                slug,
+                options,
+            )
 
     /**
-     * Creates a deployment for the authenticated team or user. For non-Git deployments, upload files first and
-     * reference them by SHA, or include small files inline; use `deploymentId` to redeploy an existing deployment with
-     * its settings inherited unless overridden. The deployment starts building immediately, so poll its `readyState` to
-     * track progress.
+     * Creates a deployment for the authenticated team or user. For non-Git deployments, upload
+     * files first and reference them by SHA, or include small files inline; use `deploymentId` to
+     * redeploy an existing deployment with its settings inherited unless overridden. The deployment
+     * starts building immediately, so poll its `readyState` to track progress.
      */
     suspend fun createDeployment(
         clientConfig: ClientConfig,
@@ -1667,7 +1404,7 @@ object Deployments {
         projectSettings: CreateDeploymentProjectSettings? = null,
         target: String? = null,
         withLatestCommit: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CreateDeploymentResponse =
         dev.octri.showcase.vercel.methods.DeploymentsCreateDeploymentOperation.createDeployment(
             clientConfig,
@@ -1693,10 +1430,10 @@ object Deployments {
         )
 
     /**
-     * Creates a deployment for the authenticated team or user. For non-Git deployments, upload files first and
-     * reference them by SHA, or include small files inline; use `deploymentId` to redeploy an existing deployment with
-     * its settings inherited unless overridden. The deployment starts building immediately, so poll its `readyState` to
-     * track progress.
+     * Creates a deployment for the authenticated team or user. For non-Git deployments, upload
+     * files first and reference them by SHA, or include small files inline; use `deploymentId` to
+     * redeploy an existing deployment with its settings inherited unless overridden. The deployment
+     * starts building immediately, so poll its `readyState` to track progress.
      */
     suspend fun createDeploymentWithRawResponse(
         clientConfig: ClientConfig,
@@ -1718,43 +1455,44 @@ object Deployments {
         projectSettings: CreateDeploymentProjectSettings? = null,
         target: String? = null,
         withLatestCommit: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<CreateDeploymentResponse> =
-        dev.octri.showcase.vercel.methods.DeploymentsCreateDeploymentOperation.createDeploymentWithRawResponse(
-            clientConfig,
-            name,
-            forceNew,
-            skipAutoDetectionConfirmation,
-            teamId,
-            slug,
-            buildMachine,
-            customEnvironmentSlugOrId,
-            deploymentId,
-            files,
-            gitAccessToken,
-            gitMetadata,
-            gitSource,
-            meta,
-            monorepoManager,
-            project,
-            projectSettings,
-            target,
-            withLatestCommit,
-            options,
-        )
+        dev.octri.showcase.vercel.methods.DeploymentsCreateDeploymentOperation
+            .createDeploymentWithRawResponse(
+                clientConfig,
+                name,
+                forceNew,
+                skipAutoDetectionConfirmation,
+                teamId,
+                slug,
+                buildMachine,
+                customEnvironmentSlugOrId,
+                deploymentId,
+                files,
+                gitAccessToken,
+                gitMetadata,
+                gitSource,
+                meta,
+                monorepoManager,
+                project,
+                projectSettings,
+                target,
+                withLatestCommit,
+                options,
+            )
 
     /**
-     * Cancels a deployment that is currently in progress, stopping its build before completion. Use this operation to
-     * stop an accidental deployment or a build with known errors; `id` identifies the deployment, and `teamId` or
-     * `slug` scopes the request to a team. Cancellation is irreversible, and the response returns the deployment with
-     * `readyState` set to `CANCELED`.
+     * Cancels a deployment that is currently in progress, stopping its build before completion. Use
+     * this operation to stop an accidental deployment or a build with known errors; `id` identifies
+     * the deployment, and `teamId` or `slug` scopes the request to a team. Cancellation is
+     * irreversible, and the response returns the deployment with `readyState` set to `CANCELED`.
      */
     suspend fun cancelDeployment(
         clientConfig: ClientConfig,
         id: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CancelDeploymentResponse =
         dev.octri.showcase.vercel.methods.DeploymentsCancelDeploymentOperation.cancelDeployment(
             clientConfig,
@@ -1765,29 +1503,31 @@ object Deployments {
         )
 
     /**
-     * Cancels a deployment that is currently in progress, stopping its build before completion. Use this operation to
-     * stop an accidental deployment or a build with known errors; `id` identifies the deployment, and `teamId` or
-     * `slug` scopes the request to a team. Cancellation is irreversible, and the response returns the deployment with
-     * `readyState` set to `CANCELED`.
+     * Cancels a deployment that is currently in progress, stopping its build before completion. Use
+     * this operation to stop an accidental deployment or a build with known errors; `id` identifies
+     * the deployment, and `teamId` or `slug` scopes the request to a team. Cancellation is
+     * irreversible, and the response returns the deployment with `readyState` set to `CANCELED`.
      */
     suspend fun cancelDeploymentWithRawResponse(
         clientConfig: ClientConfig,
         id: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<CancelDeploymentResponse> =
-        dev.octri.showcase.vercel.methods.DeploymentsCancelDeploymentOperation.cancelDeploymentWithRawResponse(
-            clientConfig,
-            id,
-            teamId,
-            slug,
-            options,
-        )
+        dev.octri.showcase.vercel.methods.DeploymentsCancelDeploymentOperation
+            .cancelDeploymentWithRawResponse(
+                clientConfig,
+                id,
+                teamId,
+                slug,
+                options,
+            )
 
     /**
-     * Uploads a file for use in a deployment. Send the file content as the request body before creating the deployment
-     * that uses it. A successful response confirms the file is already uploaded or has been uploaded.
+     * Uploads a file for use in a deployment. Send the file content as the request body before
+     * creating the deployment that uses it. A successful response confirms the file is already
+     * uploaded or has been uploaded.
      */
     suspend fun uploadFile(
         clientConfig: ClientConfig,
@@ -1797,7 +1537,7 @@ object Deployments {
         xNowDigest: String? = null,
         xNowSize: Double? = null,
         body: ByteArray? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): UploadFileResponse =
         dev.octri.showcase.vercel.methods.DeploymentsUploadFileOperation.uploadFile(
             clientConfig,
@@ -1811,8 +1551,9 @@ object Deployments {
         )
 
     /**
-     * Uploads a file for use in a deployment. Send the file content as the request body before creating the deployment
-     * that uses it. A successful response confirms the file is already uploaded or has been uploaded.
+     * Uploads a file for use in a deployment. Send the file content as the request body before
+     * creating the deployment that uses it. A successful response confirms the file is already
+     * uploaded or has been uploaded.
      */
     suspend fun uploadFileWithRawResponse(
         clientConfig: ClientConfig,
@@ -1822,7 +1563,7 @@ object Deployments {
         xNowDigest: String? = null,
         xNowSize: Double? = null,
         body: ByteArray? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<UploadFileResponse> =
         dev.octri.showcase.vercel.methods.DeploymentsUploadFileOperation.uploadFileWithRawResponse(
             clientConfig,
@@ -1836,48 +1577,53 @@ object Deployments {
         )
 
     /**
-     * Lists the source file tree for a deployment. Use `id` to identify the deployment; a file tree is available when
-     * the deployment was created with the Vercel CLI or directly through the API using the `files` key. Each entry
-     * describes a file or directory, with child entries included for directories.
+     * Lists the source file tree for a deployment. Use `id` to identify the deployment; a file tree
+     * is available when the deployment was created with the Vercel CLI or directly through the API
+     * using the `files` key. Each entry describes a file or directory, with child entries included
+     * for directories.
      */
     suspend fun listDeploymentFiles(
         clientConfig: ClientConfig,
         id: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<FileTree> =
-        dev.octri.showcase.vercel.methods.DeploymentsListDeploymentFilesOperation.listDeploymentFiles(
-            clientConfig,
-            id,
-            teamId,
-            slug,
-            options,
-        )
+        dev.octri.showcase.vercel.methods.DeploymentsListDeploymentFilesOperation
+            .listDeploymentFiles(
+                clientConfig,
+                id,
+                teamId,
+                slug,
+                options,
+            )
 
     /**
-     * Lists the source file tree for a deployment. Use `id` to identify the deployment; a file tree is available when
-     * the deployment was created with the Vercel CLI or directly through the API using the `files` key. Each entry
-     * describes a file or directory, with child entries included for directories.
+     * Lists the source file tree for a deployment. Use `id` to identify the deployment; a file tree
+     * is available when the deployment was created with the Vercel CLI or directly through the API
+     * using the `files` key. Each entry describes a file or directory, with child entries included
+     * for directories.
      */
     suspend fun listDeploymentFilesWithRawResponse(
         clientConfig: ClientConfig,
         id: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<FileTree>> =
-        dev.octri.showcase.vercel.methods.DeploymentsListDeploymentFilesOperation.listDeploymentFilesWithRawResponse(
-            clientConfig,
-            id,
-            teamId,
-            slug,
-            options,
-        )
+        dev.octri.showcase.vercel.methods.DeploymentsListDeploymentFilesOperation
+            .listDeploymentFilesWithRawResponse(
+                clientConfig,
+                id,
+                teamId,
+                slug,
+                options,
+            )
 
     /**
-     * Allows to retrieve the content of a file by supplying the file identifier and the deployment unique identifier.
-     * The response body will contain a JSON response containing the contents of the file encoded as base64.
+     * Allows to retrieve the content of a file by supplying the file identifier and the deployment
+     * unique identifier. The response body will contain a JSON response containing the contents of
+     * the file encoded as base64.
      */
     suspend fun getDeploymentFileContents(
         clientConfig: ClientConfig,
@@ -1886,21 +1632,23 @@ object Deployments {
         path: String? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Any =
-        dev.octri.showcase.vercel.methods.DeploymentsGetDeploymentFileContentsOperation.getDeploymentFileContents(
-            clientConfig,
-            id,
-            fileId,
-            path,
-            teamId,
-            slug,
-            options,
-        )
+        dev.octri.showcase.vercel.methods.DeploymentsGetDeploymentFileContentsOperation
+            .getDeploymentFileContents(
+                clientConfig,
+                id,
+                fileId,
+                path,
+                teamId,
+                slug,
+                options,
+            )
 
     /**
-     * Allows to retrieve the content of a file by supplying the file identifier and the deployment unique identifier.
-     * The response body will contain a JSON response containing the contents of the file encoded as base64.
+     * Allows to retrieve the content of a file by supplying the file identifier and the deployment
+     * unique identifier. The response body will contain a JSON response containing the contents of
+     * the file encoded as base64.
      */
     suspend fun getDeploymentFileContentsWithRawResponse(
         clientConfig: ClientConfig,
@@ -1909,22 +1657,23 @@ object Deployments {
         path: String? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Any> =
-        dev.octri.showcase.vercel.methods.DeploymentsGetDeploymentFileContentsOperation.getDeploymentFileContentsWithRawResponse(
-            clientConfig,
-            id,
-            fileId,
-            path,
-            teamId,
-            slug,
-            options,
-        )
+        dev.octri.showcase.vercel.methods.DeploymentsGetDeploymentFileContentsOperation
+            .getDeploymentFileContentsWithRawResponse(
+                clientConfig,
+                id,
+                fileId,
+                path,
+                teamId,
+                slug,
+                options,
+            )
 
     /**
-     * Lists deployments for the authenticated user or team. Use filters such as `projectId`, `state`, `branch`, or
-     * `target` to narrow the results, and use `limit` to set the maximum number returned. Incomplete deployments have a
-     * `url` value of `null`.
+     * Lists deployments for the authenticated user or team. Use filters such as `projectId`,
+     * `state`, `branch`, or `target` to narrow the results, and use `limit` to set the maximum
+     * number returned. Incomplete deployments have a `url` value of `null`.
      */
     suspend fun getDeployments(
         clientConfig: ClientConfig,
@@ -1944,7 +1693,7 @@ object Deployments {
         sha: String? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): GetDeploymentsResponse =
         dev.octri.showcase.vercel.methods.DeploymentsGetDeploymentsOperation.getDeployments(
             clientConfig,
@@ -1968,9 +1717,9 @@ object Deployments {
         )
 
     /**
-     * Lists deployments for the authenticated user or team. Use filters such as `projectId`, `state`, `branch`, or
-     * `target` to narrow the results, and use `limit` to set the maximum number returned. Incomplete deployments have a
-     * `url` value of `null`.
+     * Lists deployments for the authenticated user or team. Use filters such as `projectId`,
+     * `state`, `branch`, or `target` to narrow the results, and use `limit` to set the maximum
+     * number returned. Incomplete deployments have a `url` value of `null`.
      */
     suspend fun getDeploymentsWithRawResponse(
         clientConfig: ClientConfig,
@@ -1990,33 +1739,34 @@ object Deployments {
         sha: String? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<GetDeploymentsResponse> =
-        dev.octri.showcase.vercel.methods.DeploymentsGetDeploymentsOperation.getDeploymentsWithRawResponse(
-            clientConfig,
-            app,
-            from,
-            limit,
-            projectId,
-            projectIds,
-            target,
-            to,
-            users,
-            since,
-            until,
-            state,
-            rollbackCandidate,
-            branch,
-            sha,
-            teamId,
-            slug,
-            options,
-        )
+        dev.octri.showcase.vercel.methods.DeploymentsGetDeploymentsOperation
+            .getDeploymentsWithRawResponse(
+                clientConfig,
+                app,
+                from,
+                limit,
+                projectId,
+                projectIds,
+                target,
+                to,
+                users,
+                since,
+                until,
+                state,
+                rollbackCandidate,
+                branch,
+                sha,
+                teamId,
+                slug,
+                options,
+            )
 
     /**
-     * Iterates through all pages: Lists deployments for the authenticated user or team. Use filters such as
-     * `projectId`, `state`, `branch`, or `target` to narrow the results, and use `limit` to set the maximum number
-     * returned. Incomplete deployments have a `url` value of `null`.
+     * Iterates through all pages: Lists deployments for the authenticated user or team. Use filters
+     * such as `projectId`, `state`, `branch`, or `target` to narrow the results, and use `limit` to
+     * set the maximum number returned. Incomplete deployments have a `url` value of `null`.
      */
     fun getDeploymentsPaginated(
         clientConfig: ClientConfig,
@@ -2036,33 +1786,34 @@ object Deployments {
         sha: String? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<GetDeploymentsResponseDeploymentsItem> =
-        dev.octri.showcase.vercel.methods.DeploymentsGetDeploymentsOperation.getDeploymentsPaginated(
-            clientConfig,
-            app,
-            from,
-            limit,
-            projectId,
-            projectIds,
-            target,
-            to,
-            users,
-            since,
-            until,
-            state,
-            rollbackCandidate,
-            branch,
-            sha,
-            teamId,
-            slug,
-            options,
-        )
+        dev.octri.showcase.vercel.methods.DeploymentsGetDeploymentsOperation
+            .getDeploymentsPaginated(
+                clientConfig,
+                app,
+                from,
+                limit,
+                projectId,
+                projectIds,
+                target,
+                to,
+                users,
+                since,
+                until,
+                state,
+                rollbackCandidate,
+                branch,
+                sha,
+                teamId,
+                slug,
+                options,
+            )
 
     /**
-     * Lists deployments for the authenticated user or team. Use filters such as `projectId`, `state`, `branch`, or
-     * `target` to narrow the results, and use `limit` to set the maximum number returned. Incomplete deployments have a
-     * `url` value of `null`.
+     * Lists deployments for the authenticated user or team. Use filters such as `projectId`,
+     * `state`, `branch`, or `target` to narrow the results, and use `limit` to set the maximum
+     * number returned. Incomplete deployments have a `url` value of `null`.
      */
     fun getDeploymentsPages(
         clientConfig: ClientConfig,
@@ -2082,7 +1833,7 @@ object Deployments {
         sha: String? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<GetDeploymentsResponse, GetDeploymentsResponseDeploymentsItem>> =
         dev.octri.showcase.vercel.methods.DeploymentsGetDeploymentsOperation.getDeploymentsPages(
             clientConfig,
@@ -2106,8 +1857,9 @@ object Deployments {
         )
 
     /**
-     * Deletes a deployment identified by its ID or URL. Pass `url` to identify a deployment or alias URL; when
-     * provided, `url` takes precedence over `id`. You can obtain a deployment ID by listing deployments.
+     * Deletes a deployment identified by its ID or URL. Pass `url` to identify a deployment or
+     * alias URL; when provided, `url` takes precedence over `id`. You can obtain a deployment ID by
+     * listing deployments.
      */
     suspend fun deleteDeployment(
         clientConfig: ClientConfig,
@@ -2115,7 +1867,7 @@ object Deployments {
         url: String? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): DeleteDeploymentResponse =
         dev.octri.showcase.vercel.methods.DeploymentsDeleteDeploymentOperation.deleteDeployment(
             clientConfig,
@@ -2127,8 +1879,9 @@ object Deployments {
         )
 
     /**
-     * Deletes a deployment identified by its ID or URL. Pass `url` to identify a deployment or alias URL; when
-     * provided, `url` takes precedence over `id`. You can obtain a deployment ID by listing deployments.
+     * Deletes a deployment identified by its ID or URL. Pass `url` to identify a deployment or
+     * alias URL; when provided, `url` takes precedence over `id`. You can obtain a deployment ID by
+     * listing deployments.
      */
     suspend fun deleteDeploymentWithRawResponse(
         clientConfig: ClientConfig,
@@ -2136,14 +1889,15 @@ object Deployments {
         url: String? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<DeleteDeploymentResponse> =
-        dev.octri.showcase.vercel.methods.DeploymentsDeleteDeploymentOperation.deleteDeploymentWithRawResponse(
-            clientConfig,
-            id,
-            url,
-            teamId,
-            slug,
-            options,
-        )
+        dev.octri.showcase.vercel.methods.DeploymentsDeleteDeploymentOperation
+            .deleteDeploymentWithRawResponse(
+                clientConfig,
+                id,
+                url,
+                teamId,
+                slug,
+                options,
+            )
 }

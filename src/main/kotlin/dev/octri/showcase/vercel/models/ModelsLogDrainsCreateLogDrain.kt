@@ -11,13 +11,12 @@ import com.fasterxml.jackson.databind.JsonDeserializer
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import dev.octri.showcase.vercel.SdkResource
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class CreateLogDrainResponseSourceSelfServed(
     val kind: CreateLogDrainResponseSourceSelfServedKindEnum,
-    /**
-     * Informational marker for a system-owned default drain.
-     */
-    val defaultFor: CreateLogDrainResponseSourceSelfServedDefaultForEnum? = null
+    /** Informational marker for a system-owned default drain. */
+    val defaultFor: CreateLogDrainResponseSourceSelfServedDefaultForEnum? = null,
 ) : SdkResource(), CreateLogDrainResponseSource
 
 enum class CreateLogDrainResponseSourceSelfServedKindEnum(@JsonValue val value: String) {
@@ -28,38 +27,41 @@ enum class CreateLogDrainResponseSourceSelfServedKindEnum(@JsonValue val value: 
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Informational marker for a system-owned default drain.
- */
-class CreateLogDrainResponseSourceSelfServedDefaultForEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** Informational marker for a system-owned default drain. */
+class CreateLogDrainResponseSourceSelfServedDefaultForEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is CreateLogDrainResponseSourceSelfServedDefaultForEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val EVE_TRACING = CreateLogDrainResponseSourceSelfServedDefaultForEnum("eve-tracing")
+        @JvmField
+        val EVE_TRACING = CreateLogDrainResponseSourceSelfServedDefaultForEnum("eve-tracing")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CreateLogDrainResponseSourceSelfServedDefaultForEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CreateLogDrainResponseSourceSelfServedDefaultForEnum(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class CreateLogDrainResponseSourceIntegration(
     val integrationConfigurationId: String,
     val integrationId: String,
     val kind: CreateLogDrainResponseSourceIntegrationKindEnum,
     val externalResourceId: String? = null,
-    val resourceId: String? = null
+    val resourceId: String? = null,
 ) : SdkResource(), CreateLogDrainResponseSource
 
 enum class CreateLogDrainResponseSourceIntegrationKindEnum(@JsonValue val value: String) {
@@ -70,14 +72,15 @@ enum class CreateLogDrainResponseSourceIntegrationKindEnum(@JsonValue val value:
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 @JsonTypeInfo(use = JsonTypeInfo.Id.NAME, property = "kind", visible = true)
 @JsonSubTypes(
     JsonSubTypes.Type(value = CreateLogDrainResponseSourceSelfServed::class, name = "self-served"),
-    JsonSubTypes.Type(value = CreateLogDrainResponseSourceIntegration::class, name = "integration")
+    JsonSubTypes.Type(value = CreateLogDrainResponseSourceIntegration::class, name = "integration"),
 )
 sealed interface CreateLogDrainResponseSource

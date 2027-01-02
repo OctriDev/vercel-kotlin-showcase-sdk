@@ -55,12 +55,12 @@ object Marketplace {
 
     data class UpdateInstallationBillingPlanDetailsItem(
         val label: String,
-        val value: String? = null
+        val value: String? = null,
     ) : SdkResource()
 
     data class UpdateInstallationBillingPlanHighlightedDetailsItem(
         val label: String,
-        val value: String? = null
+        val value: String? = null,
     ) : SdkResource()
 
     data class UpdateInstallationBillingPlan(
@@ -72,7 +72,7 @@ object Marketplace {
         val cost: String? = null,
         val details: List<UpdateInstallationBillingPlanDetailsItem>? = null,
         val highlightedDetails: List<UpdateInstallationBillingPlanHighlightedDetailsItem>? = null,
-        val effectiveDate: String? = null
+        val effectiveDate: String? = null,
     ) : SdkResource() {
         @field:JsonAnySetter
         @get:JsonAnyGetter
@@ -80,69 +80,71 @@ object Marketplace {
     }
 
     /**
-     * The best contact for the integration, which can change as team members and their roles change.
+     * The best contact for the integration, which can change as team members and their roles
+     * change.
      */
     data class GetAccountInfoResponseContact(
         val email: String,
-        val name: String? = null
+        val name: String? = null,
     ) : SdkResource()
 
     data class GetAccountInfoResponse(
         /**
-         * The best contact for the integration, which can change as team members and their roles change.
+         * The best contact for the integration, which can change as team members and their roles
+         * change.
          */
         @get:JsonInclude val contact: GetAccountInfoResponseContact?,
-        /**
-         * A URL linking to the installation in the Vercel Dashboard.
-         */
+        /** A URL linking to the installation in the Vercel Dashboard. */
         val url: String,
-        /**
-         * The name of the team the installation is tied to.
-         */
-        val name: String? = null
+        /** The name of the team the installation is tied to. */
+        val name: String? = null,
     ) : SdkResource()
 
     data class GetMemberResponse(
         val id: String,
         /**
-         * "The `ADMIN` role, by default, is provided to users capable of installing integrations, while the `USER` role
-         * can be granted to Vercel users with the Vercel `Billing` or Vercel `Viewer` role, which are considered to be
-         * Read-Only roles."
+         * "The `ADMIN` role, by default, is provided to users capable of installing integrations,
+         * while the `USER` role can be granted to Vercel users with the Vercel `Billing` or Vercel
+         * `Viewer` role, which are considered to be Read-Only roles."
          */
         val role: GetMemberResponseRoleEnum,
         val globalUserId: String? = null,
-        val userEmail: String? = null
+        val userEmail: String? = null,
     ) : SdkResource()
 
     data class RotateInstallationCredentialResponse(
         @JsonProperty("access_token") val accessToken: String,
         @JsonProperty("expires_in") val expiresIn: Double,
         val scope: String,
-        @JsonProperty("token_type") val tokenType: RotateInstallationCredentialResponseTokenTypeEnum
+        @JsonProperty("token_type")
+        val tokenType: RotateInstallationCredentialResponseTokenTypeEnum,
     ) : SdkResource()
 
     data class RevokeInstallationCredentialResponse(
         @JsonProperty("already_revoked") val alreadyRevoked: Boolean,
-        val revoked: Boolean
+        val revoked: Boolean,
     ) : SdkResource()
 
-    /**
-     * The notification, if set, displayed to the user when viewing the resource in Vercel
-     */
+    /** The notification, if set, displayed to the user when viewing the resource in Vercel */
     data class GetIntegrationResourcesResponseResourcesItemNotification(
         val level: GetIntegrationResourcesResponseResourcesItemNotificationLevelEnum,
         val title: String,
         val href: String? = null,
-        val message: String? = null
+        val message: String? = null,
     ) : SdkResource()
 
     data class GetIntegrationResourcesResponseResourcesItemProtocolSettingsAuthenticationAppUrlsItem(
-        val target: GetIntegrationResourcesResponseResourcesItemProtocolSettingsAuthenticationAppUrlsItemTargetEnum,
-        val url: String
+        val target:
+            GetIntegrationResourcesResponseResourcesItemProtocolSettingsAuthenticationAppUrlsItemTargetEnum,
+        val url: String,
     ) : SdkResource()
 
     data class GetIntegrationResourcesResponseResourcesItemProtocolSettingsAuthentication(
-        val appUrls: List<GetIntegrationResourcesResponseResourcesItemProtocolSettingsAuthenticationAppUrlsItem>? = null
+        val appUrls:
+            List<
+                GetIntegrationResourcesResponseResourcesItemProtocolSettingsAuthenticationAppUrlsItem
+            >? =
+            null
     ) : SdkResource()
 
     data class GetIntegrationResourcesResponseResourcesItemProtocolSettingsExperimentation(
@@ -150,54 +152,39 @@ object Marketplace {
         val edgeConfigSyncingEnabled: Boolean? = null,
         val edgeConfigTokenId: String? = null,
         val globalConfigId: String? = null,
-        val globalConfigSyncingEnabled: Boolean? = null
+        val globalConfigSyncingEnabled: Boolean? = null,
     ) : SdkResource()
 
-    /**
-     * Any settings provided for the resource to support its product's protocols
-     */
+    /** Any settings provided for the resource to support its product's protocols */
     data class GetIntegrationResourcesResponseResourcesItemProtocolSettings(
-        val authentication: GetIntegrationResourcesResponseResourcesItemProtocolSettingsAuthentication? = null,
-        val experimentation: GetIntegrationResourcesResponseResourcesItemProtocolSettingsExperimentation? = null
+        val authentication:
+            GetIntegrationResourcesResponseResourcesItemProtocolSettingsAuthentication? =
+            null,
+        val experimentation:
+            GetIntegrationResourcesResponseResourcesItemProtocolSettingsExperimentation? =
+            null,
     ) : SdkResource()
 
     data class GetIntegrationResourcesResponseResourcesItem(
-        /**
-         * The ID assigned by Vercel for the given resource
-         */
+        /** The ID assigned by Vercel for the given resource */
         val internalId: String,
-        /**
-         * The name of the resource as it is recorded in Vercel
-         */
+        /** The name of the resource as it is recorded in Vercel */
         val name: String,
-        /**
-         * The ID provided by the partner for the given resource
-         */
+        /** The ID provided by the partner for the given resource */
         val partnerId: String,
-        /**
-         * The ID of the product the resource is derived from
-         */
+        /** The ID of the product the resource is derived from */
         val productId: String,
-        /**
-         * The ID of the billing plan the resource is subscribed to, if applicable
-         */
+        /** The ID of the billing plan the resource is subscribed to, if applicable */
         val billingPlanId: String? = null,
-        /**
-         * The configured metadata for the resource as defined by its product's Metadata Schema
-         */
-        val metadata: Map<String, GetIntegrationResourcesResponseResourcesItemMetadataValue>? = null,
-        /**
-         * The notification, if set, displayed to the user when viewing the resource in Vercel
-         */
+        /** The configured metadata for the resource as defined by its product's Metadata Schema */
+        val metadata: Map<String, GetIntegrationResourcesResponseResourcesItemMetadataValue>? =
+            null,
+        /** The notification, if set, displayed to the user when viewing the resource in Vercel */
         val notification: GetIntegrationResourcesResponseResourcesItemNotification? = null,
-        /**
-         * Any settings provided for the resource to support its product's protocols
-         */
+        /** Any settings provided for the resource to support its product's protocols */
         val protocolSettings: GetIntegrationResourcesResponseResourcesItemProtocolSettings? = null,
-        /**
-         * The current status of the resource
-         */
-        val status: GetIntegrationResourcesResponseResourcesItemStatusEnum? = null
+        /** The current status of the resource */
+        val status: GetIntegrationResourcesResponseResourcesItemStatusEnum? = null,
     ) : SdkResource()
 
     data class GetIntegrationResourcesResponse(
@@ -206,12 +193,14 @@ object Marketplace {
 
     data class GetIntegrationResourceResponseCustomClaimsClaimRulesItemWhen(
         val environment: List<String>? = null,
-        val role: List<String>? = null
+        val role: List<String>? = null,
     ) : SdkResource()
 
     data class GetIntegrationResourceResponseCustomClaimsClaimRulesItem(
-        val claims: Map<String, GetIntegrationResourceResponseCustomClaimsClaimRulesItemClaimsValue?>,
-        @JsonProperty("when") val `when`: GetIntegrationResourceResponseCustomClaimsClaimRulesItemWhen? = null
+        val claims:
+            Map<String, GetIntegrationResourceResponseCustomClaimsClaimRulesItemClaimsValue?>,
+        @JsonProperty("when")
+        val `when`: GetIntegrationResourceResponseCustomClaimsClaimRulesItemWhen? = null,
     ) : SdkResource()
 
     /**
@@ -220,92 +209,74 @@ object Marketplace {
     data class GetIntegrationResourceResponseCustomClaims(
         val claimRules: List<GetIntegrationResourceResponseCustomClaimsClaimRulesItem>? = null,
         val defaultRole: String? = null,
-        val roles: List<String>? = null
+        val roles: List<String>? = null,
     ) : SdkResource()
 
-    /**
-     * The notification, if set, displayed to the user when viewing the resource in Vercel
-     */
+    /** The notification, if set, displayed to the user when viewing the resource in Vercel */
     data class GetIntegrationResourceResponseNotification(
         val level: GetIntegrationResourceResponseNotificationLevelEnum,
         val title: String,
         val href: String? = null,
-        val message: String? = null
+        val message: String? = null,
     ) : SdkResource()
 
     data class GetIntegrationResourceResponseProtocolSettingsAuthenticationAppUrlsItem(
-        val target: GetIntegrationResourceResponseProtocolSettingsAuthenticationAppUrlsItemTargetEnum,
-        val url: String
+        val target:
+            GetIntegrationResourceResponseProtocolSettingsAuthenticationAppUrlsItemTargetEnum,
+        val url: String,
     ) : SdkResource()
 
     data class GetIntegrationResourceResponseProtocolSettingsAuthentication(
-        val appUrls: List<GetIntegrationResourceResponseProtocolSettingsAuthenticationAppUrlsItem>? = null
+        val appUrls:
+            List<GetIntegrationResourceResponseProtocolSettingsAuthenticationAppUrlsItem>? =
+            null
     ) : SdkResource()
 
     data class GetIntegrationResourceResponseProtocolSettingsExperimentation(
         val edgeConfigId: String? = null,
-        val globalConfigId: String? = null
+        val globalConfigId: String? = null,
     ) : SdkResource()
 
-    /**
-     * Any settings provided for the resource to support its product's protocols
-     */
+    /** Any settings provided for the resource to support its product's protocols */
     data class GetIntegrationResourceResponseProtocolSettings(
         val authentication: GetIntegrationResourceResponseProtocolSettingsAuthentication? = null,
-        val experimentation: GetIntegrationResourceResponseProtocolSettingsExperimentation? = null
+        val experimentation: GetIntegrationResourceResponseProtocolSettingsExperimentation? = null,
     ) : SdkResource()
 
     data class GetIntegrationResourceResponse(
-        /**
-         * The ID provided by the 3rd party provider for the given resource
-         */
+        /** The ID provided by the 3rd party provider for the given resource */
         val id: String,
-        /**
-         * The ID assigned by Vercel for the given resource
-         */
+        /** The ID assigned by Vercel for the given resource */
         val internalId: String,
-        /**
-         * The name of the resource as it is recorded in Vercel
-         */
+        /** The name of the resource as it is recorded in Vercel */
         val name: String,
-        /**
-         * The ID of the product the resource is derived from
-         */
+        /** The ID of the product the resource is derived from */
         val productId: String,
-        /**
-         * The ID of the billing plan the resource is subscribed to, if applicable
-         */
+        /** The ID of the billing plan the resource is subscribed to, if applicable */
         val billingPlanId: String? = null,
         /**
-         * The roles and claim rules Vercel resolves into the resource tokens it mints for this resource
+         * The roles and claim rules Vercel resolves into the resource tokens it mints for this
+         * resource
          */
         val customClaims: GetIntegrationResourceResponseCustomClaims? = null,
-        /**
-         * The configured metadata for the resource as defined by its product's Metadata Schema
-         */
+        /** The configured metadata for the resource as defined by its product's Metadata Schema */
         val metadata: Map<String, GetIntegrationResourceResponseMetadataValue>? = null,
-        /**
-         * The notification, if set, displayed to the user when viewing the resource in Vercel
-         */
+        /** The notification, if set, displayed to the user when viewing the resource in Vercel */
         val notification: GetIntegrationResourceResponseNotification? = null,
-        /**
-         * Any settings provided for the resource to support its product's protocols
-         */
+        /** Any settings provided for the resource to support its product's protocols */
         val protocolSettings: GetIntegrationResourceResponseProtocolSettings? = null,
-        /**
-         * The current status of the resource
-         */
-        val status: GetIntegrationResourceResponseStatusEnum? = null
+        /** The current status of the resource */
+        val status: GetIntegrationResourceResponseStatusEnum? = null,
     ) : SdkResource()
 
     data class ImportResourceBillingPlanDetailsItem(
         val label: String,
-        val value: String? = null
+        val value: String? = null,
     ) : SdkResource()
 
     data class ImportResourceBillingPlanHighlightedDetailsItem(
         val label: String,
-        val value: String? = null
+        val value: String? = null,
     ) : SdkResource()
 
     data class ImportResourceBillingPlan(
@@ -317,7 +288,7 @@ object Marketplace {
         val cost: String? = null,
         val details: List<ImportResourceBillingPlanDetailsItem>? = null,
         val highlightedDetails: List<ImportResourceBillingPlanHighlightedDetailsItem>? = null,
-        val effectiveDate: String? = null
+        val effectiveDate: String? = null,
     ) : SdkResource() {
         @field:JsonAnySetter
         @get:JsonAnyGetter
@@ -328,27 +299,21 @@ object Marketplace {
         val level: ImportResourceNotificationLevelEnum,
         val title: String,
         val message: String? = null,
-        val href: String? = null
+        val href: String? = null,
     ) : SdkResource()
 
     /**
-     * A map of environments to override values for the secret, used for setting different values across deployments in
-     * production, preview, and development environments. Note: the same value will be used for all deployments in the
-     * given environment.
+     * A map of environments to override values for the secret, used for setting different values
+     * across deployments in production, preview, and development environments. Note: the same value
+     * will be used for all deployments in the given environment.
      */
     data class ImportResourceSecretsItemEnvironmentOverrides(
-        /**
-         * Value used for development environment.
-         */
+        /** Value used for development environment. */
         val development: String? = null,
-        /**
-         * Value used for preview environment.
-         */
+        /** Value used for preview environment. */
         val preview: String? = null,
-        /**
-         * Value used for production environment.
-         */
-        val production: String? = null
+        /** Value used for production environment. */
+        val production: String? = null,
     ) : SdkResource()
 
     data class ImportResourceSecretsItem(
@@ -356,65 +321,59 @@ object Marketplace {
         val value: String,
         val prefix: String? = null,
         /**
-         * A map of environments to override values for the secret, used for setting different values across deployments
-         * in production, preview, and development environments. Note: the same value will be used for all deployments
-         * in the given environment.
+         * A map of environments to override values for the secret, used for setting different
+         * values across deployments in production, preview, and development environments. Note: the
+         * same value will be used for all deployments in the given environment.
          */
-        val environmentOverrides: ImportResourceSecretsItemEnvironmentOverrides? = null
+        val environmentOverrides: ImportResourceSecretsItemEnvironmentOverrides? = null,
     ) : SdkResource()
 
     data class ImportResourceCustomClaimsClaimRulesItemWhen(
-        /**
-         * Applies only when the token is minted for one of these roles.
-         */
+        /** Applies only when the token is minted for one of these roles. */
         val role: List<String>? = null,
         /**
-         * Applies only when the token is minted for one of these environments: `production`, `preview`, `development`,
-         * or a custom environment slug. A custom environment also matches `preview`.
+         * Applies only when the token is minted for one of these environments: `production`,
+         * `preview`, `development`, or a custom environment slug. A custom environment also matches
+         * `preview`.
          */
-        val environment: List<String>? = null
+        val environment: List<String>? = null,
     ) : SdkResource()
 
     data class ImportResourceCustomClaimsClaimRulesItem(
         /**
-         * Claims to set (string, number, boolean, or array of strings), shallow-merged over earlier rules and over the
-         * default claims. `null` removes a claim. Reserved claims cannot be set; `aud` and `sub` can be overridden with
-         * a string but not removed.
+         * Claims to set (string, number, boolean, or array of strings), shallow-merged over earlier
+         * rules and over the default claims. `null` removes a claim. Reserved claims cannot be set;
+         * `aud` and `sub` can be overridden with a string but not removed.
          */
         val claims: Map<String, ImportResourceBodyCustomClaimsClaimRulesItemClaimsValue?>,
-        @JsonProperty("when") val `when`: ImportResourceCustomClaimsClaimRulesItemWhen? = null
+        @JsonProperty("when") val `when`: ImportResourceCustomClaimsClaimRulesItemWhen? = null,
     ) : SdkResource()
 
-    /**
-     * Custom claims embedded in the resource tokens Vercel mints for this resource.
-     */
+    /** Custom claims embedded in the resource tokens Vercel mints for this resource. */
     data class ImportResourceCustomClaims(
         /**
-         * Roles a deployment may request when minting a token. The selected role becomes the `sub` claim.
+         * Roles a deployment may request when minting a token. The selected role becomes the `sub`
+         * claim.
          */
         val roles: List<String>? = null,
-        /**
-         * Role used when the deployment does not request one. Required when `roles` is set.
-         */
+        /** Role used when the deployment does not request one. Required when `roles` is set. */
         val defaultRole: String? = null,
         /**
          * Ordered rules resolved at mint time. Later rules win and shallow-merge over earlier ones.
          */
-        val claimRules: List<ImportResourceCustomClaimsClaimRulesItem>? = null
+        val claimRules: List<ImportResourceCustomClaimsClaimRulesItem>? = null,
     ) : SdkResource()
 
-    data class ImportResourceResponse(
-        val name: String
-    ) : SdkResource()
+    data class ImportResourceResponse(val name: String) : SdkResource()
 
     data class UpdateResourceBillingPlanDetailsItem(
         val label: String,
-        val value: String? = null
+        val value: String? = null,
     ) : SdkResource()
 
     data class UpdateResourceBillingPlanHighlightedDetailsItem(
         val label: String,
-        val value: String? = null
+        val value: String? = null,
     ) : SdkResource()
 
     data class UpdateResourceBillingPlan(
@@ -426,7 +385,7 @@ object Marketplace {
         val cost: String? = null,
         val details: List<UpdateResourceBillingPlanDetailsItem>? = null,
         val highlightedDetails: List<UpdateResourceBillingPlanHighlightedDetailsItem>? = null,
-        val effectiveDate: String? = null
+        val effectiveDate: String? = null,
     ) : SdkResource() {
         @field:JsonAnySetter
         @get:JsonAnyGetter
@@ -434,368 +393,261 @@ object Marketplace {
     }
 
     data class UpdateResourceCustomClaimsClaimRulesItemWhen(
-        /**
-         * Applies only when the token is minted for one of these roles.
-         */
+        /** Applies only when the token is minted for one of these roles. */
         val role: List<String>? = null,
         /**
-         * Applies only when the token is minted for one of these environments: `production`, `preview`, `development`,
-         * or a custom environment slug. A custom environment also matches `preview`.
+         * Applies only when the token is minted for one of these environments: `production`,
+         * `preview`, `development`, or a custom environment slug. A custom environment also matches
+         * `preview`.
          */
-        val environment: List<String>? = null
+        val environment: List<String>? = null,
     ) : SdkResource()
 
     data class UpdateResourceCustomClaimsClaimRulesItem(
         /**
-         * Claims to set (string, number, boolean, or array of strings), shallow-merged over earlier rules and over the
-         * default claims. `null` removes a claim. Reserved claims cannot be set; `aud` and `sub` can be overridden with
-         * a string but not removed.
+         * Claims to set (string, number, boolean, or array of strings), shallow-merged over earlier
+         * rules and over the default claims. `null` removes a claim. Reserved claims cannot be set;
+         * `aud` and `sub` can be overridden with a string but not removed.
          */
         val claims: Map<String, UpdateResourceBodyCustomClaimsClaimRulesItemClaimsValue?>,
-        @JsonProperty("when") val `when`: UpdateResourceCustomClaimsClaimRulesItemWhen? = null
+        @JsonProperty("when") val `when`: UpdateResourceCustomClaimsClaimRulesItemWhen? = null,
     ) : SdkResource()
 
-    /**
-     * Custom claims embedded in the resource tokens Vercel mints for this resource.
-     */
+    /** Custom claims embedded in the resource tokens Vercel mints for this resource. */
     data class UpdateResourceCustomClaims(
         /**
-         * Roles a deployment may request when minting a token. The selected role becomes the `sub` claim.
+         * Roles a deployment may request when minting a token. The selected role becomes the `sub`
+         * claim.
          */
         val roles: List<String>? = null,
-        /**
-         * Role used when the deployment does not request one. Required when `roles` is set.
-         */
+        /** Role used when the deployment does not request one. Required when `roles` is set. */
         val defaultRole: String? = null,
         /**
          * Ordered rules resolved at mint time. Later rules win and shallow-merge over earlier ones.
          */
-        val claimRules: List<UpdateResourceCustomClaimsClaimRulesItem>? = null
+        val claimRules: List<UpdateResourceCustomClaimsClaimRulesItem>? = null,
     ) : SdkResource()
 
-    data class UpdateResourceResponse(
-        val name: String
-    ) : SdkResource()
+    data class UpdateResourceResponse(val name: String) : SdkResource()
 
     /**
-     * Period for the billing cycle. The period end date cannot be older than 24 hours earlier than our current server's
-     * time.
+     * Period for the billing cycle. The period end date cannot be older than 24 hours earlier than
+     * our current server's time.
      */
     data class SubmitBillingDataPeriod(
         val start: OffsetDateTime,
-        val end: OffsetDateTime
+        val end: OffsetDateTime,
     ) : SdkResource()
 
     data class SubmitBillingDataUsageItem(
-        /**
-         * Metric name.
-         */
+        /** Metric name. */
         val name: String,
         /**
-         * Type of the metric. - total: measured total value, such as Database size - interval: usage during the period,
-         * such as i/o or number of queries. - rate: rate of usage, such as queries per second.
+         * Type of the metric. - total: measured total value, such as Database size - interval:
+         * usage during the period, such as i/o or number of queries. - rate: rate of usage, such as
+         * queries per second.
          */
         val type: SubmitBillingDataUsageItemTypeEnum,
-        /**
-         * Metric units. Example: "GB"
-         */
+        /** Metric units. Example: "GB" */
         val units: String,
-        /**
-         * Metric value for the day. Could be a final or an interim value for the day.
-         */
+        /** Metric value for the day. Could be a final or an interim value for the day. */
         val dayValue: Double,
         /**
          * Metric value for the billing period. Could be a final or an interim value for the period.
          */
         val periodValue: Double,
-        /**
-         * Partner's resource ID.
-         */
+        /** Partner's resource ID. */
         val resourceId: String? = null,
         /**
          * The limit value of the metric for a billing period, if a limit is defined by the plan.
          */
-        val planValue: Double? = null
+        val planValue: Double? = null,
     ) : SdkResource()
 
-    /**
-     * Subscription period for this billing cycle.
-     */
+    /** Subscription period for this billing cycle. */
     data class SubmitInvoicePeriod(
         val start: OffsetDateTime,
-        val end: OffsetDateTime
+        val end: OffsetDateTime,
     ) : SdkResource()
 
     data class SubmitInvoiceItemsItem(
-        /**
-         * Partner's billing plan ID.
-         */
+        /** Partner's billing plan ID. */
         val billingPlanId: String,
         val name: String,
-        /**
-         * Currency amount as a decimal string.
-         */
+        /** Currency amount as a decimal string. */
         val price: String,
         val quantity: Double,
         val units: String,
-        /**
-         * Currency amount as a decimal string.
-         */
+        /** Currency amount as a decimal string. */
         val total: String,
-        /**
-         * Partner's resource ID.
-         */
+        /** Partner's resource ID. */
         val resourceId: String? = null,
-        /**
-         * Start and end are only needed if different from the period's start/end.
-         */
+        /** Start and end are only needed if different from the period's start/end. */
         val start: OffsetDateTime? = null,
-        /**
-         * Start and end are only needed if different from the period's start/end.
-         */
+        /** Start and end are only needed if different from the period's start/end. */
         val end: OffsetDateTime? = null,
-        val details: String? = null
+        val details: String? = null,
     ) : SdkResource()
 
     data class SubmitInvoiceDiscountsItem(
-        /**
-         * Partner's billing plan ID.
-         */
+        /** Partner's billing plan ID. */
         val billingPlanId: String,
         val name: String,
-        /**
-         * Currency amount as a decimal string.
-         */
+        /** Currency amount as a decimal string. */
         val amount: String,
-        /**
-         * Partner's resource ID.
-         */
+        /** Partner's resource ID. */
         val resourceId: String? = null,
-        /**
-         * Start and end are only needed if different from the period's start/end.
-         */
+        /** Start and end are only needed if different from the period's start/end. */
         val start: OffsetDateTime? = null,
-        /**
-         * Start and end are only needed if different from the period's start/end.
-         */
+        /** Start and end are only needed if different from the period's start/end. */
         val end: OffsetDateTime? = null,
-        val details: String? = null
+        val details: String? = null,
     ) : SdkResource()
 
-    /**
-     * Test mode
-     */
+    /** Test mode */
     data class SubmitInvoiceTest(
         val validate: Boolean? = null,
-        val result: SubmitInvoiceTestResultEnum? = null
+        val result: SubmitInvoiceTestResultEnum? = null,
     ) : SdkResource()
 
     data class SubmitInvoiceResponse(
         val invoiceId: String? = null,
         val test: Boolean? = null,
-        val validationErrors: List<String>? = null
+        val validationErrors: List<String>? = null,
     ) : SdkResource()
 
-    /**
-     * Invoice items.
-     */
+    /** Invoice items. */
     data class GetInvoiceResponseItemsItem(
-        /**
-         * Partner's billing plan ID.
-         */
+        /** Partner's billing plan ID. */
         val billingPlanId: String,
-        /**
-         * Invoice item name.
-         */
+        /** Invoice item name. */
         val name: String,
-        /**
-         * Item price. A dollar-based decimal string.
-         */
+        /** Item price. A dollar-based decimal string. */
         val price: String,
-        /**
-         * Item quantity.
-         */
+        /** Item quantity. */
         val quantity: Double,
-        /**
-         * Item total. A dollar-based decimal string.
-         */
+        /** Item total. A dollar-based decimal string. */
         val total: String,
-        /**
-         * Units for item's quantity.
-         */
+        /** Units for item's quantity. */
         val units: String,
-        /**
-         * Additional item details.
-         */
+        /** Additional item details. */
         val details: String? = null,
         /**
-         * Start and end are only needed if different from the period's start/end. ISO 8601 timestamp.
+         * Start and end are only needed if different from the period's start/end. ISO 8601
+         * timestamp.
          */
         val end: String? = null,
-        /**
-         * Partner's resource ID. If not specified, indicates installation-wide item.
-         */
+        /** Partner's resource ID. If not specified, indicates installation-wide item. */
         val resourceId: String? = null,
         /**
-         * Start and end are only needed if different from the period's start/end. ISO 8601 timestamp.
+         * Start and end are only needed if different from the period's start/end. ISO 8601
+         * timestamp.
          */
-        val start: String? = null
+        val start: String? = null,
     ) : SdkResource()
 
-    /**
-     * Subscription period for this billing cycle. ISO 8601 timestamps.
-     */
+    /** Subscription period for this billing cycle. ISO 8601 timestamps. */
     data class GetInvoiceResponsePeriod(
         val end: String,
-        val start: String
+        val start: String,
     ) : SdkResource()
 
-    /**
-     * Invoice discounts.
-     */
+    /** Invoice discounts. */
     data class GetInvoiceResponseDiscountsItem(
-        /**
-         * Discount amount. A dollar-based decimal string.
-         */
+        /** Discount amount. A dollar-based decimal string. */
         val amount: String,
-        /**
-         * Partner's billing plan ID.
-         */
+        /** Partner's billing plan ID. */
         val billingPlanId: String,
-        /**
-         * Discount name.
-         */
+        /** Discount name. */
         val name: String,
-        /**
-         * Additional discount details.
-         */
+        /** Additional discount details. */
         val details: String? = null,
         /**
-         * Start and end are only needed if different from the period's start/end. ISO 8601 timestamp.
+         * Start and end are only needed if different from the period's start/end. ISO 8601
+         * timestamp.
          */
         val end: String? = null,
-        /**
-         * Partner's resource ID. If not specified, indicates installation-wide discount.
-         */
+        /** Partner's resource ID. If not specified, indicates installation-wide discount. */
         val resourceId: String? = null,
         /**
-         * Start and end are only needed if different from the period's start/end. ISO 8601 timestamp.
+         * Start and end are only needed if different from the period's start/end. ISO 8601
+         * timestamp.
          */
-        val start: String? = null
+        val start: String? = null,
     ) : SdkResource()
 
     data class GetInvoiceResponse(
-        /**
-         * System creation date. ISO 8601 timestamp.
-         */
+        /** System creation date. ISO 8601 timestamp. */
         val created: String,
-        /**
-         * Invoice date. ISO 8601 timestamp.
-         */
+        /** Invoice date. ISO 8601 timestamp. */
         val invoiceDate: String,
-        /**
-         * Vercel Marketplace Invoice ID.
-         */
+        /** Vercel Marketplace Invoice ID. */
         val invoiceId: String,
-        /**
-         * Invoice items.
-         */
+        /** Invoice items. */
         val items: List<GetInvoiceResponseItemsItem>,
-        /**
-         * Subscription period for this billing cycle. ISO 8601 timestamps.
-         */
+        /** Subscription period for this billing cycle. ISO 8601 timestamps. */
         val period: GetInvoiceResponsePeriod,
-        /**
-         * Invoice state.
-         */
+        /** Invoice state. */
         val state: GetInvoiceResponseStateEnum,
-        /**
-         * Invoice total amount. A dollar-based decimal string.
-         */
+        /** Invoice total amount. A dollar-based decimal string. */
         val total: String,
-        /**
-         * System update date. ISO 8601 timestamp.
-         */
+        /** System update date. ISO 8601 timestamp. */
         val updated: String,
-        /**
-         * Invoice discounts.
-         */
+        /** Invoice discounts. */
         val discounts: List<GetInvoiceResponseDiscountsItem>? = null,
-        /**
-         * Partner-supplied Invoice ID, if applicable.
-         */
+        /** Partner-supplied Invoice ID, if applicable. */
         val externalId: String? = null,
-        /**
-         * User-readable invoice number.
-         */
+        /** User-readable invoice number. */
         val invoiceNumber: String? = null,
-        /**
-         * Additional memo for the invoice.
-         */
+        /** Additional memo for the invoice. */
         val memo: String? = null,
-        /**
-         * Moment the invoice was paid. ISO 8601 timestamp.
-         */
+        /** Moment the invoice was paid. ISO 8601 timestamp. */
         val paidAt: String? = null,
-        /**
-         * Most recent moment the invoice was refunded. ISO 8601 timestamp.
-         */
+        /** Most recent moment the invoice was refunded. ISO 8601 timestamp. */
         val refundedAt: String? = null,
-        /**
-         * The reason for refund. Only applicable for states "refunded" or "refund_request".
-         */
+        /** The reason for refund. Only applicable for states "refunded" or "refund_request". */
         val refundReason: String? = null,
         /**
-         * Refund amount. Only applicable for states "refunded" or "refund_request". A dollar-based decimal string.
+         * Refund amount. Only applicable for states "refunded" or "refund_request". A dollar-based
+         * decimal string.
          */
         val refundTotal: String? = null,
-        /**
-         * Whether the invoice is in the testmode (no real transaction created).
-         */
-        val test: Boolean? = null
+        /** Whether the invoice is in the testmode (no real transaction created). */
+        val test: Boolean? = null,
     ) : SdkResource()
 
-    /**
-     * A credit balance for a particular token type
-     */
+    /** A credit balance for a particular token type */
     data class SubmitPrepaymentBalancesBalancesItem(
         /**
-         * The dollar value of the credit balance, in USD and provided in cents, which is used to trigger automatic
-         * purchase thresholds.
+         * The dollar value of the credit balance, in USD and provided in cents, which is used to
+         * trigger automatic purchase thresholds.
          */
         val currencyValueInCents: Double,
         /**
-         * Partner's resource ID, exclude if credits are tied to the installation and not an individual resource.
+         * Partner's resource ID, exclude if credits are tied to the installation and not an
+         * individual resource.
          */
         val resourceId: String? = null,
         /**
          * A human-readable description of the credits the user currently has, e.g. "2,000 Tokens"
          */
         val credit: String? = null,
-        /**
-         * The name of the credits, for display purposes, e.g. "Tokens"
-         */
-        val nameLabel: String? = null
+        /** The name of the credits, for display purposes, e.g. "Tokens" */
+        val nameLabel: String? = null,
     ) : SdkResource()
 
     /**
-     * A map of environments to override values for the secret, used for setting different values across deployments in
-     * production, preview, and development environments. Note: the same value will be used for all deployments in the
-     * given environment.
+     * A map of environments to override values for the secret, used for setting different values
+     * across deployments in production, preview, and development environments. Note: the same value
+     * will be used for all deployments in the given environment.
      */
     data class UpdateResourceSecretsSecretsItemEnvironmentOverrides(
-        /**
-         * Value used for development environment.
-         */
+        /** Value used for development environment. */
         val development: String? = null,
-        /**
-         * Value used for preview environment.
-         */
+        /** Value used for preview environment. */
         val preview: String? = null,
-        /**
-         * Value used for production environment.
-         */
-        val production: String? = null
+        /** Value used for production environment. */
+        val production: String? = null,
     ) : SdkResource()
 
     data class UpdateResourceSecretsSecretsItem(
@@ -803,31 +655,25 @@ object Marketplace {
         val value: String,
         val prefix: String? = null,
         /**
-         * A map of environments to override values for the secret, used for setting different values across deployments
-         * in production, preview, and development environments. Note: the same value will be used for all deployments
-         * in the given environment.
+         * A map of environments to override values for the secret, used for setting different
+         * values across deployments in production, preview, and development environments. Note: the
+         * same value will be used for all deployments in the given environment.
          */
-        val environmentOverrides: UpdateResourceSecretsSecretsItemEnvironmentOverrides? = null
+        val environmentOverrides: UpdateResourceSecretsSecretsItemEnvironmentOverrides? = null,
     ) : SdkResource()
 
     /**
-     * A map of environments to override values for the secret, used for setting different values across deployments in
-     * production, preview, and development environments. Note: the same value will be used for all deployments in the
-     * given environment.
+     * A map of environments to override values for the secret, used for setting different values
+     * across deployments in production, preview, and development environments. Note: the same value
+     * will be used for all deployments in the given environment.
      */
     data class UpdateResourceSecretsByIdSecretsItemEnvironmentOverrides(
-        /**
-         * Value used for development environment.
-         */
+        /** Value used for development environment. */
         val development: String? = null,
-        /**
-         * Value used for preview environment.
-         */
+        /** Value used for preview environment. */
         val preview: String? = null,
-        /**
-         * Value used for production environment.
-         */
-        val production: String? = null
+        /** Value used for production environment. */
+        val production: String? = null,
     ) : SdkResource()
 
     data class UpdateResourceSecretsByIdSecretsItem(
@@ -835,54 +681,58 @@ object Marketplace {
         val value: String,
         val prefix: String? = null,
         /**
-         * A map of environments to override values for the secret, used for setting different values across deployments
-         * in production, preview, and development environments. Note: the same value will be used for all deployments
-         * in the given environment.
+         * A map of environments to override values for the secret, used for setting different
+         * values across deployments in production, preview, and development environments. Note: the
+         * same value will be used for all deployments in the given environment.
          */
-        val environmentOverrides: UpdateResourceSecretsByIdSecretsItemEnvironmentOverrides? = null
+        val environmentOverrides: UpdateResourceSecretsByIdSecretsItemEnvironmentOverrides? = null,
     ) : SdkResource()
 
     data class CreateInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationItemsItemsItem(
         val id: String,
         val slug: String,
         val origin: String,
-        val category: CreateInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationItemsItemsItemCategoryEnum? =
+        val category:
+            CreateInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationItemsItemsItemCategoryEnum? =
             null,
         val name: String? = null,
         val description: String? = null,
         val isArchived: Boolean? = null,
         val createdAt: Double? = null,
-        val updatedAt: Double? = null
+        val updatedAt: Double? = null,
     ) : SdkResource()
 
     data class HeadInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationGlobalConfigResponse(
         val digest: String,
         val items: Map<String, GlobalConfigItemValue?>,
         val updatedAt: Double,
-        val purpose: HeadInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationGlobalConfigPurposeEnum? =
-            null
+        val purpose:
+            HeadInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationGlobalConfigPurposeEnum? =
+            null,
     ) : SdkResource()
 
     data class GetInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationGlobalConfigResponse(
         val digest: String,
         val items: Map<String, GlobalConfigItemValue?>,
         val updatedAt: Double,
-        val purpose: GetInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationGlobalConfigPurposeEnum? =
-            null
+        val purpose:
+            GetInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationGlobalConfigPurposeEnum? =
+            null,
     ) : SdkResource()
 
     data class ReplaceInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationGlobalConfigResponse(
         val digest: String,
         val items: Map<String, GlobalConfigItemValue?>,
         val updatedAt: Double,
-        val purpose: ReplaceInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationGlobalConfigPurposeEnum? =
-            null
+        val purpose:
+            ReplaceInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationGlobalConfigPurposeEnum? =
+            null,
     ) : SdkResource()
 
     /**
-     * Updates an integration installation's status, external identifier, billing plan, or notification. Supply only the
-     * fields you want to change; `status` must use one of the listed installation states, and sending `null` for
-     * `notification` clears it.
+     * Updates an integration installation's status, external identifier, billing plan, or
+     * notification. Supply only the fields you want to change; `status` must use one of the listed
+     * installation states, and sending `null` for `notification` clears it.
      */
     suspend fun updateInstallation(
         clientConfig: ClientConfig,
@@ -891,7 +741,7 @@ object Marketplace {
         externalId: String? = null,
         billingPlan: UpdateInstallationBillingPlan? = null,
         notification: UpdateInstallationRequestNotification? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit =
         dev.octri.showcase.vercel.methods.MarketplaceUpdateInstallationOperation.updateInstallation(
             clientConfig,
@@ -904,9 +754,9 @@ object Marketplace {
         )
 
     /**
-     * Updates an integration installation's status, external identifier, billing plan, or notification. Supply only the
-     * fields you want to change; `status` must use one of the listed installation states, and sending `null` for
-     * `notification` clears it.
+     * Updates an integration installation's status, external identifier, billing plan, or
+     * notification. Supply only the fields you want to change; `status` must use one of the listed
+     * installation states, and sending `null` for `notification` clears it.
      */
     suspend fun updateInstallationWithRawResponse(
         clientConfig: ClientConfig,
@@ -915,27 +765,28 @@ object Marketplace {
         externalId: String? = null,
         billingPlan: UpdateInstallationBillingPlan? = null,
         notification: UpdateInstallationRequestNotification? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> =
-        dev.octri.showcase.vercel.methods.MarketplaceUpdateInstallationOperation.updateInstallationWithRawResponse(
-            clientConfig,
-            integrationConfigurationId,
-            status,
-            externalId,
-            billingPlan,
-            notification,
-            options,
-        )
+        dev.octri.showcase.vercel.methods.MarketplaceUpdateInstallationOperation
+            .updateInstallationWithRawResponse(
+                clientConfig,
+                integrationConfigurationId,
+                status,
+                externalId,
+                billingPlan,
+                notification,
+                options,
+            )
 
     /**
-     * Retrieves account contact information and the team name associated with an integration installation. Use the
-     * installation identifier to look up the best available contact, which can change as team members and their roles
-     * change.
+     * Retrieves account contact information and the team name associated with an integration
+     * installation. Use the installation identifier to look up the best available contact, which
+     * can change as team members and their roles change.
      */
     suspend fun getAccountInfo(
         clientConfig: ClientConfig,
         integrationConfigurationId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): GetAccountInfoResponse =
         dev.octri.showcase.vercel.methods.MarketplaceGetAccountInfoOperation.getAccountInfo(
             clientConfig,
@@ -944,30 +795,32 @@ object Marketplace {
         )
 
     /**
-     * Retrieves account contact information and the team name associated with an integration installation. Use the
-     * installation identifier to look up the best available contact, which can change as team members and their roles
-     * change.
+     * Retrieves account contact information and the team name associated with an integration
+     * installation. Use the installation identifier to look up the best available contact, which
+     * can change as team members and their roles change.
      */
     suspend fun getAccountInfoWithRawResponse(
         clientConfig: ClientConfig,
         integrationConfigurationId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<GetAccountInfoResponse> =
-        dev.octri.showcase.vercel.methods.MarketplaceGetAccountInfoOperation.getAccountInfoWithRawResponse(
-            clientConfig,
-            integrationConfigurationId,
-            options,
-        )
+        dev.octri.showcase.vercel.methods.MarketplaceGetAccountInfoOperation
+            .getAccountInfoWithRawResponse(
+                clientConfig,
+                integrationConfigurationId,
+                options,
+            )
 
     /**
-     * Retrieves the role and other available information for a member of an integration installation. Use the member's
-     * user ID from the SSO OIDC token's `user_id` claim to identify the member.
+     * Retrieves the role and other available information for a member of an integration
+     * installation. Use the member's user ID from the SSO OIDC token's `user_id` claim to identify
+     * the member.
      */
     suspend fun getMember(
         clientConfig: ClientConfig,
         integrationConfigurationId: String,
         memberId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): GetMemberResponse =
         dev.octri.showcase.vercel.methods.MarketplaceGetMemberOperation.getMember(
             clientConfig,
@@ -977,14 +830,15 @@ object Marketplace {
         )
 
     /**
-     * Retrieves the role and other available information for a member of an integration installation. Use the member's
-     * user ID from the SSO OIDC token's `user_id` claim to identify the member.
+     * Retrieves the role and other available information for a member of an integration
+     * installation. Use the member's user ID from the SSO OIDC token's `user_id` claim to identify
+     * the member.
      */
     suspend fun getMemberWithRawResponse(
         clientConfig: ClientConfig,
         integrationConfigurationId: String,
         memberId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<GetMemberResponse> =
         dev.octri.showcase.vercel.methods.MarketplaceGetMemberOperation.getMemberWithRawResponse(
             clientConfig,
@@ -994,49 +848,53 @@ object Marketplace {
         )
 
     /**
-     * Rotates an installation credential by issuing a replacement access token. Authenticate with the credential being
-     * replaced and the integration's client secret; the previous credential remains valid until you explicitly revoke
-     * it, so store the replacement before completing that step.
+     * Rotates an installation credential by issuing a replacement access token. Authenticate with
+     * the credential being replaced and the integration's client secret; the previous credential
+     * remains valid until you explicitly revoke it, so store the replacement before completing that
+     * step.
      */
     suspend fun rotateInstallationCredential(
         clientConfig: ClientConfig,
         integrationConfigurationId: String,
         clientSecret: String,
         clientId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): RotateInstallationCredentialResponse =
-        dev.octri.showcase.vercel.methods.MarketplaceRotateInstallationCredentialOperation.rotateInstallationCredential(
-            clientConfig,
-            integrationConfigurationId,
-            clientSecret,
-            clientId,
-            options,
-        )
+        dev.octri.showcase.vercel.methods.MarketplaceRotateInstallationCredentialOperation
+            .rotateInstallationCredential(
+                clientConfig,
+                integrationConfigurationId,
+                clientSecret,
+                clientId,
+                options,
+            )
 
     /**
-     * Rotates an installation credential by issuing a replacement access token. Authenticate with the credential being
-     * replaced and the integration's client secret; the previous credential remains valid until you explicitly revoke
-     * it, so store the replacement before completing that step.
+     * Rotates an installation credential by issuing a replacement access token. Authenticate with
+     * the credential being replaced and the integration's client secret; the previous credential
+     * remains valid until you explicitly revoke it, so store the replacement before completing that
+     * step.
      */
     suspend fun rotateInstallationCredentialWithRawResponse(
         clientConfig: ClientConfig,
         integrationConfigurationId: String,
         clientSecret: String,
         clientId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<RotateInstallationCredentialResponse> =
-        dev.octri.showcase.vercel.methods.MarketplaceRotateInstallationCredentialOperation.rotateInstallationCredentialWithRawResponse(
-            clientConfig,
-            integrationConfigurationId,
-            clientSecret,
-            clientId,
-            options,
-        )
+        dev.octri.showcase.vercel.methods.MarketplaceRotateInstallationCredentialOperation
+            .rotateInstallationCredentialWithRawResponse(
+                clientConfig,
+                integrationConfigurationId,
+                clientSecret,
+                clientId,
+                options,
+            )
 
     /**
-     * Revokes a superseded credential for an integration installation after you have rotated it. Authenticate with a
-     * live installation credential and the integration's client secret, then name the old credential in the request
-     * body; the last live credential cannot be revoked.
+     * Revokes a superseded credential for an integration installation after you have rotated it.
+     * Authenticate with a live installation credential and the integration's client secret, then
+     * name the old credential in the request body; the last live credential cannot be revoked.
      */
     suspend fun revokeInstallationCredential(
         clientConfig: ClientConfig,
@@ -1044,21 +902,22 @@ object Marketplace {
         token: String,
         clientSecret: String,
         clientId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): RevokeInstallationCredentialResponse =
-        dev.octri.showcase.vercel.methods.MarketplaceRevokeInstallationCredentialOperation.revokeInstallationCredential(
-            clientConfig,
-            integrationConfigurationId,
-            token,
-            clientSecret,
-            clientId,
-            options,
-        )
+        dev.octri.showcase.vercel.methods.MarketplaceRevokeInstallationCredentialOperation
+            .revokeInstallationCredential(
+                clientConfig,
+                integrationConfigurationId,
+                token,
+                clientSecret,
+                clientId,
+                options,
+            )
 
     /**
-     * Revokes a superseded credential for an integration installation after you have rotated it. Authenticate with a
-     * live installation credential and the integration's client secret, then name the old credential in the request
-     * body; the last live credential cannot be revoked.
+     * Revokes a superseded credential for an integration installation after you have rotated it.
+     * Authenticate with a live installation credential and the integration's client secret, then
+     * name the old credential in the request body; the last live credential cannot be revoked.
      */
     suspend fun revokeInstallationCredentialWithRawResponse(
         clientConfig: ClientConfig,
@@ -1066,27 +925,29 @@ object Marketplace {
         token: String,
         clientSecret: String,
         clientId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<RevokeInstallationCredentialResponse> =
-        dev.octri.showcase.vercel.methods.MarketplaceRevokeInstallationCredentialOperation.revokeInstallationCredentialWithRawResponse(
-            clientConfig,
-            integrationConfigurationId,
-            token,
-            clientSecret,
-            clientId,
-            options,
-        )
+        dev.octri.showcase.vercel.methods.MarketplaceRevokeInstallationCredentialOperation
+            .revokeInstallationCredentialWithRawResponse(
+                clientConfig,
+                integrationConfigurationId,
+                token,
+                clientSecret,
+                clientId,
+                options,
+            )
 
     /**
-     * Submits an event to notify Vercel about a change to an installation or one of its resources. Send an installation
-     * update when its billing plan changes outside Vercel, or a resource update when a linked resource's state changes;
-     * Vercel uses its read APIs to retrieve the updated state.
+     * Submits an event to notify Vercel about a change to an installation or one of its resources.
+     * Send an installation update when its billing plan changes outside Vercel, or a resource
+     * update when a linked resource's state changes; Vercel uses its read APIs to retrieve the
+     * updated state.
      */
     suspend fun createEvent(
         clientConfig: ClientConfig,
         integrationConfigurationId: String,
         event: CreateEventRequestEvent,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit =
         dev.octri.showcase.vercel.methods.MarketplaceCreateEventOperation.createEvent(
             clientConfig,
@@ -1096,125 +957,138 @@ object Marketplace {
         )
 
     /**
-     * Submits an event to notify Vercel about a change to an installation or one of its resources. Send an installation
-     * update when its billing plan changes outside Vercel, or a resource update when a linked resource's state changes;
-     * Vercel uses its read APIs to retrieve the updated state.
+     * Submits an event to notify Vercel about a change to an installation or one of its resources.
+     * Send an installation update when its billing plan changes outside Vercel, or a resource
+     * update when a linked resource's state changes; Vercel uses its read APIs to retrieve the
+     * updated state.
      */
     suspend fun createEventWithRawResponse(
         clientConfig: ClientConfig,
         integrationConfigurationId: String,
         event: CreateEventRequestEvent,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> =
-        dev.octri.showcase.vercel.methods.MarketplaceCreateEventOperation.createEventWithRawResponse(
-            clientConfig,
-            integrationConfigurationId,
-            event,
-            options,
-        )
+        dev.octri.showcase.vercel.methods.MarketplaceCreateEventOperation
+            .createEventWithRawResponse(
+                clientConfig,
+                integrationConfigurationId,
+                event,
+                options,
+            )
 
     /**
-     * Lists the resources associated with an integration installation. Use the installation identifier to retrieve its
-     * resources, including each resource's partner and product identifiers and its name.
+     * Lists the resources associated with an integration installation. Use the installation
+     * identifier to retrieve its resources, including each resource's partner and product
+     * identifiers and its name.
      */
     suspend fun getIntegrationResources(
         clientConfig: ClientConfig,
         integrationConfigurationId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): GetIntegrationResourcesResponse =
-        dev.octri.showcase.vercel.methods.MarketplaceGetIntegrationResourcesOperation.getIntegrationResources(
-            clientConfig,
-            integrationConfigurationId,
-            options,
-        )
+        dev.octri.showcase.vercel.methods.MarketplaceGetIntegrationResourcesOperation
+            .getIntegrationResources(
+                clientConfig,
+                integrationConfigurationId,
+                options,
+            )
 
     /**
-     * Lists the resources associated with an integration installation. Use the installation identifier to retrieve its
-     * resources, including each resource's partner and product identifiers and its name.
+     * Lists the resources associated with an integration installation. Use the installation
+     * identifier to retrieve its resources, including each resource's partner and product
+     * identifiers and its name.
      */
     suspend fun getIntegrationResourcesWithRawResponse(
         clientConfig: ClientConfig,
         integrationConfigurationId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<GetIntegrationResourcesResponse> =
-        dev.octri.showcase.vercel.methods.MarketplaceGetIntegrationResourcesOperation.getIntegrationResourcesWithRawResponse(
-            clientConfig,
-            integrationConfigurationId,
-            options,
-        )
+        dev.octri.showcase.vercel.methods.MarketplaceGetIntegrationResourcesOperation
+            .getIntegrationResourcesWithRawResponse(
+                clientConfig,
+                integrationConfigurationId,
+                options,
+            )
 
     /**
-     * Retrieves a resource associated with an integration installation by its partner-provided ID. Use both path
-     * identifiers to scope the lookup to the installation that owns the resource.
+     * Retrieves a resource associated with an integration installation by its partner-provided ID.
+     * Use both path identifiers to scope the lookup to the installation that owns the resource.
      */
     suspend fun getIntegrationResource(
         clientConfig: ClientConfig,
         integrationConfigurationId: String,
         resourceId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): GetIntegrationResourceResponse =
-        dev.octri.showcase.vercel.methods.MarketplaceGetIntegrationResourceOperation.getIntegrationResource(
-            clientConfig,
-            integrationConfigurationId,
-            resourceId,
-            options,
-        )
+        dev.octri.showcase.vercel.methods.MarketplaceGetIntegrationResourceOperation
+            .getIntegrationResource(
+                clientConfig,
+                integrationConfigurationId,
+                resourceId,
+                options,
+            )
 
     /**
-     * Retrieves a resource associated with an integration installation by its partner-provided ID. Use both path
-     * identifiers to scope the lookup to the installation that owns the resource.
+     * Retrieves a resource associated with an integration installation by its partner-provided ID.
+     * Use both path identifiers to scope the lookup to the installation that owns the resource.
      */
     suspend fun getIntegrationResourceWithRawResponse(
         clientConfig: ClientConfig,
         integrationConfigurationId: String,
         resourceId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<GetIntegrationResourceResponse> =
-        dev.octri.showcase.vercel.methods.MarketplaceGetIntegrationResourceOperation.getIntegrationResourceWithRawResponse(
-            clientConfig,
-            integrationConfigurationId,
-            resourceId,
-            options,
-        )
+        dev.octri.showcase.vercel.methods.MarketplaceGetIntegrationResourceOperation
+            .getIntegrationResourceWithRawResponse(
+                clientConfig,
+                integrationConfigurationId,
+                resourceId,
+                options,
+            )
 
     /**
-     * Deletes a resource owned by an installation. Use `integrationConfigurationId` and `resourceId` to identify the
-     * installation and resource to remove. A 204 response confirms the deletion without returning a response body.
+     * Deletes a resource owned by an installation. Use `integrationConfigurationId` and
+     * `resourceId` to identify the installation and resource to remove. A 204 response confirms the
+     * deletion without returning a response body.
      */
     suspend fun deleteIntegrationResource(
         clientConfig: ClientConfig,
         integrationConfigurationId: String,
         resourceId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit =
-        dev.octri.showcase.vercel.methods.MarketplaceDeleteIntegrationResourceOperation.deleteIntegrationResource(
-            clientConfig,
-            integrationConfigurationId,
-            resourceId,
-            options,
-        )
+        dev.octri.showcase.vercel.methods.MarketplaceDeleteIntegrationResourceOperation
+            .deleteIntegrationResource(
+                clientConfig,
+                integrationConfigurationId,
+                resourceId,
+                options,
+            )
 
     /**
-     * Deletes a resource owned by an installation. Use `integrationConfigurationId` and `resourceId` to identify the
-     * installation and resource to remove. A 204 response confirms the deletion without returning a response body.
+     * Deletes a resource owned by an installation. Use `integrationConfigurationId` and
+     * `resourceId` to identify the installation and resource to remove. A 204 response confirms the
+     * deletion without returning a response body.
      */
     suspend fun deleteIntegrationResourceWithRawResponse(
         clientConfig: ClientConfig,
         integrationConfigurationId: String,
         resourceId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> =
-        dev.octri.showcase.vercel.methods.MarketplaceDeleteIntegrationResourceOperation.deleteIntegrationResourceWithRawResponse(
-            clientConfig,
-            integrationConfigurationId,
-            resourceId,
-            options,
-        )
+        dev.octri.showcase.vercel.methods.MarketplaceDeleteIntegrationResourceOperation
+            .deleteIntegrationResourceWithRawResponse(
+                clientConfig,
+                integrationConfigurationId,
+                resourceId,
+                options,
+            )
 
     /**
-     * Imports or upserts a resource into an integration installation, including resources created independently in the
-     * provider's system. Use this operation to synchronize an existing resource to Vercel; for a user-initiated import,
-     * call it before redirecting the user back to Vercel.
+     * Imports or upserts a resource into an integration installation, including resources created
+     * independently in the provider's system. Use this operation to synchronize an existing
+     * resource to Vercel; for a user-initiated import, call it before redirecting the user back to
+     * Vercel.
      */
     suspend fun importResource(
         clientConfig: ClientConfig,
@@ -1230,7 +1104,7 @@ object Marketplace {
         extras: Map<String, Any>? = null,
         secrets: List<ImportResourceSecretsItem>? = null,
         customClaims: ImportResourceCustomClaims? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ImportResourceResponse =
         dev.octri.showcase.vercel.methods.MarketplaceImportResourceOperation.importResource(
             clientConfig,
@@ -1250,9 +1124,10 @@ object Marketplace {
         )
 
     /**
-     * Imports or upserts a resource into an integration installation, including resources created independently in the
-     * provider's system. Use this operation to synchronize an existing resource to Vercel; for a user-initiated import,
-     * call it before redirecting the user back to Vercel.
+     * Imports or upserts a resource into an integration installation, including resources created
+     * independently in the provider's system. Use this operation to synchronize an existing
+     * resource to Vercel; for a user-initiated import, call it before redirecting the user back to
+     * Vercel.
      */
     suspend fun importResourceWithRawResponse(
         clientConfig: ClientConfig,
@@ -1268,28 +1143,30 @@ object Marketplace {
         extras: Map<String, Any>? = null,
         secrets: List<ImportResourceSecretsItem>? = null,
         customClaims: ImportResourceCustomClaims? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ImportResourceResponse> =
-        dev.octri.showcase.vercel.methods.MarketplaceImportResourceOperation.importResourceWithRawResponse(
-            clientConfig,
-            integrationConfigurationId,
-            resourceId,
-            productId,
-            name,
-            status,
-            ownership,
-            metadata,
-            billingPlan,
-            notification,
-            extras,
-            secrets,
-            customClaims,
-            options,
-        )
+        dev.octri.showcase.vercel.methods.MarketplaceImportResourceOperation
+            .importResourceWithRawResponse(
+                clientConfig,
+                integrationConfigurationId,
+                resourceId,
+                productId,
+                name,
+                status,
+                ownership,
+                metadata,
+                billingPlan,
+                notification,
+                extras,
+                secrets,
+                customClaims,
+                options,
+            )
 
     /**
-     * Updates selected properties of an existing resource in an integration installation. Send only the fields you want
-     * to change; use the path identifiers to target the resource within its installation.
+     * Updates selected properties of an existing resource in an integration installation. Send only
+     * the fields you want to change; use the path identifiers to target the resource within its
+     * installation.
      */
     suspend fun updateResource(
         clientConfig: ClientConfig,
@@ -1304,7 +1181,7 @@ object Marketplace {
         extras: Map<String, Any>? = null,
         secrets: UpdateResourceBodySecrets? = null,
         customClaims: UpdateResourceCustomClaims? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): UpdateResourceResponse =
         dev.octri.showcase.vercel.methods.MarketplaceUpdateResourceOperation.updateResource(
             clientConfig,
@@ -1323,8 +1200,9 @@ object Marketplace {
         )
 
     /**
-     * Updates selected properties of an existing resource in an integration installation. Send only the fields you want
-     * to change; use the path identifiers to target the resource within its installation.
+     * Updates selected properties of an existing resource in an integration installation. Send only
+     * the fields you want to change; use the path identifiers to target the resource within its
+     * installation.
      */
     suspend fun updateResourceWithRawResponse(
         clientConfig: ClientConfig,
@@ -1339,28 +1217,29 @@ object Marketplace {
         extras: Map<String, Any>? = null,
         secrets: UpdateResourceBodySecrets? = null,
         customClaims: UpdateResourceCustomClaims? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<UpdateResourceResponse> =
-        dev.octri.showcase.vercel.methods.MarketplaceUpdateResourceOperation.updateResourceWithRawResponse(
-            clientConfig,
-            integrationConfigurationId,
-            resourceId,
-            ownership,
-            name,
-            status,
-            metadata,
-            billingPlan,
-            notification,
-            extras,
-            secrets,
-            customClaims,
-            options,
-        )
+        dev.octri.showcase.vercel.methods.MarketplaceUpdateResourceOperation
+            .updateResourceWithRawResponse(
+                clientConfig,
+                integrationConfigurationId,
+                resourceId,
+                ownership,
+                name,
+                status,
+                metadata,
+                billingPlan,
+                notification,
+                extras,
+                secrets,
+                customClaims,
+                options,
+            )
 
     /**
-     * Submits billing and usage data for an installation. Send the latest data at least daily, and ideally hourly,
-     * using the installation's billing period, billing entries, and usage metrics. Authorize the request with the
-     * installation's `credentials.access_token`.
+     * Submits billing and usage data for an installation. Send the latest data at least daily, and
+     * ideally hourly, using the installation's billing period, billing entries, and usage metrics.
+     * Authorize the request with the installation's `credentials.access_token`.
      */
     suspend fun submitBillingData(
         clientConfig: ClientConfig,
@@ -1370,7 +1249,7 @@ object Marketplace {
         period: SubmitBillingDataPeriod,
         billing: SubmitBillingDataBodyBilling,
         usage: List<SubmitBillingDataUsageItem>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit =
         dev.octri.showcase.vercel.methods.MarketplaceSubmitBillingDataOperation.submitBillingData(
             clientConfig,
@@ -1384,9 +1263,9 @@ object Marketplace {
         )
 
     /**
-     * Submits billing and usage data for an installation. Send the latest data at least daily, and ideally hourly,
-     * using the installation's billing period, billing entries, and usage metrics. Authorize the request with the
-     * installation's `credentials.access_token`.
+     * Submits billing and usage data for an installation. Send the latest data at least daily, and
+     * ideally hourly, using the installation's billing period, billing entries, and usage metrics.
+     * Authorize the request with the installation's `credentials.access_token`.
      */
     suspend fun submitBillingDataWithRawResponse(
         clientConfig: ClientConfig,
@@ -1396,23 +1275,25 @@ object Marketplace {
         period: SubmitBillingDataPeriod,
         billing: SubmitBillingDataBodyBilling,
         usage: List<SubmitBillingDataUsageItem>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> =
-        dev.octri.showcase.vercel.methods.MarketplaceSubmitBillingDataOperation.submitBillingDataWithRawResponse(
-            clientConfig,
-            integrationConfigurationId,
-            timestamp,
-            eod,
-            period,
-            billing,
-            usage,
-            options,
-        )
+        dev.octri.showcase.vercel.methods.MarketplaceSubmitBillingDataOperation
+            .submitBillingDataWithRawResponse(
+                clientConfig,
+                integrationConfigurationId,
+                timestamp,
+                eod,
+                period,
+                billing,
+                usage,
+                options,
+            )
 
     /**
-     * Submits an invoice for an installation to the billing system for delivery to the customer. Include the invoice
-     * date, billing period, and invoice items; the resource must be eligible for the selected active subscription plan
-     * during that period. Send interim subscription usage data hourly before submitting the invoice.
+     * Submits an invoice for an installation to the billing system for delivery to the customer.
+     * Include the invoice date, billing period, and invoice items; the resource must be eligible
+     * for the selected active subscription plan during that period. Send interim subscription usage
+     * data hourly before submitting the invoice.
      */
     suspend fun submitInvoice(
         clientConfig: ClientConfig,
@@ -1425,7 +1306,7 @@ object Marketplace {
         discounts: List<SubmitInvoiceDiscountsItem>? = null,
         final: Boolean? = null,
         test: SubmitInvoiceTest? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SubmitInvoiceResponse =
         dev.octri.showcase.vercel.methods.MarketplaceSubmitInvoiceOperation.submitInvoice(
             clientConfig,
@@ -1442,9 +1323,10 @@ object Marketplace {
         )
 
     /**
-     * Submits an invoice for an installation to the billing system for delivery to the customer. Include the invoice
-     * date, billing period, and invoice items; the resource must be eligible for the selected active subscription plan
-     * during that period. Send interim subscription usage data hourly before submitting the invoice.
+     * Submits an invoice for an installation to the billing system for delivery to the customer.
+     * Include the invoice date, billing period, and invoice items; the resource must be eligible
+     * for the selected active subscription plan during that period. Send interim subscription usage
+     * data hourly before submitting the invoice.
      */
     suspend fun submitInvoiceWithRawResponse(
         clientConfig: ClientConfig,
@@ -1457,64 +1339,70 @@ object Marketplace {
         discounts: List<SubmitInvoiceDiscountsItem>? = null,
         final: Boolean? = null,
         test: SubmitInvoiceTest? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<SubmitInvoiceResponse> =
-        dev.octri.showcase.vercel.methods.MarketplaceSubmitInvoiceOperation.submitInvoiceWithRawResponse(
-            clientConfig,
-            integrationConfigurationId,
-            invoiceDate,
-            period,
-            items,
-            externalId,
-            memo,
-            discounts,
-            final,
-            test,
-            options,
-        )
+        dev.octri.showcase.vercel.methods.MarketplaceSubmitInvoiceOperation
+            .submitInvoiceWithRawResponse(
+                clientConfig,
+                integrationConfigurationId,
+                invoiceDate,
+                period,
+                items,
+                externalId,
+                memo,
+                discounts,
+                final,
+                test,
+                options,
+            )
 
     /**
-     * Finalizes an installation after a customer requests uninstall and you have submitted any remaining invoices.
-     * Finalization indicates that you will submit no further invoices and allows uninstall to proceed after outstanding
-     * invoices are paid. Authorize the request with the installation's `credentials.access_token`.
+     * Finalizes an installation after a customer requests uninstall and you have submitted any
+     * remaining invoices. Finalization indicates that you will submit no further invoices and
+     * allows uninstall to proceed after outstanding invoices are paid. Authorize the request with
+     * the installation's `credentials.access_token`.
      */
     suspend fun finalizeInstallation(
         clientConfig: ClientConfig,
         integrationConfigurationId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit =
-        dev.octri.showcase.vercel.methods.MarketplaceFinalizeInstallationOperation.finalizeInstallation(
-            clientConfig,
-            integrationConfigurationId,
-            options,
-        )
+        dev.octri.showcase.vercel.methods.MarketplaceFinalizeInstallationOperation
+            .finalizeInstallation(
+                clientConfig,
+                integrationConfigurationId,
+                options,
+            )
 
     /**
-     * Finalizes an installation after a customer requests uninstall and you have submitted any remaining invoices.
-     * Finalization indicates that you will submit no further invoices and allows uninstall to proceed after outstanding
-     * invoices are paid. Authorize the request with the installation's `credentials.access_token`.
+     * Finalizes an installation after a customer requests uninstall and you have submitted any
+     * remaining invoices. Finalization indicates that you will submit no further invoices and
+     * allows uninstall to proceed after outstanding invoices are paid. Authorize the request with
+     * the installation's `credentials.access_token`.
      */
     suspend fun finalizeInstallationWithRawResponse(
         clientConfig: ClientConfig,
         integrationConfigurationId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> =
-        dev.octri.showcase.vercel.methods.MarketplaceFinalizeInstallationOperation.finalizeInstallationWithRawResponse(
-            clientConfig,
-            integrationConfigurationId,
-            options,
-        )
+        dev.octri.showcase.vercel.methods.MarketplaceFinalizeInstallationOperation
+            .finalizeInstallationWithRawResponse(
+                clientConfig,
+                integrationConfigurationId,
+                options,
+            )
 
     /**
-     * Retrieves invoice details and status for an installation. Use the installation and invoice identifiers to select
-     * the invoice, and use the returned state and timestamps to track its billing lifecycle. Consult billing events
-     * through webhooks when you need invoice event notifications.
+     * Retrieves invoice details and status for an installation. Use the installation and invoice
+     * identifiers to select the invoice, and use the returned state and timestamps to track its
+     * billing lifecycle. Consult billing events through webhooks when you need invoice event
+     * notifications.
      */
     suspend fun getInvoice(
         clientConfig: ClientConfig,
         integrationConfigurationId: String,
         invoiceId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): GetInvoiceResponse =
         dev.octri.showcase.vercel.methods.MarketplaceGetInvoiceOperation.getInvoice(
             clientConfig,
@@ -1524,15 +1412,16 @@ object Marketplace {
         )
 
     /**
-     * Retrieves invoice details and status for an installation. Use the installation and invoice identifiers to select
-     * the invoice, and use the returned state and timestamps to track its billing lifecycle. Consult billing events
-     * through webhooks when you need invoice event notifications.
+     * Retrieves invoice details and status for an installation. Use the installation and invoice
+     * identifiers to select the invoice, and use the returned state and timestamps to track its
+     * billing lifecycle. Consult billing events through webhooks when you need invoice event
+     * notifications.
      */
     suspend fun getInvoiceWithRawResponse(
         clientConfig: ClientConfig,
         integrationConfigurationId: String,
         invoiceId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<GetInvoiceResponse> =
         dev.octri.showcase.vercel.methods.MarketplaceGetInvoiceOperation.getInvoiceWithRawResponse(
             clientConfig,
@@ -1542,8 +1431,9 @@ object Marketplace {
         )
 
     /**
-     * Submits a refund request for an invoice previously created through the invoice submission operation. Provide the
-     * refund reason and amount along with the `refund` action. The requested amount cannot exceed the invoice total.
+     * Submits a refund request for an invoice previously created through the invoice submission
+     * operation. Provide the refund reason and amount along with the `refund` action. The requested
+     * amount cannot exceed the invoice total.
      */
     suspend fun updateInvoice(
         clientConfig: ClientConfig,
@@ -1552,7 +1442,7 @@ object Marketplace {
         action: UpdateInvoiceActionEnum,
         reason: String,
         total: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit =
         dev.octri.showcase.vercel.methods.MarketplaceUpdateInvoiceOperation.updateInvoice(
             clientConfig,
@@ -1565,8 +1455,9 @@ object Marketplace {
         )
 
     /**
-     * Submits a refund request for an invoice previously created through the invoice submission operation. Provide the
-     * refund reason and amount along with the `refund` action. The requested amount cannot exceed the invoice total.
+     * Submits a refund request for an invoice previously created through the invoice submission
+     * operation. Provide the refund reason and amount along with the `refund` action. The requested
+     * amount cannot exceed the invoice total.
      */
     suspend fun updateInvoiceWithRawResponse(
         clientConfig: ClientConfig,
@@ -1575,66 +1466,71 @@ object Marketplace {
         action: UpdateInvoiceActionEnum,
         reason: String,
         total: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> =
-        dev.octri.showcase.vercel.methods.MarketplaceUpdateInvoiceOperation.updateInvoiceWithRawResponse(
-            clientConfig,
-            integrationConfigurationId,
-            invoiceId,
-            action,
-            reason,
-            total,
-            options,
-        )
+        dev.octri.showcase.vercel.methods.MarketplaceUpdateInvoiceOperation
+            .updateInvoiceWithRawResponse(
+                clientConfig,
+                integrationConfigurationId,
+                invoiceId,
+                action,
+                reason,
+                total,
+                options,
+            )
 
     /**
-     * Submits prepayment credit balances for an installation. Send the latest balances at least daily, and ideally
-     * hourly, so the billing system can use their USD values to evaluate automatic purchase thresholds. Authorize the
-     * request with the installation's `credentials.access_token`.
+     * Submits prepayment credit balances for an installation. Send the latest balances at least
+     * daily, and ideally hourly, so the billing system can use their USD values to evaluate
+     * automatic purchase thresholds. Authorize the request with the installation's
+     * `credentials.access_token`.
      */
     suspend fun submitPrepaymentBalances(
         clientConfig: ClientConfig,
         integrationConfigurationId: String,
         timestamp: OffsetDateTime,
         balances: List<SubmitPrepaymentBalancesBalancesItem>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit =
-        dev.octri.showcase.vercel.methods.MarketplaceSubmitPrepaymentBalancesOperation.submitPrepaymentBalances(
-            clientConfig,
-            integrationConfigurationId,
-            timestamp,
-            balances,
-            options,
-        )
+        dev.octri.showcase.vercel.methods.MarketplaceSubmitPrepaymentBalancesOperation
+            .submitPrepaymentBalances(
+                clientConfig,
+                integrationConfigurationId,
+                timestamp,
+                balances,
+                options,
+            )
 
     /**
-     * Submits prepayment credit balances for an installation. Send the latest balances at least daily, and ideally
-     * hourly, so the billing system can use their USD values to evaluate automatic purchase thresholds. Authorize the
-     * request with the installation's `credentials.access_token`.
+     * Submits prepayment credit balances for an installation. Send the latest balances at least
+     * daily, and ideally hourly, so the billing system can use their USD values to evaluate
+     * automatic purchase thresholds. Authorize the request with the installation's
+     * `credentials.access_token`.
      */
     suspend fun submitPrepaymentBalancesWithRawResponse(
         clientConfig: ClientConfig,
         integrationConfigurationId: String,
         timestamp: OffsetDateTime,
         balances: List<SubmitPrepaymentBalancesBalancesItem>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> =
-        dev.octri.showcase.vercel.methods.MarketplaceSubmitPrepaymentBalancesOperation.submitPrepaymentBalancesWithRawResponse(
-            clientConfig,
-            integrationConfigurationId,
-            timestamp,
-            balances,
-            options,
-        )
+        dev.octri.showcase.vercel.methods.MarketplaceSubmitPrepaymentBalancesOperation
+            .submitPrepaymentBalancesWithRawResponse(
+                clientConfig,
+                integrationConfigurationId,
+                timestamp,
+                balances,
+                options,
+            )
 
     /**
-     * Replaces the secrets for a resource connected to an installation. This operation is deprecated and has been
-     * replaced by PUT /v1/installations/{integrationConfigurationId}/resources/{resourceId}/secrets; existing connected
-     * projects may continue using old secrets until you redeploy them. Use `partial` to update only the supplied
-     * secrets instead of replacing the full set.
+     * Replaces the secrets for a resource connected to an installation. This operation is
+     * deprecated and has been replaced by PUT
+     * /v1/installations/{integrationConfigurationId}/resources/{resourceId}/secrets; existing
+     * connected projects may continue using old secrets until you redeploy them. Use `partial` to
+     * update only the supplied secrets instead of replacing the full set.
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -1645,26 +1541,27 @@ object Marketplace {
         resourceId: String,
         secrets: List<UpdateResourceSecretsSecretsItem>,
         partial: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit =
-        dev.octri.showcase.vercel.methods.MarketplaceUpdateResourceSecretsOperation.updateResourceSecrets(
-            clientConfig,
-            integrationConfigurationId,
-            integrationProductIdOrSlug,
-            resourceId,
-            secrets,
-            partial,
-            options,
-        )
+        dev.octri.showcase.vercel.methods.MarketplaceUpdateResourceSecretsOperation
+            .updateResourceSecrets(
+                clientConfig,
+                integrationConfigurationId,
+                integrationProductIdOrSlug,
+                resourceId,
+                secrets,
+                partial,
+                options,
+            )
 
     /**
-     * Replaces the secrets for a resource connected to an installation. This operation is deprecated and has been
-     * replaced by PUT /v1/installations/{integrationConfigurationId}/resources/{resourceId}/secrets; existing connected
-     * projects may continue using old secrets until you redeploy them. Use `partial` to update only the supplied
-     * secrets instead of replacing the full set.
+     * Replaces the secrets for a resource connected to an installation. This operation is
+     * deprecated and has been replaced by PUT
+     * /v1/installations/{integrationConfigurationId}/resources/{resourceId}/secrets; existing
+     * connected projects may continue using old secrets until you redeploy them. Use `partial` to
+     * update only the supplied secrets instead of replacing the full set.
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -1675,22 +1572,24 @@ object Marketplace {
         resourceId: String,
         secrets: List<UpdateResourceSecretsSecretsItem>,
         partial: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> =
-        dev.octri.showcase.vercel.methods.MarketplaceUpdateResourceSecretsOperation.updateResourceSecretsWithRawResponse(
-            clientConfig,
-            integrationConfigurationId,
-            integrationProductIdOrSlug,
-            resourceId,
-            secrets,
-            partial,
-            options,
-        )
+        dev.octri.showcase.vercel.methods.MarketplaceUpdateResourceSecretsOperation
+            .updateResourceSecretsWithRawResponse(
+                clientConfig,
+                integrationConfigurationId,
+                integrationProductIdOrSlug,
+                resourceId,
+                secrets,
+                partial,
+                options,
+            )
 
     /**
-     * Replaces the secrets for a resource connected to an installation. Existing connected projects may continue using
-     * old secrets because they are not redeployed automatically, while new project connections use the updated secrets.
-     * Set `partial` to `true` to overwrite only the supplied secrets rather than replacing all secrets.
+     * Replaces the secrets for a resource connected to an installation. Existing connected projects
+     * may continue using old secrets because they are not redeployed automatically, while new
+     * project connections use the updated secrets. Set `partial` to `true` to overwrite only the
+     * supplied secrets rather than replacing all secrets.
      */
     suspend fun updateResourceSecretsById(
         clientConfig: ClientConfig,
@@ -1698,21 +1597,23 @@ object Marketplace {
         resourceId: String,
         secrets: List<UpdateResourceSecretsByIdSecretsItem>,
         partial: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit =
-        dev.octri.showcase.vercel.methods.MarketplaceUpdateResourceSecretsByIdOperation.updateResourceSecretsById(
-            clientConfig,
-            integrationConfigurationId,
-            resourceId,
-            secrets,
-            partial,
-            options,
-        )
+        dev.octri.showcase.vercel.methods.MarketplaceUpdateResourceSecretsByIdOperation
+            .updateResourceSecretsById(
+                clientConfig,
+                integrationConfigurationId,
+                resourceId,
+                secrets,
+                partial,
+                options,
+            )
 
     /**
-     * Replaces the secrets for a resource connected to an installation. Existing connected projects may continue using
-     * old secrets because they are not redeployed automatically, while new project connections use the updated secrets.
-     * Set `partial` to `true` to overwrite only the supplied secrets rather than replacing all secrets.
+     * Replaces the secrets for a resource connected to an installation. Existing connected projects
+     * may continue using old secrets because they are not redeployed automatically, while new
+     * project connections use the updated secrets. Set `partial` to `true` to overwrite only the
+     * supplied secrets rather than replacing all secrets.
      */
     suspend fun updateResourceSecretsByIdWithRawResponse(
         clientConfig: ClientConfig,
@@ -1720,58 +1621,72 @@ object Marketplace {
         resourceId: String,
         secrets: List<UpdateResourceSecretsByIdSecretsItem>,
         partial: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> =
-        dev.octri.showcase.vercel.methods.MarketplaceUpdateResourceSecretsByIdOperation.updateResourceSecretsByIdWithRawResponse(
-            clientConfig,
-            integrationConfigurationId,
-            resourceId,
-            secrets,
-            partial,
-            options,
-        )
+        dev.octri.showcase.vercel.methods.MarketplaceUpdateResourceSecretsByIdOperation
+            .updateResourceSecretsByIdWithRawResponse(
+                clientConfig,
+                integrationConfigurationId,
+                resourceId,
+                secrets,
+                partial,
+                options,
+            )
 
     /**
-     * Creates one or more experimentation items for an integration resource. Supply an `items` array whose entries
-     * identify each item with `id`, `slug`, and `origin`; each item can also include category and descriptive metadata.
+     * Creates one or more experimentation items for an integration resource. Supply an `items`
+     * array whose entries identify each item with `id`, `slug`, and `origin`; each item can also
+     * include category and descriptive metadata.
      */
     suspend fun createInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationItems(
         clientConfig: ClientConfig,
         integrationConfigurationId: String,
         resourceId: String,
-        items: List<CreateInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationItemsItemsItem>,
-        options: RequestOptions? = null
+        items:
+            List<
+                CreateInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationItemsItemsItem
+            >,
+        options: RequestOptions? = null,
     ): Unit =
-        dev.octri.showcase.vercel.methods.MarketplaceCreateInstallationsByIdExperimentationItemsOperation.createInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationItems(
-            clientConfig,
-            integrationConfigurationId,
-            resourceId,
-            items,
-            options,
-        )
+        dev.octri.showcase.vercel.methods
+            .MarketplaceCreateInstallationsByIdExperimentationItemsOperation
+            .createInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationItems(
+                clientConfig,
+                integrationConfigurationId,
+                resourceId,
+                items,
+                options,
+            )
 
     /**
-     * Creates one or more experimentation items for an integration resource. Supply an `items` array whose entries
-     * identify each item with `id`, `slug`, and `origin`; each item can also include category and descriptive metadata.
+     * Creates one or more experimentation items for an integration resource. Supply an `items`
+     * array whose entries identify each item with `id`, `slug`, and `origin`; each item can also
+     * include category and descriptive metadata.
      */
     suspend fun createInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationItemsWithRawResponse(
         clientConfig: ClientConfig,
         integrationConfigurationId: String,
         resourceId: String,
-        items: List<CreateInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationItemsItemsItem>,
-        options: RequestOptions? = null
+        items:
+            List<
+                CreateInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationItemsItemsItem
+            >,
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> =
-        dev.octri.showcase.vercel.methods.MarketplaceCreateInstallationsByIdExperimentationItemsOperation.createInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationItemsWithRawResponse(
-            clientConfig,
-            integrationConfigurationId,
-            resourceId,
-            items,
-            options,
-        )
+        dev.octri.showcase.vercel.methods
+            .MarketplaceCreateInstallationsByIdExperimentationItemsOperation
+            .createInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationItemsWithRawResponse(
+                clientConfig,
+                integrationConfigurationId,
+                resourceId,
+                items,
+                options,
+            )
 
     /**
-     * Updates an existing experimentation item for an integration resource. Identify the item with `itemId` and provide
-     * its required `slug` and `origin`, along with any other fields you want to change.
+     * Updates an existing experimentation item for an integration resource. Identify the item with
+     * `itemId` and provide its required `slug` and `origin`, along with any other fields you want
+     * to change.
      */
     suspend fun updateInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationItemsByItemId(
         clientConfig: ClientConfig,
@@ -1781,33 +1696,37 @@ object Marketplace {
         slug: String,
         origin: String,
         name: String? = null,
-        category: UpdateInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationItemsByItemIdCategoryEnum? =
+        category:
+            UpdateInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationItemsByItemIdCategoryEnum? =
             null,
         description: String? = null,
         isArchived: Boolean? = null,
         createdAt: Double? = null,
         updatedAt: Double? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit =
-        dev.octri.showcase.vercel.methods.MarketplaceUpdateInstallationsByIntegrationItemsByIdOperation.updateInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationItemsByItemId(
-            clientConfig,
-            integrationConfigurationId,
-            resourceId,
-            itemId,
-            slug,
-            origin,
-            name,
-            category,
-            description,
-            isArchived,
-            createdAt,
-            updatedAt,
-            options,
-        )
+        dev.octri.showcase.vercel.methods
+            .MarketplaceUpdateInstallationsByIntegrationItemsByIdOperation
+            .updateInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationItemsByItemId(
+                clientConfig,
+                integrationConfigurationId,
+                resourceId,
+                itemId,
+                slug,
+                origin,
+                name,
+                category,
+                description,
+                isArchived,
+                createdAt,
+                updatedAt,
+                options,
+            )
 
     /**
-     * Updates an existing experimentation item for an integration resource. Identify the item with `itemId` and provide
-     * its required `slug` and `origin`, along with any other fields you want to change.
+     * Updates an existing experimentation item for an integration resource. Identify the item with
+     * `itemId` and provide its required `slug` and `origin`, along with any other fields you want
+     * to change.
      */
     suspend fun updateInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationItemsByItemIdWithRawResponse(
         clientConfig: ClientConfig,
@@ -1817,177 +1736,200 @@ object Marketplace {
         slug: String,
         origin: String,
         name: String? = null,
-        category: UpdateInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationItemsByItemIdCategoryEnum? =
+        category:
+            UpdateInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationItemsByItemIdCategoryEnum? =
             null,
         description: String? = null,
         isArchived: Boolean? = null,
         createdAt: Double? = null,
         updatedAt: Double? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> =
-        dev.octri.showcase.vercel.methods.MarketplaceUpdateInstallationsByIntegrationItemsByIdOperation.updateInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationItemsByItemIdWithRawResponse(
-            clientConfig,
-            integrationConfigurationId,
-            resourceId,
-            itemId,
-            slug,
-            origin,
-            name,
-            category,
-            description,
-            isArchived,
-            createdAt,
-            updatedAt,
-            options,
-        )
+        dev.octri.showcase.vercel.methods
+            .MarketplaceUpdateInstallationsByIntegrationItemsByIdOperation
+            .updateInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationItemsByItemIdWithRawResponse(
+                clientConfig,
+                integrationConfigurationId,
+                resourceId,
+                itemId,
+                slug,
+                origin,
+                name,
+                category,
+                description,
+                isArchived,
+                createdAt,
+                updatedAt,
+                options,
+            )
 
     /**
-     * Deletes an experimentation item from an integration resource. Use `integrationConfigurationId`, `resourceId`, and
-     * `itemId` to identify the item to remove.
+     * Deletes an experimentation item from an integration resource. Use
+     * `integrationConfigurationId`, `resourceId`, and `itemId` to identify the item to remove.
      */
     suspend fun deleteInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationItemsByItemId(
         clientConfig: ClientConfig,
         integrationConfigurationId: String,
         resourceId: String,
         itemId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit =
-        dev.octri.showcase.vercel.methods.MarketplaceDeleteInstallationsByIntegrationItemsByIdOperation.deleteInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationItemsByItemId(
-            clientConfig,
-            integrationConfigurationId,
-            resourceId,
-            itemId,
-            options,
-        )
+        dev.octri.showcase.vercel.methods
+            .MarketplaceDeleteInstallationsByIntegrationItemsByIdOperation
+            .deleteInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationItemsByItemId(
+                clientConfig,
+                integrationConfigurationId,
+                resourceId,
+                itemId,
+                options,
+            )
 
     /**
-     * Deletes an experimentation item from an integration resource. Use `integrationConfigurationId`, `resourceId`, and
-     * `itemId` to identify the item to remove.
+     * Deletes an experimentation item from an integration resource. Use
+     * `integrationConfigurationId`, `resourceId`, and `itemId` to identify the item to remove.
      */
     suspend fun deleteInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationItemsByItemIdWithRawResponse(
         clientConfig: ClientConfig,
         integrationConfigurationId: String,
         resourceId: String,
         itemId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> =
-        dev.octri.showcase.vercel.methods.MarketplaceDeleteInstallationsByIntegrationItemsByIdOperation.deleteInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationItemsByItemIdWithRawResponse(
-            clientConfig,
-            integrationConfigurationId,
-            resourceId,
-            itemId,
-            options,
-        )
+        dev.octri.showcase.vercel.methods
+            .MarketplaceDeleteInstallationsByIntegrationItemsByIdOperation
+            .deleteInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationItemsByItemIdWithRawResponse(
+                clientConfig,
+                integrationConfigurationId,
+                resourceId,
+                itemId,
+                options,
+            )
 
     /**
-     * Checks whether the user-provided Global Config associated with an integration resource is available. Use this
-     * operation when the user has enabled Global Config syncing to check the configuration; the documented response
-     * schema includes `digest`, `items`, and `updatedAt`.
+     * Checks whether the user-provided Global Config associated with an integration resource is
+     * available. Use this operation when the user has enabled Global Config syncing to check the
+     * configuration; the documented response schema includes `digest`, `items`, and `updatedAt`.
      */
     suspend fun headInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationGlobalConfig(
         clientConfig: ClientConfig,
         integrationConfigurationId: String,
         resourceId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit =
-        dev.octri.showcase.vercel.methods.MarketplaceHeadInstallationsByExperimentationGlobalConfigOperation.headInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationGlobalConfig(
-            clientConfig,
-            integrationConfigurationId,
-            resourceId,
-            options,
-        )
+        dev.octri.showcase.vercel.methods
+            .MarketplaceHeadInstallationsByExperimentationGlobalConfigOperation
+            .headInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationGlobalConfig(
+                clientConfig,
+                integrationConfigurationId,
+                resourceId,
+                options,
+            )
 
     /**
-     * Checks whether the user-provided Global Config associated with an integration resource is available. Use this
-     * operation when the user has enabled Global Config syncing to check the configuration; the documented response
-     * schema includes `digest`, `items`, and `updatedAt`.
+     * Checks whether the user-provided Global Config associated with an integration resource is
+     * available. Use this operation when the user has enabled Global Config syncing to check the
+     * configuration; the documented response schema includes `digest`, `items`, and `updatedAt`.
      */
     suspend fun headInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationGlobalConfigWithRawResponse(
         clientConfig: ClientConfig,
         integrationConfigurationId: String,
         resourceId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> =
-        dev.octri.showcase.vercel.methods.MarketplaceHeadInstallationsByExperimentationGlobalConfigOperation.headInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationGlobalConfigWithRawResponse(
-            clientConfig,
-            integrationConfigurationId,
-            resourceId,
-            options,
-        )
+        dev.octri.showcase.vercel.methods
+            .MarketplaceHeadInstallationsByExperimentationGlobalConfigOperation
+            .headInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationGlobalConfigWithRawResponse(
+                clientConfig,
+                integrationConfigurationId,
+                resourceId,
+                options,
+            )
 
     /**
-     * Retrieves the user-provided Global Config associated with an integration resource. Use this operation when the
-     * user has enabled Global Config syncing to read the current configuration; the response includes `digest`,
-     * `items`, and `updatedAt`.
+     * Retrieves the user-provided Global Config associated with an integration resource. Use this
+     * operation when the user has enabled Global Config syncing to read the current configuration;
+     * the response includes `digest`, `items`, and `updatedAt`.
      */
     suspend fun getInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationGlobalConfig(
         clientConfig: ClientConfig,
         integrationConfigurationId: String,
         resourceId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): GetInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationGlobalConfigResponse =
-        dev.octri.showcase.vercel.methods.MarketplaceGetInstallationsByExperimentationGlobalConfigOperation.getInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationGlobalConfig(
-            clientConfig,
-            integrationConfigurationId,
-            resourceId,
-            options,
-        )
+        dev.octri.showcase.vercel.methods
+            .MarketplaceGetInstallationsByExperimentationGlobalConfigOperation
+            .getInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationGlobalConfig(
+                clientConfig,
+                integrationConfigurationId,
+                resourceId,
+                options,
+            )
 
     /**
-     * Retrieves the user-provided Global Config associated with an integration resource. Use this operation when the
-     * user has enabled Global Config syncing to read the current configuration; the response includes `digest`,
-     * `items`, and `updatedAt`.
+     * Retrieves the user-provided Global Config associated with an integration resource. Use this
+     * operation when the user has enabled Global Config syncing to read the current configuration;
+     * the response includes `digest`, `items`, and `updatedAt`.
      */
     suspend fun getInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationGlobalConfigWithRawResponse(
         clientConfig: ClientConfig,
         integrationConfigurationId: String,
         resourceId: String,
-        options: RequestOptions? = null
-    ): SdkResponse<GetInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationGlobalConfigResponse> =
-        dev.octri.showcase.vercel.methods.MarketplaceGetInstallationsByExperimentationGlobalConfigOperation.getInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationGlobalConfigWithRawResponse(
-            clientConfig,
-            integrationConfigurationId,
-            resourceId,
-            options,
-        )
+        options: RequestOptions? = null,
+    ): SdkResponse<
+        GetInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationGlobalConfigResponse
+    > =
+        dev.octri.showcase.vercel.methods
+            .MarketplaceGetInstallationsByExperimentationGlobalConfigOperation
+            .getInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationGlobalConfigWithRawResponse(
+                clientConfig,
+                integrationConfigurationId,
+                resourceId,
+                options,
+            )
 
     /**
-     * Replaces the data in a user-provided Global Config associated with an integration resource. Use this operation
-     * when the user has enabled Global Config syncing and send the configuration in the `data` field. A 200 response
-     * returns the updated Global Config.
+     * Replaces the data in a user-provided Global Config associated with an integration resource.
+     * Use this operation when the user has enabled Global Config syncing and send the configuration
+     * in the `data` field. A 200 response returns the updated Global Config.
      */
     suspend fun replaceInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationGlobalConfig(
         clientConfig: ClientConfig,
         integrationConfigurationId: String,
         resourceId: String,
         data: Map<String, Any>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ReplaceInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationGlobalConfigResponse =
-        dev.octri.showcase.vercel.methods.MarketplaceReplaceInstallationsByExperimentationGlobalConfigOperation.replaceInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationGlobalConfig(
-            clientConfig,
-            integrationConfigurationId,
-            resourceId,
-            data,
-            options,
-        )
+        dev.octri.showcase.vercel.methods
+            .MarketplaceReplaceInstallationsByExperimentationGlobalConfigOperation
+            .replaceInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationGlobalConfig(
+                clientConfig,
+                integrationConfigurationId,
+                resourceId,
+                data,
+                options,
+            )
 
     /**
-     * Replaces the data in a user-provided Global Config associated with an integration resource. Use this operation
-     * when the user has enabled Global Config syncing and send the configuration in the `data` field. A 200 response
-     * returns the updated Global Config.
+     * Replaces the data in a user-provided Global Config associated with an integration resource.
+     * Use this operation when the user has enabled Global Config syncing and send the configuration
+     * in the `data` field. A 200 response returns the updated Global Config.
      */
     suspend fun replaceInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationGlobalConfigWithRawResponse(
         clientConfig: ClientConfig,
         integrationConfigurationId: String,
         resourceId: String,
         data: Map<String, Any>,
-        options: RequestOptions? = null
-    ): SdkResponse<ReplaceInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationGlobalConfigResponse> =
-        dev.octri.showcase.vercel.methods.MarketplaceReplaceInstallationsByExperimentationGlobalConfigOperation.replaceInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationGlobalConfigWithRawResponse(
-            clientConfig,
-            integrationConfigurationId,
-            resourceId,
-            data,
-            options,
-        )
+        options: RequestOptions? = null,
+    ): SdkResponse<
+        ReplaceInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationGlobalConfigResponse
+    > =
+        dev.octri.showcase.vercel.methods
+            .MarketplaceReplaceInstallationsByExperimentationGlobalConfigOperation
+            .replaceInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationGlobalConfigWithRawResponse(
+                clientConfig,
+                integrationConfigurationId,
+                resourceId,
+                data,
+                options,
+            )
 }

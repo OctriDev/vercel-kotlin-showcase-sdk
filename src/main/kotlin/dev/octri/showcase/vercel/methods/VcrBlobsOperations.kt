@@ -11,12 +11,13 @@ import dev.octri.showcase.vercel.Validation
 
 internal object VcrHeadByTeamSlugByProjectSlugByRepositoryNameBlobsByDigestOperation {
     /**
-     * Checks whether a blob exists in a Docker repository. Docker clients use this check before pushing a layer to
-     * avoid uploading content that is already present. Supply the repository components and the blob's
-     * content-addressable `digest`.
+     * Checks whether a blob exists in a Docker repository. Docker clients use this check before
+     * pushing a layer to avoid uploading content that is already present. Supply the repository
+     * components and the blob's content-addressable `digest`.
      *
-     * HEAD /v2/:teamSlug/:projectSlug/:repositoryName/blobs/:digest Check whether a blob exists. Used by the Docker
-     * client before pushing a layer to avoid re-uploading content that already exists.
+     * HEAD /v2/:teamSlug/:projectSlug/:repositoryName/blobs/:digest Check whether a blob exists.
+     * Used by the Docker client before pushing a layer to avoid re-uploading content that already
+     * exists.
      *
      * @param teamSlug Single Docker repository team slug component.
      * @param projectSlug Single Docker repository project slug component.
@@ -29,21 +30,22 @@ internal object VcrHeadByTeamSlugByProjectSlugByRepositoryNameBlobsByDigestOpera
         projectSlug: String,
         repositoryName: String,
         digest: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return headByTeamSlugByProjectSlugByRepositoryNameBlobsByDigestWithRawResponse(
-            clientConfig,
-            teamSlug,
-            projectSlug,
-            repositoryName,
-            digest,
-            options
-        ).data
+                clientConfig,
+                teamSlug,
+                projectSlug,
+                repositoryName,
+                digest,
+                options,
+            )
+            .data
     }
 
     /**
-     * [headByTeamSlugByProjectSlugByRepositoryNameBlobsByDigest], returning the [SdkResponse] envelope: status code,
-     * headers, request ID and latency.
+     * [headByTeamSlugByProjectSlugByRepositoryNameBlobsByDigest], returning the [SdkResponse]
+     * envelope: status code, headers, request ID and latency.
      */
     suspend fun headByTeamSlugByProjectSlugByRepositoryNameBlobsByDigestWithRawResponse(
         clientConfig: ClientConfig,
@@ -51,16 +53,28 @@ internal object VcrHeadByTeamSlugByProjectSlugByRepositoryNameBlobsByDigestOpera
         projectSlug: String,
         repositoryName: String,
         digest: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         Validation.validateLength("teamSlug", teamSlug, Validation.LengthOpts(max = 255))
         Validation.validatePattern("teamSlug", teamSlug, "^[a-z0-9](?:[a-z0-9-]{0,46}[a-z0-9])?$")
 
         Validation.validateLength("projectSlug", projectSlug, Validation.LengthOpts(max = 255))
-        Validation.validatePattern("projectSlug", projectSlug, "^[a-z0-9](?:[a-z0-9-]{0,46}[a-z0-9])?$")
+        Validation.validatePattern(
+            "projectSlug",
+            projectSlug,
+            "^[a-z0-9](?:[a-z0-9-]{0,46}[a-z0-9])?$",
+        )
 
-        Validation.validateLength("repositoryName", repositoryName, Validation.LengthOpts(max = 255))
-        Validation.validatePattern("repositoryName", repositoryName, "^[a-z0-9]+(?:(?:\\\\.|_|__|-+)[a-z0-9]+)*$")
+        Validation.validateLength(
+            "repositoryName",
+            repositoryName,
+            Validation.LengthOpts(max = 255),
+        )
+        Validation.validatePattern(
+            "repositoryName",
+            repositoryName,
+            "^[a-z0-9]+(?:(?:\\\\.|_|__|-+)[a-z0-9]+)*$",
+        )
 
         Validation.validateLength("digest", digest, Validation.LengthOpts(max = 255))
         Validation.validatePattern("digest", digest, "^[A-Za-z0-9_+.-]+:[A-Fa-f0-9]+$")
@@ -75,7 +89,7 @@ internal object VcrHeadByTeamSlugByProjectSlugByRepositoryNameBlobsByDigestOpera
                 config = clientConfig,
                 operationId = "headByTeamSlugByProjectSlugByRepositoryNameBlobsByDigest",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
-                options = options
+                options = options,
             )
         )
     }
@@ -83,9 +97,9 @@ internal object VcrHeadByTeamSlugByProjectSlugByRepositoryNameBlobsByDigestOpera
 
 internal object VcrGetByTeamSlugByProjectSlugByRepositoryNameBlobsByDigestOperation {
     /**
-     * Downloads a blob from a Docker Registry repository by its content-addressable digest. Supply the team, project,
-     * repository, and digest as path components to identify the blob. The digest must use an algorithm followed by a
-     * colon and hexadecimal value.
+     * Downloads a blob from a Docker Registry repository by its content-addressable digest. Supply
+     * the team, project, repository, and digest as path components to identify the blob. The digest
+     * must use an algorithm followed by a colon and hexadecimal value.
      *
      * GET /v2/:teamSlug/:projectSlug/:repositoryName/blobs/:digest Fetch a blob by digest.
      *
@@ -100,21 +114,22 @@ internal object VcrGetByTeamSlugByProjectSlugByRepositoryNameBlobsByDigestOperat
         projectSlug: String,
         repositoryName: String,
         digest: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Any {
         return getByTeamSlugByProjectSlugByRepositoryNameBlobsByDigestWithRawResponse(
-            clientConfig,
-            teamSlug,
-            projectSlug,
-            repositoryName,
-            digest,
-            options
-        ).data
+                clientConfig,
+                teamSlug,
+                projectSlug,
+                repositoryName,
+                digest,
+                options,
+            )
+            .data
     }
 
     /**
-     * [getByTeamSlugByProjectSlugByRepositoryNameBlobsByDigest], returning the [SdkResponse] envelope: status code,
-     * headers, request ID and latency.
+     * [getByTeamSlugByProjectSlugByRepositoryNameBlobsByDigest], returning the [SdkResponse]
+     * envelope: status code, headers, request ID and latency.
      */
     suspend fun getByTeamSlugByProjectSlugByRepositoryNameBlobsByDigestWithRawResponse(
         clientConfig: ClientConfig,
@@ -122,16 +137,28 @@ internal object VcrGetByTeamSlugByProjectSlugByRepositoryNameBlobsByDigestOperat
         projectSlug: String,
         repositoryName: String,
         digest: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Any> {
         Validation.validateLength("teamSlug", teamSlug, Validation.LengthOpts(max = 255))
         Validation.validatePattern("teamSlug", teamSlug, "^[a-z0-9](?:[a-z0-9-]{0,46}[a-z0-9])?$")
 
         Validation.validateLength("projectSlug", projectSlug, Validation.LengthOpts(max = 255))
-        Validation.validatePattern("projectSlug", projectSlug, "^[a-z0-9](?:[a-z0-9-]{0,46}[a-z0-9])?$")
+        Validation.validatePattern(
+            "projectSlug",
+            projectSlug,
+            "^[a-z0-9](?:[a-z0-9-]{0,46}[a-z0-9])?$",
+        )
 
-        Validation.validateLength("repositoryName", repositoryName, Validation.LengthOpts(max = 255))
-        Validation.validatePattern("repositoryName", repositoryName, "^[a-z0-9]+(?:(?:\\\\.|_|__|-+)[a-z0-9]+)*$")
+        Validation.validateLength(
+            "repositoryName",
+            repositoryName,
+            Validation.LengthOpts(max = 255),
+        )
+        Validation.validatePattern(
+            "repositoryName",
+            repositoryName,
+            "^[a-z0-9]+(?:(?:\\\\.|_|__|-+)[a-z0-9]+)*$",
+        )
 
         Validation.validateLength("digest", digest, Validation.LengthOpts(max = 255))
         Validation.validatePattern("digest", digest, "^[A-Za-z0-9_+.-]+:[A-Fa-f0-9]+$")
@@ -146,7 +173,7 @@ internal object VcrGetByTeamSlugByProjectSlugByRepositoryNameBlobsByDigestOperat
                 config = clientConfig,
                 operationId = "getByTeamSlugByProjectSlugByRepositoryNameBlobsByDigest",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
-                options = options
+                options = options,
             )
         )
     }
@@ -154,12 +181,13 @@ internal object VcrGetByTeamSlugByProjectSlugByRepositoryNameBlobsByDigestOperat
 
 internal object VcrDeleteByTeamSlugByProjectSlugByRepositoryNameBlobsByDigestOperation {
     /**
-     * Rejects attempts to delete a blob from a Docker Registry repository because blob deletion is intentionally
-     * unsupported. Use the team, project, repository, and digest path components to identify the blob involved in the
-     * request. The operation follows the behavior of most public registries.
+     * Rejects attempts to delete a blob from a Docker Registry repository because blob deletion is
+     * intentionally unsupported. Use the team, project, repository, and digest path components to
+     * identify the blob involved in the request. The operation follows the behavior of most public
+     * registries.
      *
-     * DELETE /v2/:teamSlug/:projectSlug/:repositoryName/blobs/:digest Blob deletion is intentionally not supported.
-     * Matches the behaviour of most public registries.
+     * DELETE /v2/:teamSlug/:projectSlug/:repositoryName/blobs/:digest Blob deletion is
+     * intentionally not supported. Matches the behaviour of most public registries.
      *
      * @param teamSlug Single Docker repository team slug component.
      * @param projectSlug Single Docker repository project slug component.
@@ -172,21 +200,22 @@ internal object VcrDeleteByTeamSlugByProjectSlugByRepositoryNameBlobsByDigestOpe
         projectSlug: String,
         repositoryName: String,
         digest: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Any {
         return deleteByTeamSlugByProjectSlugByRepositoryNameBlobsByDigestWithRawResponse(
-            clientConfig,
-            teamSlug,
-            projectSlug,
-            repositoryName,
-            digest,
-            options
-        ).data
+                clientConfig,
+                teamSlug,
+                projectSlug,
+                repositoryName,
+                digest,
+                options,
+            )
+            .data
     }
 
     /**
-     * [deleteByTeamSlugByProjectSlugByRepositoryNameBlobsByDigest], returning the [SdkResponse] envelope: status code,
-     * headers, request ID and latency.
+     * [deleteByTeamSlugByProjectSlugByRepositoryNameBlobsByDigest], returning the [SdkResponse]
+     * envelope: status code, headers, request ID and latency.
      */
     suspend fun deleteByTeamSlugByProjectSlugByRepositoryNameBlobsByDigestWithRawResponse(
         clientConfig: ClientConfig,
@@ -194,16 +223,28 @@ internal object VcrDeleteByTeamSlugByProjectSlugByRepositoryNameBlobsByDigestOpe
         projectSlug: String,
         repositoryName: String,
         digest: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Any> {
         Validation.validateLength("teamSlug", teamSlug, Validation.LengthOpts(max = 255))
         Validation.validatePattern("teamSlug", teamSlug, "^[a-z0-9](?:[a-z0-9-]{0,46}[a-z0-9])?$")
 
         Validation.validateLength("projectSlug", projectSlug, Validation.LengthOpts(max = 255))
-        Validation.validatePattern("projectSlug", projectSlug, "^[a-z0-9](?:[a-z0-9-]{0,46}[a-z0-9])?$")
+        Validation.validatePattern(
+            "projectSlug",
+            projectSlug,
+            "^[a-z0-9](?:[a-z0-9-]{0,46}[a-z0-9])?$",
+        )
 
-        Validation.validateLength("repositoryName", repositoryName, Validation.LengthOpts(max = 255))
-        Validation.validatePattern("repositoryName", repositoryName, "^[a-z0-9]+(?:(?:\\\\.|_|__|-+)[a-z0-9]+)*$")
+        Validation.validateLength(
+            "repositoryName",
+            repositoryName,
+            Validation.LengthOpts(max = 255),
+        )
+        Validation.validatePattern(
+            "repositoryName",
+            repositoryName,
+            "^[a-z0-9]+(?:(?:\\\\.|_|__|-+)[a-z0-9]+)*$",
+        )
 
         Validation.validateLength("digest", digest, Validation.LengthOpts(max = 255))
         Validation.validatePattern("digest", digest, "^[A-Za-z0-9_+.-]+:[A-Fa-f0-9]+$")
@@ -218,7 +259,7 @@ internal object VcrDeleteByTeamSlugByProjectSlugByRepositoryNameBlobsByDigestOpe
                 config = clientConfig,
                 operationId = "deleteByTeamSlugByProjectSlugByRepositoryNameBlobsByDigest",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
-                options = options
+                options = options,
             )
         )
     }
@@ -226,12 +267,12 @@ internal object VcrDeleteByTeamSlugByProjectSlugByRepositoryNameBlobsByDigestOpe
 
 internal object VcrGetByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuidOperation {
     /**
-     * Retrieves the status of an in-progress blob upload in a Docker repository. Use this operation to check an upload
-     * session before resuming a partial upload after an interruption. Supply the repository components and the
-     * session's `uuid`.
+     * Retrieves the status of an in-progress blob upload in a Docker repository. Use this operation
+     * to check an upload session before resuming a partial upload after an interruption. Supply the
+     * repository components and the session's `uuid`.
      *
-     * GET /v2/:teamSlug/:projectSlug/:repositoryName/blobs/uploads/:uuid Query the status of an in-progress blob
-     * upload. Used by clients to resume a partial upload after an interruption.
+     * GET /v2/:teamSlug/:projectSlug/:repositoryName/blobs/uploads/:uuid Query the status of an
+     * in-progress blob upload. Used by clients to resume a partial upload after an interruption.
      *
      * @param teamSlug Single Docker repository team slug component.
      * @param projectSlug Single Docker repository project slug component.
@@ -244,21 +285,22 @@ internal object VcrGetByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuidO
         projectSlug: String,
         repositoryName: String,
         uuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return getByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuidWithRawResponse(
-            clientConfig,
-            teamSlug,
-            projectSlug,
-            repositoryName,
-            uuid,
-            options
-        ).data
+                clientConfig,
+                teamSlug,
+                projectSlug,
+                repositoryName,
+                uuid,
+                options,
+            )
+            .data
     }
 
     /**
-     * [getByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuid], returning the [SdkResponse] envelope: status
-     * code, headers, request ID and latency.
+     * [getByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuid], returning the [SdkResponse]
+     * envelope: status code, headers, request ID and latency.
      */
     suspend fun getByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuidWithRawResponse(
         clientConfig: ClientConfig,
@@ -266,16 +308,28 @@ internal object VcrGetByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuidO
         projectSlug: String,
         repositoryName: String,
         uuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         Validation.validateLength("teamSlug", teamSlug, Validation.LengthOpts(max = 255))
         Validation.validatePattern("teamSlug", teamSlug, "^[a-z0-9](?:[a-z0-9-]{0,46}[a-z0-9])?$")
 
         Validation.validateLength("projectSlug", projectSlug, Validation.LengthOpts(max = 255))
-        Validation.validatePattern("projectSlug", projectSlug, "^[a-z0-9](?:[a-z0-9-]{0,46}[a-z0-9])?$")
+        Validation.validatePattern(
+            "projectSlug",
+            projectSlug,
+            "^[a-z0-9](?:[a-z0-9-]{0,46}[a-z0-9])?$",
+        )
 
-        Validation.validateLength("repositoryName", repositoryName, Validation.LengthOpts(max = 255))
-        Validation.validatePattern("repositoryName", repositoryName, "^[a-z0-9]+(?:(?:\\\\.|_|__|-+)[a-z0-9]+)*$")
+        Validation.validateLength(
+            "repositoryName",
+            repositoryName,
+            Validation.LengthOpts(max = 255),
+        )
+        Validation.validatePattern(
+            "repositoryName",
+            repositoryName,
+            "^[a-z0-9]+(?:(?:\\\\.|_|__|-+)[a-z0-9]+)*$",
+        )
 
         Validation.validateLength("uuid", uuid, Validation.LengthOpts(max = 40))
         Validation.validatePattern("uuid", uuid, "^[a-f0-9]{40}$")
@@ -290,7 +344,7 @@ internal object VcrGetByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuidO
                 config = clientConfig,
                 operationId = "getByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuid",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
-                options = options
+                options = options,
             )
         )
     }
@@ -298,12 +352,13 @@ internal object VcrGetByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuidO
 
 internal object VcrDeleteByTeamSlugByProjectRepositoryNameBlobsUploadsByUuidOperation {
     /**
-     * Deletes an in-progress blob upload from a Docker repository and discards its session. Use this operation to
-     * cancel an upload; it also aborts the underlying multipart upload if one was started. Supply the repository
-     * components and upload session `uuid`.
+     * Deletes an in-progress blob upload from a Docker repository and discards its session. Use
+     * this operation to cancel an upload; it also aborts the underlying multipart upload if one was
+     * started. Supply the repository components and upload session `uuid`.
      *
-     * DELETE /v2/:teamSlug/:projectSlug/:repositoryName/blobs/uploads/:uuid Cancel an in-flight blob upload. Aborts the
-     * underlying S3 multipart upload (if one was started) and discards the session.
+     * DELETE /v2/:teamSlug/:projectSlug/:repositoryName/blobs/uploads/:uuid Cancel an in-flight
+     * blob upload. Aborts the underlying S3 multipart upload (if one was started) and discards the
+     * session.
      *
      * @param teamSlug Single Docker repository team slug component.
      * @param projectSlug Single Docker repository project slug component.
@@ -316,21 +371,22 @@ internal object VcrDeleteByTeamSlugByProjectRepositoryNameBlobsUploadsByUuidOper
         projectSlug: String,
         repositoryName: String,
         uuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return deleteByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuidWithRawResponse(
-            clientConfig,
-            teamSlug,
-            projectSlug,
-            repositoryName,
-            uuid,
-            options
-        ).data
+                clientConfig,
+                teamSlug,
+                projectSlug,
+                repositoryName,
+                uuid,
+                options,
+            )
+            .data
     }
 
     /**
-     * [deleteByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuid], returning the [SdkResponse] envelope: status
-     * code, headers, request ID and latency.
+     * [deleteByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuid], returning the
+     * [SdkResponse] envelope: status code, headers, request ID and latency.
      */
     suspend fun deleteByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuidWithRawResponse(
         clientConfig: ClientConfig,
@@ -338,16 +394,28 @@ internal object VcrDeleteByTeamSlugByProjectRepositoryNameBlobsUploadsByUuidOper
         projectSlug: String,
         repositoryName: String,
         uuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         Validation.validateLength("teamSlug", teamSlug, Validation.LengthOpts(max = 255))
         Validation.validatePattern("teamSlug", teamSlug, "^[a-z0-9](?:[a-z0-9-]{0,46}[a-z0-9])?$")
 
         Validation.validateLength("projectSlug", projectSlug, Validation.LengthOpts(max = 255))
-        Validation.validatePattern("projectSlug", projectSlug, "^[a-z0-9](?:[a-z0-9-]{0,46}[a-z0-9])?$")
+        Validation.validatePattern(
+            "projectSlug",
+            projectSlug,
+            "^[a-z0-9](?:[a-z0-9-]{0,46}[a-z0-9])?$",
+        )
 
-        Validation.validateLength("repositoryName", repositoryName, Validation.LengthOpts(max = 255))
-        Validation.validatePattern("repositoryName", repositoryName, "^[a-z0-9]+(?:(?:\\\\.|_|__|-+)[a-z0-9]+)*$")
+        Validation.validateLength(
+            "repositoryName",
+            repositoryName,
+            Validation.LengthOpts(max = 255),
+        )
+        Validation.validatePattern(
+            "repositoryName",
+            repositoryName,
+            "^[a-z0-9]+(?:(?:\\\\.|_|__|-+)[a-z0-9]+)*$",
+        )
 
         Validation.validateLength("uuid", uuid, Validation.LengthOpts(max = 40))
         Validation.validatePattern("uuid", uuid, "^[a-f0-9]{40}$")
@@ -362,7 +430,7 @@ internal object VcrDeleteByTeamSlugByProjectRepositoryNameBlobsUploadsByUuidOper
                 config = clientConfig,
                 operationId = "deleteByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuid",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
-                options = options
+                options = options,
             )
         )
     }
@@ -370,13 +438,13 @@ internal object VcrDeleteByTeamSlugByProjectRepositoryNameBlobsUploadsByUuidOper
 
 internal object VcrUpdateByTeamSlugByProjectRepositoryNameBlobsUploadsByUuidOperation {
     /**
-     * Uploads a chunk of blob data to an in-progress Docker repository upload. The chunk is streamed to storage and
-     * hashed incrementally, so you can call this operation multiple times for a chunked upload. Supply the repository
-     * components and upload session `uuid`.
+     * Uploads a chunk of blob data to an in-progress Docker repository upload. The chunk is
+     * streamed to storage and hashed incrementally, so you can call this operation multiple times
+     * for a chunked upload. Supply the repository components and upload session `uuid`.
      *
-     * PATCH /v2/:teamSlug/:projectSlug/:repositoryName/blobs/uploads/:uuid Upload a chunk of blob data. The request
-     * body is streamed directly to S3 as a multipart upload part while hashing incrementally. The client may call this
-     * multiple times for chunked uploads.
+     * PATCH /v2/:teamSlug/:projectSlug/:repositoryName/blobs/uploads/:uuid Upload a chunk of blob
+     * data. The request body is streamed directly to S3 as a multipart upload part while hashing
+     * incrementally. The client may call this multiple times for chunked uploads.
      *
      * @param teamSlug Single Docker repository team slug component.
      * @param projectSlug Single Docker repository project slug component.
@@ -389,21 +457,22 @@ internal object VcrUpdateByTeamSlugByProjectRepositoryNameBlobsUploadsByUuidOper
         projectSlug: String,
         repositoryName: String,
         uuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Any {
         return updateByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuidWithRawResponse(
-            clientConfig,
-            teamSlug,
-            projectSlug,
-            repositoryName,
-            uuid,
-            options
-        ).data
+                clientConfig,
+                teamSlug,
+                projectSlug,
+                repositoryName,
+                uuid,
+                options,
+            )
+            .data
     }
 
     /**
-     * [updateByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuid], returning the [SdkResponse] envelope: status
-     * code, headers, request ID and latency.
+     * [updateByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuid], returning the
+     * [SdkResponse] envelope: status code, headers, request ID and latency.
      */
     suspend fun updateByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuidWithRawResponse(
         clientConfig: ClientConfig,
@@ -411,16 +480,28 @@ internal object VcrUpdateByTeamSlugByProjectRepositoryNameBlobsUploadsByUuidOper
         projectSlug: String,
         repositoryName: String,
         uuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Any> {
         Validation.validateLength("teamSlug", teamSlug, Validation.LengthOpts(max = 255))
         Validation.validatePattern("teamSlug", teamSlug, "^[a-z0-9](?:[a-z0-9-]{0,46}[a-z0-9])?$")
 
         Validation.validateLength("projectSlug", projectSlug, Validation.LengthOpts(max = 255))
-        Validation.validatePattern("projectSlug", projectSlug, "^[a-z0-9](?:[a-z0-9-]{0,46}[a-z0-9])?$")
+        Validation.validatePattern(
+            "projectSlug",
+            projectSlug,
+            "^[a-z0-9](?:[a-z0-9-]{0,46}[a-z0-9])?$",
+        )
 
-        Validation.validateLength("repositoryName", repositoryName, Validation.LengthOpts(max = 255))
-        Validation.validatePattern("repositoryName", repositoryName, "^[a-z0-9]+(?:(?:\\\\.|_|__|-+)[a-z0-9]+)*$")
+        Validation.validateLength(
+            "repositoryName",
+            repositoryName,
+            Validation.LengthOpts(max = 255),
+        )
+        Validation.validatePattern(
+            "repositoryName",
+            repositoryName,
+            "^[a-z0-9]+(?:(?:\\\\.|_|__|-+)[a-z0-9]+)*$",
+        )
 
         Validation.validateLength("uuid", uuid, Validation.LengthOpts(max = 40))
         Validation.validatePattern("uuid", uuid, "^[a-f0-9]{40}$")
@@ -434,7 +515,7 @@ internal object VcrUpdateByTeamSlugByProjectRepositoryNameBlobsUploadsByUuidOper
                     "/uploads/${SdkClient.encodePathSegment(uuid, name = "uuid")}",
                 config = clientConfig,
                 operationId = "updateByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuid",
-                options = options
+                options = options,
             )
         )
     }
@@ -442,13 +523,13 @@ internal object VcrUpdateByTeamSlugByProjectRepositoryNameBlobsUploadsByUuidOper
 
 internal object VcrReplaceByTeamSlugByProjectRepositoryNameBlobsUploadsByUuidOperation {
     /**
-     * Completes a blob upload to a Docker repository. Include the final data chunk in the request body for a monolithic
-     * upload, or omit it to finalize a previously uploaded chunked blob. Supply the upload session `uuid` and the
-     * blob's `digest`.
+     * Completes a blob upload to a Docker repository. Include the final data chunk in the request
+     * body for a monolithic upload, or omit it to finalize a previously uploaded chunked blob.
+     * Supply the upload session `uuid` and the blob's `digest`.
      *
-     * PUT /v2/:teamSlug/:projectSlug/:repositoryName/blobs/uploads/:uuid?digest=<digest> Complete the blob upload. This
-     * may include a final chunk of data in the request body (monolithic upload) or just finalize a previous chunked
-     * upload.
+     * PUT /v2/:teamSlug/:projectSlug/:repositoryName/blobs/uploads/:uuid?digest=<digest> Complete
+     * the blob upload. This may include a final chunk of data in the request body (monolithic
+     * upload) or just finalize a previous chunked upload.
      *
      * @param teamSlug Single Docker repository team slug component.
      * @param projectSlug Single Docker repository project slug component.
@@ -463,22 +544,23 @@ internal object VcrReplaceByTeamSlugByProjectRepositoryNameBlobsUploadsByUuidOpe
         repositoryName: String,
         uuid: String,
         digest: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Any {
         return replaceByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuidWithRawResponse(
-            clientConfig,
-            teamSlug,
-            projectSlug,
-            repositoryName,
-            uuid,
-            digest,
-            options
-        ).data
+                clientConfig,
+                teamSlug,
+                projectSlug,
+                repositoryName,
+                uuid,
+                digest,
+                options,
+            )
+            .data
     }
 
     /**
-     * [replaceByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuid], returning the [SdkResponse] envelope: status
-     * code, headers, request ID and latency.
+     * [replaceByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuid], returning the
+     * [SdkResponse] envelope: status code, headers, request ID and latency.
      */
     suspend fun replaceByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuidWithRawResponse(
         clientConfig: ClientConfig,
@@ -487,16 +569,28 @@ internal object VcrReplaceByTeamSlugByProjectRepositoryNameBlobsUploadsByUuidOpe
         repositoryName: String,
         uuid: String,
         digest: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Any> {
         Validation.validateLength("teamSlug", teamSlug, Validation.LengthOpts(max = 255))
         Validation.validatePattern("teamSlug", teamSlug, "^[a-z0-9](?:[a-z0-9-]{0,46}[a-z0-9])?$")
 
         Validation.validateLength("projectSlug", projectSlug, Validation.LengthOpts(max = 255))
-        Validation.validatePattern("projectSlug", projectSlug, "^[a-z0-9](?:[a-z0-9-]{0,46}[a-z0-9])?$")
+        Validation.validatePattern(
+            "projectSlug",
+            projectSlug,
+            "^[a-z0-9](?:[a-z0-9-]{0,46}[a-z0-9])?$",
+        )
 
-        Validation.validateLength("repositoryName", repositoryName, Validation.LengthOpts(max = 255))
-        Validation.validatePattern("repositoryName", repositoryName, "^[a-z0-9]+(?:(?:\\\\.|_|__|-+)[a-z0-9]+)*$")
+        Validation.validateLength(
+            "repositoryName",
+            repositoryName,
+            Validation.LengthOpts(max = 255),
+        )
+        Validation.validatePattern(
+            "repositoryName",
+            repositoryName,
+            "^[a-z0-9]+(?:(?:\\\\.|_|__|-+)[a-z0-9]+)*$",
+        )
 
         Validation.validateLength("uuid", uuid, Validation.LengthOpts(max = 40))
         Validation.validatePattern("uuid", uuid, "^[a-f0-9]{40}$")
@@ -514,7 +608,7 @@ internal object VcrReplaceByTeamSlugByProjectRepositoryNameBlobsUploadsByUuidOpe
                 config = clientConfig,
                 query = mapOf("digest" to SdkClient.queryValue(digest)),
                 operationId = "replaceByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuid",
-                options = options
+                options = options,
             )
         )
     }
@@ -522,13 +616,14 @@ internal object VcrReplaceByTeamSlugByProjectRepositoryNameBlobsUploadsByUuidOpe
 
 internal object VcrCreateByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsOperation {
     /**
-     * Starts a blob upload to a Docker repository. Use the optional `mount` and `from` query parameters to request
-     * mounting a blob from another repository; otherwise, the operation initiates an upload session. Use the UUID in
-     * the response's `Location` header for subsequent chunk upload and completion requests.
+     * Starts a blob upload to a Docker repository. Use the optional `mount` and `from` query
+     * parameters to request mounting a blob from another repository; otherwise, the operation
+     * initiates an upload session. Use the UUID in the response's `Location` header for subsequent
+     * chunk upload and completion requests.
      *
-     * POST /v2/:teamSlug/:projectSlug/:repositoryName/blobs/uploads/\[?mount=<digest>&from=<repo>\] Initiate a blob
-     * upload. Returns a UUID in the Location header that the client uses for subsequent PATCH (chunk) and PUT
-     * (complete) requests.
+     * POST /v2/:teamSlug/:projectSlug/:repositoryName/blobs/uploads/\[?mount=<digest>&from=<repo>\]
+     * Initiate a blob upload. Returns a UUID in the Location header that the client uses for
+     * subsequent PATCH (chunk) and PUT (complete) requests.
      *
      * @param teamSlug Single Docker repository team slug component.
      * @param projectSlug Single Docker repository project slug component.
@@ -543,22 +638,23 @@ internal object VcrCreateByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsOper
         repositoryName: String,
         mount: String? = null,
         from: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Any {
         return createByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsWithRawResponse(
-            clientConfig,
-            teamSlug,
-            projectSlug,
-            repositoryName,
-            mount,
-            from,
-            options
-        ).data
+                clientConfig,
+                teamSlug,
+                projectSlug,
+                repositoryName,
+                mount,
+                from,
+                options,
+            )
+            .data
     }
 
     /**
-     * [createByTeamSlugByProjectSlugByRepositoryNameBlobsUploads], returning the [SdkResponse] envelope: status code,
-     * headers, request ID and latency.
+     * [createByTeamSlugByProjectSlugByRepositoryNameBlobsUploads], returning the [SdkResponse]
+     * envelope: status code, headers, request ID and latency.
      */
     suspend fun createByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsWithRawResponse(
         clientConfig: ClientConfig,
@@ -567,16 +663,28 @@ internal object VcrCreateByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsOper
         repositoryName: String,
         mount: String? = null,
         from: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Any> {
         Validation.validateLength("teamSlug", teamSlug, Validation.LengthOpts(max = 255))
         Validation.validatePattern("teamSlug", teamSlug, "^[a-z0-9](?:[a-z0-9-]{0,46}[a-z0-9])?$")
 
         Validation.validateLength("projectSlug", projectSlug, Validation.LengthOpts(max = 255))
-        Validation.validatePattern("projectSlug", projectSlug, "^[a-z0-9](?:[a-z0-9-]{0,46}[a-z0-9])?$")
+        Validation.validatePattern(
+            "projectSlug",
+            projectSlug,
+            "^[a-z0-9](?:[a-z0-9-]{0,46}[a-z0-9])?$",
+        )
 
-        Validation.validateLength("repositoryName", repositoryName, Validation.LengthOpts(max = 255))
-        Validation.validatePattern("repositoryName", repositoryName, "^[a-z0-9]+(?:(?:\\\\.|_|__|-+)[a-z0-9]+)*$")
+        Validation.validateLength(
+            "repositoryName",
+            repositoryName,
+            Validation.LengthOpts(max = 255),
+        )
+        Validation.validatePattern(
+            "repositoryName",
+            repositoryName,
+            "^[a-z0-9]+(?:(?:\\\\.|_|__|-+)[a-z0-9]+)*$",
+        )
 
         if (mount != null) {
             Validation.validateLength("mount", mount, Validation.LengthOpts(max = 255))
@@ -588,7 +696,7 @@ internal object VcrCreateByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsOper
             Validation.validatePattern(
                 "from",
                 from,
-                "^[a-z0-9](?:[a-z0-9-]{0,46}[a-z0-9])?\\\\/[a-z0-9](?:[a-z0-9-]{0,46}[a-z0-9])?\\\\/[a-z0-9]+(?:(?:\\\\.|_|__|-+)[a-z0-9]+)*$"
+                "^[a-z0-9](?:[a-z0-9-]{0,46}[a-z0-9])?\\\\/[a-z0-9](?:[a-z0-9-]{0,46}[a-z0-9])?\\\\/[a-z0-9]+(?:(?:\\\\.|_|__|-+)[a-z0-9]+)*$",
             )
         }
 
@@ -600,9 +708,13 @@ internal object VcrCreateByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsOper
                     "/${SdkClient.encodePathSegment(repositoryName, name = "repositoryName")}/blobs" +
                     "/uploads/",
                 config = clientConfig,
-                query = mapOf("mount" to SdkClient.queryValue(mount), "from" to SdkClient.queryValue(from)),
+                query =
+                    mapOf(
+                        "mount" to SdkClient.queryValue(mount),
+                        "from" to SdkClient.queryValue(from),
+                    ),
                 operationId = "createByTeamSlugByProjectSlugByRepositoryNameBlobsUploads",
-                options = options
+                options = options,
             )
         )
     }

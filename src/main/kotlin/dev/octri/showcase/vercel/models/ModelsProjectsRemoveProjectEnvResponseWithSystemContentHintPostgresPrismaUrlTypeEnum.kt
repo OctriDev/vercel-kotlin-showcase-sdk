@@ -17,7 +17,9 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import com.fasterxml.jackson.databind.exc.MismatchedInputException
 import dev.octri.showcase.vercel.SdkResource
 
-enum class RemoveProjectEnvResponseWithSystemContentHintPostgresPrismaUrlTypeEnum(@JsonValue val value: String) {
+enum class RemoveProjectEnvResponseWithSystemContentHintPostgresPrismaUrlTypeEnum(
+    @JsonValue val value: String
+) {
     POSTGRES_PRISMA_URL("postgres-prisma-url");
 
     override fun toString() = value
@@ -25,18 +27,22 @@ enum class RemoveProjectEnvResponseWithSystemContentHintPostgresPrismaUrlTypeEnu
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class RemoveProjectEnvResponseWithSystemContentHintPostgresUser(
     val storeId: String,
-    val type: RemoveProjectEnvResponseWithSystemContentHintPostgresUserTypeEnum
+    val type: RemoveProjectEnvResponseWithSystemContentHintPostgresUserTypeEnum,
 ) : SdkResource(), RemoveProjectEnvResponseWithSystemContentHint
 
-enum class RemoveProjectEnvResponseWithSystemContentHintPostgresUserTypeEnum(@JsonValue val value: String) {
+enum class RemoveProjectEnvResponseWithSystemContentHintPostgresUserTypeEnum(
+    @JsonValue val value: String
+) {
     POSTGRES_USER("postgres-user");
 
     override fun toString() = value
@@ -44,18 +50,22 @@ enum class RemoveProjectEnvResponseWithSystemContentHintPostgresUserTypeEnum(@Js
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class RemoveProjectEnvResponseWithSystemContentHintPostgresHost(
     val storeId: String,
-    val type: RemoveProjectEnvResponseWithSystemContentHintPostgresHostTypeEnum
+    val type: RemoveProjectEnvResponseWithSystemContentHintPostgresHostTypeEnum,
 ) : SdkResource(), RemoveProjectEnvResponseWithSystemContentHint
 
-enum class RemoveProjectEnvResponseWithSystemContentHintPostgresHostTypeEnum(@JsonValue val value: String) {
+enum class RemoveProjectEnvResponseWithSystemContentHintPostgresHostTypeEnum(
+    @JsonValue val value: String
+) {
     POSTGRES_HOST("postgres-host");
 
     override fun toString() = value
@@ -63,18 +73,22 @@ enum class RemoveProjectEnvResponseWithSystemContentHintPostgresHostTypeEnum(@Js
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class RemoveProjectEnvResponseWithSystemContentHintPostgresPassword(
     val storeId: String,
-    val type: RemoveProjectEnvResponseWithSystemContentHintPostgresPasswordTypeEnum
+    val type: RemoveProjectEnvResponseWithSystemContentHintPostgresPasswordTypeEnum,
 ) : SdkResource(), RemoveProjectEnvResponseWithSystemContentHint
 
-enum class RemoveProjectEnvResponseWithSystemContentHintPostgresPasswordTypeEnum(@JsonValue val value: String) {
+enum class RemoveProjectEnvResponseWithSystemContentHintPostgresPasswordTypeEnum(
+    @JsonValue val value: String
+) {
     POSTGRES_PASSWORD("postgres-password");
 
     override fun toString() = value
@@ -82,18 +96,22 @@ enum class RemoveProjectEnvResponseWithSystemContentHintPostgresPasswordTypeEnum
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class RemoveProjectEnvResponseWithSystemContentHintPostgresDatabase(
     val storeId: String,
-    val type: RemoveProjectEnvResponseWithSystemContentHintPostgresDatabaseTypeEnum
+    val type: RemoveProjectEnvResponseWithSystemContentHintPostgresDatabaseTypeEnum,
 ) : SdkResource(), RemoveProjectEnvResponseWithSystemContentHint
 
-enum class RemoveProjectEnvResponseWithSystemContentHintPostgresDatabaseTypeEnum(@JsonValue val value: String) {
+enum class RemoveProjectEnvResponseWithSystemContentHintPostgresDatabaseTypeEnum(
+    @JsonValue val value: String
+) {
     POSTGRES_DATABASE("postgres-database");
 
     override fun toString() = value
@@ -101,18 +119,22 @@ enum class RemoveProjectEnvResponseWithSystemContentHintPostgresDatabaseTypeEnum
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class RemoveProjectEnvResponseWithSystemContentHintPostgresUrlNoSsl(
     val storeId: String,
-    val type: RemoveProjectEnvResponseWithSystemContentHintPostgresUrlNoSslTypeEnum
+    val type: RemoveProjectEnvResponseWithSystemContentHintPostgresUrlNoSslTypeEnum,
 ) : SdkResource(), RemoveProjectEnvResponseWithSystemContentHint
 
-enum class RemoveProjectEnvResponseWithSystemContentHintPostgresUrlNoSslTypeEnum(@JsonValue val value: String) {
+enum class RemoveProjectEnvResponseWithSystemContentHintPostgresUrlNoSslTypeEnum(
+    @JsonValue val value: String
+) {
     POSTGRES_URL_NO_SSL("postgres-url-no-ssl");
 
     override fun toString() = value
@@ -120,21 +142,25 @@ enum class RemoveProjectEnvResponseWithSystemContentHintPostgresUrlNoSslTypeEnum
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class RemoveProjectEnvResponseWithSystemContentHintIntegrationStoreSecret(
     val integrationConfigurationId: String,
     val integrationId: String,
     val integrationProductId: String,
     val storeId: String,
-    val type: RemoveProjectEnvResponseWithSystemContentHintIntegrationStoreSecretTypeEnum
+    val type: RemoveProjectEnvResponseWithSystemContentHintIntegrationStoreSecretTypeEnum,
 ) : SdkResource(), RemoveProjectEnvResponseWithSystemContentHint
 
-enum class RemoveProjectEnvResponseWithSystemContentHintIntegrationStoreSecretTypeEnum(@JsonValue val value: String) {
+enum class RemoveProjectEnvResponseWithSystemContentHintIntegrationStoreSecretTypeEnum(
+    @JsonValue val value: String
+) {
     INTEGRATION_STORE_SECRET("integration-store-secret");
 
     override fun toString() = value
@@ -142,18 +168,22 @@ enum class RemoveProjectEnvResponseWithSystemContentHintIntegrationStoreSecretTy
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class RemoveProjectEnvResponseWithSystemContentHintFlagsConnectionString(
     val projectId: String,
-    val type: RemoveProjectEnvResponseWithSystemContentHintFlagsConnectionStringTypeEnum
+    val type: RemoveProjectEnvResponseWithSystemContentHintFlagsConnectionStringTypeEnum,
 ) : SdkResource(), RemoveProjectEnvResponseWithSystemContentHint
 
-enum class RemoveProjectEnvResponseWithSystemContentHintFlagsConnectionStringTypeEnum(@JsonValue val value: String) {
+enum class RemoveProjectEnvResponseWithSystemContentHintFlagsConnectionStringTypeEnum(
+    @JsonValue val value: String
+) {
     FLAGS_CONNECTION_STRING("flags-connection-string");
 
     override fun toString() = value
@@ -161,66 +191,82 @@ enum class RemoveProjectEnvResponseWithSystemContentHintFlagsConnectionStringTyp
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 @JsonTypeInfo(use = JsonTypeInfo.Id.NAME, property = "type", visible = true)
 @JsonSubTypes(
-    JsonSubTypes.Type(value = RemoveProjectEnvResponseWithSystemContentHintRedisUrl::class, name = "redis-url"),
+    JsonSubTypes.Type(
+        value = RemoveProjectEnvResponseWithSystemContentHintRedisUrl::class,
+        name = "redis-url",
+    ),
     JsonSubTypes.Type(
         value = RemoveProjectEnvResponseWithSystemContentHintRedisRestApiUrl::class,
-        name = "redis-rest-api-url"
+        name = "redis-rest-api-url",
     ),
     JsonSubTypes.Type(
         value = RemoveProjectEnvResponseWithSystemContentHintRedisRestApiToken::class,
-        name = "redis-rest-api-token"
+        name = "redis-rest-api-token",
     ),
     JsonSubTypes.Type(
         value = RemoveProjectEnvResponseWithSystemContentHintRedisRestApiReadOnlyToken::class,
-        name = "redis-rest-api-read-only-token"
+        name = "redis-rest-api-read-only-token",
     ),
     JsonSubTypes.Type(
         value = RemoveProjectEnvResponseWithSystemContentHintBlobReadWriteToken::class,
-        name = "blob-read-write-token"
+        name = "blob-read-write-token",
     ),
-    JsonSubTypes.Type(value = RemoveProjectEnvResponseWithSystemContentHintBlobStoreId::class, name = "blob-store-id"),
+    JsonSubTypes.Type(
+        value = RemoveProjectEnvResponseWithSystemContentHintBlobStoreId::class,
+        name = "blob-store-id",
+    ),
     JsonSubTypes.Type(
         value = RemoveProjectEnvResponseWithSystemContentHintBlobWebhookPublicKey::class,
-        name = "blob-webhook-public-key"
+        name = "blob-webhook-public-key",
     ),
-    JsonSubTypes.Type(value = RemoveProjectEnvResponseWithSystemContentHintPostgresUrl::class, name = "postgres-url"),
+    JsonSubTypes.Type(
+        value = RemoveProjectEnvResponseWithSystemContentHintPostgresUrl::class,
+        name = "postgres-url",
+    ),
     JsonSubTypes.Type(
         value = RemoveProjectEnvResponseWithSystemContentHintPostgresUrlNonPooling::class,
-        name = "postgres-url-non-pooling"
+        name = "postgres-url-non-pooling",
     ),
     JsonSubTypes.Type(
         value = RemoveProjectEnvResponseWithSystemContentHintPostgresPrismaUrl::class,
-        name = "postgres-prisma-url"
+        name = "postgres-prisma-url",
     ),
-    JsonSubTypes.Type(value = RemoveProjectEnvResponseWithSystemContentHintPostgresUser::class, name = "postgres-user"),
-    JsonSubTypes.Type(value = RemoveProjectEnvResponseWithSystemContentHintPostgresHost::class, name = "postgres-host"),
+    JsonSubTypes.Type(
+        value = RemoveProjectEnvResponseWithSystemContentHintPostgresUser::class,
+        name = "postgres-user",
+    ),
+    JsonSubTypes.Type(
+        value = RemoveProjectEnvResponseWithSystemContentHintPostgresHost::class,
+        name = "postgres-host",
+    ),
     JsonSubTypes.Type(
         value = RemoveProjectEnvResponseWithSystemContentHintPostgresPassword::class,
-        name = "postgres-password"
+        name = "postgres-password",
     ),
     JsonSubTypes.Type(
         value = RemoveProjectEnvResponseWithSystemContentHintPostgresDatabase::class,
-        name = "postgres-database"
+        name = "postgres-database",
     ),
     JsonSubTypes.Type(
         value = RemoveProjectEnvResponseWithSystemContentHintPostgresUrlNoSsl::class,
-        name = "postgres-url-no-ssl"
+        name = "postgres-url-no-ssl",
     ),
     JsonSubTypes.Type(
         value = RemoveProjectEnvResponseWithSystemContentHintIntegrationStoreSecret::class,
-        name = "integration-store-secret"
+        name = "integration-store-secret",
     ),
     JsonSubTypes.Type(
         value = RemoveProjectEnvResponseWithSystemContentHintFlagsConnectionString::class,
-        name = "flags-connection-string"
-    )
+        name = "flags-connection-string",
+    ),
 )
 sealed interface RemoveProjectEnvResponseWithSystemContentHint
 
@@ -235,24 +281,33 @@ sealed interface RemoveProjectEnvResponseWithSystemTarget {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isArray -> ListValue(mapper.convertValue(node, object : TypeReference<List<String>>() {}))
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    RemoveProjectEnvResponseWithSystemTarget::class.java,
-                    "no RemoveProjectEnvResponseWithSystemTarget branch accepts this payload")
+                node.isArray ->
+                    ListValue(mapper.convertValue(node, object : TypeReference<List<String>>() {}))
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        RemoveProjectEnvResponseWithSystemTarget::class.java,
+                        "no RemoveProjectEnvResponseWithSystemTarget branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class ListValue(@get:JsonValue val value: List<String>) : RemoveProjectEnvResponseWithSystemTarget
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class ListValue(@get:JsonValue val value: List<String>) :
+        RemoveProjectEnvResponseWithSystemTarget
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class StringValue(@get:JsonValue val value: String) : RemoveProjectEnvResponseWithSystemTarget
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class StringValue(@get:JsonValue val value: String) :
+        RemoveProjectEnvResponseWithSystemTarget
 
     companion object {
         fun of(value: List<String>): RemoveProjectEnvResponseWithSystemTarget = ListValue(value)
+
         fun of(value: String): RemoveProjectEnvResponseWithSystemTarget = StringValue(value)
     }
 }

@@ -17,22 +17,24 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import com.fasterxml.jackson.databind.exc.MismatchedInputException
 import dev.octri.showcase.vercel.SdkResource
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class CreateDrainRequestDeliveryWithCompressionGzip(
     val type: String,
     val endpoint: String,
     val encoding: CreateDrainRequestDeliveryWithCompressionGzipEncodingEnum,
     val headers: Map<String, String>,
     val compression: CreateDrainRequestDeliveryWithCompressionGzipCompressionEnum? = null,
-    val secret: String? = null
+    val secret: String? = null,
 ) : SdkResource(), CreateDrainRequestDelivery
 
-class CreateDrainRequestDeliveryWithCompressionGzipEncodingEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class CreateDrainRequestDeliveryWithCompressionGzipEncodingEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is CreateDrainRequestDeliveryWithCompressionGzipEncodingEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -41,16 +43,20 @@ class CreateDrainRequestDeliveryWithCompressionGzipEncodingEnum private construc
         @JvmField val NDJSON = CreateDrainRequestDeliveryWithCompressionGzipEncodingEnum("ndjson")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CreateDrainRequestDeliveryWithCompressionGzipEncodingEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            CreateDrainRequestDeliveryWithCompressionGzipEncodingEnum(value)
     }
 }
 
-class CreateDrainRequestDeliveryWithCompressionGzipCompressionEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class CreateDrainRequestDeliveryWithCompressionGzipCompressionEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is CreateDrainRequestDeliveryWithCompressionGzipCompressionEnum && value == other.value
+        other is CreateDrainRequestDeliveryWithCompressionGzipCompressionEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -59,29 +65,31 @@ class CreateDrainRequestDeliveryWithCompressionGzipCompressionEnum private const
         @JvmField val NONE = CreateDrainRequestDeliveryWithCompressionGzipCompressionEnum("none")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CreateDrainRequestDeliveryWithCompressionGzipCompressionEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            CreateDrainRequestDeliveryWithCompressionGzipCompressionEnum(value)
     }
 }
 
-data class CreateDrainRequestDeliveryWithEncodingProtoEndpoint(
-    val traces: String
-) : SdkResource()
+data class CreateDrainRequestDeliveryWithEncodingProtoEndpoint(val traces: String) : SdkResource()
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class CreateDrainRequestDeliveryWithEncodingProto(
     val type: String,
     val endpoint: CreateDrainRequestDeliveryWithEncodingProtoEndpoint,
     val encoding: CreateDrainRequestDeliveryWithEncodingProtoEncodingEnum,
     val headers: Map<String, String>,
-    val secret: String? = null
+    val secret: String? = null,
 ) : SdkResource(), CreateDrainRequestDelivery
 
-class CreateDrainRequestDeliveryWithEncodingProtoEncodingEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class CreateDrainRequestDeliveryWithEncodingProtoEncodingEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is CreateDrainRequestDeliveryWithEncodingProtoEncodingEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -90,11 +98,14 @@ class CreateDrainRequestDeliveryWithEncodingProtoEncodingEnum private constructo
         @JvmField val JSON = CreateDrainRequestDeliveryWithEncodingProtoEncodingEnum("json")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CreateDrainRequestDeliveryWithEncodingProtoEncodingEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            CreateDrainRequestDeliveryWithEncodingProtoEncodingEnum(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class CreateDrainRequestDeliveryNone(
     val type: String,
     val endpoint: String,
@@ -104,15 +115,16 @@ data class CreateDrainRequestDeliveryNone(
     val roleArn: String,
     val region: String,
     val serverSideEncryption: CreateDrainRequestDeliveryNoneServerSideEncryptionEnum? = null,
-    val objectAcl: CreateDrainRequestDeliveryNoneObjectAclEnum? = null
+    val objectAcl: CreateDrainRequestDeliveryNoneObjectAclEnum? = null,
 ) : SdkResource(), CreateDrainRequestDelivery
 
-class CreateDrainRequestDeliveryNoneEncodingEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class CreateDrainRequestDeliveryNoneEncodingEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is CreateDrainRequestDeliveryNoneEncodingEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -121,16 +133,18 @@ class CreateDrainRequestDeliveryNoneEncodingEnum private constructor(
         @JvmField val NDJSON = CreateDrainRequestDeliveryNoneEncodingEnum("ndjson")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CreateDrainRequestDeliveryNoneEncodingEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CreateDrainRequestDeliveryNoneEncodingEnum(value)
     }
 }
 
-class CreateDrainRequestDeliveryNoneCompressionEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class CreateDrainRequestDeliveryNoneCompressionEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is CreateDrainRequestDeliveryNoneCompressionEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -138,16 +152,18 @@ class CreateDrainRequestDeliveryNoneCompressionEnum private constructor(
         @JvmField val NONE = CreateDrainRequestDeliveryNoneCompressionEnum("none")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CreateDrainRequestDeliveryNoneCompressionEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CreateDrainRequestDeliveryNoneCompressionEnum(value)
     }
 }
 
-class CreateDrainRequestDeliveryNoneFileStructureEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class CreateDrainRequestDeliveryNoneFileStructureEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is CreateDrainRequestDeliveryNoneFileStructureEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -155,46 +171,54 @@ class CreateDrainRequestDeliveryNoneFileStructureEnum private constructor(
         @JvmField val HIVE = CreateDrainRequestDeliveryNoneFileStructureEnum("hive")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CreateDrainRequestDeliveryNoneFileStructureEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CreateDrainRequestDeliveryNoneFileStructureEnum(value)
     }
 }
 
-class CreateDrainRequestDeliveryNoneServerSideEncryptionEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class CreateDrainRequestDeliveryNoneServerSideEncryptionEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is CreateDrainRequestDeliveryNoneServerSideEncryptionEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField val AES256 = CreateDrainRequestDeliveryNoneServerSideEncryptionEnum("AES256")
         @JvmField val AWS_KMS = CreateDrainRequestDeliveryNoneServerSideEncryptionEnum("aws:kms")
-        @JvmField val AWS_KMS_DSSE = CreateDrainRequestDeliveryNoneServerSideEncryptionEnum("aws:kms:dsse")
+        @JvmField
+        val AWS_KMS_DSSE = CreateDrainRequestDeliveryNoneServerSideEncryptionEnum("aws:kms:dsse")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CreateDrainRequestDeliveryNoneServerSideEncryptionEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CreateDrainRequestDeliveryNoneServerSideEncryptionEnum(value)
     }
 }
 
-class CreateDrainRequestDeliveryNoneObjectAclEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class CreateDrainRequestDeliveryNoneObjectAclEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is CreateDrainRequestDeliveryNoneObjectAclEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField val PRIVATE = CreateDrainRequestDeliveryNoneObjectAclEnum("private")
-        @JvmField val BUCKET_OWNER_READ = CreateDrainRequestDeliveryNoneObjectAclEnum("bucket-owner-read")
         @JvmField
-        val BUCKET_OWNER_FULL_CONTROL = CreateDrainRequestDeliveryNoneObjectAclEnum("bucket-owner-full-control")
+        val BUCKET_OWNER_READ = CreateDrainRequestDeliveryNoneObjectAclEnum("bucket-owner-read")
+        @JvmField
+        val BUCKET_OWNER_FULL_CONTROL =
+            CreateDrainRequestDeliveryNoneObjectAclEnum("bucket-owner-full-control")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CreateDrainRequestDeliveryNoneObjectAclEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CreateDrainRequestDeliveryNoneObjectAclEnum(value)
     }
 }
 
@@ -208,54 +232,64 @@ sealed interface CreateDrainRequestDelivery {
         ): CreateDrainRequestDelivery {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val ownedType = CreateDrainRequestDeliveryOwnedTypes.firstOrNull {
-                (keys, _) -> keys.any(node::has)
-            }?.second
-            val objectTypes: List<Class<out CreateDrainRequestDelivery>> = listOf(
-                CreateDrainRequestDeliveryWithCompressionGzip::class.java,
-                CreateDrainRequestDeliveryWithEncodingProto::class.java,
-                CreateDrainRequestDeliveryNone::class.java
-            )
-            dev.octri.showcase.vercel.sdkObjectBranch(
-                mapper,
-                node,
-                listOfNotNull(ownedType) + objectTypes
-            )?.let { return it }
+            val ownedType =
+                CreateDrainRequestDeliveryOwnedTypes.firstOrNull { (keys, _) ->
+                        keys.any(node::has)
+                    }
+                    ?.second
+            val objectTypes: List<Class<out CreateDrainRequestDelivery>> =
+                listOf(
+                    CreateDrainRequestDeliveryWithCompressionGzip::class.java,
+                    CreateDrainRequestDeliveryWithEncodingProto::class.java,
+                    CreateDrainRequestDeliveryNone::class.java,
+                )
+            dev.octri.showcase.vercel
+                .sdkObjectBranch(
+                    mapper,
+                    node,
+                    listOfNotNull(ownedType) + objectTypes,
+                )
+                ?.let {
+                    return it
+                }
             return when {
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    CreateDrainRequestDelivery::class.java,
-                    "no CreateDrainRequestDelivery branch accepts this payload")
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        CreateDrainRequestDelivery::class.java,
+                        "no CreateDrainRequestDelivery branch accepts this payload",
+                    )
             }
         }
     }
 }
 
-internal val CreateDrainRequestDeliveryOwnedTypes: List<Pair<List<String>, Class<out CreateDrainRequestDelivery>>> =
+internal val CreateDrainRequestDeliveryOwnedTypes:
+    List<Pair<List<String>, Class<out CreateDrainRequestDelivery>>> =
     listOf(
-    listOf(
-        "fileStructure",
-        "roleArn",
-        "region",
-        "serverSideEncryption",
-        "objectAcl"
-    ) to CreateDrainRequestDeliveryNone::class.java,
-)
+        listOf(
+            "fileStructure",
+            "roleArn",
+            "region",
+            "serverSideEncryption",
+            "objectAcl",
+        ) to CreateDrainRequestDeliveryNone::class.java
+    )
 
-data class CreateDrainRequestFilterFilterWithProjectProject(
-    val ids: List<String>? = null
-) : SdkResource()
+data class CreateDrainRequestFilterFilterWithProjectProject(val ids: List<String>? = null) :
+    SdkResource()
 
 data class CreateDrainRequestFilterFilterWithProjectLog(
     val sources: List<CreateDrainRequestFilterFilterWithProjectLogSourcesItemEnum>? = null
 ) : SdkResource()
 
-class CreateDrainRequestFilterFilterWithProjectLogSourcesItemEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class CreateDrainRequestFilterFilterWithProjectLogSourcesItemEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is CreateDrainRequestFilterFilterWithProjectLogSourcesItemEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -264,80 +298,98 @@ class CreateDrainRequestFilterFilterWithProjectLogSourcesItemEnum private constr
         @JvmField val EDGE = CreateDrainRequestFilterFilterWithProjectLogSourcesItemEnum("edge")
         @JvmField val LAMBDA = CreateDrainRequestFilterFilterWithProjectLogSourcesItemEnum("lambda")
         @JvmField val STATIC = CreateDrainRequestFilterFilterWithProjectLogSourcesItemEnum("static")
-        @JvmField val EXTERNAL = CreateDrainRequestFilterFilterWithProjectLogSourcesItemEnum("external")
-        @JvmField val FIREWALL = CreateDrainRequestFilterFilterWithProjectLogSourcesItemEnum("firewall")
-        @JvmField val REDIRECT = CreateDrainRequestFilterFilterWithProjectLogSourcesItemEnum("redirect")
+        @JvmField
+        val EXTERNAL = CreateDrainRequestFilterFilterWithProjectLogSourcesItemEnum("external")
+        @JvmField
+        val FIREWALL = CreateDrainRequestFilterFilterWithProjectLogSourcesItemEnum("firewall")
+        @JvmField
+        val REDIRECT = CreateDrainRequestFilterFilterWithProjectLogSourcesItemEnum("redirect")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CreateDrainRequestFilterFilterWithProjectLogSourcesItemEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            CreateDrainRequestFilterFilterWithProjectLogSourcesItemEnum(value)
     }
 }
 
 data class CreateDrainRequestFilterFilterWithProjectDeployment(
-    val environments: List<CreateDrainRequestFilterFilterWithProjectDeploymentEnvironmentsItemEnum>? = null
+    val environments:
+        List<CreateDrainRequestFilterFilterWithProjectDeploymentEnvironmentsItemEnum>? =
+        null
 ) : SdkResource()
 
-class CreateDrainRequestFilterFilterWithProjectDeploymentEnvironmentsItemEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class CreateDrainRequestFilterFilterWithProjectDeploymentEnvironmentsItemEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is CreateDrainRequestFilterFilterWithProjectDeploymentEnvironmentsItemEnum && value == other.value
+        other is CreateDrainRequestFilterFilterWithProjectDeploymentEnvironmentsItemEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val PRODUCTION = CreateDrainRequestFilterFilterWithProjectDeploymentEnvironmentsItemEnum("production")
-        @JvmField val PREVIEW = CreateDrainRequestFilterFilterWithProjectDeploymentEnvironmentsItemEnum("preview")
+        @JvmField
+        val PRODUCTION =
+            CreateDrainRequestFilterFilterWithProjectDeploymentEnvironmentsItemEnum("production")
+        @JvmField
+        val PREVIEW =
+            CreateDrainRequestFilterFilterWithProjectDeploymentEnvironmentsItemEnum("preview")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = CreateDrainRequestFilterFilterWithProjectDeploymentEnvironmentsItemEnum(value)
+        fun fromValue(value: String) =
+            CreateDrainRequestFilterFilterWithProjectDeploymentEnvironmentsItemEnum(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class CreateDrainRequestFilterFilterWithProject(
     val type: String,
     val project: CreateDrainRequestFilterFilterWithProjectProject? = null,
     val log: CreateDrainRequestFilterFilterWithProjectLog? = null,
-    val deployment: CreateDrainRequestFilterFilterWithProjectDeployment? = null
+    val deployment: CreateDrainRequestFilterFilterWithProjectDeployment? = null,
 ) : SdkResource(), CreateDrainRequestFilterFilter
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class CreateDrainRequestFilterFilterWithText(
     val type: String,
-    val text: String
+    val text: String,
 ) : SdkResource(), CreateDrainRequestFilterFilter
 
 @JsonTypeInfo(use = JsonTypeInfo.Id.DEDUCTION)
 @JsonSubTypes(
     JsonSubTypes.Type(value = CreateDrainRequestFilterFilterWithProject::class),
-    JsonSubTypes.Type(value = CreateDrainRequestFilterFilterWithText::class)
+    JsonSubTypes.Type(value = CreateDrainRequestFilterFilterWithText::class),
 )
 sealed interface CreateDrainRequestFilterFilter
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class CreateDrainRequestSourceWithExternalResourceId(
     val externalResourceId: String,
-    val kind: String? = null
+    val kind: String? = null,
 ) : SdkResource(), CreateDrainRequestSource
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class CreateDrainRequestSourceWithResourceId(
     val resourceId: String,
-    val kind: String? = null
+    val kind: String? = null,
 ) : SdkResource(), CreateDrainRequestSource
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-data class CreateDrainRequestSourceWithKindAndKindIntegration(
-    val kind: String
-) : SdkResource(), CreateDrainRequestSource
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+data class CreateDrainRequestSourceWithKindAndKindIntegration(val kind: String) :
+    SdkResource(), CreateDrainRequestSource
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-data class CreateDrainRequestSourceWithKindSelfServed(
-    val kind: String
-) : SdkResource(), CreateDrainRequestSource
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+data class CreateDrainRequestSourceWithKindSelfServed(val kind: String) :
+    SdkResource(), CreateDrainRequestSource
 
 @JsonDeserialize(using = CreateDrainRequestSource.Deserializer::class)
 sealed interface CreateDrainRequestSource {
@@ -349,32 +401,43 @@ sealed interface CreateDrainRequestSource {
         ): CreateDrainRequestSource {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val ownedType = CreateDrainRequestSourceOwnedTypes.firstOrNull { (keys, _) -> keys.any(node::has) }?.second
-            val objectTypes: List<Class<out CreateDrainRequestSource>> = listOf(
-                CreateDrainRequestSourceWithExternalResourceId::class.java,
-                CreateDrainRequestSourceWithResourceId::class.java,
-                CreateDrainRequestSourceWithKindAndKindIntegration::class.java,
-                CreateDrainRequestSourceWithKindSelfServed::class.java
-            )
-            dev.octri.showcase.vercel.sdkObjectBranch(
-                mapper,
-                node,
-                listOfNotNull(ownedType) + objectTypes
-            )?.let { return it }
+            val ownedType =
+                CreateDrainRequestSourceOwnedTypes.firstOrNull { (keys, _) -> keys.any(node::has) }
+                    ?.second
+            val objectTypes: List<Class<out CreateDrainRequestSource>> =
+                listOf(
+                    CreateDrainRequestSourceWithExternalResourceId::class.java,
+                    CreateDrainRequestSourceWithResourceId::class.java,
+                    CreateDrainRequestSourceWithKindAndKindIntegration::class.java,
+                    CreateDrainRequestSourceWithKindSelfServed::class.java,
+                )
+            dev.octri.showcase.vercel
+                .sdkObjectBranch(
+                    mapper,
+                    node,
+                    listOfNotNull(ownedType) + objectTypes,
+                )
+                ?.let {
+                    return it
+                }
             return when {
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    CreateDrainRequestSource::class.java,
-                    "no CreateDrainRequestSource branch accepts this payload")
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        CreateDrainRequestSource::class.java,
+                        "no CreateDrainRequestSource branch accepts this payload",
+                    )
             }
         }
     }
 }
 
-internal val CreateDrainRequestSourceOwnedTypes: List<Pair<List<String>, Class<out CreateDrainRequestSource>>> = listOf(
-    listOf("externalResourceId") to CreateDrainRequestSourceWithExternalResourceId::class.java,
-    listOf("resourceId") to CreateDrainRequestSourceWithResourceId::class.java,
-)
+internal val CreateDrainRequestSourceOwnedTypes:
+    List<Pair<List<String>, Class<out CreateDrainRequestSource>>> =
+    listOf(
+        listOf("externalResourceId") to CreateDrainRequestSourceWithExternalResourceId::class.java,
+        listOf("resourceId") to CreateDrainRequestSourceWithResourceId::class.java,
+    )
 
 data class CreateDrainResponseWithoutIntegrationConfigurationUriSchemas(
     @JsonProperty("ai_gateway") val aiGateway: Map<String, Any>? = null,
@@ -383,79 +446,96 @@ data class CreateDrainResponseWithoutIntegrationConfigurationUriSchemas(
     val connect: Map<String, Any>? = null,
     val log: Map<String, Any>? = null,
     @JsonProperty("speed_insights") val speedInsights: Map<String, Any>? = null,
-    val trace: Map<String, Any>? = null
+    val trace: Map<String, Any>? = null,
 ) : SdkResource()
 
 data class CreateDrainResponseWithoutIntegrationConfigurationUriSamplingItem(
     val rate: Double,
     val type: CreateDrainResponseWithoutIntegrationConfigurationUriSamplingItemTypeEnum,
     val env: CreateDrainResponseWithoutIntegrationConfigurationUriSamplingItemEnvEnum? = null,
-    val requestPath: String? = null
+    val requestPath: String? = null,
 ) : SdkResource()
 
-class CreateDrainResponseWithoutIntegrationConfigurationUriSamplingItemTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class CreateDrainResponseWithoutIntegrationConfigurationUriSamplingItemTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is CreateDrainResponseWithoutIntegrationConfigurationUriSamplingItemTypeEnum && value == other.value
+        other is CreateDrainResponseWithoutIntegrationConfigurationUriSamplingItemTypeEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val HEAD_SAMPLING = CreateDrainResponseWithoutIntegrationConfigurationUriSamplingItemTypeEnum("head_sampling")
+        val HEAD_SAMPLING =
+            CreateDrainResponseWithoutIntegrationConfigurationUriSamplingItemTypeEnum(
+                "head_sampling"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = CreateDrainResponseWithoutIntegrationConfigurationUriSamplingItemTypeEnum(value)
+        fun fromValue(value: String) =
+            CreateDrainResponseWithoutIntegrationConfigurationUriSamplingItemTypeEnum(value)
     }
 }
 
-class CreateDrainResponseWithoutIntegrationConfigurationUriSamplingItemEnvEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class CreateDrainResponseWithoutIntegrationConfigurationUriSamplingItemEnvEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is CreateDrainResponseWithoutIntegrationConfigurationUriSamplingItemEnvEnum && value == other.value
+        other is CreateDrainResponseWithoutIntegrationConfigurationUriSamplingItemEnvEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val PREVIEW = CreateDrainResponseWithoutIntegrationConfigurationUriSamplingItemEnvEnum("preview")
         @JvmField
-        val PRODUCTION = CreateDrainResponseWithoutIntegrationConfigurationUriSamplingItemEnvEnum("production")
+        val PREVIEW =
+            CreateDrainResponseWithoutIntegrationConfigurationUriSamplingItemEnvEnum("preview")
+        @JvmField
+        val PRODUCTION =
+            CreateDrainResponseWithoutIntegrationConfigurationUriSamplingItemEnvEnum("production")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = CreateDrainResponseWithoutIntegrationConfigurationUriSamplingItemEnvEnum(value)
+        fun fromValue(value: String) =
+            CreateDrainResponseWithoutIntegrationConfigurationUriSamplingItemEnvEnum(value)
     }
 }
 
 data class CreateDrainResponseWithoutIntegrationConfigurationUriFilterV2(
     val filter: CreateDrainResponseWithoutIntegrationConfigurationUriFilterV2Filter,
-    val version: CreateDrainResponseWithoutIntegrationConfigurationUriFilterV2VersionEnum
+    val version: CreateDrainResponseWithoutIntegrationConfigurationUriFilterV2VersionEnum,
 ) : SdkResource()
 
-class CreateDrainResponseWithoutIntegrationConfigurationUriFilterV2VersionEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class CreateDrainResponseWithoutIntegrationConfigurationUriFilterV2VersionEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is CreateDrainResponseWithoutIntegrationConfigurationUriFilterV2VersionEnum && value == other.value
+        other is CreateDrainResponseWithoutIntegrationConfigurationUriFilterV2VersionEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val V2 = CreateDrainResponseWithoutIntegrationConfigurationUriFilterV2VersionEnum("v2")
+        @JvmField
+        val V2 = CreateDrainResponseWithoutIntegrationConfigurationUriFilterV2VersionEnum("v2")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = CreateDrainResponseWithoutIntegrationConfigurationUriFilterV2VersionEnum(value)
+        fun fromValue(value: String) =
+            CreateDrainResponseWithoutIntegrationConfigurationUriFilterV2VersionEnum(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class CreateDrainResponseWithoutIntegrationConfigurationUri(
     val createdAt: Double,
     val delivery: CreateDrainResponseWithoutIntegrationConfigurationUriDelivery,
@@ -467,58 +547,84 @@ data class CreateDrainResponseWithoutIntegrationConfigurationUri(
     val updatedAt: Double,
     val disabledAt: Double? = null,
     val disabledBy: String? = null,
-    val disabledReason: CreateDrainResponseWithoutIntegrationConfigurationUriDisabledReasonEnum? = null,
+    val disabledReason: CreateDrainResponseWithoutIntegrationConfigurationUriDisabledReasonEnum? =
+        null,
     val firstErrorTimestamp: Double? = null,
     val projectIds: List<String>? = null,
     val sampling: List<CreateDrainResponseWithoutIntegrationConfigurationUriSamplingItem>? = null,
     val status: CreateDrainResponseWithoutIntegrationConfigurationUriStatusEnum? = null,
     val teamId: String? = null,
-    val filterV2: CreateDrainResponseWithoutIntegrationConfigurationUriFilterV2? = null
+    val filterV2: CreateDrainResponseWithoutIntegrationConfigurationUriFilterV2? = null,
 ) : SdkResource(), CreateDrainResponse
 
-class CreateDrainResponseWithoutIntegrationConfigurationUriDisabledReasonEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class CreateDrainResponseWithoutIntegrationConfigurationUriDisabledReasonEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is CreateDrainResponseWithoutIntegrationConfigurationUriDisabledReasonEnum && value == other.value
+        other is CreateDrainResponseWithoutIntegrationConfigurationUriDisabledReasonEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val ACCOUNT_PLAN_DOWNGRADE = CreateDrainResponseWithoutIntegrationConfigurationUriDisabledReasonEnum("account-plan-downgrade")
+        val ACCOUNT_PLAN_DOWNGRADE =
+            CreateDrainResponseWithoutIntegrationConfigurationUriDisabledReasonEnum(
+                "account-plan-downgrade"
+            )
         @JvmField
-        val DISABLED_BY_ADMIN = CreateDrainResponseWithoutIntegrationConfigurationUriDisabledReasonEnum("disabled-by-admin")
+        val DISABLED_BY_ADMIN =
+            CreateDrainResponseWithoutIntegrationConfigurationUriDisabledReasonEnum(
+                "disabled-by-admin"
+            )
         @JvmField
-        val DISABLED_BY_OWNER = CreateDrainResponseWithoutIntegrationConfigurationUriDisabledReasonEnum("disabled-by-owner")
+        val DISABLED_BY_OWNER =
+            CreateDrainResponseWithoutIntegrationConfigurationUriDisabledReasonEnum(
+                "disabled-by-owner"
+            )
         @JvmField
-        val FEATURE_NOT_AVAILABLE = CreateDrainResponseWithoutIntegrationConfigurationUriDisabledReasonEnum("feature-not-available")
+        val FEATURE_NOT_AVAILABLE =
+            CreateDrainResponseWithoutIntegrationConfigurationUriDisabledReasonEnum(
+                "feature-not-available"
+            )
         @JvmField
-        val LIMITS_EXCEEDED = CreateDrainResponseWithoutIntegrationConfigurationUriDisabledReasonEnum("limits-exceeded")
+        val LIMITS_EXCEEDED =
+            CreateDrainResponseWithoutIntegrationConfigurationUriDisabledReasonEnum(
+                "limits-exceeded"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = CreateDrainResponseWithoutIntegrationConfigurationUriDisabledReasonEnum(value)
+        fun fromValue(value: String) =
+            CreateDrainResponseWithoutIntegrationConfigurationUriDisabledReasonEnum(value)
     }
 }
 
-class CreateDrainResponseWithoutIntegrationConfigurationUriStatusEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class CreateDrainResponseWithoutIntegrationConfigurationUriStatusEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is CreateDrainResponseWithoutIntegrationConfigurationUriStatusEnum && value == other.value
+        other is CreateDrainResponseWithoutIntegrationConfigurationUriStatusEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val DISABLED = CreateDrainResponseWithoutIntegrationConfigurationUriStatusEnum("disabled")
-        @JvmField val ENABLED = CreateDrainResponseWithoutIntegrationConfigurationUriStatusEnum("enabled")
-        @JvmField val ERRORED = CreateDrainResponseWithoutIntegrationConfigurationUriStatusEnum("errored")
+        @JvmField
+        val DISABLED = CreateDrainResponseWithoutIntegrationConfigurationUriStatusEnum("disabled")
+        @JvmField
+        val ENABLED = CreateDrainResponseWithoutIntegrationConfigurationUriStatusEnum("enabled")
+        @JvmField
+        val ERRORED = CreateDrainResponseWithoutIntegrationConfigurationUriStatusEnum("errored")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CreateDrainResponseWithoutIntegrationConfigurationUriStatusEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            CreateDrainResponseWithoutIntegrationConfigurationUriStatusEnum(value)
     }
 }
 
@@ -529,78 +635,94 @@ data class CreateDrainResponseWithIntegrationConfigurationUriSchemas(
     val connect: Map<String, Any>? = null,
     val log: Map<String, Any>? = null,
     @JsonProperty("speed_insights") val speedInsights: Map<String, Any>? = null,
-    val trace: Map<String, Any>? = null
+    val trace: Map<String, Any>? = null,
 ) : SdkResource()
 
 data class CreateDrainResponseWithIntegrationConfigurationUriSamplingItem(
     val rate: Double,
     val type: CreateDrainResponseWithIntegrationConfigurationUriSamplingItemTypeEnum,
     val env: CreateDrainResponseWithIntegrationConfigurationUriSamplingItemEnvEnum? = null,
-    val requestPath: String? = null
+    val requestPath: String? = null,
 ) : SdkResource()
 
-class CreateDrainResponseWithIntegrationConfigurationUriSamplingItemTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class CreateDrainResponseWithIntegrationConfigurationUriSamplingItemTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is CreateDrainResponseWithIntegrationConfigurationUriSamplingItemTypeEnum && value == other.value
+        other is CreateDrainResponseWithIntegrationConfigurationUriSamplingItemTypeEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val HEAD_SAMPLING = CreateDrainResponseWithIntegrationConfigurationUriSamplingItemTypeEnum("head_sampling")
+        val HEAD_SAMPLING =
+            CreateDrainResponseWithIntegrationConfigurationUriSamplingItemTypeEnum("head_sampling")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = CreateDrainResponseWithIntegrationConfigurationUriSamplingItemTypeEnum(value)
+        fun fromValue(value: String) =
+            CreateDrainResponseWithIntegrationConfigurationUriSamplingItemTypeEnum(value)
     }
 }
 
-class CreateDrainResponseWithIntegrationConfigurationUriSamplingItemEnvEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class CreateDrainResponseWithIntegrationConfigurationUriSamplingItemEnvEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is CreateDrainResponseWithIntegrationConfigurationUriSamplingItemEnvEnum && value == other.value
+        other is CreateDrainResponseWithIntegrationConfigurationUriSamplingItemEnvEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val PREVIEW = CreateDrainResponseWithIntegrationConfigurationUriSamplingItemEnvEnum("preview")
-        @JvmField val PRODUCTION = CreateDrainResponseWithIntegrationConfigurationUriSamplingItemEnvEnum("production")
+        @JvmField
+        val PREVIEW =
+            CreateDrainResponseWithIntegrationConfigurationUriSamplingItemEnvEnum("preview")
+        @JvmField
+        val PRODUCTION =
+            CreateDrainResponseWithIntegrationConfigurationUriSamplingItemEnvEnum("production")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = CreateDrainResponseWithIntegrationConfigurationUriSamplingItemEnvEnum(value)
+        fun fromValue(value: String) =
+            CreateDrainResponseWithIntegrationConfigurationUriSamplingItemEnvEnum(value)
     }
 }
 
 data class CreateDrainResponseWithIntegrationConfigurationUriFilterV2(
     val filter: CreateDrainResponseWithIntegrationConfigurationUriFilterV2Filter,
-    val version: CreateDrainResponseWithIntegrationConfigurationUriFilterV2VersionEnum
+    val version: CreateDrainResponseWithIntegrationConfigurationUriFilterV2VersionEnum,
 ) : SdkResource()
 
-class CreateDrainResponseWithIntegrationConfigurationUriFilterV2VersionEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class CreateDrainResponseWithIntegrationConfigurationUriFilterV2VersionEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is CreateDrainResponseWithIntegrationConfigurationUriFilterV2VersionEnum && value == other.value
+        other is CreateDrainResponseWithIntegrationConfigurationUriFilterV2VersionEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val V2 = CreateDrainResponseWithIntegrationConfigurationUriFilterV2VersionEnum("v2")
+        @JvmField
+        val V2 = CreateDrainResponseWithIntegrationConfigurationUriFilterV2VersionEnum("v2")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = CreateDrainResponseWithIntegrationConfigurationUriFilterV2VersionEnum(value)
+        fun fromValue(value: String) =
+            CreateDrainResponseWithIntegrationConfigurationUriFilterV2VersionEnum(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class CreateDrainResponseWithIntegrationConfigurationUri(
     val createdAt: Double,
     val delivery: CreateDrainResponseWithIntegrationConfigurationUriDelivery,
@@ -612,7 +734,8 @@ data class CreateDrainResponseWithIntegrationConfigurationUri(
     val updatedAt: Double,
     val disabledAt: Double? = null,
     val disabledBy: String? = null,
-    val disabledReason: CreateDrainResponseWithIntegrationConfigurationUriDisabledReasonEnum? = null,
+    val disabledReason: CreateDrainResponseWithIntegrationConfigurationUriDisabledReasonEnum? =
+        null,
     val firstErrorTimestamp: Double? = null,
     val projectIds: List<String>? = null,
     val sampling: List<CreateDrainResponseWithIntegrationConfigurationUriSamplingItem>? = null,
@@ -622,51 +745,74 @@ data class CreateDrainResponseWithIntegrationConfigurationUri(
     val integrationConfigurationUri: String? = null,
     val integrationIcon: String? = null,
     val integrationWebsite: String? = null,
-    val projectAccess: CreateDrainResponseWithIntegrationConfigurationUriProjectAccess? = null
+    val projectAccess: CreateDrainResponseWithIntegrationConfigurationUriProjectAccess? = null,
 ) : SdkResource(), CreateDrainResponse
 
-class CreateDrainResponseWithIntegrationConfigurationUriDisabledReasonEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class CreateDrainResponseWithIntegrationConfigurationUriDisabledReasonEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is CreateDrainResponseWithIntegrationConfigurationUriDisabledReasonEnum && value == other.value
+        other is CreateDrainResponseWithIntegrationConfigurationUriDisabledReasonEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val ACCOUNT_PLAN_DOWNGRADE = CreateDrainResponseWithIntegrationConfigurationUriDisabledReasonEnum("account-plan-downgrade")
+        val ACCOUNT_PLAN_DOWNGRADE =
+            CreateDrainResponseWithIntegrationConfigurationUriDisabledReasonEnum(
+                "account-plan-downgrade"
+            )
         @JvmField
-        val DISABLED_BY_ADMIN = CreateDrainResponseWithIntegrationConfigurationUriDisabledReasonEnum("disabled-by-admin")
+        val DISABLED_BY_ADMIN =
+            CreateDrainResponseWithIntegrationConfigurationUriDisabledReasonEnum(
+                "disabled-by-admin"
+            )
         @JvmField
-        val DISABLED_BY_OWNER = CreateDrainResponseWithIntegrationConfigurationUriDisabledReasonEnum("disabled-by-owner")
+        val DISABLED_BY_OWNER =
+            CreateDrainResponseWithIntegrationConfigurationUriDisabledReasonEnum(
+                "disabled-by-owner"
+            )
         @JvmField
-        val FEATURE_NOT_AVAILABLE = CreateDrainResponseWithIntegrationConfigurationUriDisabledReasonEnum("feature-not-available")
+        val FEATURE_NOT_AVAILABLE =
+            CreateDrainResponseWithIntegrationConfigurationUriDisabledReasonEnum(
+                "feature-not-available"
+            )
         @JvmField
-        val LIMITS_EXCEEDED = CreateDrainResponseWithIntegrationConfigurationUriDisabledReasonEnum("limits-exceeded")
+        val LIMITS_EXCEEDED =
+            CreateDrainResponseWithIntegrationConfigurationUriDisabledReasonEnum("limits-exceeded")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = CreateDrainResponseWithIntegrationConfigurationUriDisabledReasonEnum(value)
+        fun fromValue(value: String) =
+            CreateDrainResponseWithIntegrationConfigurationUriDisabledReasonEnum(value)
     }
 }
 
-class CreateDrainResponseWithIntegrationConfigurationUriStatusEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class CreateDrainResponseWithIntegrationConfigurationUriStatusEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is CreateDrainResponseWithIntegrationConfigurationUriStatusEnum && value == other.value
+        other is CreateDrainResponseWithIntegrationConfigurationUriStatusEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val DISABLED = CreateDrainResponseWithIntegrationConfigurationUriStatusEnum("disabled")
-        @JvmField val ENABLED = CreateDrainResponseWithIntegrationConfigurationUriStatusEnum("enabled")
-        @JvmField val ERRORED = CreateDrainResponseWithIntegrationConfigurationUriStatusEnum("errored")
+        @JvmField
+        val DISABLED = CreateDrainResponseWithIntegrationConfigurationUriStatusEnum("disabled")
+        @JvmField
+        val ENABLED = CreateDrainResponseWithIntegrationConfigurationUriStatusEnum("enabled")
+        @JvmField
+        val ERRORED = CreateDrainResponseWithIntegrationConfigurationUriStatusEnum("errored")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CreateDrainResponseWithIntegrationConfigurationUriStatusEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            CreateDrainResponseWithIntegrationConfigurationUriStatusEnum(value)
     }
 }

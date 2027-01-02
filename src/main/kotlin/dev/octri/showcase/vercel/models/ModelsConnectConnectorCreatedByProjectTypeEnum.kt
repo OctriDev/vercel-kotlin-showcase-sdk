@@ -20,9 +20,7 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import com.fasterxml.jackson.databind.exc.MismatchedInputException
 import dev.octri.showcase.vercel.SdkResource
 
-/**
- * Principal kind.
- */
+/** Principal kind. */
 enum class ConnectConnectorCreatedByProjectTypeEnum(@JsonValue val value: String) {
     PROJECT("project");
 
@@ -31,24 +29,21 @@ enum class ConnectConnectorCreatedByProjectTypeEnum(@JsonValue val value: String
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Principal that created the connector.
- */
+/** Principal that created the connector. */
 @JsonTypeInfo(use = JsonTypeInfo.Id.NAME, property = "type", visible = true)
 @JsonSubTypes(
     JsonSubTypes.Type(value = ConnectConnectorCreatedByUser::class, name = "user"),
-    JsonSubTypes.Type(value = ConnectConnectorCreatedByProject::class, name = "project")
+    JsonSubTypes.Type(value = ConnectConnectorCreatedByProject::class, name = "project"),
 )
 sealed interface ConnectConnectorCreatedBy
 
-/**
- * Whether the connector icon can propagate to the provider.
- */
+/** Whether the connector icon can propagate to the provider. */
 @JsonDeserialize(using = ConnectConnectorSupportsIcon.Deserializer::class)
 sealed interface ConnectConnectorSupportsIcon {
     /** Chooses the branch this payload is shaped like. */
@@ -60,84 +55,80 @@ sealed interface ConnectConnectorSupportsIcon {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isBoolean -> BooleanValue(mapper.convertValue(node, object : TypeReference<Boolean>() {}))
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    ConnectConnectorSupportsIcon::class.java,
-                    "no ConnectConnectorSupportsIcon branch accepts this payload")
+                node.isBoolean ->
+                    BooleanValue(mapper.convertValue(node, object : TypeReference<Boolean>() {}))
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        ConnectConnectorSupportsIcon::class.java,
+                        "no ConnectConnectorSupportsIcon branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class BooleanValue(@get:JsonValue val value: Boolean) : ConnectConnectorSupportsIcon
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class StringValue(@get:JsonValue val value: String) : ConnectConnectorSupportsIcon
 
     companion object {
         fun of(value: Boolean): ConnectConnectorSupportsIcon = BooleanValue(value)
+
         fun of(value: String): ConnectConnectorSupportsIcon = StringValue(value)
     }
 }
 
 data class ConnectConnectorUpdateDataTypeOauthServerConfigJwksKeysItem(
-    /**
-     * JSON Web Key type.
-     */
+    /** JSON Web Key type. */
     val kty: String,
-    /**
-     * JSON Web Key identifier.
-     */
+    /** JSON Web Key identifier. */
     val kid: String? = null,
-    /**
-     * Intended key use: signing or encryption.
-     */
+    /** Intended key use: signing or encryption. */
     val use: ConnectConnectorUpdateDataTypeOauthServerConfigJwksKeysItemUseEnum? = null,
-    /**
-     * Operations permitted for this key.
-     */
+    /** Operations permitted for this key. */
     @JsonProperty("key_ops") val keyOps: List<String>? = null,
-    /**
-     * Algorithm intended for this key.
-     */
-    val alg: String? = null
+    /** Algorithm intended for this key. */
+    val alg: String? = null,
 ) : SdkResource() {
     @field:JsonAnySetter
     @get:JsonAnyGetter
     val additionalProperties: MutableMap<String, Any?> = linkedMapOf()
 }
 
-/**
- * Intended key use: signing or encryption.
- */
-class ConnectConnectorUpdateDataTypeOauthServerConfigJwksKeysItemUseEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** Intended key use: signing or encryption. */
+class ConnectConnectorUpdateDataTypeOauthServerConfigJwksKeysItemUseEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is ConnectConnectorUpdateDataTypeOauthServerConfigJwksKeysItemUseEnum && value == other.value
+        other is ConnectConnectorUpdateDataTypeOauthServerConfigJwksKeysItemUseEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val SIG = ConnectConnectorUpdateDataTypeOauthServerConfigJwksKeysItemUseEnum("sig")
-        @JvmField val ENC = ConnectConnectorUpdateDataTypeOauthServerConfigJwksKeysItemUseEnum("enc")
+        @JvmField
+        val SIG = ConnectConnectorUpdateDataTypeOauthServerConfigJwksKeysItemUseEnum("sig")
+        @JvmField
+        val ENC = ConnectConnectorUpdateDataTypeOauthServerConfigJwksKeysItemUseEnum("enc")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = ConnectConnectorUpdateDataTypeOauthServerConfigJwksKeysItemUseEnum(value)
+        fun fromValue(value: String) =
+            ConnectConnectorUpdateDataTypeOauthServerConfigJwksKeysItemUseEnum(value)
     }
 }
 
-/**
- * Inline authorization server JSON Web Key Set.
- */
+/** Inline authorization server JSON Web Key Set. */
 data class ConnectConnectorUpdateDataTypeOauthServerConfigJwks(
-    /**
-     * JSON Web Keys published by the authorization server.
-     */
+    /** JSON Web Keys published by the authorization server. */
     val keys: List<ConnectConnectorUpdateDataTypeOauthServerConfigJwksKeysItem>
 ) : SdkResource() {
     @field:JsonAnySetter
@@ -146,497 +137,327 @@ data class ConnectConnectorUpdateDataTypeOauthServerConfigJwks(
 }
 
 /**
- * Authorization server metadata. Values override discovered metadata. Empty known string fields remove their stored
- * overrides.
+ * Authorization server metadata. Values override discovered metadata. Empty known string fields
+ * remove their stored overrides.
  */
 class ConnectConnectorUpdateDataTypeOauthServerConfig(
-    /**
-     * Authorization server issuer URL.
-     */
+    /** Authorization server issuer URL. */
     val issuer: String? = null,
-    /**
-     * OAuth authorization endpoint URL.
-     */
+    /** OAuth authorization endpoint URL. */
     @JsonProperty("authorization_endpoint") val authorizationEndpoint: String? = null,
-    /**
-     * OAuth token endpoint URL.
-     */
+    /** OAuth token endpoint URL. */
     @JsonProperty("token_endpoint") val tokenEndpoint: String? = null,
-    /**
-     * OpenID Connect UserInfo endpoint URL.
-     */
+    /** OpenID Connect UserInfo endpoint URL. */
     @JsonProperty("userinfo_endpoint") val userinfoEndpoint: String? = null,
-    /**
-     * URL of the authorization server JSON Web Key Set.
-     */
+    /** URL of the authorization server JSON Web Key Set. */
     @JsonProperty("jwks_uri") val jwksUri: String? = null,
-    /**
-     * Inline authorization server JSON Web Key Set.
-     */
+    /** Inline authorization server JSON Web Key Set. */
     val jwks: ConnectConnectorUpdateDataTypeOauthServerConfigJwks? = null,
-    /**
-     * OAuth token revocation endpoint URL.
-     */
+    /** OAuth token revocation endpoint URL. */
     @JsonProperty("revocation_endpoint") val revocationEndpoint: String? = null,
-    /**
-     * OAuth token introspection endpoint URL.
-     */
+    /** OAuth token introspection endpoint URL. */
     @JsonProperty("introspection_endpoint") val introspectionEndpoint: String? = null,
-    /**
-     * OpenID Connect session termination endpoint URL.
-     */
+    /** OpenID Connect session termination endpoint URL. */
     @JsonProperty("end_session_endpoint") val endSessionEndpoint: String? = null,
-    /**
-     * OAuth device authorization endpoint URL.
-     */
+    /** OAuth device authorization endpoint URL. */
     @JsonProperty("device_authorization_endpoint") val deviceAuthorizationEndpoint: String? = null,
-    /**
-     * OAuth dynamic client registration endpoint URL.
-     */
+    /** OAuth dynamic client registration endpoint URL. */
     @JsonProperty("registration_endpoint") val registrationEndpoint: String? = null,
-    /**
-     * OAuth response types supported by the server.
-     */
+    /** OAuth response types supported by the server. */
     @JsonProperty("response_types_supported") val responseTypesSupported: List<String>? = null,
-    /**
-     * Token endpoint client authentication methods supported by the server.
-     */
-    @JsonProperty("token_endpoint_auth_methods_supported") val tokenEndpointAuthMethodsSupported: List<String>? = null,
-    /**
-     * Signing algorithms supported for token endpoint authentication.
-     */
+    /** Token endpoint client authentication methods supported by the server. */
+    @JsonProperty("token_endpoint_auth_methods_supported")
+    val tokenEndpointAuthMethodsSupported: List<String>? = null,
+    /** Signing algorithms supported for token endpoint authentication. */
     @JsonProperty("token_endpoint_auth_signing_alg_values_supported")
     val tokenEndpointAuthSigningAlgValuesSupported: List<String>? = null,
-    /**
-     * OAuth scopes supported by the server.
-     */
+    /** OAuth scopes supported by the server. */
     @JsonProperty("scopes_supported") val scopesSupported: List<String>? = null,
-    /**
-     * OAuth grant types supported by the server.
-     */
+    /** OAuth grant types supported by the server. */
     @JsonProperty("grant_types_supported") val grantTypesSupported: List<String>? = null,
     /**
-     * Supported authorization grant profiles. urn:ietf:params:oauth:grant-profile:id-jag advertises XAA resource
-     * support.
+     * Supported authorization grant profiles. urn:ietf:params:oauth:grant-profile:id-jag advertises
+     * XAA resource support.
      */
     @JsonProperty("authorization_grant_profiles_supported")
     val authorizationGrantProfilesSupported: List<String>? = null,
     /**
-     * Token types supported for identity chaining. urn:ietf:params:oauth:token-type:id-jag advertises XAA IdP support.
+     * Token types supported for identity chaining. urn:ietf:params:oauth:token-type:id-jag
+     * advertises XAA IdP support.
      */
     @JsonProperty("identity_chaining_requested_token_types_supported")
     val identityChainingRequestedTokenTypesSupported: List<String>? = null,
-    /**
-     * OAuth response modes supported by the server.
-     */
+    /** OAuth response modes supported by the server. */
     @JsonProperty("response_modes_supported") val responseModesSupported: List<String>? = null,
-    /**
-     * OpenID Connect subject identifier types supported by the server.
-     */
+    /** OpenID Connect subject identifier types supported by the server. */
     @JsonProperty("subject_types_supported") val subjectTypesSupported: List<String>? = null,
-    /**
-     * Signing algorithms supported for ID tokens.
-     */
-    @JsonProperty("id_token_signing_alg_values_supported") val idTokenSigningAlgValuesSupported: List<String>? = null,
-    /**
-     * Key management algorithms supported for encrypted ID tokens.
-     */
+    /** Signing algorithms supported for ID tokens. */
+    @JsonProperty("id_token_signing_alg_values_supported")
+    val idTokenSigningAlgValuesSupported: List<String>? = null,
+    /** Key management algorithms supported for encrypted ID tokens. */
     @JsonProperty("id_token_encryption_alg_values_supported")
     val idTokenEncryptionAlgValuesSupported: List<String>? = null,
-    /**
-     * Content encryption algorithms supported for encrypted ID tokens.
-     */
+    /** Content encryption algorithms supported for encrypted ID tokens. */
     @JsonProperty("id_token_encryption_enc_values_supported")
     val idTokenEncryptionEncValuesSupported: List<String>? = null,
-    /**
-     * OpenID Connect claim value types supported by the server.
-     */
+    /** OpenID Connect claim value types supported by the server. */
     @JsonProperty("claim_types_supported") val claimTypesSupported: List<String>? = null,
-    /**
-     * Claims that the authorization server can return.
-     */
+    /** Claims that the authorization server can return. */
     @JsonProperty("claims_supported") val claimsSupported: List<String>? = null,
-    /**
-     * PKCE code challenge methods supported by the server.
-     */
-    @JsonProperty("code_challenge_methods_supported") val codeChallengeMethodsSupported: List<String>? = null,
-    /**
-     * Authorization prompt values supported by the server.
-     */
+    /** PKCE code challenge methods supported by the server. */
+    @JsonProperty("code_challenge_methods_supported")
+    val codeChallengeMethodsSupported: List<String>? = null,
+    /** Authorization prompt values supported by the server. */
     @JsonProperty("prompt_values_supported") val promptValuesSupported: List<String>? = null,
-    /**
-     * Whether authorization requests can use the claims parameter.
-     */
+    /** Whether authorization requests can use the claims parameter. */
     @JsonProperty("claims_parameter_supported") val claimsParameterSupported: Boolean? = null,
-    /**
-     * Whether authorization requests can use signed request objects.
-     */
+    /** Whether authorization requests can use signed request objects. */
     @JsonProperty("request_parameter_supported") val requestParameterSupported: Boolean? = null,
-    /**
-     * Whether authorization requests can use request_uri.
-     */
-    @JsonProperty("request_uri_parameter_supported") val requestUriParameterSupported: Boolean? = null,
-    /**
-     * Whether request_uri values must be registered in advance.
-     */
-    @JsonProperty("require_request_uri_registration") val requireRequestUriRegistration: Boolean? = null,
-    /**
-     * Authorization server documentation URL.
-     */
+    /** Whether authorization requests can use request_uri. */
+    @JsonProperty("request_uri_parameter_supported")
+    val requestUriParameterSupported: Boolean? = null,
+    /** Whether request_uri values must be registered in advance. */
+    @JsonProperty("require_request_uri_registration")
+    val requireRequestUriRegistration: Boolean? = null,
+    /** Authorization server documentation URL. */
     @JsonProperty("service_documentation") val serviceDocumentation: String? = null,
-    /**
-     * Authorization server privacy policy URL.
-     */
+    /** Authorization server privacy policy URL. */
     @JsonProperty("op_policy_uri") val opPolicyUri: String? = null,
-    /**
-     * Authorization server terms of service URL.
-     */
+    /** Authorization server terms of service URL. */
     @JsonProperty("op_tos_uri") val opTosUri: String? = null,
-    /**
-     * Authorization server logo URL.
-     */
+    /** Authorization server logo URL. */
     @JsonProperty("logo_uri") val logoUri: String? = null,
-    /**
-     * Whether the server supports OAuth client ID metadata documents.
-     */
-    @JsonProperty("client_id_metadata_document_supported") val clientIdMetadataDocumentSupported: Boolean? = null,
-    /**
-     * OAuth authorization-detail types supported by the server.
-     */
-    @JsonProperty("authorization_details_types_supported") val authorizationDetailsTypesSupported: List<String>? = null
+    /** Whether the server supports OAuth client ID metadata documents. */
+    @JsonProperty("client_id_metadata_document_supported")
+    val clientIdMetadataDocumentSupported: Boolean? = null,
+    /** OAuth authorization-detail types supported by the server. */
+    @JsonProperty("authorization_details_types_supported")
+    val authorizationDetailsTypesSupported: List<String>? = null,
 ) : SdkResource() {
     @field:JsonAnySetter
     @get:JsonAnyGetter
     val additionalProperties: MutableMap<String, Any?> = linkedMapOf()
 }
 
-/**
- * User authorization grant settings.
- */
+/** User authorization grant settings. */
 data class ConnectConnectorUpdateDataTypeOauthUserAuthorization(
-    /**
-     * Whether this OAuth grant is enabled.
-     */
+    /** Whether this OAuth grant is enabled. */
     val enabled: Boolean,
-    /**
-     * Default scopes to request when token params specify scopes: \[\"*\"\].
-     */
-    val scopes: List<String>? = null
+    /** Default scopes to request when token params specify scopes: \[\"*\"\]. */
+    val scopes: List<String>? = null,
 ) : SdkResource()
 
-/**
- * Refresh token settings.
- */
+/** Refresh token settings. */
 data class ConnectConnectorUpdateDataTypeOauthRefreshTokens(
-    /**
-     * Whether this OAuth grant is enabled.
-     */
+    /** Whether this OAuth grant is enabled. */
     val enabled: Boolean
 ) : SdkResource()
 
-/**
- * Client credentials grant settings.
- */
+/** Client credentials grant settings. */
 data class ConnectConnectorUpdateDataTypeOauthClientCredentials(
-    /**
-     * Whether this OAuth grant is enabled.
-     */
+    /** Whether this OAuth grant is enabled. */
     val enabled: Boolean,
-    /**
-     * Default scopes to request when token params specify scopes: \[\"*\"\].
-     */
-    val scopes: List<String>? = null
+    /** Default scopes to request when token params specify scopes: \[\"*\"\]. */
+    val scopes: List<String>? = null,
 ) : SdkResource()
 
 /**
- * Allow-list of extra claims to propagate, keyed by source (idToken). Only claims named here and present in that source
- * are exposed.
+ * Allow-list of extra claims to propagate, keyed by source (idToken). Only claims named here and
+ * present in that source are exposed.
  */
 data class ConnectConnectorUpdateDataTypeOauthForwardedClaims(
-    /**
-     * ID token claim names that Connect can expose.
-     */
+    /** ID token claim names that Connect can expose. */
     val idToken: List<String>? = null
 ) : SdkResource()
 
-/**
- * JWT bearer grant settings.
- */
+/** JWT bearer grant settings. */
 data class ConnectConnectorUpdateDataTypeOauthJwtBearer(
-    /**
-     * Whether JWT bearer grants are enabled.
-     */
+    /** Whether JWT bearer grants are enabled. */
     val enabled: Boolean? = null,
-    /**
-     * Default scopes to request when token params specify scopes: \[\"*\"\].
-     */
+    /** Default scopes to request when token params specify scopes: \[\"*\"\]. */
     val scopes: List<String>? = null,
-    /**
-     * Default JWT subject claim.
-     */
+    /** Default JWT subject claim. */
     val sub: String? = null,
-    /**
-     * Default JWT issuer claim.
-     */
+    /** Default JWT issuer claim. */
     val iss: String? = null,
-    /**
-     * Default JWT audience claim.
-     */
+    /** Default JWT audience claim. */
     val aud: String? = null,
-    /**
-     * Additional claims included in generated JWT assertions.
-     */
+    /** Additional claims included in generated JWT assertions. */
     val additionalClaims: Map<String, Any>? = null,
-    /**
-     * JWT lifetime in seconds.
-     */
+    /** JWT lifetime in seconds. */
     val ttl: Double? = null,
-    /**
-     * Whether JWT bearer requests also use client credentials.
-     */
-    val useClientCredentials: Boolean? = null
+    /** Whether JWT bearer requests also use client credentials. */
+    val useClientCredentials: Boolean? = null,
 ) : SdkResource()
 
-/**
- * `private_key_jwt` client assertion settings.
- */
+/** `private_key_jwt` client assertion settings. */
 data class ConnectConnectorUpdateDataTypeOauthClientAssertion(
     /**
-     * OAuth client assertion type. Defaults to urn:ietf:params:oauth:client-assertion-type:jwt-bearer. An empty string
-     * clears the configured type.
+     * OAuth client assertion type. Defaults to
+     * urn:ietf:params:oauth:client-assertion-type:jwt-bearer. An empty string clears the configured
+     * type.
      */
     val type: String? = null,
-    /**
-     * Client assertion lifetime in seconds.
-     */
+    /** Client assertion lifetime in seconds. */
     val ttl: Double? = null,
-    /**
-     * Additional claims included in the client assertion.
-     */
-    val claims: Map<String, Any>? = null
+    /** Additional claims included in the client assertion. */
+    val claims: Map<String, Any>? = null,
 ) : SdkResource()
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ConnectConnectorUpdateDataTypeOauth(
-    /**
-     * Authorization server base URL used for discovery.
-     */
+    /** Authorization server base URL used for discovery. */
     val serverUrl: String? = null,
     /**
-     * Authorization server metadata. Values override discovered metadata. Empty known string fields remove their stored
-     * overrides.
+     * Authorization server metadata. Values override discovered metadata. Empty known string fields
+     * remove their stored overrides.
      */
     val serverConfig: ConnectConnectorUpdateDataTypeOauthServerConfig? = null,
-    /**
-     * OAuth client ID.
-     */
+    /** OAuth client ID. */
     val clientId: String? = null,
-    /**
-     * OAuth client name.
-     */
+    /** OAuth client name. */
     val clientName: String? = null,
     /**
-     * OAuth token endpoint authentication method. Common values are client_secret_post, client_secret_basic, none, and
-     * private_key_jwt. If omitted, Vercel selects a supported method from serverConfig and otherwise uses
-     * client_secret_post.
+     * OAuth token endpoint authentication method. Common values are client_secret_post,
+     * client_secret_basic, none, and private_key_jwt. If omitted, Vercel selects a supported method
+     * from serverConfig and otherwise uses client_secret_post.
      */
     val tokenEndpointAuthMethod: String? = null,
     /**
-     * OAuth authorization response type. Defaults to code. Other provider-supported values are accepted. An empty
-     * string clears the configured type.
+     * OAuth authorization response type. Defaults to code. Other provider-supported values are
+     * accepted. An empty string clears the configured type.
      */
     val responseType: String? = null,
-    /**
-     * Whether user authorization must use PKCE.
-     */
+    /** Whether user authorization must use PKCE. */
     val pkceRequired: Boolean? = null,
     /**
-     * PKCE code challenge method. Supported values are S256 and plain. Vercel prefers S256 when the provider supports
-     * it. An empty string clears the configured method.
+     * PKCE code challenge method. Supported values are S256 and plain. Vercel prefers S256 when the
+     * provider supports it. An empty string clears the configured method.
      */
     val codeChallengeMethod: String? = null,
-    /**
-     * User authorization grant settings.
-     */
+    /** User authorization grant settings. */
     val userAuthorization: ConnectConnectorUpdateDataTypeOauthUserAuthorization? = null,
-    /**
-     * Refresh token settings.
-     */
+    /** Refresh token settings. */
     val refreshTokens: ConnectConnectorUpdateDataTypeOauthRefreshTokens? = null,
-    /**
-     * Client credentials grant settings.
-     */
+    /** Client credentials grant settings. */
     val clientCredentials: ConnectConnectorUpdateDataTypeOauthClientCredentials? = null,
     /**
-     * Allow-list of extra claims to propagate, keyed by source (idToken). Only claims named here and present in that
-     * source are exposed.
+     * Allow-list of extra claims to propagate, keyed by source (idToken). Only claims named here
+     * and present in that source are exposed.
      */
     val forwardedClaims: ConnectConnectorUpdateDataTypeOauthForwardedClaims? = null,
-    /**
-     * Default audience used when a token request omits one. An empty string clears the default.
-     */
+    /** Default audience used when a token request omits one. An empty string clears the default. */
     val defaultAudience: String? = null,
     /**
-     * Default RFC 8707 resource sent on authorization and token requests when a token request omits one. An empty
-     * string clears the default.
+     * Default RFC 8707 resource sent on authorization and token requests when a token request omits
+     * one. An empty string clears the default.
      */
     val defaultResource: String? = null,
-    /**
-     * Default token lifetime in seconds to use when the token response omits expires_in.
-     */
+    /** Default token lifetime in seconds to use when the token response omits expires_in. */
     val defaultTokenExpiresIn: Double? = null,
-    /**
-     * Extra query parameters added to authorization URLs.
-     */
+    /** Extra query parameters added to authorization URLs. */
     val authorizationUrlParams: Map<String, String>? = null,
-    /**
-     * JWT bearer grant settings.
-     */
+    /** JWT bearer grant settings. */
     val jwtBearer: ConnectConnectorUpdateDataTypeOauthJwtBearer? = null,
-    /**
-     * `private_key_jwt` client assertion settings.
-     */
-    val clientAssertion: ConnectConnectorUpdateDataTypeOauthClientAssertion? = null
+    /** `private_key_jwt` client assertion settings. */
+    val clientAssertion: ConnectConnectorUpdateDataTypeOauthClientAssertion? = null,
 ) : SdkResource(), ConnectConnectorUpdateData
 
 data class ConnectConnectorUpdateDataTypeApiKeyToAddItem(
-    /**
-     * Optional scope associated with the API key value.
-     */
+    /** Optional scope associated with the API key value. */
     val scope: String? = null,
-    /**
-     * The timestamp when the API key value expires in milliseconds.
-     */
-    val expiresAt: Long? = null
+    /** The timestamp when the API key value expires in milliseconds. */
+    val expiresAt: Long? = null,
 ) : SdkResource()
 
 data class ConnectConnectorUpdateDataTypeApiKeyToUpdateItem(
-    /**
-     * Stored API key value ID.
-     */
+    /** Stored API key value ID. */
     val id: String,
-    /**
-     * Replacement scope. Use null to remove the scope.
-     */
+    /** Replacement scope. Use null to remove the scope. */
     val scope: String? = null,
-    /**
-     * The timestamp when the API key value expires in milliseconds.
-     */
-    val expiresAt: ConnectConnectorUpdateDataTypeApiKeyToUpdateItemExpiresAt? = null
+    /** The timestamp when the API key value expires in milliseconds. */
+    val expiresAt: ConnectConnectorUpdateDataTypeApiKeyToUpdateItemExpiresAt? = null,
 ) : SdkResource()
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ConnectConnectorUpdateDataTypeApiKey(
-    /**
-     * Stored API key value IDs to delete.
-     */
+    /** Stored API key value IDs to delete. */
     val toDelete: List<String>? = null,
-    /**
-     * API key values to add.
-     */
+    /** API key values to add. */
     val toAdd: List<ConnectConnectorUpdateDataTypeApiKeyToAddItem>? = null,
-    /**
-     * Existing API key values to update.
-     */
+    /** Existing API key values to update. */
     val toUpdate: List<ConnectConnectorUpdateDataTypeApiKeyToUpdateItem>? = null,
     /**
-     * Markdown instructions shown to each user on the authorization screen, explaining how to obtain the key they
-     * should paste.
+     * Markdown instructions shown to each user on the authorization screen, explaining how to
+     * obtain the key they should paste.
      */
-    val instructions: String? = null
+    val instructions: String? = null,
 ) : SdkResource(), ConnectConnectorUpdateData
 
-/**
- * GitHub App owner.
- */
+/** GitHub App owner. */
 data class ConnectConnectorUpdateDataTypeGithubOwner(
-    /**
-     * GitHub App owner type.
-     */
+    /** GitHub App owner type. */
     val type: ConnectConnectorUpdateDataTypeGithubOwnerTypeEnum,
-    /**
-     * GitHub App owner numeric ID.
-     */
+    /** GitHub App owner numeric ID. */
     val id: Long,
-    /**
-     * GitHub App owner login.
-     */
+    /** GitHub App owner login. */
     val slug: String,
-    /**
-     * GitHub App owner display name.
-     */
-    val name: String? = null
+    /** GitHub App owner display name. */
+    val name: String? = null,
 ) : SdkResource()
 
-/**
- * GitHub App owner type.
- */
-class ConnectConnectorUpdateDataTypeGithubOwnerTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** GitHub App owner type. */
+class ConnectConnectorUpdateDataTypeGithubOwnerTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is ConnectConnectorUpdateDataTypeGithubOwnerTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField val USER = ConnectConnectorUpdateDataTypeGithubOwnerTypeEnum("user")
-        @JvmField val ORGANIZATION = ConnectConnectorUpdateDataTypeGithubOwnerTypeEnum("organization")
+        @JvmField
+        val ORGANIZATION = ConnectConnectorUpdateDataTypeGithubOwnerTypeEnum("organization")
         @JvmField val USER_2 = ConnectConnectorUpdateDataTypeGithubOwnerTypeEnum("User")
-        @JvmField val ORGANIZATION_2 = ConnectConnectorUpdateDataTypeGithubOwnerTypeEnum("Organization")
+        @JvmField
+        val ORGANIZATION_2 = ConnectConnectorUpdateDataTypeGithubOwnerTypeEnum("Organization")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ConnectConnectorUpdateDataTypeGithubOwnerTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = ConnectConnectorUpdateDataTypeGithubOwnerTypeEnum(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ConnectConnectorUpdateDataTypeGithub(
-    /**
-     * GitHub App numeric ID.
-     */
+    /** GitHub App numeric ID. */
     val appId: Long? = null,
-    /**
-     * GitHub App slug.
-     */
+    /** GitHub App slug. */
     val appSlug: String? = null,
-    /**
-     * GitHub App display name.
-     */
+    /** GitHub App display name. */
     val appName: String? = null,
-    /**
-     * GitHub App OAuth client ID.
-     */
+    /** GitHub App OAuth client ID. */
     val clientId: String? = null,
-    /**
-     * GitHub App owner.
-     */
+    /** GitHub App owner. */
     val owner: ConnectConnectorUpdateDataTypeGithubOwner? = null,
-    /**
-     * Additional provider metadata stored with the connector.
-     */
-    val extras: Map<String, Any>? = null
+    /** Additional provider metadata stored with the connector. */
+    val extras: Map<String, Any>? = null,
 ) : SdkResource(), ConnectConnectorUpdateData
 
-/**
- * Linear organization that owns the OAuth application.
- */
+/** Linear organization that owns the OAuth application. */
 data class ConnectConnectorUpdateDataTypeLinearOwnerOrganization(
-    /**
-     * Linear organization ID.
-     */
+    /** Linear organization ID. */
     val id: String,
-    /**
-     * Linear organization slug.
-     */
+    /** Linear organization slug. */
     val slug: String,
-    /**
-     * Linear organization name.
-     */
+    /** Linear organization name. */
     val name: String,
-    /**
-     * Linear organization logo URL.
-     */
-    val logoUrl: String? = null
+    /** Linear organization logo URL. */
+    val logoUrl: String? = null,
 ) : SdkResource()

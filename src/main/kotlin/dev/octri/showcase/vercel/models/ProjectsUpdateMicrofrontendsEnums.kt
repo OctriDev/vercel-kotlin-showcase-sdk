@@ -6,12 +6,13 @@ package dev.octri.showcase.vercel.models
 import com.fasterxml.jackson.annotation.JsonCreator
 import com.fasterxml.jackson.annotation.JsonValue
 
-class UpdateMicrofrontendsResponseAliasItemConfiguredByEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class UpdateMicrofrontendsResponseAliasItemConfiguredByEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is UpdateMicrofrontendsResponseAliasItemConfiguredByEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -22,141 +23,186 @@ class UpdateMicrofrontendsResponseAliasItemConfiguredByEnum private constructor(
         @JvmField val HTTP = UpdateMicrofrontendsResponseAliasItemConfiguredByEnum("http")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = UpdateMicrofrontendsResponseAliasItemConfiguredByEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = UpdateMicrofrontendsResponseAliasItemConfiguredByEnum(value)
     }
 }
 
-/**
- * The type of matching to perform
- */
-class UpdateMicrofrontendsResponseAliasItemDeploymentBranchMatcherTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The type of matching to perform */
+class UpdateMicrofrontendsResponseAliasItemDeploymentBranchMatcherTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is UpdateMicrofrontendsResponseAliasItemDeploymentBranchMatcherTypeEnum && value == other.value
+        other is UpdateMicrofrontendsResponseAliasItemDeploymentBranchMatcherTypeEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val ENDSWITH = UpdateMicrofrontendsResponseAliasItemDeploymentBranchMatcherTypeEnum("endsWith")
-        @JvmField val EQUALS = UpdateMicrofrontendsResponseAliasItemDeploymentBranchMatcherTypeEnum("equals")
-        @JvmField val STARTSWITH = UpdateMicrofrontendsResponseAliasItemDeploymentBranchMatcherTypeEnum("startsWith")
+        @JvmField
+        val ENDSWITH =
+            UpdateMicrofrontendsResponseAliasItemDeploymentBranchMatcherTypeEnum("endsWith")
+        @JvmField
+        val EQUALS = UpdateMicrofrontendsResponseAliasItemDeploymentBranchMatcherTypeEnum("equals")
+        @JvmField
+        val STARTSWITH =
+            UpdateMicrofrontendsResponseAliasItemDeploymentBranchMatcherTypeEnum("startsWith")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = UpdateMicrofrontendsResponseAliasItemDeploymentBranchMatcherTypeEnum(value)
+        fun fromValue(value: String) =
+            UpdateMicrofrontendsResponseAliasItemDeploymentBranchMatcherTypeEnum(value)
     }
 }
 
-class UpdateMicrofrontendsResponseAliasItemDeploymentChecksConclusionEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class UpdateMicrofrontendsResponseAliasItemDeploymentChecksConclusionEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is UpdateMicrofrontendsResponseAliasItemDeploymentChecksConclusionEnum && value == other.value
+        other is UpdateMicrofrontendsResponseAliasItemDeploymentChecksConclusionEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val CANCELED = UpdateMicrofrontendsResponseAliasItemDeploymentChecksConclusionEnum("canceled")
-        @JvmField val FAILED = UpdateMicrofrontendsResponseAliasItemDeploymentChecksConclusionEnum("failed")
-        @JvmField val SKIPPED = UpdateMicrofrontendsResponseAliasItemDeploymentChecksConclusionEnum("skipped")
-        @JvmField val SUCCEEDED = UpdateMicrofrontendsResponseAliasItemDeploymentChecksConclusionEnum("succeeded")
+        @JvmField
+        val CANCELED =
+            UpdateMicrofrontendsResponseAliasItemDeploymentChecksConclusionEnum("canceled")
+        @JvmField
+        val FAILED = UpdateMicrofrontendsResponseAliasItemDeploymentChecksConclusionEnum("failed")
+        @JvmField
+        val SKIPPED = UpdateMicrofrontendsResponseAliasItemDeploymentChecksConclusionEnum("skipped")
+        @JvmField
+        val SUCCEEDED =
+            UpdateMicrofrontendsResponseAliasItemDeploymentChecksConclusionEnum("succeeded")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = UpdateMicrofrontendsResponseAliasItemDeploymentChecksConclusionEnum(value)
+        fun fromValue(value: String) =
+            UpdateMicrofrontendsResponseAliasItemDeploymentChecksConclusionEnum(value)
     }
 }
 
-class UpdateMicrofrontendsResponseAliasItemDeploymentChecksStateEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class UpdateMicrofrontendsResponseAliasItemDeploymentChecksStateEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is UpdateMicrofrontendsResponseAliasItemDeploymentChecksStateEnum && value == other.value
+        other is UpdateMicrofrontendsResponseAliasItemDeploymentChecksStateEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val COMPLETED = UpdateMicrofrontendsResponseAliasItemDeploymentChecksStateEnum("completed")
-        @JvmField val REGISTERED = UpdateMicrofrontendsResponseAliasItemDeploymentChecksStateEnum("registered")
-        @JvmField val RUNNING = UpdateMicrofrontendsResponseAliasItemDeploymentChecksStateEnum("running")
+        @JvmField
+        val COMPLETED = UpdateMicrofrontendsResponseAliasItemDeploymentChecksStateEnum("completed")
+        @JvmField
+        val REGISTERED =
+            UpdateMicrofrontendsResponseAliasItemDeploymentChecksStateEnum("registered")
+        @JvmField
+        val RUNNING = UpdateMicrofrontendsResponseAliasItemDeploymentChecksStateEnum("running")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = UpdateMicrofrontendsResponseAliasItemDeploymentChecksStateEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            UpdateMicrofrontendsResponseAliasItemDeploymentChecksStateEnum(value)
     }
 }
 
-class UpdateMicrofrontendsResponseAliasItemDeploymentPlanEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class UpdateMicrofrontendsResponseAliasItemDeploymentPlanEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is UpdateMicrofrontendsResponseAliasItemDeploymentPlanEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val ENTERPRISE = UpdateMicrofrontendsResponseAliasItemDeploymentPlanEnum("enterprise")
+        @JvmField
+        val ENTERPRISE = UpdateMicrofrontendsResponseAliasItemDeploymentPlanEnum("enterprise")
         @JvmField val HOBBY = UpdateMicrofrontendsResponseAliasItemDeploymentPlanEnum("hobby")
         @JvmField val PRO = UpdateMicrofrontendsResponseAliasItemDeploymentPlanEnum("pro")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = UpdateMicrofrontendsResponseAliasItemDeploymentPlanEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            UpdateMicrofrontendsResponseAliasItemDeploymentPlanEnum(value)
     }
 }
 
-class UpdateMicrofrontendsResponseAliasItemDeploymentReadyStateEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class UpdateMicrofrontendsResponseAliasItemDeploymentReadyStateEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is UpdateMicrofrontendsResponseAliasItemDeploymentReadyStateEnum && value == other.value
+        other is UpdateMicrofrontendsResponseAliasItemDeploymentReadyStateEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val BLOCKED = UpdateMicrofrontendsResponseAliasItemDeploymentReadyStateEnum("BLOCKED")
-        @JvmField val BUILDING = UpdateMicrofrontendsResponseAliasItemDeploymentReadyStateEnum("BUILDING")
-        @JvmField val CANCELED = UpdateMicrofrontendsResponseAliasItemDeploymentReadyStateEnum("CANCELED")
+        @JvmField
+        val BLOCKED = UpdateMicrofrontendsResponseAliasItemDeploymentReadyStateEnum("BLOCKED")
+        @JvmField
+        val BUILDING = UpdateMicrofrontendsResponseAliasItemDeploymentReadyStateEnum("BUILDING")
+        @JvmField
+        val CANCELED = UpdateMicrofrontendsResponseAliasItemDeploymentReadyStateEnum("CANCELED")
         @JvmField val ERROR = UpdateMicrofrontendsResponseAliasItemDeploymentReadyStateEnum("ERROR")
-        @JvmField val INITIALIZING = UpdateMicrofrontendsResponseAliasItemDeploymentReadyStateEnum("INITIALIZING")
-        @JvmField val QUEUED = UpdateMicrofrontendsResponseAliasItemDeploymentReadyStateEnum("QUEUED")
+        @JvmField
+        val INITIALIZING =
+            UpdateMicrofrontendsResponseAliasItemDeploymentReadyStateEnum("INITIALIZING")
+        @JvmField
+        val QUEUED = UpdateMicrofrontendsResponseAliasItemDeploymentReadyStateEnum("QUEUED")
         @JvmField val READY = UpdateMicrofrontendsResponseAliasItemDeploymentReadyStateEnum("READY")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = UpdateMicrofrontendsResponseAliasItemDeploymentReadyStateEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            UpdateMicrofrontendsResponseAliasItemDeploymentReadyStateEnum(value)
     }
 }
 
-class UpdateMicrofrontendsResponseAliasItemDeploymentReadySubstateEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class UpdateMicrofrontendsResponseAliasItemDeploymentReadySubstateEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is UpdateMicrofrontendsResponseAliasItemDeploymentReadySubstateEnum && value == other.value
+        other is UpdateMicrofrontendsResponseAliasItemDeploymentReadySubstateEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val PROMOTED = UpdateMicrofrontendsResponseAliasItemDeploymentReadySubstateEnum("PROMOTED")
-        @JvmField val ROLLING = UpdateMicrofrontendsResponseAliasItemDeploymentReadySubstateEnum("ROLLING")
-        @JvmField val STAGED = UpdateMicrofrontendsResponseAliasItemDeploymentReadySubstateEnum("STAGED")
+        @JvmField
+        val PROMOTED = UpdateMicrofrontendsResponseAliasItemDeploymentReadySubstateEnum("PROMOTED")
+        @JvmField
+        val ROLLING = UpdateMicrofrontendsResponseAliasItemDeploymentReadySubstateEnum("ROLLING")
+        @JvmField
+        val STAGED = UpdateMicrofrontendsResponseAliasItemDeploymentReadySubstateEnum("STAGED")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = UpdateMicrofrontendsResponseAliasItemDeploymentReadySubstateEnum(value)
+        fun fromValue(value: String) =
+            UpdateMicrofrontendsResponseAliasItemDeploymentReadySubstateEnum(value)
     }
 }
 
-class UpdateMicrofrontendsResponseAliasItemDeploymentTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class UpdateMicrofrontendsResponseAliasItemDeploymentTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is UpdateMicrofrontendsResponseAliasItemDeploymentTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -164,34 +210,40 @@ class UpdateMicrofrontendsResponseAliasItemDeploymentTypeEnum private constructo
         @JvmField val LAMBDAS = UpdateMicrofrontendsResponseAliasItemDeploymentTypeEnum("LAMBDAS")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = UpdateMicrofrontendsResponseAliasItemDeploymentTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            UpdateMicrofrontendsResponseAliasItemDeploymentTypeEnum(value)
     }
 }
 
-class UpdateMicrofrontendsResponseAliasItemEnvironmentEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class UpdateMicrofrontendsResponseAliasItemEnvironmentEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is UpdateMicrofrontendsResponseAliasItemEnvironmentEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField val PREVIEW = UpdateMicrofrontendsResponseAliasItemEnvironmentEnum("preview")
-        @JvmField val PRODUCTION = UpdateMicrofrontendsResponseAliasItemEnvironmentEnum("production")
+        @JvmField
+        val PRODUCTION = UpdateMicrofrontendsResponseAliasItemEnvironmentEnum("production")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = UpdateMicrofrontendsResponseAliasItemEnvironmentEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = UpdateMicrofrontendsResponseAliasItemEnvironmentEnum(value)
     }
 }
 
-class UpdateMicrofrontendsResponseAliasItemTargetEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class UpdateMicrofrontendsResponseAliasItemTargetEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is UpdateMicrofrontendsResponseAliasItemTargetEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -201,38 +253,47 @@ class UpdateMicrofrontendsResponseAliasItemTargetEnum private constructor(
         @JvmField val STAGING = UpdateMicrofrontendsResponseAliasItemTargetEnum("STAGING")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = UpdateMicrofrontendsResponseAliasItemTargetEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = UpdateMicrofrontendsResponseAliasItemTargetEnum(value)
     }
 }
 
-class UpdateMicrofrontendsResponseConnectConfigurationsItemEnvIdEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class UpdateMicrofrontendsResponseConnectConfigurationsItemEnvIdEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is UpdateMicrofrontendsResponseConnectConfigurationsItemEnvIdEnum && value == other.value
+        other is UpdateMicrofrontendsResponseConnectConfigurationsItemEnvIdEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val PREVIEW = UpdateMicrofrontendsResponseConnectConfigurationsItemEnvIdEnum("preview")
-        @JvmField val PRODUCTION = UpdateMicrofrontendsResponseConnectConfigurationsItemEnvIdEnum("production")
+        @JvmField
+        val PREVIEW = UpdateMicrofrontendsResponseConnectConfigurationsItemEnvIdEnum("preview")
+        @JvmField
+        val PRODUCTION =
+            UpdateMicrofrontendsResponseConnectConfigurationsItemEnvIdEnum("production")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = UpdateMicrofrontendsResponseConnectConfigurationsItemEnvIdEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            UpdateMicrofrontendsResponseConnectConfigurationsItemEnvIdEnum(value)
     }
 }
 
 /**
- * The origin of this definition. 'api' means created via the API. Undefined means it originated from a deployment
- * (vercel.json).
+ * The origin of this definition. 'api' means created via the API. Undefined means it originated
+ * from a deployment (vercel.json).
  */
-class UpdateMicrofrontendsResponseCronsDefinitionsItemSourceEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class UpdateMicrofrontendsResponseCronsDefinitionsItemSourceEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is UpdateMicrofrontendsResponseCronsDefinitionsItemSourceEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -240,266 +301,393 @@ class UpdateMicrofrontendsResponseCronsDefinitionsItemSourceEnum private constru
         @JvmField val API = UpdateMicrofrontendsResponseCronsDefinitionsItemSourceEnum("api")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = UpdateMicrofrontendsResponseCronsDefinitionsItemSourceEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            UpdateMicrofrontendsResponseCronsDefinitionsItemSourceEnum(value)
     }
 }
 
-/**
- * The type of matching to perform
- */
-class UpdateMicrofrontendsResponseCustomEnvironmentsItemBranchMatcherTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The type of matching to perform */
+class UpdateMicrofrontendsResponseCustomEnvironmentsItemBranchMatcherTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is UpdateMicrofrontendsResponseCustomEnvironmentsItemBranchMatcherTypeEnum && value == other.value
+        other is UpdateMicrofrontendsResponseCustomEnvironmentsItemBranchMatcherTypeEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val ENDSWITH = UpdateMicrofrontendsResponseCustomEnvironmentsItemBranchMatcherTypeEnum("endsWith")
-        @JvmField val EQUALS = UpdateMicrofrontendsResponseCustomEnvironmentsItemBranchMatcherTypeEnum("equals")
-        @JvmField val STARTSWITH = UpdateMicrofrontendsResponseCustomEnvironmentsItemBranchMatcherTypeEnum("startsWith")
+        @JvmField
+        val ENDSWITH =
+            UpdateMicrofrontendsResponseCustomEnvironmentsItemBranchMatcherTypeEnum("endsWith")
+        @JvmField
+        val EQUALS =
+            UpdateMicrofrontendsResponseCustomEnvironmentsItemBranchMatcherTypeEnum("equals")
+        @JvmField
+        val STARTSWITH =
+            UpdateMicrofrontendsResponseCustomEnvironmentsItemBranchMatcherTypeEnum("startsWith")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = UpdateMicrofrontendsResponseCustomEnvironmentsItemBranchMatcherTypeEnum(value)
+        fun fromValue(value: String) =
+            UpdateMicrofrontendsResponseCustomEnvironmentsItemBranchMatcherTypeEnum(value)
     }
 }
 
-/**
- * The type of environment (production, preview, or development)
- */
-class UpdateMicrofrontendsResponseCustomEnvironmentsItemTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The type of environment (production, preview, or development) */
+class UpdateMicrofrontendsResponseCustomEnvironmentsItemTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is UpdateMicrofrontendsResponseCustomEnvironmentsItemTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
-    override fun toString(): String = value
 
-    companion object {
-
-        @JvmField val DEVELOPMENT = UpdateMicrofrontendsResponseCustomEnvironmentsItemTypeEnum("development")
-        @JvmField val PREVIEW = UpdateMicrofrontendsResponseCustomEnvironmentsItemTypeEnum("preview")
-        @JvmField val PRODUCTION = UpdateMicrofrontendsResponseCustomEnvironmentsItemTypeEnum("production")
-
-        @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = UpdateMicrofrontendsResponseCustomEnvironmentsItemTypeEnum(value)
-    }
-}
-
-class UpdateMicrofrontendsResponseDefaultResourceConfigBuildMachineElasticReasonEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean =
-        other is UpdateMicrofrontendsResponseDefaultResourceConfigBuildMachineElasticReasonEnum && value == other.value
-    override fun hashCode(): Int = value.hashCode()
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val BASIC_FLOOR = UpdateMicrofrontendsResponseDefaultResourceConfigBuildMachineElasticReasonEnum("basic-floor")
+        val DEVELOPMENT = UpdateMicrofrontendsResponseCustomEnvironmentsItemTypeEnum("development")
         @JvmField
-        val BUILD_TIMEOUT_FAILURE = UpdateMicrofrontendsResponseDefaultResourceConfigBuildMachineElasticReasonEnum("build-timeout-failure")
+        val PREVIEW = UpdateMicrofrontendsResponseCustomEnvironmentsItemTypeEnum("preview")
         @JvmField
-        val ENOSPC_FAILURE = UpdateMicrofrontendsResponseDefaultResourceConfigBuildMachineElasticReasonEnum("enospc-failure")
-        @JvmField
-        val ENTERPRISE_FLOOR = UpdateMicrofrontendsResponseDefaultResourceConfigBuildMachineElasticReasonEnum("enterprise-floor")
-        @JvmField
-        val HIGH_PEAK_DISK = UpdateMicrofrontendsResponseDefaultResourceConfigBuildMachineElasticReasonEnum("high-peak-disk")
-        @JvmField
-        val HIGH_PEAK_MEMORY = UpdateMicrofrontendsResponseDefaultResourceConfigBuildMachineElasticReasonEnum("high-peak-memory")
-        @JvmField
-        val LONG_BUILD_DURATION = UpdateMicrofrontendsResponseDefaultResourceConfigBuildMachineElasticReasonEnum("long-build-duration")
-        @JvmField
-        val OOM_FAILURE = UpdateMicrofrontendsResponseDefaultResourceConfigBuildMachineElasticReasonEnum("oom-failure")
-        @JvmField
-        val SHORT_BUILD_DURATION = UpdateMicrofrontendsResponseDefaultResourceConfigBuildMachineElasticReasonEnum("short-build-duration")
-        @JvmField
-        val SUSTAINED_HIGH_CPU = UpdateMicrofrontendsResponseDefaultResourceConfigBuildMachineElasticReasonEnum("sustained-high-cpu")
+        val PRODUCTION = UpdateMicrofrontendsResponseCustomEnvironmentsItemTypeEnum("production")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = UpdateMicrofrontendsResponseDefaultResourceConfigBuildMachineElasticReasonEnum(value)
+        fun fromValue(value: String) =
+            UpdateMicrofrontendsResponseCustomEnvironmentsItemTypeEnum(value)
     }
 }
 
-class UpdateMicrofrontendsResponseDefaultResourceConfigBuildMachineElasticTransitionDirectionEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class UpdateMicrofrontendsResponseDefaultResourceConfigBuildMachineElasticReasonEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is UpdateMicrofrontendsResponseDefaultResourceConfigBuildMachineElasticTransitionDirectionEnum &&
+        other is UpdateMicrofrontendsResponseDefaultResourceConfigBuildMachineElasticReasonEnum &&
             value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val DOWNGRADE = UpdateMicrofrontendsResponseDefaultResourceConfigBuildMachineElasticTransitionDirectionEnum("downgrade")
+        val BASIC_FLOOR =
+            UpdateMicrofrontendsResponseDefaultResourceConfigBuildMachineElasticReasonEnum(
+                "basic-floor"
+            )
         @JvmField
-        val UPGRADE = UpdateMicrofrontendsResponseDefaultResourceConfigBuildMachineElasticTransitionDirectionEnum("upgrade")
+        val BUILD_TIMEOUT_FAILURE =
+            UpdateMicrofrontendsResponseDefaultResourceConfigBuildMachineElasticReasonEnum(
+                "build-timeout-failure"
+            )
+        @JvmField
+        val ENOSPC_FAILURE =
+            UpdateMicrofrontendsResponseDefaultResourceConfigBuildMachineElasticReasonEnum(
+                "enospc-failure"
+            )
+        @JvmField
+        val ENTERPRISE_FLOOR =
+            UpdateMicrofrontendsResponseDefaultResourceConfigBuildMachineElasticReasonEnum(
+                "enterprise-floor"
+            )
+        @JvmField
+        val HIGH_PEAK_DISK =
+            UpdateMicrofrontendsResponseDefaultResourceConfigBuildMachineElasticReasonEnum(
+                "high-peak-disk"
+            )
+        @JvmField
+        val HIGH_PEAK_MEMORY =
+            UpdateMicrofrontendsResponseDefaultResourceConfigBuildMachineElasticReasonEnum(
+                "high-peak-memory"
+            )
+        @JvmField
+        val LONG_BUILD_DURATION =
+            UpdateMicrofrontendsResponseDefaultResourceConfigBuildMachineElasticReasonEnum(
+                "long-build-duration"
+            )
+        @JvmField
+        val OOM_FAILURE =
+            UpdateMicrofrontendsResponseDefaultResourceConfigBuildMachineElasticReasonEnum(
+                "oom-failure"
+            )
+        @JvmField
+        val SHORT_BUILD_DURATION =
+            UpdateMicrofrontendsResponseDefaultResourceConfigBuildMachineElasticReasonEnum(
+                "short-build-duration"
+            )
+        @JvmField
+        val SUSTAINED_HIGH_CPU =
+            UpdateMicrofrontendsResponseDefaultResourceConfigBuildMachineElasticReasonEnum(
+                "sustained-high-cpu"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = UpdateMicrofrontendsResponseDefaultResourceConfigBuildMachineElasticTransitionDirectionEnum(value)
+        fun fromValue(value: String) =
+            UpdateMicrofrontendsResponseDefaultResourceConfigBuildMachineElasticReasonEnum(value)
     }
 }
 
-class UpdateMicrofrontendsResponseDefaultResourceConfigBuildMachineSelectionEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class UpdateMicrofrontendsResponseDefaultResourceConfigBuildMachineElasticTransitionDirectionEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is UpdateMicrofrontendsResponseDefaultResourceConfigBuildMachineSelectionEnum && value == other.value
+        other is
+            UpdateMicrofrontendsResponseDefaultResourceConfigBuildMachineElasticTransitionDirectionEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
-    override fun toString(): String = value
 
-    companion object {
-
-        @JvmField val ELASTIC = UpdateMicrofrontendsResponseDefaultResourceConfigBuildMachineSelectionEnum("elastic")
-        @JvmField val FIXED = UpdateMicrofrontendsResponseDefaultResourceConfigBuildMachineSelectionEnum("fixed")
-
-        @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic
-        fun fromValue(value: String) = UpdateMicrofrontendsResponseDefaultResourceConfigBuildMachineSelectionEnum(value)
-    }
-}
-
-class UpdateMicrofrontendsResponseDefaultResourceConfigBuildMachineTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean =
-        other is UpdateMicrofrontendsResponseDefaultResourceConfigBuildMachineTypeEnum && value == other.value
-    override fun hashCode(): Int = value.hashCode()
-    override fun toString(): String = value
-
-    companion object {
-
-        @JvmField val BASIC = UpdateMicrofrontendsResponseDefaultResourceConfigBuildMachineTypeEnum("basic")
-        @JvmField val ENHANCED = UpdateMicrofrontendsResponseDefaultResourceConfigBuildMachineTypeEnum("enhanced")
-        @JvmField val STANDARD = UpdateMicrofrontendsResponseDefaultResourceConfigBuildMachineTypeEnum("standard")
-        @JvmField val TURBO = UpdateMicrofrontendsResponseDefaultResourceConfigBuildMachineTypeEnum("turbo")
-
-        @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic
-        fun fromValue(value: String) = UpdateMicrofrontendsResponseDefaultResourceConfigBuildMachineTypeEnum(value)
-    }
-}
-
-class UpdateMicrofrontendsResponseDefaultResourceConfigBuildQueueConfigurationEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean =
-        other is UpdateMicrofrontendsResponseDefaultResourceConfigBuildQueueConfigurationEnum && value == other.value
-    override fun hashCode(): Int = value.hashCode()
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val SKIP_NAMESPACE_QUEUE = UpdateMicrofrontendsResponseDefaultResourceConfigBuildQueueConfigurationEnum("SKIP_NAMESPACE_QUEUE")
+        val DOWNGRADE =
+            UpdateMicrofrontendsResponseDefaultResourceConfigBuildMachineElasticTransitionDirectionEnum(
+                "downgrade"
+            )
         @JvmField
-        val WAIT_FOR_NAMESPACE_QUEUE = UpdateMicrofrontendsResponseDefaultResourceConfigBuildQueueConfigurationEnum("WAIT_FOR_NAMESPACE_QUEUE")
+        val UPGRADE =
+            UpdateMicrofrontendsResponseDefaultResourceConfigBuildMachineElasticTransitionDirectionEnum(
+                "upgrade"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = UpdateMicrofrontendsResponseDefaultResourceConfigBuildQueueConfigurationEnum(value)
+        fun fromValue(value: String) =
+            UpdateMicrofrontendsResponseDefaultResourceConfigBuildMachineElasticTransitionDirectionEnum(
+                value
+            )
+    }
+}
+
+class UpdateMicrofrontendsResponseDefaultResourceConfigBuildMachineSelectionEnum
+private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is UpdateMicrofrontendsResponseDefaultResourceConfigBuildMachineSelectionEnum &&
+            value == other.value
+
+    override fun hashCode(): Int = value.hashCode()
+
+    override fun toString(): String = value
+
+    companion object {
+
+        @JvmField
+        val ELASTIC =
+            UpdateMicrofrontendsResponseDefaultResourceConfigBuildMachineSelectionEnum("elastic")
+        @JvmField
+        val FIXED =
+            UpdateMicrofrontendsResponseDefaultResourceConfigBuildMachineSelectionEnum("fixed")
+
+        @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+        @JvmStatic
+        fun fromValue(value: String) =
+            UpdateMicrofrontendsResponseDefaultResourceConfigBuildMachineSelectionEnum(value)
+    }
+}
+
+class UpdateMicrofrontendsResponseDefaultResourceConfigBuildMachineTypeEnum
+private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is UpdateMicrofrontendsResponseDefaultResourceConfigBuildMachineTypeEnum &&
+            value == other.value
+
+    override fun hashCode(): Int = value.hashCode()
+
+    override fun toString(): String = value
+
+    companion object {
+
+        @JvmField
+        val BASIC = UpdateMicrofrontendsResponseDefaultResourceConfigBuildMachineTypeEnum("basic")
+        @JvmField
+        val ENHANCED =
+            UpdateMicrofrontendsResponseDefaultResourceConfigBuildMachineTypeEnum("enhanced")
+        @JvmField
+        val STANDARD =
+            UpdateMicrofrontendsResponseDefaultResourceConfigBuildMachineTypeEnum("standard")
+        @JvmField
+        val TURBO = UpdateMicrofrontendsResponseDefaultResourceConfigBuildMachineTypeEnum("turbo")
+
+        @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+        @JvmStatic
+        fun fromValue(value: String) =
+            UpdateMicrofrontendsResponseDefaultResourceConfigBuildMachineTypeEnum(value)
+    }
+}
+
+class UpdateMicrofrontendsResponseDefaultResourceConfigBuildQueueConfigurationEnum
+private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is UpdateMicrofrontendsResponseDefaultResourceConfigBuildQueueConfigurationEnum &&
+            value == other.value
+
+    override fun hashCode(): Int = value.hashCode()
+
+    override fun toString(): String = value
+
+    companion object {
+
+        @JvmField
+        val SKIP_NAMESPACE_QUEUE =
+            UpdateMicrofrontendsResponseDefaultResourceConfigBuildQueueConfigurationEnum(
+                "SKIP_NAMESPACE_QUEUE"
+            )
+        @JvmField
+        val WAIT_FOR_NAMESPACE_QUEUE =
+            UpdateMicrofrontendsResponseDefaultResourceConfigBuildQueueConfigurationEnum(
+                "WAIT_FOR_NAMESPACE_QUEUE"
+            )
+
+        @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+        @JvmStatic
+        fun fromValue(value: String) =
+            UpdateMicrofrontendsResponseDefaultResourceConfigBuildQueueConfigurationEnum(value)
     }
 }
 
 /**
- * Machine types an elastic decision can effectively apply or persist. The algorithm may consider Basic, but Basic is
- * normalized to standard before an elastic decision becomes effective.
+ * Machine types an elastic decision can effectively apply or persist. The algorithm may consider
+ * Basic, but Basic is normalized to standard before an elastic decision becomes effective.
  */
-class UpdateMicrofrontendsResponseDefaultResourceConfigElasticBuildMachineLabelEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class UpdateMicrofrontendsResponseDefaultResourceConfigElasticBuildMachineLabelEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is UpdateMicrofrontendsResponseDefaultResourceConfigElasticBuildMachineLabelEnum && value == other.value
+        other is UpdateMicrofrontendsResponseDefaultResourceConfigElasticBuildMachineLabelEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val ENHANCED = UpdateMicrofrontendsResponseDefaultResourceConfigElasticBuildMachineLabelEnum("enhanced")
+        val ENHANCED =
+            UpdateMicrofrontendsResponseDefaultResourceConfigElasticBuildMachineLabelEnum(
+                "enhanced"
+            )
         @JvmField
-        val STANDARD = UpdateMicrofrontendsResponseDefaultResourceConfigElasticBuildMachineLabelEnum("standard")
-        @JvmField val TURBO = UpdateMicrofrontendsResponseDefaultResourceConfigElasticBuildMachineLabelEnum("turbo")
+        val STANDARD =
+            UpdateMicrofrontendsResponseDefaultResourceConfigElasticBuildMachineLabelEnum(
+                "standard"
+            )
+        @JvmField
+        val TURBO =
+            UpdateMicrofrontendsResponseDefaultResourceConfigElasticBuildMachineLabelEnum("turbo")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = UpdateMicrofrontendsResponseDefaultResourceConfigElasticBuildMachineLabelEnum(value)
+        fun fromValue(value: String) =
+            UpdateMicrofrontendsResponseDefaultResourceConfigElasticBuildMachineLabelEnum(value)
     }
 }
 
-class UpdateMicrofrontendsResponseDefaultResourceConfigFunctionDefaultMemoryTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class UpdateMicrofrontendsResponseDefaultResourceConfigFunctionDefaultMemoryTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is UpdateMicrofrontendsResponseDefaultResourceConfigFunctionDefaultMemoryTypeEnum && value == other.value
+        other is UpdateMicrofrontendsResponseDefaultResourceConfigFunctionDefaultMemoryTypeEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val PERFORMANCE = UpdateMicrofrontendsResponseDefaultResourceConfigFunctionDefaultMemoryTypeEnum("performance")
+        val PERFORMANCE =
+            UpdateMicrofrontendsResponseDefaultResourceConfigFunctionDefaultMemoryTypeEnum(
+                "performance"
+            )
         @JvmField
-        val PERFORMANCE_XL = UpdateMicrofrontendsResponseDefaultResourceConfigFunctionDefaultMemoryTypeEnum("performance_xl")
+        val PERFORMANCE_XL =
+            UpdateMicrofrontendsResponseDefaultResourceConfigFunctionDefaultMemoryTypeEnum(
+                "performance_xl"
+            )
         @JvmField
-        val STANDARD = UpdateMicrofrontendsResponseDefaultResourceConfigFunctionDefaultMemoryTypeEnum("standard")
+        val STANDARD =
+            UpdateMicrofrontendsResponseDefaultResourceConfigFunctionDefaultMemoryTypeEnum(
+                "standard"
+            )
         @JvmField
-        val STANDARD_LEGACY = UpdateMicrofrontendsResponseDefaultResourceConfigFunctionDefaultMemoryTypeEnum("standard_legacy")
+        val STANDARD_LEGACY =
+            UpdateMicrofrontendsResponseDefaultResourceConfigFunctionDefaultMemoryTypeEnum(
+                "standard_legacy"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = UpdateMicrofrontendsResponseDefaultResourceConfigFunctionDefaultMemoryTypeEnum(value)
+        fun fromValue(value: String) =
+            UpdateMicrofrontendsResponseDefaultResourceConfigFunctionDefaultMemoryTypeEnum(value)
     }
 }
 
 /**
  * Customer-configurable deployment sources. Every deploy classifies to exactly one. JSON schema in
- * `packages/deployment-policy/schemas/body.ts` enumerates exactly these values. - `'git'` — git provider webhook. -
- * `'cli'` — Vercel CLI (legacy classic-token CLI and SIWV CLI both). - `'rest-api'` — direct user/team-token REST
- * upload. Does NOT cover deploy hooks, Marketplace integrations, or first-party app tokens. - `'deploy-hook'` — project
- * deploy-hook URL. The URL is the…
+ * `packages/deployment-policy/schemas/body.ts` enumerates exactly these values. - `'git'` — git
+ * provider webhook. - `'cli'` — Vercel CLI (legacy classic-token CLI and SIWV CLI both). -
+ * `'rest-api'` — direct user/team-token REST upload. Does NOT cover deploy hooks, Marketplace
+ * integrations, or first-party app tokens. - `'deploy-hook'` — project deploy-hook URL. The URL is
+ * the…
  */
-class UpdateMicrofrontendsResponseDeploymentPolicyDeploymentSourcesItemSourcesItemEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class UpdateMicrofrontendsResponseDeploymentPolicyDeploymentSourcesItemSourcesItemEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is UpdateMicrofrontendsResponseDeploymentPolicyDeploymentSourcesItemSourcesItemEnum &&
             value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val CLI = UpdateMicrofrontendsResponseDeploymentPolicyDeploymentSourcesItemSourcesItemEnum("cli")
         @JvmField
-        val DEPLOY_HOOK = UpdateMicrofrontendsResponseDeploymentPolicyDeploymentSourcesItemSourcesItemEnum("deploy-hook")
-        @JvmField val GIT = UpdateMicrofrontendsResponseDeploymentPolicyDeploymentSourcesItemSourcesItemEnum("git")
+        val CLI =
+            UpdateMicrofrontendsResponseDeploymentPolicyDeploymentSourcesItemSourcesItemEnum("cli")
         @JvmField
-        val INTEGRATION = UpdateMicrofrontendsResponseDeploymentPolicyDeploymentSourcesItemSourcesItemEnum("integration")
+        val DEPLOY_HOOK =
+            UpdateMicrofrontendsResponseDeploymentPolicyDeploymentSourcesItemSourcesItemEnum(
+                "deploy-hook"
+            )
         @JvmField
-        val REST_API = UpdateMicrofrontendsResponseDeploymentPolicyDeploymentSourcesItemSourcesItemEnum("rest-api")
-        @JvmField val V0 = UpdateMicrofrontendsResponseDeploymentPolicyDeploymentSourcesItemSourcesItemEnum("v0")
+        val GIT =
+            UpdateMicrofrontendsResponseDeploymentPolicyDeploymentSourcesItemSourcesItemEnum("git")
+        @JvmField
+        val INTEGRATION =
+            UpdateMicrofrontendsResponseDeploymentPolicyDeploymentSourcesItemSourcesItemEnum(
+                "integration"
+            )
+        @JvmField
+        val REST_API =
+            UpdateMicrofrontendsResponseDeploymentPolicyDeploymentSourcesItemSourcesItemEnum(
+                "rest-api"
+            )
+        @JvmField
+        val V0 =
+            UpdateMicrofrontendsResponseDeploymentPolicyDeploymentSourcesItemSourcesItemEnum("v0")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = UpdateMicrofrontendsResponseDeploymentPolicyDeploymentSourcesItemSourcesItemEnum(value)
+        fun fromValue(value: String) =
+            UpdateMicrofrontendsResponseDeploymentPolicyDeploymentSourcesItemSourcesItemEnum(value)
     }
 }
 
-class UpdateMicrofrontendsResponseDismissedToastsItemActionEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class UpdateMicrofrontendsResponseDismissedToastsItemActionEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is UpdateMicrofrontendsResponseDismissedToastsItemActionEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -509,33 +697,42 @@ class UpdateMicrofrontendsResponseDismissedToastsItemActionEnum private construc
         @JvmField val DELETE = UpdateMicrofrontendsResponseDismissedToastsItemActionEnum("delete")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = UpdateMicrofrontendsResponseDismissedToastsItemActionEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            UpdateMicrofrontendsResponseDismissedToastsItemActionEnum(value)
     }
 }
 
-class UpdateMicrofrontendsResponseEnvItemInternalContentHintTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class UpdateMicrofrontendsResponseEnvItemInternalContentHintTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is UpdateMicrofrontendsResponseEnvItemInternalContentHintTypeEnum && value == other.value
+        other is UpdateMicrofrontendsResponseEnvItemInternalContentHintTypeEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val FLAGS_SECRET = UpdateMicrofrontendsResponseEnvItemInternalContentHintTypeEnum("flags-secret")
+        @JvmField
+        val FLAGS_SECRET =
+            UpdateMicrofrontendsResponseEnvItemInternalContentHintTypeEnum("flags-secret")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = UpdateMicrofrontendsResponseEnvItemInternalContentHintTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            UpdateMicrofrontendsResponseEnvItemInternalContentHintTypeEnum(value)
     }
 }
 
-class UpdateMicrofrontendsResponseEnvItemTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class UpdateMicrofrontendsResponseEnvItemTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is UpdateMicrofrontendsResponseEnvItemTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -547,20 +744,22 @@ class UpdateMicrofrontendsResponseEnvItemTypeEnum private constructor(
         @JvmField val SYSTEM = UpdateMicrofrontendsResponseEnvItemTypeEnum("system")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = UpdateMicrofrontendsResponseEnvItemTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = UpdateMicrofrontendsResponseEnvItemTypeEnum(value)
     }
 }
 
 /**
- * User-facing config/secret model. When set, authoritative for new code paths. Legacy rows omit this field and callers
- * fall back to existing `type` behavior.
+ * User-facing config/secret model. When set, authoritative for new code paths. Legacy rows omit
+ * this field and callers fall back to existing `type` behavior.
  */
-class UpdateMicrofrontendsResponseEnvItemVisibilityEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class UpdateMicrofrontendsResponseEnvItemVisibilityEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is UpdateMicrofrontendsResponseEnvItemVisibilityEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -569,16 +768,18 @@ class UpdateMicrofrontendsResponseEnvItemVisibilityEnum private constructor(
         @JvmField val SECRET = UpdateMicrofrontendsResponseEnvItemVisibilityEnum("secret")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = UpdateMicrofrontendsResponseEnvItemVisibilityEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = UpdateMicrofrontendsResponseEnvItemVisibilityEnum(value)
     }
 }
 
-class UpdateMicrofrontendsResponseFrameworkEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class UpdateMicrofrontendsResponseFrameworkEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is UpdateMicrofrontendsResponseFrameworkEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -592,7 +793,8 @@ class UpdateMicrofrontendsResponseFrameworkEnum private constructor(
         @JvmField val BRUNCH = UpdateMicrofrontendsResponseFrameworkEnum("brunch")
         @JvmField val BUN = UpdateMicrofrontendsResponseFrameworkEnum("bun")
         @JvmField val CONTAINER = UpdateMicrofrontendsResponseFrameworkEnum("container")
-        @JvmField val CREATE_REACT_APP = UpdateMicrofrontendsResponseFrameworkEnum("create-react-app")
+        @JvmField
+        val CREATE_REACT_APP = UpdateMicrofrontendsResponseFrameworkEnum("create-react-app")
         @JvmField val DJANGO = UpdateMicrofrontendsResponseFrameworkEnum("django")
         @JvmField val DOCUSAURUS = UpdateMicrofrontendsResponseFrameworkEnum("docusaurus")
         @JvmField val DOCUSAURUS_2 = UpdateMicrofrontendsResponseFrameworkEnum("docusaurus-2")
@@ -649,7 +851,9 @@ class UpdateMicrofrontendsResponseFrameworkEnum private constructor(
         @JvmField val SVELTEKIT = UpdateMicrofrontendsResponseFrameworkEnum("sveltekit")
         @JvmField val SVELTEKIT_1 = UpdateMicrofrontendsResponseFrameworkEnum("sveltekit-1")
         @JvmField val TANSTACK_START = UpdateMicrofrontendsResponseFrameworkEnum("tanstack-start")
-        @JvmField val TANSTACK_START_LOVABLE = UpdateMicrofrontendsResponseFrameworkEnum("tanstack-start-lovable")
+        @JvmField
+        val TANSTACK_START_LOVABLE =
+            UpdateMicrofrontendsResponseFrameworkEnum("tanstack-start-lovable")
         @JvmField val UMIJS = UpdateMicrofrontendsResponseFrameworkEnum("umijs")
         @JvmField val VITE = UpdateMicrofrontendsResponseFrameworkEnum("vite")
         @JvmField val VITEPRESS = UpdateMicrofrontendsResponseFrameworkEnum("vitepress")
@@ -659,6 +863,7 @@ class UpdateMicrofrontendsResponseFrameworkEnum private constructor(
         @JvmField val ZOLA = UpdateMicrofrontendsResponseFrameworkEnum("zola")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = UpdateMicrofrontendsResponseFrameworkEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = UpdateMicrofrontendsResponseFrameworkEnum(value)
     }
 }

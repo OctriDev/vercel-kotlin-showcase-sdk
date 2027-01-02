@@ -70,7 +70,7 @@ object VercelCi {
         val repository: String,
         val ciEnabled: Boolean,
         val ciEnabledAt: Double? = null,
-        val updatedAt: Double? = null
+        val updatedAt: Double? = null,
     ) : SdkResource()
 
     data class UpdateVercelCiRepositorySettingsResponse(
@@ -79,12 +79,11 @@ object VercelCi {
         val repository: String,
         val ciEnabled: Boolean,
         val ciEnabledAt: Double? = null,
-        val updatedAt: Double? = null
+        val updatedAt: Double? = null,
     ) : SdkResource()
 
-    data class ListVercelCiInvocationsResponseInvocationsItemSkipped(
-        val reason: String
-    ) : SdkResource()
+    data class ListVercelCiInvocationsResponseInvocationsItemSkipped(val reason: String) :
+        SdkResource()
 
     data class ListVercelCiInvocationsResponseInvocationsItemBootstrappingStarted(
         val startedAt: Double
@@ -97,37 +96,37 @@ object VercelCi {
     data class ListVercelCiInvocationsResponseInvocationsItemSandboxSnapshotted(
         val sandboxSnapshotId: String,
         val workingDirectory: String,
-        val snapshottedAt: Double? = null
+        val snapshottedAt: Double? = null,
     ) : SdkResource()
 
     data class ListVercelCiInvocationsResponseInvocationsItemSandboxNamed(
         val sandboxName: String,
         val workingDirectory: String,
-        val readyAt: Double? = null
+        val readyAt: Double? = null,
     ) : SdkResource()
 
     data class ListVercelCiInvocationsResponseInvocationsItemJobDefinitionsCreated(
         val names: List<String>,
-        val source: ListVercelCiInvocationsResponseInvocationsItemJobDefinitionsCreatedSourceEnum? = null,
-        val scheduledAt: Double? = null
+        val source: ListVercelCiInvocationsResponseInvocationsItemJobDefinitionsCreatedSourceEnum? =
+            null,
+        val scheduledAt: Double? = null,
     ) : SdkResource()
 
     data class ListVercelCiInvocationsResponseInvocationsItemCompleted(
         val completedAt: Double,
-        val conclusion: ListVercelCiInvocationsResponseInvocationsItemCompletedConclusionEnum? = null
+        val conclusion: ListVercelCiInvocationsResponseInvocationsItemCompletedConclusionEnum? =
+            null,
     ) : SdkResource()
 
-    /**
-     * The terminal setup result. Omitted while invocation setup is still running.
-     */
+    /** The terminal setup result. Omitted while invocation setup is still running. */
     data class ListVercelCiInvocationsResponseInvocationsItemSetupConclusion(
         val result: ListVercelCiInvocationsResponseInvocationsItemSetupConclusionResultEnum
     ) : SdkResource()
 
     /**
-     * The aggregate outcome of every job in the invocation. Omitted while jobs are still running. Any failed job →
-     * "failed"; any (non-cascade) skipped job → "skipped"; else "succeeded". Present on completed invocations written
-     * after the field shipped; absent on older rows.
+     * The aggregate outcome of every job in the invocation. Omitted while jobs are still running.
+     * Any failed job → "failed"; any (non-cascade) skipped job → "skipped"; else "succeeded".
+     * Present on completed invocations written after the field shipped; absent on older rows.
      */
     data class ListVercelCiInvocationsResponseInvocationsItemRunConclusion(
         val result: ListVercelCiInvocationsResponseInvocationsItemRunConclusionResultEnum
@@ -144,37 +143,42 @@ object VercelCi {
         val commitSha: String,
         val status: ListVercelCiInvocationsResponseInvocationsItemStatusEnum,
         val skipped: ListVercelCiInvocationsResponseInvocationsItemSkipped? = null,
-        val bootstrappingStarted: ListVercelCiInvocationsResponseInvocationsItemBootstrappingStarted? = null,
-        val bootstrappingFailed: ListVercelCiInvocationsResponseInvocationsItemBootstrappingFailed? = null,
-        val sandboxSnapshotted: ListVercelCiInvocationsResponseInvocationsItemSandboxSnapshotted? = null,
+        val bootstrappingStarted:
+            ListVercelCiInvocationsResponseInvocationsItemBootstrappingStarted? =
+            null,
+        val bootstrappingFailed:
+            ListVercelCiInvocationsResponseInvocationsItemBootstrappingFailed? =
+            null,
+        val sandboxSnapshotted: ListVercelCiInvocationsResponseInvocationsItemSandboxSnapshotted? =
+            null,
         val sandboxNamed: ListVercelCiInvocationsResponseInvocationsItemSandboxNamed? = null,
-        val jobDefinitionsCreated: ListVercelCiInvocationsResponseInvocationsItemJobDefinitionsCreated? = null,
+        val jobDefinitionsCreated:
+            ListVercelCiInvocationsResponseInvocationsItemJobDefinitionsCreated? =
+            null,
         val completed: ListVercelCiInvocationsResponseInvocationsItemCompleted? = null,
-        /**
-         * The terminal setup result. Omitted while invocation setup is still running.
-         */
+        /** The terminal setup result. Omitted while invocation setup is still running. */
         val setupConclusion: ListVercelCiInvocationsResponseInvocationsItemSetupConclusion? = null,
         /**
-         * The aggregate outcome of every job in the invocation. Omitted while jobs are still running. Any failed job →
-         * "failed"; any (non-cascade) skipped job → "skipped"; else "succeeded". Present on completed invocations
-         * written after the field shipped; absent on older rows.
+         * The aggregate outcome of every job in the invocation. Omitted while jobs are still
+         * running. Any failed job → "failed"; any (non-cascade) skipped job → "skipped"; else
+         * "succeeded". Present on completed invocations written after the field shipped; absent on
+         * older rows.
          */
-        val runConclusion: ListVercelCiInvocationsResponseInvocationsItemRunConclusion? = null
+        val runConclusion: ListVercelCiInvocationsResponseInvocationsItemRunConclusion? = null,
     ) : SdkResource()
 
-    data class ListVercelCiInvocationsResponsePagination(
-        val nextCursor: String? = null
-    ) : SdkResource()
+    data class ListVercelCiInvocationsResponsePagination(val nextCursor: String? = null) :
+        SdkResource()
 
     data class ListVercelCiInvocationsResponse(
         val invocations: List<ListVercelCiInvocationsResponseInvocationsItem>,
         val repositories: Map<String, Any>,
-        val pagination: ListVercelCiInvocationsResponsePagination
+        val pagination: ListVercelCiInvocationsResponsePagination,
     ) : SdkResource()
 
     data class ListVercelCiBranchesResponseBranchesItem(
         val name: String,
-        val count: Double
+        val count: Double,
     ) : SdkResource()
 
     data class ListVercelCiBranchesResponse(
@@ -183,43 +187,41 @@ object VercelCi {
 
     data class CreateVercelCiTaskAnalysisResponse(
         val analysisId: String,
-        val status: CreateVercelCiTaskAnalysisResponseStatusEnum
+        val status: CreateVercelCiTaskAnalysisResponseStatusEnum,
     ) : SdkResource()
 
     data class GetVercelCiTaskAnalysisResponse(
         val analysisId: String,
         val status: GetVercelCiTaskAnalysisResponseStatusEnum,
-        val failureReason: String? = null
+        val failureReason: String? = null,
     ) : SdkResource()
 
     data class CreateVercelCiTaskConfigurationPullRequestTasksItem(
         val name: String,
-        val configPath: String
+        val configPath: String,
     ) : SdkResource()
 
     data class CreateVercelCiTaskConfigurationPullRequestResponse(
         val url: String,
-        val changedTaskNames: List<String>
+        val changedTaskNames: List<String>,
     ) : SdkResource()
 
     data class ListVercelCiTaskAnalysisTasksResponseTasksItem(
         val name: String,
         val configPath: String,
-        val recommendationReasons: List<String>
+        val recommendationReasons: List<String>,
     ) : SdkResource()
 
-    data class ListVercelCiTaskAnalysisTasksResponsePagination(
-        val nextCursor: String? = null
-    ) : SdkResource()
+    data class ListVercelCiTaskAnalysisTasksResponsePagination(val nextCursor: String? = null) :
+        SdkResource()
 
     data class ListVercelCiTaskAnalysisTasksResponse(
         val tasks: List<ListVercelCiTaskAnalysisTasksResponseTasksItem>,
-        val pagination: ListVercelCiTaskAnalysisTasksResponsePagination
+        val pagination: ListVercelCiTaskAnalysisTasksResponsePagination,
     ) : SdkResource()
 
-    data class ListVercelCiInvocationAttemptsResponseAttemptsItemSkipped(
-        val reason: String
-    ) : SdkResource()
+    data class ListVercelCiInvocationAttemptsResponseAttemptsItemSkipped(val reason: String) :
+        SdkResource()
 
     data class ListVercelCiInvocationAttemptsResponseAttemptsItemBootstrappingStarted(
         val startedAt: Double
@@ -232,37 +234,38 @@ object VercelCi {
     data class ListVercelCiInvocationAttemptsResponseAttemptsItemSandboxSnapshotted(
         val sandboxSnapshotId: String,
         val workingDirectory: String,
-        val snapshottedAt: Double? = null
+        val snapshottedAt: Double? = null,
     ) : SdkResource()
 
     data class ListVercelCiInvocationAttemptsResponseAttemptsItemSandboxNamed(
         val sandboxName: String,
         val workingDirectory: String,
-        val readyAt: Double? = null
+        val readyAt: Double? = null,
     ) : SdkResource()
 
     data class ListVercelCiInvocationAttemptsResponseAttemptsItemJobDefinitionsCreated(
         val names: List<String>,
-        val source: ListVercelCiInvocationAttemptsResponseAttemptsItemJobDefinitionsCreatedSourceEnum? = null,
-        val scheduledAt: Double? = null
+        val source:
+            ListVercelCiInvocationAttemptsResponseAttemptsItemJobDefinitionsCreatedSourceEnum? =
+            null,
+        val scheduledAt: Double? = null,
     ) : SdkResource()
 
     data class ListVercelCiInvocationAttemptsResponseAttemptsItemCompleted(
         val completedAt: Double,
-        val conclusion: ListVercelCiInvocationAttemptsResponseAttemptsItemCompletedConclusionEnum? = null
+        val conclusion: ListVercelCiInvocationAttemptsResponseAttemptsItemCompletedConclusionEnum? =
+            null,
     ) : SdkResource()
 
-    /**
-     * The terminal setup result. Omitted while invocation setup is still running.
-     */
+    /** The terminal setup result. Omitted while invocation setup is still running. */
     data class ListVercelCiInvocationAttemptsResponseAttemptsItemSetupConclusion(
         val result: ListVercelCiInvocationAttemptsResponseAttemptsItemSetupConclusionResultEnum
     ) : SdkResource()
 
     /**
-     * The aggregate outcome of every job in the invocation. Omitted while jobs are still running. Any failed job →
-     * "failed"; any (non-cascade) skipped job → "skipped"; else "succeeded". Present on completed invocations written
-     * after the field shipped; absent on older rows.
+     * The aggregate outcome of every job in the invocation. Omitted while jobs are still running.
+     * Any failed job → "failed"; any (non-cascade) skipped job → "skipped"; else "succeeded".
+     * Present on completed invocations written after the field shipped; absent on older rows.
      */
     data class ListVercelCiInvocationAttemptsResponseAttemptsItemRunConclusion(
         val result: ListVercelCiInvocationAttemptsResponseAttemptsItemRunConclusionResultEnum
@@ -279,75 +282,80 @@ object VercelCi {
         val commitSha: String,
         val status: ListVercelCiInvocationAttemptsResponseAttemptsItemStatusEnum,
         val skipped: ListVercelCiInvocationAttemptsResponseAttemptsItemSkipped? = null,
-        val bootstrappingStarted: ListVercelCiInvocationAttemptsResponseAttemptsItemBootstrappingStarted? = null,
-        val bootstrappingFailed: ListVercelCiInvocationAttemptsResponseAttemptsItemBootstrappingFailed? = null,
-        val sandboxSnapshotted: ListVercelCiInvocationAttemptsResponseAttemptsItemSandboxSnapshotted? = null,
+        val bootstrappingStarted:
+            ListVercelCiInvocationAttemptsResponseAttemptsItemBootstrappingStarted? =
+            null,
+        val bootstrappingFailed:
+            ListVercelCiInvocationAttemptsResponseAttemptsItemBootstrappingFailed? =
+            null,
+        val sandboxSnapshotted:
+            ListVercelCiInvocationAttemptsResponseAttemptsItemSandboxSnapshotted? =
+            null,
         val sandboxNamed: ListVercelCiInvocationAttemptsResponseAttemptsItemSandboxNamed? = null,
-        val jobDefinitionsCreated: ListVercelCiInvocationAttemptsResponseAttemptsItemJobDefinitionsCreated? = null,
+        val jobDefinitionsCreated:
+            ListVercelCiInvocationAttemptsResponseAttemptsItemJobDefinitionsCreated? =
+            null,
         val completed: ListVercelCiInvocationAttemptsResponseAttemptsItemCompleted? = null,
+        /** The terminal setup result. Omitted while invocation setup is still running. */
+        val setupConclusion: ListVercelCiInvocationAttemptsResponseAttemptsItemSetupConclusion? =
+            null,
         /**
-         * The terminal setup result. Omitted while invocation setup is still running.
+         * The aggregate outcome of every job in the invocation. Omitted while jobs are still
+         * running. Any failed job → "failed"; any (non-cascade) skipped job → "skipped"; else
+         * "succeeded". Present on completed invocations written after the field shipped; absent on
+         * older rows.
          */
-        val setupConclusion: ListVercelCiInvocationAttemptsResponseAttemptsItemSetupConclusion? = null,
-        /**
-         * The aggregate outcome of every job in the invocation. Omitted while jobs are still running. Any failed job →
-         * "failed"; any (non-cascade) skipped job → "skipped"; else "succeeded". Present on completed invocations
-         * written after the field shipped; absent on older rows.
-         */
-        val runConclusion: ListVercelCiInvocationAttemptsResponseAttemptsItemRunConclusion? = null
+        val runConclusion: ListVercelCiInvocationAttemptsResponseAttemptsItemRunConclusion? = null,
     ) : SdkResource()
 
     data class ListVercelCiInvocationAttemptsResponse(
         val attempts: List<ListVercelCiInvocationAttemptsResponseAttemptsItem>,
-        val repositories: Map<String, Any>
+        val repositories: Map<String, Any>,
     ) : SdkResource()
 
-    data class GetVercelCiInvocationTreeResponseInvocationSkipped(
-        val reason: String
-    ) : SdkResource()
+    data class GetVercelCiInvocationTreeResponseInvocationSkipped(val reason: String) :
+        SdkResource()
 
     data class GetVercelCiInvocationTreeResponseInvocationBootstrappingStarted(
         val startedAt: Double
     ) : SdkResource()
 
-    data class GetVercelCiInvocationTreeResponseInvocationBootstrappingFailed(
-        val reason: String
-    ) : SdkResource()
+    data class GetVercelCiInvocationTreeResponseInvocationBootstrappingFailed(val reason: String) :
+        SdkResource()
 
     data class GetVercelCiInvocationTreeResponseInvocationSandboxSnapshotted(
         val sandboxSnapshotId: String,
         val workingDirectory: String,
-        val snapshottedAt: Double? = null
+        val snapshottedAt: Double? = null,
     ) : SdkResource()
 
     data class GetVercelCiInvocationTreeResponseInvocationSandboxNamed(
         val sandboxName: String,
         val workingDirectory: String,
-        val readyAt: Double? = null
+        val readyAt: Double? = null,
     ) : SdkResource()
 
     data class GetVercelCiInvocationTreeResponseInvocationJobDefinitionsCreated(
         val names: List<String>,
-        val source: GetVercelCiInvocationTreeResponseInvocationJobDefinitionsCreatedSourceEnum? = null,
-        val scheduledAt: Double? = null
+        val source: GetVercelCiInvocationTreeResponseInvocationJobDefinitionsCreatedSourceEnum? =
+            null,
+        val scheduledAt: Double? = null,
     ) : SdkResource()
 
     data class GetVercelCiInvocationTreeResponseInvocationCompleted(
         val completedAt: Double,
-        val conclusion: GetVercelCiInvocationTreeResponseInvocationCompletedConclusionEnum? = null
+        val conclusion: GetVercelCiInvocationTreeResponseInvocationCompletedConclusionEnum? = null,
     ) : SdkResource()
 
-    /**
-     * The terminal setup result. Omitted while invocation setup is still running.
-     */
+    /** The terminal setup result. Omitted while invocation setup is still running. */
     data class GetVercelCiInvocationTreeResponseInvocationSetupConclusion(
         val result: GetVercelCiInvocationTreeResponseInvocationSetupConclusionResultEnum
     ) : SdkResource()
 
     /**
-     * The aggregate outcome of every job in the invocation. Omitted while jobs are still running. Any failed job →
-     * "failed"; any (non-cascade) skipped job → "skipped"; else "succeeded". Present on completed invocations written
-     * after the field shipped; absent on older rows.
+     * The aggregate outcome of every job in the invocation. Omitted while jobs are still running.
+     * Any failed job → "failed"; any (non-cascade) skipped job → "skipped"; else "succeeded".
+     * Present on completed invocations written after the field shipped; absent on older rows.
      */
     data class GetVercelCiInvocationTreeResponseInvocationRunConclusion(
         val result: GetVercelCiInvocationTreeResponseInvocationRunConclusionResultEnum
@@ -364,22 +372,26 @@ object VercelCi {
         val commitSha: String,
         val status: GetVercelCiInvocationTreeResponseInvocationStatusEnum,
         val skipped: GetVercelCiInvocationTreeResponseInvocationSkipped? = null,
-        val bootstrappingStarted: GetVercelCiInvocationTreeResponseInvocationBootstrappingStarted? = null,
-        val bootstrappingFailed: GetVercelCiInvocationTreeResponseInvocationBootstrappingFailed? = null,
-        val sandboxSnapshotted: GetVercelCiInvocationTreeResponseInvocationSandboxSnapshotted? = null,
+        val bootstrappingStarted: GetVercelCiInvocationTreeResponseInvocationBootstrappingStarted? =
+            null,
+        val bootstrappingFailed: GetVercelCiInvocationTreeResponseInvocationBootstrappingFailed? =
+            null,
+        val sandboxSnapshotted: GetVercelCiInvocationTreeResponseInvocationSandboxSnapshotted? =
+            null,
         val sandboxNamed: GetVercelCiInvocationTreeResponseInvocationSandboxNamed? = null,
-        val jobDefinitionsCreated: GetVercelCiInvocationTreeResponseInvocationJobDefinitionsCreated? = null,
+        val jobDefinitionsCreated:
+            GetVercelCiInvocationTreeResponseInvocationJobDefinitionsCreated? =
+            null,
         val completed: GetVercelCiInvocationTreeResponseInvocationCompleted? = null,
-        /**
-         * The terminal setup result. Omitted while invocation setup is still running.
-         */
+        /** The terminal setup result. Omitted while invocation setup is still running. */
         val setupConclusion: GetVercelCiInvocationTreeResponseInvocationSetupConclusion? = null,
         /**
-         * The aggregate outcome of every job in the invocation. Omitted while jobs are still running. Any failed job →
-         * "failed"; any (non-cascade) skipped job → "skipped"; else "succeeded". Present on completed invocations
-         * written after the field shipped; absent on older rows.
+         * The aggregate outcome of every job in the invocation. Omitted while jobs are still
+         * running. Any failed job → "failed"; any (non-cascade) skipped job → "skipped"; else
+         * "succeeded". Present on completed invocations written after the field shipped; absent on
+         * older rows.
          */
-        val runConclusion: GetVercelCiInvocationTreeResponseInvocationRunConclusion? = null
+        val runConclusion: GetVercelCiInvocationTreeResponseInvocationRunConclusion? = null,
     ) : SdkResource()
 
     data class GetVercelCiInvocationTreeResponseJobsItemDefinition(
@@ -389,7 +401,7 @@ object VercelCi {
         val kind: GetVercelCiInvocationTreeResponseJobsItemDefinitionKindEnum,
         val name: String,
         val command: String,
-        val createdAt: Double
+        val createdAt: Double,
     ) : SdkResource()
 
     data class GetVercelCiInvocationTreeResponseJobsItemTasksItemDefinition(
@@ -402,23 +414,22 @@ object VercelCi {
         val operation: GetVercelCiInvocationTreeResponseJobsItemTasksItemDefinitionOperation,
         val dependencyTaskDefinitionIds: List<String>,
         val createdAt: Double,
-        val packageDirectory: String? = null
+        val packageDirectory: String? = null,
     ) : SdkResource()
 
-    data class GetVercelCiInvocationTreeResponseJobsItemTasksItemRunStarted(
-        val startedAt: Double
-    ) : SdkResource()
+    data class GetVercelCiInvocationTreeResponseJobsItemTasksItemRunStarted(val startedAt: Double) :
+        SdkResource()
 
     data class GetVercelCiInvocationTreeResponseJobsItemTasksItemRunCompleted(
         val completedAt: Double,
-        val conclusion: GetVercelCiInvocationTreeResponseJobsItemTasksItemRunCompletedConclusion
+        val conclusion: GetVercelCiInvocationTreeResponseJobsItemTasksItemRunCompletedConclusion,
     ) : SdkResource()
 
     data class GetVercelCiInvocationTreeResponseJobsItemTasksItemRunDeploymentBinding(
         val deploymentId: String,
         val deploymentCreatedAt: Double,
         val eventAt: Double,
-        val readyState: String? = null
+        val readyState: String? = null,
     ) : SdkResource()
 
     data class GetVercelCiInvocationTreeResponseJobsItemTasksItemRun(
@@ -431,21 +442,22 @@ object VercelCi {
         val createdAt: Double,
         val started: GetVercelCiInvocationTreeResponseJobsItemTasksItemRunStarted? = null,
         val completed: GetVercelCiInvocationTreeResponseJobsItemTasksItemRunCompleted? = null,
-        val deploymentBinding: GetVercelCiInvocationTreeResponseJobsItemTasksItemRunDeploymentBinding? = null
+        val deploymentBinding:
+            GetVercelCiInvocationTreeResponseJobsItemTasksItemRunDeploymentBinding? =
+            null,
     ) : SdkResource()
 
     data class GetVercelCiInvocationTreeResponseJobsItemTasksItem(
         val definition: GetVercelCiInvocationTreeResponseJobsItemTasksItemDefinition,
-        val run: GetVercelCiInvocationTreeResponseJobsItemTasksItemRun? = null
+        val run: GetVercelCiInvocationTreeResponseJobsItemTasksItemRun? = null,
     ) : SdkResource()
 
-    data class GetVercelCiInvocationTreeResponseJobsItemRunStarted(
-        val startedAt: Double
-    ) : SdkResource()
+    data class GetVercelCiInvocationTreeResponseJobsItemRunStarted(val startedAt: Double) :
+        SdkResource()
 
     data class GetVercelCiInvocationTreeResponseJobsItemRunCompleted(
         val completedAt: Double,
-        val conclusion: GetVercelCiInvocationTreeResponseJobsItemRunCompletedConclusion
+        val conclusion: GetVercelCiInvocationTreeResponseJobsItemRunCompletedConclusion,
     ) : SdkResource()
 
     data class GetVercelCiInvocationTreeResponseJobsItemRun(
@@ -455,67 +467,61 @@ object VercelCi {
         val attempt: Double,
         val createdAt: Double,
         val started: GetVercelCiInvocationTreeResponseJobsItemRunStarted? = null,
-        val completed: GetVercelCiInvocationTreeResponseJobsItemRunCompleted? = null
+        val completed: GetVercelCiInvocationTreeResponseJobsItemRunCompleted? = null,
     ) : SdkResource()
 
     data class GetVercelCiInvocationTreeResponseJobsItem(
         val definition: GetVercelCiInvocationTreeResponseJobsItemDefinition,
         val tasks: List<GetVercelCiInvocationTreeResponseJobsItemTasksItem>,
-        val run: GetVercelCiInvocationTreeResponseJobsItemRun? = null
+        val run: GetVercelCiInvocationTreeResponseJobsItemRun? = null,
     ) : SdkResource()
 
     data class GetVercelCiInvocationTreeResponse(
         val invocation: GetVercelCiInvocationTreeResponseInvocation,
         val repositories: Map<String, Any>,
-        val jobs: List<GetVercelCiInvocationTreeResponseJobsItem>
+        val jobs: List<GetVercelCiInvocationTreeResponseJobsItem>,
     ) : SdkResource()
 
-    data class GetVercelCiInvocationResponseInvocationSkipped(
-        val reason: String
-    ) : SdkResource()
+    data class GetVercelCiInvocationResponseInvocationSkipped(val reason: String) : SdkResource()
 
-    data class GetVercelCiInvocationResponseInvocationBootstrappingStarted(
-        val startedAt: Double
-    ) : SdkResource()
+    data class GetVercelCiInvocationResponseInvocationBootstrappingStarted(val startedAt: Double) :
+        SdkResource()
 
-    data class GetVercelCiInvocationResponseInvocationBootstrappingFailed(
-        val reason: String
-    ) : SdkResource()
+    data class GetVercelCiInvocationResponseInvocationBootstrappingFailed(val reason: String) :
+        SdkResource()
 
     data class GetVercelCiInvocationResponseInvocationSandboxSnapshotted(
         val sandboxSnapshotId: String,
         val workingDirectory: String,
-        val snapshottedAt: Double? = null
+        val snapshottedAt: Double? = null,
     ) : SdkResource()
 
     data class GetVercelCiInvocationResponseInvocationSandboxNamed(
         val sandboxName: String,
         val workingDirectory: String,
-        val readyAt: Double? = null
+        val readyAt: Double? = null,
     ) : SdkResource()
 
     data class GetVercelCiInvocationResponseInvocationJobDefinitionsCreated(
         val names: List<String>,
         val source: GetVercelCiInvocationResponseInvocationJobDefinitionsCreatedSourceEnum? = null,
-        val scheduledAt: Double? = null
+        val scheduledAt: Double? = null,
     ) : SdkResource()
 
     data class GetVercelCiInvocationResponseInvocationCompleted(
         val completedAt: Double,
-        val conclusion: GetVercelCiInvocationResponseInvocationCompletedConclusionEnum? = null
+        val conclusion: GetVercelCiInvocationResponseInvocationCompletedConclusionEnum? = null,
     ) : SdkResource()
 
-    /**
-     * The terminal setup result. Omitted while invocation setup is still running.
-     */
+    /** The terminal setup result. Omitted while invocation setup is still running. */
     data class GetVercelCiInvocationResponseInvocationSetupConclusion(
         val result: GetVercelCiInvocationResponseInvocationSetupConclusionResultEnum
     ) : SdkResource()
 
     /**
-     * The aggregate outcome of every job in the invocation. Omitted while jobs are still running. Any failed job →
-     * "failed"; any (non-cascade) skipped job → "skipped"; else "succeeded". Present on completed invocations written
-     * after the field shipped; absent on older rows.
+     * The aggregate outcome of every job in the invocation. Omitted while jobs are still running.
+     * Any failed job → "failed"; any (non-cascade) skipped job → "skipped"; else "succeeded".
+     * Present on completed invocations written after the field shipped; absent on older rows.
      */
     data class GetVercelCiInvocationResponseInvocationRunConclusion(
         val result: GetVercelCiInvocationResponseInvocationRunConclusionResultEnum
@@ -532,32 +538,33 @@ object VercelCi {
         val commitSha: String,
         val status: GetVercelCiInvocationResponseInvocationStatusEnum,
         val skipped: GetVercelCiInvocationResponseInvocationSkipped? = null,
-        val bootstrappingStarted: GetVercelCiInvocationResponseInvocationBootstrappingStarted? = null,
+        val bootstrappingStarted: GetVercelCiInvocationResponseInvocationBootstrappingStarted? =
+            null,
         val bootstrappingFailed: GetVercelCiInvocationResponseInvocationBootstrappingFailed? = null,
         val sandboxSnapshotted: GetVercelCiInvocationResponseInvocationSandboxSnapshotted? = null,
         val sandboxNamed: GetVercelCiInvocationResponseInvocationSandboxNamed? = null,
-        val jobDefinitionsCreated: GetVercelCiInvocationResponseInvocationJobDefinitionsCreated? = null,
+        val jobDefinitionsCreated: GetVercelCiInvocationResponseInvocationJobDefinitionsCreated? =
+            null,
         val completed: GetVercelCiInvocationResponseInvocationCompleted? = null,
-        /**
-         * The terminal setup result. Omitted while invocation setup is still running.
-         */
+        /** The terminal setup result. Omitted while invocation setup is still running. */
         val setupConclusion: GetVercelCiInvocationResponseInvocationSetupConclusion? = null,
         /**
-         * The aggregate outcome of every job in the invocation. Omitted while jobs are still running. Any failed job →
-         * "failed"; any (non-cascade) skipped job → "skipped"; else "succeeded". Present on completed invocations
-         * written after the field shipped; absent on older rows.
+         * The aggregate outcome of every job in the invocation. Omitted while jobs are still
+         * running. Any failed job → "failed"; any (non-cascade) skipped job → "skipped"; else
+         * "succeeded". Present on completed invocations written after the field shipped; absent on
+         * older rows.
          */
-        val runConclusion: GetVercelCiInvocationResponseInvocationRunConclusion? = null
+        val runConclusion: GetVercelCiInvocationResponseInvocationRunConclusion? = null,
     ) : SdkResource()
 
     data class GetVercelCiInvocationResponse(
         val invocation: GetVercelCiInvocationResponseInvocation,
-        val repositories: Map<String, Any>
+        val repositories: Map<String, Any>,
     ) : SdkResource()
 
     data class RetryVercelCiInvocationResponse(
         val invocationId: String,
-        val attempt: Double
+        val attempt: Double,
     ) : SdkResource()
 
     data class ListVercelCiJobDefinitionsResponseJobDefinitionsItem(
@@ -567,7 +574,7 @@ object VercelCi {
         val kind: ListVercelCiJobDefinitionsResponseJobDefinitionsItemKindEnum,
         val name: String,
         val command: String,
-        val createdAt: Double
+        val createdAt: Double,
     ) : SdkResource()
 
     data class ListVercelCiJobDefinitionsResponse(
@@ -581,20 +588,18 @@ object VercelCi {
         val kind: GetVercelCiJobDefinitionResponseJobDefinitionKindEnum,
         val name: String,
         val command: String,
-        val createdAt: Double
+        val createdAt: Double,
     ) : SdkResource()
 
     data class GetVercelCiJobDefinitionResponse(
         val jobDefinition: GetVercelCiJobDefinitionResponseJobDefinition
     ) : SdkResource()
 
-    data class ListVercelCiJobRunsResponseJobRunsItemStarted(
-        val startedAt: Double
-    ) : SdkResource()
+    data class ListVercelCiJobRunsResponseJobRunsItemStarted(val startedAt: Double) : SdkResource()
 
     data class ListVercelCiJobRunsResponseJobRunsItemCompleted(
         val completedAt: Double,
-        val conclusion: ListVercelCiJobRunsResponseJobRunsItemCompletedConclusion
+        val conclusion: ListVercelCiJobRunsResponseJobRunsItemCompletedConclusion,
     ) : SdkResource()
 
     data class ListVercelCiJobRunsResponseJobRunsItem(
@@ -604,20 +609,18 @@ object VercelCi {
         val attempt: Double,
         val createdAt: Double,
         val started: ListVercelCiJobRunsResponseJobRunsItemStarted? = null,
-        val completed: ListVercelCiJobRunsResponseJobRunsItemCompleted? = null
+        val completed: ListVercelCiJobRunsResponseJobRunsItemCompleted? = null,
     ) : SdkResource()
 
     data class ListVercelCiJobRunsResponse(
         val jobRuns: List<ListVercelCiJobRunsResponseJobRunsItem>
     ) : SdkResource()
 
-    data class GetVercelCiJobRunResponseJobRunStarted(
-        val startedAt: Double
-    ) : SdkResource()
+    data class GetVercelCiJobRunResponseJobRunStarted(val startedAt: Double) : SdkResource()
 
     data class GetVercelCiJobRunResponseJobRunCompleted(
         val completedAt: Double,
-        val conclusion: GetVercelCiJobRunResponseJobRunCompletedConclusion
+        val conclusion: GetVercelCiJobRunResponseJobRunCompletedConclusion,
     ) : SdkResource()
 
     data class GetVercelCiJobRunResponseJobRun(
@@ -627,12 +630,11 @@ object VercelCi {
         val attempt: Double,
         val createdAt: Double,
         val started: GetVercelCiJobRunResponseJobRunStarted? = null,
-        val completed: GetVercelCiJobRunResponseJobRunCompleted? = null
+        val completed: GetVercelCiJobRunResponseJobRunCompleted? = null,
     ) : SdkResource()
 
-    data class GetVercelCiJobRunResponse(
-        val jobRun: GetVercelCiJobRunResponseJobRun
-    ) : SdkResource()
+    data class GetVercelCiJobRunResponse(val jobRun: GetVercelCiJobRunResponseJobRun) :
+        SdkResource()
 
     data class ListVercelCiTaskDefinitionsResponseTaskDefinitionsItem(
         val invocationId: String,
@@ -644,27 +646,26 @@ object VercelCi {
         val operation: ListVercelCiTaskDefinitionsResponseTaskDefinitionsItemOperation,
         val dependencyTaskDefinitionIds: List<String>,
         val createdAt: Double,
-        val packageDirectory: String? = null
+        val packageDirectory: String? = null,
     ) : SdkResource()
 
     data class ListVercelCiTaskDefinitionsResponse(
         val taskDefinitions: List<ListVercelCiTaskDefinitionsResponseTaskDefinitionsItem>
     ) : SdkResource()
 
-    data class ListVercelCiTaskRunsResponseTaskRunsItemStarted(
-        val startedAt: Double
-    ) : SdkResource()
+    data class ListVercelCiTaskRunsResponseTaskRunsItemStarted(val startedAt: Double) :
+        SdkResource()
 
     data class ListVercelCiTaskRunsResponseTaskRunsItemCompleted(
         val completedAt: Double,
-        val conclusion: ListVercelCiTaskRunsResponseTaskRunsItemCompletedConclusion
+        val conclusion: ListVercelCiTaskRunsResponseTaskRunsItemCompletedConclusion,
     ) : SdkResource()
 
     data class ListVercelCiTaskRunsResponseTaskRunsItemDeploymentBinding(
         val deploymentId: String,
         val deploymentCreatedAt: Double,
         val eventAt: Double,
-        val readyState: String? = null
+        val readyState: String? = null,
     ) : SdkResource()
 
     data class ListVercelCiTaskRunsResponseTaskRunsItem(
@@ -677,7 +678,7 @@ object VercelCi {
         val createdAt: Double,
         val started: ListVercelCiTaskRunsResponseTaskRunsItemStarted? = null,
         val completed: ListVercelCiTaskRunsResponseTaskRunsItemCompleted? = null,
-        val deploymentBinding: ListVercelCiTaskRunsResponseTaskRunsItemDeploymentBinding? = null
+        val deploymentBinding: ListVercelCiTaskRunsResponseTaskRunsItemDeploymentBinding? = null,
     ) : SdkResource()
 
     data class ListVercelCiTaskRunsResponse(
@@ -687,7 +688,7 @@ object VercelCi {
     data class GetVercelCiInvocationLogsResponseLinesItem(
         val level: String,
         val timestamp: Double,
-        val message: String
+        val message: String,
     ) : SdkResource()
 
     data class GetVercelCiInvocationLogsResponse(
@@ -697,7 +698,7 @@ object VercelCi {
     data class GetVercelCiTaskLogsResponseTasksItemLinesItem(
         val level: String,
         val timestamp: Double,
-        val message: String
+        val message: String,
     ) : SdkResource()
 
     data class GetVercelCiTaskLogsResponseTasksItem(
@@ -708,22 +709,22 @@ object VercelCi {
         val taskName: String,
         val lines: List<GetVercelCiTaskLogsResponseTasksItemLinesItem>,
         val taskRunAttempt: Double? = null,
-        val conclusion: GetVercelCiTaskLogsResponseTasksItemConclusion? = null
+        val conclusion: GetVercelCiTaskLogsResponseTasksItemConclusion? = null,
     ) : SdkResource()
 
     data class GetVercelCiTaskLogsResponse(
         val tasks: List<GetVercelCiTaskLogsResponseTasksItem>,
         /**
-         * Whether more tasks matched the filters than were returned. With `search`, whether more than 1000 lines
-         * matched.
+         * Whether more tasks matched the filters than were returned. With `search`, whether more
+         * than 1000 lines matched.
          */
-        val hasMore: Boolean
+        val hasMore: Boolean,
     ) : SdkResource()
 
     data class SearchVercelCiLogsResponseInvocationsItemTasksItemLinesItem(
         val level: String,
         val timestamp: Double,
-        val message: String
+        val message: String,
     ) : SdkResource()
 
     data class SearchVercelCiLogsResponseInvocationsItemTasksItem(
@@ -734,27 +735,25 @@ object VercelCi {
         val taskName: String,
         val lines: List<SearchVercelCiLogsResponseInvocationsItemTasksItemLinesItem>,
         val taskRunAttempt: Double? = null,
-        val conclusion: SearchVercelCiLogsResponseInvocationsItemTasksItemConclusion? = null
+        val conclusion: SearchVercelCiLogsResponseInvocationsItemTasksItemConclusion? = null,
     ) : SdkResource()
 
     data class SearchVercelCiLogsResponseInvocationsItem(
         val invocationId: String,
         val attempt: Double,
-        val tasks: List<SearchVercelCiLogsResponseInvocationsItemTasksItem>
+        val tasks: List<SearchVercelCiLogsResponseInvocationsItemTasksItem>,
     ) : SdkResource()
 
     data class SearchVercelCiLogsResponse(
         val invocations: List<SearchVercelCiLogsResponseInvocationsItem>,
-        /**
-         * Whether more than 1000 lines matched. The newest lines are returned.
-         */
-        val hasMore: Boolean
+        /** Whether more than 1000 lines matched. The newest lines are returned. */
+        val hasMore: Boolean,
     ) : SdkResource()
 
     data class GetVercelCiJobRunLogsResponseLinesItem(
         val level: String,
         val timestamp: Double,
-        val message: String
+        val message: String,
     ) : SdkResource()
 
     data class GetVercelCiJobRunLogsResponse(
@@ -764,7 +763,7 @@ object VercelCi {
     data class GetVercelCiTaskRunLogsResponseLinesItem(
         val level: String,
         val timestamp: Double,
-        val message: String
+        val message: String,
     ) : SdkResource()
 
     data class GetVercelCiTaskRunLogsResponse(
@@ -772,9 +771,10 @@ object VercelCi {
     ) : SdkResource()
 
     /**
-     * Retrieves Vercel CI settings for a connected repository. Identify the repository with `provider`,
-     * `organizationId`, and `repository`; use `teamId` or `slug` to make the request on behalf of a team. The response
-     * includes whether Vercel CI is enabled and the associated timestamps.
+     * Retrieves Vercel CI settings for a connected repository. Identify the repository with
+     * `provider`, `organizationId`, and `repository`; use `teamId` or `slug` to make the request on
+     * behalf of a team. The response includes whether Vercel CI is enabled and the associated
+     * timestamps.
      */
     suspend fun getVercelCiRepositorySettings(
         clientConfig: ClientConfig,
@@ -783,22 +783,24 @@ object VercelCi {
         repository: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): GetVercelCiRepositorySettingsResponse =
-        dev.octri.showcase.vercel.methods.VercelCiGetVercelCiRepositorySettingsOperation.getVercelCiRepositorySettings(
-            clientConfig,
-            provider,
-            organizationId,
-            repository,
-            teamId,
-            slug,
-            options,
-        )
+        dev.octri.showcase.vercel.methods.VercelCiGetVercelCiRepositorySettingsOperation
+            .getVercelCiRepositorySettings(
+                clientConfig,
+                provider,
+                organizationId,
+                repository,
+                teamId,
+                slug,
+                options,
+            )
 
     /**
-     * Retrieves Vercel CI settings for a connected repository. Identify the repository with `provider`,
-     * `organizationId`, and `repository`; use `teamId` or `slug` to make the request on behalf of a team. The response
-     * includes whether Vercel CI is enabled and the associated timestamps.
+     * Retrieves Vercel CI settings for a connected repository. Identify the repository with
+     * `provider`, `organizationId`, and `repository`; use `teamId` or `slug` to make the request on
+     * behalf of a team. The response includes whether Vercel CI is enabled and the associated
+     * timestamps.
      */
     suspend fun getVercelCiRepositorySettingsWithRawResponse(
         clientConfig: ClientConfig,
@@ -807,22 +809,23 @@ object VercelCi {
         repository: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<GetVercelCiRepositorySettingsResponse> =
-        dev.octri.showcase.vercel.methods.VercelCiGetVercelCiRepositorySettingsOperation.getVercelCiRepositorySettingsWithRawResponse(
-            clientConfig,
-            provider,
-            organizationId,
-            repository,
-            teamId,
-            slug,
-            options,
-        )
+        dev.octri.showcase.vercel.methods.VercelCiGetVercelCiRepositorySettingsOperation
+            .getVercelCiRepositorySettingsWithRawResponse(
+                clientConfig,
+                provider,
+                organizationId,
+                repository,
+                teamId,
+                slug,
+                options,
+            )
 
     /**
-     * Updates the Vercel CI enabled state for a connected repository. Identify the repository with `provider`,
-     * `organizationId`, and `repository`, then set `ciEnabled` in the request body. Use `teamId` or `slug` to perform
-     * the request on behalf of a team.
+     * Updates the Vercel CI enabled state for a connected repository. Identify the repository with
+     * `provider`, `organizationId`, and `repository`, then set `ciEnabled` in the request body. Use
+     * `teamId` or `slug` to perform the request on behalf of a team.
      */
     suspend fun updateVercelCiRepositorySettings(
         clientConfig: ClientConfig,
@@ -832,23 +835,24 @@ object VercelCi {
         ciEnabled: Boolean,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): UpdateVercelCiRepositorySettingsResponse =
-        dev.octri.showcase.vercel.methods.VercelCiUpdateVercelCiRepositorySettingsOperation.updateVercelCiRepositorySettings(
-            clientConfig,
-            provider,
-            organizationId,
-            repository,
-            ciEnabled,
-            teamId,
-            slug,
-            options,
-        )
+        dev.octri.showcase.vercel.methods.VercelCiUpdateVercelCiRepositorySettingsOperation
+            .updateVercelCiRepositorySettings(
+                clientConfig,
+                provider,
+                organizationId,
+                repository,
+                ciEnabled,
+                teamId,
+                slug,
+                options,
+            )
 
     /**
-     * Updates the Vercel CI enabled state for a connected repository. Identify the repository with `provider`,
-     * `organizationId`, and `repository`, then set `ciEnabled` in the request body. Use `teamId` or `slug` to perform
-     * the request on behalf of a team.
+     * Updates the Vercel CI enabled state for a connected repository. Identify the repository with
+     * `provider`, `organizationId`, and `repository`, then set `ciEnabled` in the request body. Use
+     * `teamId` or `slug` to perform the request on behalf of a team.
      */
     suspend fun updateVercelCiRepositorySettingsWithRawResponse(
         clientConfig: ClientConfig,
@@ -858,23 +862,25 @@ object VercelCi {
         ciEnabled: Boolean,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<UpdateVercelCiRepositorySettingsResponse> =
-        dev.octri.showcase.vercel.methods.VercelCiUpdateVercelCiRepositorySettingsOperation.updateVercelCiRepositorySettingsWithRawResponse(
-            clientConfig,
-            provider,
-            organizationId,
-            repository,
-            ciEnabled,
-            teamId,
-            slug,
-            options,
-        )
+        dev.octri.showcase.vercel.methods.VercelCiUpdateVercelCiRepositorySettingsOperation
+            .updateVercelCiRepositorySettingsWithRawResponse(
+                clientConfig,
+                provider,
+                organizationId,
+                repository,
+                ciEnabled,
+                teamId,
+                slug,
+                options,
+            )
 
     /**
-     * Lists Vercel CI invocations for a team, with optional filters for repository, branch, commit, status, conclusion,
-     * source, author, and creation time. Use `cursor` to continue from a previous response and `limit` to set the page
-     * size. The response includes invocation records, repository details, and pagination metadata.
+     * Lists Vercel CI invocations for a team, with optional filters for repository, branch, commit,
+     * status, conclusion, source, author, and creation time. Use `cursor` to continue from a
+     * previous response and `limit` to set the page size. The response includes invocation records,
+     * repository details, and pagination metadata.
      */
     suspend fun listVercelCiInvocations(
         clientConfig: ClientConfig,
@@ -893,32 +899,34 @@ object VercelCi {
         cursor: String? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ListVercelCiInvocationsResponse =
-        dev.octri.showcase.vercel.methods.VercelCiListVercelCiInvocationsOperation.listVercelCiInvocations(
-            clientConfig,
-            provider,
-            repository,
-            branchName,
-            snapshot,
-            status,
-            conclusion,
-            source,
-            authorGitHubId,
-            author,
-            createdAfter,
-            createdBefore,
-            limit,
-            cursor,
-            teamId,
-            slug,
-            options,
-        )
+        dev.octri.showcase.vercel.methods.VercelCiListVercelCiInvocationsOperation
+            .listVercelCiInvocations(
+                clientConfig,
+                provider,
+                repository,
+                branchName,
+                snapshot,
+                status,
+                conclusion,
+                source,
+                authorGitHubId,
+                author,
+                createdAfter,
+                createdBefore,
+                limit,
+                cursor,
+                teamId,
+                slug,
+                options,
+            )
 
     /**
-     * Lists Vercel CI invocations for a team, with optional filters for repository, branch, commit, status, conclusion,
-     * source, author, and creation time. Use `cursor` to continue from a previous response and `limit` to set the page
-     * size. The response includes invocation records, repository details, and pagination metadata.
+     * Lists Vercel CI invocations for a team, with optional filters for repository, branch, commit,
+     * status, conclusion, source, author, and creation time. Use `cursor` to continue from a
+     * previous response and `limit` to set the page size. The response includes invocation records,
+     * repository details, and pagination metadata.
      */
     suspend fun listVercelCiInvocationsWithRawResponse(
         clientConfig: ClientConfig,
@@ -937,31 +945,33 @@ object VercelCi {
         cursor: String? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ListVercelCiInvocationsResponse> =
-        dev.octri.showcase.vercel.methods.VercelCiListVercelCiInvocationsOperation.listVercelCiInvocationsWithRawResponse(
-            clientConfig,
-            provider,
-            repository,
-            branchName,
-            snapshot,
-            status,
-            conclusion,
-            source,
-            authorGitHubId,
-            author,
-            createdAfter,
-            createdBefore,
-            limit,
-            cursor,
-            teamId,
-            slug,
-            options,
-        )
+        dev.octri.showcase.vercel.methods.VercelCiListVercelCiInvocationsOperation
+            .listVercelCiInvocationsWithRawResponse(
+                clientConfig,
+                provider,
+                repository,
+                branchName,
+                snapshot,
+                status,
+                conclusion,
+                source,
+                authorGitHubId,
+                author,
+                createdAfter,
+                createdBefore,
+                limit,
+                cursor,
+                teamId,
+                slug,
+                options,
+            )
 
     /**
-     * Lists Vercel CI branch suggestions for a team. Use `query` to filter the suggestions and `limit` to control how
-     * many results are returned. The response contains branch names and their counts.
+     * Lists Vercel CI branch suggestions for a team. Use `query` to filter the suggestions and
+     * `limit` to control how many results are returned. The response contains branch names and
+     * their counts.
      */
     suspend fun listVercelCiBranches(
         clientConfig: ClientConfig,
@@ -969,20 +979,22 @@ object VercelCi {
         limit: Double? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ListVercelCiBranchesResponse =
-        dev.octri.showcase.vercel.methods.VercelCiListVercelCiBranchesOperation.listVercelCiBranches(
-            clientConfig,
-            query,
-            limit,
-            teamId,
-            slug,
-            options,
-        )
+        dev.octri.showcase.vercel.methods.VercelCiListVercelCiBranchesOperation
+            .listVercelCiBranches(
+                clientConfig,
+                query,
+                limit,
+                teamId,
+                slug,
+                options,
+            )
 
     /**
-     * Lists Vercel CI branch suggestions for a team. Use `query` to filter the suggestions and `limit` to control how
-     * many results are returned. The response contains branch names and their counts.
+     * Lists Vercel CI branch suggestions for a team. Use `query` to filter the suggestions and
+     * `limit` to control how many results are returned. The response contains branch names and
+     * their counts.
      */
     suspend fun listVercelCiBranchesWithRawResponse(
         clientConfig: ClientConfig,
@@ -990,21 +1002,23 @@ object VercelCi {
         limit: Double? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ListVercelCiBranchesResponse> =
-        dev.octri.showcase.vercel.methods.VercelCiListVercelCiBranchesOperation.listVercelCiBranchesWithRawResponse(
-            clientConfig,
-            query,
-            limit,
-            teamId,
-            slug,
-            options,
-        )
+        dev.octri.showcase.vercel.methods.VercelCiListVercelCiBranchesOperation
+            .listVercelCiBranchesWithRawResponse(
+                clientConfig,
+                query,
+                limit,
+                teamId,
+                slug,
+                options,
+            )
 
     /**
-     * Starts an asynchronous Vercel CI task analysis for a repository. Supply the repository `owner` and `repo` in the
-     * request body, and use `teamId` or `slug` to perform the request on behalf of a team. A 202 response confirms
-     * acceptance and provides an `analysisId` to check the analysis status.
+     * Starts an asynchronous Vercel CI task analysis for a repository. Supply the repository
+     * `owner` and `repo` in the request body, and use `teamId` or `slug` to perform the request on
+     * behalf of a team. A 202 response confirms acceptance and provides an `analysisId` to check
+     * the analysis status.
      */
     suspend fun createVercelCiTaskAnalysis(
         clientConfig: ClientConfig,
@@ -1012,21 +1026,23 @@ object VercelCi {
         repo: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CreateVercelCiTaskAnalysisResponse =
-        dev.octri.showcase.vercel.methods.VercelCiCreateVercelCiTaskAnalysisOperation.createVercelCiTaskAnalysis(
-            clientConfig,
-            owner,
-            repo,
-            teamId,
-            slug,
-            options,
-        )
+        dev.octri.showcase.vercel.methods.VercelCiCreateVercelCiTaskAnalysisOperation
+            .createVercelCiTaskAnalysis(
+                clientConfig,
+                owner,
+                repo,
+                teamId,
+                slug,
+                options,
+            )
 
     /**
-     * Starts an asynchronous Vercel CI task analysis for a repository. Supply the repository `owner` and `repo` in the
-     * request body, and use `teamId` or `slug` to perform the request on behalf of a team. A 202 response confirms
-     * acceptance and provides an `analysisId` to check the analysis status.
+     * Starts an asynchronous Vercel CI task analysis for a repository. Supply the repository
+     * `owner` and `repo` in the request body, and use `teamId` or `slug` to perform the request on
+     * behalf of a team. A 202 response confirms acceptance and provides an `analysisId` to check
+     * the analysis status.
      */
     suspend fun createVercelCiTaskAnalysisWithRawResponse(
         clientConfig: ClientConfig,
@@ -1034,61 +1050,65 @@ object VercelCi {
         repo: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<CreateVercelCiTaskAnalysisResponse> =
-        dev.octri.showcase.vercel.methods.VercelCiCreateVercelCiTaskAnalysisOperation.createVercelCiTaskAnalysisWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            teamId,
-            slug,
-            options,
-        )
+        dev.octri.showcase.vercel.methods.VercelCiCreateVercelCiTaskAnalysisOperation
+            .createVercelCiTaskAnalysisWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                teamId,
+                slug,
+                options,
+            )
 
     /**
-     * Retrieves the current status of a Vercel CI task analysis. Use `analysisId` to identify the analysis and
-     * optionally pass `teamId` or `slug` to make the request on behalf of a team. The response includes a failure
-     * reason when one is available.
+     * Retrieves the current status of a Vercel CI task analysis. Use `analysisId` to identify the
+     * analysis and optionally pass `teamId` or `slug` to make the request on behalf of a team. The
+     * response includes a failure reason when one is available.
      */
     suspend fun getVercelCiTaskAnalysis(
         clientConfig: ClientConfig,
         analysisId: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): GetVercelCiTaskAnalysisResponse =
-        dev.octri.showcase.vercel.methods.VercelCiGetVercelCiTaskAnalysisOperation.getVercelCiTaskAnalysis(
-            clientConfig,
-            analysisId,
-            teamId,
-            slug,
-            options,
-        )
+        dev.octri.showcase.vercel.methods.VercelCiGetVercelCiTaskAnalysisOperation
+            .getVercelCiTaskAnalysis(
+                clientConfig,
+                analysisId,
+                teamId,
+                slug,
+                options,
+            )
 
     /**
-     * Retrieves the current status of a Vercel CI task analysis. Use `analysisId` to identify the analysis and
-     * optionally pass `teamId` or `slug` to make the request on behalf of a team. The response includes a failure
-     * reason when one is available.
+     * Retrieves the current status of a Vercel CI task analysis. Use `analysisId` to identify the
+     * analysis and optionally pass `teamId` or `slug` to make the request on behalf of a team. The
+     * response includes a failure reason when one is available.
      */
     suspend fun getVercelCiTaskAnalysisWithRawResponse(
         clientConfig: ClientConfig,
         analysisId: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<GetVercelCiTaskAnalysisResponse> =
-        dev.octri.showcase.vercel.methods.VercelCiGetVercelCiTaskAnalysisOperation.getVercelCiTaskAnalysisWithRawResponse(
-            clientConfig,
-            analysisId,
-            teamId,
-            slug,
-            options,
-        )
+        dev.octri.showcase.vercel.methods.VercelCiGetVercelCiTaskAnalysisOperation
+            .getVercelCiTaskAnalysisWithRawResponse(
+                clientConfig,
+                analysisId,
+                teamId,
+                slug,
+                options,
+            )
 
     /**
-     * Creates a GitHub pull request that adds Vercel CI tags for tasks discovered in a completed analysis. Identify the
-     * analysis with `analysisId` and provide the tasks and configuration paths in the request body. The response
-     * includes the pull request URL and the names of changed tasks.
+     * Creates a GitHub pull request that adds Vercel CI tags for tasks discovered in a completed
+     * analysis. Identify the analysis with `analysisId` and provide the tasks and configuration
+     * paths in the request body. The response includes the pull request URL and the names of
+     * changed tasks.
      */
     suspend fun createVercelCiTaskConfigurationPullRequest(
         clientConfig: ClientConfig,
@@ -1096,21 +1116,24 @@ object VercelCi {
         tasks: List<CreateVercelCiTaskConfigurationPullRequestTasksItem>,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CreateVercelCiTaskConfigurationPullRequestResponse =
-        dev.octri.showcase.vercel.methods.VercelCiCreateVercelCiTaskConfigurationPullRequestOperation.createVercelCiTaskConfigurationPullRequest(
-            clientConfig,
-            analysisId,
-            tasks,
-            teamId,
-            slug,
-            options,
-        )
+        dev.octri.showcase.vercel.methods
+            .VercelCiCreateVercelCiTaskConfigurationPullRequestOperation
+            .createVercelCiTaskConfigurationPullRequest(
+                clientConfig,
+                analysisId,
+                tasks,
+                teamId,
+                slug,
+                options,
+            )
 
     /**
-     * Creates a GitHub pull request that adds Vercel CI tags for tasks discovered in a completed analysis. Identify the
-     * analysis with `analysisId` and provide the tasks and configuration paths in the request body. The response
-     * includes the pull request URL and the names of changed tasks.
+     * Creates a GitHub pull request that adds Vercel CI tags for tasks discovered in a completed
+     * analysis. Identify the analysis with `analysisId` and provide the tasks and configuration
+     * paths in the request body. The response includes the pull request URL and the names of
+     * changed tasks.
      */
     suspend fun createVercelCiTaskConfigurationPullRequestWithRawResponse(
         clientConfig: ClientConfig,
@@ -1118,21 +1141,23 @@ object VercelCi {
         tasks: List<CreateVercelCiTaskConfigurationPullRequestTasksItem>,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<CreateVercelCiTaskConfigurationPullRequestResponse> =
-        dev.octri.showcase.vercel.methods.VercelCiCreateVercelCiTaskConfigurationPullRequestOperation.createVercelCiTaskConfigurationPullRequestWithRawResponse(
-            clientConfig,
-            analysisId,
-            tasks,
-            teamId,
-            slug,
-            options,
-        )
+        dev.octri.showcase.vercel.methods
+            .VercelCiCreateVercelCiTaskConfigurationPullRequestOperation
+            .createVercelCiTaskConfigurationPullRequestWithRawResponse(
+                clientConfig,
+                analysisId,
+                tasks,
+                teamId,
+                slug,
+                options,
+            )
 
     /**
-     * Lists tasks discovered by a completed Vercel CI task analysis. Identify the analysis with `analysisId`, and use
-     * `cursor` and `limit` to retrieve task results in pages. Each task includes its configuration path and
-     * recommendation reasons.
+     * Lists tasks discovered by a completed Vercel CI task analysis. Identify the analysis with
+     * `analysisId`, and use `cursor` and `limit` to retrieve task results in pages. Each task
+     * includes its configuration path and recommendation reasons.
      */
     suspend fun listVercelCiTaskAnalysisTasks(
         clientConfig: ClientConfig,
@@ -1141,22 +1166,23 @@ object VercelCi {
         limit: String? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ListVercelCiTaskAnalysisTasksResponse =
-        dev.octri.showcase.vercel.methods.VercelCiListVercelCiTaskAnalysisTasksOperation.listVercelCiTaskAnalysisTasks(
-            clientConfig,
-            analysisId,
-            cursor,
-            limit,
-            teamId,
-            slug,
-            options,
-        )
+        dev.octri.showcase.vercel.methods.VercelCiListVercelCiTaskAnalysisTasksOperation
+            .listVercelCiTaskAnalysisTasks(
+                clientConfig,
+                analysisId,
+                cursor,
+                limit,
+                teamId,
+                slug,
+                options,
+            )
 
     /**
-     * Lists tasks discovered by a completed Vercel CI task analysis. Identify the analysis with `analysisId`, and use
-     * `cursor` and `limit` to retrieve task results in pages. Each task includes its configuration path and
-     * recommendation reasons.
+     * Lists tasks discovered by a completed Vercel CI task analysis. Identify the analysis with
+     * `analysisId`, and use `cursor` and `limit` to retrieve task results in pages. Each task
+     * includes its configuration path and recommendation reasons.
      */
     suspend fun listVercelCiTaskAnalysisTasksWithRawResponse(
         clientConfig: ClientConfig,
@@ -1165,62 +1191,66 @@ object VercelCi {
         limit: String? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ListVercelCiTaskAnalysisTasksResponse> =
-        dev.octri.showcase.vercel.methods.VercelCiListVercelCiTaskAnalysisTasksOperation.listVercelCiTaskAnalysisTasksWithRawResponse(
-            clientConfig,
-            analysisId,
-            cursor,
-            limit,
-            teamId,
-            slug,
-            options,
-        )
+        dev.octri.showcase.vercel.methods.VercelCiListVercelCiTaskAnalysisTasksOperation
+            .listVercelCiTaskAnalysisTasksWithRawResponse(
+                clientConfig,
+                analysisId,
+                cursor,
+                limit,
+                teamId,
+                slug,
+                options,
+            )
 
     /**
-     * Lists all attempts for a Vercel CI invocation. Use `invocationId` to identify the invocation and optionally pass
-     * `teamId` or `slug` to make the request on behalf of a team. The response includes attempt records and repository
-     * details.
+     * Lists all attempts for a Vercel CI invocation. Use `invocationId` to identify the invocation
+     * and optionally pass `teamId` or `slug` to make the request on behalf of a team. The response
+     * includes attempt records and repository details.
      */
     suspend fun listVercelCiInvocationAttempts(
         clientConfig: ClientConfig,
         invocationId: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ListVercelCiInvocationAttemptsResponse =
-        dev.octri.showcase.vercel.methods.VercelCiListVercelCiInvocationAttemptsOperation.listVercelCiInvocationAttempts(
-            clientConfig,
-            invocationId,
-            teamId,
-            slug,
-            options,
-        )
+        dev.octri.showcase.vercel.methods.VercelCiListVercelCiInvocationAttemptsOperation
+            .listVercelCiInvocationAttempts(
+                clientConfig,
+                invocationId,
+                teamId,
+                slug,
+                options,
+            )
 
     /**
-     * Lists all attempts for a Vercel CI invocation. Use `invocationId` to identify the invocation and optionally pass
-     * `teamId` or `slug` to make the request on behalf of a team. The response includes attempt records and repository
-     * details.
+     * Lists all attempts for a Vercel CI invocation. Use `invocationId` to identify the invocation
+     * and optionally pass `teamId` or `slug` to make the request on behalf of a team. The response
+     * includes attempt records and repository details.
      */
     suspend fun listVercelCiInvocationAttemptsWithRawResponse(
         clientConfig: ClientConfig,
         invocationId: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ListVercelCiInvocationAttemptsResponse> =
-        dev.octri.showcase.vercel.methods.VercelCiListVercelCiInvocationAttemptsOperation.listVercelCiInvocationAttemptsWithRawResponse(
-            clientConfig,
-            invocationId,
-            teamId,
-            slug,
-            options,
-        )
+        dev.octri.showcase.vercel.methods.VercelCiListVercelCiInvocationAttemptsOperation
+            .listVercelCiInvocationAttemptsWithRawResponse(
+                clientConfig,
+                invocationId,
+                teamId,
+                slug,
+                options,
+            )
 
     /**
-     * Retrieves an invocation attempt with its job definitions, latest job runs, and task definitions and active task
-     * runs. Use `attempt` to select an attempt, or omit it to use the latest; set `follow` to `1` to receive
-     * newline-delimited JSON updates until the attempt finishes or the stream times out.
+     * Retrieves an invocation attempt with its job definitions, latest job runs, and task
+     * definitions and active task runs. Use `attempt` to select an attempt, or omit it to use the
+     * latest; set `follow` to `1` to receive newline-delimited JSON updates until the attempt
+     * finishes or the stream times out.
      */
     suspend fun getVercelCiInvocationTree(
         clientConfig: ClientConfig,
@@ -1229,22 +1259,24 @@ object VercelCi {
         follow: GetVercelCiInvocationTreeFollowEnum? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): GetVercelCiInvocationTreeResponse =
-        dev.octri.showcase.vercel.methods.VercelCiGetVercelCiInvocationTreeOperation.getVercelCiInvocationTree(
-            clientConfig,
-            invocationId,
-            attempt,
-            follow,
-            teamId,
-            slug,
-            options,
-        )
+        dev.octri.showcase.vercel.methods.VercelCiGetVercelCiInvocationTreeOperation
+            .getVercelCiInvocationTree(
+                clientConfig,
+                invocationId,
+                attempt,
+                follow,
+                teamId,
+                slug,
+                options,
+            )
 
     /**
-     * Retrieves an invocation attempt with its job definitions, latest job runs, and task definitions and active task
-     * runs. Use `attempt` to select an attempt, or omit it to use the latest; set `follow` to `1` to receive
-     * newline-delimited JSON updates until the attempt finishes or the stream times out.
+     * Retrieves an invocation attempt with its job definitions, latest job runs, and task
+     * definitions and active task runs. Use `attempt` to select an attempt, or omit it to use the
+     * latest; set `follow` to `1` to receive newline-delimited JSON updates until the attempt
+     * finishes or the stream times out.
      */
     suspend fun getVercelCiInvocationTreeWithRawResponse(
         clientConfig: ClientConfig,
@@ -1253,21 +1285,23 @@ object VercelCi {
         follow: GetVercelCiInvocationTreeFollowEnum? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<GetVercelCiInvocationTreeResponse> =
-        dev.octri.showcase.vercel.methods.VercelCiGetVercelCiInvocationTreeOperation.getVercelCiInvocationTreeWithRawResponse(
-            clientConfig,
-            invocationId,
-            attempt,
-            follow,
-            teamId,
-            slug,
-            options,
-        )
+        dev.octri.showcase.vercel.methods.VercelCiGetVercelCiInvocationTreeOperation
+            .getVercelCiInvocationTreeWithRawResponse(
+                clientConfig,
+                invocationId,
+                attempt,
+                follow,
+                teamId,
+                slug,
+                options,
+            )
 
     /**
-     * Retrieves a specific invocation attempt and its repository details. Use `invocationId` and `attempt` to identify
-     * the attempt you want to inspect. The response includes the invocation record and associated repositories.
+     * Retrieves a specific invocation attempt and its repository details. Use `invocationId` and
+     * `attempt` to identify the attempt you want to inspect. The response includes the invocation
+     * record and associated repositories.
      */
     suspend fun getVercelCiInvocation(
         clientConfig: ClientConfig,
@@ -1275,20 +1309,22 @@ object VercelCi {
         attempt: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): GetVercelCiInvocationResponse =
-        dev.octri.showcase.vercel.methods.VercelCiGetVercelCiInvocationOperation.getVercelCiInvocation(
-            clientConfig,
-            invocationId,
-            attempt,
-            teamId,
-            slug,
-            options,
-        )
+        dev.octri.showcase.vercel.methods.VercelCiGetVercelCiInvocationOperation
+            .getVercelCiInvocation(
+                clientConfig,
+                invocationId,
+                attempt,
+                teamId,
+                slug,
+                options,
+            )
 
     /**
-     * Retrieves a specific invocation attempt and its repository details. Use `invocationId` and `attempt` to identify
-     * the attempt you want to inspect. The response includes the invocation record and associated repositories.
+     * Retrieves a specific invocation attempt and its repository details. Use `invocationId` and
+     * `attempt` to identify the attempt you want to inspect. The response includes the invocation
+     * record and associated repositories.
      */
     suspend fun getVercelCiInvocationWithRawResponse(
         clientConfig: ClientConfig,
@@ -1296,20 +1332,22 @@ object VercelCi {
         attempt: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<GetVercelCiInvocationResponse> =
-        dev.octri.showcase.vercel.methods.VercelCiGetVercelCiInvocationOperation.getVercelCiInvocationWithRawResponse(
-            clientConfig,
-            invocationId,
-            attempt,
-            teamId,
-            slug,
-            options,
-        )
+        dev.octri.showcase.vercel.methods.VercelCiGetVercelCiInvocationOperation
+            .getVercelCiInvocationWithRawResponse(
+                clientConfig,
+                invocationId,
+                attempt,
+                teamId,
+                slug,
+                options,
+            )
 
     /**
-     * Triggers a retry of a terminal Vercel CI invocation attempt. Use `invocationId` and `attempt` to identify the
-     * attempt to retry. The response confirms that the retry was scheduled and provides the new attempt number.
+     * Triggers a retry of a terminal Vercel CI invocation attempt. Use `invocationId` and `attempt`
+     * to identify the attempt to retry. The response confirms that the retry was scheduled and
+     * provides the new attempt number.
      */
     suspend fun retryVercelCiInvocation(
         clientConfig: ClientConfig,
@@ -1317,20 +1355,22 @@ object VercelCi {
         attempt: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): RetryVercelCiInvocationResponse =
-        dev.octri.showcase.vercel.methods.VercelCiRetryVercelCiInvocationOperation.retryVercelCiInvocation(
-            clientConfig,
-            invocationId,
-            attempt,
-            teamId,
-            slug,
-            options,
-        )
+        dev.octri.showcase.vercel.methods.VercelCiRetryVercelCiInvocationOperation
+            .retryVercelCiInvocation(
+                clientConfig,
+                invocationId,
+                attempt,
+                teamId,
+                slug,
+                options,
+            )
 
     /**
-     * Triggers a retry of a terminal Vercel CI invocation attempt. Use `invocationId` and `attempt` to identify the
-     * attempt to retry. The response confirms that the retry was scheduled and provides the new attempt number.
+     * Triggers a retry of a terminal Vercel CI invocation attempt. Use `invocationId` and `attempt`
+     * to identify the attempt to retry. The response confirms that the retry was scheduled and
+     * provides the new attempt number.
      */
     suspend fun retryVercelCiInvocationWithRawResponse(
         clientConfig: ClientConfig,
@@ -1338,21 +1378,22 @@ object VercelCi {
         attempt: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<RetryVercelCiInvocationResponse> =
-        dev.octri.showcase.vercel.methods.VercelCiRetryVercelCiInvocationOperation.retryVercelCiInvocationWithRawResponse(
-            clientConfig,
-            invocationId,
-            attempt,
-            teamId,
-            slug,
-            options,
-        )
+        dev.octri.showcase.vercel.methods.VercelCiRetryVercelCiInvocationOperation
+            .retryVercelCiInvocationWithRawResponse(
+                clientConfig,
+                invocationId,
+                attempt,
+                teamId,
+                slug,
+                options,
+            )
 
     /**
-     * Lists the job definitions associated with an invocation attempt. Use `invocationId` and `attempt` to select the
-     * attempt whose jobs you want to inspect. Each result includes the job definition's identifier, kind, name,
-     * command, and creation time.
+     * Lists the job definitions associated with an invocation attempt. Use `invocationId` and
+     * `attempt` to select the attempt whose jobs you want to inspect. Each result includes the job
+     * definition's identifier, kind, name, command, and creation time.
      */
     suspend fun listVercelCiJobDefinitions(
         clientConfig: ClientConfig,
@@ -1360,21 +1401,22 @@ object VercelCi {
         attempt: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ListVercelCiJobDefinitionsResponse =
-        dev.octri.showcase.vercel.methods.VercelCiListVercelCiJobDefinitionsOperation.listVercelCiJobDefinitions(
-            clientConfig,
-            invocationId,
-            attempt,
-            teamId,
-            slug,
-            options,
-        )
+        dev.octri.showcase.vercel.methods.VercelCiListVercelCiJobDefinitionsOperation
+            .listVercelCiJobDefinitions(
+                clientConfig,
+                invocationId,
+                attempt,
+                teamId,
+                slug,
+                options,
+            )
 
     /**
-     * Lists the job definitions associated with an invocation attempt. Use `invocationId` and `attempt` to select the
-     * attempt whose jobs you want to inspect. Each result includes the job definition's identifier, kind, name,
-     * command, and creation time.
+     * Lists the job definitions associated with an invocation attempt. Use `invocationId` and
+     * `attempt` to select the attempt whose jobs you want to inspect. Each result includes the job
+     * definition's identifier, kind, name, command, and creation time.
      */
     suspend fun listVercelCiJobDefinitionsWithRawResponse(
         clientConfig: ClientConfig,
@@ -1382,21 +1424,22 @@ object VercelCi {
         attempt: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ListVercelCiJobDefinitionsResponse> =
-        dev.octri.showcase.vercel.methods.VercelCiListVercelCiJobDefinitionsOperation.listVercelCiJobDefinitionsWithRawResponse(
-            clientConfig,
-            invocationId,
-            attempt,
-            teamId,
-            slug,
-            options,
-        )
+        dev.octri.showcase.vercel.methods.VercelCiListVercelCiJobDefinitionsOperation
+            .listVercelCiJobDefinitionsWithRawResponse(
+                clientConfig,
+                invocationId,
+                attempt,
+                teamId,
+                slug,
+                options,
+            )
 
     /**
-     * Retrieves a specific job definition for an invocation attempt. Use `invocationId`, `attempt`, and
-     * `jobDefinitionId` to identify the definition. The response contains the job definition's kind, name, command, and
-     * creation time.
+     * Retrieves a specific job definition for an invocation attempt. Use `invocationId`, `attempt`,
+     * and `jobDefinitionId` to identify the definition. The response contains the job definition's
+     * kind, name, command, and creation time.
      */
     suspend fun getVercelCiJobDefinition(
         clientConfig: ClientConfig,
@@ -1405,22 +1448,23 @@ object VercelCi {
         jobDefinitionId: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): GetVercelCiJobDefinitionResponse =
-        dev.octri.showcase.vercel.methods.VercelCiGetVercelCiJobDefinitionOperation.getVercelCiJobDefinition(
-            clientConfig,
-            invocationId,
-            attempt,
-            jobDefinitionId,
-            teamId,
-            slug,
-            options,
-        )
+        dev.octri.showcase.vercel.methods.VercelCiGetVercelCiJobDefinitionOperation
+            .getVercelCiJobDefinition(
+                clientConfig,
+                invocationId,
+                attempt,
+                jobDefinitionId,
+                teamId,
+                slug,
+                options,
+            )
 
     /**
-     * Retrieves a specific job definition for an invocation attempt. Use `invocationId`, `attempt`, and
-     * `jobDefinitionId` to identify the definition. The response contains the job definition's kind, name, command, and
-     * creation time.
+     * Retrieves a specific job definition for an invocation attempt. Use `invocationId`, `attempt`,
+     * and `jobDefinitionId` to identify the definition. The response contains the job definition's
+     * kind, name, command, and creation time.
      */
     suspend fun getVercelCiJobDefinitionWithRawResponse(
         clientConfig: ClientConfig,
@@ -1429,22 +1473,24 @@ object VercelCi {
         jobDefinitionId: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<GetVercelCiJobDefinitionResponse> =
-        dev.octri.showcase.vercel.methods.VercelCiGetVercelCiJobDefinitionOperation.getVercelCiJobDefinitionWithRawResponse(
-            clientConfig,
-            invocationId,
-            attempt,
-            jobDefinitionId,
-            teamId,
-            slug,
-            options,
-        )
+        dev.octri.showcase.vercel.methods.VercelCiGetVercelCiJobDefinitionOperation
+            .getVercelCiJobDefinitionWithRawResponse(
+                clientConfig,
+                invocationId,
+                attempt,
+                jobDefinitionId,
+                teamId,
+                slug,
+                options,
+            )
 
     /**
-     * Lists the runs for a job definition in a specific invocation attempt. Use `invocationId`, `attempt`, and
-     * `jobDefinitionId` to select the job whose run history you want to inspect. Each result includes the run attempt
-     * number and creation time, with start and completion details when available.
+     * Lists the runs for a job definition in a specific invocation attempt. Use `invocationId`,
+     * `attempt`, and `jobDefinitionId` to select the job whose run history you want to inspect.
+     * Each result includes the run attempt number and creation time, with start and completion
+     * details when available.
      */
     suspend fun listVercelCiJobRuns(
         clientConfig: ClientConfig,
@@ -1453,7 +1499,7 @@ object VercelCi {
         jobDefinitionId: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ListVercelCiJobRunsResponse =
         dev.octri.showcase.vercel.methods.VercelCiListVercelCiJobRunsOperation.listVercelCiJobRuns(
             clientConfig,
@@ -1466,9 +1512,10 @@ object VercelCi {
         )
 
     /**
-     * Lists the runs for a job definition in a specific invocation attempt. Use `invocationId`, `attempt`, and
-     * `jobDefinitionId` to select the job whose run history you want to inspect. Each result includes the run attempt
-     * number and creation time, with start and completion details when available.
+     * Lists the runs for a job definition in a specific invocation attempt. Use `invocationId`,
+     * `attempt`, and `jobDefinitionId` to select the job whose run history you want to inspect.
+     * Each result includes the run attempt number and creation time, with start and completion
+     * details when available.
      */
     suspend fun listVercelCiJobRunsWithRawResponse(
         clientConfig: ClientConfig,
@@ -1477,22 +1524,23 @@ object VercelCi {
         jobDefinitionId: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ListVercelCiJobRunsResponse> =
-        dev.octri.showcase.vercel.methods.VercelCiListVercelCiJobRunsOperation.listVercelCiJobRunsWithRawResponse(
-            clientConfig,
-            invocationId,
-            attempt,
-            jobDefinitionId,
-            teamId,
-            slug,
-            options,
-        )
+        dev.octri.showcase.vercel.methods.VercelCiListVercelCiJobRunsOperation
+            .listVercelCiJobRunsWithRawResponse(
+                clientConfig,
+                invocationId,
+                attempt,
+                jobDefinitionId,
+                teamId,
+                slug,
+                options,
+            )
 
     /**
-     * Retrieves a specific run attempt for a job definition. Use `invocationId`, `attempt`, `jobDefinitionId`, and
-     * `runAttempt` to identify the run. The response contains the run's creation time and any available start and
-     * completion details.
+     * Retrieves a specific run attempt for a job definition. Use `invocationId`, `attempt`,
+     * `jobDefinitionId`, and `runAttempt` to identify the run. The response contains the run's
+     * creation time and any available start and completion details.
      */
     suspend fun getVercelCiJobRun(
         clientConfig: ClientConfig,
@@ -1502,7 +1550,7 @@ object VercelCi {
         runAttempt: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): GetVercelCiJobRunResponse =
         dev.octri.showcase.vercel.methods.VercelCiGetVercelCiJobRunOperation.getVercelCiJobRun(
             clientConfig,
@@ -1516,9 +1564,9 @@ object VercelCi {
         )
 
     /**
-     * Retrieves a specific run attempt for a job definition. Use `invocationId`, `attempt`, `jobDefinitionId`, and
-     * `runAttempt` to identify the run. The response contains the run's creation time and any available start and
-     * completion details.
+     * Retrieves a specific run attempt for a job definition. Use `invocationId`, `attempt`,
+     * `jobDefinitionId`, and `runAttempt` to identify the run. The response contains the run's
+     * creation time and any available start and completion details.
      */
     suspend fun getVercelCiJobRunWithRawResponse(
         clientConfig: ClientConfig,
@@ -1528,23 +1576,24 @@ object VercelCi {
         runAttempt: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<GetVercelCiJobRunResponse> =
-        dev.octri.showcase.vercel.methods.VercelCiGetVercelCiJobRunOperation.getVercelCiJobRunWithRawResponse(
-            clientConfig,
-            invocationId,
-            attempt,
-            jobDefinitionId,
-            runAttempt,
-            teamId,
-            slug,
-            options,
-        )
+        dev.octri.showcase.vercel.methods.VercelCiGetVercelCiJobRunOperation
+            .getVercelCiJobRunWithRawResponse(
+                clientConfig,
+                invocationId,
+                attempt,
+                jobDefinitionId,
+                runAttempt,
+                teamId,
+                slug,
+                options,
+            )
 
     /**
-     * Lists the task definitions associated with a job run. Use `invocationId`, `attempt`, `jobDefinitionId`, and
-     * `runAttempt` to select the run. Each result includes its task definition identifier, name, operation,
-     * dependencies, and creation time.
+     * Lists the task definitions associated with a job run. Use `invocationId`, `attempt`,
+     * `jobDefinitionId`, and `runAttempt` to select the run. Each result includes its task
+     * definition identifier, name, operation, dependencies, and creation time.
      */
     suspend fun listVercelCiTaskDefinitions(
         clientConfig: ClientConfig,
@@ -1554,23 +1603,24 @@ object VercelCi {
         runAttempt: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ListVercelCiTaskDefinitionsResponse =
-        dev.octri.showcase.vercel.methods.VercelCiListVercelCiTaskDefinitionsOperation.listVercelCiTaskDefinitions(
-            clientConfig,
-            invocationId,
-            attempt,
-            jobDefinitionId,
-            runAttempt,
-            teamId,
-            slug,
-            options,
-        )
+        dev.octri.showcase.vercel.methods.VercelCiListVercelCiTaskDefinitionsOperation
+            .listVercelCiTaskDefinitions(
+                clientConfig,
+                invocationId,
+                attempt,
+                jobDefinitionId,
+                runAttempt,
+                teamId,
+                slug,
+                options,
+            )
 
     /**
-     * Lists the task definitions associated with a job run. Use `invocationId`, `attempt`, `jobDefinitionId`, and
-     * `runAttempt` to select the run. Each result includes its task definition identifier, name, operation,
-     * dependencies, and creation time.
+     * Lists the task definitions associated with a job run. Use `invocationId`, `attempt`,
+     * `jobDefinitionId`, and `runAttempt` to select the run. Each result includes its task
+     * definition identifier, name, operation, dependencies, and creation time.
      */
     suspend fun listVercelCiTaskDefinitionsWithRawResponse(
         clientConfig: ClientConfig,
@@ -1580,23 +1630,25 @@ object VercelCi {
         runAttempt: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ListVercelCiTaskDefinitionsResponse> =
-        dev.octri.showcase.vercel.methods.VercelCiListVercelCiTaskDefinitionsOperation.listVercelCiTaskDefinitionsWithRawResponse(
-            clientConfig,
-            invocationId,
-            attempt,
-            jobDefinitionId,
-            runAttempt,
-            teamId,
-            slug,
-            options,
-        )
+        dev.octri.showcase.vercel.methods.VercelCiListVercelCiTaskDefinitionsOperation
+            .listVercelCiTaskDefinitionsWithRawResponse(
+                clientConfig,
+                invocationId,
+                attempt,
+                jobDefinitionId,
+                runAttempt,
+                teamId,
+                slug,
+                options,
+            )
 
     /**
-     * Lists the task runs for a job run. Use `invocationId`, `attempt`, `jobDefinitionId`, and `runAttempt` to select
-     * the job run, and use `taskRunAttempt` to filter the results by task run attempt. Each result includes task
-     * identifiers, the attempt number, creation time, and available start, completion, and deployment binding details.
+     * Lists the task runs for a job run. Use `invocationId`, `attempt`, `jobDefinitionId`, and
+     * `runAttempt` to select the job run, and use `taskRunAttempt` to filter the results by task
+     * run attempt. Each result includes task identifiers, the attempt number, creation time, and
+     * available start, completion, and deployment binding details.
      */
     suspend fun listVercelCiTaskRuns(
         clientConfig: ClientConfig,
@@ -1607,24 +1659,26 @@ object VercelCi {
         taskRunAttempt: String? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ListVercelCiTaskRunsResponse =
-        dev.octri.showcase.vercel.methods.VercelCiListVercelCiTaskRunsOperation.listVercelCiTaskRuns(
-            clientConfig,
-            invocationId,
-            attempt,
-            jobDefinitionId,
-            runAttempt,
-            taskRunAttempt,
-            teamId,
-            slug,
-            options,
-        )
+        dev.octri.showcase.vercel.methods.VercelCiListVercelCiTaskRunsOperation
+            .listVercelCiTaskRuns(
+                clientConfig,
+                invocationId,
+                attempt,
+                jobDefinitionId,
+                runAttempt,
+                taskRunAttempt,
+                teamId,
+                slug,
+                options,
+            )
 
     /**
-     * Lists the task runs for a job run. Use `invocationId`, `attempt`, `jobDefinitionId`, and `runAttempt` to select
-     * the job run, and use `taskRunAttempt` to filter the results by task run attempt. Each result includes task
-     * identifiers, the attempt number, creation time, and available start, completion, and deployment binding details.
+     * Lists the task runs for a job run. Use `invocationId`, `attempt`, `jobDefinitionId`, and
+     * `runAttempt` to select the job run, and use `taskRunAttempt` to filter the results by task
+     * run attempt. Each result includes task identifiers, the attempt number, creation time, and
+     * available start, completion, and deployment binding details.
      */
     suspend fun listVercelCiTaskRunsWithRawResponse(
         clientConfig: ClientConfig,
@@ -1635,23 +1689,25 @@ object VercelCi {
         taskRunAttempt: String? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ListVercelCiTaskRunsResponse> =
-        dev.octri.showcase.vercel.methods.VercelCiListVercelCiTaskRunsOperation.listVercelCiTaskRunsWithRawResponse(
-            clientConfig,
-            invocationId,
-            attempt,
-            jobDefinitionId,
-            runAttempt,
-            taskRunAttempt,
-            teamId,
-            slug,
-            options,
-        )
+        dev.octri.showcase.vercel.methods.VercelCiListVercelCiTaskRunsOperation
+            .listVercelCiTaskRunsWithRawResponse(
+                clientConfig,
+                invocationId,
+                attempt,
+                jobDefinitionId,
+                runAttempt,
+                taskRunAttempt,
+                teamId,
+                slug,
+                options,
+            )
 
     /**
-     * Retrieves log lines for a specific invocation attempt. Use `level` to filter the results to one or more log
-     * levels, such as `warn` or `error`. Each returned line includes its level, timestamp, and message.
+     * Retrieves log lines for a specific invocation attempt. Use `level` to filter the results to
+     * one or more log levels, such as `warn` or `error`. Each returned line includes its level,
+     * timestamp, and message.
      */
     suspend fun getVercelCiInvocationLogs(
         clientConfig: ClientConfig,
@@ -1660,21 +1716,23 @@ object VercelCi {
         level: List<GetVercelCiInvocationLogsLevel>? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): GetVercelCiInvocationLogsResponse =
-        dev.octri.showcase.vercel.methods.VercelCiGetVercelCiInvocationLogsOperation.getVercelCiInvocationLogs(
-            clientConfig,
-            invocationId,
-            attempt,
-            level,
-            teamId,
-            slug,
-            options,
-        )
+        dev.octri.showcase.vercel.methods.VercelCiGetVercelCiInvocationLogsOperation
+            .getVercelCiInvocationLogs(
+                clientConfig,
+                invocationId,
+                attempt,
+                level,
+                teamId,
+                slug,
+                options,
+            )
 
     /**
-     * Retrieves log lines for a specific invocation attempt. Use `level` to filter the results to one or more log
-     * levels, such as `warn` or `error`. Each returned line includes its level, timestamp, and message.
+     * Retrieves log lines for a specific invocation attempt. Use `level` to filter the results to
+     * one or more log levels, such as `warn` or `error`. Each returned line includes its level,
+     * timestamp, and message.
      */
     suspend fun getVercelCiInvocationLogsWithRawResponse(
         clientConfig: ClientConfig,
@@ -1683,22 +1741,23 @@ object VercelCi {
         level: List<GetVercelCiInvocationLogsLevel>? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<GetVercelCiInvocationLogsResponse> =
-        dev.octri.showcase.vercel.methods.VercelCiGetVercelCiInvocationLogsOperation.getVercelCiInvocationLogsWithRawResponse(
-            clientConfig,
-            invocationId,
-            attempt,
-            level,
-            teamId,
-            slug,
-            options,
-        )
+        dev.octri.showcase.vercel.methods.VercelCiGetVercelCiInvocationLogsOperation
+            .getVercelCiInvocationLogsWithRawResponse(
+                clientConfig,
+                invocationId,
+                attempt,
+                level,
+                teamId,
+                slug,
+                options,
+            )
 
     /**
-     * Lists log lines for tasks in a specific invocation attempt, grouped by task. Use `task`, `conclusion`, and
-     * `level` to filter the results, or use `search` to return only tasks with matching lines. Search returns at most
-     * 1,000 matching lines and ignores `limit`.
+     * Lists log lines for tasks in a specific invocation attempt, grouped by task. Use `task`,
+     * `conclusion`, and `level` to filter the results, or use `search` to return only tasks with
+     * matching lines. Search returns at most 1,000 matching lines and ignores `limit`.
      */
     suspend fun getVercelCiTaskLogs(
         clientConfig: ClientConfig,
@@ -1711,7 +1770,7 @@ object VercelCi {
         limit: Double? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): GetVercelCiTaskLogsResponse =
         dev.octri.showcase.vercel.methods.VercelCiGetVercelCiTaskLogsOperation.getVercelCiTaskLogs(
             clientConfig,
@@ -1728,9 +1787,9 @@ object VercelCi {
         )
 
     /**
-     * Lists log lines for tasks in a specific invocation attempt, grouped by task. Use `task`, `conclusion`, and
-     * `level` to filter the results, or use `search` to return only tasks with matching lines. Search returns at most
-     * 1,000 matching lines and ignores `limit`.
+     * Lists log lines for tasks in a specific invocation attempt, grouped by task. Use `task`,
+     * `conclusion`, and `level` to filter the results, or use `search` to return only tasks with
+     * matching lines. Search returns at most 1,000 matching lines and ignores `limit`.
      */
     suspend fun getVercelCiTaskLogsWithRawResponse(
         clientConfig: ClientConfig,
@@ -1743,26 +1802,28 @@ object VercelCi {
         limit: Double? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<GetVercelCiTaskLogsResponse> =
-        dev.octri.showcase.vercel.methods.VercelCiGetVercelCiTaskLogsOperation.getVercelCiTaskLogsWithRawResponse(
-            clientConfig,
-            invocationId,
-            attempt,
-            task,
-            conclusion,
-            level,
-            search,
-            limit,
-            teamId,
-            slug,
-            options,
-        )
+        dev.octri.showcase.vercel.methods.VercelCiGetVercelCiTaskLogsOperation
+            .getVercelCiTaskLogsWithRawResponse(
+                clientConfig,
+                invocationId,
+                attempt,
+                task,
+                conclusion,
+                level,
+                search,
+                limit,
+                teamId,
+                slug,
+                options,
+            )
 
     /**
-     * Searches task logs across multiple invocation attempts and returns only invocations and tasks with matching
-     * lines. Supply up to 50 unique invocation attempts in `invocation` and a search string in `search`; matching is
-     * case-insensitive. When more than 1,000 lines match, the response keeps the newest lines.
+     * Searches task logs across multiple invocation attempts and returns only invocations and tasks
+     * with matching lines. Supply up to 50 unique invocation attempts in `invocation` and a search
+     * string in `search`; matching is case-insensitive. When more than 1,000 lines match, the
+     * response keeps the newest lines.
      */
     suspend fun searchVercelCiLogs(
         clientConfig: ClientConfig,
@@ -1771,7 +1832,7 @@ object VercelCi {
         level: List<SearchVercelCiLogsLevel>? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SearchVercelCiLogsResponse =
         dev.octri.showcase.vercel.methods.VercelCiSearchVercelCiLogsOperation.searchVercelCiLogs(
             clientConfig,
@@ -1784,9 +1845,10 @@ object VercelCi {
         )
 
     /**
-     * Searches task logs across multiple invocation attempts and returns only invocations and tasks with matching
-     * lines. Supply up to 50 unique invocation attempts in `invocation` and a search string in `search`; matching is
-     * case-insensitive. When more than 1,000 lines match, the response keeps the newest lines.
+     * Searches task logs across multiple invocation attempts and returns only invocations and tasks
+     * with matching lines. Supply up to 50 unique invocation attempts in `invocation` and a search
+     * string in `search`; matching is case-insensitive. When more than 1,000 lines match, the
+     * response keeps the newest lines.
      */
     suspend fun searchVercelCiLogsWithRawResponse(
         clientConfig: ClientConfig,
@@ -1795,21 +1857,23 @@ object VercelCi {
         level: List<SearchVercelCiLogsLevel>? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<SearchVercelCiLogsResponse> =
-        dev.octri.showcase.vercel.methods.VercelCiSearchVercelCiLogsOperation.searchVercelCiLogsWithRawResponse(
-            clientConfig,
-            invocation,
-            search,
-            level,
-            teamId,
-            slug,
-            options,
-        )
+        dev.octri.showcase.vercel.methods.VercelCiSearchVercelCiLogsOperation
+            .searchVercelCiLogsWithRawResponse(
+                clientConfig,
+                invocation,
+                search,
+                level,
+                teamId,
+                slug,
+                options,
+            )
 
     /**
-     * Retrieves log lines for a specific job run attempt. Use `level` to filter the returned lines, or provide `since`
-     * to retrieve lines from a specified point. Set `follow` to 1 to request ongoing log output.
+     * Retrieves log lines for a specific job run attempt. Use `level` to filter the returned lines,
+     * or provide `since` to retrieve lines from a specified point. Set `follow` to 1 to request
+     * ongoing log output.
      */
     suspend fun getVercelCiJobRunLogs(
         clientConfig: ClientConfig,
@@ -1822,25 +1886,27 @@ object VercelCi {
         level: List<GetVercelCiJobRunLogsLevel>? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): GetVercelCiJobRunLogsResponse =
-        dev.octri.showcase.vercel.methods.VercelCiGetVercelCiJobRunLogsOperation.getVercelCiJobRunLogs(
-            clientConfig,
-            invocationId,
-            attempt,
-            jobDefinitionId,
-            runAttempt,
-            follow,
-            since,
-            level,
-            teamId,
-            slug,
-            options,
-        )
+        dev.octri.showcase.vercel.methods.VercelCiGetVercelCiJobRunLogsOperation
+            .getVercelCiJobRunLogs(
+                clientConfig,
+                invocationId,
+                attempt,
+                jobDefinitionId,
+                runAttempt,
+                follow,
+                since,
+                level,
+                teamId,
+                slug,
+                options,
+            )
 
     /**
-     * Retrieves log lines for a specific job run attempt. Use `level` to filter the returned lines, or provide `since`
-     * to retrieve lines from a specified point. Set `follow` to 1 to request ongoing log output.
+     * Retrieves log lines for a specific job run attempt. Use `level` to filter the returned lines,
+     * or provide `since` to retrieve lines from a specified point. Set `follow` to 1 to request
+     * ongoing log output.
      */
     suspend fun getVercelCiJobRunLogsWithRawResponse(
         clientConfig: ClientConfig,
@@ -1853,26 +1919,28 @@ object VercelCi {
         level: List<GetVercelCiJobRunLogsLevel>? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<GetVercelCiJobRunLogsResponse> =
-        dev.octri.showcase.vercel.methods.VercelCiGetVercelCiJobRunLogsOperation.getVercelCiJobRunLogsWithRawResponse(
-            clientConfig,
-            invocationId,
-            attempt,
-            jobDefinitionId,
-            runAttempt,
-            follow,
-            since,
-            level,
-            teamId,
-            slug,
-            options,
-        )
+        dev.octri.showcase.vercel.methods.VercelCiGetVercelCiJobRunLogsOperation
+            .getVercelCiJobRunLogsWithRawResponse(
+                clientConfig,
+                invocationId,
+                attempt,
+                jobDefinitionId,
+                runAttempt,
+                follow,
+                since,
+                level,
+                teamId,
+                slug,
+                options,
+            )
 
     /**
-     * Retrieves log lines for a specific task run attempt. Use `level` to filter the returned lines, or provide `since`
-     * to retrieve lines from a specified point. Set `follow` to 1 to stream newline-delimited JSON log lines until the
-     * task run finishes or the stream reaches its maximum duration.
+     * Retrieves log lines for a specific task run attempt. Use `level` to filter the returned
+     * lines, or provide `since` to retrieve lines from a specified point. Set `follow` to 1 to
+     * stream newline-delimited JSON log lines until the task run finishes or the stream reaches its
+     * maximum duration.
      */
     suspend fun getVercelCiTaskRunLogs(
         clientConfig: ClientConfig,
@@ -1887,28 +1955,30 @@ object VercelCi {
         level: List<GetVercelCiTaskRunLogsLevel>? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): GetVercelCiTaskRunLogsResponse =
-        dev.octri.showcase.vercel.methods.VercelCiGetVercelCiTaskRunLogsOperation.getVercelCiTaskRunLogs(
-            clientConfig,
-            invocationId,
-            attempt,
-            jobDefinitionId,
-            runAttempt,
-            taskDefinitionId,
-            taskRunAttempt,
-            follow,
-            since,
-            level,
-            teamId,
-            slug,
-            options,
-        )
+        dev.octri.showcase.vercel.methods.VercelCiGetVercelCiTaskRunLogsOperation
+            .getVercelCiTaskRunLogs(
+                clientConfig,
+                invocationId,
+                attempt,
+                jobDefinitionId,
+                runAttempt,
+                taskDefinitionId,
+                taskRunAttempt,
+                follow,
+                since,
+                level,
+                teamId,
+                slug,
+                options,
+            )
 
     /**
-     * Retrieves log lines for a specific task run attempt. Use `level` to filter the returned lines, or provide `since`
-     * to retrieve lines from a specified point. Set `follow` to 1 to stream newline-delimited JSON log lines until the
-     * task run finishes or the stream reaches its maximum duration.
+     * Retrieves log lines for a specific task run attempt. Use `level` to filter the returned
+     * lines, or provide `since` to retrieve lines from a specified point. Set `follow` to 1 to
+     * stream newline-delimited JSON log lines until the task run finishes or the stream reaches its
+     * maximum duration.
      */
     suspend fun getVercelCiTaskRunLogsWithRawResponse(
         clientConfig: ClientConfig,
@@ -1923,21 +1993,22 @@ object VercelCi {
         level: List<GetVercelCiTaskRunLogsLevel>? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<GetVercelCiTaskRunLogsResponse> =
-        dev.octri.showcase.vercel.methods.VercelCiGetVercelCiTaskRunLogsOperation.getVercelCiTaskRunLogsWithRawResponse(
-            clientConfig,
-            invocationId,
-            attempt,
-            jobDefinitionId,
-            runAttempt,
-            taskDefinitionId,
-            taskRunAttempt,
-            follow,
-            since,
-            level,
-            teamId,
-            slug,
-            options,
-        )
+        dev.octri.showcase.vercel.methods.VercelCiGetVercelCiTaskRunLogsOperation
+            .getVercelCiTaskRunLogsWithRawResponse(
+                clientConfig,
+                invocationId,
+                attempt,
+                jobDefinitionId,
+                runAttempt,
+                taskDefinitionId,
+                taskRunAttempt,
+                follow,
+                since,
+                level,
+                teamId,
+                slug,
+                options,
+            )
 }

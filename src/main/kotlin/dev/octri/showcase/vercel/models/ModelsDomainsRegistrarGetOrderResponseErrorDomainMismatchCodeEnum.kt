@@ -15,27 +15,31 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import com.fasterxml.jackson.databind.exc.MismatchedInputException
 import dev.octri.showcase.vercel.SdkResource
 
-class GetOrderResponseErrorDomainMismatchCodeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class GetOrderResponseErrorDomainMismatchCodeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is GetOrderResponseErrorDomainMismatchCodeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val DOMAIN_MISMATCH = GetOrderResponseErrorDomainMismatchCodeEnum("domain-mismatch")
+        @JvmField
+        val DOMAIN_MISMATCH = GetOrderResponseErrorDomainMismatchCodeEnum("domain-mismatch")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = GetOrderResponseErrorDomainMismatchCodeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = GetOrderResponseErrorDomainMismatchCodeEnum(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class GetOrderResponseErrorWithStringCode(
     val code: String,
-    val details: Any? = null
+    val details: Any? = null,
 ) : SdkResource(), GetOrderResponseError
 
 @JsonDeserialize(using = GetOrderResponseError.Deserializer::class)
@@ -48,19 +52,26 @@ sealed interface GetOrderResponseError {
         ): GetOrderResponseError {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val objectTypes: List<Class<out GetOrderResponseError>> = listOf(
-                GetOrderResponseErrorPaymentFailed::class.java,
-                GetOrderResponseErrorTldOutage::class.java,
-                GetOrderResponseErrorPriceMismatch::class.java,
-                GetOrderResponseErrorUnexpectedError::class.java,
-                GetOrderResponseErrorClaimsRequired::class.java,
-                GetOrderResponseErrorDomainMismatch::class.java,
-                GetOrderResponseErrorWithStringCode::class.java
-            )
-            dev.octri.showcase.vercel.sdkObjectBranch(mapper, node, objectTypes)?.let { return it }
+            val objectTypes: List<Class<out GetOrderResponseError>> =
+                listOf(
+                    GetOrderResponseErrorPaymentFailed::class.java,
+                    GetOrderResponseErrorTldOutage::class.java,
+                    GetOrderResponseErrorPriceMismatch::class.java,
+                    GetOrderResponseErrorUnexpectedError::class.java,
+                    GetOrderResponseErrorClaimsRequired::class.java,
+                    GetOrderResponseErrorDomainMismatch::class.java,
+                    GetOrderResponseErrorWithStringCode::class.java,
+                )
+            dev.octri.showcase.vercel.sdkObjectBranch(mapper, node, objectTypes)?.let {
+                return it
+            }
             return when {
-                else -> throw MismatchedInputException.from(
-                    parser, GetOrderResponseError::class.java, "no GetOrderResponseError branch accepts this payload")
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        GetOrderResponseError::class.java,
+                        "no GetOrderResponseError branch accepts this payload",
+                    )
             }
         }
     }

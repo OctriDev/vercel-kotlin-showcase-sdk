@@ -12,9 +12,9 @@ import dev.octri.showcase.vercel.models.UpdateFlagSegmentResponse
 
 internal object FeatureFlagsCreateFlagSegmentOperation {
     /**
-     * Creates a feature flag segment for a project. Supply `slug`, `label`, `data`, and `hint`; `data` can define
-     * segment rules and include or exclude data. A 201 response returns the created segment with its generated
-     * identifier.
+     * Creates a feature flag segment for a project. Supply `slug`, `label`, `data`, and `hint`;
+     * `data` can define segment rules and include or exclude data. A 201 response returns the
+     * created segment with its generated identifier.
      *
      * Create a new feature flag segment.
      *
@@ -35,24 +35,28 @@ internal object FeatureFlagsCreateFlagSegmentOperation {
         slug2: String? = null,
         createdBy: String? = null,
         description: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): FeatureFlags.CreateFlagSegmentResponse {
         return createFlagSegmentWithRawResponse(
-            clientConfig,
-            projectIdOrName,
-            slug,
-            label,
-            data,
-            hint,
-            teamId,
-            slug2,
-            createdBy,
-            description,
-            options
-        ).data
+                clientConfig,
+                projectIdOrName,
+                slug,
+                label,
+                data,
+                hint,
+                teamId,
+                slug2,
+                createdBy,
+                description,
+                options,
+            )
+            .data
     }
 
-    /** [createFlagSegment], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [createFlagSegment], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun createFlagSegmentWithRawResponse(
         clientConfig: ClientConfig,
         projectIdOrName: String,
@@ -64,7 +68,7 @@ internal object FeatureFlagsCreateFlagSegmentOperation {
         slug2: String? = null,
         createdBy: String? = null,
         description: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<FeatureFlags.CreateFlagSegmentResponse> {
         return SdkClient.request<FeatureFlags.CreateFlagSegmentResponse>(
             SdkClient.RequestSpec(
@@ -73,17 +77,22 @@ internal object FeatureFlagsCreateFlagSegmentOperation {
                     "/${SdkClient.encodePathSegment(projectIdOrName, name = "projectIdOrName")}" +
                     "/feature-flags/segments",
                 config = clientConfig,
-                query = mapOf("teamId" to SdkClient.queryValue(teamId), "slug" to SdkClient.queryValue(slug2)),
-                body = SdkClient.bodyMap(
-                    "slug" to slug,
-                    "label" to label,
-                    "data" to data,
-                    "hint" to hint,
-                    "createdBy" to SdkClient.omitIfNull(createdBy),
-                    "description" to SdkClient.omitIfNull(description)
-                ),
+                query =
+                    mapOf(
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug2),
+                    ),
+                body =
+                    SdkClient.bodyMap(
+                        "slug" to slug,
+                        "label" to label,
+                        "data" to data,
+                        "hint" to hint,
+                        "createdBy" to SdkClient.omitIfNull(createdBy),
+                        "description" to SdkClient.omitIfNull(description),
+                    ),
                 operationId = "createFlagSegment",
-                options = options
+                options = options,
             )
         )
     }
@@ -91,8 +100,8 @@ internal object FeatureFlagsCreateFlagSegmentOperation {
 
 internal object FeatureFlagsListFlagSegmentsOperation {
     /**
-     * Lists feature flag segments defined for a project. Use `withMetadata` to control whether metadata is included in
-     * the segment records.
+     * Lists feature flag segments defined for a project. Use `withMetadata` to control whether
+     * metadata is included in the segment records.
      *
      * List all feature flag segments for a project.
      *
@@ -107,19 +116,30 @@ internal object FeatureFlagsListFlagSegmentsOperation {
         withMetadata: Boolean? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): FeatureFlags.ListFlagSegmentsResponse {
-        return listFlagSegmentsWithRawResponse(clientConfig, projectIdOrName, withMetadata, teamId, slug, options).data
+        return listFlagSegmentsWithRawResponse(
+                clientConfig,
+                projectIdOrName,
+                withMetadata,
+                teamId,
+                slug,
+                options,
+            )
+            .data
     }
 
-    /** [listFlagSegments], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [listFlagSegments], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun listFlagSegmentsWithRawResponse(
         clientConfig: ClientConfig,
         projectIdOrName: String,
         withMetadata: Boolean? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<FeatureFlags.ListFlagSegmentsResponse> {
         return SdkClient.request<FeatureFlags.ListFlagSegmentsResponse>(
             SdkClient.RequestSpec(
@@ -128,13 +148,14 @@ internal object FeatureFlagsListFlagSegmentsOperation {
                     "/${SdkClient.encodePathSegment(projectIdOrName, name = "projectIdOrName")}" +
                     "/feature-flags/segments",
                 config = clientConfig,
-                query = mapOf(
-                    "withMetadata" to SdkClient.queryValue(withMetadata),
-                    "teamId" to SdkClient.queryValue(teamId),
-                    "slug" to SdkClient.queryValue(slug)
-                ),
+                query =
+                    mapOf(
+                        "withMetadata" to SdkClient.queryValue(withMetadata),
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
                 operationId = "listFlagSegments",
-                options = options
+                options = options,
             )
         )
     }
@@ -142,8 +163,8 @@ internal object FeatureFlagsListFlagSegmentsOperation {
 
 internal object FeatureFlagsGetFlagSegmentOperation {
     /**
-     * Retrieves a feature flag segment from a project by its identifier or slug. Use `withMetadata` to control whether
-     * the response includes segment metadata.
+     * Retrieves a feature flag segment from a project by its identifier or slug. Use `withMetadata`
+     * to control whether the response includes segment metadata.
      *
      * Retrieve a feature flag segment by ID or slug.
      *
@@ -160,20 +181,24 @@ internal object FeatureFlagsGetFlagSegmentOperation {
         withMetadata: Boolean? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Segment {
         return getFlagSegmentWithRawResponse(
-            clientConfig,
-            projectIdOrName,
-            segmentIdOrSlug,
-            withMetadata,
-            teamId,
-            slug,
-            options
-        ).data
+                clientConfig,
+                projectIdOrName,
+                segmentIdOrSlug,
+                withMetadata,
+                teamId,
+                slug,
+                options,
+            )
+            .data
     }
 
-    /** [getFlagSegment], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [getFlagSegment], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun getFlagSegmentWithRawResponse(
         clientConfig: ClientConfig,
         projectIdOrName: String,
@@ -181,7 +206,7 @@ internal object FeatureFlagsGetFlagSegmentOperation {
         withMetadata: Boolean? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Segment> {
         return SdkClient.request<Segment>(
             SdkClient.RequestSpec(
@@ -191,13 +216,14 @@ internal object FeatureFlagsGetFlagSegmentOperation {
                     "/feature-flags/segments" +
                     "/${SdkClient.encodePathSegment(segmentIdOrSlug, name = "segmentIdOrSlug")}",
                 config = clientConfig,
-                query = mapOf(
-                    "withMetadata" to SdkClient.queryValue(withMetadata),
-                    "teamId" to SdkClient.queryValue(teamId),
-                    "slug" to SdkClient.queryValue(slug)
-                ),
+                query =
+                    mapOf(
+                        "withMetadata" to SdkClient.queryValue(withMetadata),
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
                 operationId = "getFlagSegment",
-                options = options
+                options = options,
             )
         )
     }
@@ -205,9 +231,9 @@ internal object FeatureFlagsGetFlagSegmentOperation {
 
 internal object FeatureFlagsDeleteFlagSegmentOperation {
     /**
-     * Deletes a feature flag segment from a project. Use `projectIdOrName` and `segmentIdOrSlug` to identify the
-     * project and segment to remove. Set `withMetadata` to include metadata in the response when the operation returns
-     * a representation.
+     * Deletes a feature flag segment from a project. Use `projectIdOrName` and `segmentIdOrSlug` to
+     * identify the project and segment to remove. Set `withMetadata` to include metadata in the
+     * response when the operation returns a representation.
      *
      * Delete a feature flag segment.
      *
@@ -224,20 +250,24 @@ internal object FeatureFlagsDeleteFlagSegmentOperation {
         withMetadata: Boolean? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return deleteFlagSegmentWithRawResponse(
-            clientConfig,
-            projectIdOrName,
-            segmentIdOrSlug,
-            withMetadata,
-            teamId,
-            slug,
-            options
-        ).data
+                clientConfig,
+                projectIdOrName,
+                segmentIdOrSlug,
+                withMetadata,
+                teamId,
+                slug,
+                options,
+            )
+            .data
     }
 
-    /** [deleteFlagSegment], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [deleteFlagSegment], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun deleteFlagSegmentWithRawResponse(
         clientConfig: ClientConfig,
         projectIdOrName: String,
@@ -245,7 +275,7 @@ internal object FeatureFlagsDeleteFlagSegmentOperation {
         withMetadata: Boolean? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -255,14 +285,15 @@ internal object FeatureFlagsDeleteFlagSegmentOperation {
                     "/feature-flags/segments" +
                     "/${SdkClient.encodePathSegment(segmentIdOrSlug, name = "segmentIdOrSlug")}",
                 config = clientConfig,
-                query = mapOf(
-                    "withMetadata" to SdkClient.queryValue(withMetadata),
-                    "teamId" to SdkClient.queryValue(teamId),
-                    "slug" to SdkClient.queryValue(slug)
-                ),
+                query =
+                    mapOf(
+                        "withMetadata" to SdkClient.queryValue(withMetadata),
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
                 operationId = "deleteFlagSegment",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
-                options = options
+                options = options,
             )
         )
     }
@@ -270,9 +301,10 @@ internal object FeatureFlagsDeleteFlagSegmentOperation {
 
 internal object FeatureFlagsUpdateFlagSegmentOperation {
     /**
-     * Updates an existing feature flag segment in a project. Use `projectIdOrName` and `segmentIdOrSlug` to identify
-     * the project and segment, and send only the segment properties you want to change. The `operations` entries can
-     * add or remove values from the segment's include or exclude fields.
+     * Updates an existing feature flag segment in a project. Use `projectIdOrName` and
+     * `segmentIdOrSlug` to identify the project and segment, and send only the segment properties
+     * you want to change. The `operations` entries can add or remove values from the segment's
+     * include or exclude fields.
      *
      * Update an existing feature flag segment.
      *
@@ -295,25 +327,29 @@ internal object FeatureFlagsUpdateFlagSegmentOperation {
         description: String? = null,
         data: FeatureFlags.UpdateFlagSegmentData? = null,
         hint: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): UpdateFlagSegmentResponse {
         return updateFlagSegmentWithRawResponse(
-            clientConfig,
-            projectIdOrName,
-            segmentIdOrSlug,
-            withMetadata,
-            teamId,
-            slug,
-            operations,
-            label,
-            description,
-            data,
-            hint,
-            options
-        ).data
+                clientConfig,
+                projectIdOrName,
+                segmentIdOrSlug,
+                withMetadata,
+                teamId,
+                slug,
+                operations,
+                label,
+                description,
+                data,
+                hint,
+                options,
+            )
+            .data
     }
 
-    /** [updateFlagSegment], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [updateFlagSegment], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun updateFlagSegmentWithRawResponse(
         clientConfig: ClientConfig,
         projectIdOrName: String,
@@ -326,7 +362,7 @@ internal object FeatureFlagsUpdateFlagSegmentOperation {
         description: String? = null,
         data: FeatureFlags.UpdateFlagSegmentData? = null,
         hint: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<UpdateFlagSegmentResponse> {
         return SdkClient.request<UpdateFlagSegmentResponse>(
             SdkClient.RequestSpec(
@@ -336,20 +372,22 @@ internal object FeatureFlagsUpdateFlagSegmentOperation {
                     "/feature-flags/segments" +
                     "/${SdkClient.encodePathSegment(segmentIdOrSlug, name = "segmentIdOrSlug")}",
                 config = clientConfig,
-                query = mapOf(
-                    "withMetadata" to SdkClient.queryValue(withMetadata),
-                    "teamId" to SdkClient.queryValue(teamId),
-                    "slug" to SdkClient.queryValue(slug)
-                ),
-                body = SdkClient.bodyMap(
-                    "operations" to SdkClient.omitIfNull(operations),
-                    "label" to SdkClient.omitIfNull(label),
-                    "description" to SdkClient.omitIfNull(description),
-                    "data" to SdkClient.omitIfNull(data),
-                    "hint" to SdkClient.omitIfNull(hint)
-                ),
+                query =
+                    mapOf(
+                        "withMetadata" to SdkClient.queryValue(withMetadata),
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
+                body =
+                    SdkClient.bodyMap(
+                        "operations" to SdkClient.omitIfNull(operations),
+                        "label" to SdkClient.omitIfNull(label),
+                        "description" to SdkClient.omitIfNull(description),
+                        "data" to SdkClient.omitIfNull(data),
+                        "hint" to SdkClient.omitIfNull(hint),
+                    ),
                 operationId = "updateFlagSegment",
-                options = options
+                options = options,
             )
         )
     }

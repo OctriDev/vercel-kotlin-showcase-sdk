@@ -11,7 +11,8 @@ import com.fasterxml.jackson.databind.JsonDeserializer
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import dev.octri.showcase.vercel.SdkResource
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class FilterProjectEnvsResponseWithKey(
     val key: String,
     val securityIssues: List<FilterProjectEnvsResponseWithKeySecurityIssuesItemEnum>,
@@ -28,46 +29,50 @@ data class FilterProjectEnvsResponseWithKey(
     val edgeConfigTokenId: String? = null,
     val gitBranch: String? = null,
     val id: String? = null,
-    /**
-     * This is used to identify variables that have been migrated from type secret to sensitive.
-     */
+    /** This is used to identify variables that have been migrated from type secret to sensitive. */
     val sunsetSecretId: String? = null,
     val system: Boolean? = null,
     val target: FilterProjectEnvsResponseWithKeyTarget? = null,
     val updatedAt: Double? = null,
     val updatedBy: String? = null,
     /**
-     * User-facing config/secret model. When set, authoritative for new code paths. Legacy rows omit this field and
-     * callers fall back to existing `type` behavior.
+     * User-facing config/secret model. When set, authoritative for new code paths. Legacy rows omit
+     * this field and callers fall back to existing `type` behavior.
      */
-    val visibility: FilterProjectEnvsResponseWithKeyVisibilityEnum? = null
+    val visibility: FilterProjectEnvsResponseWithKeyVisibilityEnum? = null,
 ) : SdkResource(), FilterProjectEnvsResponse
 
-class FilterProjectEnvsResponseWithKeySecurityIssuesItemEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class FilterProjectEnvsResponseWithKeySecurityIssuesItemEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is FilterProjectEnvsResponseWithKeySecurityIssuesItemEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val FLAGS_SECRET_NEEDS_SPLIT = FilterProjectEnvsResponseWithKeySecurityIssuesItemEnum("flags-secret-needs-split")
-        @JvmField val READABLE_SECRET = FilterProjectEnvsResponseWithKeySecurityIssuesItemEnum("readable-secret")
+        val FLAGS_SECRET_NEEDS_SPLIT =
+            FilterProjectEnvsResponseWithKeySecurityIssuesItemEnum("flags-secret-needs-split")
+        @JvmField
+        val READABLE_SECRET =
+            FilterProjectEnvsResponseWithKeySecurityIssuesItemEnum("readable-secret")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = FilterProjectEnvsResponseWithKeySecurityIssuesItemEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = FilterProjectEnvsResponseWithKeySecurityIssuesItemEnum(value)
     }
 }
 
-class FilterProjectEnvsResponseWithKeyTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class FilterProjectEnvsResponseWithKeyTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is FilterProjectEnvsResponseWithKeyTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -79,20 +84,22 @@ class FilterProjectEnvsResponseWithKeyTypeEnum private constructor(
         @JvmField val SYSTEM = FilterProjectEnvsResponseWithKeyTypeEnum("system")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = FilterProjectEnvsResponseWithKeyTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = FilterProjectEnvsResponseWithKeyTypeEnum(value)
     }
 }
 
 /**
- * User-facing config/secret model. When set, authoritative for new code paths. Legacy rows omit this field and callers
- * fall back to existing `type` behavior.
+ * User-facing config/secret model. When set, authoritative for new code paths. Legacy rows omit
+ * this field and callers fall back to existing `type` behavior.
  */
-class FilterProjectEnvsResponseWithKeyVisibilityEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class FilterProjectEnvsResponseWithKeyVisibilityEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is FilterProjectEnvsResponseWithKeyVisibilityEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -101,7 +108,8 @@ class FilterProjectEnvsResponseWithKeyVisibilityEnum private constructor(
         @JvmField val SECRET = FilterProjectEnvsResponseWithKeyVisibilityEnum("secret")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = FilterProjectEnvsResponseWithKeyVisibilityEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = FilterProjectEnvsResponseWithKeyVisibilityEnum(value)
     }
 }
 
@@ -121,103 +129,122 @@ data class FilterProjectEnvsResponseWithPaginationEnvsItem(
     val edgeConfigTokenId: String? = null,
     val gitBranch: String? = null,
     val id: String? = null,
-    /**
-     * This is used to identify variables that have been migrated from type secret to sensitive.
-     */
+    /** This is used to identify variables that have been migrated from type secret to sensitive. */
     val sunsetSecretId: String? = null,
     val system: Boolean? = null,
     val target: FilterProjectEnvsResponseWithPaginationEnvsItemTarget? = null,
     val updatedAt: Double? = null,
     val updatedBy: String? = null,
     /**
-     * User-facing config/secret model. When set, authoritative for new code paths. Legacy rows omit this field and
-     * callers fall back to existing `type` behavior.
+     * User-facing config/secret model. When set, authoritative for new code paths. Legacy rows omit
+     * this field and callers fall back to existing `type` behavior.
      */
-    val visibility: FilterProjectEnvsResponseWithPaginationEnvsItemVisibilityEnum? = null
+    val visibility: FilterProjectEnvsResponseWithPaginationEnvsItemVisibilityEnum? = null,
 ) : SdkResource()
 
-class FilterProjectEnvsResponseWithPaginationEnvsItemSecurityIssuesItemEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class FilterProjectEnvsResponseWithPaginationEnvsItemSecurityIssuesItemEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is FilterProjectEnvsResponseWithPaginationEnvsItemSecurityIssuesItemEnum && value == other.value
+        other is FilterProjectEnvsResponseWithPaginationEnvsItemSecurityIssuesItemEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val FLAGS_SECRET_NEEDS_SPLIT = FilterProjectEnvsResponseWithPaginationEnvsItemSecurityIssuesItemEnum("flags-secret-needs-split")
+        val FLAGS_SECRET_NEEDS_SPLIT =
+            FilterProjectEnvsResponseWithPaginationEnvsItemSecurityIssuesItemEnum(
+                "flags-secret-needs-split"
+            )
         @JvmField
-        val READABLE_SECRET = FilterProjectEnvsResponseWithPaginationEnvsItemSecurityIssuesItemEnum("readable-secret")
+        val READABLE_SECRET =
+            FilterProjectEnvsResponseWithPaginationEnvsItemSecurityIssuesItemEnum("readable-secret")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = FilterProjectEnvsResponseWithPaginationEnvsItemSecurityIssuesItemEnum(value)
+        fun fromValue(value: String) =
+            FilterProjectEnvsResponseWithPaginationEnvsItemSecurityIssuesItemEnum(value)
     }
 }
 
-class FilterProjectEnvsResponseWithPaginationEnvsItemTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class FilterProjectEnvsResponseWithPaginationEnvsItemTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is FilterProjectEnvsResponseWithPaginationEnvsItemTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val ENCRYPTED = FilterProjectEnvsResponseWithPaginationEnvsItemTypeEnum("encrypted")
+        @JvmField
+        val ENCRYPTED = FilterProjectEnvsResponseWithPaginationEnvsItemTypeEnum("encrypted")
         @JvmField val PLAIN = FilterProjectEnvsResponseWithPaginationEnvsItemTypeEnum("plain")
         @JvmField val SECRET = FilterProjectEnvsResponseWithPaginationEnvsItemTypeEnum("secret")
-        @JvmField val SENSITIVE = FilterProjectEnvsResponseWithPaginationEnvsItemTypeEnum("sensitive")
+        @JvmField
+        val SENSITIVE = FilterProjectEnvsResponseWithPaginationEnvsItemTypeEnum("sensitive")
         @JvmField val SYSTEM = FilterProjectEnvsResponseWithPaginationEnvsItemTypeEnum("system")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = FilterProjectEnvsResponseWithPaginationEnvsItemTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            FilterProjectEnvsResponseWithPaginationEnvsItemTypeEnum(value)
     }
 }
 
 /**
- * User-facing config/secret model. When set, authoritative for new code paths. Legacy rows omit this field and callers
- * fall back to existing `type` behavior.
+ * User-facing config/secret model. When set, authoritative for new code paths. Legacy rows omit
+ * this field and callers fall back to existing `type` behavior.
  */
-class FilterProjectEnvsResponseWithPaginationEnvsItemVisibilityEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class FilterProjectEnvsResponseWithPaginationEnvsItemVisibilityEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is FilterProjectEnvsResponseWithPaginationEnvsItemVisibilityEnum && value == other.value
+        other is FilterProjectEnvsResponseWithPaginationEnvsItemVisibilityEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val CONFIG = FilterProjectEnvsResponseWithPaginationEnvsItemVisibilityEnum("config")
-        @JvmField val SECRET = FilterProjectEnvsResponseWithPaginationEnvsItemVisibilityEnum("secret")
+        @JvmField
+        val CONFIG = FilterProjectEnvsResponseWithPaginationEnvsItemVisibilityEnum("config")
+        @JvmField
+        val SECRET = FilterProjectEnvsResponseWithPaginationEnvsItemVisibilityEnum("secret")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = FilterProjectEnvsResponseWithPaginationEnvsItemVisibilityEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            FilterProjectEnvsResponseWithPaginationEnvsItemVisibilityEnum(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class FilterProjectEnvsResponseWithPagination(
     val envs: List<FilterProjectEnvsResponseWithPaginationEnvsItem>,
     /**
-     * This object contains information related to the pagination of the current request, including the necessary
-     * parameters to get the next or previous page of data.
+     * This object contains information related to the pagination of the current request, including
+     * the necessary parameters to get the next or previous page of data.
      */
-    val pagination: Pagination
+    val pagination: Pagination,
 ) : SdkResource(), FilterProjectEnvsResponse
 
 data class FilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItem(
     val key: String,
-    val securityIssues: List<FilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemSecurityIssuesItemEnum>,
+    val securityIssues:
+        List<FilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemSecurityIssuesItemEnum>,
     val type: FilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemTypeEnum,
     val value: String,
     val comment: String? = null,
     val configurationId: String? = null,
-    val contentHint: FilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHint? = null,
+    val contentHint: FilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHint? =
+        null,
     val createdAt: Double? = null,
     val createdBy: String? = null,
     val customEnvironmentIds: List<String>? = null,
@@ -226,109 +253,141 @@ data class FilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItem(
     val edgeConfigTokenId: String? = null,
     val gitBranch: String? = null,
     val id: String? = null,
-    /**
-     * This is used to identify variables that have been migrated from type secret to sensitive.
-     */
+    /** This is used to identify variables that have been migrated from type secret to sensitive. */
     val sunsetSecretId: String? = null,
     val system: Boolean? = null,
     val target: FilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemTarget? = null,
     val updatedAt: Double? = null,
     val updatedBy: String? = null,
     /**
-     * User-facing config/secret model. When set, authoritative for new code paths. Legacy rows omit this field and
-     * callers fall back to existing `type` behavior.
+     * User-facing config/secret model. When set, authoritative for new code paths. Legacy rows omit
+     * this field and callers fall back to existing `type` behavior.
      */
-    val visibility: FilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemVisibilityEnum? = null
+    val visibility: FilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemVisibilityEnum? =
+        null,
 ) : SdkResource()
 
-class FilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemSecurityIssuesItemEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class FilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemSecurityIssuesItemEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is FilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemSecurityIssuesItemEnum &&
+        other is
+            FilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemSecurityIssuesItemEnum &&
             value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val FLAGS_SECRET_NEEDS_SPLIT = FilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemSecurityIssuesItemEnum("flags-secret-needs-split")
+        val FLAGS_SECRET_NEEDS_SPLIT =
+            FilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemSecurityIssuesItemEnum(
+                "flags-secret-needs-split"
+            )
         @JvmField
-        val READABLE_SECRET = FilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemSecurityIssuesItemEnum("readable-secret")
+        val READABLE_SECRET =
+            FilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemSecurityIssuesItemEnum(
+                "readable-secret"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = FilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemSecurityIssuesItemEnum(value)
+        fun fromValue(value: String) =
+            FilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemSecurityIssuesItemEnum(
+                value
+            )
     }
 }
 
-class FilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class FilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is FilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemTypeEnum && value == other.value
+        other is FilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemTypeEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val ENCRYPTED = FilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemTypeEnum("encrypted")
-        @JvmField val PLAIN = FilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemTypeEnum("plain")
-        @JvmField val SECRET = FilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemTypeEnum("secret")
-        @JvmField val SENSITIVE = FilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemTypeEnum("sensitive")
-        @JvmField val SYSTEM = FilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemTypeEnum("system")
+        @JvmField
+        val ENCRYPTED =
+            FilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemTypeEnum("encrypted")
+        @JvmField
+        val PLAIN = FilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemTypeEnum("plain")
+        @JvmField
+        val SECRET = FilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemTypeEnum("secret")
+        @JvmField
+        val SENSITIVE =
+            FilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemTypeEnum("sensitive")
+        @JvmField
+        val SYSTEM = FilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemTypeEnum("system")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = FilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemTypeEnum(value)
+        fun fromValue(value: String) =
+            FilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemTypeEnum(value)
     }
 }
 
 /**
- * User-facing config/secret model. When set, authoritative for new code paths. Legacy rows omit this field and callers
- * fall back to existing `type` behavior.
+ * User-facing config/secret model. When set, authoritative for new code paths. Legacy rows omit
+ * this field and callers fall back to existing `type` behavior.
  */
-class FilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemVisibilityEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class FilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemVisibilityEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is FilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemVisibilityEnum && value == other.value
+        other is FilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemVisibilityEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val CONFIG = FilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemVisibilityEnum("config")
-        @JvmField val SECRET = FilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemVisibilityEnum("secret")
+        @JvmField
+        val CONFIG =
+            FilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemVisibilityEnum("config")
+        @JvmField
+        val SECRET =
+            FilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemVisibilityEnum("secret")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = FilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemVisibilityEnum(value)
+        fun fromValue(value: String) =
+            FilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemVisibilityEnum(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class FilterProjectEnvsResponseWithHiddenProductionEnvCount(
     val envs: List<FilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItem>,
-    val hiddenProductionEnvCount: Double
+    val hiddenProductionEnvCount: Double,
 ) : SdkResource(), FilterProjectEnvsResponse
 
 @JsonTypeInfo(use = JsonTypeInfo.Id.DEDUCTION)
 @JsonSubTypes(
     JsonSubTypes.Type(value = FilterProjectEnvsResponseWithKey::class),
     JsonSubTypes.Type(value = FilterProjectEnvsResponseWithPagination::class),
-    JsonSubTypes.Type(value = FilterProjectEnvsResponseWithHiddenProductionEnvCount::class)
+    JsonSubTypes.Type(value = FilterProjectEnvsResponseWithHiddenProductionEnvCount::class),
 )
 sealed interface FilterProjectEnvsResponse
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class FilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHintRedisUrl(
     val storeId: String,
-    val type: FilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHintRedisUrlTypeEnum
+    val type:
+        FilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHintRedisUrlTypeEnum,
 ) : SdkResource(), FilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHint
 
-enum class FilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHintRedisUrlTypeEnum(@JsonValue val value: String) {
+enum class FilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHintRedisUrlTypeEnum(
+    @JsonValue val value: String
+) {
     REDIS_URL("redis-url");
 
     override fun toString() = value
@@ -336,18 +395,23 @@ enum class FilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentH
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class FilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHintRedisRestApiUrl(
     val storeId: String,
-    val type: FilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHintRedisRestApiUrlTypeEnum
+    val type:
+        FilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHintRedisRestApiUrlTypeEnum,
 ) : SdkResource(), FilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHint
 
-enum class FilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHintRedisRestApiUrlTypeEnum(@JsonValue val value: String) {
+enum class FilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHintRedisRestApiUrlTypeEnum(
+    @JsonValue val value: String
+) {
     REDIS_REST_API_URL("redis-rest-api-url");
 
     override fun toString() = value
@@ -355,18 +419,23 @@ enum class FilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentH
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class FilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHintRedisRestApiToken(
     val storeId: String,
-    val type: FilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHintRedisRestApiTokenTypeEnum
+    val type:
+        FilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHintRedisRestApiTokenTypeEnum,
 ) : SdkResource(), FilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHint
 
-enum class FilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHintRedisRestApiTokenTypeEnum(@JsonValue val value: String) {
+enum class FilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHintRedisRestApiTokenTypeEnum(
+    @JsonValue val value: String
+) {
     REDIS_REST_API_TOKEN("redis-rest-api-token");
 
     override fun toString() = value
@@ -374,18 +443,23 @@ enum class FilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentH
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class FilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHintRedisRestApiReadOnlyToken(
     val storeId: String,
-    val type: FilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHintRedisRestApiReadOnlyTokenTypeEnum
+    val type:
+        FilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHintRedisRestApiReadOnlyTokenTypeEnum,
 ) : SdkResource(), FilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHint
 
-enum class FilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHintRedisRestApiReadOnlyTokenTypeEnum(@JsonValue val value: String) {
+enum class FilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHintRedisRestApiReadOnlyTokenTypeEnum(
+    @JsonValue val value: String
+) {
     REDIS_REST_API_READ_ONLY_TOKEN("redis-rest-api-read-only-token");
 
     override fun toString() = value
@@ -393,18 +467,23 @@ enum class FilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentH
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class FilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHintBlobReadWriteToken(
     val storeId: String,
-    val type: FilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHintBlobReadWriteTokenTypeEnum
+    val type:
+        FilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHintBlobReadWriteTokenTypeEnum,
 ) : SdkResource(), FilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHint
 
-enum class FilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHintBlobReadWriteTokenTypeEnum(@JsonValue val value: String) {
+enum class FilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHintBlobReadWriteTokenTypeEnum(
+    @JsonValue val value: String
+) {
     BLOB_READ_WRITE_TOKEN("blob-read-write-token");
 
     override fun toString() = value
@@ -412,18 +491,23 @@ enum class FilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentH
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class FilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHintBlobStoreId(
     val storeId: String,
-    val type: FilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHintBlobStoreIdTypeEnum
+    val type:
+        FilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHintBlobStoreIdTypeEnum,
 ) : SdkResource(), FilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHint
 
-enum class FilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHintBlobStoreIdTypeEnum(@JsonValue val value: String) {
+enum class FilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHintBlobStoreIdTypeEnum(
+    @JsonValue val value: String
+) {
     BLOB_STORE_ID("blob-store-id");
 
     override fun toString() = value
@@ -431,18 +515,23 @@ enum class FilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentH
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class FilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHintBlobWebhookPublicKey(
     val storeId: String,
-    val type: FilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHintBlobWebhookPublicKeyTypeEnum
+    val type:
+        FilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHintBlobWebhookPublicKeyTypeEnum,
 ) : SdkResource(), FilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHint
 
-enum class FilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHintBlobWebhookPublicKeyTypeEnum(@JsonValue val value: String) {
+enum class FilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHintBlobWebhookPublicKeyTypeEnum(
+    @JsonValue val value: String
+) {
     BLOB_WEBHOOK_PUBLIC_KEY("blob-webhook-public-key");
 
     override fun toString() = value
@@ -450,18 +539,23 @@ enum class FilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentH
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class FilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHintPostgresUrl(
     val storeId: String,
-    val type: FilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHintPostgresUrlTypeEnum
+    val type:
+        FilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHintPostgresUrlTypeEnum,
 ) : SdkResource(), FilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHint
 
-enum class FilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHintPostgresUrlTypeEnum(@JsonValue val value: String) {
+enum class FilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHintPostgresUrlTypeEnum(
+    @JsonValue val value: String
+) {
     POSTGRES_URL("postgres-url");
 
     override fun toString() = value
@@ -469,18 +563,23 @@ enum class FilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentH
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class FilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHintPostgresUrlNonPooling(
     val storeId: String,
-    val type: FilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHintPostgresUrlNonPoolingTypeEnum
+    val type:
+        FilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHintPostgresUrlNonPoolingTypeEnum,
 ) : SdkResource(), FilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHint
 
-enum class FilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHintPostgresUrlNonPoolingTypeEnum(@JsonValue val value: String) {
+enum class FilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHintPostgresUrlNonPoolingTypeEnum(
+    @JsonValue val value: String
+) {
     POSTGRES_URL_NON_POOLING("postgres-url-non-pooling");
 
     override fun toString() = value
@@ -488,18 +587,23 @@ enum class FilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentH
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class FilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHintPostgresPrismaUrl(
     val storeId: String,
-    val type: FilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHintPostgresPrismaUrlTypeEnum
+    val type:
+        FilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHintPostgresPrismaUrlTypeEnum,
 ) : SdkResource(), FilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHint
 
-enum class FilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHintPostgresPrismaUrlTypeEnum(@JsonValue val value: String) {
+enum class FilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHintPostgresPrismaUrlTypeEnum(
+    @JsonValue val value: String
+) {
     POSTGRES_PRISMA_URL("postgres-prisma-url");
 
     override fun toString() = value
@@ -507,18 +611,23 @@ enum class FilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentH
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class FilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHintPostgresUser(
     val storeId: String,
-    val type: FilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHintPostgresUserTypeEnum
+    val type:
+        FilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHintPostgresUserTypeEnum,
 ) : SdkResource(), FilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHint
 
-enum class FilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHintPostgresUserTypeEnum(@JsonValue val value: String) {
+enum class FilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHintPostgresUserTypeEnum(
+    @JsonValue val value: String
+) {
     POSTGRES_USER("postgres-user");
 
     override fun toString() = value
@@ -526,18 +635,23 @@ enum class FilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentH
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class FilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHintPostgresHost(
     val storeId: String,
-    val type: FilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHintPostgresHostTypeEnum
+    val type:
+        FilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHintPostgresHostTypeEnum,
 ) : SdkResource(), FilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHint
 
-enum class FilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHintPostgresHostTypeEnum(@JsonValue val value: String) {
+enum class FilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHintPostgresHostTypeEnum(
+    @JsonValue val value: String
+) {
     POSTGRES_HOST("postgres-host");
 
     override fun toString() = value
@@ -545,18 +659,23 @@ enum class FilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentH
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class FilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHintPostgresPassword(
     val storeId: String,
-    val type: FilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHintPostgresPasswordTypeEnum
+    val type:
+        FilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHintPostgresPasswordTypeEnum,
 ) : SdkResource(), FilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHint
 
-enum class FilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHintPostgresPasswordTypeEnum(@JsonValue val value: String) {
+enum class FilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHintPostgresPasswordTypeEnum(
+    @JsonValue val value: String
+) {
     POSTGRES_PASSWORD("postgres-password");
 
     override fun toString() = value
@@ -564,18 +683,23 @@ enum class FilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentH
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class FilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHintPostgresDatabase(
     val storeId: String,
-    val type: FilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHintPostgresDatabaseTypeEnum
+    val type:
+        FilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHintPostgresDatabaseTypeEnum,
 ) : SdkResource(), FilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHint
 
-enum class FilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHintPostgresDatabaseTypeEnum(@JsonValue val value: String) {
+enum class FilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHintPostgresDatabaseTypeEnum(
+    @JsonValue val value: String
+) {
     POSTGRES_DATABASE("postgres-database");
 
     override fun toString() = value
@@ -583,18 +707,23 @@ enum class FilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentH
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class FilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHintPostgresUrlNoSsl(
     val storeId: String,
-    val type: FilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHintPostgresUrlNoSslTypeEnum
+    val type:
+        FilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHintPostgresUrlNoSslTypeEnum,
 ) : SdkResource(), FilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHint
 
-enum class FilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHintPostgresUrlNoSslTypeEnum(@JsonValue val value: String) {
+enum class FilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHintPostgresUrlNoSslTypeEnum(
+    @JsonValue val value: String
+) {
     POSTGRES_URL_NO_SSL("postgres-url-no-ssl");
 
     override fun toString() = value
@@ -602,21 +731,26 @@ enum class FilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentH
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class FilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHintIntegrationStoreSecret(
     val integrationConfigurationId: String,
     val integrationId: String,
     val integrationProductId: String,
     val storeId: String,
-    val type: FilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHintIntegrationStoreSecretTypeEnum
+    val type:
+        FilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHintIntegrationStoreSecretTypeEnum,
 ) : SdkResource(), FilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHint
 
-enum class FilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHintIntegrationStoreSecretTypeEnum(@JsonValue val value: String) {
+enum class FilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHintIntegrationStoreSecretTypeEnum(
+    @JsonValue val value: String
+) {
     INTEGRATION_STORE_SECRET("integration-store-secret");
 
     override fun toString() = value
@@ -624,7 +758,8 @@ enum class FilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentH
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }

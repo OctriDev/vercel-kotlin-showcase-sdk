@@ -6,11 +6,12 @@ package dev.octri.showcase.vercel.models
 import com.fasterxml.jackson.annotation.JsonCreator
 import com.fasterxml.jackson.annotation.JsonValue
 
-class UpdateVersionActionEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is UpdateVersionActionEnum && value == other.value
+class UpdateVersionActionEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is UpdateVersionActionEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -20,6 +21,7 @@ class UpdateVersionActionEnum private constructor(
         @JvmField val DISCARD = UpdateVersionActionEnum("discard")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = UpdateVersionActionEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = UpdateVersionActionEnum(value)
     }
 }

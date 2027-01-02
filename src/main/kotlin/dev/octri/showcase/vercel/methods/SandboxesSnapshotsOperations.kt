@@ -13,18 +13,16 @@ import dev.octri.showcase.vercel.models.ListSessionSnapshotsSortOrder
 
 internal object SandboxesListSessionSnapshotsOperation {
     /**
-     * Lists snapshots for a project, with results paginated by an opaque cursor. Filter by project and sandbox name,
-     * and use `limit` and `cursor` to control pagination. Results are sorted by creation time in the selected
-     * direction.
+     * Lists snapshots for a project, with results paginated by an opaque cursor. Filter by project
+     * and sandbox name, and use `limit` and `cursor` to control pagination. Results are sorted by
+     * creation time in the selected direction.
      *
      * Retrieves a paginated list of snapshots for a specific project.
      *
-     * @param project The unique identifier or name of the project to list snapshots
-     *   for.
-     * @param name Name for the sandbox. Must be unique per project and URL-safe
-     *   (alphanumeric, hyphens, underscores).
-     * @param limit Maximum number of snapshots to return in the response. Used for
-     *   pagination.
+     * @param project The unique identifier or name of the project to list snapshots for.
+     * @param name Name for the sandbox. Must be unique per project and URL-safe (alphanumeric,
+     *   hyphens, underscores).
+     * @param limit Maximum number of snapshots to return in the response. Used for pagination.
      * @param cursor Opaque pagination cursor from a previous response.
      * @param sortOrder Sort direction for results by creation time.
      * @param teamId The Team identifier to perform the request on behalf of.
@@ -39,22 +37,26 @@ internal object SandboxesListSessionSnapshotsOperation {
         sortOrder: ListSessionSnapshotsSortOrder? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ListSessionSnapshotsResponse {
         return listSessionSnapshotsWithRawResponse(
-            clientConfig,
-            project,
-            name,
-            limit,
-            cursor,
-            sortOrder,
-            teamId,
-            slug,
-            options
-        ).data
+                clientConfig,
+                project,
+                name,
+                limit,
+                cursor,
+                sortOrder,
+                teamId,
+                slug,
+                options,
+            )
+            .data
     }
 
-    /** [listSessionSnapshots], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [listSessionSnapshots], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun listSessionSnapshotsWithRawResponse(
         clientConfig: ClientConfig,
         project: String? = null,
@@ -64,7 +66,7 @@ internal object SandboxesListSessionSnapshotsOperation {
         sortOrder: ListSessionSnapshotsSortOrder? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ListSessionSnapshotsResponse> {
         if (name != null) {
             Validation.validateLength("name", name, Validation.LengthOpts(max = 128))
@@ -80,17 +82,18 @@ internal object SandboxesListSessionSnapshotsOperation {
                 "GET",
                 "/v2/sandboxes/snapshots",
                 config = clientConfig,
-                query = mapOf(
-                    "project" to SdkClient.queryValue(project),
-                    "name" to SdkClient.queryValue(name),
-                    "limit" to SdkClient.queryValue(limit),
-                    "cursor" to SdkClient.queryValue(cursor),
-                    "sortOrder" to SdkClient.queryValue(sortOrder),
-                    "teamId" to SdkClient.queryValue(teamId),
-                    "slug" to SdkClient.queryValue(slug)
-                ),
+                query =
+                    mapOf(
+                        "project" to SdkClient.queryValue(project),
+                        "name" to SdkClient.queryValue(name),
+                        "limit" to SdkClient.queryValue(limit),
+                        "cursor" to SdkClient.queryValue(cursor),
+                        "sortOrder" to SdkClient.queryValue(sortOrder),
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
                 operationId = "listSessionSnapshots",
-                options = options
+                options = options,
             )
         )
     }
@@ -98,12 +101,12 @@ internal object SandboxesListSessionSnapshotsOperation {
 
 internal object SandboxesGetSessionSnapshotOperation {
     /**
-     * Retrieves details for a specific sandbox snapshot, including its creation time, size, expiration, and source
-     * session. Use `snapshotId` to identify the snapshot whose details you need. The response contains the snapshot
-     * object.
+     * Retrieves details for a specific sandbox snapshot, including its creation time, size,
+     * expiration, and source session. Use `snapshotId` to identify the snapshot whose details you
+     * need. The response contains the snapshot object.
      *
-     * Retrieves detailed information about a specific snapshot, including its creation time, size, expiration date, and
-     * the source session it was created from.
+     * Retrieves detailed information about a specific snapshot, including its creation time, size,
+     * expiration date, and the source session it was created from.
      *
      * @param snapshotId The unique identifier of the snapshot to retrieve.
      * @param teamId The Team identifier to perform the request on behalf of.
@@ -114,21 +117,29 @@ internal object SandboxesGetSessionSnapshotOperation {
         snapshotId: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Sandboxes.GetSessionSnapshotResponse {
-        return getSessionSnapshotWithRawResponse(clientConfig, snapshotId, teamId, slug, options).data
+        return getSessionSnapshotWithRawResponse(clientConfig, snapshotId, teamId, slug, options)
+            .data
     }
 
-    /** [getSessionSnapshot], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [getSessionSnapshot], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun getSessionSnapshotWithRawResponse(
         clientConfig: ClientConfig,
         snapshotId: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Sandboxes.GetSessionSnapshotResponse> {
         Validation.validateLength("snapshotId", snapshotId, Validation.LengthOpts(max = 33))
-        Validation.validatePattern("snapshotId", snapshotId, "^(?:snap_[A-Za-z0-9]{28}|vhs_[a-z0-9]{28})$")
+        Validation.validatePattern(
+            "snapshotId",
+            snapshotId,
+            "^(?:snap_[A-Za-z0-9]{28}|vhs_[a-z0-9]{28})$",
+        )
 
         return SdkClient.request<Sandboxes.GetSessionSnapshotResponse>(
             SdkClient.RequestSpec(
@@ -136,9 +147,13 @@ internal object SandboxesGetSessionSnapshotOperation {
                 "/v2/sandboxes/snapshots" +
                     "/${SdkClient.encodePathSegment(snapshotId, name = "snapshotId")}",
                 config = clientConfig,
-                query = mapOf("teamId" to SdkClient.queryValue(teamId), "slug" to SdkClient.queryValue(slug)),
+                query =
+                    mapOf(
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
                 operationId = "getSessionSnapshot",
-                options = options
+                options = options,
             )
         )
     }
@@ -146,12 +161,12 @@ internal object SandboxesGetSessionSnapshotOperation {
 
 internal object SandboxesDeleteSessionSnapshotOperation {
     /**
-     * Deletes a sandbox snapshot and frees its associated storage. Use `snapshotId` to select the snapshot to remove; a
-     * deleted snapshot cannot be used to create new sessions. <Callout type="warning">Deletion is permanent and cannot
-     * be undone.</Callout>
+     * Deletes a sandbox snapshot and frees its associated storage. Use `snapshotId` to select the
+     * snapshot to remove; a deleted snapshot cannot be used to create new sessions. <Callout
+     * type="warning">Deletion is permanent and cannot be undone.</Callout>
      *
-     * Permanently deletes a snapshot and frees its associated storage. This action cannot be undone. After deletion,
-     * the snapshot can no longer be used to create new sessions.
+     * Permanently deletes a snapshot and frees its associated storage. This action cannot be
+     * undone. After deletion, the snapshot can no longer be used to create new sessions.
      *
      * @param snapshotId The unique identifier of the snapshot to delete.
      * @param teamId The Team identifier to perform the request on behalf of.
@@ -162,21 +177,29 @@ internal object SandboxesDeleteSessionSnapshotOperation {
         snapshotId: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Sandboxes.DeleteSessionSnapshotResponse {
-        return deleteSessionSnapshotWithRawResponse(clientConfig, snapshotId, teamId, slug, options).data
+        return deleteSessionSnapshotWithRawResponse(clientConfig, snapshotId, teamId, slug, options)
+            .data
     }
 
-    /** [deleteSessionSnapshot], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [deleteSessionSnapshot], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun deleteSessionSnapshotWithRawResponse(
         clientConfig: ClientConfig,
         snapshotId: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Sandboxes.DeleteSessionSnapshotResponse> {
         Validation.validateLength("snapshotId", snapshotId, Validation.LengthOpts(max = 33))
-        Validation.validatePattern("snapshotId", snapshotId, "^(?:snap_[A-Za-z0-9]{28}|vhs_[a-z0-9]{28})$")
+        Validation.validatePattern(
+            "snapshotId",
+            snapshotId,
+            "^(?:snap_[A-Za-z0-9]{28}|vhs_[a-z0-9]{28})$",
+        )
 
         return SdkClient.request<Sandboxes.DeleteSessionSnapshotResponse>(
             SdkClient.RequestSpec(
@@ -184,9 +207,13 @@ internal object SandboxesDeleteSessionSnapshotOperation {
                 "/v2/sandboxes/snapshots" +
                     "/${SdkClient.encodePathSegment(snapshotId, name = "snapshotId")}",
                 config = clientConfig,
-                query = mapOf("teamId" to SdkClient.queryValue(teamId), "slug" to SdkClient.queryValue(slug)),
+                query =
+                    mapOf(
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
                 operationId = "deleteSessionSnapshot",
-                options = options
+                options = options,
             )
         )
     }

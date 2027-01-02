@@ -13,7 +13,7 @@ import dev.octri.showcase.vercel.SdkResource
 
 data class ListVercelCiInvocationAttemptsInternalServerErrorError(
     val code: String,
-    val message: String
+    val message: String,
 ) : SdkResource()
 
 data class ListVercelCiInvocationAttemptsInternalServerError(
@@ -22,7 +22,7 @@ data class ListVercelCiInvocationAttemptsInternalServerError(
 
 data class ListVercelCiInvocationAttemptsPermissionDeniedErrorError(
     val code: String,
-    val message: String
+    val message: String,
 ) : SdkResource()
 
 data class ListVercelCiInvocationAttemptsPermissionDeniedError(
@@ -33,19 +33,22 @@ data class ListVercelCiInvocationAttemptsRateLimitErrorError(
     val code: String,
     val name: String,
     val message: String,
-    val limit: Double
+    val limit: Double,
 ) : SdkResource()
 
 data class ListVercelCiInvocationAttemptsRateLimitError(
     val error: ListVercelCiInvocationAttemptsRateLimitErrorError
 ) : SdkResource(), dev.octri.showcase.vercel.ErrorBody
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ListVercelCiInvocationAttemptsResponseAttemptsItemSourceVercelCi(
     val type: ListVercelCiInvocationAttemptsResponseAttemptsItemSourceVercelCiTypeEnum
 ) : SdkResource(), ListVercelCiInvocationAttemptsResponseAttemptsItemSource
 
-enum class ListVercelCiInvocationAttemptsResponseAttemptsItemSourceVercelCiTypeEnum(@JsonValue val value: String) {
+enum class ListVercelCiInvocationAttemptsResponseAttemptsItemSourceVercelCiTypeEnum(
+    @JsonValue val value: String
+) {
     VERCEL_CI("vercel-ci");
 
     override fun toString() = value
@@ -53,20 +56,24 @@ enum class ListVercelCiInvocationAttemptsResponseAttemptsItemSourceVercelCiTypeE
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ListVercelCiInvocationAttemptsResponseAttemptsItemSourceVercelNativeChecks(
     val type: ListVercelCiInvocationAttemptsResponseAttemptsItemSourceVercelNativeChecksTypeEnum,
     val deploymentId: String,
     val projectId: String,
-    val deploymentTargetSlug: String
+    val deploymentTargetSlug: String,
 ) : SdkResource(), ListVercelCiInvocationAttemptsResponseAttemptsItemSource
 
-enum class ListVercelCiInvocationAttemptsResponseAttemptsItemSourceVercelNativeChecksTypeEnum(@JsonValue val value: String) {
+enum class ListVercelCiInvocationAttemptsResponseAttemptsItemSourceVercelNativeChecksTypeEnum(
+    @JsonValue val value: String
+) {
     VERCEL_NATIVE_CHECKS("vercel-native-checks");
 
     override fun toString() = value
@@ -74,8 +81,9 @@ enum class ListVercelCiInvocationAttemptsResponseAttemptsItemSourceVercelNativeC
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
@@ -83,18 +91,18 @@ enum class ListVercelCiInvocationAttemptsResponseAttemptsItemSourceVercelNativeC
 @JsonSubTypes(
     JsonSubTypes.Type(
         value = ListVercelCiInvocationAttemptsResponseAttemptsItemSourceVercelCi::class,
-        name = "vercel-ci"
+        name = "vercel-ci",
     ),
     JsonSubTypes.Type(
         value = ListVercelCiInvocationAttemptsResponseAttemptsItemSourceVercelNativeChecks::class,
-        name = "vercel-native-checks"
-    )
+        name = "vercel-native-checks",
+    ),
 )
 sealed interface ListVercelCiInvocationAttemptsResponseAttemptsItemSource
 
 data class ListVercelCiInvocationAttemptsUnauthorizedErrorError(
     val code: String,
-    val message: String
+    val message: String,
 ) : SdkResource()
 
 data class ListVercelCiInvocationAttemptsUnauthorizedError(

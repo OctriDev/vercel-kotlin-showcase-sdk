@@ -7,7 +7,7 @@ import dev.octri.showcase.vercel.SdkResource
 
 data class GetVercelCiJobDefinitionInternalServerErrorError(
     val code: String,
-    val message: String
+    val message: String,
 ) : SdkResource()
 
 data class GetVercelCiJobDefinitionInternalServerError(
@@ -16,7 +16,7 @@ data class GetVercelCiJobDefinitionInternalServerError(
 
 data class GetVercelCiJobDefinitionPermissionDeniedErrorError(
     val code: String,
-    val message: String
+    val message: String,
 ) : SdkResource()
 
 data class GetVercelCiJobDefinitionPermissionDeniedError(
@@ -27,7 +27,7 @@ data class GetVercelCiJobDefinitionRateLimitErrorError(
     val code: String,
     val name: String,
     val message: String,
-    val limit: Double
+    val limit: Double,
 ) : SdkResource()
 
 data class GetVercelCiJobDefinitionRateLimitError(
@@ -36,7 +36,7 @@ data class GetVercelCiJobDefinitionRateLimitError(
 
 data class GetVercelCiJobDefinitionUnauthorizedErrorError(
     val code: String,
-    val message: String
+    val message: String,
 ) : SdkResource()
 
 data class GetVercelCiJobDefinitionUnauthorizedError(

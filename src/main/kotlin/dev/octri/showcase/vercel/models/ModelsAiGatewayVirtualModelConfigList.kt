@@ -17,31 +17,28 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import com.fasterxml.jackson.databind.exc.MismatchedInputException
 import dev.octri.showcase.vercel.SdkResource
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class AiGatewayVirtualModelConfigList(
-    /**
-     * Cursor for the next page, or null when no more pages remain.
-     */
+    /** Cursor for the next page, or null when no more pages remain. */
     @get:JsonInclude val cursor: String?,
-    /**
-     * The page of VMCs.
-     */
-    val virtualModelConfigs: List<AiGatewayVirtualModelConfig>
+    /** The page of VMCs. */
+    val virtualModelConfigs: List<AiGatewayVirtualModelConfig>,
 ) : SdkResource(), GetAiGatewayVirtualModelConfigResponse
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class AiGatewayVirtualModelConfigModelsItemWithSlug(
     val slug: String,
-    /**
-     * Highest task level the member handles, in \[0, 1\]. Read by the intelligence selector.
-     */
-    val intelligence: Double? = null
+    /** Highest task level the member handles, in \[0, 1\]. Read by the intelligence selector. */
+    val intelligence: Double? = null,
 ) : SdkResource(), AiGatewayVirtualModelConfigModelsItem
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class AiGatewayVirtualModelConfigModelsItemWithModel(
     val model: String,
-    @JsonProperty("when") val `when`: AiGatewayEvaluationFallbackCondition
+    @JsonProperty("when") val `when`: AiGatewayEvaluationFallbackCondition,
 ) : SdkResource(), AiGatewayVirtualModelConfigModelsItem
 
 @JsonDeserialize(using = AiGatewayVirtualModelConfigModelsItem.Deserializer::class)
@@ -54,22 +51,29 @@ sealed interface AiGatewayVirtualModelConfigModelsItem {
         ): AiGatewayVirtualModelConfigModelsItem {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val objectTypes: List<Class<out AiGatewayVirtualModelConfigModelsItem>> = listOf(
-                AiGatewayVirtualModelConfigModelsItemWithSlug::class.java,
-                AiGatewayVirtualModelConfigModelsItemWithModel::class.java
-            )
-            dev.octri.showcase.vercel.sdkObjectBranch(mapper, node, objectTypes)?.let { return it }
+            val objectTypes: List<Class<out AiGatewayVirtualModelConfigModelsItem>> =
+                listOf(
+                    AiGatewayVirtualModelConfigModelsItemWithSlug::class.java,
+                    AiGatewayVirtualModelConfigModelsItemWithModel::class.java,
+                )
+            dev.octri.showcase.vercel.sdkObjectBranch(mapper, node, objectTypes)?.let {
+                return it
+            }
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    AiGatewayVirtualModelConfigModelsItem::class.java,
-                    "no AiGatewayVirtualModelConfigModelsItem branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        AiGatewayVirtualModelConfigModelsItem::class.java,
+                        "no AiGatewayVirtualModelConfigModelsItem branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class StringValue(@get:JsonValue val value: String) : AiGatewayVirtualModelConfigModelsItem
 
     companion object {

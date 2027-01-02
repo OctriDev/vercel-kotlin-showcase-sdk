@@ -17,17 +17,17 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import com.fasterxml.jackson.databind.exc.MismatchedInputException
 import dev.octri.showcase.vercel.SdkResource
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class CreateRecordResponseWithUpdated(
     val updated: Double,
-    val uid: String? = null
+    val uid: String? = null,
 ) : SdkResource(), CreateRecordResponse
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class CreateRecordResponseWithUid(
-    /**
-     * The id of the newly created DNS record
-     */
+    /** The id of the newly created DNS record */
     val uid: String
 ) : SdkResource(), CreateRecordResponse
 
@@ -41,27 +41,38 @@ sealed interface CreateRecordResponse {
         ): CreateRecordResponse {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val ownedType = CreateRecordResponseOwnedTypes.firstOrNull { (keys, _) -> keys.any(node::has) }?.second
-            val objectTypes: List<Class<out CreateRecordResponse>> = listOf(
-                CreateRecordResponseWithUpdated::class.java,
-                CreateRecordResponseWithUid::class.java
-            )
-            dev.octri.showcase.vercel.sdkObjectBranch(
-                mapper,
-                node,
-                listOfNotNull(ownedType) + objectTypes
-            )?.let { return it }
+            val ownedType =
+                CreateRecordResponseOwnedTypes.firstOrNull { (keys, _) -> keys.any(node::has) }
+                    ?.second
+            val objectTypes: List<Class<out CreateRecordResponse>> =
+                listOf(
+                    CreateRecordResponseWithUpdated::class.java,
+                    CreateRecordResponseWithUid::class.java,
+                )
+            dev.octri.showcase.vercel
+                .sdkObjectBranch(
+                    mapper,
+                    node,
+                    listOfNotNull(ownedType) + objectTypes,
+                )
+                ?.let {
+                    return it
+                }
             return when {
-                else -> throw MismatchedInputException.from(
-                    parser, CreateRecordResponse::class.java, "no CreateRecordResponse branch accepts this payload")
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        CreateRecordResponse::class.java,
+                        "no CreateRecordResponse branch accepts this payload",
+                    )
             }
         }
     }
 }
 
-internal val CreateRecordResponseOwnedTypes: List<Pair<List<String>, Class<out CreateRecordResponse>>> = listOf(
-    listOf("updated") to CreateRecordResponseWithUpdated::class.java,
-)
+internal val CreateRecordResponseOwnedTypes:
+    List<Pair<List<String>, Class<out CreateRecordResponse>>> =
+    listOf(listOf("updated") to CreateRecordResponseWithUpdated::class.java)
 
 data class GetRecordsResponseWithOnlyRecordsRecordsItem(
     @get:JsonInclude val created: Double?,
@@ -77,15 +88,16 @@ data class GetRecordsResponseWithOnlyRecordsRecordsItem(
     val comment: String? = null,
     val mxPriority: Double? = null,
     val priority: Double? = null,
-    val ttl: Double? = null
+    val ttl: Double? = null,
 ) : SdkResource()
 
-class GetRecordsResponseWithOnlyRecordsRecordsItemTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class GetRecordsResponseWithOnlyRecordsRecordsItemTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is GetRecordsResponseWithOnlyRecordsRecordsItemTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -102,11 +114,13 @@ class GetRecordsResponseWithOnlyRecordsRecordsItemTypeEnum private constructor(
         @JvmField val TXT = GetRecordsResponseWithOnlyRecordsRecordsItemTypeEnum("TXT")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = GetRecordsResponseWithOnlyRecordsRecordsItemTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = GetRecordsResponseWithOnlyRecordsRecordsItemTypeEnum(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class GetRecordsResponseWithOnlyRecords(
     val records: List<GetRecordsResponseWithOnlyRecordsRecordsItem>
 ) : SdkResource(), GetRecordsResponse
@@ -125,15 +139,16 @@ data class GetRecordsResponseWithPaginationRecordsItem(
     val comment: String? = null,
     val mxPriority: Double? = null,
     val priority: Double? = null,
-    val ttl: Double? = null
+    val ttl: Double? = null,
 ) : SdkResource()
 
-class GetRecordsResponseWithPaginationRecordsItemTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class GetRecordsResponseWithPaginationRecordsItemTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is GetRecordsResponseWithPaginationRecordsItemTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -150,18 +165,20 @@ class GetRecordsResponseWithPaginationRecordsItemTypeEnum private constructor(
         @JvmField val TXT = GetRecordsResponseWithPaginationRecordsItemTypeEnum("TXT")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = GetRecordsResponseWithPaginationRecordsItemTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = GetRecordsResponseWithPaginationRecordsItemTypeEnum(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class GetRecordsResponseWithPagination(
     /**
-     * This object contains information related to the pagination of the current request, including the necessary
-     * parameters to get the next or previous page of data.
+     * This object contains information related to the pagination of the current request, including
+     * the necessary parameters to get the next or previous page of data.
      */
     val pagination: Pagination,
-    val records: List<GetRecordsResponseWithPaginationRecordsItem>
+    val records: List<GetRecordsResponseWithPaginationRecordsItem>,
 ) : SdkResource(), GetRecordsResponse
 
 @JsonDeserialize(using = GetRecordsResponse.Deserializer::class)
@@ -174,25 +191,38 @@ sealed interface GetRecordsResponse {
         ): GetRecordsResponse {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val ownedType = GetRecordsResponseOwnedTypes.firstOrNull { (keys, _) -> keys.any(node::has) }?.second
-            val objectTypes: List<Class<out GetRecordsResponse>> = listOf(
-                GetRecordsResponseWithOnlyRecords::class.java,
-                GetRecordsResponseWithPagination::class.java
-            )
-            dev.octri.showcase.vercel.sdkObjectBranch(
-                mapper,
-                node,
-                listOfNotNull(ownedType) + objectTypes
-            )?.let { return it }
+            val ownedType =
+                GetRecordsResponseOwnedTypes.firstOrNull { (keys, _) -> keys.any(node::has) }
+                    ?.second
+            val objectTypes: List<Class<out GetRecordsResponse>> =
+                listOf(
+                    GetRecordsResponseWithOnlyRecords::class.java,
+                    GetRecordsResponseWithPagination::class.java,
+                )
+            dev.octri.showcase.vercel
+                .sdkObjectBranch(
+                    mapper,
+                    node,
+                    listOfNotNull(ownedType) + objectTypes,
+                )
+                ?.let {
+                    return it
+                }
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser, GetRecordsResponse::class.java, "no GetRecordsResponse branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        GetRecordsResponse::class.java,
+                        "no GetRecordsResponse branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class StringValue(@get:JsonValue val value: String) : GetRecordsResponse
 
     companion object {
@@ -200,6 +230,5 @@ sealed interface GetRecordsResponse {
     }
 }
 
-internal val GetRecordsResponseOwnedTypes: List<Pair<List<String>, Class<out GetRecordsResponse>>> = listOf(
-    listOf("pagination") to GetRecordsResponseWithPagination::class.java,
-)
+internal val GetRecordsResponseOwnedTypes: List<Pair<List<String>, Class<out GetRecordsResponse>>> =
+    listOf(listOf("pagination") to GetRecordsResponseWithPagination::class.java)

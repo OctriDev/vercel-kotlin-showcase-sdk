@@ -10,41 +10,46 @@ import dev.octri.showcase.vercel.SdkResponse
 
 internal object MarketplaceReplaceInstallationsByExperimentationGlobalConfigOperation {
     /**
-     * Replaces the data in a user-provided Global Config associated with an integration resource. Use this operation
-     * when the user has enabled Global Config syncing and send the configuration in the `data` field. A 200 response
-     * returns the updated Global Config.
+     * Replaces the data in a user-provided Global Config associated with an integration resource.
+     * Use this operation when the user has enabled Global Config syncing and send the configuration
+     * in the `data` field. A 200 response returns the updated Global Config.
      *
-     * When the user enabled Global Config syncing, then this endpoint can be used by the partner to push their
-     * configuration data into the relevant Global Config.
+     * When the user enabled Global Config syncing, then this endpoint can be used by the partner to
+     * push their configuration data into the relevant Global Config.
      */
     suspend fun replaceInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationGlobalConfig(
         clientConfig: ClientConfig,
         integrationConfigurationId: String,
         resourceId: String,
         data: Map<String, Any>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Marketplace.ReplaceInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationGlobalConfigResponse {
         return replaceInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationGlobalConfigWithRawResponse(
-            clientConfig,
-            integrationConfigurationId,
-            resourceId,
-            data,
-            options
-        ).data
+                clientConfig,
+                integrationConfigurationId,
+                resourceId,
+                data,
+                options,
+            )
+            .data
     }
 
     /**
-     * [replaceInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationGlobalConfig], returning the
-     * [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [replaceInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationGlobalConfig],
+     * returning the [SdkResponse] envelope: status code, headers, request ID and latency.
      */
     suspend fun replaceInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationGlobalConfigWithRawResponse(
         clientConfig: ClientConfig,
         integrationConfigurationId: String,
         resourceId: String,
         data: Map<String, Any>,
-        options: RequestOptions? = null
-    ): SdkResponse<Marketplace.ReplaceInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationGlobalConfigResponse> {
-        return SdkClient.request<Marketplace.ReplaceInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationGlobalConfigResponse>(
+        options: RequestOptions? = null,
+    ): SdkResponse<
+        Marketplace.ReplaceInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationGlobalConfigResponse
+    > {
+        return SdkClient.request<
+            Marketplace.ReplaceInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationGlobalConfigResponse
+        >(
             SdkClient.RequestSpec(
                 "PUT",
                 "/v1/installations" +
@@ -53,8 +58,9 @@ internal object MarketplaceReplaceInstallationsByExperimentationGlobalConfigOper
                     "/experimentation/global-config",
                 config = clientConfig,
                 body = SdkClient.bodyMap("data" to data),
-                operationId = "replaceInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationGlobalConfig",
-                options = options
+                operationId =
+                    "replaceInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationGlobalConfig",
+                options = options,
             )
         )
     }

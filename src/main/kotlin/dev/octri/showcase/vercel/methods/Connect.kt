@@ -27,9 +27,7 @@ import dev.octri.showcase.vercel.models.ListConnectorsSort
 import kotlinx.coroutines.flow.Flow
 
 object Connect {
-    data class GetConnectorTokenAuthorizationDetailsItem(
-        val type: String? = null
-    ) : SdkResource() {
+    data class GetConnectorTokenAuthorizationDetailsItem(val type: String? = null) : SdkResource() {
         @field:JsonAnySetter
         @get:JsonAnyGetter
         val additionalProperties: MutableMap<String, Any?> = linkedMapOf()
@@ -38,7 +36,7 @@ object Connect {
     data class GetConnectorTokenResponseConnector(
         val id: String,
         val type: String,
-        val uid: String
+        val uid: String,
     ) : SdkResource()
 
     data class GetConnectorTokenResponse(
@@ -47,26 +45,23 @@ object Connect {
         val token: String,
         val tokenId: String,
         /**
-         * Stable id correlating all tokens (including refreshes) back to the original authorization.
+         * Stable id correlating all tokens (including refreshes) back to the original
+         * authorization.
          */
         val authorizationId: String? = null,
         /**
-         * Claims extracted from the provider's tokens per the connector's `ForwardedClaims` allow-list. Currently
-         * sourced from the OIDC id_token only.
+         * Claims extracted from the provider's tokens per the connector's `ForwardedClaims`
+         * allow-list. Currently sourced from the OIDC id_token only.
          */
         val claims: Map<String, Any>? = null,
         val externalSubject: String? = null,
         val installationId: String? = null,
-        /**
-         * Driver-specific metadata (e.g., botUserId for Slack).
-         */
+        /** Driver-specific metadata (e.g., botUserId for Slack). */
         val metadata: Map<String, Any>? = null,
         val name: String? = null,
         val tenantId: String? = null,
-        /**
-         * Stable id that groups all tokens with the same parameters across refreshes.
-         */
-        val tokenGroupId: String? = null
+        /** Stable id that groups all tokens with the same parameters across refreshes. */
+        val tokenGroupId: String? = null,
     ) : SdkResource()
 
     data class CreateConnectorAuthorizationRequestAuthorizationDetailsItem(
@@ -79,36 +74,32 @@ object Connect {
 
     data class CreateConnectorAuthorizationRequestResponseConnector(
         /**
-         * Provider-facing display name when the connector type exposes one, falling back to the stored connector name.
+         * Provider-facing display name when the connector type exposes one, falling back to the
+         * stored connector name.
          */
         val displayName: String,
-        /**
-         * Client id (e.g. `scl_…`).
-         */
+        /** Client id (e.g. `scl_…`). */
         val id: String,
         /**
-         * The connector's own name: the operator-given client name, falling back to the client type's name for legacy
-         * rows without one.
+         * The connector's own name: the operator-given client name, falling back to the client
+         * type's name for legacy rows without one.
          */
         val name: String,
-        /**
-         * Client type (e.g. `oauth`, `salesforce`).
-         */
+        /** Client type (e.g. `oauth`, `salesforce`). */
         val type: String,
-        /**
-         * Client uid (e.g. `salesforce/my-org`).
-         */
+        /** Client uid (e.g. `salesforce/my-org`). */
         val uid: String,
         /**
-         * Resolved service id when known (e.g. `salesforce`), following the `stored.service ?? typeDef.service ??
-         * stored.type` convention.
+         * Resolved service id when known (e.g. `salesforce`), following the `stored.service ??
+         * typeDef.service ?? stored.type` convention.
          */
         val service: String? = null,
         /**
-         * Curated display name of the resolved service (e.g. "Salesforce"), present when the service is a known
-         * service. Suited for end-user surfaces like "Sign in with {serviceName}".
+         * Curated display name of the resolved service (e.g. "Salesforce"), present when the
+         * service is a known service. Suited for end-user surfaces like "Sign in with
+         * {serviceName}".
          */
-        val serviceName: String? = null
+        val serviceName: String? = null,
     ) : SdkResource()
 
     data class CreateConnectorAuthorizationRequestResponse(
@@ -117,13 +108,13 @@ object Connect {
         val request: String,
         val url: String,
         val verifier: String,
-        val deviceCode: String? = null
+        val deviceCode: String? = null,
     ) : SdkResource()
 
     /**
-     * Lists connectors that belong to a team and returns them in cursor-paginated pages. Use filters such as
-     * `projectId`, `type`, and `service` to narrow the results, and pass the returned `pagination.next` cursor to
-     * retrieve another page.
+     * Lists connectors that belong to a team and returns them in cursor-paginated pages. Use
+     * filters such as `projectId`, `type`, and `service` to narrow the results, and pass the
+     * returned `pagination.next` cursor to retrieve another page.
      */
     suspend fun listConnectors(
         clientConfig: ClientConfig,
@@ -136,7 +127,7 @@ object Connect {
         sort: ListConnectorsSort? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ConnectConnectorList =
         dev.octri.showcase.vercel.methods.ConnectListConnectorsOperation.listConnectors(
             clientConfig,
@@ -153,9 +144,9 @@ object Connect {
         )
 
     /**
-     * Lists connectors that belong to a team and returns them in cursor-paginated pages. Use filters such as
-     * `projectId`, `type`, and `service` to narrow the results, and pass the returned `pagination.next` cursor to
-     * retrieve another page.
+     * Lists connectors that belong to a team and returns them in cursor-paginated pages. Use
+     * filters such as `projectId`, `type`, and `service` to narrow the results, and pass the
+     * returned `pagination.next` cursor to retrieve another page.
      */
     suspend fun listConnectorsWithRawResponse(
         clientConfig: ClientConfig,
@@ -168,26 +159,27 @@ object Connect {
         sort: ListConnectorsSort? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ConnectConnectorList> =
-        dev.octri.showcase.vercel.methods.ConnectListConnectorsOperation.listConnectorsWithRawResponse(
-            clientConfig,
-            limit,
-            cursor,
-            projectId,
-            search,
-            type,
-            service,
-            sort,
-            teamId,
-            slug,
-            options,
-        )
+        dev.octri.showcase.vercel.methods.ConnectListConnectorsOperation
+            .listConnectorsWithRawResponse(
+                clientConfig,
+                limit,
+                cursor,
+                projectId,
+                search,
+                type,
+                service,
+                sort,
+                teamId,
+                slug,
+                options,
+            )
 
     /**
-     * Iterates through all pages: Lists connectors that belong to a team and returns them in cursor-paginated pages.
-     * Use filters such as `projectId`, `type`, and `service` to narrow the results, and pass the returned
-     * `pagination.next` cursor to retrieve another page.
+     * Iterates through all pages: Lists connectors that belong to a team and returns them in
+     * cursor-paginated pages. Use filters such as `projectId`, `type`, and `service` to narrow the
+     * results, and pass the returned `pagination.next` cursor to retrieve another page.
      */
     fun listConnectorsPaginated(
         clientConfig: ClientConfig,
@@ -200,7 +192,7 @@ object Connect {
         sort: ListConnectorsSort? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<ConnectConnector> =
         dev.octri.showcase.vercel.methods.ConnectListConnectorsOperation.listConnectorsPaginated(
             clientConfig,
@@ -217,9 +209,9 @@ object Connect {
         )
 
     /**
-     * Lists connectors that belong to a team and returns them in cursor-paginated pages. Use filters such as
-     * `projectId`, `type`, and `service` to narrow the results, and pass the returned `pagination.next` cursor to
-     * retrieve another page.
+     * Lists connectors that belong to a team and returns them in cursor-paginated pages. Use
+     * filters such as `projectId`, `type`, and `service` to narrow the results, and pass the
+     * returned `pagination.next` cursor to retrieve another page.
      */
     fun listConnectorsPages(
         clientConfig: ClientConfig,
@@ -232,7 +224,7 @@ object Connect {
         sort: ListConnectorsSort? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<ConnectConnectorList, ConnectConnector>> =
         dev.octri.showcase.vercel.methods.ConnectListConnectorsOperation.listConnectorsPages(
             clientConfig,
@@ -249,15 +241,16 @@ object Connect {
         )
 
     /**
-     * Retrieves a connector by its stable ID or team-scoped UID. Use a dashboard or team requester, or a deployment's
-     * project OIDC token; project requesters can read only connectors linked to their project and environment.
+     * Retrieves a connector by its stable ID or team-scoped UID. Use a dashboard or team requester,
+     * or a deployment's project OIDC token; project requesters can read only connectors linked to
+     * their project and environment.
      */
     suspend fun getConnector(
         clientConfig: ClientConfig,
         connector: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ConnectConnector =
         dev.octri.showcase.vercel.methods.ConnectGetConnectorOperation.getConnector(
             clientConfig,
@@ -268,15 +261,16 @@ object Connect {
         )
 
     /**
-     * Retrieves a connector by its stable ID or team-scoped UID. Use a dashboard or team requester, or a deployment's
-     * project OIDC token; project requesters can read only connectors linked to their project and environment.
+     * Retrieves a connector by its stable ID or team-scoped UID. Use a dashboard or team requester,
+     * or a deployment's project OIDC token; project requesters can read only connectors linked to
+     * their project and environment.
      */
     suspend fun getConnectorWithRawResponse(
         clientConfig: ClientConfig,
         connector: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ConnectConnector> =
         dev.octri.showcase.vercel.methods.ConnectGetConnectorOperation.getConnectorWithRawResponse(
             clientConfig,
@@ -287,15 +281,16 @@ object Connect {
         )
 
     /**
-     * Deletes a connector and its project connections and installation records. Use this operation when you want to
-     * remove the connector and its associated connections and installations from the team.
+     * Deletes a connector and its project connections and installation records. Use this operation
+     * when you want to remove the connector and its associated connections and installations from
+     * the team.
      */
     suspend fun deleteConnector(
         clientConfig: ClientConfig,
         connector: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit =
         dev.octri.showcase.vercel.methods.ConnectDeleteConnectorOperation.deleteConnector(
             clientConfig,
@@ -306,28 +301,31 @@ object Connect {
         )
 
     /**
-     * Deletes a connector and its project connections and installation records. Use this operation when you want to
-     * remove the connector and its associated connections and installations from the team.
+     * Deletes a connector and its project connections and installation records. Use this operation
+     * when you want to remove the connector and its associated connections and installations from
+     * the team.
      */
     suspend fun deleteConnectorWithRawResponse(
         clientConfig: ClientConfig,
         connector: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> =
-        dev.octri.showcase.vercel.methods.ConnectDeleteConnectorOperation.deleteConnectorWithRawResponse(
-            clientConfig,
-            connector,
-            teamId,
-            slug,
-            options,
-        )
+        dev.octri.showcase.vercel.methods.ConnectDeleteConnectorOperation
+            .deleteConnectorWithRawResponse(
+                clientConfig,
+                connector,
+                teamId,
+                slug,
+                options,
+            )
 
     /**
-     * Creates a connector with provider configuration or a service connection method, and can optionally link it to a
-     * project. Choose either full configuration with `type` or preset configuration with `service` and
-     * `connectionMethod`; supply `data` for the provider configuration.
+     * Creates a connector with provider configuration or a service connection method, and can
+     * optionally link it to a project. Choose either full configuration with `type` or preset
+     * configuration with `service` and `connectionMethod`; supply `data` for the provider
+     * configuration.
      */
     suspend fun createConnector(
         clientConfig: ClientConfig,
@@ -352,7 +350,7 @@ object Connect {
         triggerRegistrationInput: Map<String, Any>? = null,
         triggerDestination: ConnectCreateConnectorRequestTriggerDestination? = null,
         events: List<String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ConnectConnectorCreateResult =
         dev.octri.showcase.vercel.methods.ConnectCreateConnectorOperation.createConnector(
             clientConfig,
@@ -381,9 +379,10 @@ object Connect {
         )
 
     /**
-     * Creates a connector with provider configuration or a service connection method, and can optionally link it to a
-     * project. Choose either full configuration with `type` or preset configuration with `service` and
-     * `connectionMethod`; supply `data` for the provider configuration.
+     * Creates a connector with provider configuration or a service connection method, and can
+     * optionally link it to a project. Choose either full configuration with `type` or preset
+     * configuration with `service` and `connectionMethod`; supply `data` for the provider
+     * configuration.
      */
     suspend fun createConnectorWithRawResponse(
         clientConfig: ClientConfig,
@@ -408,38 +407,40 @@ object Connect {
         triggerRegistrationInput: Map<String, Any>? = null,
         triggerDestination: ConnectCreateConnectorRequestTriggerDestination? = null,
         events: List<String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ConnectConnectorCreateResult> =
-        dev.octri.showcase.vercel.methods.ConnectCreateConnectorOperation.createConnectorWithRawResponse(
-            clientConfig,
-            data,
-            teamId,
-            slug,
-            icon,
-            backgroundColor,
-            accentColor,
-            type,
-            service,
-            connectionMethod,
-            params,
-            target,
-            uid,
-            name,
-            projectId,
-            environments,
-            triggers,
-            triggerType,
-            triggerVerificationInput,
-            triggerRegistrationInput,
-            triggerDestination,
-            events,
-            options,
-        )
+        dev.octri.showcase.vercel.methods.ConnectCreateConnectorOperation
+            .createConnectorWithRawResponse(
+                clientConfig,
+                data,
+                teamId,
+                slug,
+                icon,
+                backgroundColor,
+                accentColor,
+                type,
+                service,
+                connectionMethod,
+                params,
+                target,
+                uid,
+                name,
+                projectId,
+                environments,
+                triggers,
+                triggerType,
+                triggerVerificationInput,
+                triggerRegistrationInput,
+                triggerDestination,
+                events,
+                options,
+            )
 
     /**
-     * Updates a connector and returns the connector with any service-side update signals you must handle. Supply at
-     * least one connector field to change; `teamId` and `slug` scope the request and cannot be sent together. Check the
-     * response for reconsent, reinstall, or external-service follow-up requirements.
+     * Updates a connector and returns the connector with any service-side update signals you must
+     * handle. Supply at least one connector field to change; `teamId` and `slug` scope the request
+     * and cannot be sent together. Check the response for reconsent, reinstall, or external-service
+     * follow-up requirements.
      */
     suspend fun updateConnector(
         clientConfig: ClientConfig,
@@ -456,7 +457,7 @@ object Connect {
         accentColor: String? = null,
         uid: String? = null,
         name: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ConnectConnectorUpdateResult =
         dev.octri.showcase.vercel.methods.ConnectUpdateConnectorOperation.updateConnector(
             clientConfig,
@@ -477,9 +478,10 @@ object Connect {
         )
 
     /**
-     * Updates a connector and returns the connector with any service-side update signals you must handle. Supply at
-     * least one connector field to change; `teamId` and `slug` scope the request and cannot be sent together. Check the
-     * response for reconsent, reinstall, or external-service follow-up requirements.
+     * Updates a connector and returns the connector with any service-side update signals you must
+     * handle. Supply at least one connector field to change; `teamId` and `slug` scope the request
+     * and cannot be sent together. Check the response for reconsent, reinstall, or external-service
+     * follow-up requirements.
      */
     suspend fun updateConnectorWithRawResponse(
         clientConfig: ClientConfig,
@@ -496,29 +498,31 @@ object Connect {
         accentColor: String? = null,
         uid: String? = null,
         name: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ConnectConnectorUpdateResult> =
-        dev.octri.showcase.vercel.methods.ConnectUpdateConnectorOperation.updateConnectorWithRawResponse(
-            clientConfig,
-            connector,
-            teamId,
-            slug,
-            triggers,
-            triggerVerificationInput,
-            triggerRegistrationInput,
-            events,
-            data,
-            icon,
-            backgroundColor,
-            accentColor,
-            uid,
-            name,
-            options,
-        )
+        dev.octri.showcase.vercel.methods.ConnectUpdateConnectorOperation
+            .updateConnectorWithRawResponse(
+                clientConfig,
+                connector,
+                teamId,
+                slug,
+                triggers,
+                triggerVerificationInput,
+                triggerRegistrationInput,
+                events,
+                data,
+                icon,
+                backgroundColor,
+                accentColor,
+                uid,
+                name,
+                options,
+            )
 
     /**
-     * Replaces the complete set of trigger destinations for a connector. Submit all destinations you want to retain in
-     * `destinations`; an empty array removes every destination, and the replacement can contain at most three entries.
+     * Replaces the complete set of trigger destinations for a connector. Submit all destinations
+     * you want to retain in `destinations`; an empty array removes every destination, and the
+     * replacement can contain at most three entries.
      */
     suspend fun replaceConnectorTriggerDestinations(
         clientConfig: ClientConfig,
@@ -526,20 +530,22 @@ object Connect {
         destinations: List<ConnectTriggerDestinationInput>,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ConnectConnector =
-        dev.octri.showcase.vercel.methods.ConnectReplaceConnectorTriggerDestinationsOperation.replaceConnectorTriggerDestinations(
-            clientConfig,
-            connector,
-            destinations,
-            teamId,
-            slug,
-            options,
-        )
+        dev.octri.showcase.vercel.methods.ConnectReplaceConnectorTriggerDestinationsOperation
+            .replaceConnectorTriggerDestinations(
+                clientConfig,
+                connector,
+                destinations,
+                teamId,
+                slug,
+                options,
+            )
 
     /**
-     * Replaces the complete set of trigger destinations for a connector. Submit all destinations you want to retain in
-     * `destinations`; an empty array removes every destination, and the replacement can contain at most three entries.
+     * Replaces the complete set of trigger destinations for a connector. Submit all destinations
+     * you want to retain in `destinations`; an empty array removes every destination, and the
+     * replacement can contain at most three entries.
      */
     suspend fun replaceConnectorTriggerDestinationsWithRawResponse(
         clientConfig: ClientConfig,
@@ -547,53 +553,57 @@ object Connect {
         destinations: List<ConnectTriggerDestinationInput>,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ConnectConnector> =
-        dev.octri.showcase.vercel.methods.ConnectReplaceConnectorTriggerDestinationsOperation.replaceConnectorTriggerDestinationsWithRawResponse(
-            clientConfig,
-            connector,
-            destinations,
-            teamId,
-            slug,
-            options,
-        )
+        dev.octri.showcase.vercel.methods.ConnectReplaceConnectorTriggerDestinationsOperation
+            .replaceConnectorTriggerDestinationsWithRawResponse(
+                clientConfig,
+                connector,
+                destinations,
+                teamId,
+                slug,
+                options,
+            )
 
     /**
-     * Disconnects a managed connector from its provider-side manager. Use this operation when you want the connector to
-     * stop being managed by that provider.
+     * Disconnects a managed connector from its provider-side manager. Use this operation when you
+     * want the connector to stop being managed by that provider.
      */
     suspend fun ejectManagedConnector(
         clientConfig: ClientConfig,
         connector: String,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ConnectConnector =
-        dev.octri.showcase.vercel.methods.ConnectEjectManagedConnectorOperation.ejectManagedConnector(
-            clientConfig,
-            connector,
-            slug,
-            options,
-        )
+        dev.octri.showcase.vercel.methods.ConnectEjectManagedConnectorOperation
+            .ejectManagedConnector(
+                clientConfig,
+                connector,
+                slug,
+                options,
+            )
 
     /**
-     * Disconnects a managed connector from its provider-side manager. Use this operation when you want the connector to
-     * stop being managed by that provider.
+     * Disconnects a managed connector from its provider-side manager. Use this operation when you
+     * want the connector to stop being managed by that provider.
      */
     suspend fun ejectManagedConnectorWithRawResponse(
         clientConfig: ClientConfig,
         connector: String,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ConnectConnector> =
-        dev.octri.showcase.vercel.methods.ConnectEjectManagedConnectorOperation.ejectManagedConnectorWithRawResponse(
-            clientConfig,
-            connector,
-            slug,
-            options,
-        )
+        dev.octri.showcase.vercel.methods.ConnectEjectManagedConnectorOperation
+            .ejectManagedConnectorWithRawResponse(
+                clientConfig,
+                connector,
+                slug,
+                options,
+            )
 
     /**
-     * List the projects connected to a connector and the environments where each connection is available.
+     * List the projects connected to a connector and the environments where each connection is
+     * available.
      */
     suspend fun listConnectorProjectConnections(
         clientConfig: ClientConfig,
@@ -602,20 +612,22 @@ object Connect {
         cursor: String? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ConnectConnectorProjectConnectionList =
-        dev.octri.showcase.vercel.methods.ConnectListConnectorProjectConnectionsOperation.listConnectorProjectConnections(
-            clientConfig,
-            connector,
-            limit,
-            cursor,
-            teamId,
-            slug,
-            options,
-        )
+        dev.octri.showcase.vercel.methods.ConnectListConnectorProjectConnectionsOperation
+            .listConnectorProjectConnections(
+                clientConfig,
+                connector,
+                limit,
+                cursor,
+                teamId,
+                slug,
+                options,
+            )
 
     /**
-     * List the projects connected to a connector and the environments where each connection is available.
+     * List the projects connected to a connector and the environments where each connection is
+     * available.
      */
     suspend fun listConnectorProjectConnectionsWithRawResponse(
         clientConfig: ClientConfig,
@@ -624,21 +636,22 @@ object Connect {
         cursor: String? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ConnectConnectorProjectConnectionList> =
-        dev.octri.showcase.vercel.methods.ConnectListConnectorProjectConnectionsOperation.listConnectorProjectConnectionsWithRawResponse(
-            clientConfig,
-            connector,
-            limit,
-            cursor,
-            teamId,
-            slug,
-            options,
-        )
+        dev.octri.showcase.vercel.methods.ConnectListConnectorProjectConnectionsOperation
+            .listConnectorProjectConnectionsWithRawResponse(
+                clientConfig,
+                connector,
+                limit,
+                cursor,
+                teamId,
+                slug,
+                options,
+            )
 
     /**
-     * Iterates through all pages: List the projects connected to a connector and the environments where each connection
-     * is available.
+     * Iterates through all pages: List the projects connected to a connector and the environments
+     * where each connection is available.
      */
     fun listConnectorProjectConnectionsPaginated(
         clientConfig: ClientConfig,
@@ -647,20 +660,22 @@ object Connect {
         cursor: String? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<ConnectProjectConnection> =
-        dev.octri.showcase.vercel.methods.ConnectListConnectorProjectConnectionsOperation.listConnectorProjectConnectionsPaginated(
-            clientConfig,
-            connector,
-            limit,
-            cursor,
-            teamId,
-            slug,
-            options,
-        )
+        dev.octri.showcase.vercel.methods.ConnectListConnectorProjectConnectionsOperation
+            .listConnectorProjectConnectionsPaginated(
+                clientConfig,
+                connector,
+                limit,
+                cursor,
+                teamId,
+                slug,
+                options,
+            )
 
     /**
-     * List the projects connected to a connector and the environments where each connection is available.
+     * List the projects connected to a connector and the environments where each connection is
+     * available.
      */
     fun listConnectorProjectConnectionsPages(
         clientConfig: ClientConfig,
@@ -669,60 +684,60 @@ object Connect {
         cursor: String? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<ConnectConnectorProjectConnectionList, ConnectProjectConnection>> =
-        dev.octri.showcase.vercel.methods.ConnectListConnectorProjectConnectionsOperation.listConnectorProjectConnectionsPages(
-            clientConfig,
-            connector,
-            limit,
-            cursor,
-            teamId,
-            slug,
-            options,
-        )
+        dev.octri.showcase.vercel.methods.ConnectListConnectorProjectConnectionsOperation
+            .listConnectorProjectConnectionsPages(
+                clientConfig,
+                connector,
+                limit,
+                cursor,
+                teamId,
+                slug,
+                options,
+            )
 
-    /**
-     * Get the configuration that connects a connector to a project.
-     */
+    /** Get the configuration that connects a connector to a project. */
     suspend fun getConnectorProjectConnection(
         clientConfig: ClientConfig,
         connector: String,
         projectId: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ConnectProjectConnection =
-        dev.octri.showcase.vercel.methods.ConnectGetConnectorProjectConnectionOperation.getConnectorProjectConnection(
-            clientConfig,
-            connector,
-            projectId,
-            teamId,
-            slug,
-            options,
-        )
+        dev.octri.showcase.vercel.methods.ConnectGetConnectorProjectConnectionOperation
+            .getConnectorProjectConnection(
+                clientConfig,
+                connector,
+                projectId,
+                teamId,
+                slug,
+                options,
+            )
 
-    /**
-     * Get the configuration that connects a connector to a project.
-     */
+    /** Get the configuration that connects a connector to a project. */
     suspend fun getConnectorProjectConnectionWithRawResponse(
         clientConfig: ClientConfig,
         connector: String,
         projectId: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ConnectProjectConnection> =
-        dev.octri.showcase.vercel.methods.ConnectGetConnectorProjectConnectionOperation.getConnectorProjectConnectionWithRawResponse(
-            clientConfig,
-            connector,
-            projectId,
-            teamId,
-            slug,
-            options,
-        )
+        dev.octri.showcase.vercel.methods.ConnectGetConnectorProjectConnectionOperation
+            .getConnectorProjectConnectionWithRawResponse(
+                clientConfig,
+                connector,
+                projectId,
+                teamId,
+                slug,
+                options,
+            )
 
     /**
-     * Connect a connector to a project, or replace the environments on an existing project connection.
+     * Connect a connector to a project, or replace the environments on an existing project
+     * connection.
      */
     suspend fun upsertConnectorProjectConnection(
         clientConfig: ClientConfig,
@@ -731,20 +746,22 @@ object Connect {
         environments: List<String>,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ConnectProjectConnection =
-        dev.octri.showcase.vercel.methods.ConnectUpsertConnectorProjectConnectionOperation.upsertConnectorProjectConnection(
-            clientConfig,
-            connector,
-            projectId,
-            environments,
-            teamId,
-            slug,
-            options,
-        )
+        dev.octri.showcase.vercel.methods.ConnectUpsertConnectorProjectConnectionOperation
+            .upsertConnectorProjectConnection(
+                clientConfig,
+                connector,
+                projectId,
+                environments,
+                teamId,
+                slug,
+                options,
+            )
 
     /**
-     * Connect a connector to a project, or replace the environments on an existing project connection.
+     * Connect a connector to a project, or replace the environments on an existing project
+     * connection.
      */
     suspend fun upsertConnectorProjectConnectionWithRawResponse(
         clientConfig: ClientConfig,
@@ -753,22 +770,24 @@ object Connect {
         environments: List<String>,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ConnectProjectConnection> =
-        dev.octri.showcase.vercel.methods.ConnectUpsertConnectorProjectConnectionOperation.upsertConnectorProjectConnectionWithRawResponse(
-            clientConfig,
-            connector,
-            projectId,
-            environments,
-            teamId,
-            slug,
-            options,
-        )
+        dev.octri.showcase.vercel.methods.ConnectUpsertConnectorProjectConnectionOperation
+            .upsertConnectorProjectConnectionWithRawResponse(
+                clientConfig,
+                connector,
+                projectId,
+                environments,
+                teamId,
+                slug,
+                options,
+            )
 
     /**
-     * Deletes the connection between a connector and a project. Supply the connector identifier or URL-encoded
-     * team-scoped UID in `connector` and the Vercel project ID in `projectId`. Use `teamId` or `slug` to select a team
-     * when the token or authenticated user's default team should not be used.
+     * Deletes the connection between a connector and a project. Supply the connector identifier or
+     * URL-encoded team-scoped UID in `connector` and the Vercel project ID in `projectId`. Use
+     * `teamId` or `slug` to select a team when the token or authenticated user's default team
+     * should not be used.
      */
     suspend fun deleteConnectorProjectConnection(
         clientConfig: ClientConfig,
@@ -776,21 +795,23 @@ object Connect {
         projectId: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit =
-        dev.octri.showcase.vercel.methods.ConnectDeleteConnectorProjectConnectionOperation.deleteConnectorProjectConnection(
-            clientConfig,
-            connector,
-            projectId,
-            teamId,
-            slug,
-            options,
-        )
+        dev.octri.showcase.vercel.methods.ConnectDeleteConnectorProjectConnectionOperation
+            .deleteConnectorProjectConnection(
+                clientConfig,
+                connector,
+                projectId,
+                teamId,
+                slug,
+                options,
+            )
 
     /**
-     * Deletes the connection between a connector and a project. Supply the connector identifier or URL-encoded
-     * team-scoped UID in `connector` and the Vercel project ID in `projectId`. Use `teamId` or `slug` to select a team
-     * when the token or authenticated user's default team should not be used.
+     * Deletes the connection between a connector and a project. Supply the connector identifier or
+     * URL-encoded team-scoped UID in `connector` and the Vercel project ID in `projectId`. Use
+     * `teamId` or `slug` to select a team when the token or authenticated user's default team
+     * should not be used.
      */
     suspend fun deleteConnectorProjectConnectionWithRawResponse(
         clientConfig: ClientConfig,
@@ -798,19 +819,21 @@ object Connect {
         projectId: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> =
-        dev.octri.showcase.vercel.methods.ConnectDeleteConnectorProjectConnectionOperation.deleteConnectorProjectConnectionWithRawResponse(
-            clientConfig,
-            connector,
-            projectId,
-            teamId,
-            slug,
-            options,
-        )
+        dev.octri.showcase.vercel.methods.ConnectDeleteConnectorProjectConnectionOperation
+            .deleteConnectorProjectConnectionWithRawResponse(
+                clientConfig,
+                connector,
+                projectId,
+                teamId,
+                slug,
+                options,
+            )
 
     /**
-     * List the connectors connected to a project and the environments where each connection is available.
+     * List the connectors connected to a project and the environments where each connection is
+     * available.
      */
     suspend fun listProjectConnectorConnections(
         clientConfig: ClientConfig,
@@ -819,20 +842,22 @@ object Connect {
         cursor: String? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ConnectProjectConnectorConnectionList =
-        dev.octri.showcase.vercel.methods.ConnectListProjectConnectorConnectionsOperation.listProjectConnectorConnections(
-            clientConfig,
-            projectId,
-            limit,
-            cursor,
-            teamId,
-            slug,
-            options,
-        )
+        dev.octri.showcase.vercel.methods.ConnectListProjectConnectorConnectionsOperation
+            .listProjectConnectorConnections(
+                clientConfig,
+                projectId,
+                limit,
+                cursor,
+                teamId,
+                slug,
+                options,
+            )
 
     /**
-     * List the connectors connected to a project and the environments where each connection is available.
+     * List the connectors connected to a project and the environments where each connection is
+     * available.
      */
     suspend fun listProjectConnectorConnectionsWithRawResponse(
         clientConfig: ClientConfig,
@@ -841,21 +866,22 @@ object Connect {
         cursor: String? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ConnectProjectConnectorConnectionList> =
-        dev.octri.showcase.vercel.methods.ConnectListProjectConnectorConnectionsOperation.listProjectConnectorConnectionsWithRawResponse(
-            clientConfig,
-            projectId,
-            limit,
-            cursor,
-            teamId,
-            slug,
-            options,
-        )
+        dev.octri.showcase.vercel.methods.ConnectListProjectConnectorConnectionsOperation
+            .listProjectConnectorConnectionsWithRawResponse(
+                clientConfig,
+                projectId,
+                limit,
+                cursor,
+                teamId,
+                slug,
+                options,
+            )
 
     /**
-     * Iterates through all pages: List the connectors connected to a project and the environments where each connection
-     * is available.
+     * Iterates through all pages: List the connectors connected to a project and the environments
+     * where each connection is available.
      */
     fun listProjectConnectorConnectionsPaginated(
         clientConfig: ClientConfig,
@@ -864,20 +890,22 @@ object Connect {
         cursor: String? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<ConnectProjectConnection> =
-        dev.octri.showcase.vercel.methods.ConnectListProjectConnectorConnectionsOperation.listProjectConnectorConnectionsPaginated(
-            clientConfig,
-            projectId,
-            limit,
-            cursor,
-            teamId,
-            slug,
-            options,
-        )
+        dev.octri.showcase.vercel.methods.ConnectListProjectConnectorConnectionsOperation
+            .listProjectConnectorConnectionsPaginated(
+                clientConfig,
+                projectId,
+                limit,
+                cursor,
+                teamId,
+                slug,
+                options,
+            )
 
     /**
-     * List the connectors connected to a project and the environments where each connection is available.
+     * List the connectors connected to a project and the environments where each connection is
+     * available.
      */
     fun listProjectConnectorConnectionsPages(
         clientConfig: ClientConfig,
@@ -886,22 +914,24 @@ object Connect {
         cursor: String? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<ConnectProjectConnectorConnectionList, ConnectProjectConnection>> =
-        dev.octri.showcase.vercel.methods.ConnectListProjectConnectorConnectionsOperation.listProjectConnectorConnectionsPages(
-            clientConfig,
-            projectId,
-            limit,
-            cursor,
-            teamId,
-            slug,
-            options,
-        )
+        dev.octri.showcase.vercel.methods.ConnectListProjectConnectorConnectionsOperation
+            .listProjectConnectorConnectionsPages(
+                clientConfig,
+                projectId,
+                limit,
+                cursor,
+                teamId,
+                slug,
+                options,
+            )
 
     /**
-     * Retrieves an access token for a connector, scoped to the authenticated user or another subject specified in the
-     * request body. Supply the connector identifier in the path and optionally provide token settings such as `scopes`,
-     * `resources`, or `audience`. Use the returned token and expiration details to access the connector.
+     * Retrieves an access token for a connector, scoped to the authenticated user or another
+     * subject specified in the request body. Supply the connector identifier in the path and
+     * optionally provide token settings such as `scopes`, `resources`, or `audience`. Use the
+     * returned token and expiration details to access the connector.
      */
     suspend fun getConnectorToken(
         clientConfig: ClientConfig,
@@ -913,7 +943,7 @@ object Connect {
         resources: List<String>? = null,
         authorizationDetails: List<GetConnectorTokenAuthorizationDetailsItem>? = null,
         validityBufferMs: Double? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): GetConnectorTokenResponse =
         dev.octri.showcase.vercel.methods.ConnectGetConnectorTokenOperation.getConnectorToken(
             clientConfig,
@@ -929,9 +959,10 @@ object Connect {
         )
 
     /**
-     * Retrieves an access token for a connector, scoped to the authenticated user or another subject specified in the
-     * request body. Supply the connector identifier in the path and optionally provide token settings such as `scopes`,
-     * `resources`, or `audience`. Use the returned token and expiration details to access the connector.
+     * Retrieves an access token for a connector, scoped to the authenticated user or another
+     * subject specified in the request body. Supply the connector identifier in the path and
+     * optionally provide token settings such as `scopes`, `resources`, or `audience`. Use the
+     * returned token and expiration details to access the connector.
      */
     suspend fun getConnectorTokenWithRawResponse(
         clientConfig: ClientConfig,
@@ -943,25 +974,27 @@ object Connect {
         resources: List<String>? = null,
         authorizationDetails: List<GetConnectorTokenAuthorizationDetailsItem>? = null,
         validityBufferMs: Double? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<GetConnectorTokenResponse> =
-        dev.octri.showcase.vercel.methods.ConnectGetConnectorTokenOperation.getConnectorTokenWithRawResponse(
-            clientConfig,
-            connector,
-            subject,
-            installationId,
-            audience,
-            scopes,
-            resources,
-            authorizationDetails,
-            validityBufferMs,
-            options,
-        )
+        dev.octri.showcase.vercel.methods.ConnectGetConnectorTokenOperation
+            .getConnectorTokenWithRawResponse(
+                clientConfig,
+                connector,
+                subject,
+                installationId,
+                audience,
+                scopes,
+                resources,
+                authorizationDetails,
+                validityBufferMs,
+                options,
+            )
 
     /**
-     * Creates an authorization request for a connector and returns the URL and verifier details needed to complete the
-     * authorization flow. Supply the connector identifier and, if needed, settings such as `subject`, `scopes`,
-     * `returnUrl`, or `deviceCode`. Use the returned `url` and `verifier` to continue the connector authorization flow.
+     * Creates an authorization request for a connector and returns the URL and verifier details
+     * needed to complete the authorization flow. Supply the connector identifier and, if needed,
+     * settings such as `subject`, `scopes`, `returnUrl`, or `deviceCode`. Use the returned `url`
+     * and `verifier` to continue the connector authorization flow.
      */
     suspend fun createConnectorAuthorizationRequest(
         clientConfig: ClientConfig,
@@ -971,7 +1004,8 @@ object Connect {
         audience: List<String>? = null,
         scopes: List<String>? = null,
         resources: List<String>? = null,
-        authorizationDetails: List<CreateConnectorAuthorizationRequestAuthorizationDetailsItem>? = null,
+        authorizationDetails: List<CreateConnectorAuthorizationRequestAuthorizationDetailsItem>? =
+            null,
         validityBufferMs: Double? = null,
         returnUrl: String? = null,
         webhook: String? = null,
@@ -979,31 +1013,33 @@ object Connect {
         deviceCode: Boolean? = null,
         expiresInMs: Double? = null,
         additionalParams: Map<String, String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CreateConnectorAuthorizationRequestResponse =
-        dev.octri.showcase.vercel.methods.ConnectCreateConnectorAuthorizationRequestOperation.createConnectorAuthorizationRequest(
-            clientConfig,
-            connector,
-            subject,
-            installationId,
-            audience,
-            scopes,
-            resources,
-            authorizationDetails,
-            validityBufferMs,
-            returnUrl,
-            webhook,
-            prompt,
-            deviceCode,
-            expiresInMs,
-            additionalParams,
-            options,
-        )
+        dev.octri.showcase.vercel.methods.ConnectCreateConnectorAuthorizationRequestOperation
+            .createConnectorAuthorizationRequest(
+                clientConfig,
+                connector,
+                subject,
+                installationId,
+                audience,
+                scopes,
+                resources,
+                authorizationDetails,
+                validityBufferMs,
+                returnUrl,
+                webhook,
+                prompt,
+                deviceCode,
+                expiresInMs,
+                additionalParams,
+                options,
+            )
 
     /**
-     * Creates an authorization request for a connector and returns the URL and verifier details needed to complete the
-     * authorization flow. Supply the connector identifier and, if needed, settings such as `subject`, `scopes`,
-     * `returnUrl`, or `deviceCode`. Use the returned `url` and `verifier` to continue the connector authorization flow.
+     * Creates an authorization request for a connector and returns the URL and verifier details
+     * needed to complete the authorization flow. Supply the connector identifier and, if needed,
+     * settings such as `subject`, `scopes`, `returnUrl`, or `deviceCode`. Use the returned `url`
+     * and `verifier` to continue the connector authorization flow.
      */
     suspend fun createConnectorAuthorizationRequestWithRawResponse(
         clientConfig: ClientConfig,
@@ -1013,7 +1049,8 @@ object Connect {
         audience: List<String>? = null,
         scopes: List<String>? = null,
         resources: List<String>? = null,
-        authorizationDetails: List<CreateConnectorAuthorizationRequestAuthorizationDetailsItem>? = null,
+        authorizationDetails: List<CreateConnectorAuthorizationRequestAuthorizationDetailsItem>? =
+            null,
         validityBufferMs: Double? = null,
         returnUrl: String? = null,
         webhook: String? = null,
@@ -1021,24 +1058,25 @@ object Connect {
         deviceCode: Boolean? = null,
         expiresInMs: Double? = null,
         additionalParams: Map<String, String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<CreateConnectorAuthorizationRequestResponse> =
-        dev.octri.showcase.vercel.methods.ConnectCreateConnectorAuthorizationRequestOperation.createConnectorAuthorizationRequestWithRawResponse(
-            clientConfig,
-            connector,
-            subject,
-            installationId,
-            audience,
-            scopes,
-            resources,
-            authorizationDetails,
-            validityBufferMs,
-            returnUrl,
-            webhook,
-            prompt,
-            deviceCode,
-            expiresInMs,
-            additionalParams,
-            options,
-        )
+        dev.octri.showcase.vercel.methods.ConnectCreateConnectorAuthorizationRequestOperation
+            .createConnectorAuthorizationRequestWithRawResponse(
+                clientConfig,
+                connector,
+                subject,
+                installationId,
+                audience,
+                scopes,
+                resources,
+                authorizationDetails,
+                validityBufferMs,
+                returnUrl,
+                webhook,
+                prompt,
+                deviceCode,
+                expiresInMs,
+                additionalParams,
+                options,
+            )
 }

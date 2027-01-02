@@ -10,9 +10,10 @@ import dev.octri.showcase.vercel.SdkResponse
 
 internal object ProjectsRequestRollbackOperation {
     /**
-     * Requests a rollback that points production traffic to a previous production deployment. Use `projectId` to
-     * identify the project and `deploymentId` to select the deployment to roll back to; optionally provide
-     * `description` to record the reason. A successful response confirms that the rollback request was created.
+     * Requests a rollback that points production traffic to a previous production deployment. Use
+     * `projectId` to identify the project and `deploymentId` to select the deployment to roll back
+     * to; optionally provide `description` to record the reason. A successful response confirms
+     * that the rollback request was created.
      *
      * Allows users to rollback to a deployment.
      *
@@ -28,20 +29,24 @@ internal object ProjectsRequestRollbackOperation {
         description: String? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return requestRollbackWithRawResponse(
-            clientConfig,
-            projectId,
-            deploymentId,
-            description,
-            teamId,
-            slug,
-            options
-        ).data
+                clientConfig,
+                projectId,
+                deploymentId,
+                description,
+                teamId,
+                slug,
+                options,
+            )
+            .data
     }
 
-    /** [requestRollback], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [requestRollback], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun requestRollbackWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String,
@@ -49,7 +54,7 @@ internal object ProjectsRequestRollbackOperation {
         description: String? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -57,14 +62,15 @@ internal object ProjectsRequestRollbackOperation {
                 "/v1/projects/${SdkClient.encodePathSegment(projectId, name = "projectId")}" +
                     "/rollback/${SdkClient.encodePathSegment(deploymentId, name = "deploymentId")}",
                 config = clientConfig,
-                query = mapOf(
-                    "description" to SdkClient.queryValue(description),
-                    "teamId" to SdkClient.queryValue(teamId),
-                    "slug" to SdkClient.queryValue(slug)
-                ),
+                query =
+                    mapOf(
+                        "description" to SdkClient.queryValue(description),
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
                 operationId = "requestRollback",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
-                options = options
+                options = options,
             )
         )
     }
@@ -72,8 +78,9 @@ internal object ProjectsRequestRollbackOperation {
 
 internal object ProjectsUpdateProjectsRollbackDescriptionOperation {
     /**
-     * Updates the reason recorded for a project rollback without changing its status. Supply the `description` field in
-     * the request body and identify the project and deployment in the path. The request body is optional.
+     * Updates the reason recorded for a project rollback without changing its status. Supply the
+     * `description` field in the request body and identify the project and deployment in the path.
+     * The request body is optional.
      *
      * Updates the reason for a rollback, without changing the rollback status itself.
      *
@@ -84,27 +91,28 @@ internal object ProjectsUpdateProjectsRollbackDescriptionOperation {
         projectId: String,
         deploymentId: String,
         description: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return updateProjectsRollbackDescriptionWithRawResponse(
-            clientConfig,
-            projectId,
-            deploymentId,
-            description,
-            options
-        ).data
+                clientConfig,
+                projectId,
+                deploymentId,
+                description,
+                options,
+            )
+            .data
     }
 
     /**
-     * [updateProjectsRollbackDescription], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [updateProjectsRollbackDescription], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun updateProjectsRollbackDescriptionWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String,
         deploymentId: String,
         description: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -116,7 +124,7 @@ internal object ProjectsUpdateProjectsRollbackDescriptionOperation {
                 body = SdkClient.bodyMap("description" to SdkClient.omitIfNull(description)),
                 operationId = "updateProjectsRollbackDescription",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
-                options = options
+                options = options,
             )
         )
     }

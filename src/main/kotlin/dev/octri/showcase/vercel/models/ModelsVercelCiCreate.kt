@@ -7,7 +7,7 @@ import dev.octri.showcase.vercel.SdkResource
 
 data class CreateVercelCiTaskAnalysisInternalServerErrorError(
     val code: String,
-    val message: String
+    val message: String,
 ) : SdkResource()
 
 data class CreateVercelCiTaskAnalysisInternalServerError(
@@ -16,7 +16,7 @@ data class CreateVercelCiTaskAnalysisInternalServerError(
 
 data class CreateVercelCiTaskAnalysisPermissionDeniedErrorError(
     val code: String,
-    val message: String
+    val message: String,
 ) : SdkResource()
 
 data class CreateVercelCiTaskAnalysisPermissionDeniedError(
@@ -27,7 +27,7 @@ data class CreateVercelCiTaskAnalysisRateLimitErrorError(
     val code: String,
     val name: String,
     val message: String,
-    val limit: Double
+    val limit: Double,
 ) : SdkResource()
 
 data class CreateVercelCiTaskAnalysisRateLimitError(
@@ -36,7 +36,7 @@ data class CreateVercelCiTaskAnalysisRateLimitError(
 
 data class CreateVercelCiTaskAnalysisUnauthorizedErrorError(
     val code: String,
-    val message: String
+    val message: String,
 ) : SdkResource()
 
 data class CreateVercelCiTaskAnalysisUnauthorizedError(
@@ -45,7 +45,7 @@ data class CreateVercelCiTaskAnalysisUnauthorizedError(
 
 data class CreateVercelCiTaskConfigurationPullRequestInternalServerErrorError(
     val code: String,
-    val message: String
+    val message: String,
 ) : SdkResource()
 
 data class CreateVercelCiTaskConfigurationPullRequestInternalServerError(
@@ -54,7 +54,7 @@ data class CreateVercelCiTaskConfigurationPullRequestInternalServerError(
 
 data class CreateVercelCiTaskConfigurationPullRequestPermissionDeniedErrorError(
     val code: String,
-    val message: String
+    val message: String,
 ) : SdkResource()
 
 data class CreateVercelCiTaskConfigurationPullRequestPermissionDeniedError(
@@ -65,7 +65,7 @@ data class CreateVercelCiTaskConfigurationPullRequestRateLimitErrorError(
     val code: String,
     val name: String,
     val message: String,
-    val limit: Double
+    val limit: Double,
 ) : SdkResource()
 
 data class CreateVercelCiTaskConfigurationPullRequestRateLimitError(
@@ -74,7 +74,7 @@ data class CreateVercelCiTaskConfigurationPullRequestRateLimitError(
 
 data class CreateVercelCiTaskConfigurationPullRequestUnauthorizedErrorError(
     val code: String,
-    val message: String
+    val message: String,
 ) : SdkResource()
 
 data class CreateVercelCiTaskConfigurationPullRequestUnauthorizedError(

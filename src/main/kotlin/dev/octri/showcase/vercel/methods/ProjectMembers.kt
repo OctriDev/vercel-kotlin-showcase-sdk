@@ -14,29 +14,22 @@ import dev.octri.showcase.vercel.models.GetProjectMembersResponse
 
 object ProjectMembers {
 
-    /**
-     * Responds with the project ID on success.
-     */
-    data class AddProjectMemberResponse(
-        val id: String
-    ) : SdkResource()
+    /** Responds with the project ID on success. */
+    data class AddProjectMemberResponse(val id: String) : SdkResource()
 
-    data class RemoveProjectMemberResponse(
-        val id: String
-    ) : SdkResource()
+    data class RemoveProjectMemberResponse(val id: String) : SdkResource()
 
     /**
-     * Lists members of a project, with pagination and optional filtering by addition time or member details. Use
-     * `limit` to control the number of members returned and `search` to match names, usernames, or email addresses.
+     * Lists members of a project, with pagination and optional filtering by addition time or member
+     * details. Use `limit` to control the number of members returned and `search` to match names,
+     * usernames, or email addresses.
      *
      * Lists all members of a project.
      *
      * @param idOrName The ID or name of the Project.
      * @param limit Limit how many project members should be returned
-     * @param since Timestamp in milliseconds to only include members added since
-     *   then.
-     * @param until Timestamp in milliseconds to only include members added until
-     *   then.
+     * @param since Timestamp in milliseconds to only include members added since then.
+     * @param until Timestamp in milliseconds to only include members added until then.
      * @param search Search project members by their name, username, and email.
      * @param teamId The Team identifier to perform the request on behalf of.
      * @param slug The Team slug to perform the request on behalf of.
@@ -50,22 +43,26 @@ object ProjectMembers {
         search: String? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): GetProjectMembersResponse {
         return getProjectMembersWithRawResponse(
-            clientConfig,
-            idOrName,
-            limit,
-            since,
-            until,
-            search,
-            teamId,
-            slug,
-            options
-        ).data
+                clientConfig,
+                idOrName,
+                limit,
+                since,
+                until,
+                search,
+                teamId,
+                slug,
+                options,
+            )
+            .data
     }
 
-    /** [getProjectMembers], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [getProjectMembers], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun getProjectMembersWithRawResponse(
         clientConfig: ClientConfig,
         idOrName: String,
@@ -75,7 +72,7 @@ object ProjectMembers {
         search: String? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<GetProjectMembersResponse> {
         if (limit != null) {
             Validation.validateRange("limit", limit, Validation.RangeOpts(min = 1.0, max = 100.0))
@@ -86,23 +83,24 @@ object ProjectMembers {
                 "GET",
                 "/v1/projects/${SdkClient.encodePathSegment(idOrName, name = "idOrName")}/members",
                 config = clientConfig,
-                query = mapOf(
-                    "limit" to SdkClient.queryValue(limit),
-                    "since" to SdkClient.queryValue(since),
-                    "until" to SdkClient.queryValue(until),
-                    "search" to SdkClient.queryValue(search),
-                    "teamId" to SdkClient.queryValue(teamId),
-                    "slug" to SdkClient.queryValue(slug)
-                ),
+                query =
+                    mapOf(
+                        "limit" to SdkClient.queryValue(limit),
+                        "since" to SdkClient.queryValue(since),
+                        "until" to SdkClient.queryValue(until),
+                        "search" to SdkClient.queryValue(search),
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
                 operationId = "getProjectMembers",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Adds a member to a project with a specified project role. Identify the member by `uid`, `username`, or `email`,
-     * and choose one of the supported roles.
+     * Adds a member to a project with a specified project role. Identify the member by `uid`,
+     * `username`, or `email`, and choose one of the supported roles.
      *
      * Adds a new member to the project.
      *
@@ -111,10 +109,8 @@ object ProjectMembers {
      * @param teamId The Team identifier to perform the request on behalf of.
      * @param slug The Team slug to perform the request on behalf of.
      * @param uid The ID of the team member that should be added to this project.
-     * @param username The username of the team member that should be added to this
-     *   project.
-     * @param email The email of the team member that should be added to this
-     *   project.
+     * @param username The username of the team member that should be added to this project.
+     * @param email The email of the team member that should be added to this project.
      */
     suspend fun addProjectMember(
         clientConfig: ClientConfig,
@@ -125,22 +121,26 @@ object ProjectMembers {
         uid: String? = null,
         username: String? = null,
         email: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): AddProjectMemberResponse {
         return addProjectMemberWithRawResponse(
-            clientConfig,
-            idOrName,
-            role,
-            teamId,
-            slug,
-            uid,
-            username,
-            email,
-            options
-        ).data
+                clientConfig,
+                idOrName,
+                role,
+                teamId,
+                slug,
+                uid,
+                username,
+                email,
+                options,
+            )
+            .data
     }
 
-    /** [addProjectMember], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [addProjectMember], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun addProjectMemberWithRawResponse(
         clientConfig: ClientConfig,
         idOrName: String,
@@ -150,7 +150,7 @@ object ProjectMembers {
         uid: String? = null,
         username: String? = null,
         email: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<AddProjectMemberResponse> {
         if (uid != null) {
             Validation.validateLength("uid", uid, Validation.LengthOpts(max = 256))
@@ -169,22 +169,27 @@ object ProjectMembers {
                 "POST",
                 "/v1/projects/${SdkClient.encodePathSegment(idOrName, name = "idOrName")}/members",
                 config = clientConfig,
-                query = mapOf("teamId" to SdkClient.queryValue(teamId), "slug" to SdkClient.queryValue(slug)),
-                body = SdkClient.bodyMap(
-                    "role" to role,
-                    "uid" to SdkClient.omitIfNull(uid),
-                    "username" to SdkClient.omitIfNull(username),
-                    "email" to SdkClient.omitIfNull(email)
-                ),
+                query =
+                    mapOf(
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
+                body =
+                    SdkClient.bodyMap(
+                        "role" to role,
+                        "uid" to SdkClient.omitIfNull(uid),
+                        "username" to SdkClient.omitIfNull(username),
+                        "email" to SdkClient.omitIfNull(email),
+                    ),
                 operationId = "addProjectMember",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Removes a member from a specific project. Use `idOrName` to identify the project and `uid` to identify the member
-     * to remove. The response includes the project identifier.
+     * Removes a member from a specific project. Use `idOrName` to identify the project and `uid` to
+     * identify the member to remove. The response includes the project identifier.
      *
      * Remove a member from a specific project
      *
@@ -199,19 +204,30 @@ object ProjectMembers {
         uid: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): RemoveProjectMemberResponse {
-        return removeProjectMemberWithRawResponse(clientConfig, idOrName, uid, teamId, slug, options).data
+        return removeProjectMemberWithRawResponse(
+                clientConfig,
+                idOrName,
+                uid,
+                teamId,
+                slug,
+                options,
+            )
+            .data
     }
 
-    /** [removeProjectMember], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [removeProjectMember], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun removeProjectMemberWithRawResponse(
         clientConfig: ClientConfig,
         idOrName: String,
         uid: String,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<RemoveProjectMemberResponse> {
         return SdkClient.request<RemoveProjectMemberResponse>(
             SdkClient.RequestSpec(
@@ -219,11 +235,14 @@ object ProjectMembers {
                 "/v1/projects/${SdkClient.encodePathSegment(idOrName, name = "idOrName")}/members" +
                     "/${SdkClient.encodePathSegment(uid, name = "uid")}",
                 config = clientConfig,
-                query = mapOf("teamId" to SdkClient.queryValue(teamId), "slug" to SdkClient.queryValue(slug)),
+                query =
+                    mapOf(
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
                 operationId = "removeProjectMember",
-                options = options
+                options = options,
             )
         )
     }
-
 }

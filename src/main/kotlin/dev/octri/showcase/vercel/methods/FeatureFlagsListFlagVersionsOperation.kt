@@ -11,9 +11,9 @@ import dev.octri.showcase.vercel.Validation
 
 internal object FeatureFlagsListFlagVersionsOperation {
     /**
-     * Lists the versions recorded for a feature flag in a project. Use `cursor` to continue through the results and
-     * `environment` to filter versions by environment. The response includes pagination information alongside the
-     * version records.
+     * Lists the versions recorded for a feature flag in a project. Use `cursor` to continue through
+     * the results and `environment` to filter versions by environment. The response includes
+     * pagination information alongside the version records.
      *
      * Lists flag versions for a given flag.
      *
@@ -33,23 +33,27 @@ internal object FeatureFlagsListFlagVersionsOperation {
         withMetadata: Boolean? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): FeatureFlags.ListFlagVersionsResponse {
         return listFlagVersionsWithRawResponse(
-            clientConfig,
-            projectIdOrName,
-            flagIdOrSlug,
-            limit,
-            cursor,
-            environment,
-            withMetadata,
-            teamId,
-            slug,
-            options
-        ).data
+                clientConfig,
+                projectIdOrName,
+                flagIdOrSlug,
+                limit,
+                cursor,
+                environment,
+                withMetadata,
+                teamId,
+                slug,
+                options,
+            )
+            .data
     }
 
-    /** [listFlagVersions], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [listFlagVersions], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun listFlagVersionsWithRawResponse(
         clientConfig: ClientConfig,
         projectIdOrName: String,
@@ -60,7 +64,7 @@ internal object FeatureFlagsListFlagVersionsOperation {
         withMetadata: Boolean? = null,
         teamId: String? = null,
         slug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<FeatureFlags.ListFlagVersionsResponse> {
         if (limit != null) {
             Validation.validateRange("limit", limit, Validation.RangeOpts(min = 1.0, max = 100.0))
@@ -74,16 +78,17 @@ internal object FeatureFlagsListFlagVersionsOperation {
                     "/feature-flags/flags" +
                     "/${SdkClient.encodePathSegment(flagIdOrSlug, name = "flagIdOrSlug")}/versions",
                 config = clientConfig,
-                query = mapOf(
-                    "limit" to SdkClient.queryValue(limit),
-                    "cursor" to SdkClient.queryValue(cursor),
-                    "environment" to SdkClient.queryValue(environment),
-                    "withMetadata" to SdkClient.queryValue(withMetadata),
-                    "teamId" to SdkClient.queryValue(teamId),
-                    "slug" to SdkClient.queryValue(slug)
-                ),
+                query =
+                    mapOf(
+                        "limit" to SdkClient.queryValue(limit),
+                        "cursor" to SdkClient.queryValue(cursor),
+                        "environment" to SdkClient.queryValue(environment),
+                        "withMetadata" to SdkClient.queryValue(withMetadata),
+                        "teamId" to SdkClient.queryValue(teamId),
+                        "slug" to SdkClient.queryValue(slug),
+                    ),
                 operationId = "listFlagVersions",
-                options = options
+                options = options,
             )
         )
     }

@@ -17,7 +17,8 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import com.fasterxml.jackson.databind.exc.MismatchedInputException
 import dev.octri.showcase.vercel.SdkResource
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class UpdateMicrofrontendsResponseLinkGitlab(
     val deployHooks: List<UpdateMicrofrontendsResponseLinkGitlabDeployHooksItem>,
     val gitCredentialId: String,
@@ -30,13 +31,13 @@ data class UpdateMicrofrontendsResponseLinkGitlab(
     val type: UpdateMicrofrontendsResponseLinkGitlabTypeEnum,
     val createdAt: Double? = null,
     /**
-     * A new field, should be included in all new project links, is being added just in time when a deployment is
-     * created. This is needed for Protected Git scopes. This is the id of the top level group that a namespace belongs
-     * to. Gitlab supports group nesting (up to 20 levels).
+     * A new field, should be included in all new project links, is being added just in time when a
+     * deployment is created. This is needed for Protected Git scopes. This is the id of the top
+     * level group that a namespace belongs to. Gitlab supports group nesting (up to 20 levels).
      */
     val projectOwnerId: Double? = null,
     val sourceless: Boolean? = null,
-    val updatedAt: Double? = null
+    val updatedAt: Double? = null,
 ) : SdkResource(), UpdateMicrofrontendsResponseLink
 
 enum class UpdateMicrofrontendsResponseLinkGitlabTypeEnum(@JsonValue val value: String) {
@@ -47,8 +48,9 @@ enum class UpdateMicrofrontendsResponseLinkGitlabTypeEnum(@JsonValue val value: 
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
@@ -57,10 +59,11 @@ data class UpdateMicrofrontendsResponseLinkBitbucketDeployHooksItem(
     val name: String,
     val ref: String,
     val url: String,
-    val createdAt: Double? = null
+    val createdAt: Double? = null,
 ) : SdkResource()
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class UpdateMicrofrontendsResponseLinkBitbucket(
     val deployHooks: List<UpdateMicrofrontendsResponseLinkBitbucketDeployHooksItem>,
     val gitCredentialId: String,
@@ -73,7 +76,7 @@ data class UpdateMicrofrontendsResponseLinkBitbucket(
     val workspaceUuid: String,
     val createdAt: Double? = null,
     val sourceless: Boolean? = null,
-    val updatedAt: Double? = null
+    val updatedAt: Double? = null,
 ) : SdkResource(), UpdateMicrofrontendsResponseLink
 
 enum class UpdateMicrofrontendsResponseLinkBitbucketTypeEnum(@JsonValue val value: String) {
@@ -84,8 +87,9 @@ enum class UpdateMicrofrontendsResponseLinkBitbucketTypeEnum(@JsonValue val valu
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
@@ -94,10 +98,11 @@ data class UpdateMicrofrontendsResponseLinkVercelDeployHooksItem(
     val name: String,
     val ref: String,
     val url: String,
-    val createdAt: Double? = null
+    val createdAt: Double? = null,
 ) : SdkResource()
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class UpdateMicrofrontendsResponseLinkVercel(
     val deployHooks: List<UpdateMicrofrontendsResponseLinkVercelDeployHooksItem>,
     val gitCredentialId: String,
@@ -108,7 +113,7 @@ data class UpdateMicrofrontendsResponseLinkVercel(
     val type: UpdateMicrofrontendsResponseLinkVercelTypeEnum,
     val createdAt: Double? = null,
     val sourceless: Boolean? = null,
-    val updatedAt: Double? = null
+    val updatedAt: Double? = null,
 ) : SdkResource(), UpdateMicrofrontendsResponseLink
 
 enum class UpdateMicrofrontendsResponseLinkVercelTypeEnum(@JsonValue val value: String) {
@@ -119,8 +124,9 @@ enum class UpdateMicrofrontendsResponseLinkVercelTypeEnum(@JsonValue val value: 
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
@@ -129,10 +135,11 @@ data class UpdateMicrofrontendsResponseLinkV0DeployHooksItem(
     val name: String,
     val ref: String,
     val url: String,
-    val createdAt: Double? = null
+    val createdAt: Double? = null,
 ) : SdkResource()
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class UpdateMicrofrontendsResponseLinkV0(
     val deployHooks: List<UpdateMicrofrontendsResponseLinkV0DeployHooksItem>,
     val gitCredentialId: String,
@@ -143,7 +150,7 @@ data class UpdateMicrofrontendsResponseLinkV0(
     val type: UpdateMicrofrontendsResponseLinkV0TypeEnum,
     val createdAt: Double? = null,
     val sourceless: Boolean? = null,
-    val updatedAt: Double? = null
+    val updatedAt: Double? = null,
 ) : SdkResource(), UpdateMicrofrontendsResponseLink
 
 enum class UpdateMicrofrontendsResponseLinkV0TypeEnum(@JsonValue val value: String) {
@@ -154,8 +161,9 @@ enum class UpdateMicrofrontendsResponseLinkV0TypeEnum(@JsonValue val value: Stri
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
@@ -164,31 +172,26 @@ data class UpdateMicrofrontendsResponseLinkCursorOriginDeployHooksItem(
     val name: String,
     val ref: String,
     val url: String,
-    val createdAt: Double? = null
+    val createdAt: Double? = null,
 ) : SdkResource()
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class UpdateMicrofrontendsResponseLinkCursorOrigin(
     val deployHooks: List<UpdateMicrofrontendsResponseLinkCursorOriginDeployHooksItem>,
     val gitCredentialId: String,
-    /**
-     * Owner (namespace) slug, e.g. `acme`.
-     */
+    /** Owner (namespace) slug, e.g. `acme`. */
     val owner: String,
-    /**
-     * Origin namespace id (`ns_…`) of the owner.
-     */
+    /** Origin namespace id (`ns_…`) of the owner. */
     val ownerId: String,
     val productionBranch: String,
     val repo: String,
-    /**
-     * Origin repository id.
-     */
+    /** Origin repository id. */
     val repoId: String,
     val type: UpdateMicrofrontendsResponseLinkCursorOriginTypeEnum,
     val createdAt: Double? = null,
     val sourceless: Boolean? = null,
-    val updatedAt: Double? = null
+    val updatedAt: Double? = null,
 ) : SdkResource(), UpdateMicrofrontendsResponseLink
 
 enum class UpdateMicrofrontendsResponseLinkCursorOriginTypeEnum(@JsonValue val value: String) {
@@ -199,99 +202,106 @@ enum class UpdateMicrofrontendsResponseLinkCursorOriginTypeEnum(@JsonValue val v
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 @JsonTypeInfo(use = JsonTypeInfo.Id.NAME, property = "type", visible = true)
 @JsonSubTypes(
     JsonSubTypes.Type(value = UpdateMicrofrontendsResponseLinkGithub::class, name = "github"),
-    JsonSubTypes.Type(value = UpdateMicrofrontendsResponseLinkGithubLimited::class, name = "github-limited"),
-    JsonSubTypes.Type(value = UpdateMicrofrontendsResponseLinkGithubCustomHost::class, name = "github-custom-host"),
+    JsonSubTypes.Type(
+        value = UpdateMicrofrontendsResponseLinkGithubLimited::class,
+        name = "github-limited",
+    ),
+    JsonSubTypes.Type(
+        value = UpdateMicrofrontendsResponseLinkGithubCustomHost::class,
+        name = "github-custom-host",
+    ),
     JsonSubTypes.Type(value = UpdateMicrofrontendsResponseLinkGitlab::class, name = "gitlab"),
     JsonSubTypes.Type(value = UpdateMicrofrontendsResponseLinkBitbucket::class, name = "bitbucket"),
     JsonSubTypes.Type(value = UpdateMicrofrontendsResponseLinkVercel::class, name = "vercel"),
     JsonSubTypes.Type(value = UpdateMicrofrontendsResponseLinkV0::class, name = "v0"),
-    JsonSubTypes.Type(value = UpdateMicrofrontendsResponseLinkCursorOrigin::class, name = "cursor-origin")
+    JsonSubTypes.Type(
+        value = UpdateMicrofrontendsResponseLinkCursorOrigin::class,
+        name = "cursor-origin",
+    ),
 )
 sealed interface UpdateMicrofrontendsResponseLink
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class UpdateMicrofrontendsResponseMicrofrontendsWithIsDefaultApp(
-    /**
-     * Whether microfrontends are enabled for this project.
-     */
+    /** Whether microfrontends are enabled for this project. */
     val enabled: Boolean,
     /**
-     * The group IDs of microfrontends that this project belongs to. Each microfrontend project must belong to a
-     * microfrontends group that is the set of microfrontends that are used together.
+     * The group IDs of microfrontends that this project belongs to. Each microfrontend project must
+     * belong to a microfrontends group that is the set of microfrontends that are used together.
      */
     val groupIds: List<String>,
     val isDefaultApp: Boolean,
-    /**
-     * Timestamp when the microfrontends settings were last updated.
-     */
+    /** Timestamp when the microfrontends settings were last updated. */
     val updatedAt: Double,
     /**
-     * A path that is used to take screenshots and as the default path in preview links when a domain for this
-     * microfrontend is shown in the UI. Includes the leading slash, e.g. `/docs`
+     * A path that is used to take screenshots and as the default path in preview links when a
+     * domain for this microfrontend is shown in the UI. Includes the leading slash, e.g. `/docs`
      */
     val defaultRoute: String? = null,
     /**
-     * Whether the project was part of the legacy limits for hobby and pro-trial before billing was added. This field is
-     * only set when the team is upgraded to a paid plan and we are backfilling the subscription status. We cap the
-     * subscription to 2 projects and set this field for the 3rd project. When this field is set, the project is not
-     * charged for and we do not call any billing APIs for this project.
+     * Whether the project was part of the legacy limits for hobby and pro-trial before billing was
+     * added. This field is only set when the team is upgraded to a paid plan and we are backfilling
+     * the subscription status. We cap the subscription to 2 projects and set this field for the 3rd
+     * project. When this field is set, the project is not charged for and we do not call any
+     * billing APIs for this project.
      */
-    val freeProjectForLegacyLimits: Boolean? = null
+    val freeProjectForLegacyLimits: Boolean? = null,
 ) : SdkResource(), UpdateMicrofrontendsResponseMicrofrontends
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class UpdateMicrofrontendsResponseMicrofrontendsWithDoNotRouteWithMicrofrontendsRouting(
-    /**
-     * Whether microfrontends are enabled for this project.
-     */
+    /** Whether microfrontends are enabled for this project. */
     val enabled: Boolean,
     /**
-     * The group IDs of microfrontends that this project belongs to. Each microfrontend project must belong to a
-     * microfrontends group that is the set of microfrontends that are used together.
+     * The group IDs of microfrontends that this project belongs to. Each microfrontend project must
+     * belong to a microfrontends group that is the set of microfrontends that are used together.
      */
     val groupIds: List<String>,
-    /**
-     * Timestamp when the microfrontends settings were last updated.
-     */
+    /** Timestamp when the microfrontends settings were last updated. */
     val updatedAt: Double,
     /**
-     * A path that is used to take screenshots and as the default path in preview links when a domain for this
-     * microfrontend is shown in the UI. Includes the leading slash, e.g. `/docs`
+     * A path that is used to take screenshots and as the default path in preview links when a
+     * domain for this microfrontend is shown in the UI. Includes the leading slash, e.g. `/docs`
      */
     val defaultRoute: String? = null,
     /**
-     * Whether to add microfrontends routing to aliases. This means domains in this project will route as a
-     * microfrontend.
+     * Whether to add microfrontends routing to aliases. This means domains in this project will
+     * route as a microfrontend.
      */
     val doNotRouteWithMicrofrontendsRouting: Boolean? = null,
     /**
-     * Whether the project was part of the legacy limits for hobby and pro-trial before billing was added. This field is
-     * only set when the team is upgraded to a paid plan and we are backfilling the subscription status. We cap the
-     * subscription to 2 projects and set this field for the 3rd project. When this field is set, the project is not
-     * charged for and we do not call any billing APIs for this project.
+     * Whether the project was part of the legacy limits for hobby and pro-trial before billing was
+     * added. This field is only set when the team is upgraded to a paid plan and we are backfilling
+     * the subscription status. We cap the subscription to 2 projects and set this field for the 3rd
+     * project. When this field is set, the project is not charged for and we do not call any
+     * billing APIs for this project.
      */
     val freeProjectForLegacyLimits: Boolean? = null,
     val isDefaultApp: Boolean? = null,
     /**
      * Whether observability data should be routed to this microfrontend project or a root project.
      */
-    val routeObservabilityToThisProject: Boolean? = null
+    val routeObservabilityToThisProject: Boolean? = null,
 ) : SdkResource(), UpdateMicrofrontendsResponseMicrofrontends
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class UpdateMicrofrontendsResponseMicrofrontendsWithEnabledFalse(
     val enabled: Boolean,
     val groupIds: List<Any>,
     val updatedAt: Double,
-    val freeProjectForLegacyLimits: Boolean? = null
+    val freeProjectForLegacyLimits: Boolean? = null,
 ) : SdkResource(), UpdateMicrofrontendsResponseMicrofrontends
 
 @JsonDeserialize(using = UpdateMicrofrontendsResponseMicrofrontends.Deserializer::class)
@@ -304,47 +314,64 @@ sealed interface UpdateMicrofrontendsResponseMicrofrontends {
         ): UpdateMicrofrontendsResponseMicrofrontends {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val ownedType = UpdateMicrofrontendsResponseMicrofrontendsOwnedTypes.firstOrNull {
-                (keys, _) -> keys.any(node::has)
-            }?.second
-            val objectTypes: List<Class<out UpdateMicrofrontendsResponseMicrofrontends>> = listOf(
-                UpdateMicrofrontendsResponseMicrofrontendsWithIsDefaultApp::class.java,
-                UpdateMicrofrontendsResponseMicrofrontendsWithDoNotRouteWithMicrofrontendsRouting::class.java,
-                UpdateMicrofrontendsResponseMicrofrontendsWithEnabledFalse::class.java
-            )
-            dev.octri.showcase.vercel.sdkObjectBranch(
-                mapper,
-                node,
-                listOfNotNull(ownedType) + objectTypes
-            )?.let { return it }
+            val ownedType =
+                UpdateMicrofrontendsResponseMicrofrontendsOwnedTypes.firstOrNull { (keys, _) ->
+                        keys.any(node::has)
+                    }
+                    ?.second
+            val objectTypes: List<Class<out UpdateMicrofrontendsResponseMicrofrontends>> =
+                listOf(
+                    UpdateMicrofrontendsResponseMicrofrontendsWithIsDefaultApp::class.java,
+                    UpdateMicrofrontendsResponseMicrofrontendsWithDoNotRouteWithMicrofrontendsRouting::class
+                        .java,
+                    UpdateMicrofrontendsResponseMicrofrontendsWithEnabledFalse::class.java,
+                )
+            dev.octri.showcase.vercel
+                .sdkObjectBranch(
+                    mapper,
+                    node,
+                    listOfNotNull(ownedType) + objectTypes,
+                )
+                ?.let {
+                    return it
+                }
             return when {
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    UpdateMicrofrontendsResponseMicrofrontends::class.java,
-                    "no UpdateMicrofrontendsResponseMicrofrontends branch accepts this payload")
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        UpdateMicrofrontendsResponseMicrofrontends::class.java,
+                        "no UpdateMicrofrontendsResponseMicrofrontends branch accepts this payload",
+                    )
             }
         }
     }
 }
 
-internal val UpdateMicrofrontendsResponseMicrofrontendsOwnedTypes: List<Pair<List<String>, Class<out UpdateMicrofrontendsResponseMicrofrontends>>> =
+internal val UpdateMicrofrontendsResponseMicrofrontendsOwnedTypes:
+    List<Pair<List<String>, Class<out UpdateMicrofrontendsResponseMicrofrontends>>> =
     listOf(
-    listOf(
-        "doNotRouteWithMicrofrontendsRouting",
-        "routeObservabilityToThisProject"
-    ) to UpdateMicrofrontendsResponseMicrofrontendsWithDoNotRouteWithMicrofrontendsRouting::class.java,
-)
+        listOf(
+            "doNotRouteWithMicrofrontendsRouting",
+            "routeObservabilityToThisProject",
+        ) to
+            UpdateMicrofrontendsResponseMicrofrontendsWithDoNotRouteWithMicrofrontendsRouting::class
+                .java
+    )
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class UpdateMicrofrontendsResponseProtectionBypassValueIntegrationAutomationBypass(
     val configurationId: String,
     val createdAt: Double,
     val createdBy: String,
     val integrationId: String,
-    val scope: UpdateMicrofrontendsResponseProtectionBypassValueIntegrationAutomationBypassScopeEnum
+    val scope:
+        UpdateMicrofrontendsResponseProtectionBypassValueIntegrationAutomationBypassScopeEnum,
 ) : SdkResource(), UpdateMicrofrontendsResponseProtectionBypassValue
 
-enum class UpdateMicrofrontendsResponseProtectionBypassValueIntegrationAutomationBypassScopeEnum(@JsonValue val value: String) {
+enum class UpdateMicrofrontendsResponseProtectionBypassValueIntegrationAutomationBypassScopeEnum(
+    @JsonValue val value: String
+) {
     INTEGRATION_AUTOMATION_BYPASS("integration-automation-bypass");
 
     override fun toString() = value
@@ -352,30 +379,32 @@ enum class UpdateMicrofrontendsResponseProtectionBypassValueIntegrationAutomatio
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class UpdateMicrofrontendsResponseProtectionBypassValueAutomationBypass(
     val createdAt: Double,
     val createdBy: String,
     val scope: UpdateMicrofrontendsResponseProtectionBypassValueAutomationBypassScopeEnum,
     /**
-     * When there was only one bypass, it was automatically set as an env var on deployments. With multiple bypasses,
-     * there is always one bypass that is selected as the default, and gets set as an env var on deployments. As this is
-     * a new field, undefined means that the bypass is the env var. If there are any automation bypasses, exactly one
-     * must be the env var.
+     * When there was only one bypass, it was automatically set as an env var on deployments. With
+     * multiple bypasses, there is always one bypass that is selected as the default, and gets set
+     * as an env var on deployments. As this is a new field, undefined means that the bypass is the
+     * env var. If there are any automation bypasses, exactly one must be the env var.
      */
     val isEnvVar: Boolean? = null,
-    /**
-     * Optional note about the bypass to be displayed in the UI
-     */
-    val note: String? = null
+    /** Optional note about the bypass to be displayed in the UI */
+    val note: String? = null,
 ) : SdkResource(), UpdateMicrofrontendsResponseProtectionBypassValue
 
-enum class UpdateMicrofrontendsResponseProtectionBypassValueAutomationBypassScopeEnum(@JsonValue val value: String) {
+enum class UpdateMicrofrontendsResponseProtectionBypassValueAutomationBypassScopeEnum(
+    @JsonValue val value: String
+) {
     AUTOMATION_BYPASS("automation-bypass");
 
     override fun toString() = value
@@ -383,8 +412,9 @@ enum class UpdateMicrofrontendsResponseProtectionBypassValueAutomationBypassScop
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
@@ -392,12 +422,12 @@ enum class UpdateMicrofrontendsResponseProtectionBypassValueAutomationBypassScop
 @JsonSubTypes(
     JsonSubTypes.Type(
         value = UpdateMicrofrontendsResponseProtectionBypassValueIntegrationAutomationBypass::class,
-        name = "integration-automation-bypass"
+        name = "integration-automation-bypass",
     ),
     JsonSubTypes.Type(
         value = UpdateMicrofrontendsResponseProtectionBypassValueAutomationBypass::class,
-        name = "automation-bypass"
-    )
+        name = "automation-bypass",
+    ),
 )
 sealed interface UpdateMicrofrontendsResponseProtectionBypassValue
 
@@ -412,32 +442,45 @@ sealed interface UpdateMicrofrontendsResponseSecurityLogHeaders {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isArray -> ListValue(mapper.convertValue(node, object : TypeReference<List<String>>() {}))
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    UpdateMicrofrontendsResponseSecurityLogHeaders::class.java,
-                    "no UpdateMicrofrontendsResponseSecurityLogHeaders branch accepts this payload")
+                node.isArray ->
+                    ListValue(mapper.convertValue(node, object : TypeReference<List<String>>() {}))
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        UpdateMicrofrontendsResponseSecurityLogHeaders::class.java,
+                        "no UpdateMicrofrontendsResponseSecurityLogHeaders branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class ListValue(@get:JsonValue val value: List<String>) : UpdateMicrofrontendsResponseSecurityLogHeaders
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class ListValue(@get:JsonValue val value: List<String>) :
+        UpdateMicrofrontendsResponseSecurityLogHeaders
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class StringValue(@get:JsonValue val value: String) : UpdateMicrofrontendsResponseSecurityLogHeaders
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class StringValue(@get:JsonValue val value: String) :
+        UpdateMicrofrontendsResponseSecurityLogHeaders
 
     companion object {
-        fun of(value: List<String>): UpdateMicrofrontendsResponseSecurityLogHeaders = ListValue(value)
+        fun of(value: List<String>): UpdateMicrofrontendsResponseSecurityLogHeaders =
+            ListValue(value)
+
         fun of(value: String): UpdateMicrofrontendsResponseSecurityLogHeaders = StringValue(value)
     }
 }
 
-@JsonDeserialize(using = UpdateMicrofrontendsResponseSecurityRulesetsValueLogHeaders.Deserializer::class)
+@JsonDeserialize(
+    using = UpdateMicrofrontendsResponseSecurityRulesetsValueLogHeaders.Deserializer::class
+)
 sealed interface UpdateMicrofrontendsResponseSecurityRulesetsValueLogHeaders {
     /** Chooses the branch this payload is shaped like. */
-    class Deserializer : JsonDeserializer<UpdateMicrofrontendsResponseSecurityRulesetsValueLogHeaders>() {
+    class Deserializer :
+        JsonDeserializer<UpdateMicrofrontendsResponseSecurityRulesetsValueLogHeaders>() {
         override fun deserialize(
             parser: JsonParser,
             context: DeserializationContext,
@@ -445,25 +488,36 @@ sealed interface UpdateMicrofrontendsResponseSecurityRulesetsValueLogHeaders {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isArray -> ListValue(mapper.convertValue(node, object : TypeReference<List<String>>() {}))
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    UpdateMicrofrontendsResponseSecurityRulesetsValueLogHeaders::class.java,
-                    "no UpdateMicrofrontendsResponseSecurityRulesetsValueLogHeaders branch accepts this payload")
+                node.isArray ->
+                    ListValue(mapper.convertValue(node, object : TypeReference<List<String>>() {}))
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        UpdateMicrofrontendsResponseSecurityRulesetsValueLogHeaders::class.java,
+                        "no UpdateMicrofrontendsResponseSecurityRulesetsValueLogHeaders branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class ListValue(@get:JsonValue val value: List<String>) : UpdateMicrofrontendsResponseSecurityRulesetsValueLogHeaders
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class ListValue(@get:JsonValue val value: List<String>) :
+        UpdateMicrofrontendsResponseSecurityRulesetsValueLogHeaders
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class StringValue(@get:JsonValue val value: String) : UpdateMicrofrontendsResponseSecurityRulesetsValueLogHeaders
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class StringValue(@get:JsonValue val value: String) :
+        UpdateMicrofrontendsResponseSecurityRulesetsValueLogHeaders
 
     companion object {
-        fun of(value: List<String>): UpdateMicrofrontendsResponseSecurityRulesetsValueLogHeaders = ListValue(value)
-        fun of(value: String): UpdateMicrofrontendsResponseSecurityRulesetsValueLogHeaders = StringValue(value)
+        fun of(value: List<String>): UpdateMicrofrontendsResponseSecurityRulesetsValueLogHeaders =
+            ListValue(value)
+
+        fun of(value: String): UpdateMicrofrontendsResponseSecurityRulesetsValueLogHeaders =
+            StringValue(value)
     }
 }
 
@@ -478,113 +532,163 @@ sealed interface UpdateMicrofrontendsResponseTargetsValueAliasAssigned {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isNumber -> DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
-                node.isBoolean -> BooleanValue(mapper.convertValue(node, object : TypeReference<Boolean>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    UpdateMicrofrontendsResponseTargetsValueAliasAssigned::class.java,
-                    "no UpdateMicrofrontendsResponseTargetsValueAliasAssigned branch accepts this payload")
+                node.isNumber ->
+                    DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
+                node.isBoolean ->
+                    BooleanValue(mapper.convertValue(node, object : TypeReference<Boolean>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        UpdateMicrofrontendsResponseTargetsValueAliasAssigned::class.java,
+                        "no UpdateMicrofrontendsResponseTargetsValueAliasAssigned branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class DoubleValue(@get:JsonValue val value: Double) : UpdateMicrofrontendsResponseTargetsValueAliasAssigned
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class DoubleValue(@get:JsonValue val value: Double) :
+        UpdateMicrofrontendsResponseTargetsValueAliasAssigned
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class BooleanValue(@get:JsonValue val value: Boolean) : UpdateMicrofrontendsResponseTargetsValueAliasAssigned
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class BooleanValue(@get:JsonValue val value: Boolean) :
+        UpdateMicrofrontendsResponseTargetsValueAliasAssigned
 
     companion object {
-        fun of(value: Double): UpdateMicrofrontendsResponseTargetsValueAliasAssigned = DoubleValue(value)
-        fun of(value: Boolean): UpdateMicrofrontendsResponseTargetsValueAliasAssigned = BooleanValue(value)
+        fun of(value: Double): UpdateMicrofrontendsResponseTargetsValueAliasAssigned =
+            DoubleValue(value)
+
+        fun of(value: Boolean): UpdateMicrofrontendsResponseTargetsValueAliasAssigned =
+            BooleanValue(value)
     }
 }
 
 data class UpdateMicrofrontendsResponseTrustedIpsWithAddressesAddressesItem(
     val value: String,
-    val note: String? = null
+    val note: String? = null,
 ) : SdkResource()
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class UpdateMicrofrontendsResponseTrustedIpsWithAddresses(
     val addresses: List<UpdateMicrofrontendsResponseTrustedIpsWithAddressesAddressesItem>,
     val deploymentType: UpdateMicrofrontendsResponseTrustedIpsWithAddressesDeploymentTypeEnum,
-    val protectionMode: UpdateMicrofrontendsResponseTrustedIpsWithAddressesProtectionModeEnum
+    val protectionMode: UpdateMicrofrontendsResponseTrustedIpsWithAddressesProtectionModeEnum,
 ) : SdkResource(), UpdateMicrofrontendsResponseTrustedIps
 
-class UpdateMicrofrontendsResponseTrustedIpsWithAddressesDeploymentTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class UpdateMicrofrontendsResponseTrustedIpsWithAddressesDeploymentTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is UpdateMicrofrontendsResponseTrustedIpsWithAddressesDeploymentTypeEnum && value == other.value
+        other is UpdateMicrofrontendsResponseTrustedIpsWithAddressesDeploymentTypeEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val ALL = UpdateMicrofrontendsResponseTrustedIpsWithAddressesDeploymentTypeEnum("all")
         @JvmField
-        val ALL_EXCEPT_CUSTOM_DOMAINS = UpdateMicrofrontendsResponseTrustedIpsWithAddressesDeploymentTypeEnum("all_except_custom_domains")
-        @JvmField val PREVIEW = UpdateMicrofrontendsResponseTrustedIpsWithAddressesDeploymentTypeEnum("preview")
+        val ALL = UpdateMicrofrontendsResponseTrustedIpsWithAddressesDeploymentTypeEnum("all")
+        @JvmField
+        val ALL_EXCEPT_CUSTOM_DOMAINS =
+            UpdateMicrofrontendsResponseTrustedIpsWithAddressesDeploymentTypeEnum(
+                "all_except_custom_domains"
+            )
+        @JvmField
+        val PREVIEW =
+            UpdateMicrofrontendsResponseTrustedIpsWithAddressesDeploymentTypeEnum("preview")
         @JvmField
         val PROD_DEPLOYMENT_URLS_AND_ALL_PREVIEWS =
-            UpdateMicrofrontendsResponseTrustedIpsWithAddressesDeploymentTypeEnum("prod_deployment_urls_and_all_previews")
-        @JvmField val PRODUCTION = UpdateMicrofrontendsResponseTrustedIpsWithAddressesDeploymentTypeEnum("production")
+            UpdateMicrofrontendsResponseTrustedIpsWithAddressesDeploymentTypeEnum(
+                "prod_deployment_urls_and_all_previews"
+            )
+        @JvmField
+        val PRODUCTION =
+            UpdateMicrofrontendsResponseTrustedIpsWithAddressesDeploymentTypeEnum("production")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = UpdateMicrofrontendsResponseTrustedIpsWithAddressesDeploymentTypeEnum(value)
+        fun fromValue(value: String) =
+            UpdateMicrofrontendsResponseTrustedIpsWithAddressesDeploymentTypeEnum(value)
     }
 }
 
-class UpdateMicrofrontendsResponseTrustedIpsWithAddressesProtectionModeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class UpdateMicrofrontendsResponseTrustedIpsWithAddressesProtectionModeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is UpdateMicrofrontendsResponseTrustedIpsWithAddressesProtectionModeEnum && value == other.value
+        other is UpdateMicrofrontendsResponseTrustedIpsWithAddressesProtectionModeEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val ADDITIONAL = UpdateMicrofrontendsResponseTrustedIpsWithAddressesProtectionModeEnum("additional")
-        @JvmField val EXCLUSIVE = UpdateMicrofrontendsResponseTrustedIpsWithAddressesProtectionModeEnum("exclusive")
+        @JvmField
+        val ADDITIONAL =
+            UpdateMicrofrontendsResponseTrustedIpsWithAddressesProtectionModeEnum("additional")
+        @JvmField
+        val EXCLUSIVE =
+            UpdateMicrofrontendsResponseTrustedIpsWithAddressesProtectionModeEnum("exclusive")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = UpdateMicrofrontendsResponseTrustedIpsWithAddressesProtectionModeEnum(value)
+        fun fromValue(value: String) =
+            UpdateMicrofrontendsResponseTrustedIpsWithAddressesProtectionModeEnum(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class UpdateMicrofrontendsResponseTrustedIpsWithOnlyDeploymentType(
-    val deploymentType: UpdateMicrofrontendsResponseTrustedIpsWithOnlyDeploymentTypeDeploymentTypeEnum
+    val deploymentType:
+        UpdateMicrofrontendsResponseTrustedIpsWithOnlyDeploymentTypeDeploymentTypeEnum
 ) : SdkResource(), UpdateMicrofrontendsResponseTrustedIps
 
-class UpdateMicrofrontendsResponseTrustedIpsWithOnlyDeploymentTypeDeploymentTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class UpdateMicrofrontendsResponseTrustedIpsWithOnlyDeploymentTypeDeploymentTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is UpdateMicrofrontendsResponseTrustedIpsWithOnlyDeploymentTypeDeploymentTypeEnum && value == other.value
+        other is UpdateMicrofrontendsResponseTrustedIpsWithOnlyDeploymentTypeDeploymentTypeEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val ALL = UpdateMicrofrontendsResponseTrustedIpsWithOnlyDeploymentTypeDeploymentTypeEnum("all")
         @JvmField
-        val ALL_EXCEPT_CUSTOM_DOMAINS = UpdateMicrofrontendsResponseTrustedIpsWithOnlyDeploymentTypeDeploymentTypeEnum("all_except_custom_domains")
+        val ALL =
+            UpdateMicrofrontendsResponseTrustedIpsWithOnlyDeploymentTypeDeploymentTypeEnum("all")
         @JvmField
-        val PREVIEW = UpdateMicrofrontendsResponseTrustedIpsWithOnlyDeploymentTypeDeploymentTypeEnum("preview")
+        val ALL_EXCEPT_CUSTOM_DOMAINS =
+            UpdateMicrofrontendsResponseTrustedIpsWithOnlyDeploymentTypeDeploymentTypeEnum(
+                "all_except_custom_domains"
+            )
+        @JvmField
+        val PREVIEW =
+            UpdateMicrofrontendsResponseTrustedIpsWithOnlyDeploymentTypeDeploymentTypeEnum(
+                "preview"
+            )
         @JvmField
         val PROD_DEPLOYMENT_URLS_AND_ALL_PREVIEWS =
-            UpdateMicrofrontendsResponseTrustedIpsWithOnlyDeploymentTypeDeploymentTypeEnum("prod_deployment_urls_and_all_previews")
+            UpdateMicrofrontendsResponseTrustedIpsWithOnlyDeploymentTypeDeploymentTypeEnum(
+                "prod_deployment_urls_and_all_previews"
+            )
         @JvmField
-        val PRODUCTION = UpdateMicrofrontendsResponseTrustedIpsWithOnlyDeploymentTypeDeploymentTypeEnum("production")
+        val PRODUCTION =
+            UpdateMicrofrontendsResponseTrustedIpsWithOnlyDeploymentTypeDeploymentTypeEnum(
+                "production"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = UpdateMicrofrontendsResponseTrustedIpsWithOnlyDeploymentTypeDeploymentTypeEnum(value)
+        fun fromValue(value: String) =
+            UpdateMicrofrontendsResponseTrustedIpsWithOnlyDeploymentTypeDeploymentTypeEnum(value)
     }
 }
 
@@ -598,114 +702,159 @@ sealed interface UpdateMicrofrontendsResponseTrustedIps {
         ): UpdateMicrofrontendsResponseTrustedIps {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val ownedType = UpdateMicrofrontendsResponseTrustedIpsOwnedTypes.firstOrNull {
-                (keys, _) -> keys.any(node::has)
-            }?.second
-            val objectTypes: List<Class<out UpdateMicrofrontendsResponseTrustedIps>> = listOf(
-                UpdateMicrofrontendsResponseTrustedIpsWithAddresses::class.java,
-                UpdateMicrofrontendsResponseTrustedIpsWithOnlyDeploymentType::class.java
-            )
-            dev.octri.showcase.vercel.sdkObjectBranch(
-                mapper,
-                node,
-                listOfNotNull(ownedType) + objectTypes
-            )?.let { return it }
+            val ownedType =
+                UpdateMicrofrontendsResponseTrustedIpsOwnedTypes.firstOrNull { (keys, _) ->
+                        keys.any(node::has)
+                    }
+                    ?.second
+            val objectTypes: List<Class<out UpdateMicrofrontendsResponseTrustedIps>> =
+                listOf(
+                    UpdateMicrofrontendsResponseTrustedIpsWithAddresses::class.java,
+                    UpdateMicrofrontendsResponseTrustedIpsWithOnlyDeploymentType::class.java,
+                )
+            dev.octri.showcase.vercel
+                .sdkObjectBranch(
+                    mapper,
+                    node,
+                    listOfNotNull(ownedType) + objectTypes,
+                )
+                ?.let {
+                    return it
+                }
             return when {
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    UpdateMicrofrontendsResponseTrustedIps::class.java,
-                    "no UpdateMicrofrontendsResponseTrustedIps branch accepts this payload")
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        UpdateMicrofrontendsResponseTrustedIps::class.java,
+                        "no UpdateMicrofrontendsResponseTrustedIps branch accepts this payload",
+                    )
             }
         }
     }
 }
 
-internal val UpdateMicrofrontendsResponseTrustedIpsOwnedTypes: List<Pair<List<String>, Class<out UpdateMicrofrontendsResponseTrustedIps>>> =
+internal val UpdateMicrofrontendsResponseTrustedIpsOwnedTypes:
+    List<Pair<List<String>, Class<out UpdateMicrofrontendsResponseTrustedIps>>> =
     listOf(
-    listOf("addresses", "protectionMode") to UpdateMicrofrontendsResponseTrustedIpsWithAddresses::class.java,
-)
+        listOf("addresses", "protectionMode") to
+            UpdateMicrofrontendsResponseTrustedIpsWithAddresses::class.java
+    )
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class UpdateMicrofrontendsResponseTrustedSourcesOidcProvidersValueItemToWithSlugs(
     /**
-     * System environment slugs (`production`, `preview`) and/or custom environment slugs defined on the referenced
-     * project.
+     * System environment slugs (`production`, `preview`) and/or custom environment slugs defined on
+     * the referenced project.
      */
     val slugs: List<String>,
-    val preset: UpdateMicrofrontendsResponseTrustedSourcesOidcProvidersValueItemToWithSlugsPresetEnum? = null
+    val preset:
+        UpdateMicrofrontendsResponseTrustedSourcesOidcProvidersValueItemToWithSlugsPresetEnum? =
+        null,
 ) : SdkResource(), UpdateMicrofrontendsResponseTrustedSourcesOidcProvidersValueItemTo
 
-class UpdateMicrofrontendsResponseTrustedSourcesOidcProvidersValueItemToWithSlugsPresetEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class UpdateMicrofrontendsResponseTrustedSourcesOidcProvidersValueItemToWithSlugsPresetEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is UpdateMicrofrontendsResponseTrustedSourcesOidcProvidersValueItemToWithSlugsPresetEnum &&
+        other is
+            UpdateMicrofrontendsResponseTrustedSourcesOidcProvidersValueItemToWithSlugsPresetEnum &&
             value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val ALL_CUSTOM = UpdateMicrofrontendsResponseTrustedSourcesOidcProvidersValueItemToWithSlugsPresetEnum("all-custom")
+        val ALL_CUSTOM =
+            UpdateMicrofrontendsResponseTrustedSourcesOidcProvidersValueItemToWithSlugsPresetEnum(
+                "all-custom"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = UpdateMicrofrontendsResponseTrustedSourcesOidcProvidersValueItemToWithSlugsPresetEnum(value)
+        fun fromValue(value: String) =
+            UpdateMicrofrontendsResponseTrustedSourcesOidcProvidersValueItemToWithSlugsPresetEnum(
+                value
+            )
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class UpdateMicrofrontendsResponseTrustedSourcesOidcProvidersValueItemToWithPreset(
-    val preset: UpdateMicrofrontendsResponseTrustedSourcesOidcProvidersValueItemToWithPresetPresetEnum,
+    val preset:
+        UpdateMicrofrontendsResponseTrustedSourcesOidcProvidersValueItemToWithPresetPresetEnum,
     /**
-     * System environment slugs (`production`, `preview`) and/or custom environment slugs defined on the referenced
-     * project.
+     * System environment slugs (`production`, `preview`) and/or custom environment slugs defined on
+     * the referenced project.
      */
-    val slugs: List<String>? = null
+    val slugs: List<String>? = null,
 ) : SdkResource(), UpdateMicrofrontendsResponseTrustedSourcesOidcProvidersValueItemTo
 
-class UpdateMicrofrontendsResponseTrustedSourcesOidcProvidersValueItemToWithPresetPresetEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class UpdateMicrofrontendsResponseTrustedSourcesOidcProvidersValueItemToWithPresetPresetEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is UpdateMicrofrontendsResponseTrustedSourcesOidcProvidersValueItemToWithPresetPresetEnum &&
+        other is
+            UpdateMicrofrontendsResponseTrustedSourcesOidcProvidersValueItemToWithPresetPresetEnum &&
             value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val ALL_CUSTOM = UpdateMicrofrontendsResponseTrustedSourcesOidcProvidersValueItemToWithPresetPresetEnum("all-custom")
+        val ALL_CUSTOM =
+            UpdateMicrofrontendsResponseTrustedSourcesOidcProvidersValueItemToWithPresetPresetEnum(
+                "all-custom"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = UpdateMicrofrontendsResponseTrustedSourcesOidcProvidersValueItemToWithPresetPresetEnum(value)
+        fun fromValue(value: String) =
+            UpdateMicrofrontendsResponseTrustedSourcesOidcProvidersValueItemToWithPresetPresetEnum(
+                value
+            )
     }
 }
 
-@JsonDeserialize(using = UpdateMicrofrontendsResponseTrustedSourcesOidcProvidersValueItemTo.Deserializer::class)
+@JsonDeserialize(
+    using = UpdateMicrofrontendsResponseTrustedSourcesOidcProvidersValueItemTo.Deserializer::class
+)
 sealed interface UpdateMicrofrontendsResponseTrustedSourcesOidcProvidersValueItemTo {
     /** Chooses the branch this payload is shaped like. */
-    class Deserializer : JsonDeserializer<UpdateMicrofrontendsResponseTrustedSourcesOidcProvidersValueItemTo>() {
+    class Deserializer :
+        JsonDeserializer<UpdateMicrofrontendsResponseTrustedSourcesOidcProvidersValueItemTo>() {
         override fun deserialize(
             parser: JsonParser,
             context: DeserializationContext,
         ): UpdateMicrofrontendsResponseTrustedSourcesOidcProvidersValueItemTo {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val objectTypes: List<Class<out UpdateMicrofrontendsResponseTrustedSourcesOidcProvidersValueItemTo>> =
+            val objectTypes:
+                List<
+                    Class<out UpdateMicrofrontendsResponseTrustedSourcesOidcProvidersValueItemTo>
+                > =
                 listOf(
-                UpdateMicrofrontendsResponseTrustedSourcesOidcProvidersValueItemToWithSlugs::class.java,
-                UpdateMicrofrontendsResponseTrustedSourcesOidcProvidersValueItemToWithPreset::class.java
-            )
-            dev.octri.showcase.vercel.sdkObjectBranch(mapper, node, objectTypes)?.let { return it }
+                    UpdateMicrofrontendsResponseTrustedSourcesOidcProvidersValueItemToWithSlugs::class
+                        .java,
+                    UpdateMicrofrontendsResponseTrustedSourcesOidcProvidersValueItemToWithPreset::class
+                        .java,
+                )
+            dev.octri.showcase.vercel.sdkObjectBranch(mapper, node, objectTypes)?.let {
+                return it
+            }
             return when {
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    UpdateMicrofrontendsResponseTrustedSourcesOidcProvidersValueItemTo::class.java,
-                    "no UpdateMicrofrontendsResponseTrustedSourcesOidcProvidersValueItemTo branch accepts this payload")
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        UpdateMicrofrontendsResponseTrustedSourcesOidcProvidersValueItemTo::class
+                            .java,
+                        "no UpdateMicrofrontendsResponseTrustedSourcesOidcProvidersValueItemTo branch accepts this payload",
+                    )
             }
         }
     }

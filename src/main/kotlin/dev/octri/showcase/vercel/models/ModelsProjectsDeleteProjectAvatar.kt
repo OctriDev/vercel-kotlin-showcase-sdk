@@ -18,10 +18,13 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import com.fasterxml.jackson.databind.exc.MismatchedInputException
 import dev.octri.showcase.vercel.SdkResource
 
-@JsonDeserialize(using = DeleteProjectAvatarResponseAliasItemDeploymentAliasAssigned.Deserializer::class)
+@JsonDeserialize(
+    using = DeleteProjectAvatarResponseAliasItemDeploymentAliasAssigned.Deserializer::class
+)
 sealed interface DeleteProjectAvatarResponseAliasItemDeploymentAliasAssigned {
     /** Chooses the branch this payload is shaped like. */
-    class Deserializer : JsonDeserializer<DeleteProjectAvatarResponseAliasItemDeploymentAliasAssigned>() {
+    class Deserializer :
+        JsonDeserializer<DeleteProjectAvatarResponseAliasItemDeploymentAliasAssigned>() {
         override fun deserialize(
             parser: JsonParser,
             context: DeserializationContext,
@@ -29,37 +32,47 @@ sealed interface DeleteProjectAvatarResponseAliasItemDeploymentAliasAssigned {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isNumber -> DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
-                node.isBoolean -> BooleanValue(mapper.convertValue(node, object : TypeReference<Boolean>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    DeleteProjectAvatarResponseAliasItemDeploymentAliasAssigned::class.java,
-                    "no DeleteProjectAvatarResponseAliasItemDeploymentAliasAssigned branch accepts this payload")
+                node.isNumber ->
+                    DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
+                node.isBoolean ->
+                    BooleanValue(mapper.convertValue(node, object : TypeReference<Boolean>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        DeleteProjectAvatarResponseAliasItemDeploymentAliasAssigned::class.java,
+                        "no DeleteProjectAvatarResponseAliasItemDeploymentAliasAssigned branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class DoubleValue(@get:JsonValue val value: Double) : DeleteProjectAvatarResponseAliasItemDeploymentAliasAssigned
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class DoubleValue(@get:JsonValue val value: Double) :
+        DeleteProjectAvatarResponseAliasItemDeploymentAliasAssigned
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class BooleanValue(@get:JsonValue val value: Boolean) : DeleteProjectAvatarResponseAliasItemDeploymentAliasAssigned
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class BooleanValue(@get:JsonValue val value: Boolean) :
+        DeleteProjectAvatarResponseAliasItemDeploymentAliasAssigned
 
     companion object {
-        fun of(value: Double): DeleteProjectAvatarResponseAliasItemDeploymentAliasAssigned = DoubleValue(value)
-        fun of(value: Boolean): DeleteProjectAvatarResponseAliasItemDeploymentAliasAssigned = BooleanValue(value)
+        fun of(value: Double): DeleteProjectAvatarResponseAliasItemDeploymentAliasAssigned =
+            DoubleValue(value)
+
+        fun of(value: Boolean): DeleteProjectAvatarResponseAliasItemDeploymentAliasAssigned =
+            BooleanValue(value)
     }
 }
 
-data class DeleteProjectAvatarResponseCreatorUserUser(
-    val id: String
-) : SdkResource()
+data class DeleteProjectAvatarResponseCreatorUserUser(val id: String) : SdkResource()
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class DeleteProjectAvatarResponseCreatorUser(
     val type: DeleteProjectAvatarResponseCreatorUserTypeEnum,
     @get:JsonInclude val via: DeleteProjectAvatarResponseCreatorUserVia?,
-    val user: DeleteProjectAvatarResponseCreatorUserUser
+    val user: DeleteProjectAvatarResponseCreatorUserUser,
 ) : SdkResource(), DeleteProjectAvatarResponseCreator
 
 enum class DeleteProjectAvatarResponseCreatorUserTypeEnum(@JsonValue val value: String) {
@@ -70,27 +83,27 @@ enum class DeleteProjectAvatarResponseCreatorUserTypeEnum(@JsonValue val value: 
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 data class DeleteProjectAvatarResponseCreatorAppApp(
-    /**
-     * The internal ID of the Vercel App backing this principal.
-     */
+    /** The internal ID of the Vercel App backing this principal. */
     val id: String,
     /**
-     * The protocol-facing OAuth client ID. This may differ from {@link id} when Client ID Metadata Documents (CIMD) are
-     * used.
+     * The protocol-facing OAuth client ID. This may differ from {@link id} when Client ID Metadata
+     * Documents (CIMD) are used.
      */
-    val clientId: String? = null
+    val clientId: String? = null,
 ) : SdkResource()
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class DeleteProjectAvatarResponseCreatorApp(
     val app: DeleteProjectAvatarResponseCreatorAppApp,
-    val type: DeleteProjectAvatarResponseCreatorAppTypeEnum
+    val type: DeleteProjectAvatarResponseCreatorAppTypeEnum,
 ) : SdkResource(), DeleteProjectAvatarResponseCreator
 
 enum class DeleteProjectAvatarResponseCreatorAppTypeEnum(@JsonValue val value: String) {
@@ -101,20 +114,22 @@ enum class DeleteProjectAvatarResponseCreatorAppTypeEnum(@JsonValue val value: S
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 data class DeleteProjectAvatarResponseCreatorIntegrationIntegration(
     val configurationId: String,
-    val integrationId: String
+    val integrationId: String,
 ) : SdkResource()
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class DeleteProjectAvatarResponseCreatorIntegration(
     val integration: DeleteProjectAvatarResponseCreatorIntegrationIntegration,
-    val type: DeleteProjectAvatarResponseCreatorIntegrationTypeEnum
+    val type: DeleteProjectAvatarResponseCreatorIntegrationTypeEnum,
 ) : SdkResource(), DeleteProjectAvatarResponseCreator
 
 enum class DeleteProjectAvatarResponseCreatorIntegrationTypeEnum(@JsonValue val value: String) {
@@ -125,12 +140,14 @@ enum class DeleteProjectAvatarResponseCreatorIntegrationTypeEnum(@JsonValue val 
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class DeleteProjectAvatarResponseCreatorSystem(
     val type: DeleteProjectAvatarResponseCreatorSystemTypeEnum
 ) : SdkResource(), DeleteProjectAvatarResponseCreator
@@ -143,8 +160,9 @@ enum class DeleteProjectAvatarResponseCreatorSystemTypeEnum(@JsonValue val value
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
@@ -152,27 +170,29 @@ enum class DeleteProjectAvatarResponseCreatorSystemTypeEnum(@JsonValue val value
 @JsonSubTypes(
     JsonSubTypes.Type(value = DeleteProjectAvatarResponseCreatorUser::class, name = "user"),
     JsonSubTypes.Type(value = DeleteProjectAvatarResponseCreatorApp::class, name = "app"),
-    JsonSubTypes.Type(value = DeleteProjectAvatarResponseCreatorIntegration::class, name = "integration"),
-    JsonSubTypes.Type(value = DeleteProjectAvatarResponseCreatorSystem::class, name = "system")
+    JsonSubTypes.Type(
+        value = DeleteProjectAvatarResponseCreatorIntegration::class,
+        name = "integration",
+    ),
+    JsonSubTypes.Type(value = DeleteProjectAvatarResponseCreatorSystem::class, name = "system"),
 )
 sealed interface DeleteProjectAvatarResponseCreator
 
 data class DeleteProjectAvatarResponseCreatorUserViaAppApp(
-    /**
-     * The internal ID of the Vercel App backing this principal.
-     */
+    /** The internal ID of the Vercel App backing this principal. */
     val id: String,
     /**
-     * The protocol-facing OAuth client ID. This may differ from {@link id} when Client ID Metadata Documents (CIMD) are
-     * used.
+     * The protocol-facing OAuth client ID. This may differ from {@link id} when Client ID Metadata
+     * Documents (CIMD) are used.
      */
-    val clientId: String? = null
+    val clientId: String? = null,
 ) : SdkResource()
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class DeleteProjectAvatarResponseCreatorUserViaApp(
     val app: DeleteProjectAvatarResponseCreatorUserViaAppApp,
-    val type: DeleteProjectAvatarResponseCreatorUserViaAppTypeEnum
+    val type: DeleteProjectAvatarResponseCreatorUserViaAppTypeEnum,
 ) : SdkResource(), DeleteProjectAvatarResponseCreatorUserVia
 
 enum class DeleteProjectAvatarResponseCreatorUserViaAppTypeEnum(@JsonValue val value: String) {
@@ -183,23 +203,27 @@ enum class DeleteProjectAvatarResponseCreatorUserViaAppTypeEnum(@JsonValue val v
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 data class DeleteProjectAvatarResponseCreatorUserViaIntegrationIntegration(
     val configurationId: String,
-    val integrationId: String
+    val integrationId: String,
 ) : SdkResource()
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class DeleteProjectAvatarResponseCreatorUserViaIntegration(
     val integration: DeleteProjectAvatarResponseCreatorUserViaIntegrationIntegration,
-    val type: DeleteProjectAvatarResponseCreatorUserViaIntegrationTypeEnum
+    val type: DeleteProjectAvatarResponseCreatorUserViaIntegrationTypeEnum,
 ) : SdkResource(), DeleteProjectAvatarResponseCreatorUserVia
 
-enum class DeleteProjectAvatarResponseCreatorUserViaIntegrationTypeEnum(@JsonValue val value: String) {
+enum class DeleteProjectAvatarResponseCreatorUserViaIntegrationTypeEnum(
+    @JsonValue val value: String
+) {
     INTEGRATION("integration");
 
     override fun toString() = value
@@ -207,47 +231,67 @@ enum class DeleteProjectAvatarResponseCreatorUserViaIntegrationTypeEnum(@JsonVal
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 @JsonTypeInfo(use = JsonTypeInfo.Id.NAME, property = "type", visible = true)
 @JsonSubTypes(
     JsonSubTypes.Type(value = DeleteProjectAvatarResponseCreatorUserViaApp::class, name = "app"),
-    JsonSubTypes.Type(value = DeleteProjectAvatarResponseCreatorUserViaIntegration::class, name = "integration")
+    JsonSubTypes.Type(
+        value = DeleteProjectAvatarResponseCreatorUserViaIntegration::class,
+        name = "integration",
+    ),
 )
 sealed interface DeleteProjectAvatarResponseCreatorUserVia
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class DeleteProjectAvatarResponseDeploymentPolicyDeploymentSourcesItemEnvironmentsItemSystem(
-    val target: DeleteProjectAvatarResponseDeploymentPolicyDeploymentSourcesItemEnvironmentsItemSystemTargetEnum,
-    val type: DeleteProjectAvatarResponseDeploymentPolicyDeploymentSourcesItemEnvironmentsItemSystemTypeEnum
+    val target:
+        DeleteProjectAvatarResponseDeploymentPolicyDeploymentSourcesItemEnvironmentsItemSystemTargetEnum,
+    val type:
+        DeleteProjectAvatarResponseDeploymentPolicyDeploymentSourcesItemEnvironmentsItemSystemTypeEnum,
 ) : SdkResource(), DeleteProjectAvatarResponseDeploymentPolicyDeploymentSourcesItemEnvironmentsItem
 
-class DeleteProjectAvatarResponseDeploymentPolicyDeploymentSourcesItemEnvironmentsItemSystemTargetEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class DeleteProjectAvatarResponseDeploymentPolicyDeploymentSourcesItemEnvironmentsItemSystemTargetEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is DeleteProjectAvatarResponseDeploymentPolicyDeploymentSourcesItemEnvironmentsItemSystemTargetEnum &&
+        other is
+            DeleteProjectAvatarResponseDeploymentPolicyDeploymentSourcesItemEnvironmentsItemSystemTargetEnum &&
             value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val PREVIEW = DeleteProjectAvatarResponseDeploymentPolicyDeploymentSourcesItemEnvironmentsItemSystemTargetEnum("preview")
+        val PREVIEW =
+            DeleteProjectAvatarResponseDeploymentPolicyDeploymentSourcesItemEnvironmentsItemSystemTargetEnum(
+                "preview"
+            )
         @JvmField
-        val PRODUCTION = DeleteProjectAvatarResponseDeploymentPolicyDeploymentSourcesItemEnvironmentsItemSystemTargetEnum("production")
+        val PRODUCTION =
+            DeleteProjectAvatarResponseDeploymentPolicyDeploymentSourcesItemEnvironmentsItemSystemTargetEnum(
+                "production"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = DeleteProjectAvatarResponseDeploymentPolicyDeploymentSourcesItemEnvironmentsItemSystemTargetEnum(value)
+        fun fromValue(value: String) =
+            DeleteProjectAvatarResponseDeploymentPolicyDeploymentSourcesItemEnvironmentsItemSystemTargetEnum(
+                value
+            )
     }
 }
 
-enum class DeleteProjectAvatarResponseDeploymentPolicyDeploymentSourcesItemEnvironmentsItemSystemTypeEnum(@JsonValue val value: String) {
+enum class DeleteProjectAvatarResponseDeploymentPolicyDeploymentSourcesItemEnvironmentsItemSystemTypeEnum(
+    @JsonValue val value: String
+) {
     SYSTEM("system");
 
     override fun toString() = value
@@ -255,18 +299,23 @@ enum class DeleteProjectAvatarResponseDeploymentPolicyDeploymentSourcesItemEnvir
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class DeleteProjectAvatarResponseDeploymentPolicyDeploymentSourcesItemEnvironmentsItemCustom(
     val environmentId: String,
-    val type: DeleteProjectAvatarResponseDeploymentPolicyDeploymentSourcesItemEnvironmentsItemCustomTypeEnum
+    val type:
+        DeleteProjectAvatarResponseDeploymentPolicyDeploymentSourcesItemEnvironmentsItemCustomTypeEnum,
 ) : SdkResource(), DeleteProjectAvatarResponseDeploymentPolicyDeploymentSourcesItemEnvironmentsItem
 
-enum class DeleteProjectAvatarResponseDeploymentPolicyDeploymentSourcesItemEnvironmentsItemCustomTypeEnum(@JsonValue val value: String) {
+enum class DeleteProjectAvatarResponseDeploymentPolicyDeploymentSourcesItemEnvironmentsItemCustomTypeEnum(
+    @JsonValue val value: String
+) {
     CUSTOM("custom");
 
     override fun toString() = value
@@ -274,53 +323,72 @@ enum class DeleteProjectAvatarResponseDeploymentPolicyDeploymentSourcesItemEnvir
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 @JsonTypeInfo(use = JsonTypeInfo.Id.NAME, property = "type", visible = true)
 @JsonSubTypes(
     JsonSubTypes.Type(
-        value = DeleteProjectAvatarResponseDeploymentPolicyDeploymentSourcesItemEnvironmentsItemSystem::class,
-        name = "system"
+        value =
+            DeleteProjectAvatarResponseDeploymentPolicyDeploymentSourcesItemEnvironmentsItemSystem::class,
+        name = "system",
     ),
     JsonSubTypes.Type(
-        value = DeleteProjectAvatarResponseDeploymentPolicyDeploymentSourcesItemEnvironmentsItemCustom::class,
-        name = "custom"
-    )
+        value =
+            DeleteProjectAvatarResponseDeploymentPolicyDeploymentSourcesItemEnvironmentsItemCustom::class,
+        name = "custom",
+    ),
 )
 sealed interface DeleteProjectAvatarResponseDeploymentPolicyDeploymentSourcesItemEnvironmentsItem
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class DeleteProjectAvatarResponseDeploymentPolicyGitSourcesItemEnvironmentsItemSystem(
-    val target: DeleteProjectAvatarResponseDeploymentPolicyGitSourcesItemEnvironmentsItemSystemTargetEnum,
-    val type: DeleteProjectAvatarResponseDeploymentPolicyGitSourcesItemEnvironmentsItemSystemTypeEnum
+    val target:
+        DeleteProjectAvatarResponseDeploymentPolicyGitSourcesItemEnvironmentsItemSystemTargetEnum,
+    val type:
+        DeleteProjectAvatarResponseDeploymentPolicyGitSourcesItemEnvironmentsItemSystemTypeEnum,
 ) : SdkResource(), DeleteProjectAvatarResponseDeploymentPolicyGitSourcesItemEnvironmentsItem
 
-class DeleteProjectAvatarResponseDeploymentPolicyGitSourcesItemEnvironmentsItemSystemTargetEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class DeleteProjectAvatarResponseDeploymentPolicyGitSourcesItemEnvironmentsItemSystemTargetEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is DeleteProjectAvatarResponseDeploymentPolicyGitSourcesItemEnvironmentsItemSystemTargetEnum &&
+        other is
+            DeleteProjectAvatarResponseDeploymentPolicyGitSourcesItemEnvironmentsItemSystemTargetEnum &&
             value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val PREVIEW = DeleteProjectAvatarResponseDeploymentPolicyGitSourcesItemEnvironmentsItemSystemTargetEnum("preview")
+        val PREVIEW =
+            DeleteProjectAvatarResponseDeploymentPolicyGitSourcesItemEnvironmentsItemSystemTargetEnum(
+                "preview"
+            )
         @JvmField
-        val PRODUCTION = DeleteProjectAvatarResponseDeploymentPolicyGitSourcesItemEnvironmentsItemSystemTargetEnum("production")
+        val PRODUCTION =
+            DeleteProjectAvatarResponseDeploymentPolicyGitSourcesItemEnvironmentsItemSystemTargetEnum(
+                "production"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = DeleteProjectAvatarResponseDeploymentPolicyGitSourcesItemEnvironmentsItemSystemTargetEnum(value)
+        fun fromValue(value: String) =
+            DeleteProjectAvatarResponseDeploymentPolicyGitSourcesItemEnvironmentsItemSystemTargetEnum(
+                value
+            )
     }
 }
 
-enum class DeleteProjectAvatarResponseDeploymentPolicyGitSourcesItemEnvironmentsItemSystemTypeEnum(@JsonValue val value: String) {
+enum class DeleteProjectAvatarResponseDeploymentPolicyGitSourcesItemEnvironmentsItemSystemTypeEnum(
+    @JsonValue val value: String
+) {
     SYSTEM("system");
 
     override fun toString() = value
@@ -328,18 +396,23 @@ enum class DeleteProjectAvatarResponseDeploymentPolicyGitSourcesItemEnvironments
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class DeleteProjectAvatarResponseDeploymentPolicyGitSourcesItemEnvironmentsItemCustom(
     val environmentId: String,
-    val type: DeleteProjectAvatarResponseDeploymentPolicyGitSourcesItemEnvironmentsItemCustomTypeEnum
+    val type:
+        DeleteProjectAvatarResponseDeploymentPolicyGitSourcesItemEnvironmentsItemCustomTypeEnum,
 ) : SdkResource(), DeleteProjectAvatarResponseDeploymentPolicyGitSourcesItemEnvironmentsItem
 
-enum class DeleteProjectAvatarResponseDeploymentPolicyGitSourcesItemEnvironmentsItemCustomTypeEnum(@JsonValue val value: String) {
+enum class DeleteProjectAvatarResponseDeploymentPolicyGitSourcesItemEnvironmentsItemCustomTypeEnum(
+    @JsonValue val value: String
+) {
     CUSTOM("custom");
 
     override fun toString() = value
@@ -347,91 +420,122 @@ enum class DeleteProjectAvatarResponseDeploymentPolicyGitSourcesItemEnvironments
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 @JsonTypeInfo(use = JsonTypeInfo.Id.NAME, property = "type", visible = true)
 @JsonSubTypes(
     JsonSubTypes.Type(
-        value = DeleteProjectAvatarResponseDeploymentPolicyGitSourcesItemEnvironmentsItemSystem::class,
-        name = "system"
+        value =
+            DeleteProjectAvatarResponseDeploymentPolicyGitSourcesItemEnvironmentsItemSystem::class,
+        name = "system",
     ),
     JsonSubTypes.Type(
-        value = DeleteProjectAvatarResponseDeploymentPolicyGitSourcesItemEnvironmentsItemCustom::class,
-        name = "custom"
-    )
+        value =
+            DeleteProjectAvatarResponseDeploymentPolicyGitSourcesItemEnvironmentsItemCustom::class,
+        name = "custom",
+    ),
 )
 sealed interface DeleteProjectAvatarResponseDeploymentPolicyGitSourcesItemEnvironmentsItem
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class DeleteProjectAvatarResponseDeploymentPolicyGitSourcesItemSourcesItemWithOrg(
     val org: String,
-    val provider: DeleteProjectAvatarResponseDeploymentPolicyGitSourcesItemSourcesItemWithOrgProviderEnum,
-    val repo: String? = null
+    val provider:
+        DeleteProjectAvatarResponseDeploymentPolicyGitSourcesItemSourcesItemWithOrgProviderEnum,
+    val repo: String? = null,
 ) : SdkResource(), DeleteProjectAvatarResponseDeploymentPolicyGitSourcesItemSourcesItem
 
-class DeleteProjectAvatarResponseDeploymentPolicyGitSourcesItemSourcesItemWithOrgProviderEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class DeleteProjectAvatarResponseDeploymentPolicyGitSourcesItemSourcesItemWithOrgProviderEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is DeleteProjectAvatarResponseDeploymentPolicyGitSourcesItemSourcesItemWithOrgProviderEnum &&
+        other is
+            DeleteProjectAvatarResponseDeploymentPolicyGitSourcesItemSourcesItemWithOrgProviderEnum &&
             value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val BITBUCKET = DeleteProjectAvatarResponseDeploymentPolicyGitSourcesItemSourcesItemWithOrgProviderEnum("bitbucket")
+        val BITBUCKET =
+            DeleteProjectAvatarResponseDeploymentPolicyGitSourcesItemSourcesItemWithOrgProviderEnum(
+                "bitbucket"
+            )
         @JvmField
-        val GITHUB = DeleteProjectAvatarResponseDeploymentPolicyGitSourcesItemSourcesItemWithOrgProviderEnum("github")
+        val GITHUB =
+            DeleteProjectAvatarResponseDeploymentPolicyGitSourcesItemSourcesItemWithOrgProviderEnum(
+                "github"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = DeleteProjectAvatarResponseDeploymentPolicyGitSourcesItemSourcesItemWithOrgProviderEnum(value)
+        fun fromValue(value: String) =
+            DeleteProjectAvatarResponseDeploymentPolicyGitSourcesItemSourcesItemWithOrgProviderEnum(
+                value
+            )
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class DeleteProjectAvatarResponseDeploymentPolicyGitSourcesItemSourcesItemGitlab(
     val namespace: String,
-    val provider: DeleteProjectAvatarResponseDeploymentPolicyGitSourcesItemSourcesItemGitlabProviderEnum,
-    val project: String? = null
+    val provider:
+        DeleteProjectAvatarResponseDeploymentPolicyGitSourcesItemSourcesItemGitlabProviderEnum,
+    val project: String? = null,
 ) : SdkResource(), DeleteProjectAvatarResponseDeploymentPolicyGitSourcesItemSourcesItem
 
-class DeleteProjectAvatarResponseDeploymentPolicyGitSourcesItemSourcesItemGitlabProviderEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class DeleteProjectAvatarResponseDeploymentPolicyGitSourcesItemSourcesItemGitlabProviderEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is DeleteProjectAvatarResponseDeploymentPolicyGitSourcesItemSourcesItemGitlabProviderEnum &&
+        other is
+            DeleteProjectAvatarResponseDeploymentPolicyGitSourcesItemSourcesItemGitlabProviderEnum &&
             value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val GITLAB = DeleteProjectAvatarResponseDeploymentPolicyGitSourcesItemSourcesItemGitlabProviderEnum("gitlab")
+        val GITLAB =
+            DeleteProjectAvatarResponseDeploymentPolicyGitSourcesItemSourcesItemGitlabProviderEnum(
+                "gitlab"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = DeleteProjectAvatarResponseDeploymentPolicyGitSourcesItemSourcesItemGitlabProviderEnum(value)
+        fun fromValue(value: String) =
+            DeleteProjectAvatarResponseDeploymentPolicyGitSourcesItemSourcesItemGitlabProviderEnum(
+                value
+            )
     }
 }
 
 @JsonTypeInfo(use = JsonTypeInfo.Id.DEDUCTION)
 @JsonSubTypes(
-    JsonSubTypes.Type(value = DeleteProjectAvatarResponseDeploymentPolicyGitSourcesItemSourcesItemWithOrg::class),
-    JsonSubTypes.Type(value = DeleteProjectAvatarResponseDeploymentPolicyGitSourcesItemSourcesItemGitlab::class)
+    JsonSubTypes.Type(
+        value = DeleteProjectAvatarResponseDeploymentPolicyGitSourcesItemSourcesItemWithOrg::class
+    ),
+    JsonSubTypes.Type(
+        value = DeleteProjectAvatarResponseDeploymentPolicyGitSourcesItemSourcesItemGitlab::class
+    ),
 )
 sealed interface DeleteProjectAvatarResponseDeploymentPolicyGitSourcesItemSourcesItem
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class DeleteProjectAvatarResponseDismissedToastsItemValueObject(
     val currentValue: DeleteProjectAvatarResponseDismissedToastsItemValueObjectCurrentValue,
-    val previousValue: DeleteProjectAvatarResponseDismissedToastsItemValueObjectPreviousValue
+    val previousValue: DeleteProjectAvatarResponseDismissedToastsItemValueObjectPreviousValue,
 ) : SdkResource(), DeleteProjectAvatarResponseDismissedToastsItemValue
 
 @JsonDeserialize(using = DeleteProjectAvatarResponseDismissedToastsItemValue.Deserializer::class)
@@ -444,9 +548,8 @@ sealed interface DeleteProjectAvatarResponseDismissedToastsItemValue {
         ): DeleteProjectAvatarResponseDismissedToastsItemValue {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val objectTypes: List<Class<out DeleteProjectAvatarResponseDismissedToastsItemValue>> = listOf(
-                DeleteProjectAvatarResponseDismissedToastsItemValueObject::class.java
-            )
+            val objectTypes: List<Class<out DeleteProjectAvatarResponseDismissedToastsItemValue>> =
+                listOf(DeleteProjectAvatarResponseDismissedToastsItemValueObject::class.java)
             for (objectType in objectTypes) {
                 try {
                     return mapper.convertValue(node, objectType)
@@ -455,37 +558,57 @@ sealed interface DeleteProjectAvatarResponseDismissedToastsItemValue {
                 }
             }
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                node.isNumber -> DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
-                node.isBoolean -> BooleanValue(mapper.convertValue(node, object : TypeReference<Boolean>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    DeleteProjectAvatarResponseDismissedToastsItemValue::class.java,
-                    "no DeleteProjectAvatarResponseDismissedToastsItemValue branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                node.isNumber ->
+                    DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
+                node.isBoolean ->
+                    BooleanValue(mapper.convertValue(node, object : TypeReference<Boolean>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        DeleteProjectAvatarResponseDismissedToastsItemValue::class.java,
+                        "no DeleteProjectAvatarResponseDismissedToastsItemValue branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class StringValue(@get:JsonValue val value: String) : DeleteProjectAvatarResponseDismissedToastsItemValue
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class StringValue(@get:JsonValue val value: String) :
+        DeleteProjectAvatarResponseDismissedToastsItemValue
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class DoubleValue(@get:JsonValue val value: Double) : DeleteProjectAvatarResponseDismissedToastsItemValue
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class DoubleValue(@get:JsonValue val value: Double) :
+        DeleteProjectAvatarResponseDismissedToastsItemValue
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class BooleanValue(@get:JsonValue val value: Boolean) : DeleteProjectAvatarResponseDismissedToastsItemValue
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class BooleanValue(@get:JsonValue val value: Boolean) :
+        DeleteProjectAvatarResponseDismissedToastsItemValue
 
     companion object {
-        fun of(value: String): DeleteProjectAvatarResponseDismissedToastsItemValue = StringValue(value)
-        fun of(value: Double): DeleteProjectAvatarResponseDismissedToastsItemValue = DoubleValue(value)
-        fun of(value: Boolean): DeleteProjectAvatarResponseDismissedToastsItemValue = BooleanValue(value)
+        fun of(value: String): DeleteProjectAvatarResponseDismissedToastsItemValue =
+            StringValue(value)
+
+        fun of(value: Double): DeleteProjectAvatarResponseDismissedToastsItemValue =
+            DoubleValue(value)
+
+        fun of(value: Boolean): DeleteProjectAvatarResponseDismissedToastsItemValue =
+            BooleanValue(value)
     }
 }
 
-@JsonDeserialize(using = DeleteProjectAvatarResponseDismissedToastsItemValueObjectCurrentValue.Deserializer::class)
+@JsonDeserialize(
+    using =
+        DeleteProjectAvatarResponseDismissedToastsItemValueObjectCurrentValue.Deserializer::class
+)
 sealed interface DeleteProjectAvatarResponseDismissedToastsItemValueObjectCurrentValue {
     /** Chooses the branch this payload is shaped like. */
-    class Deserializer : JsonDeserializer<DeleteProjectAvatarResponseDismissedToastsItemValueObjectCurrentValue>() {
+    class Deserializer :
+        JsonDeserializer<DeleteProjectAvatarResponseDismissedToastsItemValueObjectCurrentValue>() {
         override fun deserialize(
             parser: JsonParser,
             context: DeserializationContext,
@@ -493,40 +616,64 @@ sealed interface DeleteProjectAvatarResponseDismissedToastsItemValueObjectCurren
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                node.isNumber -> DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
-                node.isBoolean -> BooleanValue(mapper.convertValue(node, object : TypeReference<Boolean>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    DeleteProjectAvatarResponseDismissedToastsItemValueObjectCurrentValue::class.java,
-                    "no DeleteProjectAvatarResponseDismissedToastsItemValueObjectCurrentValue branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                node.isNumber ->
+                    DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
+                node.isBoolean ->
+                    BooleanValue(mapper.convertValue(node, object : TypeReference<Boolean>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        DeleteProjectAvatarResponseDismissedToastsItemValueObjectCurrentValue::class
+                            .java,
+                        "no DeleteProjectAvatarResponseDismissedToastsItemValueObjectCurrentValue branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class StringValue(@get:JsonValue val value: String) : DeleteProjectAvatarResponseDismissedToastsItemValueObjectCurrentValue
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class StringValue(@get:JsonValue val value: String) :
+        DeleteProjectAvatarResponseDismissedToastsItemValueObjectCurrentValue
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class DoubleValue(@get:JsonValue val value: Double) : DeleteProjectAvatarResponseDismissedToastsItemValueObjectCurrentValue
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class DoubleValue(@get:JsonValue val value: Double) :
+        DeleteProjectAvatarResponseDismissedToastsItemValueObjectCurrentValue
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class BooleanValue(@get:JsonValue val value: Boolean) : DeleteProjectAvatarResponseDismissedToastsItemValueObjectCurrentValue
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class BooleanValue(@get:JsonValue val value: Boolean) :
+        DeleteProjectAvatarResponseDismissedToastsItemValueObjectCurrentValue
 
     companion object {
-        fun of(value: String): DeleteProjectAvatarResponseDismissedToastsItemValueObjectCurrentValue =
+        fun of(
+            value: String
+        ): DeleteProjectAvatarResponseDismissedToastsItemValueObjectCurrentValue =
             StringValue(value)
-        fun of(value: Double): DeleteProjectAvatarResponseDismissedToastsItemValueObjectCurrentValue =
+
+        fun of(
+            value: Double
+        ): DeleteProjectAvatarResponseDismissedToastsItemValueObjectCurrentValue =
             DoubleValue(value)
-        fun of(value: Boolean): DeleteProjectAvatarResponseDismissedToastsItemValueObjectCurrentValue =
+
+        fun of(
+            value: Boolean
+        ): DeleteProjectAvatarResponseDismissedToastsItemValueObjectCurrentValue =
             BooleanValue(value)
     }
 }
 
-@JsonDeserialize(using = DeleteProjectAvatarResponseDismissedToastsItemValueObjectPreviousValue.Deserializer::class)
+@JsonDeserialize(
+    using =
+        DeleteProjectAvatarResponseDismissedToastsItemValueObjectPreviousValue.Deserializer::class
+)
 sealed interface DeleteProjectAvatarResponseDismissedToastsItemValueObjectPreviousValue {
     /** Chooses the branch this payload is shaped like. */
-    class Deserializer : JsonDeserializer<DeleteProjectAvatarResponseDismissedToastsItemValueObjectPreviousValue>() {
+    class Deserializer :
+        JsonDeserializer<DeleteProjectAvatarResponseDismissedToastsItemValueObjectPreviousValue>() {
         override fun deserialize(
             parser: JsonParser,
             context: DeserializationContext,
@@ -534,43 +681,66 @@ sealed interface DeleteProjectAvatarResponseDismissedToastsItemValueObjectPrevio
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                node.isNumber -> DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
-                node.isBoolean -> BooleanValue(mapper.convertValue(node, object : TypeReference<Boolean>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    DeleteProjectAvatarResponseDismissedToastsItemValueObjectPreviousValue::class.java,
-                    "no DeleteProjectAvatarResponseDismissedToastsItemValueObjectPreviousValue branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                node.isNumber ->
+                    DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
+                node.isBoolean ->
+                    BooleanValue(mapper.convertValue(node, object : TypeReference<Boolean>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        DeleteProjectAvatarResponseDismissedToastsItemValueObjectPreviousValue::class
+                            .java,
+                        "no DeleteProjectAvatarResponseDismissedToastsItemValueObjectPreviousValue branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class StringValue(@get:JsonValue val value: String) : DeleteProjectAvatarResponseDismissedToastsItemValueObjectPreviousValue
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class StringValue(@get:JsonValue val value: String) :
+        DeleteProjectAvatarResponseDismissedToastsItemValueObjectPreviousValue
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class DoubleValue(@get:JsonValue val value: Double) : DeleteProjectAvatarResponseDismissedToastsItemValueObjectPreviousValue
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class DoubleValue(@get:JsonValue val value: Double) :
+        DeleteProjectAvatarResponseDismissedToastsItemValueObjectPreviousValue
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class BooleanValue(@get:JsonValue val value: Boolean) : DeleteProjectAvatarResponseDismissedToastsItemValueObjectPreviousValue
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class BooleanValue(@get:JsonValue val value: Boolean) :
+        DeleteProjectAvatarResponseDismissedToastsItemValueObjectPreviousValue
 
     companion object {
-        fun of(value: String): DeleteProjectAvatarResponseDismissedToastsItemValueObjectPreviousValue =
+        fun of(
+            value: String
+        ): DeleteProjectAvatarResponseDismissedToastsItemValueObjectPreviousValue =
             StringValue(value)
-        fun of(value: Double): DeleteProjectAvatarResponseDismissedToastsItemValueObjectPreviousValue =
+
+        fun of(
+            value: Double
+        ): DeleteProjectAvatarResponseDismissedToastsItemValueObjectPreviousValue =
             DoubleValue(value)
-        fun of(value: Boolean): DeleteProjectAvatarResponseDismissedToastsItemValueObjectPreviousValue =
+
+        fun of(
+            value: Boolean
+        ): DeleteProjectAvatarResponseDismissedToastsItemValueObjectPreviousValue =
             BooleanValue(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class DeleteProjectAvatarResponseEnvItemContentHintRedisUrl(
     val storeId: String,
-    val type: DeleteProjectAvatarResponseEnvItemContentHintRedisUrlTypeEnum
+    val type: DeleteProjectAvatarResponseEnvItemContentHintRedisUrlTypeEnum,
 ) : SdkResource(), DeleteProjectAvatarResponseEnvItemContentHint
 
-enum class DeleteProjectAvatarResponseEnvItemContentHintRedisUrlTypeEnum(@JsonValue val value: String) {
+enum class DeleteProjectAvatarResponseEnvItemContentHintRedisUrlTypeEnum(
+    @JsonValue val value: String
+) {
     REDIS_URL("redis-url");
 
     override fun toString() = value
@@ -578,18 +748,22 @@ enum class DeleteProjectAvatarResponseEnvItemContentHintRedisUrlTypeEnum(@JsonVa
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class DeleteProjectAvatarResponseEnvItemContentHintRedisRestApiUrl(
     val storeId: String,
-    val type: DeleteProjectAvatarResponseEnvItemContentHintRedisRestApiUrlTypeEnum
+    val type: DeleteProjectAvatarResponseEnvItemContentHintRedisRestApiUrlTypeEnum,
 ) : SdkResource(), DeleteProjectAvatarResponseEnvItemContentHint
 
-enum class DeleteProjectAvatarResponseEnvItemContentHintRedisRestApiUrlTypeEnum(@JsonValue val value: String) {
+enum class DeleteProjectAvatarResponseEnvItemContentHintRedisRestApiUrlTypeEnum(
+    @JsonValue val value: String
+) {
     REDIS_REST_API_URL("redis-rest-api-url");
 
     override fun toString() = value
@@ -597,18 +771,22 @@ enum class DeleteProjectAvatarResponseEnvItemContentHintRedisRestApiUrlTypeEnum(
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class DeleteProjectAvatarResponseEnvItemContentHintRedisRestApiToken(
     val storeId: String,
-    val type: DeleteProjectAvatarResponseEnvItemContentHintRedisRestApiTokenTypeEnum
+    val type: DeleteProjectAvatarResponseEnvItemContentHintRedisRestApiTokenTypeEnum,
 ) : SdkResource(), DeleteProjectAvatarResponseEnvItemContentHint
 
-enum class DeleteProjectAvatarResponseEnvItemContentHintRedisRestApiTokenTypeEnum(@JsonValue val value: String) {
+enum class DeleteProjectAvatarResponseEnvItemContentHintRedisRestApiTokenTypeEnum(
+    @JsonValue val value: String
+) {
     REDIS_REST_API_TOKEN("redis-rest-api-token");
 
     override fun toString() = value
@@ -616,18 +794,22 @@ enum class DeleteProjectAvatarResponseEnvItemContentHintRedisRestApiTokenTypeEnu
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class DeleteProjectAvatarResponseEnvItemContentHintRedisRestApiReadOnlyToken(
     val storeId: String,
-    val type: DeleteProjectAvatarResponseEnvItemContentHintRedisRestApiReadOnlyTokenTypeEnum
+    val type: DeleteProjectAvatarResponseEnvItemContentHintRedisRestApiReadOnlyTokenTypeEnum,
 ) : SdkResource(), DeleteProjectAvatarResponseEnvItemContentHint
 
-enum class DeleteProjectAvatarResponseEnvItemContentHintRedisRestApiReadOnlyTokenTypeEnum(@JsonValue val value: String) {
+enum class DeleteProjectAvatarResponseEnvItemContentHintRedisRestApiReadOnlyTokenTypeEnum(
+    @JsonValue val value: String
+) {
     REDIS_REST_API_READ_ONLY_TOKEN("redis-rest-api-read-only-token");
 
     override fun toString() = value
@@ -635,18 +817,22 @@ enum class DeleteProjectAvatarResponseEnvItemContentHintRedisRestApiReadOnlyToke
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class DeleteProjectAvatarResponseEnvItemContentHintBlobReadWriteToken(
     val storeId: String,
-    val type: DeleteProjectAvatarResponseEnvItemContentHintBlobReadWriteTokenTypeEnum
+    val type: DeleteProjectAvatarResponseEnvItemContentHintBlobReadWriteTokenTypeEnum,
 ) : SdkResource(), DeleteProjectAvatarResponseEnvItemContentHint
 
-enum class DeleteProjectAvatarResponseEnvItemContentHintBlobReadWriteTokenTypeEnum(@JsonValue val value: String) {
+enum class DeleteProjectAvatarResponseEnvItemContentHintBlobReadWriteTokenTypeEnum(
+    @JsonValue val value: String
+) {
     BLOB_READ_WRITE_TOKEN("blob-read-write-token");
 
     override fun toString() = value
@@ -654,7 +840,8 @@ enum class DeleteProjectAvatarResponseEnvItemContentHintBlobReadWriteTokenTypeEn
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }

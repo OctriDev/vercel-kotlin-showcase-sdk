@@ -16,22 +16,24 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import com.fasterxml.jackson.databind.exc.MismatchedInputException
 import dev.octri.showcase.vercel.SdkResource
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class TestDrainRequestDeliveryWithCompressionGzip(
     val type: String,
     val endpoint: String,
     val encoding: TestDrainRequestDeliveryWithCompressionGzipEncodingEnum,
     val headers: Map<String, String>,
     val compression: TestDrainRequestDeliveryWithCompressionGzipCompressionEnum? = null,
-    val secret: String? = null
+    val secret: String? = null,
 ) : SdkResource(), TestDrainRequestDelivery
 
-class TestDrainRequestDeliveryWithCompressionGzipEncodingEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class TestDrainRequestDeliveryWithCompressionGzipEncodingEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is TestDrainRequestDeliveryWithCompressionGzipEncodingEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -40,16 +42,19 @@ class TestDrainRequestDeliveryWithCompressionGzipEncodingEnum private constructo
         @JvmField val NDJSON = TestDrainRequestDeliveryWithCompressionGzipEncodingEnum("ndjson")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = TestDrainRequestDeliveryWithCompressionGzipEncodingEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            TestDrainRequestDeliveryWithCompressionGzipEncodingEnum(value)
     }
 }
 
-class TestDrainRequestDeliveryWithCompressionGzipCompressionEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class TestDrainRequestDeliveryWithCompressionGzipCompressionEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is TestDrainRequestDeliveryWithCompressionGzipCompressionEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -58,29 +63,31 @@ class TestDrainRequestDeliveryWithCompressionGzipCompressionEnum private constru
         @JvmField val NONE = TestDrainRequestDeliveryWithCompressionGzipCompressionEnum("none")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = TestDrainRequestDeliveryWithCompressionGzipCompressionEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            TestDrainRequestDeliveryWithCompressionGzipCompressionEnum(value)
     }
 }
 
-data class TestDrainRequestDeliveryWithEncodingProtoEndpoint(
-    val traces: String
-) : SdkResource()
+data class TestDrainRequestDeliveryWithEncodingProtoEndpoint(val traces: String) : SdkResource()
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class TestDrainRequestDeliveryWithEncodingProto(
     val type: String,
     val endpoint: TestDrainRequestDeliveryWithEncodingProtoEndpoint,
     val encoding: TestDrainRequestDeliveryWithEncodingProtoEncodingEnum,
     val headers: Map<String, String>,
-    val secret: String? = null
+    val secret: String? = null,
 ) : SdkResource(), TestDrainRequestDelivery
 
-class TestDrainRequestDeliveryWithEncodingProtoEncodingEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class TestDrainRequestDeliveryWithEncodingProtoEncodingEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is TestDrainRequestDeliveryWithEncodingProtoEncodingEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -89,11 +96,13 @@ class TestDrainRequestDeliveryWithEncodingProtoEncodingEnum private constructor(
         @JvmField val JSON = TestDrainRequestDeliveryWithEncodingProtoEncodingEnum("json")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = TestDrainRequestDeliveryWithEncodingProtoEncodingEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = TestDrainRequestDeliveryWithEncodingProtoEncodingEnum(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class TestDrainRequestDeliveryNone(
     val type: String,
     val endpoint: String,
@@ -103,15 +112,16 @@ data class TestDrainRequestDeliveryNone(
     val roleArn: String,
     val region: String,
     val serverSideEncryption: TestDrainRequestDeliveryNoneServerSideEncryptionEnum? = null,
-    val objectAcl: TestDrainRequestDeliveryNoneObjectAclEnum? = null
+    val objectAcl: TestDrainRequestDeliveryNoneObjectAclEnum? = null,
 ) : SdkResource(), TestDrainRequestDelivery
 
-class TestDrainRequestDeliveryNoneEncodingEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class TestDrainRequestDeliveryNoneEncodingEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is TestDrainRequestDeliveryNoneEncodingEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -120,16 +130,18 @@ class TestDrainRequestDeliveryNoneEncodingEnum private constructor(
         @JvmField val NDJSON = TestDrainRequestDeliveryNoneEncodingEnum("ndjson")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = TestDrainRequestDeliveryNoneEncodingEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = TestDrainRequestDeliveryNoneEncodingEnum(value)
     }
 }
 
-class TestDrainRequestDeliveryNoneCompressionEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class TestDrainRequestDeliveryNoneCompressionEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is TestDrainRequestDeliveryNoneCompressionEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -137,16 +149,18 @@ class TestDrainRequestDeliveryNoneCompressionEnum private constructor(
         @JvmField val NONE = TestDrainRequestDeliveryNoneCompressionEnum("none")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = TestDrainRequestDeliveryNoneCompressionEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = TestDrainRequestDeliveryNoneCompressionEnum(value)
     }
 }
 
-class TestDrainRequestDeliveryNoneFileStructureEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class TestDrainRequestDeliveryNoneFileStructureEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is TestDrainRequestDeliveryNoneFileStructureEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -154,45 +168,54 @@ class TestDrainRequestDeliveryNoneFileStructureEnum private constructor(
         @JvmField val HIVE = TestDrainRequestDeliveryNoneFileStructureEnum("hive")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = TestDrainRequestDeliveryNoneFileStructureEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = TestDrainRequestDeliveryNoneFileStructureEnum(value)
     }
 }
 
-class TestDrainRequestDeliveryNoneServerSideEncryptionEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class TestDrainRequestDeliveryNoneServerSideEncryptionEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is TestDrainRequestDeliveryNoneServerSideEncryptionEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField val AES256 = TestDrainRequestDeliveryNoneServerSideEncryptionEnum("AES256")
         @JvmField val AWS_KMS = TestDrainRequestDeliveryNoneServerSideEncryptionEnum("aws:kms")
-        @JvmField val AWS_KMS_DSSE = TestDrainRequestDeliveryNoneServerSideEncryptionEnum("aws:kms:dsse")
+        @JvmField
+        val AWS_KMS_DSSE = TestDrainRequestDeliveryNoneServerSideEncryptionEnum("aws:kms:dsse")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = TestDrainRequestDeliveryNoneServerSideEncryptionEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = TestDrainRequestDeliveryNoneServerSideEncryptionEnum(value)
     }
 }
 
-class TestDrainRequestDeliveryNoneObjectAclEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class TestDrainRequestDeliveryNoneObjectAclEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is TestDrainRequestDeliveryNoneObjectAclEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField val PRIVATE = TestDrainRequestDeliveryNoneObjectAclEnum("private")
-        @JvmField val BUCKET_OWNER_READ = TestDrainRequestDeliveryNoneObjectAclEnum("bucket-owner-read")
-        @JvmField val BUCKET_OWNER_FULL_CONTROL = TestDrainRequestDeliveryNoneObjectAclEnum("bucket-owner-full-control")
+        @JvmField
+        val BUCKET_OWNER_READ = TestDrainRequestDeliveryNoneObjectAclEnum("bucket-owner-read")
+        @JvmField
+        val BUCKET_OWNER_FULL_CONTROL =
+            TestDrainRequestDeliveryNoneObjectAclEnum("bucket-owner-full-control")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = TestDrainRequestDeliveryNoneObjectAclEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = TestDrainRequestDeliveryNoneObjectAclEnum(value)
     }
 }
 
@@ -206,42 +229,54 @@ sealed interface TestDrainRequestDelivery {
         ): TestDrainRequestDelivery {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val ownedType = TestDrainRequestDeliveryOwnedTypes.firstOrNull { (keys, _) -> keys.any(node::has) }?.second
-            val objectTypes: List<Class<out TestDrainRequestDelivery>> = listOf(
-                TestDrainRequestDeliveryWithCompressionGzip::class.java,
-                TestDrainRequestDeliveryWithEncodingProto::class.java,
-                TestDrainRequestDeliveryNone::class.java
-            )
-            dev.octri.showcase.vercel.sdkObjectBranch(
-                mapper,
-                node,
-                listOfNotNull(ownedType) + objectTypes
-            )?.let { return it }
+            val ownedType =
+                TestDrainRequestDeliveryOwnedTypes.firstOrNull { (keys, _) -> keys.any(node::has) }
+                    ?.second
+            val objectTypes: List<Class<out TestDrainRequestDelivery>> =
+                listOf(
+                    TestDrainRequestDeliveryWithCompressionGzip::class.java,
+                    TestDrainRequestDeliveryWithEncodingProto::class.java,
+                    TestDrainRequestDeliveryNone::class.java,
+                )
+            dev.octri.showcase.vercel
+                .sdkObjectBranch(
+                    mapper,
+                    node,
+                    listOfNotNull(ownedType) + objectTypes,
+                )
+                ?.let {
+                    return it
+                }
             return when {
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    TestDrainRequestDelivery::class.java,
-                    "no TestDrainRequestDelivery branch accepts this payload")
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        TestDrainRequestDelivery::class.java,
+                        "no TestDrainRequestDelivery branch accepts this payload",
+                    )
             }
         }
     }
 }
 
-internal val TestDrainRequestDeliveryOwnedTypes: List<Pair<List<String>, Class<out TestDrainRequestDelivery>>> = listOf(
+internal val TestDrainRequestDeliveryOwnedTypes:
+    List<Pair<List<String>, Class<out TestDrainRequestDelivery>>> =
     listOf(
-        "fileStructure",
-        "roleArn",
-        "region",
-        "serverSideEncryption",
-        "objectAcl"
-    ) to TestDrainRequestDeliveryNone::class.java,
-)
+        listOf(
+            "fileStructure",
+            "roleArn",
+            "region",
+            "serverSideEncryption",
+            "objectAcl",
+        ) to TestDrainRequestDeliveryNone::class.java
+    )
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class TestDrainResponseObject(
     val endpoint: String,
     val error: String,
-    val status: String
+    val status: String,
 ) : SdkResource(), TestDrainResponse
 
 @JsonDeserialize(using = TestDrainResponse.Deserializer::class)
@@ -254,7 +289,8 @@ sealed interface TestDrainResponse {
         ): TestDrainResponse {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val objectTypes: List<Class<out TestDrainResponse>> = listOf(TestDrainResponseObject::class.java)
+            val objectTypes: List<Class<out TestDrainResponse>> =
+                listOf(TestDrainResponseObject::class.java)
             for (objectType in objectTypes) {
                 try {
                     return mapper.convertValue(node, objectType)
@@ -263,14 +299,22 @@ sealed interface TestDrainResponse {
                 }
             }
             return when {
-                node.isObject -> MapValue(mapper.convertValue(node, object : TypeReference<Map<String, Any>>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser, TestDrainResponse::class.java, "no TestDrainResponse branch accepts this payload")
+                node.isObject ->
+                    MapValue(
+                        mapper.convertValue(node, object : TypeReference<Map<String, Any>>() {})
+                    )
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        TestDrainResponse::class.java,
+                        "no TestDrainResponse branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class MapValue(@get:JsonValue val value: Map<String, Any>) : TestDrainResponse
 
     companion object {

@@ -6,12 +6,13 @@ package dev.octri.showcase.vercel.models
 import com.fasterxml.jackson.annotation.JsonCreator
 import com.fasterxml.jackson.annotation.JsonValue
 
-class GetDomainsRecordsByRecordIdResponseRecordTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class GetDomainsRecordsByRecordIdResponseRecordTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is GetDomainsRecordsByRecordIdResponseRecordTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -28,16 +29,18 @@ class GetDomainsRecordsByRecordIdResponseRecordTypeEnum private constructor(
         @JvmField val TXT = GetDomainsRecordsByRecordIdResponseRecordTypeEnum("TXT")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = GetDomainsRecordsByRecordIdResponseRecordTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = GetDomainsRecordsByRecordIdResponseRecordTypeEnum(value)
     }
 }
 
-class GetDomainsRecordsByRecordIdResponseTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class GetDomainsRecordsByRecordIdResponseTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is GetDomainsRecordsByRecordIdResponseTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -54,20 +57,22 @@ class GetDomainsRecordsByRecordIdResponseTypeEnum private constructor(
         @JvmField val TXT = GetDomainsRecordsByRecordIdResponseTypeEnum("TXT")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = GetDomainsRecordsByRecordIdResponseTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = GetDomainsRecordsByRecordIdResponseTypeEnum(value)
     }
 }
 
 /**
- * Whether the domain is enrolled in Encrypted Client Hello. `auto` leaves the decision to Vercel, `enabled` always
- * enrolls, and `disabled` never enrolls and opts out of automatic enrollment.
+ * Whether the domain is enrolled in Encrypted Client Hello. `auto` leaves the decision to Vercel,
+ * `enabled` always enrolls, and `disabled` never enrolls and opts out of automatic enrollment.
  */
-class ListDomainsResponseDomainsItemEchModeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class ListDomainsResponseDomainsItemEchModeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is ListDomainsResponseDomainsItemEchModeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -77,20 +82,22 @@ class ListDomainsResponseDomainsItemEchModeEnum private constructor(
         @JvmField val ENABLED = ListDomainsResponseDomainsItemEchModeEnum("enabled")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ListDomainsResponseDomainsItemEchModeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = ListDomainsResponseDomainsItemEchModeEnum(value)
     }
 }
 
 /**
- * The type of service the domain is handled by. `external` if the DNS is externally handled, `zeit.world` if handled
- * with Vercel, or `na` if the service is not available.
+ * The type of service the domain is handled by. `external` if the DNS is externally handled,
+ * `zeit.world` if handled with Vercel, or `na` if the service is not available.
  */
-class ListDomainsResponseDomainsItemServiceTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class ListDomainsResponseDomainsItemServiceTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is ListDomainsResponseDomainsItemServiceTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -100,19 +107,21 @@ class ListDomainsResponseDomainsItemServiceTypeEnum private constructor(
         @JvmField val ZEIT_WORLD = ListDomainsResponseDomainsItemServiceTypeEnum("zeit.world")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ListDomainsResponseDomainsItemServiceTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = ListDomainsResponseDomainsItemServiceTypeEnum(value)
     }
 }
 
 /**
- * Whether the domain is enrolled in Encrypted Client Hello. `auto` leaves the decision to Vercel, `enabled` always
- * enrolls, and `disabled` never enrolls and opts out of automatic enrollment.
+ * Whether the domain is enrolled in Encrypted Client Hello. `auto` leaves the decision to Vercel,
+ * `enabled` always enrolls, and `disabled` never enrolls and opts out of automatic enrollment.
  */
-class GetDomainsResponseDomainEchModeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is GetDomainsResponseDomainEchModeEnum && value == other.value
+class GetDomainsResponseDomainEchModeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is GetDomainsResponseDomainEchModeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -122,19 +131,22 @@ class GetDomainsResponseDomainEchModeEnum private constructor(
         @JvmField val ENABLED = GetDomainsResponseDomainEchModeEnum("enabled")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = GetDomainsResponseDomainEchModeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = GetDomainsResponseDomainEchModeEnum(value)
     }
 }
 
 /**
- * The type of service the domain is handled by. `external` if the DNS is externally handled, `zeit.world` if handled
- * with Vercel, or `na` if the service is not available.
+ * The type of service the domain is handled by. `external` if the DNS is externally handled,
+ * `zeit.world` if handled with Vercel, or `na` if the service is not available.
  */
-class GetDomainsResponseDomainServiceTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is GetDomainsResponseDomainServiceTypeEnum && value == other.value
+class GetDomainsResponseDomainServiceTypeEnum
+private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is GetDomainsResponseDomainServiceTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -144,19 +156,19 @@ class GetDomainsResponseDomainServiceTypeEnum private constructor(
         @JvmField val ZEIT_WORLD = GetDomainsResponseDomainServiceTypeEnum("zeit.world")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = GetDomainsResponseDomainServiceTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = GetDomainsResponseDomainServiceTypeEnum(value)
     }
 }
 
-/**
- * Which challenge types the domain can use for issuing certs.
- */
-class GetDomainConfigResponseAcceptedChallengesItemEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** Which challenge types the domain can use for issuing certs. */
+class GetDomainConfigResponseAcceptedChallengesItemEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is GetDomainConfigResponseAcceptedChallengesItemEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -165,20 +177,24 @@ class GetDomainConfigResponseAcceptedChallengesItemEnum private constructor(
         @JvmField val HTTP_01 = GetDomainConfigResponseAcceptedChallengesItemEnum("http-01")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = GetDomainConfigResponseAcceptedChallengesItemEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = GetDomainConfigResponseAcceptedChallengesItemEnum(value)
     }
 }
 
 /**
- * How we see the domain's configuration. - `CNAME`: Domain has a CNAME pointing to Vercel. - `A`: Domain's A record is
- * resolving to Vercel. - `http`: Domain is resolving to Vercel but may be behind a Proxy. - `dns-01`: Domain is not
- * resolving to Vercel but dns-01 challenge is enabled. - `null`: Domain is not resolving to Vercel.
+ * How we see the domain's configuration. - `CNAME`: Domain has a CNAME pointing to Vercel. - `A`:
+ * Domain's A record is resolving to Vercel. - `http`: Domain is resolving to Vercel but may be
+ * behind a Proxy. - `dns-01`: Domain is not resolving to Vercel but dns-01 challenge is enabled. -
+ * `null`: Domain is not resolving to Vercel.
  */
-class GetDomainConfigResponseConfiguredByEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is GetDomainConfigResponseConfiguredByEnum && value == other.value
+class GetDomainConfigResponseConfiguredByEnum
+private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is GetDomainConfigResponseConfiguredByEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -189,20 +205,22 @@ class GetDomainConfigResponseConfiguredByEnum private constructor(
         @JvmField val HTTP = GetDomainConfigResponseConfiguredByEnum("http")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = GetDomainConfigResponseConfiguredByEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = GetDomainConfigResponseConfiguredByEnum(value)
     }
 }
 
 /**
- * Whether the domain is enrolled in Encrypted Client Hello. `auto` leaves the decision to Vercel, `enabled` always
- * enrolls, and `disabled` never enrolls and opts out of automatic enrollment.
+ * Whether the domain is enrolled in Encrypted Client Hello. `auto` leaves the decision to Vercel,
+ * `enabled` always enrolls, and `disabled` never enrolls and opts out of automatic enrollment.
  */
-class CreateOrTransferDomainResponseDomainEchModeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class CreateOrTransferDomainResponseDomainEchModeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is CreateOrTransferDomainResponseDomainEchModeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -212,20 +230,22 @@ class CreateOrTransferDomainResponseDomainEchModeEnum private constructor(
         @JvmField val ENABLED = CreateOrTransferDomainResponseDomainEchModeEnum("enabled")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CreateOrTransferDomainResponseDomainEchModeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CreateOrTransferDomainResponseDomainEchModeEnum(value)
     }
 }
 
 /**
- * The type of service the domain is handled by. `external` if the DNS is externally handled, `zeit.world` if handled
- * with Vercel, or `na` if the service is not available.
+ * The type of service the domain is handled by. `external` if the DNS is externally handled,
+ * `zeit.world` if handled with Vercel, or `na` if the service is not available.
  */
-class CreateOrTransferDomainResponseDomainServiceTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class CreateOrTransferDomainResponseDomainServiceTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is CreateOrTransferDomainResponseDomainServiceTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -235,20 +255,22 @@ class CreateOrTransferDomainResponseDomainServiceTypeEnum private constructor(
         @JvmField val ZEIT_WORLD = CreateOrTransferDomainResponseDomainServiceTypeEnum("zeit.world")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CreateOrTransferDomainResponseDomainServiceTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CreateOrTransferDomainResponseDomainServiceTypeEnum(value)
     }
 }
 
 /**
- * Whether the domain is enrolled in Encrypted Client Hello. `auto` leaves the decision to Vercel, `enabled` always
- * enrolls, and `disabled` never enrolls and opts out of automatic enrollment.
+ * Whether the domain is enrolled in Encrypted Client Hello. `auto` leaves the decision to Vercel,
+ * `enabled` always enrolls, and `disabled` never enrolls and opts out of automatic enrollment.
  */
-class ClaimDomainOwnershipResponseDomainEchModeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class ClaimDomainOwnershipResponseDomainEchModeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is ClaimDomainOwnershipResponseDomainEchModeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -258,20 +280,22 @@ class ClaimDomainOwnershipResponseDomainEchModeEnum private constructor(
         @JvmField val ENABLED = ClaimDomainOwnershipResponseDomainEchModeEnum("enabled")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ClaimDomainOwnershipResponseDomainEchModeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = ClaimDomainOwnershipResponseDomainEchModeEnum(value)
     }
 }
 
 /**
- * The type of service the domain is handled by. `external` if the DNS is externally handled, `zeit.world` if handled
- * with Vercel, or `na` if the service is not available.
+ * The type of service the domain is handled by. `external` if the DNS is externally handled,
+ * `zeit.world` if handled with Vercel, or `na` if the service is not available.
  */
-class ClaimDomainOwnershipResponseDomainServiceTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class ClaimDomainOwnershipResponseDomainServiceTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is ClaimDomainOwnershipResponseDomainServiceTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -281,6 +305,7 @@ class ClaimDomainOwnershipResponseDomainServiceTypeEnum private constructor(
         @JvmField val ZEIT_WORLD = ClaimDomainOwnershipResponseDomainServiceTypeEnum("zeit.world")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ClaimDomainOwnershipResponseDomainServiceTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = ClaimDomainOwnershipResponseDomainServiceTypeEnum(value)
     }
 }

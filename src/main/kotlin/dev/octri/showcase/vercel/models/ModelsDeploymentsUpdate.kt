@@ -19,60 +19,74 @@ import dev.octri.showcase.vercel.SdkResource
 
 data class UpdateIntegrationDeploymentActionRequestOutcomesItemWithSecretsSecretsItem(
     val name: String,
-    val value: String
+    val value: String,
 ) : SdkResource()
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class UpdateIntegrationDeploymentActionRequestOutcomesItemWithSecrets(
     val kind: String,
-    val secrets: List<UpdateIntegrationDeploymentActionRequestOutcomesItemWithSecretsSecretsItem>
+    val secrets: List<UpdateIntegrationDeploymentActionRequestOutcomesItemWithSecretsSecretsItem>,
 ) : SdkResource(), UpdateIntegrationDeploymentActionRequestOutcomesItem
 
 data class UpdateIntegrationDeploymentActionRequestOutcomesItemWithClaimRulesClaimRulesItemWhen(
-    /**
-     * Applies only when the token is minted for one of these roles.
-     */
+    /** Applies only when the token is minted for one of these roles. */
     val role: List<String>? = null,
     /**
-     * Applies only when the token is minted for one of these environments: `production`, `preview`, `development`, or a
-     * custom environment slug. A custom environment also matches `preview`.
+     * Applies only when the token is minted for one of these environments: `production`, `preview`,
+     * `development`, or a custom environment slug. A custom environment also matches `preview`.
      */
-    val environment: List<String>? = null
+    val environment: List<String>? = null,
 ) : SdkResource()
 
 data class UpdateIntegrationDeploymentActionRequestOutcomesItemWithClaimRulesClaimRulesItem(
     /**
-     * Claims to set (string, number, boolean, or array of strings), shallow-merged over earlier rules and over the
-     * default claims. `null` removes a claim. Reserved claims cannot be set; `aud` and `sub` can be overridden with a
-     * string but not removed.
+     * Claims to set (string, number, boolean, or array of strings), shallow-merged over earlier
+     * rules and over the default claims. `null` removes a claim. Reserved claims cannot be set;
+     * `aud` and `sub` can be overridden with a string but not removed.
      */
-    val claims: Map<String, UpdateIntegrationDeploymentActionRequestOutcomesItemWithClaimRulesClaimRulesItemClaimsValue?>,
+    val claims:
+        Map<
+            String,
+            UpdateIntegrationDeploymentActionRequestOutcomesItemWithClaimRulesClaimRulesItemClaimsValue?,
+        >,
     @JsonProperty("when")
-    val `when`: UpdateIntegrationDeploymentActionRequestOutcomesItemWithClaimRulesClaimRulesItemWhen? = null
+    val `when`:
+        UpdateIntegrationDeploymentActionRequestOutcomesItemWithClaimRulesClaimRulesItemWhen? =
+        null,
 ) : SdkResource()
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class UpdateIntegrationDeploymentActionRequestOutcomesItemWithClaimRules(
     val kind: String,
-    /**
-     * Ordered rules resolved at mint time. Later rules win and shallow-merge over earlier ones.
-     */
-    val claimRules: List<UpdateIntegrationDeploymentActionRequestOutcomesItemWithClaimRulesClaimRulesItem>
+    /** Ordered rules resolved at mint time. Later rules win and shallow-merge over earlier ones. */
+    val claimRules:
+        List<UpdateIntegrationDeploymentActionRequestOutcomesItemWithClaimRulesClaimRulesItem>,
 ) : SdkResource(), UpdateIntegrationDeploymentActionRequestOutcomesItem
 
 @JsonTypeInfo(use = JsonTypeInfo.Id.DEDUCTION)
 @JsonSubTypes(
-    JsonSubTypes.Type(value = UpdateIntegrationDeploymentActionRequestOutcomesItemWithSecrets::class),
-    JsonSubTypes.Type(value = UpdateIntegrationDeploymentActionRequestOutcomesItemWithClaimRules::class)
+    JsonSubTypes.Type(
+        value = UpdateIntegrationDeploymentActionRequestOutcomesItemWithSecrets::class
+    ),
+    JsonSubTypes.Type(
+        value = UpdateIntegrationDeploymentActionRequestOutcomesItemWithClaimRules::class
+    ),
 )
 sealed interface UpdateIntegrationDeploymentActionRequestOutcomesItem
 
 @JsonDeserialize(
-    using = UpdateIntegrationDeploymentActionRequestOutcomesItemWithClaimRulesClaimRulesItemClaimsValue.Deserializer::class
+    using =
+        UpdateIntegrationDeploymentActionRequestOutcomesItemWithClaimRulesClaimRulesItemClaimsValue
+            .Deserializer::class
 )
 sealed interface UpdateIntegrationDeploymentActionRequestOutcomesItemWithClaimRulesClaimRulesItemClaimsValue {
     /** Chooses the branch this payload is shaped like. */
-    class Deserializer : JsonDeserializer<UpdateIntegrationDeploymentActionRequestOutcomesItemWithClaimRulesClaimRulesItemClaimsValue>() {
+    class Deserializer :
+        JsonDeserializer<
+            UpdateIntegrationDeploymentActionRequestOutcomesItemWithClaimRulesClaimRulesItemClaimsValue
+        >() {
         override fun deserialize(
             parser: JsonParser,
             context: DeserializationContext,
@@ -80,38 +94,64 @@ sealed interface UpdateIntegrationDeploymentActionRequestOutcomesItemWithClaimRu
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                node.isNumber -> DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
-                node.isBoolean -> BooleanValue(mapper.convertValue(node, object : TypeReference<Boolean>() {}))
-                node.isArray -> ListValue(mapper.convertValue(node, object : TypeReference<List<String>>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    UpdateIntegrationDeploymentActionRequestOutcomesItemWithClaimRulesClaimRulesItemClaimsValue::class.java,
-                    "no UpdateIntegrationDeploymentActionRequestOutcomesItemWithClaimRulesClaimRulesItemClaimsValue branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                node.isNumber ->
+                    DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
+                node.isBoolean ->
+                    BooleanValue(mapper.convertValue(node, object : TypeReference<Boolean>() {}))
+                node.isArray ->
+                    ListValue(mapper.convertValue(node, object : TypeReference<List<String>>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        UpdateIntegrationDeploymentActionRequestOutcomesItemWithClaimRulesClaimRulesItemClaimsValue::class
+                            .java,
+                        "no UpdateIntegrationDeploymentActionRequestOutcomesItemWithClaimRulesClaimRulesItemClaimsValue branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class StringValue(@get:JsonValue val value: String) : UpdateIntegrationDeploymentActionRequestOutcomesItemWithClaimRulesClaimRulesItemClaimsValue
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class StringValue(@get:JsonValue val value: String) :
+        UpdateIntegrationDeploymentActionRequestOutcomesItemWithClaimRulesClaimRulesItemClaimsValue
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class DoubleValue(@get:JsonValue val value: Double) : UpdateIntegrationDeploymentActionRequestOutcomesItemWithClaimRulesClaimRulesItemClaimsValue
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class DoubleValue(@get:JsonValue val value: Double) :
+        UpdateIntegrationDeploymentActionRequestOutcomesItemWithClaimRulesClaimRulesItemClaimsValue
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class BooleanValue(@get:JsonValue val value: Boolean) : UpdateIntegrationDeploymentActionRequestOutcomesItemWithClaimRulesClaimRulesItemClaimsValue
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class BooleanValue(@get:JsonValue val value: Boolean) :
+        UpdateIntegrationDeploymentActionRequestOutcomesItemWithClaimRulesClaimRulesItemClaimsValue
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class ListValue(@get:JsonValue val value: List<String>) : UpdateIntegrationDeploymentActionRequestOutcomesItemWithClaimRulesClaimRulesItemClaimsValue
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class ListValue(@get:JsonValue val value: List<String>) :
+        UpdateIntegrationDeploymentActionRequestOutcomesItemWithClaimRulesClaimRulesItemClaimsValue
 
     companion object {
-        fun of(value: String): UpdateIntegrationDeploymentActionRequestOutcomesItemWithClaimRulesClaimRulesItemClaimsValue =
+        fun of(
+            value: String
+        ): UpdateIntegrationDeploymentActionRequestOutcomesItemWithClaimRulesClaimRulesItemClaimsValue =
             StringValue(value)
-        fun of(value: Double): UpdateIntegrationDeploymentActionRequestOutcomesItemWithClaimRulesClaimRulesItemClaimsValue =
+
+        fun of(
+            value: Double
+        ): UpdateIntegrationDeploymentActionRequestOutcomesItemWithClaimRulesClaimRulesItemClaimsValue =
             DoubleValue(value)
-        fun of(value: Boolean): UpdateIntegrationDeploymentActionRequestOutcomesItemWithClaimRulesClaimRulesItemClaimsValue =
+
+        fun of(
+            value: Boolean
+        ): UpdateIntegrationDeploymentActionRequestOutcomesItemWithClaimRulesClaimRulesItemClaimsValue =
             BooleanValue(value)
-        fun of(value: List<String>): UpdateIntegrationDeploymentActionRequestOutcomesItemWithClaimRulesClaimRulesItemClaimsValue =
+
+        fun of(
+            value: List<String>
+        ): UpdateIntegrationDeploymentActionRequestOutcomesItemWithClaimRulesClaimRulesItemClaimsValue =
             ListValue(value)
     }
 }
